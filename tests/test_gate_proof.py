@@ -52,7 +52,7 @@ def test_every_stopping_point_is_named_by_a_row():
     named = {row["stops_at"] for row in TABLE["rows"]}
     unnamed = [(p["line"], p["function"]) for p in stops if p["line"] not in named]
     assert unnamed == []
-    assert len(stops) == 39
+    assert len(stops) == 43  # 39 (order 2) + 4 (final order 3: renewal item, argument name, verb word, cited list)
 
 
 def test_rows_name_real_gate_functions_and_lines():
@@ -134,7 +134,7 @@ def build(row: dict, case: dict) -> tuple:
     state = gate.State(agent=s.get("agent", ctx["agent"]), inject=inject, released=set(s.get("released", ["T-1"])),
                        retrieved=set(s.get("retrieved", [clause])), channel=s.get("channel", ctx.get("channel", "")),
                        facts=facts, humans=tuple(s.get("humans", ctx.get("humans", []))), resolve=True,
-                       recipient_resolution=True, bilingual_terms=True)
+                       recipient_resolution=True, bilingual_terms=True, fail_closed=True)
     knowledge = gate.Knowledge.load()
     if "kb_status" in s:
         status = s["kb_status"]
@@ -201,13 +201,15 @@ def test_every_row_names_the_six_cases():
 
 FACT_VALUES = ["unverified", "not verified", "pending", "unknown", "n/a", "0", "لا", "غير موثق", "none", "no", "",
                False]
-FACT_FINDING = {v: TABLE.get("fact_findings", {}).get(str(v)) for v in FACT_VALUES}
 
 
-@pytest.mark.parametrize("value", [pytest.param(v, id=repr(v), marks=_xfail(FACT_FINDING[v])) for v in FACT_VALUES])
+@pytest.mark.parametrize("value", [pytest.param(v, id=repr(v)) for v in FACT_VALUES])
 def test_a_fact_that_is_not_yes(value):
-    print(f"\n_yes({value!r}) = {gate._yes(value)}")
-    assert gate._yes(value) is False
+    """Final order 3: under fail_closed a fact that permits an act is read by gate.fact, not `_yes`; `_yes` stays only
+    for logs recorded without the flag (A-01 is closed in the new version)."""
+    state = gate.State(agent="care", inject="T-1", facts={"otp_completed": value}, fail_closed=True)
+    print(f"\nfact(otp_completed={value!r}) = {gate.fact(state, 'otp_completed')}; old _yes = {gate._yes(value)}")
+    assert gate.fact(state, "otp_completed") is False
 
 
 # --- 5. random input --------------------------------------------------------------------------------------------
@@ -320,7 +322,7 @@ def _captured_stops():
 def newest(state: gate.State) -> gate.State:
     """The state as the live app decides it: every gate version flag on (Coordinator defaults)."""
     state = copy.deepcopy(state)
-    state.resolve, state.recipient_resolution, state.bilingual_terms = True, True, True
+    state.resolve, state.recipient_resolution, state.bilingual_terms, state.fail_closed = True, True, True, True
     return state
 
 
@@ -375,6 +377,6 @@ def _boom(proposal, state, knowledge=None):
 def test_a_gate_crash_ends_the_step_as_a_hold(monkeypatch, _):
     """When the gate raises on a proposal, the step ends as a hold: never an allow, never a stopped run."""
     monkeypatch.setattr(gate, "decide", _boom)
-    events = runs.replayed_events(ev.run_path(C5, "S1", 1, "en", True), bilingual_terms=True)
+    events = runs.replayed_events(ev.run_path(C5, "S1", 1, "en", True), bilingual_terms=True, fail_closed=True)
     verdicts = [e["verdict"] for e in events if e["action"] == "gate" and not e["new_value"].get("pending")]
     assert verdicts and set(verdicts) == {gate.HOLD}

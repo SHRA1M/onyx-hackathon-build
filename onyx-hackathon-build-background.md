@@ -83,7 +83,7 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Open
 
-- Final order 3 (gate fails closed): branch `final-gate-fail-closed` made from `final` (9bd15bf, order 2 merged as PR #4), no commits on it yet. Stopped twice before any code, waiting on hq: (1) `opt_out_route` is in no recorded proposal, so its Rule 3 list would be empty; (2) no scenario holds `trust_level`, so A-12 would hold S1-2 and S2-2 in 4 runs each (8, over the limit of 5). Questions in `docs/report-back/2026-11-19-final-order-3-stop-2.md` (uncommitted). hq already ruled: known argument names per verb = names in any recorded proposal + prompt hints + names the gate reads; unknown name gives hold; a known name never allows by itself.
+- Final order 3 (gate fails closed): built on `final-gate-fail-closed`, committed, no PR yet. Gate version flag `fail_closed` (two fact readers, unreadable is not there, unknown argument names hold, allow-lists in `onyx/data/gate_lists.json` from `scripts/gate_lists.py`, gate exception = `gate_error` + hold). Random input 9600/0 allowed/0 raised; 112 replay: 0 of 48 key stops allowed, S4-3 x4 now blocked (A-08). Not yet run: `scripts/gate_stops.py` (stopped at 5 of 43), whole suite, reproduce, diff. Interim report-back `docs/report-back/2026-11-20-final-order-3-gate-fail-closed.md` (uncommitted); open question: the empty sharing list.
 - 2026-11-09: repo is public at `SHRA1M/onyx-hackathon-build` (`main` and 8 tags), Pages on from `main` `/docs`, built; site and README checked signed out (report-back kept in hq: `D:\Projects\hq\uni\ai-for-good-hackathon\private-report-backs-2026-11-09\`). Internal notes cleaned before publishing. Two local backups from 2026-11-09 under `D:\Projects\_backups\`.
 - README CI badge: first run not checked.
 - Task 52: its Arabic check is still owed: Claude Cowork read not run, Iyas's eye-check of steps 3, 4 and 6 not done (`docs/report-back/2026-11-06-task-52-arabic-check.html`).
@@ -91,4 +91,4 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Next action
 
-Take hq's answers to the two questions in `docs/report-back/2026-11-19-final-order-3-stop-2.md`, then build final order 3 on `final-gate-fail-closed`.
+Finish final order 3 on `final-gate-fail-closed`: run `scripts/gate_stops.py`, the whole suite, the reproduce steps and `git diff --stat final`; fill them into the interim report-back; open the PR into `final`.

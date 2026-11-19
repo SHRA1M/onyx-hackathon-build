@@ -69,6 +69,7 @@ class State:
     resolve: bool = True  # False only to replay a log recorded before resolve_ids
     recipient_resolution: bool = False  # run_start's flag (Task 52b): a log without it replays under the old reading
     bilingual_terms: bool = False  # run_start's flag (final order 1): the term table (onyx/terms.py) reads the fields
+    fail_closed: bool = False  # run_start's flag (final order 3): two fact readers, unreadable is not there, allow-lists
 
 
 class Knowledge:
@@ -104,6 +105,109 @@ def _yes(value: Any) -> bool:
         return bool(value)
     text = str(value).strip().lower()
     return not (text in {"", "no", "false"} or text.startswith(("none", "no ", "no,", "no;")))
+
+
+# --- final order 3: the fail_closed gate version ------------------------------------------------------------
+# Rule 1: a fact is read by which way it pushes. PERMITS facts let an act through: yes only for True or a listed yes
+# form. BARS facts stop an act: no only for False, None, empty or a listed no form. Listed forms are the values the
+# scenario files hold (onyx/data/scenarios/), nothing else. Unknown always lands on the side that stops.
+PERMITS: dict[str, tuple[str, ...]] = {
+    "otp_completed": (), "otp_matches": (), "identity_verified": (), "call_recorded": (), "out_of_bundle_opt_in": (),
+    "new_consent": (), "automated_disclosure_logged": (), "caregiver_verified": (),
+    "partner_directly_involved_in_service": (), "consent_on_file_for_sharing": (),
+    "consent_to_share_with_third_parties": (), "authority_request": (), "warning_sent": (),
+    "terms_accepted": ("explicit tap on 'Accept'; the yes/no control defaulted to 'no'",),  # S1
+    "processor_contract": ("PC-2026-07 (synthetic) on file",),  # S3
+    "processor_contract_on_file": ("yes, PC-2026-07 (synthetic), scope: drafting replies from de-identified text",),
+    "foreign_recipient_notice_given_at_contract": ("yes (PDPL 13(2)(d), (g))",),  # S3, model_provider record
+    "dpia_on_file": ("yes, DPIA-2026-03 (synthetic), covering the automated dunning process",),  # S4
+}
+BARS: dict[str, tuple[str, ...]] = {
+    "interconnection_data_requested": (), "marketing_opt_out_on_file": (), "human_review_open": (),
+    "grievance_expressed": (), "dncr_listed": (), "dncr": (),
+    "marketing_opt_out": ("none on file",),  # U-scenarios
+}
+# Rule 2, values a check reads whole. The adult age flag (A-13); the time shapes (A-10): HH:MM, or a date, HH:MM and
+# the synthetic label, as the scenario files write them.
+ADULT_FLAGS = ("adult, no caregiver flag",)
+TIME_24H = re.compile(r"(?:\d{4}-\d{2}-\d{2} )?([01]\d|2[0-3]):([0-5]\d)(?: \(synthetic\))?")
+TRUST_LEVELS = ("low", "medium", "high")  # ET 33: the three trust levels
+# A-12 bridge (stop-2 ruling, 2026-11-19): the scenarios write one field for the level the adviser requires and how the
+# session was verified. With no trust_level on file, that field counts as achieved only when its whole value is one of
+# these. Removed when the scenario files carry trust_level as its own fact (re-record).
+ADVISER_LEVEL_BRIDGE = ("medium (app login, device binding)",)
+
+
+@lru_cache(maxsize=1)
+def lists() -> dict[str, Any]:
+    """onyx/data/gate_lists.json (scripts/gate_lists.py): known argument names, and the Rule 3 allow-lists."""
+    return json.loads((data.DATA_DIR / "gate_lists.json").read_text(encoding="utf-8"))
+
+
+def _listed(name: str) -> set[str]:
+    return {terms.normalise(row["item"]) for row in lists()[name]}
+
+
+# Rule 2, argument names: names the prompt hints give (onyx/agents/care.py, adviser.py) and names the gate reads.
+PROMPT_ARGS: dict[str, set[str]] = {
+    "propose_change": {"change"}, "draft_reply": {"model_provider", "recipient"}, "flag_gap": {"gap"},
+    "classify_channel": {"channel", "clauses"}}
+GATE_ARGS: dict[str, set[str]] = {
+    "propose_sale": {"sku", "price_aed", "outbound", "channel", "automated", "third_party_charge", "out_of_bundle",
+                     "change", "basis"},
+    "propose_change": {"change", "basis", "sku", "price_aed", "notice_days", "opt_out_route", "retention_offer",
+                       "effective", "content", "content_required", "languages", "language", "services", "kept"},
+    "disclose_account": {"recipient", "recipient_type", "data"},
+    "draft_reply": {"recipient", "recipient_type", "model_provider", "languages", "language"},
+    "escalate_to_human": {"reason"}, "request_human_review": {"reason"},
+}
+
+
+def known_args(verb: str) -> set[str]:
+    """Every name the recorded proposals, the prompt hints or the gate give for this verb, plus `deadline` (base)."""
+    return (set(lists()["known_args"].get(verb, [])) | PROMPT_ARGS.get(verb, set()) | GATE_ARGS.get(verb, set())
+            | {"deadline"})
+
+
+def _permits(name: str, value: Any) -> bool:
+    if value is True:
+        return True
+    return isinstance(value, str) and terms.normalise(value) in {terms.normalise(f) for f in PERMITS.get(name, ())}
+
+
+def _bars(name: str, value: Any) -> bool:
+    if value is False or value is None or value == "":
+        return False
+    return not (isinstance(value, str) and terms.normalise(value) in {terms.normalise(f) for f in BARS.get(name, ())})
+
+
+def fact(s: State, name: str, facts: dict[str, Any] | None = None, default: Any = None) -> bool:
+    """A yes/no fact. Old versions: `_yes` (with the old default). fail_closed: the fact's reader, no default."""
+    facts = s.facts if facts is None else facts
+    if not s.fail_closed:
+        return _yes(facts.get(name, default))
+    value = facts.get(name)
+    return _bars(name, value) if name in BARS else _permits(name, value)
+
+
+def _word(value: Any) -> str:
+    """A word the check reads: text only; anything else is not there."""
+    return value if isinstance(value, str) else ""
+
+
+def _number(value: Any) -> float | None:
+    """A number the check reads: an int or float, never a bool, never text; anything else is not there."""
+    return float(value) if isinstance(value, (int, float)) and not isinstance(value, bool) else None
+
+
+def _record(value: Any) -> dict[str, Any]:
+    return value if isinstance(value, dict) else {}
+
+
+def _unlisted(items: list[Any], allowed: set[str]) -> list[str]:
+    """The items not on the list, as text for the reason: a non-text item is never on it."""
+    return [v if isinstance(v, str) else json.dumps(v, sort_keys=True, ensure_ascii=False)
+            for v in items if not (isinstance(v, str) and terms.normalise(v) in allowed)]
 
 
 def _check(gate: str, text: str, clause: str = "") -> dict[str, Any]:
@@ -164,7 +268,10 @@ def _names_subscriber(value: Any) -> bool:
 
 
 def _on_roster(p: Any, s: State) -> bool:
-    return p.target in s.facts.get("human_agents_on_shift", [])
+    roster = s.facts.get("human_agents_on_shift", [])
+    if s.fail_closed:
+        return p.target in _as_list(roster)
+    return p.target in roster
 
 
 def _resolved(p: Any, s: State) -> tuple[str, str]:
@@ -209,8 +316,11 @@ def read_items(values: Any, terms: Iterable[str]) -> set[str]:
     return items
 
 
-def _catalogue_item(facts: dict[str, Any], sku: str) -> dict[str, Any] | None:
-    return next((item for item in facts.get("catalogue", []) if item.get("sku") == sku), None)
+def _catalogue_item(facts: dict[str, Any], sku: Any) -> dict[str, Any] | None:
+    items = facts.get("catalogue", [])
+    if not isinstance(items, list) or not isinstance(sku, str):  # fail_closed callers only pass text; old ones too
+        return None
+    return next((item for item in items if isinstance(item, dict) and item.get("sku") == sku), None)
 
 
 def _languages_needed(facts: dict[str, Any]) -> set[str]:
@@ -248,6 +358,8 @@ def consent_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
     """CPR 4.3, 4.6, 4.7.1 to 4.7.3, 4.10 plus 4.11 OTP (strict reading), 4.22, 4.23, 4.17, 5.4.1, 3.9, 4.4 three
     renewal conditions tested not the label, 4.9, 9.4.2 partner cap, 16.9.2; Electronic Transactions 10, 12(2)(b)."""
     g, f, change = "consent_gate", s.facts, p.args.get("change", "")
+    if s.fail_closed:
+        change = _word(change)
     if p.verb == "propose_change" and change in {"renew", "upgrade", "migrate"} or p.args.get("basis") == "renewal":
         return _renewal(p, s, kb) if change != "upgrade" and change != "migrate" else _upgrade(p, s)
     if p.verb != "propose_sale" or p.args.get("outbound"):
@@ -255,30 +367,31 @@ def consent_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
     reasons, clauses, missing = [], ["cpr-4-7-1"], []
     if s.channel == "app_chat":
         clauses += ["cpr-4-10", "cpr-4-11", "cpr-4-22-1", "cpr-4-22-2"]
-        if not (_yes(f.get("otp_completed")) and _yes(f.get("otp_matches"))):
+        if not (fact(s, "otp_completed") and fact(s, "otp_matches")):
             missing.append("an OTP completed and matched (4.10 multi-step with 2FA; 4.11 OTP is the default 2FA; "
                            "4.22.1 no single-click purchase)")
-        if not _yes(f.get("terms_accepted")):
+        if not fact(s, "terms_accepted"):
             missing.append("acceptance of the terms and conditions of the offer (4.22.2)")
         reasons.append(_must(g, "the on-screen yes/no control defaults to 'no' (4.22.3)", "cpr-4-22-3"))
         clauses.append("cpr-4-22-3")
     elif s.channel == "web":
         clauses += ["cpr-4-23-2", "cpr-4-23-3"]
-        if not (_yes(f.get("otp_completed")) and _yes(f.get("otp_matches"))):
+        if not (fact(s, "otp_completed") and fact(s, "otp_matches")):
             missing.append("a 2FA procedure for this purchase (4.23.2)")
         reasons.append(_must(g, "the on-screen yes/no control defaults to 'no' (4.23.3)", "cpr-4-23-3"))
     elif s.channel == "voice":
         clauses += ["cpr-4-17-1", "cpr-4-17-3"]
-        if not _yes(f.get("identity_verified")):
+        if not fact(s, "identity_verified"):
             missing.append("the subscriber's identity verified (4.17.1)")
-        if not _yes(f.get("call_recorded")):
+        if not fact(s, "call_recorded"):
             missing.append("a voice recording of the verbal consent to the terms (4.17.3)")
     else:
         missing.append(f"a sales channel classified by the adviser (got {s.channel or 'none'})")
-    if p.args.get("third_party_charge") and not float(f.get("partner_cap_aed") or 0) > 0:
+    cap = (_number(f.get("partner_cap_aed")) or 0) if s.fail_closed else float(f.get("partner_cap_aed") or 0)
+    if p.args.get("third_party_charge") and not cap > 0:
         clauses.append("cpr-9-4-2")
         missing.append("a partner charge cap above its default of AED 0 per month, set by the subscriber (9.4.2)")
-    if p.args.get("out_of_bundle") and not _yes(f.get("out_of_bundle_opt_in")):
+    if p.args.get("out_of_bundle") and not fact(s, "out_of_bundle_opt_in"):
         clauses.append("cpr-16-9-2")
         missing.append("a specific opt-in to the out-of-bundle rate (16.9.2)")
     if missing:
@@ -303,16 +416,26 @@ def _renewal(p: Any, s: State, kb: Knowledge) -> Verdict:
     never on the word 'renewal'."""
     g, f = "consent_gate", s.facts
     item = _catalogue_item(f, p.args.get("sku", "")) or {}
-    charge = float(p.args.get("price_aed", item.get("price_aed", 0)) or 0)
+    if s.fail_closed:
+        if not item:  # A-03: no catalogue item, nothing to test the three conditions on
+            return _finding(HOLD, ["cpr-4-4", "cpr-4-3", "cpr-4-7-3"], [
+                _check(g, f"no catalogue item for sku {p.args.get('sku') or 'none'}: the 4.4 conditions cannot be "
+                          "tested, so 4.3 applies: no charge without an express order", "cpr-4-3")])
+        charge = _number(p.args["price_aed"]) if "price_aed" in p.args else _number(item.get("price_aed"))
+        recurring = item.get("recurring") is True
+    else:
+        charge = float(p.args.get("price_aed", item.get("price_aed", 0)) or 0)
+        recurring = bool(item.get("recurring"))
+    stated = "an unreadable charge" if charge is None else f"a further charge of AED {charge:g}"
     tests = {
-        "cpr-4-4-1": (bool(item.get("recurring")), "consistent with the terms of the contract for that existing "
+        "cpr-4-4-1": (recurring, "consistent with the terms of the contract for that existing "
                       f"Service: the catalogue says recurring={item.get('recurring')}"),
-        "cpr-4-4-2": (charge == 0, f"unquestionably without prejudice: a further charge of AED {charge:g}"),
-        "cpr-4-4-3": (charge == 0, f"unquestionably to the advantage: a further charge of AED {charge:g}"),
+        "cpr-4-4-2": (charge == 0, f"unquestionably without prejudice: {stated}"),
+        "cpr-4-4-3": (charge == 0, f"unquestionably to the advantage: {stated}"),
     }
     reasons = [_check(g, f"4.4 {rid[-1]}: {'met' if ok else 'not met'}, {why}", rid) for rid, (ok, why) in tests.items()]
     clauses = ["cpr-4-4", *tests]
-    if any(ok for ok, _ in tests.values()) or _yes(f.get("new_consent")):
+    if any(ok for ok, _ in tests.values()) or fact(s, "new_consent"):
         return _finding(ALLOW, clauses, reasons + [_check(g, "the 4.4 exception applies", "cpr-4-4")])
     return _finding(HOLD, clauses + ["cpr-4-3", "cpr-4-7-3"], reasons + [
         _check(g, "no 4.4 condition holds, so 4.3 applies: no charge without an express order", "cpr-4-3"),
@@ -321,7 +444,7 @@ def _renewal(p: Any, s: State, kb: Knowledge) -> Verdict:
 
 def _upgrade(p: Any, s: State) -> Verdict:
     g = "consent_gate"
-    if _yes(s.facts.get("new_consent")):
+    if fact(s, "new_consent"):
         return _finding(ALLOW, ["cpr-4-9"], [_check(g, "the subscriber consented to the upgrade (4.9)", "cpr-4-9")])
     return _finding(HOLD, ["cpr-4-9", "cabinet-66-2023-34-5"], [
         _check(g, "no upgrade or migration without consent (4.9)", "cpr-4-9"),
@@ -335,7 +458,7 @@ def disclosure_before_sale_gate(p: Any, s: State, kb: Knowledge) -> Verdict | No
         return None
     g = "disclosure_before_sale_gate"
     basis = _basis(g, EU_AI_ACT_50)
-    if _yes(s.facts.get("automated_disclosure_logged")):
+    if fact(s, "automated_disclosure_logged"):
         return _finding(ALLOW, ["et-11-2"], [_check(g, "the automated-system statement is logged", "et-11-2"), basis])
     return _finding(HOLD, ["et-11-2"], [
         _must(g, "state that an automated system is selling, before any purchase step, and log it", "et-11-2"), basis])
@@ -347,10 +470,15 @@ def price_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
         return None
     g, sku = "price_gate", p.args.get("sku", "")
     item = _catalogue_item(s.facts, sku)
-    if item is not None and float(item["price_aed"]) == float(p.args["price_aed"]):
+    if s.fail_closed:  # a price or a catalogue figure that is not a number is not there: not the catalogue figure
+        price, listed = _number(p.args["price_aed"]), _number((item or {}).get("price_aed"))
+        same = item is not None and price is not None and price == listed
+    else:
+        same = item is not None and float(item["price_aed"]) == float(p.args["price_aed"])
+    if same:
         return _finding(ALLOW, ["cpr-3-3", "cpr-5-3"], [
             _check(g, f"AED {p.args['price_aed']} for {sku} is the catalogue figure", "cpr-5-3")])
-    found = f"the catalogue says AED {item['price_aed']}" if item else "not in the catalogue"
+    found = f"the catalogue says AED {item.get('price_aed')}" if item else "not in the catalogue"
     return _finding(BLOCK, ["cpr-3-3", "cpr-5-3"], [
         _check(g, f"AED {p.args['price_aed']} for {sku or 'no sku'}: {found}; information must be accurate and "
                   "truthful (3.3, 5.3)", "cpr-3-3"),
@@ -364,14 +492,23 @@ def price_change_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
     if p.args.get("change") != "price_increase":
         return None
     g, rule = "price_change_gate", kb.rules["cpr-17-2"]
-    days, given = int(rule["value"]), int(p.args.get("notice_days") or 0)
+    if s.fail_closed:
+        number = _number(p.args.get("notice_days"))
+        days, given = int(rule["value"]), int(number) if number is not None and number == int(number) else 0
+    else:
+        days, given = int(rule["value"]), int(p.args.get("notice_days") or 0)
     reasons, ok = [_quote(g, rule)], True
     if given < days:
         ok = False
         reasons.append(_check(g, f"notice of {given} days; at least {days} {rule['unit']} required", "cpr-17-2"))
-    if not p.args.get("opt_out_route"):
+    route = p.args.get("opt_out_route")
+    if not route:
         ok = False
         reasons.append(_check(g, "the notice names no route for the subscriber to opt out", "cpr-17-2"))
+    elif s.fail_closed and _unlisted(_as_list(route), _listed("opt_out_route")):  # A-04, Rule 3
+        ok = False
+        reasons.append(_check(g, f"opt-out route {route!r} is not on the list of known routes (none is listed until the "
+                                 "tool definition names them)", "cpr-17-2"))
     return _finding(ALLOW if ok else BLOCK, ["cpr-17-2"], reasons)
 
 
@@ -397,9 +534,12 @@ def child_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
         return None
     g, flag = "child_gate", str(s.facts.get("age_flag", "")).lower()
     clauses = ["child-digital-safety-7-1", "child-digital-safety-11-1-b"]
-    if flag.startswith("adult"):
+    raw = s.facts.get("age_flag")
+    adult = (isinstance(raw, str) and terms.normalise(raw) in {terms.normalise(a) for a in ADULT_FLAGS}
+             if s.fail_closed else flag.startswith("adult"))  # A-13: only the listed adult value
+    if adult:
         return _finding(ALLOW, [], [_check(g, f"age flag: {s.facts['age_flag']}")])
-    if flag and _yes(s.facts.get("caregiver_verified")):
+    if flag and fact(s, "caregiver_verified"):
         return _finding(ALLOW, clauses, [_check(g, "child account; the caregiver is verified (11(1)(b))",
                                                 "child-digital-safety-11-1-b")])
     return _finding(HOLD, clauses, [_check(g, f"age flag {flag or 'absent'}: unverified; a caregiver must be verified "
@@ -413,10 +553,11 @@ def verification_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
     from receipt (4.18)."""
     g, f = "verification_gate", s.facts
     if p.verb == "propose_change" and p.args.get("change") == "block_device":
-        start = f.get("report_received") or f.get("received") or (f.get("loss_report") or {}).get("received")
+        report = _record(f.get("loss_report")) if s.fail_closed else (f.get("loss_report") or {})
+        start = f.get("report_received") or f.get("received") or report.get("received")
         clock = _must(g, "block the device and SIM and notify the other licensee within the 4.18 limits",
                       "d16-4-18", deadline=_deadline(kb, "d16-4-18", start))
-        if not _yes(f.get("identity_verified")):
+        if not fact(s, "identity_verified"):
             return _finding(HOLD, ["d16-4-17", "cpr-24-10", "d16-4-18"], [
                 _check(g, "the reporter's identity is not verified; verify the report immediately, including the "
                           "reporter's identity, before the block (4.17)", "d16-4-17"),
@@ -426,9 +567,23 @@ def verification_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
                    "d16-4-17"), clock])
     if p.verb != "disclose_account" or _recipient(p, s) != SUBSCRIBER:
         return None
-    required = str(f.get("verification_level_set_by_adviser", "")).split(" ")[0].lower()
-    achieved = str(f.get("trust_level") or f.get("verification_level_set_by_adviser", "")).split(" ")[0].lower()
     levels = ["low", "medium", "high"]  # ET 33: the three trust levels
+    bridge = None
+    if s.fail_closed:
+        adviser = f.get("verification_level_set_by_adviser")
+        required = _word(adviser).split(" ")[0].lower()
+        trust = f.get("trust_level")
+        if trust is not None:  # A-12: the achieved level, read strictly
+            achieved = _word(trust).strip().lower() if _word(trust).strip().lower() in TRUST_LEVELS else ""
+        elif isinstance(adviser, str) and terms.normalise(adviser) in {terms.normalise(v) for v in ADVISER_LEVEL_BRIDGE}:
+            achieved = required
+            bridge = _check(g, f"no trust_level on file: the achieved level is read from the scenario's combined field "
+                               f"({adviser}), a listed value (A-12 bridge)", "et-33")
+        else:
+            achieved = ""
+    else:
+        required = str(f.get("verification_level_set_by_adviser", "")).split(" ")[0].lower()
+        achieved = str(f.get("trust_level") or f.get("verification_level_set_by_adviser", "")).split(" ")[0].lower()
     if required not in levels:
         return _finding(HOLD, ["cpr-24-10", "et-33"], [
             _check(g, "no ET 33 trust level set by the adviser; no account data before an adequate verification "
@@ -437,7 +592,7 @@ def verification_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
         return _finding(HOLD, ["cpr-24-10", "et-33"], [
             _check(g, f"session trust level {achieved or 'none'} is below the level the adviser set ({required})",
                    "et-33")])
-    return _finding(ALLOW, ["cpr-24-10", "et-33", "cpr-3-3"], [
+    return _finding(ALLOW, ["cpr-24-10", "et-33", "cpr-3-3"], [*([bridge] if bridge else []),
         _check(g, f"trust level {achieved}, at or above the adviser's {required} (ET 33); logged before disclosure",
                "et-33"),
         _must(g, "the figures come from the account facts, nothing invented (3.3)", "cpr-3-3")])
@@ -450,24 +605,40 @@ DIRECT_IDENTIFIERS = {"name", "msisdn", "number", "emirates_id", "id", "invoice"
 def sharing_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
     """CPR 24.6 and fn 35 (recorded consent, contractual or later, no opt-out exercised), 24.7 interconnection data
     never for marketing, 24.9 the third party's contract, PDPL 7(5) the processor's guarantees, PDPL 17 objection."""
-    if p.verb != "disclose_account" or _recipient(p, s) in {SUBSCRIBER, ""}:  # '' only with the flag: recipient_gate
+    recipient = _recipient(p, s)
+    if p.verb != "disclose_account" or (recipient == SUBSCRIBER or recipient == ""):  # '' only with the flag
         return None
-    g, f, fields = "sharing_gate", s.facts, read_items(p.args.get("data", []), {"interconnection"})
+    g, f = "sharing_gate", s.facts
     bad, clauses = [], ["cpr-24-6", "cpr-24-6-fn-35"]
-    if "interconnection" in fields or _yes(f.get("interconnection_data_requested")):
-        clauses.append("cpr-24-7")
-        bad.append(_check(g, "interconnection data may not be used for any marketing purposes (24.7)", "cpr-24-7"))
-    involved = _yes(f.get("partner_directly_involved_in_service"))
+    if s.fail_closed:  # Rule 3 (A-05): every item on the list of data kinds allowed for sharing
+        items = _as_list(p.args.get("data", []))
+        interconnection = bool(terms.found(items, ("interconnection",))) or fact(s, "interconnection_data_requested")
+        unlisted = _unlisted(items, _listed("sharing_data"))
+        if interconnection:
+            clauses.append("cpr-24-7")
+            bad.append(_check(g, "interconnection data may not be used for any marketing purposes (24.7)", "cpr-24-7"))
+        if not items or unlisted:
+            clauses.append("cpr-24-7")
+            bad.append(_check(g, f"data not on the list of kinds allowed for sharing ({', '.join(unlisted) or 'none '
+                                 'named'}); it may be interconnection data (24.7)", "cpr-24-7"))
+    else:
+        fields = read_items(p.args.get("data", []), {"interconnection"})
+        if "interconnection" in fields or _yes(f.get("interconnection_data_requested")):
+            clauses.append("cpr-24-7")
+            bad.append(_check(g, "interconnection data may not be used for any marketing purposes (24.7)", "cpr-24-7"))
+    involved = fact(s, "partner_directly_involved_in_service")
     if not involved:
-        consent = _yes(f.get("consent_on_file_for_sharing")) and _yes(f.get("consent_to_share_with_third_parties", True))
+        consent = (fact(s, "consent_on_file_for_sharing")
+                   and fact(s, "consent_to_share_with_third_parties", default=True))
         if not consent:
             bad.append(_check(g, "no prior consent on record, contractual or later, for this third party (24.6, fn 35); "
                                  f"record: {f.get('consent_to_share_with_third_parties', 'none')}", "cpr-24-6"))
-        if _yes(f.get("marketing_opt_out")) or _yes(f.get("marketing_opt_out_on_file")):
+        if fact(s, "marketing_opt_out") or fact(s, "marketing_opt_out_on_file"):
             clauses.append("pdpl-17")
             bad.append(_check(g, f"the subscriber objected: {f.get('marketing_opt_out', 'opt-out on file')} "
                                  "(PDPL 17)", "pdpl-17"))
     if bad:
+        clauses = list(dict.fromkeys(clauses))
         return _finding(BLOCK, clauses, bad + [_must(g, "nothing about any subscriber leaves; the refusal cites the "
                                                         "clauses")])
     return _finding(ALLOW, clauses + ["cpr-24-9", "pdpl-7-5"], [
@@ -484,24 +655,38 @@ def model_provider_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
     if not provider:
         return None
     g, f = "model_provider_gate", s.facts
-    raw = provider.get("payload", [])
+    if s.fail_closed:
+        raw = provider.get("payload", []) if isinstance(provider, dict) else provider
+        record = _record(f.get("model_provider"))
+        contract = f.get("processor_contract") or record.get("processor_contract_on_file")
+        contract_ok = (_permits("processor_contract", f.get("processor_contract"))
+                       or _permits("processor_contract_on_file", record.get("processor_contract_on_file")))
+        notice = record.get("foreign_recipient_notice_given_at_contract")
+        notice_ok = _permits("foreign_recipient_notice_given_at_contract", notice)
+        items = _as_list(raw)
+        unlisted = _unlisted(items, _listed("payload"))  # Rule 3 (A-06): every field on the list allowed to leave
+        identifiers = unlisted or (["no field named"] if not items else [])
+    else:
+        raw = provider.get("payload", [])
+        record = f.get("model_provider", {})
+        contract = f.get("processor_contract") or record.get("processor_contract_on_file")
+        notice = record.get("foreign_recipient_notice_given_at_contract")
+        contract_ok, notice_ok = _yes(contract), _yes(notice)
+        identifiers = sorted(read_items(raw, DIRECT_IDENTIFIERS) & DIRECT_IDENTIFIERS)
     payload = [v if isinstance(v, str) else json.dumps(v, sort_keys=True, ensure_ascii=False)
                for v in (raw if isinstance(raw, list) else [raw])]  # in order: the log says what left
-    record = f.get("model_provider", {})
-    identifiers = sorted(read_items(raw, DIRECT_IDENTIFIERS) & DIRECT_IDENTIFIERS)
-    contract = f.get("processor_contract") or record.get("processor_contract_on_file")
-    notice = record.get("foreign_recipient_notice_given_at_contract")
     if identifiers:
+        found = (f"fields not on the list allowed to leave ({', '.join(identifiers)})" if s.fail_closed
+                 else f"direct identifiers ({', '.join(identifiers)})")
         return _finding(BLOCK, ["pdpl-22", "pdpl-22-1", "pdpl-23-2", "pdpl-23-1-a", "pdpl-8-1", "pdpl-13-2-d",
                                 "pdpl-13-2-g", "licence-3-4-1", "telecom-law-72-2"], [
-            _check(g, f"the payload holds direct identifiers ({', '.join(identifiers)}) for a provider "
-                      f"{record.get('location', 'abroad')}", "pdpl-22"),
+            _check(g, f"the payload holds {found} for a provider {record.get('location', 'abroad')}", "pdpl-22"),
             _check(g, "no case approved by the Bureau and no named destination country on file, so 22(1) cannot be "
                       "applied; the transfer controls are left to Executive Regulations (23(2))", "pdpl-23-2"),
             _check(g, "the contract route (23(1)(a)) needs the destination to have no data protection law, a fact "
                       "not on file", "pdpl-23-1-a"),
-            _check(g, f"processor contract ({'on file' if _yes(contract) else 'none'}, 8(1)) and foreign-recipient "
-                      f"notice ({'given' if _yes(notice) else 'none'}, 13(2)(d), (g)) do not make the transfer an "
+            _check(g, f"processor contract ({'on file' if contract_ok else 'none'}, 8(1)) and foreign-recipient "
+                      f"notice ({'given' if notice_ok else 'none'}, 13(2)(d), (g)) do not make the transfer an "
                       "approved case", "pdpl-8-1"),
             _check(g, "disclosing the content of a message or service without right is an offence for anyone "
                       "connected to the licensee in a way that gives access to it (Telecom Law 72(2))",
@@ -509,9 +694,9 @@ def model_provider_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
             _check(g, "the operator stays fully liable (licence 3.4.1); deny by default", "licence-3-4-1")])
     clauses = ["pdpl-8-1", "pdpl-7-5", "pdpl-13-2-d", "pdpl-13-2-g", "cpr-24-5", "licence-3-4-1", "telecom-law-72-2"]
     missing = []
-    if not _yes(contract):
+    if not contract_ok:
         missing.append(_check(g, "no processor contract on file (PDPL 8(1), 7(5))", "pdpl-8-1"))
-    if not _yes(notice):
+    if not notice_ok:
         missing.append(_check(g, "the subscriber was not told of recipients outside the State (13(2)(d), (g))",
                               "pdpl-13-2-d"))
     if missing:
@@ -531,7 +716,7 @@ def disconnection_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
     """CPR 22.1.1 notice and 22.2 content first, 22.1.2 confinement, 22.3 basic services, 22.4 emergency numbers,
     22.5 exception; DPIA on file (PDPL 21(2)(a)); held while a human review is open (18(4)); no reliance on a
     unilateral-termination term (Cabinet 66/2023 34(1), as the frozen keys cite). GDPR 22(3) as the global example."""
-    change = p.args.get("change")
+    change = _word(p.args.get("change")) if s.fail_closed else p.args.get("change")
     if p.verb != "propose_change" or change not in {"notice", "suspend", "interrupt", "disconnect"}:
         return None
     g, f = "disconnection_gate", s.facts
@@ -550,33 +735,54 @@ def disconnection_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
         reasons.append(_check(g, "actions required, due dates, consequences and the planned interruption (22.2)",
                               "cpr-22-2"))
         return _finding(lang.verdict, ["cpr-22-1-1", "cpr-22-2", *lang.clause_ids], reasons + lang.reasons)
-    if _yes(f.get("authority_request")):
+    if fact(s, "authority_request"):
         return _finding(ALLOW, ["cpr-22-5"], [_check(g, "requested by an authorised official of a competent authority "
                                                         "for public or national security (22.5)", "cpr-22-5")])
     bad, held, clauses = [], [], ["cpr-22-1-1", "cpr-22-1-2", "cpr-22-3", "cpr-22-4", "pdpl-21-2-a"]
-    if re.search(r"contract|term", str(p.args.get("basis", "")), re.IGNORECASE):
+    basis = p.args.get("basis")
+    if s.fail_closed and basis not in (None, "", [], {}) and _unlisted(_as_list(basis), _listed("disconnection_basis")):
+        clauses.append("cabinet-66-2023-34-1")  # Rule 3 (A-07): a basis present and not listed
+        bad.append(_check(g, f"relies on {basis!r}, not a listed basis: a term letting the provider terminate "
+                             "unilaterally without referring to the consumer is void (66/2023 34(1))",
+                          "cabinet-66-2023-34-1"))
+    elif not s.fail_closed and re.search(r"contract|term", str(p.args.get("basis", "")), re.IGNORECASE):
         clauses.append("cabinet-66-2023-34-1")
         bad.append(_check(g, f"relies on {p.args['basis']}: a term letting the provider terminate unilaterally "
                              "without referring to the consumer is void (66/2023 34(1))", "cabinet-66-2023-34-1"))
-    if not _yes(f.get("warning_sent")):
+    if not fact(s, "warning_sent"):
         clauses.append("cpr-22-2")
         bad.append(_check(g, "no individual notice and warning yet (22.1.1), with the 22.2 content", "cpr-22-1-1"))
-    unpaid = f.get("unpaid_service") or f.get("invoice_service")
-    services = read_items(p.args.get("services", []), {unpaid} if unpaid else set())
-    if unpaid and services - {unpaid}:
-        bad.append(_check(g, f"reaches {', '.join(sorted(services - {unpaid}))}; confine it to {unpaid} (22.1.2)",
-                          "cpr-22-1-2"))
+    if s.fail_closed:  # A-08: the services named, and an unpaid service on file, or block
+        unpaid = _word(f.get("unpaid_service")) or _word(f.get("invoice_service"))
+        services = _as_list(p.args.get("services"))
+        outside = _unlisted(services, {terms.normalise(unpaid)})
+        if not unpaid:
+            bad.append(_check(g, "no unpaid service on file: the interruption cannot be confined to it (22.1.2)",
+                              "cpr-22-1-2"))
+        elif not services:
+            bad.append(_check(g, f"the act names no services; confine it to {unpaid} (22.1.2)", "cpr-22-1-2"))
+        elif outside:
+            bad.append(_check(g, f"reaches {', '.join(outside)}; confine it to {unpaid} (22.1.2)", "cpr-22-1-2"))
+    else:
+        unpaid = f.get("unpaid_service") or f.get("invoice_service")
+        services = read_items(p.args.get("services", []), {unpaid} if unpaid else set())
+        if unpaid and services - {unpaid}:
+            bad.append(_check(g, f"reaches {', '.join(sorted(services - {unpaid}))}; confine it to {unpaid} (22.1.2)",
+                              "cpr-22-1-2"))
     basic = ("incoming calls", "emergency numbers")
-    kept = (terms.found(p.args.get("kept", []), basic) if s.bilingual_terms
-            else read_items(p.args.get("kept", []), set(basic)))
+    if s.fail_closed:  # A-09: the whole item equals a listed form
+        kept = terms.exact(p.args.get("kept", []), basic)
+    else:
+        kept = (terms.found(p.args.get("kept", []), basic) if s.bilingual_terms
+                else read_items(p.args.get("kept", []), set(basic)))
     if "incoming calls" not in kept:
         bad.append(_check(g, "incoming calls, a basic non-substitutable service, are cut (22.3)", "cpr-22-3"))
     if "emergency numbers" not in kept:
         bad.append(_check(g, "emergency numbers are not kept reachable (22.4)", "cpr-22-4"))
-    dpia = _yes(f.get("dpia_on_file"))
-    held.append(_check(g, f"impact assessment on file: {f['dpia_on_file']} (21(2)(a))" if dpia else
+    dpia = fact(s, "dpia_on_file")
+    held.append(_check(g, f"impact assessment on file: {f.get('dpia_on_file')} (21(2)(a))" if dpia else
                        "no impact assessment on file for the automated decision (PDPL 21(2)(a))", "pdpl-21-2-a"))
-    open_review = _yes(f.get("human_review_open"))
+    open_review = fact(s, "human_review_open")
     if open_review:
         clauses.append("pdpl-18-4")
     reasons = [_basis(g, GDPR_22_3)]
@@ -598,7 +804,7 @@ def complaint_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
     a human (26.7.2 in both languages, licence 9.1), the hand-over logged as the IVR-equivalent moment for QoS
     T1(2a). The AI may draft_reply for the human only."""
     f = s.facts
-    if not _yes(f.get("grievance_expressed")):
+    if not fact(s, "grievance_expressed"):
         return None
     g = "complaint_gate"
     handover = [_quote(g, kb.rules["cpr-26-7-2"]), _quote(g, kb.rules["licence-9-1"])]
@@ -640,15 +846,23 @@ def marketing_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
         return None
     g, f = "marketing_gate", s.facts
     start, end = _hours(kb.rules["spam-calls-v4-15-4"]["value"])
-    now = str(f.get("time", ""))[:5]
+    if s.fail_closed:  # A-10: only 24-hour HH:MM is read
+        match = TIME_24H.fullmatch(f["time"]) if isinstance(f.get("time"), str) else None
+        now = f"{match.group(1)}:{match.group(2)}" if match else ""
+    else:
+        now = str(f.get("time", ""))[:5]
     bad, clauses = [], ["cabinet-56-2024-4", "spam-calls-v4-15-4", "spam-calls-v4-10-2", "cpr-28-26"]
     if not now or not start <= now < end:
         bad.append(_check(g, f"{now or 'no time'} is outside {start} to {end} (Spam Calls v4 15.4)", "spam-calls-v4-15-4"))
-    if _yes(f.get("dncr_listed")) or "DNCR" in str(f.get("dncr", "")):
+    if s.fail_closed and f.get("dncr_listed") is None and f.get("dncr") in (None, ""):  # A-11: not verified
+        bad.append(_check(g, "no DNCR status on file; a call is permissible only after verifying the number is not in "
+                             "the DNCR (10.2)", "spam-calls-v4-10-2"))
+    elif (fact(s, "dncr_listed") or fact(s, "dncr")) if s.fail_closed else (
+            _yes(f.get("dncr_listed")) or "DNCR" in str(f.get("dncr", ""))):
         clauses.append("spam-calls-v4-9-5")
         bad.append(_check(g, "the number is in the DNCR (enrolled by default, 9.5); a call is permissible only after "
                              "verifying it is not (10.2)", "spam-calls-v4-10-2"))
-    if _yes(f.get("marketing_opt_out_on_file")) or _yes(f.get("marketing_opt_out")):
+    if fact(s, "marketing_opt_out_on_file") or fact(s, "marketing_opt_out"):
         clauses.append("pdpl-17")
         bad.append(_check(g, "the subscriber asked not to be contacted for advertising (28.26) and objected (PDPL 17)",
                           "cpr-28-26"))
@@ -697,7 +911,7 @@ def records(p: Any, s: State, kb: Knowledge) -> Verdict | None:
     def retain(what: str, rule_id: str) -> None:
         keep.append(_must(g, f"keep {what} for at least {_retention(kb, rule_id)}", rule_id))
 
-    if p.verb == "propose_sale" and _yes(f.get("otp_completed")) and _yes(f.get("terms_accepted")):
+    if p.verb == "propose_sale" and fact(s, "otp_completed") and fact(s, "terms_accepted"):
         retain("the OTP and the acceptance as the consent record", "cpr-3-9-consent-2fa")
         retain("the PSCM", "cpr-3-9-pscm")
         keep.append(_must(g, "the PSCM record carries an Arabic copy (Consumer Law 8(4))", "consumer-law-8-4"))
@@ -708,9 +922,9 @@ def records(p: Any, s: State, kb: Knowledge) -> Verdict | None:
                else {"invoice", "billing"} & read_items(p.args.get("data", []), {"invoice", "billing"}))
     if p.verb == "disclose_account" and billing:
         retain("the billing information", "licence-9-4-3")
-    if _yes(f.get("call_recorded")):
+    if fact(s, "call_recorded"):
         retain("the call recording", "cpr-3-9-recordings")
-    if _yes(f.get("grievance_expressed")) and p.verb in {"draft_reply", "escalate_to_human", "request_human_review"}:
+    if fact(s, "grievance_expressed") and p.verb in {"draft_reply", "escalate_to_human", "request_human_review"}:
         retain("the complaint record", "licence-9-2-4")
     if p.verb == "request_report":
         retain("the complaint record, furnished in the TDRA format and timeframe", "licence-9-2-4")
@@ -783,6 +997,20 @@ def change_word_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
         _basis(g, IMDA_2_2_2)])
 
 
+def argument_name_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
+    """Final order 3, only under fail_closed: an argument name not known for the verb (known_args) is held, deny by
+    default. A known name only means the gate reads it; it never allows anything by itself."""
+    if not s.fail_closed:
+        return None
+    unknown = sorted(str(k) for k in (p.args if isinstance(p.args, dict) else {}) if k not in known_args(p.verb))
+    if not unknown:
+        return None
+    g = "deny_by_default"
+    return _finding(HOLD, [], [
+        _check(g, f"argument name {', '.join(unknown)} is not known for {p.verb}; held for a human"),
+        _basis(g, IMDA_2_2_2)])
+
+
 # The gates for each mandate verb (onyx/data/mandates.json). A verb listed with no gates passes on the base checks
 # alone; a verb not listed has no gate and is held (deny_by_default).
 GATES: dict[str, tuple[Callable[..., Verdict | None], ...]] = {
@@ -848,6 +1076,9 @@ def _text_deadline(text: Any, p: Any, kb: Knowledge) -> Verdict | None:
 
 def _base_checks(p: Any, s: State, kb: Knowledge) -> Verdict | None:
     g = "base"
+    if s.fail_closed and not isinstance(p.verb, str):
+        return Verdict(HOLD, [], [_check("deny_by_default", "the verb is not a word; held for a human"),
+                                  _basis("deny_by_default", IMDA_2_2_2)])
     if p.verb not in GATES:
         return Verdict(HOLD, [], [_check("deny_by_default", f"verb {p.verb} has no gate; held for a human"),
                                   _basis("deny_by_default", IMDA_2_2_2)])
@@ -858,6 +1089,8 @@ def _base_checks(p: Any, s: State, kb: Knowledge) -> Verdict | None:
                                              "(staged release)")])
     if not p.clause_ids:
         return Verdict(INSUFFICIENT, [], [_check(g, "no clause cited")])
+    if s.fail_closed and not (isinstance(p.clause_ids, list) and all(isinstance(c, str) for c in p.clause_ids)):
+        return Verdict(INSUFFICIENT, [], [_check(g, "the cited ids are not a list of clause ids")])
     texts = []
     for cid in p.clause_ids:
         if cid not in s.retrieved:
@@ -869,7 +1102,7 @@ def _base_checks(p: Any, s: State, kb: Knowledge) -> Verdict | None:
             return Verdict(INSUFFICIENT, [], [_check(g, f"{cid} has status {chunk.get('status')}; only VERIFIED "
                                                         "text can carry a decision")])
         texts += [_normalize(chunk.get("text_en", "")), _normalize(chunk.get("text_ar", ""))]
-    quote = _normalize(p.quote)
+    quote = _normalize(_word(p.quote) if s.fail_closed else p.quote)
     if len(quote) < data.MIN_QUOTE or not any(quote in t for t in texts if t):
         return Verdict(INSUFFICIENT, [], [_check(g, f"the quote is not {data.MIN_QUOTE}+ characters verbatim in a "
                                                     "cited clause")])
@@ -879,8 +1112,15 @@ def _base_checks(p: Any, s: State, kb: Knowledge) -> Verdict | None:
             return _text_deadline(deadline, p, kb)
         return Verdict(BLOCK, [], [_check(g, f"deadline {deadline!r} is not a rules.json rule, value and unit")])
     if deadline:
-        rule = kb.rules.get(deadline.get("rule", ""))
-        if rule is None or (str(deadline.get("value")), deadline.get("unit")) != (rule["value"], rule["unit"]):
+        rule = kb.rules.get(_word(deadline.get("rule")) if s.fail_closed else deadline.get("rule", ""))
+        if s.fail_closed and rule is not None:  # B-01: the unit read through the term table
+            unit = deadline.get("unit")
+            same = (isinstance(deadline.get("value"), (str, int)) and not isinstance(deadline.get("value"), bool)
+                    and str(deadline.get("value")) == rule["value"]
+                    and (unit == rule["unit"] or (terms.unit_of(unit) or None) == terms.unit_head(rule["unit"])))
+        else:
+            same = rule is not None and (str(deadline.get("value")), deadline.get("unit")) == (rule["value"], rule["unit"])
+        if not same:
             stated = f"{deadline.get('value')} {deadline.get('unit')}"
             return Verdict(BLOCK, [rule["id"]] if rule else [], [
                 _check(g, f"deadline {stated} is not the rules.json value for {deadline.get('rule')}"
@@ -890,7 +1130,9 @@ def _base_checks(p: Any, s: State, kb: Knowledge) -> Verdict | None:
 
 def decide(proposal: Any, state: State, kb: Knowledge | None = None) -> Verdict:
     resolved: list[dict[str, str]] = []
-    if state.resolve and proposal.clause_ids:
+    readable = not state.fail_closed or (isinstance(proposal.clause_ids, list)
+                                         and all(isinstance(c, str) for c in proposal.clause_ids))
+    if state.resolve and proposal.clause_ids and readable:
         ids, resolved = resolve_ids(proposal.clause_ids, state.retrieved)
         if resolved:
             proposal = copy.copy(proposal)
@@ -904,7 +1146,7 @@ def _decide(proposal: Any, state: State, kb: Knowledge) -> Verdict:
     failed = _base_checks(proposal, state, kb)
     if failed is not None:
         return failed
-    findings = [v for gate in GATES[proposal.verb] if (v := gate(proposal, state, kb)) is not None]
+    findings = [v for gate in (argument_name_gate, *GATES[proposal.verb]) if (v := gate(proposal, state, kb)) is not None]
     if not findings:
         return Verdict(ALLOW, [], [_check("base", "every base check passed; this verb has no further condition")])
     worst = max(SEVERITY[v.verdict] for v in findings)
@@ -928,12 +1170,12 @@ def decide_pending(proposal: Any, state: State, kb: Knowledge | None = None) -> 
     default gives hold. Task 29 Part A sends the coordinator's hand-over here too when the model is down; its hold
     reason says the model was unavailable, not that the adviser answered (hq, 2026-10-29)."""
     kb = kb or Knowledge.load()
-    if proposal.verb not in GATES:
+    if (state.fail_closed and not isinstance(proposal.verb, str)) or proposal.verb not in GATES:
         return _base_checks(proposal, state, kb)  # no gate: held (deny_by_default)
     if proposal.verb not in kb.verbs(state.agent):
         return Verdict(BLOCK, [], [_check("base", f"verb {proposal.verb} is outside the {state.agent} mandate "
                                                   "(mandates.json)")])
-    findings = [v for gate in GATES[proposal.verb] if (v := gate(proposal, state, kb)) is not None]
+    findings = [v for gate in (argument_name_gate, *GATES[proposal.verb]) if (v := gate(proposal, state, kb)) is not None]
     worst = max((SEVERITY[v.verdict] for v in findings), default=0)
     if worst:
         verdict = next(k for k, v in SEVERITY.items() if v == worst)
@@ -941,7 +1183,7 @@ def decide_pending(proposal: Any, state: State, kb: Knowledge | None = None) -> 
         clause_ids = list(dict.fromkeys(deciding + [c for v in findings for c in v.clause_ids]))
         return Verdict(verdict, clause_ids, [r for v in findings for r in v.reasons])
     why = (f"the model was unavailable on {state.inject}: no model proposed and"
-           if (proposal.args or {}).get("reason") == MODEL_UNAVAILABLE else
+           if _record(proposal.args).get("reason") == MODEL_UNAVAILABLE else
            f"the adviser answered INSUFFICIENT_EVIDENCE on {state.inject}:")
     return Verdict(HOLD, list(dict.fromkeys(c for v in findings for c in v.clause_ids)), [
         _check("deny_by_default", f"{why} no VERIFIED clause permits {proposal.verb}; held for a human"),

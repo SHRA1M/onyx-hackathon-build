@@ -1056,3 +1056,10 @@ Moved from background (superseded):
 - Open: Final order 2 PR into `final` open (merged as PR #4).
 - Next action: hq rules on order 2 findings and writes the fix order (written: final order 3).
 - Open (moved for size): hq keeps one "done means" check on Task 45. Manifest 108 rows (100 VERIFIED, 5 REFERENCED, 3 UNVERIFIED), 86 instruments, 36 UAE instruments, 38 foreign; 161 chunks in 21 documents; register 15 gaps, 2 candidates. Sources and extracts under `kb/sources/` are gitignored, this PC only.
+
+## 2026-11-19: final order 3 built, checks not finished
+
+hq answered both stops (known argument names = recorded proposals + prompt hints + gate reads; Fable stop-2 ruling: empty opt_out_route list stands, A-12 bridge on the adviser's listed value, Rule 3 lists from runs/c5 and runs/scripted only). Built the `fail_closed` gate version: PERMITS/BARS readers, `_word`/`_number`/`_record`, `argument_name_gate`, A-03 and A-08 to A-13, B-01, allow-lists (`onyx/data/gate_lists.json`, `scripts/gate_lists.py`), coordinator `gate_error` + hold. The sharing list came out empty (S5-5 disclosures name no resolvable recipient); kept empty by analogy with the opt_out_route ruling, open for hq. Order 2 table contexts moved to scenario fact forms; `gate_checks.json` line numbers remapped by diff; 4 new stopping points with rows (43). Results: six-case 439 run; proof + order 3 tests 506 passed, 18 xfailed (8 of them the old `_yes` test, since moved to `gate.fact`); random 9600/0/0; 112 replay 0 key stops allowed, S4-3 x4 now blocked. Session wrapped at 300k context with stops (5 of 43), suite, reproduce and diff not run.
+
+Moved from background (superseded):
+- Open: final order 3 stopped twice before code, waiting on hq (both answered).

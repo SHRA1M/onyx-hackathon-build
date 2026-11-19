@@ -40,6 +40,8 @@ TERMS: dict[str, dict[str, Any]] = {
     # Cabinet 56/2024 Art 4 and Spam Calls v4: an outbound marketing call, read by marketing_gate from args.channel.
     # The Arabic runs wrote the channel in English (outbound_marketing_call); no Arabic form is on file.
     "outbound": {"en": ("outbound",), "ar": {}},
+    # CPR 24.7, interconnection data, read by sharing_gate (fail_closed): any form blocks
+    "interconnection": {"en": ("interconnection",), "ar": {"الربط": f"{CPR}:24.7"}},
 }
 
 # Deadline units, keyed by the head of a rules.json unit (before its first comma). Arabic forms from the clause text.
@@ -128,3 +130,19 @@ def stated_deadlines(text: Any) -> set[tuple[str, str]]:
 
 def unit_head(unit: str) -> str:
     return unit.split(",")[0].strip()
+
+
+def exact(values: Any, canonical: Iterable[str]) -> set[str]:
+    """(fail_closed) The canonical terms an item equals whole, after normalising: one of its listed forms or the
+    canonical token. A sentence, a negation or an object around the term is not a match."""
+    written = set(texts(values))
+    return {term for term in canonical
+            if any(normalise(f) in written for f in [term, *_forms(TERMS[term])])}
+
+
+def unit_of(text: Any) -> str:
+    """(fail_closed) The rules.json unit head a unit text names whole, by a listed form; '' when none."""
+    if not isinstance(text, str):
+        return ""
+    t = normalise(text)
+    return next((unit for unit, entry in UNITS.items() if any(normalise(f) == t for f in [unit, *_forms(entry)])), "")

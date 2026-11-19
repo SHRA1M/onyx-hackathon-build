@@ -25,7 +25,8 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 GATE = REPO / "onyx" / "gate.py"
 STOPS = {"HOLD", "BLOCK", "INSUFFICIENT"}
-GATE_TESTS = ["tests/test_gate.py", "tests/test_gate_terms.py", "tests/test_gate_proof.py"]
+GATE_TESTS = ["tests/test_gate.py", "tests/test_gate_terms.py", "tests/test_gate_proof.py",
+              "tests/test_gate_fail_closed.py"]
 
 PLUGIN = '''import importlib.util, os, sys
 import onyx

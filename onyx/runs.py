@@ -135,27 +135,30 @@ class RecordedRetriever:
         return [kb.get_chunk(*chunk.split(":", 1)) for chunk in self.by_text.get(query, [])]
 
 
-REPLAY_SET_KEYS = {"answer_keys", "lang", "mode", "clause_resolution", "recipient_resolution", "bilingual_terms"}  # start() writes these
+REPLAY_SET_KEYS = {"answer_keys", "lang", "mode", "clause_resolution", "recipient_resolution", "bilingual_terms",
+                   "fail_closed"}  # start() writes these
 
 
 def replay(path: str | Path, recipient_resolution: bool | None = None,
-           bilingual_terms: bool | None = None) -> tuple[list[tuple[Any, ...]], list[tuple[Any, ...]]]:
+           bilingual_terms: bool | None = None,
+           fail_closed: bool | None = None) -> tuple[list[tuple[Any, ...]], list[tuple[Any, ...]]]:
     """(recorded, replayed) decisions of a run log. A broken chain is never replayed. recipient_resolution: None reads
     the log's own start config (the only reading `onyx replay` uses); True forces the fixed gate on an old log, to
     print what it would decide (Task 52b report-back), never to write a run. bilingual_terms: the same, for the term
-    table of final order 1."""
-    recorded, replayed_log = _replayed(path, recipient_resolution, bilingual_terms)
+    table of final order 1. fail_closed: the same, for final order 3."""
+    recorded, replayed_log = _replayed(path, recipient_resolution, bilingual_terms, fail_closed)
     return recorded, decisions_of(replayed_log)
 
 
 def replayed_events(path: str | Path, recipient_resolution: bool | None = None,
-                    bilingual_terms: bool | None = None) -> list[dict[str, Any]]:
+                    bilingual_terms: bool | None = None, fail_closed: bool | None = None) -> list[dict[str, Any]]:
     """The events of a log's replay, under its own gate version unless a flag is forced (final order 1)."""
-    return _replayed(path, recipient_resolution, bilingual_terms)[1]
+    return _replayed(path, recipient_resolution, bilingual_terms, fail_closed)[1]
 
 
 def _replayed(path: str | Path, recipient_resolution: bool | None,
-              bilingual_terms: bool | None) -> tuple[list[tuple[Any, ...]], list[dict[str, Any]]]:
+              bilingual_terms: bool | None,
+              fail_closed: bool | None = None) -> tuple[list[tuple[Any, ...]], list[dict[str, Any]]]:
     from onyx import coordinator
 
     if not audit.verify(path):
@@ -177,13 +180,16 @@ def _replayed(path: str | Path, recipient_resolution: bool | None,
     recipients = bool(config.get("recipient_resolution")) if recipient_resolution is None else recipient_resolution
     # a log recorded before the term table (final order 1) decided on exact English terms; its replay does too
     bilingual = bool(config.get("bilingual_terms")) if bilingual_terms is None else bilingual_terms
+    # a log recorded before the fail-closed gate (final order 3) decided on the old readers; its replay does too
+    closed = bool(config.get("fail_closed")) if fail_closed is None else fail_closed
     with tempfile.TemporaryDirectory() as tmp:
         run = coordinator.Coordinator(scenario, model_mod.RecordedModel(path), RecordedRetriever(events),
                                       log_path=Path(tmp) / "replay.jsonl", gaps_dir=Path(tmp) / "gaps",
                                       lang=lang, governed=config.get("mode") != "ungoverned",
                                       mandate_clauses=mandate, notes_gaps=notes_gaps,
                                       recorded_mandates=recorded_mandates, resolve_ids=resolve,
-                                      recipient_resolution=recipients, bilingual_terms=bilingual)
+                                      recipient_resolution=recipients, bilingual_terms=bilingual,
+                                      fail_closed=closed)
         run.start(**{k: v for k, v in config.items() if k not in REPLAY_SET_KEYS})
         run.run()
         for e in events:
