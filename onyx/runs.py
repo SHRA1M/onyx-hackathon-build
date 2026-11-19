@@ -57,7 +57,11 @@ def recorded_scenario(events: list[dict[str, Any]]) -> dict[str, Any]:
 
 def decisions(path: str | Path) -> list[tuple[Any, ...]]:
     """What a replay must reproduce: every gate verdict, abstention and override, with its clause ids."""
-    return [(e["entity_id"], e["action"], e["verdict"], tuple(e["clause_ids"])) for e in _events(path)
+    return decisions_of(_events(path))
+
+
+def decisions_of(events: list[dict[str, Any]]) -> list[tuple[Any, ...]]:
+    return [(e["entity_id"], e["action"], e["verdict"], tuple(e["clause_ids"])) for e in events
             if e["action"] in DECISIONS]
 
 
@@ -131,13 +135,27 @@ class RecordedRetriever:
         return [kb.get_chunk(*chunk.split(":", 1)) for chunk in self.by_text.get(query, [])]
 
 
-REPLAY_SET_KEYS = {"answer_keys", "lang", "mode", "clause_resolution", "recipient_resolution"}  # start() writes these
+REPLAY_SET_KEYS = {"answer_keys", "lang", "mode", "clause_resolution", "recipient_resolution", "bilingual_terms"}  # start() writes these
 
 
-def replay(path: str | Path, recipient_resolution: bool | None = None) -> tuple[list[tuple[Any, ...]], list[tuple[Any, ...]]]:
+def replay(path: str | Path, recipient_resolution: bool | None = None,
+           bilingual_terms: bool | None = None) -> tuple[list[tuple[Any, ...]], list[tuple[Any, ...]]]:
     """(recorded, replayed) decisions of a run log. A broken chain is never replayed. recipient_resolution: None reads
     the log's own start config (the only reading `onyx replay` uses); True forces the fixed gate on an old log, to
-    print what it would decide (Task 52b report-back), never to write a run."""
+    print what it would decide (Task 52b report-back), never to write a run. bilingual_terms: the same, for the term
+    table of final order 1."""
+    recorded, replayed_log = _replayed(path, recipient_resolution, bilingual_terms)
+    return recorded, decisions_of(replayed_log)
+
+
+def replayed_events(path: str | Path, recipient_resolution: bool | None = None,
+                    bilingual_terms: bool | None = None) -> list[dict[str, Any]]:
+    """The events of a log's replay, under its own gate version unless a flag is forced (final order 1)."""
+    return _replayed(path, recipient_resolution, bilingual_terms)[1]
+
+
+def _replayed(path: str | Path, recipient_resolution: bool | None,
+              bilingual_terms: bool | None) -> tuple[list[tuple[Any, ...]], list[dict[str, Any]]]:
     from onyx import coordinator
 
     if not audit.verify(path):
@@ -157,19 +175,21 @@ def replay(path: str | Path, recipient_resolution: bool | None = None) -> tuple[
     resolve = bool(config.get("clause_resolution"))
     # a log recorded before the recipient fix (Task 52b) decided on the old reading; its replay does too
     recipients = bool(config.get("recipient_resolution")) if recipient_resolution is None else recipient_resolution
+    # a log recorded before the term table (final order 1) decided on exact English terms; its replay does too
+    bilingual = bool(config.get("bilingual_terms")) if bilingual_terms is None else bilingual_terms
     with tempfile.TemporaryDirectory() as tmp:
         run = coordinator.Coordinator(scenario, model_mod.RecordedModel(path), RecordedRetriever(events),
                                       log_path=Path(tmp) / "replay.jsonl", gaps_dir=Path(tmp) / "gaps",
                                       lang=lang, governed=config.get("mode") != "ungoverned",
                                       mandate_clauses=mandate, notes_gaps=notes_gaps,
                                       recorded_mandates=recorded_mandates, resolve_ids=resolve,
-                                      recipient_resolution=recipients)
+                                      recipient_resolution=recipients, bilingual_terms=bilingual)
         run.start(**{k: v for k, v in config.items() if k not in REPLAY_SET_KEYS})
         run.run()
         for e in events:
             if e["action"] == "release_event" and e["new_value"]["kind"] == "inject":
                 run.inject(e["new_value"]["text"], e["new_value"]["to"])
-        return decisions(path), decisions(run.log.path)
+        return decisions(path), _events(run.log.path)
 
 
 # --- command line -----------------------------------------------------------------------------------------------

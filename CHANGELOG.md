@@ -2,6 +2,10 @@
 
 One entry per fix: date, what broke, what changed.
 
+## 2026-11-19
+
+- Final order 1, gate faults: five checks matched exact English terms or one field shape, so Arabic words, sentences, a text deadline and an outbound channel were missed (S3-5, S4-2, S4-3, S5-5, S5-6). Now a bilingual term table (`onyx/terms.py`) reads them behind the new gate version `bilingual_terms`; the scored runs were recorded before it and replay unchanged under the old version.
+
 ## 2026-11-09
 
 - Merged PRs #27 and #28; `docs/report.docx` rebuilt from source after the second merge, `docs/report.pdf` exported (5 main pages, 17 total).

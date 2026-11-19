@@ -113,7 +113,8 @@ def replay_events(path: str | Path, rule: dict[str, Any] | None = None) -> list[
                                       lang=config.get("lang", "en"), governed=config.get("mode") != "ungoverned",
                                       mandate_clauses=mandate, notes_gaps=notes_gaps,
                                       recorded_mandates=recorded_mandates, resolve_ids=resolve,
-                                      recipient_resolution=bool(config.get("recipient_resolution")))
+                                      recipient_resolution=bool(config.get("recipient_resolution")),
+                                      bilingual_terms=bool(config.get("bilingual_terms")))
         if rule is not None and run.governed:  # an ungoverned run has no gate to wrap
             run.decide, run.decide_pending = decide_under(rule), decide_pending_under(rule, events)
         run.start(**{k: v for k, v in config.items() if k not in runs.REPLAY_SET_KEYS})
