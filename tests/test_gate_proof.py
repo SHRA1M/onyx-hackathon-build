@@ -52,7 +52,8 @@ def test_every_stopping_point_is_named_by_a_row():
     named = {row["stops_at"] for row in TABLE["rows"]}
     unnamed = [(p["line"], p["function"]) for p in stops if p["line"] not in named]
     assert unnamed == []
-    assert len(stops) == 43  # 39 (order 2) + 4 (final order 3: renewal item, argument name, verb word, cited list)
+    assert len(stops) == 44  # 39 (order 2) + 4 (final order 3: renewal item, argument name, verb word, cited list)
+    # + 1 (final order 4, F-2: a renewal of an item not among the services on file)
 
 
 def test_rows_name_real_gate_functions_and_lines():

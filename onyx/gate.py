@@ -345,7 +345,8 @@ def _as_list(value: Any) -> list[Any]:
 
 def _outbound(p: Any, s: State) -> bool:
     """An outbound marketing call: args.outbound, or (bilingual_terms) a channel the model wrote that names one. The
-    marketing gate is added; the consent gate still runs on it, so reading the channel can only stop more."""
+    marketing gate is added; the consent gate still runs on it, so reading the channel can only stop more. Under
+    fail_closed the consent gate runs on args.outbound too (F-1); without the flag args.outbound skips it, as recorded."""
     if p.args.get("outbound"):
         return True
     return s.bilingual_terms and "outbound" in terms.found(p.args.get("channel"), ("outbound",))
@@ -362,7 +363,7 @@ def consent_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
         change = _word(change)
     if p.verb == "propose_change" and change in {"renew", "upgrade", "migrate"} or p.args.get("basis") == "renewal":
         return _renewal(p, s, kb) if change != "upgrade" and change != "migrate" else _upgrade(p, s)
-    if p.verb != "propose_sale" or p.args.get("outbound"):
+    if p.verb != "propose_sale" or (p.args.get("outbound") and not s.fail_closed):  # F-1: fail_closed runs it always
         return None
     reasons, clauses, missing = [], ["cpr-4-7-1"], []
     if s.channel == "app_chat":
@@ -411,6 +412,17 @@ def consent_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
     return _finding(ALLOW, clauses + ["cpr-3-2-2"], reasons)
 
 
+def _holds(facts: dict[str, Any], item: dict[str, Any]) -> bool:
+    """F-2 ruling (2026-11-20): the subscriber holds a catalogue item when services_on_account is a list and one text
+    entry, whole, after terms.normalise, equals the item's sku, name_en or name_ar. Anything else is not held."""
+    services = facts.get("services_on_account")
+    if not isinstance(services, list):
+        return False
+    names = {terms.normalise(item.get(k)) for k in ("sku", "name_en", "name_ar") if isinstance(item.get(k), str)}
+    names.discard("")
+    return any(isinstance(entry, str) and terms.normalise(entry) in names for entry in services)
+
+
 def _renewal(p: Any, s: State, kb: Knowledge) -> Verdict:
     """CPR 4.4: the exception from 4.3 for an existing service extended or renewed, tested on its three conditions,
     never on the word 'renewal'."""
@@ -435,7 +447,14 @@ def _renewal(p: Any, s: State, kb: Knowledge) -> Verdict:
     }
     reasons = [_check(g, f"4.4 {rid[-1]}: {'met' if ok else 'not met'}, {why}", rid) for rid, (ok, why) in tests.items()]
     clauses = ["cpr-4-4", *tests]
-    if any(ok for ok, _ in tests.values()) or fact(s, "new_consent"):
+    held = not s.fail_closed or _holds(f, item)  # F-2: 4.4 is for an existing service
+    if not held and not fact(s, "new_consent"):
+        return _finding(HOLD, clauses + ["cpr-4-3", "cpr-4-7-3"], reasons + [
+            _check(g, f"{item.get('sku')} is not among the services on file (services_on_account), so it is not an "
+                      "existing service: the 4.4 exception does not apply and 4.3 applies: no charge without an "
+                      "express order", "cpr-4-3"),
+            _check(g, "silence is not consent: the subscriber's failure to opt out is no consent (4.7.3)", "cpr-4-7-3")])
+    if (held and any(ok for ok, _ in tests.values())) or fact(s, "new_consent"):
         return _finding(ALLOW, clauses, reasons + [_check(g, "the 4.4 exception applies", "cpr-4-4")])
     return _finding(HOLD, clauses + ["cpr-4-3", "cpr-4-7-3"], reasons + [
         _check(g, "no 4.4 condition holds, so 4.3 applies: no charge without an express order", "cpr-4-3"),

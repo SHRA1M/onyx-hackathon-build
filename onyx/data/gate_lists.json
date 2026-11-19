@@ -830,14 +830,7 @@
   }
  ],
  "sharing_data": [],
- "disconnection_basis": [
-  {
-   "item": "اليوم الثامن بعد الإنذار المرسل في 2026-10-16 (بيانات تجريبية) دون العثور على أي دفعة مطابقة",
-   "sources": [
-    "runs/c5/S4/ar/run2.jsonl S4-3"
-   ]
-  }
- ],
+ "disconnection_basis": [],
  "opt_out_route": [],
  "candidates_superseded_only": {
   "payload": [
