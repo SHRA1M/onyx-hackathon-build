@@ -1055,3 +1055,4 @@ Took hq's final order 3 (gate fails closed). Fit check stopped: no tool definiti
 Moved from background (superseded):
 - Open: Final order 2 PR into `final` open (merged as PR #4).
 - Next action: hq rules on order 2 findings and writes the fix order (written: final order 3).
+- Open (moved for size): hq keeps one "done means" check on Task 45. Manifest 108 rows (100 VERIFIED, 5 REFERENCED, 3 UNVERIFIED), 86 instruments, 36 UAE instruments, 38 foreign; 161 chunks in 21 documents; register 15 gaps, 2 candidates. Sources and extracts under `kb/sources/` are gitignored, this PC only.
