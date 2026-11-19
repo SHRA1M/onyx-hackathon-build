@@ -1047,3 +1047,11 @@ Moved from background (superseded):
 - Open: Task 54 trap, `gate.py` 442 and 478 stop on a match so an unmatched word is allowed; now findings A-05 and A-06 of final order 2.
 - Open (submitted 2026-11-09, so history): The three ITU call names go to the README reviewer block on submission day (Task 23 F2). Submission by email to aiforgoodlab@itu.int.
 - Open (now covered by final order 2's table): price_change, cancellation and child gates have no scenario step (synthetic tests only).
+
+## 2026-11-19: final order 3, stopped before code
+
+Took hq's final order 3 (gate fails closed). Fit check stopped: no tool definitions name per-verb arguments (`Proposal.args` is a free dict); interim `docs/report-back/2026-11-19-final-order-3-fit-check-stop.md`. hq ruled: known names = recorded proposals + prompt hints + gate reads; unknown gives hold. Pulled `final` (9bd15bf), made `final-gate-fail-closed`. Survey of 258 run logs and the scenario files hit two stop lines: `opt_out_route` in no recorded proposal (empty Rule 3 list), and no `trust_level` in any scenario (A-12 would hold 8 key-allowed run-steps). Interim `docs/report-back/2026-11-19-final-order-3-stop-2.md`. No code changed. Iyas: wrap, proceed next session.
+
+Moved from background (superseded):
+- Open: Final order 2 PR into `final` open (merged as PR #4).
+- Next action: hq rules on order 2 findings and writes the fix order (written: final order 3).

@@ -83,7 +83,7 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Open
 
-- Final order 2 (gate proof): branch `final-gate-proof`, PR into `final`, open. `tests/gate_checks.json` (60 rows), `tests/test_gate_proof.py`, `scripts/gate_stops.py`; gate unchanged. 21 findings (A-01..A-13, B-01, C-01..C-06) as xfail(strict) tests; 38 of 39 stopping points caught (line 621 shadowed by 766). Report-back `docs/report-back/2026-11-20-final-order-2-gate-proof.md` uncommitted (hq collects it). Order 1 PR #3 merged into `final`.
+- Final order 3 (gate fails closed): branch `final-gate-fail-closed` made from `final` (9bd15bf, order 2 merged as PR #4), no commits on it yet. Stopped twice before any code, waiting on hq: (1) `opt_out_route` is in no recorded proposal, so its Rule 3 list would be empty; (2) no scenario holds `trust_level`, so A-12 would hold S1-2 and S2-2 in 4 runs each (8, over the limit of 5). Questions in `docs/report-back/2026-11-19-final-order-3-stop-2.md` (uncommitted). hq already ruled: known argument names per verb = names in any recorded proposal + prompt hints + names the gate reads; unknown name gives hold; a known name never allows by itself.
 - 2026-11-09: repo is public at `SHRA1M/onyx-hackathon-build` (`main` and 8 tags), Pages on from `main` `/docs`, built; site and README checked signed out (report-back kept in hq: `D:\Projects\hq\uni\ai-for-good-hackathon\private-report-backs-2026-11-09\`). Internal notes cleaned before publishing. Two local backups from 2026-11-09 under `D:\Projects\_backups\`.
 - README CI badge: first run not checked.
 - Task 52: its Arabic check is still owed: Claude Cowork read not run, Iyas's eye-check of steps 3, 4 and 6 not done (`docs/report-back/2026-11-06-task-52-arabic-check.html`).
@@ -92,4 +92,4 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Next action
 
-hq (Fable) rules on the final order 2 findings and writes one fix order. Then the fix runs on a new `final-<x>` branch from `final`, and the xfails turn on.
+Take hq's answers to the two questions in `docs/report-back/2026-11-19-final-order-3-stop-2.md`, then build final order 3 on `final-gate-fail-closed`.
