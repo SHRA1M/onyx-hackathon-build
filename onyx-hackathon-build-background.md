@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-11-20 (wrap, Opus: final order 4 built, PR #6 into `final` open).
+Updated 2026-11-20 (wrap, Opus: final order 4 done, PR #6 merged into `final`).
 
 ## What this is
 
@@ -83,7 +83,7 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Open
 
-- Final order 4 (gate labels, F-1 to F-3): done, PR #6 open into `final` (branch `final-gate-labels`, cea5078), not merged. All ten done-means met: stops 44/44, 112 run-steps unchanged, suite 1765 passed 10 xfailed, reproduce passes. Report-back `docs/report-back/2026-11-20-final-order-4-gate-labels.md` (uncommitted, for hq). Carried to the live-app order: S4-3 blocks until `services` is required; basis, sharing and opt-out lists empty until the tool definition names values; A-12 bridge until `trust_level`; A-02 xfails.
+- Final order 4 (gate labels, F-1 to F-3): done, PR #6 merged into `final` 2026-11-19 23:50 UTC (1509ec5). All ten done-means met: stops 44/44, 112 run-steps unchanged, suite 1765 passed 10 xfailed, reproduce passes. Report-back `docs/report-back/2026-11-20-final-order-4-gate-labels.md` (uncommitted, for hq). Carried to the live-app order: S4-3 blocks until `services` is required; basis, sharing and opt-out lists empty until the tool definition names values; A-12 bridge until `trust_level`; A-02 xfails.
 - 2026-11-09: repo is public at `SHRA1M/onyx-hackathon-build` (`main` and 8 tags), Pages on from `main` `/docs`, built; site and README checked signed out (report-back kept in hq: `D:\Projects\hq\uni\ai-for-good-hackathon\private-report-backs-2026-11-09\`). Internal notes cleaned before publishing. Two local backups from 2026-11-09 under `D:\Projects\_backups\`.
 - README CI badge: first run not checked.
 - Task 52: its Arabic check is still owed: Claude Cowork read not run, Iyas's eye-check of steps 3, 4 and 6 not done (`docs/report-back/2026-11-06-task-52-arabic-check.html`).
@@ -91,4 +91,4 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Next action
 
-Take the order 4 report-back to hq; hq merges PR #6 into `final` (or says to). Then wait for the live-app order.
+Take the order 4 report-back to hq. Then wait for the live-app order.

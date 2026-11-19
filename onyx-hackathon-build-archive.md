@@ -1072,7 +1072,7 @@ Moved from background (superseded):
 - Open: final order 3 built, committed, no PR yet; stops, suite, reproduce and diff not run.
 - Next action: finish final order 3 checks and open the PR.
 
-## 2026-11-20: final order 4 built (gate labels), PR #6 open
+## 2026-11-20: final order 4 built (gate labels), merged (PR #6, 1509ec5)
 
 Fit check stopped first: the order said to read "holds the item" through the permits reader, which reads one yes/no value, and `services_on_account` is a list of names (`docs/report-back/2026-11-20-final-order-4-fit-check-stop.md`). Fable's F-2 ruling replaced that sentence with a new reader `_holds`. Step 1 proved all three findings on `final` (F-1 allowed, F-2 allowed, F-3 listed). Built the three fixes under `fail_closed`. The rebuilt lists dropped the one disconnection basis (its S4-3 proposal was recorded as blocked), so the build stopped again; hq accepted basis 0. Knock-ons: `tests/gate_checks.json` lines remapped, new row `consent-renewal-held`, renew context given `services_on_account`, `disconnection-basis:met_ar` does-not-apply with the old sentence kept as `delisted_ar`; stop count 43 to 44. Checks: proof suites 525 passed 10 xfailed (same ids), random 9600/0/0, stops 44/44, 112 run-steps 0 differ, lists check passes, old flags and reproduce pass, suite 1765 passed 5 skipped 10 xfailed. Commit cea5078, PR #6 into `final`.
 
