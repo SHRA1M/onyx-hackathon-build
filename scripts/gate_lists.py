@@ -5,7 +5,8 @@
   and the names the gate itself reads are added in onyx/gate.py (PROMPT_ARGS, GATE_ARGS), not here. A known name only
   means the gate reads it; it never allows anything by itself (hq, 2026-11-19).
 - payload, sharing_data, disconnection_basis: Rule 3 lists. Items from proposals in runs/c5 (the scored runs) and the
-  scripted logs (runs/scripted), at steps the key allows (stop-2 ruling, 2026-11-19). Each item keeps its sources
+  scripted logs (runs/scripted), at steps the key allows (stop-2 ruling, 2026-11-19), from proposals the recorded
+  gate allowed (final order 4, F-3). Each item keeps its sources
   (log, step). Items seen only in runs/_superseded are kept apart as candidates, not added.
 - opt_out_route: empty by ruling (no recorded proposal carries it); filled by the live-app tool definition.
 
@@ -81,6 +82,8 @@ def build() -> dict:
                 known.setdefault(verb, set()).update(k for k in args if isinstance(k, str))
             m = STEP.match(str(e.get("entity_id", "")))
             if not m or int(m.group(2)) not in allowed.get(m.group(1), set()):
+                continue
+            if e.get("verdict") != "allow":  # F-3 (final order 4): only a proposal the recorded gate allowed
                 continue
             if root in LIST_ROOTS:
                 target = lists

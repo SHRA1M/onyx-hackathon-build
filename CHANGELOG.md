@@ -2,6 +2,10 @@
 
 One entry per fix: date, what broke, what changed.
 
+## 2026-11-20
+
+- Final order 4, two labels and the list builder (findings F-1 to F-3 of hq's order 3 code read, each proved by a test on `final` first, `tests/test_gate_labels.py`). F-1: a sale with `outbound: true` skipped the consent gate, so an outbound sale with no OTP was allowed. F-2: `basis: "renewal"` on a recurring item allowed a sale of an item the subscriber never had, with no OTP. F-3: `scripts/gate_lists.py` listed items from proposals the recorded gate had blocked. Now, under `fail_closed` (logs without it replay as recorded): the consent checks run on every `propose_sale`; the 4.4 exception applies only when `services_on_account` holds the item (new `_holds`, F-2 ruling 2026-11-20); the builder lists only items whose recorded verdict was allow. `onyx/data/gate_lists.json` rebuilt: disconnection basis 1 to 0 (hq, 2026-11-20). `tests/gate_checks.json`: lines remapped, one new row (44 stopping points), renewal context given `services_on_account`, the delisted Arabic basis kept as a stop case. `docs/intent.json`: the new gate hash.
+
 ## 2026-11-19
 
 - Final order 3 follow-up: three committed copies of a `complaint_gate` line still showed the old `_yes(f.get("grievance_expressed"))`, so test_annex, test_report and reproduce failed. `docs/annex.md` line 169 now quotes the new line, `docs/intent.json` carries the new gate hash, `docs/report.docx` rebuilt (hq ruling, questions 2 and 3).
