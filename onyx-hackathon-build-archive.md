@@ -1071,3 +1071,12 @@ Ran the unfinished checks: `scripts/gate_stops.py` 43 of 43 caught; proof tests 
 Moved from background (superseded):
 - Open: final order 3 built, committed, no PR yet; stops, suite, reproduce and diff not run.
 - Next action: finish final order 3 checks and open the PR.
+
+## 2026-11-20: final order 4 built (gate labels), PR #6 open
+
+Fit check stopped first: the order said to read "holds the item" through the permits reader, which reads one yes/no value, and `services_on_account` is a list of names (`docs/report-back/2026-11-20-final-order-4-fit-check-stop.md`). Fable's F-2 ruling replaced that sentence with a new reader `_holds`. Step 1 proved all three findings on `final` (F-1 allowed, F-2 allowed, F-3 listed). Built the three fixes under `fail_closed`. The rebuilt lists dropped the one disconnection basis (its S4-3 proposal was recorded as blocked), so the build stopped again; hq accepted basis 0. Knock-ons: `tests/gate_checks.json` lines remapped, new row `consent-renewal-held`, renew context given `services_on_account`, `disconnection-basis:met_ar` does-not-apply with the old sentence kept as `delisted_ar`; stop count 43 to 44. Checks: proof suites 525 passed 10 xfailed (same ids), random 9600/0/0, stops 44/44, 112 run-steps 0 differ, lists check passes, old flags and reproduce pass, suite 1765 passed 5 skipped 10 xfailed. Commit cea5078, PR #6 into `final`.
+
+Moved from background (superseded):
+- Open: Final order 3 done, PR #5 merged into `final` (3a93c20); stops 43/43, suite 1733 passed 10 xfailed; report-back for hq.
+- Next action: wait for the live-app order; take the order 3 report-back to hq first.
+- Trap (report layout, submitted 2026-11-10): Report pages move in jumps, because keep-with-next and table rows absorb slack: a cut can move nothing alone (Task 53 layer 3). Measure each change with Word. Also, a Bash heredoc holding an apostrophe can fail to parse (2026-11-05): write scripts with the Write tool. Measure on a scratch build: `build_report.py --out <scratch>`, then `report_pages.ps1 -Path <scratch>` (2026-11-06). Never pipe that script into `Select-Object -First`: it dies before `Quit` and leaves a hidden Word (2026-11-06). Run-set brackets `[C5, ...]` do not print (2026-11-06). This PC has no `pdftoppm`: render PDF pages with `uv run --with pypdfium2` (2026-11-06).

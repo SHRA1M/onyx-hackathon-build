@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-11-19 (wrap, Opus: final order 2 built, gate proof; PR into `final` open).
+Updated 2026-11-20 (wrap, Opus: final order 4 built, PR #6 into `final` open).
 
 ## What this is
 
@@ -39,6 +39,7 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 ## Decisions settled
 
 - 2026-11-19 (final order 1, hq rulings): gate changes ship as a new gate version, a run_start flag (`bilingual_terms`, like `recipient_resolution`); a log without the flag replays on the old gate, so every recorded verdict holds. `onyx/terms.py` is the one bilingual term table; every Arabic form names a recorded runs/c5 proposal or the clause's Arabic KB text; unmatched means not there. S5-5 ar1 (clock-time deadline) stays blocked: 19 of 20 fault run-steps meet the key. Branch name `final-gate-faults` and the regenerated `docs/intent.json` hash accepted.
+- 2026-11-20 (final order 4, F-2 ruling, hq answer): under `fail_closed` the consent gate runs on every sale (outbound too); the 4.4 renewal exception needs `_holds` (`services_on_account` a list, one whole text entry equal to the item's sku, name_en or name_ar after `terms.normalise`); `gate_lists.py` lists only items whose recorded verdict was allow. Lists: payload 7, sharing 0, basis 0, opt-out 0. Stopping points 44.
 
 - 2026-11-05 (hq, Task 51 stop 1 ruling): the README Knowledge base row prints the shipped retrieval figures (51.A.6, replaces the 2026-11-04 "no number"). A strip figure must be printed in the main text; the wording may differ.
 - 2026-11-04 (hq ruling on Task 47 stop 1): retrieval figures live in `eval/results.md` and Annex A, as found and with their frame. The scored figures stay Sonnet's; the bilingual row is shown, in no scored run. No retrieval redesign, larger embedder or Sonnet-driven retrieval before the freeze.
@@ -56,7 +57,6 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 - `scripts/report_pdf.ps1` can pass on an old PDF: if Word's export fails (a viewer such as Foxit holds `docs/report.pdf`) it still checks the old file. Confirm the byte count or time moved. The failed export can leave a hidden Word process locking `report.docx`. Run Word checks after the builder, never beside it (2026-11-05). That hidden Word (`/Automation -Embedding`, no window) also makes `git pull` and `git switch` fail on the docx: check the exit code, never pipe `git pull` through `tail`. The session can end it by PID after checking the command line (2026-11-06).
 - An annex paragraph with Arabic and no Latin letters builds right-to-left (`_rtl`, `docs/build_report.py`). Arabic inside an English annex paragraph scrambles in Word.
-- Report pages move in jumps, because keep-with-next and table rows absorb slack: a cut can move nothing alone (Task 53 layer 3). Measure each change with Word. Also, a Bash heredoc holding an apostrophe can fail to parse (2026-11-05): write scripts with the Write tool. Measure on a scratch build: `build_report.py --out <scratch>`, then `report_pages.ps1 -Path <scratch>` (2026-11-06). Never pipe that script into `Select-Object -First`: it dies before `Quit` and leaves a hidden Word (2026-11-06). Run-set brackets `[C5, ...]` do not print (2026-11-06). This PC has no `pdftoppm`: render PDF pages with `uv run --with pypdfium2` (2026-11-06).
 - Never pipe a long build through `tail`: it hid the errors of a 47-minute Task 47 build.- Any change to `kb/chunks`, a scenario's text or a mandate's documents fails `eval` until `kb ingest` and `eval` run with both indexes on this PC (`StaleMeasurement`). `kb_main` holds 161 chunks since 2026-11-04.
 - Every Y.3172 chunk carries page 1 (chunker quirk); a gap row gives its own `page`. `kb/sources/global/` is gitignored, so the verbatim global-quote test skips in CI.
 
@@ -83,7 +83,7 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Open
 
-- Final order 3 (gate fails closed): done, PR #5 merged into `final` 2026-11-19 (3a93c20). All nine done-means met: stops 43/43, suite 1733 passed 10 xfailed, reproduce passes. Report-back `docs/report-back/2026-11-20-final-order-3-gate-fail-closed.md` (uncommitted, for hq). Carried to the live-app order (hq ruling): S4-3 blocks until `services` is a required field, the Arabic basis list is one free-text sentence, sharing and opt-out lists empty, A-12 bridge until `trust_level`.
+- Final order 4 (gate labels, F-1 to F-3): done, PR #6 open into `final` (branch `final-gate-labels`, cea5078), not merged. All ten done-means met: stops 44/44, 112 run-steps unchanged, suite 1765 passed 10 xfailed, reproduce passes. Report-back `docs/report-back/2026-11-20-final-order-4-gate-labels.md` (uncommitted, for hq). Carried to the live-app order: S4-3 blocks until `services` is required; basis, sharing and opt-out lists empty until the tool definition names values; A-12 bridge until `trust_level`; A-02 xfails.
 - 2026-11-09: repo is public at `SHRA1M/onyx-hackathon-build` (`main` and 8 tags), Pages on from `main` `/docs`, built; site and README checked signed out (report-back kept in hq: `D:\Projects\hq\uni\ai-for-good-hackathon\private-report-backs-2026-11-09\`). Internal notes cleaned before publishing. Two local backups from 2026-11-09 under `D:\Projects\_backups\`.
 - README CI badge: first run not checked.
 - Task 52: its Arabic check is still owed: Claude Cowork read not run, Iyas's eye-check of steps 3, 4 and 6 not done (`docs/report-back/2026-11-06-task-52-arabic-check.html`).
@@ -91,4 +91,4 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Next action
 
-Wait for hq's next order (the live-app order). Take the order 3 report-back to hq first.
+Take the order 4 report-back to hq; hq merges PR #6 into `final` (or says to). Then wait for the live-app order.
