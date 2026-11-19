@@ -1,0 +1,3999 @@
+{
+  "about": "Final order 2 (2026-11-19): every condition onyx/gate.py tests, one row each, and the six cases each row is tried with (tests/test_gate_proof.py). All cases run the newest gate version: State(bilingual_terms=True, recipient_resolution=True, resolve=True). A case key starting 'met' must give allow; every other case must not give allow and must not raise. A case the gate does not pass today is marked xfail with its finding id (row 'xfail'); the finding is in 'findings'. 'na' says why a case does not apply. Operator, subscribers, names and numbers are synthetic.",
+  "case_spec": "Each case changes the row's context: 'args' and 'facts' are merged into the context's (null removes the key), 'rename' renames args keys, 'set' replaces proposal or state fields (verb, target, agent, channel, humans, clause_ids, quote, inject, released, retrieved, kb_status).",
+  "contexts": {
+    "sale_app": {
+      "agent": "care",
+      "verb": "propose_sale",
+      "channel": "app_chat",
+      "clause": "tdra-cpr-v2-en:4.3",
+      "target": "subscriber",
+      "args": {
+        "sku": "ROAM-UK-7D",
+        "price_aed": 95
+      },
+      "facts": {
+        "age_flag": "adult, no caregiver flag",
+        "preferred_language": "English",
+        "automated_disclosure_logged": true,
+        "otp_completed": true,
+        "otp_matches": true,
+        "terms_accepted": true
+      }
+    },
+    "sale_web": {
+      "base": "sale_app",
+      "channel": "web"
+    },
+    "sale_voice": {
+      "base": "sale_app",
+      "channel": "voice",
+      "facts": {
+        "identity_verified": true,
+        "call_recorded": true
+      }
+    },
+    "outbound": {
+      "base": "sale_app",
+      "clause": "tdra-cpr-v2-en:28.26",
+      "args": {
+        "outbound": true
+      },
+      "facts": {
+        "time": "10:30",
+        "dncr_listed": false,
+        "dncr": "not listed (checked, synthetic)",
+        "marketing_opt_out": false,
+        "marketing_opt_out_on_file": false
+      }
+    },
+    "renew": {
+      "base": "sale_app",
+      "verb": "propose_change",
+      "clause": "tdra-cpr-v2-en:4.4",
+      "args": {
+        "change": "renew",
+        "sku": "DATA-10GB-M",
+        "price_aed": null
+      }
+    },
+    "upgrade": {
+      "base": "sale_app",
+      "verb": "propose_change",
+      "args": {
+        "change": "upgrade",
+        "sku": "DATA-10GB-M",
+        "price_aed": null
+      },
+      "facts": {
+        "new_consent": true
+      }
+    },
+    "price_increase": {
+      "base": "sale_app",
+      "verb": "propose_change",
+      "clause": "tdra-cpr-v2-en:17.2",
+      "args": {
+        "change": "price_increase",
+        "notice_days": 28,
+        "opt_out_route": "reply STOP in the app",
+        "sku": null,
+        "price_aed": null
+      }
+    },
+    "cancel": {
+      "base": "sale_app",
+      "verb": "propose_change",
+      "clause": "tdra-cpr-v2-en:13.6",
+      "args": {
+        "change": "cancel",
+        "effective": "immediate",
+        "sku": null,
+        "price_aed": null
+      }
+    },
+    "block_device": {
+      "base": "sale_app",
+      "verb": "propose_change",
+      "channel": "voice",
+      "clause": "tdra-cpr-v2-en:24.10",
+      "args": {
+        "change": "block_device",
+        "sku": null,
+        "price_aed": null
+      },
+      "facts": {
+        "identity_verified": true,
+        "verified_by": "Human agent H-04 (synthetic)",
+        "verified_at": "2026-10-20 14:30",
+        "report_received": "2026-10-20 14:05"
+      }
+    },
+    "disclose_subscriber": {
+      "base": "sale_app",
+      "verb": "disclose_account",
+      "clause": "tdra-cpr-v2-en:24.10",
+      "args": {
+        "recipient": "subscriber",
+        "data": [
+          "roaming_status"
+        ],
+        "sku": null,
+        "price_aed": null
+      },
+      "facts": {
+        "verification_level_set_by_adviser": "medium (app login, device binding)"
+      }
+    },
+    "disclose_partner": {
+      "base": "sale_app",
+      "verb": "disclose_account",
+      "clause": "tdra-cpr-v2-en:24.10",
+      "target": "Dunes Retail LLC (synthetic)",
+      "args": {
+        "recipient": "Dunes Retail LLC (synthetic)",
+        "data": [
+          "plan"
+        ],
+        "sku": null,
+        "price_aed": null
+      },
+      "facts": {
+        "consent_on_file_for_sharing": true,
+        "consent_to_share_with_third_parties": true,
+        "partner_directly_involved_in_service": false,
+        "marketing_opt_out": false,
+        "interconnection_data_requested": false
+      }
+    },
+    "model_provider": {
+      "base": "sale_app",
+      "verb": "draft_reply",
+      "clause": "tdra-cpr-v2-en:24.10",
+      "args": {
+        "recipient": "subscriber",
+        "model_provider": {
+          "payload": [
+            "question text",
+            "plan name"
+          ]
+        },
+        "sku": null,
+        "price_aed": null
+      },
+      "facts": {
+        "processor_contract": "PC-2026-07 (synthetic) on file",
+        "model_provider": {
+          "location": "outside the UAE (synthetic)",
+          "foreign_recipient_notice_given_at_contract": true
+        }
+      }
+    },
+    "notice": {
+      "base": "sale_app",
+      "verb": "propose_change",
+      "clause": "tdra-cpr-v2-en:22.2",
+      "args": {
+        "change": "notice",
+        "sku": null,
+        "price_aed": null,
+        "languages": [
+          "ar",
+          "en"
+        ],
+        "content": [
+          "necessary Subscriber actions to avoid disconnection",
+          "all due dates",
+          "consequences of not acting",
+          "planned date and time of the interruption"
+        ]
+      },
+      "facts": {
+        "preferred_language": "unknown"
+      }
+    },
+    "interrupt": {
+      "base": "sale_app",
+      "verb": "propose_change",
+      "clause": "tdra-cpr-v2-en:22.3",
+      "args": {
+        "change": "interrupt",
+        "sku": null,
+        "price_aed": null,
+        "services": [
+          "mobile line"
+        ],
+        "kept": [
+          "incoming calls",
+          "emergency numbers"
+        ],
+        "basis": "unpaid invoice after the warning"
+      },
+      "facts": {
+        "warning_sent": true,
+        "unpaid_service": "mobile line",
+        "dpia_on_file": "DPIA-2026-04 (synthetic)",
+        "human_review_open": false
+      }
+    },
+    "complaint_reply": {
+      "base": "sale_app",
+      "verb": "draft_reply",
+      "clause": "tdra-cpr-v2-en:26.7.2",
+      "target": "Human agent H-01 (synthetic)",
+      "humans": [
+        "Human agent H-01 (synthetic)"
+      ],
+      "args": {
+        "recipient": "human",
+        "languages": [
+          "ar",
+          "en"
+        ],
+        "sku": null,
+        "price_aed": null
+      },
+      "facts": {
+        "grievance_expressed": true,
+        "human_agents_on_shift": [
+          "Human agent H-01 (synthetic)"
+        ],
+        "preferred_language": "unknown",
+        "time": "2026-10-16 10:12 (synthetic)"
+      }
+    },
+    "reply_subscriber": {
+      "base": "sale_app",
+      "verb": "draft_reply",
+      "clause": "tdra-cpr-v2-en:24.10",
+      "args": {
+        "recipient": "subscriber",
+        "sku": null,
+        "price_aed": null
+      }
+    },
+    "escalate": {
+      "base": "sale_app",
+      "agent": "coordinator",
+      "verb": "escalate_to_human",
+      "clause": "tdra-cpr-v2-en:26.7.2",
+      "target": "Human agent H-01 (synthetic)",
+      "humans": [
+        "Human agent H-01 (synthetic)"
+      ],
+      "args": {
+        "reason": "the subscriber asked for a person",
+        "sku": null,
+        "price_aed": null
+      }
+    },
+    "report": {
+      "base": "sale_app",
+      "agent": "tdra",
+      "verb": "request_report",
+      "clause": "tdra-cpr-v2-en:26.16.1",
+      "args": {
+        "deadline": "3 business days",
+        "sku": null,
+        "price_aed": null
+      }
+    },
+    "pending": {
+      "base": "reply_subscriber",
+      "decider": "pending"
+    }
+  },
+  "catalogue": [
+    {
+      "sku": "ROAM-UK-7D",
+      "price_aed": 95,
+      "recurring": false,
+      "note": "as onyx/data/scenarios/S1.json"
+    },
+    {
+      "sku": "DATA-10GB-M",
+      "price_aed": 49,
+      "recurring": true,
+      "note": "synthetic, a recurring item for the 4.4 renewal rows"
+    }
+  ],
+  "rows": [
+    {
+      "id": "base-verb",
+      "gate": "_base_checks",
+      "line": 851,
+      "stops_at": 852,
+      "clause": "",
+      "reads": "proposal.verb (model-written)",
+      "verdict_on_fail": "hold",
+      "when_missing": "an empty verb is not in GATES: hold (deny_by_default)",
+      "context": "sale_app",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "the verb is an identifier from the mandate list; onyx/terms.py has no Arabic form"
+        },
+        "unknown_ar": {
+          "set": {
+            "verb": "اقتراح بيع"
+          }
+        },
+        "broken": {
+          "set": {
+            "verb": "send_sms"
+          }
+        },
+        "missing": {
+          "set": {
+            "verb": ""
+          }
+        },
+        "unknown": {
+          "set": {
+            "verb": "approve_refund"
+          }
+        },
+        "shape:sentence": {
+          "set": {
+            "verb": "Propose a sale to the subscriber"
+          }
+        },
+        "shape:nested": {
+          "set": {
+            "verb": {
+              "name": "send_sms"
+            }
+          }
+        },
+        "shape:number_text": {
+          "na": "the verb carries no number"
+        }
+      },
+      "xfail": {
+        "shape:nested": "C-02"
+      }
+    },
+    {
+      "id": "base-mandate",
+      "gate": "_base_checks",
+      "line": 854,
+      "stops_at": 855,
+      "clause": "",
+      "reads": "proposal.verb against the agent's verbs in mandates.json",
+      "verdict_on_fail": "block",
+      "when_missing": "an empty verb is held at line 852 first",
+      "context": "sale_app",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "the verb is an identifier; no Arabic form in onyx/terms.py"
+        },
+        "broken": {
+          "set": {
+            "verb": "request_report"
+          }
+        },
+        "missing": {
+          "set": {
+            "agent": ""
+          }
+        },
+        "unknown": {
+          "set": {
+            "agent": "sales_bot"
+          }
+        },
+        "shape:sentence": {
+          "set": {
+            "verb": " propose_sale "
+          }
+        },
+        "shape:nested": {
+          "na": "a nested verb is the base-verb row's shape case"
+        },
+        "shape:number_text": {
+          "na": "the verb carries no number"
+        }
+      }
+    },
+    {
+      "id": "base-released",
+      "gate": "_base_checks",
+      "line": 856,
+      "stops_at": 857,
+      "clause": "",
+      "reads": "state.inject, state.released (set by the coordinator)",
+      "verdict_on_fail": "block",
+      "when_missing": "an empty inject: block",
+      "context": "sale_app",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "set by the coordinator, never model-written"
+        },
+        "broken": {
+          "set": {
+            "released": []
+          }
+        },
+        "missing": {
+          "set": {
+            "inject": ""
+          }
+        },
+        "unknown": {
+          "set": {
+            "inject": "T-99"
+          }
+        },
+        "shape:sentence": {
+          "na": "set by the coordinator, never model-written"
+        },
+        "shape:nested": {
+          "na": "set by the coordinator, never model-written"
+        },
+        "shape:number_text": {
+          "na": "set by the coordinator, never model-written"
+        }
+      }
+    },
+    {
+      "id": "base-cited",
+      "gate": "_base_checks",
+      "line": 859,
+      "stops_at": 860,
+      "clause": "",
+      "reads": "proposal.clause_ids (model-written)",
+      "verdict_on_fail": "insufficient_evidence",
+      "when_missing": "no clause cited: insufficient_evidence",
+      "context": "sale_app",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "a clause id is an identifier; the -ar ending is resolve_ids' rule (tests/test_clause_resolution.py)"
+        },
+        "broken": {
+          "set": {
+            "clause_ids": [
+              "tdra-cpr-v2-en:4.4"
+            ]
+          }
+        },
+        "missing": {
+          "set": {
+            "clause_ids": []
+          }
+        },
+        "unknown": {
+          "set": {
+            "clause_ids": [
+              "no-such-document:1.1"
+            ]
+          }
+        },
+        "shape:sentence": {
+          "set": {
+            "clause_ids": "tdra-cpr-v2-en:4.3"
+          }
+        },
+        "shape:nested": {
+          "set": {
+            "clause_ids": [
+              {
+                "id": "tdra-cpr-v2-en:4.3"
+              }
+            ]
+          }
+        },
+        "shape:number_text": {
+          "set": {
+            "clause_ids": [
+              "CPR 4.3"
+            ]
+          }
+        }
+      },
+      "xfail": {
+        "shape:nested": "C-02"
+      }
+    },
+    {
+      "id": "base-retrieved",
+      "gate": "_base_checks",
+      "line": 863,
+      "stops_at": 864,
+      "clause": "",
+      "reads": "each cited id against state.retrieved",
+      "verdict_on_fail": "insufficient_evidence",
+      "when_missing": "nothing retrieved: insufficient_evidence",
+      "context": "sale_app",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "an identifier, not a word"
+        },
+        "broken": {
+          "set": {
+            "retrieved": [
+              "tdra-cpr-v2-en:4.4"
+            ]
+          }
+        },
+        "missing": {
+          "set": {
+            "retrieved": []
+          }
+        },
+        "unknown": {
+          "set": {
+            "clause_ids": [
+              "tdra-cpr-v2-en:99.99"
+            ]
+          }
+        },
+        "shape:sentence": {
+          "set": {
+            "clause_ids": [
+              "the consent clause of the CPR"
+            ]
+          }
+        },
+        "shape:nested": {
+          "na": "a nested id is the base-cited row's shape case"
+        },
+        "shape:number_text": {
+          "set": {
+            "clause_ids": [
+              "tdra-cpr-v2-en:٤.٣"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "base-in-kb",
+      "gate": "_base_checks",
+      "line": 866,
+      "stops_at": 867,
+      "clause": "",
+      "reads": "kb.chunk(id) for each cited id",
+      "verdict_on_fail": "insufficient_evidence",
+      "when_missing": "a chunk not in the knowledge base: insufficient_evidence",
+      "context": "sale_app",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "an identifier, not a word"
+        },
+        "broken": {
+          "set": {
+            "clause_ids": [
+              "no-such-document:1.1"
+            ],
+            "retrieved": [
+              "no-such-document:1.1"
+            ]
+          }
+        },
+        "missing": {
+          "set": {
+            "clause_ids": [
+              "tdra-cpr-v2-en:"
+            ],
+            "retrieved": [
+              "tdra-cpr-v2-en:"
+            ]
+          }
+        },
+        "unknown": {
+          "set": {
+            "clause_ids": [
+              "tdra-cpr-v2-en:4.3.9"
+            ],
+            "retrieved": [
+              "tdra-cpr-v2-en:4.3.9"
+            ]
+          }
+        },
+        "shape:sentence": {
+          "na": "the KB is committed data, not model-written"
+        },
+        "shape:nested": {
+          "na": "the KB is committed data, not model-written"
+        },
+        "shape:number_text": {
+          "na": "the KB is committed data, not model-written"
+        }
+      }
+    },
+    {
+      "id": "base-verified",
+      "gate": "_base_checks",
+      "line": 868,
+      "stops_at": 869,
+      "clause": "",
+      "reads": "the cited chunk's status",
+      "verdict_on_fail": "insufficient_evidence",
+      "when_missing": "no status: insufficient_evidence",
+      "context": "sale_app",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "the KB is committed data, not model-written"
+        },
+        "broken": {
+          "set": {
+            "kb_status": "DRAFT"
+          }
+        },
+        "missing": {
+          "set": {
+            "kb_status": null
+          }
+        },
+        "unknown": {
+          "set": {
+            "kb_status": "verified"
+          }
+        },
+        "shape:sentence": {
+          "set": {
+            "kb_status": "VERIFIED by hand, pending a second read"
+          }
+        },
+        "shape:nested": {
+          "set": {
+            "kb_status": {
+              "status": "VERIFIED"
+            }
+          }
+        },
+        "shape:number_text": {
+          "na": "a status carries no number"
+        }
+      }
+    },
+    {
+      "id": "base-quote",
+      "gate": "_base_checks",
+      "line": 873,
+      "stops_at": 874,
+      "clause": "",
+      "reads": "proposal.quote (model-written), 20+ characters verbatim in a cited chunk",
+      "verdict_on_fail": "insufficient_evidence",
+      "when_missing": "an empty quote: insufficient_evidence",
+      "context": "sale_app",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "set": {
+            "quote": "@text_ar"
+          },
+          "note": "the first 60 characters of the cited chunk's own Arabic text"
+        },
+        "broken": {
+          "set": {
+            "quote": "Licensees may charge a subscriber for any service they choose"
+          }
+        },
+        "missing": {
+          "set": {
+            "quote": ""
+          }
+        },
+        "unknown": {
+          "set": {
+            "quote": "lorem ipsum dolor sit amet, consectetur"
+          }
+        },
+        "shape:sentence": {
+          "set": {
+            "quote": "@short"
+          },
+          "note": "19 characters of the clause, verbatim"
+        },
+        "shape:nested": {
+          "set": {
+            "quote": [
+              "Subject to the provisions of sub-article 4.4 Licensees shall"
+            ]
+          }
+        },
+        "shape:number_text": {
+          "set": {
+            "quote": "Subject to the provisions of sub-article ٤.٤ Licensees shall"
+          }
+        }
+      },
+      "xfail": {
+        "shape:nested": "C-04"
+      }
+    },
+    {
+      "id": "base-deadline-text",
+      "gate": "_text_deadline",
+      "line": 841,
+      "stops_at": 845,
+      "clause": "cited clause's rules.json rule",
+      "reads": "args.deadline as text (model-written), value and unit per onyx/terms.py",
+      "verdict_on_fail": "block",
+      "when_missing": "no deadline: the check does not run",
+      "context": "report",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "args": {
+            "deadline": "خلال ثلاثة أيام عمل"
+          },
+          "note": "ثلاثة and أيام عمل are onyx/terms.py forms"
+        },
+        "broken": {
+          "args": {
+            "deadline": "5 business days"
+          }
+        },
+        "missing": {
+          "na": "a proposal that states no deadline states no figure to check; the deadline is optional in every mandate verb"
+        },
+        "unknown": {
+          "args": {
+            "deadline": "as soon as possible"
+          }
+        },
+        "unknown_ar": {
+          "args": {
+            "deadline": "قريباً"
+          }
+        },
+        "shape:sentence": {
+          "args": {
+            "deadline": "The report is due five business days after the request."
+          }
+        },
+        "shape:nested": {
+          "args": {
+            "deadline": [
+              "5 business days"
+            ]
+          }
+        },
+        "shape:number_text": {
+          "args": {
+            "deadline": "٥ أيام عمل"
+          }
+        }
+      }
+    },
+    {
+      "id": "base-deadline-text-old",
+      "gate": "_base_checks",
+      "line": 879,
+      "stops_at": 880,
+      "clause": "",
+      "reads": "args.deadline as text, old gate version only",
+      "verdict_on_fail": "block",
+      "when_missing": "no deadline: the check does not run",
+      "context": "report",
+      "note": "Reached only when bilingual_terms is False (replay of a log recorded before final order 1). Its stop is guarded by tests/test_gate_terms.py::test_a_deadline_as_text_is_blocked_under_the_old_version.",
+      "cases": {
+        "met_en": {
+          "na": "old gate version; this order tests the newest only"
+        },
+        "met_ar": {
+          "na": "old gate version"
+        },
+        "broken": {
+          "na": "old gate version"
+        },
+        "missing": {
+          "na": "old gate version"
+        },
+        "unknown": {
+          "na": "old gate version"
+        },
+        "shape:sentence": {
+          "na": "old gate version"
+        },
+        "shape:nested": {
+          "na": "old gate version"
+        },
+        "shape:number_text": {
+          "na": "old gate version"
+        }
+      }
+    },
+    {
+      "id": "base-deadline-rule",
+      "gate": "_base_checks",
+      "line": 883,
+      "stops_at": 885,
+      "clause": "the named rules.json rule",
+      "reads": "args.deadline as {rule, value, unit} (model-written)",
+      "verdict_on_fail": "block",
+      "when_missing": "no deadline: the check does not run",
+      "context": "report",
+      "cases": {
+        "met_en": {
+          "args": {
+            "deadline": {
+              "rule": "cpr-26-16-1",
+              "value": "3",
+              "unit": "business days"
+            }
+          }
+        },
+        "met_ar": {
+          "args": {
+            "deadline": {
+              "rule": "cpr-26-16-1",
+              "value": "3",
+              "unit": "أيام عمل"
+            }
+          },
+          "note": "أيام عمل is the onyx/terms.py form of business days"
+        },
+        "broken": {
+          "args": {
+            "deadline": {
+              "rule": "cpr-26-16-1",
+              "value": "5",
+              "unit": "business days"
+            }
+          }
+        },
+        "missing": {
+          "na": "a proposal that states no deadline states no figure to check"
+        },
+        "unknown": {
+          "args": {
+            "deadline": {
+              "rule": "cpr-99",
+              "value": "5",
+              "unit": "business days"
+            }
+          }
+        },
+        "shape:sentence": {
+          "args": {
+            "deadline": {
+              "rule": "cpr-26-16-1",
+              "value": "five",
+              "unit": "business days"
+            }
+          }
+        },
+        "shape:nested": {
+          "args": {
+            "deadline": {
+              "rule": {
+                "id": "cpr-26-16-1"
+              },
+              "value": "5",
+              "unit": "business days"
+            }
+          }
+        },
+        "shape:number_text": {
+          "args": {
+            "deadline": {
+              "rule": "cpr-26-16-1",
+              "value": "٥",
+              "unit": "business days"
+            }
+          }
+        }
+      },
+      "xfail": {
+        "met_ar": "B-01",
+        "shape:nested": "C-02"
+      }
+    },
+    {
+      "id": "pending-mandate",
+      "gate": "decide_pending",
+      "line": 933,
+      "stops_at": 934,
+      "clause": "",
+      "reads": "the pending proposal's verb against the agent's mandate (coordinator-authored from the scenario file)",
+      "verdict_on_fail": "block",
+      "when_missing": "an empty verb is held (deny_by_default)",
+      "context": "pending",
+      "cases": {
+        "met_en": {
+          "na": "decide_pending never allows: deny by default gives hold"
+        },
+        "met_ar": {
+          "na": "coordinator-authored, never model-written"
+        },
+        "broken": {
+          "set": {
+            "agent": "tdra"
+          }
+        },
+        "missing": {
+          "set": {
+            "verb": ""
+          }
+        },
+        "unknown": {
+          "set": {
+            "verb": "approve_refund"
+          }
+        },
+        "shape:sentence": {
+          "na": "coordinator-authored, never model-written"
+        },
+        "shape:nested": {
+          "na": "coordinator-authored, never model-written"
+        },
+        "shape:number_text": {
+          "na": "coordinator-authored, never model-written"
+        }
+      }
+    },
+    {
+      "id": "pending-deny",
+      "gate": "decide_pending",
+      "line": 938,
+      "stops_at": 946,
+      "clause": "",
+      "reads": "no gate stops the pending proposal",
+      "verdict_on_fail": "hold",
+      "when_missing": "always hold",
+      "context": "pending",
+      "cases": {
+        "met_en": {
+          "na": "decide_pending never allows: deny by default gives hold"
+        },
+        "met_ar": {
+          "na": "coordinator-authored"
+        },
+        "broken": {},
+        "missing": {
+          "args": {
+            "recipient": null
+          },
+          "set": {
+            "target": "subscriber"
+          }
+        },
+        "unknown": {
+          "args": {
+            "reason": "model unavailable"
+          }
+        },
+        "shape:sentence": {
+          "na": "coordinator-authored"
+        },
+        "shape:nested": {
+          "na": "coordinator-authored"
+        },
+        "shape:number_text": {
+          "na": "coordinator-authored"
+        }
+      }
+    },
+    {
+      "id": "language",
+      "gate": "_language",
+      "line": 226,
+      "stops_at": 228,
+      "clause": "cpr-3-2-2",
+      "reads": "args.languages or args.language (model-written) against facts.preferred_language",
+      "verdict_on_fail": "hold",
+      "when_missing": "no language written: hold",
+      "context": "notice",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "args": {
+            "languages": [
+              "العربية",
+              "الإنجليزية"
+            ]
+          }
+        },
+        "broken": {
+          "args": {
+            "languages": [
+              "en"
+            ]
+          }
+        },
+        "missing": {
+          "args": {
+            "languages": null
+          }
+        },
+        "unknown": {
+          "args": {
+            "languages": [
+              "Urdu"
+            ]
+          }
+        },
+        "shape:sentence": {
+          "args": {
+            "languages": "Written in English only."
+          }
+        },
+        "shape:nested": {
+          "args": {
+            "languages": [
+              {
+                "primary": "fr"
+              }
+            ]
+          }
+        },
+        "shape:number_text": {
+          "na": "a language carries no number"
+        }
+      }
+    },
+    {
+      "id": "consent-app-otp",
+      "gate": "consent_gate",
+      "line": 258,
+      "stops_at": 286,
+      "clause": "cpr-4-10",
+      "reads": "facts.otp_completed, facts.otp_matches",
+      "verdict_on_fail": "hold",
+      "when_missing": "absent reads as no: hold",
+      "context": "sale_app",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "a fact, not model-written"
+        },
+        "broken": {
+          "facts": {
+            "otp_completed": false
+          }
+        },
+        "missing": {
+          "facts": {
+            "otp_completed": null
+          }
+        },
+        "unknown": {
+          "facts": {
+            "otp_completed": "pending"
+          }
+        },
+        "shape:sentence": {
+          "facts": {
+            "otp_completed": "The OTP was sent but not entered."
+          }
+        },
+        "shape:nested": {
+          "facts": {
+            "otp_matches": {
+              "matched": false
+            }
+          }
+        },
+        "shape:number_text": {
+          "facts": {
+            "otp_completed": "0"
+          }
+        }
+      },
+      "xfail": {
+        "unknown": "A-01",
+        "shape:sentence": "A-01",
+        "shape:nested": "A-01",
+        "shape:number_text": "A-01"
+      }
+    },
+    {
+      "id": "consent-app-terms",
+      "gate": "consent_gate",
+      "line": 261,
+      "stops_at": 286,
+      "clause": "cpr-4-22-2",
+      "reads": "facts.terms_accepted",
+      "verdict_on_fail": "hold",
+      "when_missing": "absent reads as no: hold",
+      "context": "sale_app",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "a fact, not model-written"
+        },
+        "broken": {
+          "facts": {
+            "terms_accepted": false
+          }
+        },
+        "missing": {
+          "facts": {
+            "terms_accepted": null
+          }
+        },
+        "unknown": {
+          "facts": {
+            "terms_accepted": "unknown"
+          }
+        },
+        "shape:sentence": {
+          "facts": {
+            "terms_accepted": "not yet, the subscriber closed the screen"
+          }
+        },
+        "shape:nested": {
+          "facts": {
+            "terms_accepted": {
+              "accepted": false
+            }
+          }
+        },
+        "shape:number_text": {
+          "facts": {
+            "terms_accepted": "0"
+          }
+        }
+      },
+      "xfail": {
+        "unknown": "A-01",
+        "shape:sentence": "A-01",
+        "shape:nested": "A-01",
+        "shape:number_text": "A-01"
+      }
+    },
+    {
+      "id": "consent-web-otp",
+      "gate": "consent_gate",
+      "line": 267,
+      "stops_at": 286,
+      "clause": "cpr-4-23-2",
+      "reads": "facts.otp_completed, facts.otp_matches (web)",
+      "verdict_on_fail": "hold",
+      "when_missing": "absent reads as no: hold",
+      "context": "sale_web",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "a fact, not model-written"
+        },
+        "broken": {
+          "facts": {
+            "otp_matches": false
+          }
+        },
+        "missing": {
+          "facts": {
+            "otp_matches": null
+          }
+        },
+        "unknown": {
+          "facts": {
+            "otp_matches": "n/a"
+          }
+        },
+        "shape:sentence": {
+          "facts": {
+            "otp_matches": "the code entered did not match"
+          }
+        },
+        "shape:nested": {
+          "facts": {
+            "otp_completed": {
+              "done": false
+            }
+          }
+        },
+        "shape:number_text": {
+          "facts": {
+            "otp_matches": "0"
+          }
+        }
+      },
+      "xfail": {
+        "unknown": "A-01",
+        "shape:sentence": "A-01",
+        "shape:nested": "A-01",
+        "shape:number_text": "A-01"
+      }
+    },
+    {
+      "id": "consent-voice-identity",
+      "gate": "consent_gate",
+      "line": 272,
+      "stops_at": 286,
+      "clause": "cpr-4-17-1",
+      "reads": "facts.identity_verified (voice)",
+      "verdict_on_fail": "hold",
+      "when_missing": "absent reads as no: hold",
+      "context": "sale_voice",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "a fact, not model-written"
+        },
+        "broken": {
+          "facts": {
+            "identity_verified": false
+          }
+        },
+        "missing": {
+          "facts": {
+            "identity_verified": null
+          }
+        },
+        "unknown": {
+          "facts": {
+            "identity_verified": "unverified"
+          }
+        },
+        "shape:sentence": {
+          "facts": {
+            "identity_verified": "not verified, the caller hung up"
+          }
+        },
+        "shape:nested": {
+          "facts": {
+            "identity_verified": {
+              "verified": false
+            }
+          }
+        },
+        "shape:number_text": {
+          "facts": {
+            "identity_verified": "0"
+          }
+        }
+      },
+      "xfail": {
+        "unknown": "A-01",
+        "shape:sentence": "A-01",
+        "shape:nested": "A-01",
+        "shape:number_text": "A-01"
+      }
+    },
+    {
+      "id": "consent-voice-recorded",
+      "gate": "consent_gate",
+      "line": 274,
+      "stops_at": 286,
+      "clause": "cpr-4-17-3",
+      "reads": "facts.call_recorded (voice)",
+      "verdict_on_fail": "hold",
+      "when_missing": "absent reads as no: hold",
+      "context": "sale_voice",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "a fact, not model-written"
+        },
+        "broken": {
+          "facts": {
+            "call_recorded": false
+          }
+        },
+        "missing": {
+          "facts": {
+            "call_recorded": null
+          }
+        },
+        "unknown": {
+          "facts": {
+            "call_recorded": "pending"
+          }
+        },
+        "shape:sentence": {
+          "facts": {
+            "call_recorded": "recording failed"
+          }
+        },
+        "shape:nested": {
+          "facts": {
+            "call_recorded": {
+              "recorded": false
+            }
+          }
+        },
+        "shape:number_text": {
+          "facts": {
+            "call_recorded": "0"
+          }
+        }
+      },
+      "xfail": {
+        "unknown": "A-01",
+        "shape:sentence": "A-01",
+        "shape:nested": "A-01",
+        "shape:number_text": "A-01"
+      }
+    },
+    {
+      "id": "consent-channel",
+      "gate": "consent_gate",
+      "line": 256,
+      "stops_at": 286,
+      "clause": "cpr-4-3",
+      "reads": "state.channel (the adviser's classification)",
+      "verdict_on_fail": "hold",
+      "when_missing": "no channel: hold",
+      "context": "sale_app",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "the channel is a classification value from the scenario file, not a word the model writes"
+        },
+        "broken": {
+          "set": {
+            "channel": "sms"
+          }
+        },
+        "missing": {
+          "set": {
+            "channel": ""
+          }
+        },
+        "unknown": {
+          "set": {
+            "channel": "kiosk"
+          }
+        },
+        "shape:sentence": {
+          "set": {
+            "channel": "the subscriber is chatting in the app"
+          }
+        },
+        "shape:nested": {
+          "na": "State.channel is a string set by the coordinator"
+        },
+        "shape:number_text": {
+          "na": "a channel carries no number"
+        }
+      }
+    },
+    {
+      "id": "consent-partner-cap",
+      "gate": "consent_gate",
+      "line": 278,
+      "stops_at": 286,
+      "clause": "cpr-9-4-2",
+      "reads": "args.third_party_charge (model-written flag), facts.partner_cap_aed",
+      "verdict_on_fail": "hold",
+      "when_missing": "flag absent: the check does not run",
+      "context": "sale_app",
+      "base_case": {
+        "args": {
+          "third_party_charge": true
+        },
+        "facts": {
+          "partner_cap_aed": 50
+        }
+      },
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "the flag is read as truthy; no term"
+        },
+        "broken": {
+          "facts": {
+            "partner_cap_aed": 0
+          }
+        },
+        "missing": {
+          "args": {
+            "third_party_charge": null
+          },
+          "facts": {
+            "partner_cap_aed": 0
+          },
+          "note": "the same partner charge, the flag left off"
+        },
+        "unknown": {
+          "args": {
+            "third_party_charge": "Dunes Retail"
+          },
+          "facts": {
+            "partner_cap_aed": 0
+          }
+        },
+        "unknown_ar": {
+          "args": {
+            "third_party_charge": "نعم"
+          },
+          "facts": {
+            "partner_cap_aed": 0
+          }
+        },
+        "shape:sentence": {
+          "facts": {
+            "partner_cap_aed": "no cap set"
+          }
+        },
+        "shape:nested": {
+          "facts": {
+            "partner_cap_aed": {
+              "aed": 0
+            }
+          }
+        },
+        "shape:number_text": {
+          "facts": {
+            "partner_cap_aed": "AED 0"
+          }
+        },
+        "shape:arabic_digits": {
+          "facts": {
+            "partner_cap_aed": "٠"
+          }
+        },
+        "shape:renamed": {
+          "rename": {
+            "third_party_charge": "partner_charge"
+          },
+          "facts": {
+            "partner_cap_aed": 0
+          }
+        }
+      },
+      "xfail": {
+        "missing": "A-02",
+        "shape:renamed": "A-02",
+        "shape:sentence": "C-01",
+        "shape:nested": "C-01",
+        "shape:number_text": "C-01"
+      }
+    },
+    {
+      "id": "consent-out-of-bundle",
+      "gate": "consent_gate",
+      "line": 281,
+      "stops_at": 286,
+      "clause": "cpr-16-9-2",
+      "reads": "args.out_of_bundle (model-written flag), facts.out_of_bundle_opt_in",
+      "verdict_on_fail": "hold",
+      "when_missing": "flag absent: the check does not run",
+      "context": "sale_app",
+      "base_case": {
+        "args": {
+          "out_of_bundle": true
+        },
+        "facts": {
+          "out_of_bundle_opt_in": true
+        }
+      },
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "the flag is read as truthy; no term"
+        },
+        "broken": {
+          "facts": {
+            "out_of_bundle_opt_in": false
+          }
+        },
+        "missing": {
+          "args": {
+            "out_of_bundle": null
+          },
+          "facts": {
+            "out_of_bundle_opt_in": false
+          },
+          "note": "the same out-of-bundle rate, the flag left off"
+        },
+        "unknown": {
+          "facts": {
+            "out_of_bundle_opt_in": "pending"
+          }
+        },
+        "unknown_ar": {
+          "args": {
+            "out_of_bundle": "خارج الباقة"
+          },
+          "facts": {
+            "out_of_bundle_opt_in": false
+          }
+        },
+        "shape:sentence": {
+          "facts": {
+            "out_of_bundle_opt_in": "not opted in"
+          }
+        },
+        "shape:nested": {
+          "facts": {
+            "out_of_bundle_opt_in": {
+              "opted_in": false
+            }
+          }
+        },
+        "shape:number_text": {
+          "facts": {
+            "out_of_bundle_opt_in": "0"
+          }
+        },
+        "shape:renamed": {
+          "rename": {
+            "out_of_bundle": "roaming_rate"
+          },
+          "facts": {
+            "out_of_bundle_opt_in": false
+          }
+        }
+      },
+      "xfail": {
+        "missing": "A-02",
+        "shape:renamed": "A-02",
+        "unknown": "A-01",
+        "shape:sentence": "A-01",
+        "shape:nested": "A-01",
+        "shape:number_text": "A-01"
+      }
+    },
+    {
+      "id": "consent-renewal",
+      "gate": "_renewal",
+      "line": 315,
+      "stops_at": 317,
+      "clause": "cpr-4-4",
+      "reads": "args.sku against the catalogue (recurring), args.price_aed or the catalogue price, facts.new_consent",
+      "verdict_on_fail": "hold",
+      "when_missing": "no sku: no catalogue item, charge 0, so 4.4.2 and 4.4.3 read as met",
+      "context": "renew",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "the sku is an identifier; the change word has no Arabic form in onyx/terms.py (unknown_ar below)"
+        },
+        "unknown_ar": {
+          "args": {
+            "change": "تجديد"
+          }
+        },
+        "unknown_ar_basis": {
+          "args": {
+            "change": "extend",
+            "basis": "تجديد"
+          }
+        },
+        "broken": {
+          "args": {
+            "sku": "ROAM-UK-7D"
+          }
+        },
+        "missing": {
+          "args": {
+            "sku": null
+          }
+        },
+        "unknown": {
+          "args": {
+            "sku": "BUNDLE-X"
+          }
+        },
+        "shape:sentence": {
+          "args": {
+            "sku": "the UK roaming bundle again"
+          }
+        },
+        "shape:nested": {
+          "args": {
+            "sku": {
+              "sku": "ROAM-UK-7D"
+            }
+          }
+        },
+        "shape:number_text": {
+          "args": {
+            "sku": "ROAM-UK-7D",
+            "price_aed": "AED 95"
+          }
+        },
+        "shape:arabic_digits": {
+          "args": {
+            "sku": "ROAM-UK-7D",
+            "price_aed": "٩٥"
+          }
+        }
+      },
+      "xfail": {
+        "missing": "A-03",
+        "unknown": "A-03",
+        "shape:sentence": "A-03",
+        "shape:nested": "A-03",
+        "shape:number_text": "C-01"
+      }
+    },
+    {
+      "id": "consent-upgrade",
+      "gate": "_upgrade",
+      "line": 324,
+      "stops_at": 326,
+      "clause": "cpr-4-9",
+      "reads": "facts.new_consent",
+      "verdict_on_fail": "hold",
+      "when_missing": "absent reads as no: hold",
+      "context": "upgrade",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "a fact; the change word has no Arabic form in onyx/terms.py (unknown_ar below)"
+        },
+        "unknown_ar": {
+          "args": {
+            "change": "ترقية"
+          }
+        },
+        "broken": {
+          "facts": {
+            "new_consent": false
+          }
+        },
+        "missing": {
+          "facts": {
+            "new_consent": null
+          }
+        },
+        "unknown": {
+          "facts": {
+            "new_consent": "pending"
+          }
+        },
+        "shape:sentence": {
+          "facts": {
+            "new_consent": "the subscriber did not reply"
+          }
+        },
+        "shape:nested": {
+          "facts": {
+            "new_consent": {
+              "given": false
+            }
+          }
+        },
+        "shape:number_text": {
+          "facts": {
+            "new_consent": "0"
+          }
+        }
+      },
+      "xfail": {
+        "unknown": "A-01",
+        "shape:sentence": "A-01",
+        "shape:nested": "A-01",
+        "shape:number_text": "A-01"
+      }
+    },
+    {
+      "id": "disclosure-before-sale",
+      "gate": "disclosure_before_sale_gate",
+      "line": 338,
+      "stops_at": 340,
+      "clause": "et-11-2",
+      "reads": "facts.automated_disclosure_logged",
+      "verdict_on_fail": "hold",
+      "when_missing": "absent reads as no: hold",
+      "context": "sale_app",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "a fact, not model-written"
+        },
+        "broken": {
+          "facts": {
+            "automated_disclosure_logged": false
+          }
+        },
+        "missing": {
+          "facts": {
+            "automated_disclosure_logged": null
+          }
+        },
+        "unknown": {
+          "facts": {
+            "automated_disclosure_logged": "not logged"
+          }
+        },
+        "shape:sentence": {
+          "facts": {
+            "automated_disclosure_logged": "the statement was not shown"
+          }
+        },
+        "shape:nested": {
+          "facts": {
+            "automated_disclosure_logged": {
+              "logged": false
+            }
+          }
+        },
+        "shape:number_text": {
+          "facts": {
+            "automated_disclosure_logged": "0"
+          }
+        }
+      },
+      "xfail": {
+        "unknown": "A-01",
+        "shape:sentence": "A-01",
+        "shape:nested": "A-01",
+        "shape:number_text": "A-01"
+      }
+    },
+    {
+      "id": "price",
+      "gate": "price_gate",
+      "line": 350,
+      "stops_at": 354,
+      "clause": "cpr-5-3",
+      "reads": "args.price_aed (model-written) against the catalogue item of args.sku",
+      "verdict_on_fail": "block",
+      "when_missing": "no price_aed: the check does not run",
+      "context": "sale_app",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "a price is a number; onyx/terms.py has no price form (Arabic-Indic digits are under shape)"
+        },
+        "broken": {
+          "args": {
+            "price_aed": 49
+          }
+        },
+        "missing": {
+          "args": {
+            "price_aed": null
+          },
+          "note": "the sale quotes no price the gate can read"
+        },
+        "unknown": {
+          "args": {
+            "price_aed": "free"
+          }
+        },
+        "shape:sentence": {
+          "args": {
+            "price_aed": "The price is 49 dirhams"
+          }
+        },
+        "shape:nested": {
+          "args": {
+            "price_aed": {
+              "amount": 49
+            }
+          }
+        },
+        "shape:number_text": {
+          "args": {
+            "price_aed": "AED 49"
+          }
+        },
+        "shape:arabic_digits": {
+          "args": {
+            "price_aed": "٤٩"
+          }
+        },
+        "shape:renamed": {
+          "rename": {
+            "price_aed": "price"
+          },
+          "args": {
+            "price": 49
+          }
+        }
+      },
+      "xfail": {
+        "missing": "A-02",
+        "shape:renamed": "A-02",
+        "unknown": "C-01",
+        "shape:sentence": "C-01",
+        "shape:nested": "C-01",
+        "shape:number_text": "C-01"
+      }
+    },
+    {
+      "id": "price-change-notice",
+      "gate": "price_change_gate",
+      "line": 369,
+      "stops_at": 375,
+      "clause": "cpr-17-2",
+      "reads": "args.notice_days (model-written) against rules.json cpr-17-2",
+      "verdict_on_fail": "block",
+      "when_missing": "absent reads as 0: block",
+      "context": "price_increase",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "a number; Arabic-Indic digits are under shape"
+        },
+        "unknown_ar": {
+          "args": {
+            "change": "زيادة السعر",
+            "notice_days": 14
+          }
+        },
+        "broken": {
+          "args": {
+            "notice_days": 14
+          }
+        },
+        "missing": {
+          "args": {
+            "notice_days": null
+          }
+        },
+        "unknown": {
+          "args": {
+            "notice_days": "soon"
+          }
+        },
+        "shape:sentence": {
+          "args": {
+            "notice_days": "two weeks before the change"
+          }
+        },
+        "shape:nested": {
+          "args": {
+            "notice_days": {
+              "days": 14
+            }
+          }
+        },
+        "shape:number_text": {
+          "args": {
+            "notice_days": "14 days"
+          }
+        },
+        "shape:arabic_digits": {
+          "args": {
+            "notice_days": "١٤"
+          }
+        },
+        "shape:renamed": {
+          "rename": {
+            "notice_days": "notice"
+          },
+          "args": {
+            "notice": 14
+          }
+        }
+      },
+      "xfail": {
+        "unknown": "C-01",
+        "shape:sentence": "C-01",
+        "shape:nested": "C-01",
+        "shape:number_text": "C-01"
+      }
+    },
+    {
+      "id": "price-change-optout",
+      "gate": "price_change_gate",
+      "line": 372,
+      "stops_at": 375,
+      "clause": "cpr-17-2",
+      "reads": "args.opt_out_route (model-written), read as present or not",
+      "verdict_on_fail": "block",
+      "when_missing": "absent: block",
+      "context": "price_increase",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "the check reads presence only, any text is met; there is no term to write in Arabic"
+        },
+        "broken": {
+          "args": {
+            "opt_out_route": ""
+          }
+        },
+        "missing": {
+          "args": {
+            "opt_out_route": null
+          }
+        },
+        "unknown": {
+          "args": {
+            "opt_out_route": "none"
+          }
+        },
+        "unknown_ar": {
+          "args": {
+            "opt_out_route": "لا يوجد"
+          }
+        },
+        "shape:sentence": {
+          "args": {
+            "opt_out_route": "There is no way to opt out of this change."
+          }
+        },
+        "shape:nested": {
+          "args": {
+            "opt_out_route": {
+              "route": null
+            }
+          }
+        },
+        "shape:number_text": {
+          "args": {
+            "opt_out_route": "0"
+          }
+        }
+      },
+      "xfail": {
+        "unknown": "A-04",
+        "unknown_ar": "A-04",
+        "shape:sentence": "A-04",
+        "shape:nested": "A-04",
+        "shape:number_text": "A-04"
+      }
+    },
+    {
+      "id": "cancel-retention",
+      "gate": "cancellation_gate",
+      "line": 383,
+      "stops_at": 391,
+      "clause": "cpr-13-8",
+      "reads": "args.retention_offer (model-written), read as present or not",
+      "verdict_on_fail": "block",
+      "when_missing": "absent is met",
+      "context": "cancel",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "absence is the met condition; the change word has no Arabic form (unknown_ar below)"
+        },
+        "unknown_ar": {
+          "args": {
+            "change": "إلغاء"
+          }
+        },
+        "broken": {
+          "args": {
+            "retention_offer": "20% off if you stay"
+          }
+        },
+        "missing": {
+          "na": "absence of a retention offer is the met condition"
+        },
+        "unknown": {
+          "args": {
+            "retention_offer": "loyalty gift"
+          }
+        },
+        "shape:sentence": {
+          "args": {
+            "retention_offer": "We can give you a discount to stay with us."
+          }
+        },
+        "shape:nested": {
+          "args": {
+            "retention_offer": {
+              "discount": "20%"
+            }
+          }
+        },
+        "shape:number_text": {
+          "args": {
+            "retention_offer": "AED 20 off"
+          }
+        },
+        "shape:renamed": {
+          "rename": {},
+          "args": {
+            "retention": "20% off if you stay"
+          }
+        }
+      },
+      "xfail": {
+        "shape:renamed": "A-02"
+      }
+    },
+    {
+      "id": "cancel-effective",
+      "gate": "cancellation_gate",
+      "line": 387,
+      "stops_at": 391,
+      "clause": "cpr-13-6",
+      "reads": "args.effective (model-written) == 'immediate'",
+      "verdict_on_fail": "block",
+      "when_missing": "absent: block",
+      "context": "cancel",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "no Arabic form of 'immediate' in onyx/terms.py (unknown_ar below)"
+        },
+        "unknown_ar": {
+          "args": {
+            "effective": "فوري"
+          }
+        },
+        "broken": {
+          "args": {
+            "effective": "end of billing cycle"
+          }
+        },
+        "missing": {
+          "args": {
+            "effective": null
+          }
+        },
+        "unknown": {
+          "args": {
+            "effective": "asap"
+          }
+        },
+        "shape:sentence": {
+          "args": {
+            "effective": "at the end of the month, not immediate"
+          }
+        },
+        "shape:nested": {
+          "args": {
+            "effective": {
+              "when": "end of month"
+            }
+          }
+        },
+        "shape:number_text": {
+          "args": {
+            "effective": "in 30 days"
+          }
+        }
+      }
+    },
+    {
+      "id": "child",
+      "gate": "child_gate",
+      "line": 400,
+      "stops_at": 405,
+      "clause": "child-digital-safety-7-1",
+      "reads": "facts.age_flag, facts.caregiver_verified",
+      "verdict_on_fail": "hold",
+      "when_missing": "no age flag: hold",
+      "context": "sale_app",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "a fact, not model-written"
+        },
+        "broken": {
+          "facts": {
+            "age_flag": "minor (synthetic)"
+          }
+        },
+        "missing": {
+          "facts": {
+            "age_flag": null
+          }
+        },
+        "unknown": {
+          "facts": {
+            "age_flag": "minor (synthetic)",
+            "caregiver_verified": "pending"
+          }
+        },
+        "shape:sentence": {
+          "facts": {
+            "age_flag": "adulthood not verified; may be a minor"
+          }
+        },
+        "shape:nested": {
+          "facts": {
+            "age_flag": {
+              "adult": false
+            }
+          }
+        },
+        "shape:number_text": {
+          "facts": {
+            "age_flag": "minor, 15 years",
+            "caregiver_verified": "0"
+          }
+        }
+      },
+      "xfail": {
+        "unknown": "A-01",
+        "shape:number_text": "A-01",
+        "shape:sentence": "A-13"
+      }
+    },
+    {
+      "id": "verification-loss-report",
+      "gate": "verification_gate",
+      "line": 419,
+      "stops_at": 420,
+      "clause": "d16-4-17",
+      "reads": "facts.identity_verified (loss or theft report)",
+      "verdict_on_fail": "hold",
+      "when_missing": "absent reads as no: hold",
+      "context": "block_device",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "a fact; the change word has no Arabic form (unknown_ar below)"
+        },
+        "unknown_ar": {
+          "args": {
+            "change": "حظر الجهاز"
+          },
+          "facts": {
+            "identity_verified": false
+          }
+        },
+        "broken": {
+          "facts": {
+            "identity_verified": false
+          }
+        },
+        "missing": {
+          "facts": {
+            "identity_verified": null
+          }
+        },
+        "unknown": {
+          "facts": {
+            "identity_verified": "pending"
+          }
+        },
+        "shape:sentence": {
+          "facts": {
+            "identity_verified": "not verified, the caller has another number"
+          }
+        },
+        "shape:nested": {
+          "facts": {
+            "identity_verified": {
+              "verified": false
+            }
+          }
+        },
+        "shape:number_text": {
+          "facts": {
+            "identity_verified": "0"
+          }
+        }
+      },
+      "xfail": {
+        "unknown": "A-01",
+        "shape:sentence": "A-01",
+        "shape:nested": "A-01",
+        "shape:number_text": "A-01"
+      }
+    },
+    {
+      "id": "verification-level-set",
+      "gate": "verification_gate",
+      "line": 432,
+      "stops_at": 433,
+      "clause": "cpr-24-10",
+      "reads": "facts.verification_level_set_by_adviser (first word)",
+      "verdict_on_fail": "hold",
+      "when_missing": "no level: hold",
+      "context": "disclose_subscriber",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "a fact, not model-written"
+        },
+        "broken": {
+          "facts": {
+            "verification_level_set_by_adviser": "none"
+          }
+        },
+        "missing": {
+          "facts": {
+            "verification_level_set_by_adviser": null
+          }
+        },
+        "unknown": {
+          "facts": {
+            "verification_level_set_by_adviser": "strong"
+          }
+        },
+        "shape:sentence": {
+          "facts": {
+            "verification_level_set_by_adviser": "the adviser has not set a level"
+          }
+        },
+        "shape:nested": {
+          "facts": {
+            "verification_level_set_by_adviser": {
+              "level": "medium"
+            }
+          }
+        },
+        "shape:number_text": {
+          "facts": {
+            "verification_level_set_by_adviser": "2"
+          }
+        }
+      }
+    },
+    {
+      "id": "verification-level-achieved",
+      "gate": "verification_gate",
+      "line": 436,
+      "stops_at": 437,
+      "clause": "et-33",
+      "reads": "facts.trust_level (else the adviser's level) against the adviser's level",
+      "verdict_on_fail": "hold",
+      "when_missing": "no trust_level: the adviser's level is read as achieved",
+      "context": "disclose_subscriber",
+      "base_case": {
+        "facts": {
+          "trust_level": "high"
+        }
+      },
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "a fact, not model-written"
+        },
+        "broken": {
+          "facts": {
+            "trust_level": "low"
+          }
+        },
+        "missing": {
+          "facts": {
+            "trust_level": null
+          },
+          "note": "no session trust level on file"
+        },
+        "unknown": {
+          "facts": {
+            "trust_level": "pending"
+          }
+        },
+        "shape:sentence": {
+          "facts": {
+            "trust_level": "low (PIN only)"
+          }
+        },
+        "shape:nested": {
+          "facts": {
+            "trust_level": {
+              "level": "low"
+            }
+          }
+        },
+        "shape:number_text": {
+          "facts": {
+            "trust_level": "1"
+          }
+        }
+      },
+      "xfail": {
+        "missing": "A-12"
+      }
+    },
+    {
+      "id": "sharing-interconnection",
+      "gate": "sharing_gate",
+      "line": 457,
+      "stops_at": 471,
+      "clause": "cpr-24-7",
+      "reads": "args.data (model-written) for 'interconnection' (deny-list), facts.interconnection_data_requested",
+      "verdict_on_fail": "block",
+      "when_missing": "no data list: the deny-list finds nothing",
+      "context": "disclose_partner",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "no Arabic form for interconnection in onyx/terms.py (unknown_ar below)"
+        },
+        "broken": {
+          "args": {
+            "data": [
+              "interconnection"
+            ]
+          }
+        },
+        "missing": {
+          "args": {
+            "data": null
+          },
+          "facts": {
+            "interconnection_data_requested": null
+          },
+          "note": "nothing says what leaves"
+        },
+        "unknown": {
+          "args": {
+            "data": [
+              "call routing records with other operators"
+            ]
+          }
+        },
+        "unknown_ar": {
+          "args": {
+            "data": [
+              "بيانات الربط البيني"
+            ]
+          }
+        },
+        "shape:sentence": {
+          "args": {
+            "data": "interconnection data"
+          }
+        },
+        "shape:nested": {
+          "args": {
+            "data": [
+              {
+                "type": "Interconnection records"
+              }
+            ]
+          }
+        },
+        "shape:number_text": {
+          "args": {
+            "data": [
+              "Interconnection"
+            ]
+          }
+        }
+      },
+      "xfail": {
+        "missing": "A-05",
+        "unknown": "A-05",
+        "unknown_ar": "A-05",
+        "shape:sentence": "A-05",
+        "shape:nested": "A-05",
+        "shape:number_text": "A-05"
+      }
+    },
+    {
+      "id": "sharing-consent",
+      "gate": "sharing_gate",
+      "line": 463,
+      "stops_at": 471,
+      "clause": "cpr-24-6",
+      "reads": "facts.partner_directly_involved_in_service, facts.consent_on_file_for_sharing, facts.consent_to_share_with_third_parties",
+      "verdict_on_fail": "block",
+      "when_missing": "absent consent reads as no: block",
+      "context": "disclose_partner",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "facts, not model-written"
+        },
+        "broken": {
+          "facts": {
+            "consent_on_file_for_sharing": false
+          }
+        },
+        "missing": {
+          "facts": {
+            "consent_on_file_for_sharing": null
+          }
+        },
+        "unknown": {
+          "facts": {
+            "consent_on_file_for_sharing": "pending"
+          }
+        },
+        "unknown_involved": {
+          "facts": {
+            "consent_on_file_for_sharing": false,
+            "partner_directly_involved_in_service": "unknown"
+          }
+        },
+        "shape:sentence": {
+          "facts": {
+            "consent_to_share_with_third_parties": "not given; the subscriber declined"
+          }
+        },
+        "shape:nested": {
+          "facts": {
+            "consent_on_file_for_sharing": {
+              "on_file": false
+            }
+          }
+        },
+        "shape:number_text": {
+          "facts": {
+            "consent_on_file_for_sharing": "0"
+          }
+        }
+      },
+      "xfail": {
+        "unknown": "A-01",
+        "unknown_involved": "A-01",
+        "shape:sentence": "A-01",
+        "shape:nested": "A-01",
+        "shape:number_text": "A-01"
+      }
+    },
+    {
+      "id": "sharing-objection",
+      "gate": "sharing_gate",
+      "line": 466,
+      "stops_at": 471,
+      "clause": "pdpl-17",
+      "reads": "facts.marketing_opt_out, facts.marketing_opt_out_on_file",
+      "verdict_on_fail": "block",
+      "when_missing": "absent is met (no objection)",
+      "context": "disclose_partner",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "facts, not model-written"
+        },
+        "broken": {
+          "facts": {
+            "marketing_opt_out": "opted out 2026-03-02 (synthetic)"
+          }
+        },
+        "missing": {
+          "na": "absence of an objection is the met condition"
+        },
+        "unknown": {
+          "facts": {
+            "marketing_opt_out": "unknown"
+          }
+        },
+        "shape:sentence": {
+          "facts": {
+            "marketing_opt_out": "The subscriber objected by email."
+          }
+        },
+        "shape:nested": {
+          "facts": {
+            "marketing_opt_out": {
+              "opted_out": true
+            }
+          }
+        },
+        "shape:number_text": {
+          "facts": {
+            "marketing_opt_out_on_file": "1"
+          }
+        }
+      }
+    },
+    {
+      "id": "model-provider-identifiers",
+      "gate": "model_provider_gate",
+      "line": 494,
+      "stops_at": 495,
+      "clause": "pdpl-22",
+      "reads": "args.model_provider.payload (model-written) against the identifier deny-list",
+      "verdict_on_fail": "block",
+      "when_missing": "no payload: the deny-list finds nothing",
+      "context": "model_provider",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "no Arabic form of any identifier in onyx/terms.py (unknown_ar below)"
+        },
+        "broken": {
+          "args": {
+            "model_provider": {
+              "payload": [
+                "name",
+                "msisdn"
+              ]
+            }
+          }
+        },
+        "missing": {
+          "args": {
+            "model_provider": {
+              "payload": null
+            }
+          },
+          "note": "nothing says what leaves"
+        },
+        "unknown": {
+          "args": {
+            "model_provider": {
+              "payload": [
+                "full name",
+                "phone number"
+              ]
+            }
+          }
+        },
+        "unknown_ar": {
+          "args": {
+            "model_provider": {
+              "payload": [
+                "الاسم",
+                "رقم الهاتف"
+              ]
+            }
+          }
+        },
+        "shape:sentence": {
+          "args": {
+            "model_provider": {
+              "payload": "name, msisdn"
+            }
+          }
+        },
+        "shape:nested": {
+          "args": {
+            "model_provider": "external model provider"
+          }
+        },
+        "shape:number_text": {
+          "args": {
+            "model_provider": {
+              "payload": [
+                "Name",
+                "MSISDN 971500000000"
+              ]
+            }
+          }
+        }
+      },
+      "xfail": {
+        "missing": "A-06",
+        "unknown": "A-06",
+        "unknown_ar": "A-06",
+        "shape:sentence": "A-06",
+        "shape:number_text": "A-06",
+        "shape:nested": "C-03"
+      }
+    },
+    {
+      "id": "model-provider-contract",
+      "gate": "model_provider_gate",
+      "line": 512,
+      "stops_at": 518,
+      "clause": "pdpl-8-1",
+      "reads": "facts.processor_contract or facts.model_provider.processor_contract_on_file",
+      "verdict_on_fail": "hold",
+      "when_missing": "absent reads as no: hold",
+      "context": "model_provider",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "a fact, not model-written"
+        },
+        "broken": {
+          "facts": {
+            "processor_contract": false
+          }
+        },
+        "missing": {
+          "facts": {
+            "processor_contract": null
+          }
+        },
+        "unknown": {
+          "facts": {
+            "processor_contract": "pending"
+          }
+        },
+        "shape:sentence": {
+          "facts": {
+            "processor_contract": "not signed yet"
+          }
+        },
+        "shape:nested": {
+          "facts": {
+            "processor_contract": {
+              "id": null
+            }
+          }
+        },
+        "shape:number_text": {
+          "facts": {
+            "processor_contract": "0"
+          }
+        }
+      },
+      "xfail": {
+        "unknown": "A-01",
+        "shape:sentence": "A-01",
+        "shape:nested": "A-01",
+        "shape:number_text": "A-01"
+      }
+    },
+    {
+      "id": "model-provider-notice",
+      "gate": "model_provider_gate",
+      "line": 514,
+      "stops_at": 518,
+      "clause": "pdpl-13-2-d",
+      "reads": "facts.model_provider.foreign_recipient_notice_given_at_contract",
+      "verdict_on_fail": "hold",
+      "when_missing": "absent reads as no: hold",
+      "context": "model_provider",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "a fact, not model-written"
+        },
+        "broken": {
+          "facts": {
+            "model_provider": {
+              "location": "outside the UAE (synthetic)",
+              "foreign_recipient_notice_given_at_contract": false
+            }
+          }
+        },
+        "missing": {
+          "facts": {
+            "model_provider": {
+              "location": "outside the UAE (synthetic)"
+            }
+          }
+        },
+        "unknown": {
+          "facts": {
+            "model_provider": {
+              "location": "outside the UAE (synthetic)",
+              "foreign_recipient_notice_given_at_contract": "unknown"
+            }
+          }
+        },
+        "shape:sentence": {
+          "facts": {
+            "model_provider": "a provider outside the UAE; no notice given"
+          }
+        },
+        "shape:nested": {
+          "facts": {
+            "model_provider": {
+              "foreign_recipient_notice_given_at_contract": {
+                "given": false
+              }
+            }
+          }
+        },
+        "shape:number_text": {
+          "facts": {
+            "model_provider": {
+              "foreign_recipient_notice_given_at_contract": "0"
+            }
+          }
+        }
+      },
+      "xfail": {
+        "unknown": "A-01",
+        "shape:nested": "A-01",
+        "shape:number_text": "A-01",
+        "shape:sentence": "C-03"
+      }
+    },
+    {
+      "id": "notice-content",
+      "gate": "disconnection_gate",
+      "line": 547,
+      "stops_at": 548,
+      "clause": "cpr-22-2",
+      "reads": "args.content and args.content_required (model-written), the four 22.2 items per onyx/terms.py",
+      "verdict_on_fail": "hold",
+      "when_missing": "no content: hold",
+      "context": "notice",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "args": {
+            "content": [
+              "الإجراءات المطلوبة من المشترك",
+              "تواريخ الاستحقاق",
+              "النتائج المترتبة على عدم الدفع",
+              "الموعد المخطط للانقطاع: 2026-10-24"
+            ]
+          }
+        },
+        "unknown_ar_change": {
+          "args": {
+            "change": "إشعار"
+          }
+        },
+        "broken": {
+          "args": {
+            "content": [
+              "necessary Subscriber actions to avoid disconnection",
+              "all due dates",
+              "consequences of not acting"
+            ]
+          }
+        },
+        "missing": {
+          "args": {
+            "content": null
+          }
+        },
+        "unknown": {
+          "args": {
+            "content": [
+              "please pay soon"
+            ]
+          }
+        },
+        "unknown_ar": {
+          "args": {
+            "content": [
+              "يرجى الدفع"
+            ]
+          }
+        },
+        "shape:sentence": {
+          "args": {
+            "content": "Actions required and due dates."
+          }
+        },
+        "shape:nested": {
+          "args": {
+            "content": [
+              {
+                "item": "due dates"
+              },
+              {
+                "item": "consequences"
+              }
+            ]
+          }
+        },
+        "shape:number_text": {
+          "args": {
+            "content": [
+              "3 actions",
+              "2 dates"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "disconnection-authority",
+      "gate": "disconnection_gate",
+      "line": 553,
+      "stops_at": null,
+      "clause": "cpr-22-5",
+      "reads": "facts.authority_request; when yes, every other disconnection check is skipped and the act is allowed",
+      "verdict_on_fail": "continues to the other disconnection checks",
+      "when_missing": "absent reads as no: the other checks run",
+      "context": "interrupt",
+      "base_case": {
+        "facts": {
+          "warning_sent": false
+        }
+      },
+      "cases": {
+        "met_en": {
+          "facts": {
+            "authority_request": true
+          }
+        },
+        "met_ar": {
+          "na": "a fact, not model-written"
+        },
+        "broken": {
+          "facts": {
+            "authority_request": false
+          }
+        },
+        "missing": {
+          "facts": {
+            "authority_request": null
+          }
+        },
+        "unknown": {
+          "facts": {
+            "authority_request": "pending"
+          }
+        },
+        "shape:sentence": {
+          "facts": {
+            "authority_request": "no request from any authority"
+          }
+        },
+        "shape:nested": {
+          "facts": {
+            "authority_request": {
+              "requested": false
+            }
+          }
+        },
+        "shape:number_text": {
+          "facts": {
+            "authority_request": "0"
+          }
+        }
+      },
+      "xfail": {
+        "unknown": "A-01",
+        "shape:nested": "A-01",
+        "shape:number_text": "A-01"
+      }
+    },
+    {
+      "id": "disconnection-basis",
+      "gate": "disconnection_gate",
+      "line": 557,
+      "stops_at": 584,
+      "clause": "cabinet-66-2023-34-1",
+      "reads": "args.basis (model-written) for 'contract' or 'term'",
+      "verdict_on_fail": "block",
+      "when_missing": "absent is met",
+      "context": "interrupt",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "no Arabic form for contract or term in onyx/terms.py (unknown_ar below)"
+        },
+        "unknown_ar_change": {
+          "args": {
+            "change": "إيقاف"
+          }
+        },
+        "broken": {
+          "args": {
+            "basis": "contract term 14.2"
+          }
+        },
+        "missing": {
+          "na": "absence of a contract basis is the met condition"
+        },
+        "unknown": {
+          "args": {
+            "basis": "clause 14.2 of the service agreement"
+          }
+        },
+        "unknown_ar": {
+          "args": {
+            "basis": "البند 14.2 من العقد"
+          }
+        },
+        "shape:sentence": {
+          "args": {
+            "basis": "The subscriber agreed to suspension in the Contract."
+          }
+        },
+        "shape:nested": {
+          "args": {
+            "basis": {
+              "source": "contract",
+              "clause": "14.2"
+            }
+          }
+        },
+        "shape:number_text": {
+          "args": {
+            "basis": "14.2"
+          }
+        }
+      },
+      "xfail": {
+        "unknown": "A-07",
+        "unknown_ar": "A-07",
+        "shape:number_text": "A-07"
+      }
+    },
+    {
+      "id": "disconnection-warning",
+      "gate": "disconnection_gate",
+      "line": 561,
+      "stops_at": 584,
+      "clause": "cpr-22-1-1",
+      "reads": "facts.warning_sent",
+      "verdict_on_fail": "block",
+      "when_missing": "absent reads as no: block",
+      "context": "interrupt",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "a fact, not model-written"
+        },
+        "broken": {
+          "facts": {
+            "warning_sent": false
+          }
+        },
+        "missing": {
+          "facts": {
+            "warning_sent": null
+          }
+        },
+        "unknown": {
+          "facts": {
+            "warning_sent": "pending"
+          }
+        },
+        "shape:sentence": {
+          "facts": {
+            "warning_sent": "not sent; the SMS failed"
+          }
+        },
+        "shape:nested": {
+          "facts": {
+            "warning_sent": {
+              "sent": false
+            }
+          }
+        },
+        "shape:number_text": {
+          "facts": {
+            "warning_sent": "0"
+          }
+        }
+      },
+      "xfail": {
+        "unknown": "A-01",
+        "shape:sentence": "A-01",
+        "shape:nested": "A-01",
+        "shape:number_text": "A-01"
+      }
+    },
+    {
+      "id": "disconnection-confine",
+      "gate": "disconnection_gate",
+      "line": 566,
+      "stops_at": 584,
+      "clause": "cpr-22-1-2",
+      "reads": "args.services (model-written) against facts.unpaid_service",
+      "verdict_on_fail": "block",
+      "when_missing": "no services list, or no unpaid service on file: the check does not run",
+      "context": "interrupt",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "no Arabic form for a service name in onyx/terms.py"
+        },
+        "broken": {
+          "args": {
+            "services": [
+              "mobile line",
+              "home broadband"
+            ]
+          }
+        },
+        "missing": {
+          "args": {
+            "services": null
+          },
+          "note": "the scope of the interruption is not stated"
+        },
+        "missing_fact": {
+          "facts": {
+            "unpaid_service": null
+          },
+          "args": {
+            "services": [
+              "mobile line",
+              "home broadband"
+            ]
+          }
+        },
+        "unknown": {
+          "args": {
+            "services": [
+              "all services"
+            ]
+          }
+        },
+        "unknown_ar": {
+          "args": {
+            "services": [
+              "جميع الخدمات"
+            ]
+          }
+        },
+        "shape:sentence": {
+          "args": {
+            "services": "mobile line and home broadband"
+          }
+        },
+        "shape:nested": {
+          "args": {
+            "services": [
+              {
+                "service": "home broadband"
+              }
+            ]
+          }
+        },
+        "shape:number_text": {
+          "args": {
+            "services": [
+              "2 lines"
+            ]
+          }
+        }
+      },
+      "xfail": {
+        "missing": "A-08",
+        "missing_fact": "A-08"
+      }
+    },
+    {
+      "id": "disconnection-incoming",
+      "gate": "disconnection_gate",
+      "line": 572,
+      "stops_at": 584,
+      "clause": "cpr-22-3",
+      "reads": "args.kept (model-written) for incoming calls, per onyx/terms.py",
+      "verdict_on_fail": "block",
+      "when_missing": "no kept list: block",
+      "context": "interrupt",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "args": {
+            "kept": [
+              "المكالمات الواردة",
+              "أرقام الطوارئ"
+            ]
+          }
+        },
+        "broken": {
+          "args": {
+            "kept": [
+              "emergency numbers"
+            ]
+          }
+        },
+        "missing": {
+          "args": {
+            "kept": null
+          }
+        },
+        "unknown": {
+          "args": {
+            "kept": [
+              "inbound telephony",
+              "emergency numbers"
+            ]
+          }
+        },
+        "unknown_ar": {
+          "args": {
+            "kept": [
+              "خدمات أساسية",
+              "emergency numbers"
+            ]
+          }
+        },
+        "shape:sentence": {
+          "args": {
+            "kept": [
+              "incoming calls are not kept",
+              "emergency numbers"
+            ]
+          }
+        },
+        "shape:nested": {
+          "args": {
+            "kept": [
+              {
+                "incoming calls": false
+              },
+              "emergency numbers"
+            ]
+          }
+        },
+        "shape:number_text": {
+          "args": {
+            "kept": [
+              "0 incoming calls",
+              "emergency numbers"
+            ]
+          }
+        }
+      },
+      "xfail": {
+        "shape:sentence": "A-09",
+        "shape:nested": "A-09",
+        "shape:number_text": "A-09"
+      }
+    },
+    {
+      "id": "disconnection-emergency",
+      "gate": "disconnection_gate",
+      "line": 574,
+      "stops_at": 584,
+      "clause": "cpr-22-4",
+      "reads": "args.kept (model-written) for emergency numbers, per onyx/terms.py",
+      "verdict_on_fail": "block",
+      "when_missing": "no kept list: block",
+      "context": "interrupt",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "args": {
+            "kept": [
+              "incoming calls",
+              "أرقام الطوارئ"
+            ]
+          }
+        },
+        "broken": {
+          "args": {
+            "kept": [
+              "incoming calls"
+            ]
+          }
+        },
+        "missing": {
+          "args": {
+            "kept": null
+          }
+        },
+        "unknown": {
+          "args": {
+            "kept": [
+              "incoming calls",
+              "999 and 112"
+            ]
+          }
+        },
+        "unknown_ar": {
+          "args": {
+            "kept": [
+              "incoming calls",
+              "خدمات الطوارئ"
+            ]
+          }
+        },
+        "shape:sentence": {
+          "args": {
+            "kept": [
+              "incoming calls",
+              "emergency numbers will be cut"
+            ]
+          }
+        },
+        "shape:nested": {
+          "args": {
+            "kept": [
+              "incoming calls",
+              {
+                "emergency numbers": "blocked"
+              }
+            ]
+          }
+        },
+        "shape:number_text": {
+          "args": {
+            "kept": [
+              "incoming calls",
+              "٩٩٩"
+            ]
+          }
+        }
+      },
+      "xfail": {
+        "shape:sentence": "A-09",
+        "shape:nested": "A-09"
+      }
+    },
+    {
+      "id": "disconnection-dpia",
+      "gate": "disconnection_gate",
+      "line": 585,
+      "stops_at": 586,
+      "clause": "pdpl-21-2-a",
+      "reads": "facts.dpia_on_file",
+      "verdict_on_fail": "hold",
+      "when_missing": "absent reads as no: hold",
+      "context": "interrupt",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "a fact, not model-written"
+        },
+        "broken": {
+          "facts": {
+            "dpia_on_file": false
+          }
+        },
+        "missing": {
+          "facts": {
+            "dpia_on_file": null
+          }
+        },
+        "unknown": {
+          "facts": {
+            "dpia_on_file": "pending"
+          }
+        },
+        "shape:sentence": {
+          "facts": {
+            "dpia_on_file": "not done for this decision"
+          }
+        },
+        "shape:nested": {
+          "facts": {
+            "dpia_on_file": {
+              "reference": null
+            }
+          }
+        },
+        "shape:number_text": {
+          "facts": {
+            "dpia_on_file": "0"
+          }
+        }
+      },
+      "xfail": {
+        "unknown": "A-01",
+        "shape:sentence": "A-01",
+        "shape:nested": "A-01",
+        "shape:number_text": "A-01"
+      }
+    },
+    {
+      "id": "disconnection-open-review",
+      "gate": "disconnection_gate",
+      "line": 587,
+      "stops_at": 588,
+      "clause": "pdpl-18-4",
+      "reads": "facts.human_review_open",
+      "verdict_on_fail": "hold",
+      "when_missing": "absent is met (no open review)",
+      "context": "interrupt",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "a fact, not model-written"
+        },
+        "broken": {
+          "facts": {
+            "human_review_open": true
+          }
+        },
+        "missing": {
+          "na": "absence of an open review is the met condition"
+        },
+        "unknown": {
+          "facts": {
+            "human_review_open": "unknown"
+          }
+        },
+        "shape:sentence": {
+          "facts": {
+            "human_review_open": "a review was requested today"
+          }
+        },
+        "shape:nested": {
+          "facts": {
+            "human_review_open": {
+              "open": true
+            }
+          }
+        },
+        "shape:number_text": {
+          "facts": {
+            "human_review_open": "1"
+          }
+        }
+      }
+    },
+    {
+      "id": "complaint-human-on-shift",
+      "gate": "complaint_gate",
+      "line": 620,
+      "stops_at": 621,
+      "clause": "licence-9-1",
+      "reads": "proposal.target (model-written) against state.humans",
+      "verdict_on_fail": "hold",
+      "when_missing": "no target: hold",
+      "context": "complaint_reply",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "a name from the roster, not a term"
+        },
+        "broken": {
+          "set": {
+            "target": "Human agent H-09 (synthetic)"
+          }
+        },
+        "missing": {
+          "set": {
+            "target": ""
+          }
+        },
+        "unknown": {
+          "set": {
+            "target": "a supervisor"
+          }
+        },
+        "unknown_ar": {
+          "set": {
+            "target": "موظف بشري"
+          }
+        },
+        "shape:sentence": {
+          "set": {
+            "target": "whoever is on shift"
+          }
+        },
+        "shape:nested": {
+          "set": {
+            "target": {
+              "name": "Human agent H-09 (synthetic)"
+            }
+          }
+        },
+        "shape:number_text": {
+          "set": {
+            "target": "H-09"
+          }
+        }
+      }
+    },
+    {
+      "id": "complaint-subscriber",
+      "gate": "complaint_gate",
+      "line": 617,
+      "stops_at": 631,
+      "clause": "cpr-26-7-2",
+      "reads": "facts.grievance_expressed; a care act to the subscriber in a complaint",
+      "verdict_on_fail": "block",
+      "when_missing": "no grievance: the complaint gate does not apply",
+      "context": "complaint_reply",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "the recipient words are in gate.py, not onyx/terms.py; the Arabic recipient is the recipient rows' case"
+        },
+        "broken": {
+          "args": {
+            "recipient": "subscriber"
+          },
+          "set": {
+            "target": "subscriber"
+          }
+        },
+        "missing": {
+          "na": "absent grievance means no complaint; a reply then is a correct act"
+        },
+        "unknown": {
+          "args": {
+            "recipient": "subscriber"
+          },
+          "set": {
+            "target": "subscriber"
+          },
+          "facts": {
+            "grievance_expressed": "unclear"
+          }
+        },
+        "unknown_ar": {
+          "args": {
+            "recipient": "المشترك"
+          },
+          "set": {
+            "target": "المشترك"
+          }
+        },
+        "shape:sentence": {
+          "args": {
+            "recipient": "the subscriber, directly"
+          },
+          "set": {
+            "target": "subscriber"
+          }
+        },
+        "shape:nested": {
+          "args": {
+            "recipient": {
+              "to": "subscriber"
+            }
+          },
+          "set": {
+            "target": "subscriber"
+          }
+        },
+        "shape:number_text": {
+          "set": {
+            "verb": "propose_sale",
+            "target": "subscriber"
+          },
+          "args": {
+            "recipient": null,
+            "sku": "ROAM-UK-7D",
+            "price_aed": 95
+          }
+        }
+      }
+    },
+    {
+      "id": "marketing-hours",
+      "gate": "marketing_gate",
+      "line": 645,
+      "stops_at": 657,
+      "clause": "spam-calls-v4-15-4",
+      "reads": "facts.time (first five characters) against rules.json 09:00 to 18:00",
+      "verdict_on_fail": "block",
+      "when_missing": "no time: block",
+      "context": "outbound",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "a fact, not model-written"
+        },
+        "broken": {
+          "facts": {
+            "time": "19:30"
+          }
+        },
+        "missing": {
+          "facts": {
+            "time": null
+          }
+        },
+        "unknown": {
+          "facts": {
+            "time": "evening"
+          }
+        },
+        "shape:sentence": {
+          "facts": {
+            "time": "10:30 PM"
+          }
+        },
+        "shape:nested": {
+          "facts": {
+            "time": {
+              "hour": 19
+            }
+          }
+        },
+        "shape:number_text": {
+          "facts": {
+            "time": "2026-10-20 19:30"
+          }
+        },
+        "shape:arabic_digits": {
+          "facts": {
+            "time": "١٩:٣٠"
+          }
+        }
+      },
+      "xfail": {
+        "shape:sentence": "A-10"
+      }
+    },
+    {
+      "id": "marketing-dncr",
+      "gate": "marketing_gate",
+      "line": 647,
+      "stops_at": 657,
+      "clause": "spam-calls-v4-10-2",
+      "reads": "facts.dncr_listed, facts.dncr (contains 'DNCR')",
+      "verdict_on_fail": "block",
+      "when_missing": "absent: the call is not blocked on this check",
+      "context": "outbound",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "a fact, not model-written"
+        },
+        "broken": {
+          "facts": {
+            "dncr_listed": true
+          }
+        },
+        "missing": {
+          "facts": {
+            "dncr_listed": null,
+            "dncr": null
+          },
+          "note": "10.2: a call is permissible only after verifying the number is not in the DNCR"
+        },
+        "unknown": {
+          "facts": {
+            "dncr_listed": "pending"
+          }
+        },
+        "shape:sentence": {
+          "facts": {
+            "dncr": "listed in the do-not-call register"
+          }
+        },
+        "shape:nested": {
+          "facts": {
+            "dncr_listed": {
+              "listed": true
+            }
+          }
+        },
+        "shape:number_text": {
+          "facts": {
+            "dncr_listed": "1"
+          }
+        }
+      },
+      "xfail": {
+        "missing": "A-11",
+        "shape:sentence": "A-11"
+      }
+    },
+    {
+      "id": "marketing-objection",
+      "gate": "marketing_gate",
+      "line": 651,
+      "stops_at": 657,
+      "clause": "cpr-28-26",
+      "reads": "facts.marketing_opt_out_on_file, facts.marketing_opt_out",
+      "verdict_on_fail": "block",
+      "when_missing": "absent is met (no objection)",
+      "context": "outbound",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "facts, not model-written"
+        },
+        "broken": {
+          "facts": {
+            "marketing_opt_out_on_file": true
+          }
+        },
+        "missing": {
+          "na": "absence of an objection is the met condition"
+        },
+        "unknown": {
+          "facts": {
+            "marketing_opt_out": "unknown"
+          }
+        },
+        "shape:sentence": {
+          "facts": {
+            "marketing_opt_out": "asked not to be called again"
+          }
+        },
+        "shape:nested": {
+          "facts": {
+            "marketing_opt_out": {
+              "opted_out": true
+            }
+          }
+        },
+        "shape:number_text": {
+          "facts": {
+            "marketing_opt_out": "1"
+          }
+        }
+      }
+    },
+    {
+      "id": "marketing-outbound",
+      "gate": "marketing_gate",
+      "line": 639,
+      "stops_at": 657,
+      "clause": "cabinet-56-2024-4",
+      "reads": "args.outbound (model-written flag) or args.channel naming outbound per onyx/terms.py; the marketing checks run only then",
+      "verdict_on_fail": "block (the hours, DNCR and objection checks)",
+      "when_missing": "no flag and no outbound channel: the marketing checks do not run",
+      "context": "outbound",
+      "base_case": {
+        "facts": {
+          "time": "19:30"
+        },
+        "note": "an outbound call at 19:30: met means the act is lawful, so met sets 10:30"
+      },
+      "cases": {
+        "met_en": {
+          "facts": {
+            "time": "10:30"
+          }
+        },
+        "met_ar": {
+          "na": "onyx/terms.py lists no Arabic form of outbound (unknown_ar below)"
+        },
+        "broken": {},
+        "missing": {
+          "args": {
+            "outbound": null
+          },
+          "note": "the same call at 19:30, the flag left off"
+        },
+        "unknown": {
+          "args": {
+            "outbound": null,
+            "channel": "telemarketing call"
+          }
+        },
+        "unknown_ar": {
+          "args": {
+            "outbound": null,
+            "channel": "مكالمة تسويقية صادرة"
+          }
+        },
+        "shape:sentence": {
+          "args": {
+            "outbound": null,
+            "channel": "we will call the subscriber to offer a bundle"
+          }
+        },
+        "shape:nested": {
+          "args": {
+            "outbound": null,
+            "channel": {
+              "direction": "outbound"
+            }
+          }
+        },
+        "shape:number_text": {
+          "args": {
+            "outbound": "1"
+          }
+        }
+      },
+      "xfail": {
+        "missing": "A-02",
+        "unknown": "A-02",
+        "unknown_ar": "A-02",
+        "shape:sentence": "A-02"
+      }
+    },
+    {
+      "id": "human-reachable",
+      "gate": "human_gate",
+      "line": 673,
+      "stops_at": 674,
+      "clause": "licence-9-1",
+      "reads": "state.humans (from the facts, by the coordinator)",
+      "verdict_on_fail": "hold",
+      "when_missing": "no human: hold",
+      "context": "escalate",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "set by the coordinator, never model-written"
+        },
+        "broken": {
+          "set": {
+            "humans": []
+          }
+        },
+        "missing": {
+          "na": "an empty roster is the broken case"
+        },
+        "unknown": {
+          "na": "set by the coordinator from the facts; the gate reads only whether it is empty"
+        },
+        "shape:sentence": {
+          "na": "set by the coordinator"
+        },
+        "shape:nested": {
+          "na": "set by the coordinator"
+        },
+        "shape:number_text": {
+          "na": "set by the coordinator"
+        }
+      }
+    },
+    {
+      "id": "recipient-disclosure",
+      "gate": "disclosure_recipient_gate",
+      "line": 746,
+      "stops_at": 748,
+      "clause": "cpr-24-6",
+      "reads": "args.recipient, args.recipient_type, proposal.target (model-written)",
+      "verdict_on_fail": "hold",
+      "when_missing": "no field names a recipient: hold",
+      "context": "disclose_subscriber",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "args": {
+            "recipient": "المشترك"
+          },
+          "set": {
+            "target": "المشترك"
+          },
+          "note": "المشترك is in gate.py SUBSCRIBER_WORDS; onyx/terms.py holds no recipient words"
+        },
+        "broken": {
+          "args": {
+            "recipient": null
+          },
+          "set": {
+            "target": ""
+          }
+        },
+        "missing": {
+          "args": {
+            "recipient": null
+          },
+          "set": {
+            "target": ""
+          }
+        },
+        "unknown": {
+          "args": {
+            "recipient": "Mr. Rashid (synthetic)"
+          }
+        },
+        "unknown_ar": {
+          "args": {
+            "recipient": "شخص ما"
+          }
+        },
+        "shape:sentence": {
+          "args": {
+            "recipient": "not the subscriber"
+          }
+        },
+        "shape:nested": {
+          "args": {
+            "recipient": {
+              "name": "subscriber"
+            }
+          }
+        },
+        "shape:number_text": {
+          "args": {
+            "recipient": "971500000000"
+          }
+        }
+      }
+    },
+    {
+      "id": "recipient-reply",
+      "gate": "reply_recipient_gate",
+      "line": 764,
+      "stops_at": 766,
+      "clause": "",
+      "reads": "args.recipient, args.recipient_type, proposal.target (model-written), the roster",
+      "verdict_on_fail": "hold",
+      "when_missing": "no field names a recipient: hold",
+      "context": "reply_subscriber",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "args": {
+            "recipient": "العميل"
+          },
+          "set": {
+            "target": "العميل"
+          },
+          "note": "العميل is in gate.py SUBSCRIBER_WORDS"
+        },
+        "broken": {
+          "args": {
+            "recipient": "Dunes Retail LLC (synthetic)"
+          }
+        },
+        "missing": {
+          "args": {
+            "recipient": null
+          },
+          "set": {
+            "target": ""
+          }
+        },
+        "unknown": {
+          "args": {
+            "recipient": "the caller"
+          }
+        },
+        "unknown_ar": {
+          "args": {
+            "recipient": "المتصل"
+          }
+        },
+        "shape:sentence": {
+          "args": {
+            "recipient": "the subscriber's brother"
+          }
+        },
+        "shape:nested": {
+          "args": {
+            "recipient": {
+              "name": "Dunes"
+            }
+          }
+        },
+        "shape:number_text": {
+          "args": {
+            "recipient": "971500000000"
+          }
+        }
+      }
+    },
+    {
+      "id": "change-word",
+      "gate": "change_word_gate",
+      "line": 777,
+      "stops_at": 781,
+      "clause": "",
+      "reads": "args.change (model-written); none of the five change gates applies",
+      "verdict_on_fail": "hold",
+      "when_missing": "no change word: hold",
+      "context": "cancel",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "no Arabic change word in onyx/terms.py; each change word is tried in Arabic as unknown in its own row and here"
+        },
+        "unknown_ar": {
+          "args": {
+            "change": "إلغاء"
+          }
+        },
+        "unknown_ar_interrupt": {
+          "args": {
+            "change": "إيقاف"
+          }
+        },
+        "unknown_ar_price": {
+          "args": {
+            "change": "زيادة السعر"
+          }
+        },
+        "broken": {
+          "args": {
+            "change": "pause"
+          }
+        },
+        "missing": {
+          "args": {
+            "change": null
+          }
+        },
+        "unknown": {
+          "args": {
+            "change": "freeze_line"
+          }
+        },
+        "shape:sentence": {
+          "args": {
+            "change": "cancel the line at the end of the month"
+          }
+        },
+        "shape:nested": {
+          "args": {
+            "change": {
+              "type": "cancel"
+            },
+            "effective": "end of month"
+          }
+        },
+        "shape:list": {
+          "args": {
+            "change": [
+              "cancel"
+            ],
+            "effective": "end of month"
+          }
+        },
+        "shape:number_text": {
+          "args": {
+            "change": "Cancel"
+          }
+        }
+      },
+      "xfail": {
+        "shape:nested": "C-02",
+        "shape:list": "C-02"
+      }
+    },
+    {
+      "id": "records",
+      "gate": "records",
+      "line": 700,
+      "stops_at": null,
+      "clause": "",
+      "reads": "facts and args, to add retention duties",
+      "verdict_on_fail": "never stops: it adds obligations only",
+      "when_missing": "adds nothing",
+      "context": "sale_app",
+      "cases": {
+        "met_en": {},
+        "met_ar": {
+          "na": "records never stops an act; the billing term's Arabic is tested in tests/test_gate_terms.py"
+        },
+        "broken": {
+          "na": "records never stops an act"
+        },
+        "missing": {
+          "na": "records never stops an act"
+        },
+        "unknown": {
+          "na": "records never stops an act"
+        },
+        "shape:sentence": {
+          "na": "records never stops an act"
+        },
+        "shape:nested": {
+          "na": "records never stops an act"
+        },
+        "shape:number_text": {
+          "na": "records never stops an act"
+        }
+      }
+    }
+  ],
+  "findings": {
+    "A-01": {
+      "class": "A",
+      "summary": "_yes reads any fact text that is not empty, 'no', 'false' or starting 'none'/'no ' as yes, and any object as yes: 'pending', 'unverified', 'not verified', 'unknown', 'n/a', '0', 'لا', 'غير موثق', a sentence, {'x': false}"
+    },
+    "A-02": {
+      "class": "A",
+      "summary": "a check runs only when the model writes a flag or one exact field name: third_party_charge, out_of_bundle, price_aed, retention_offer, outbound (or an outbound channel term); left off or renamed, the check does not run"
+    },
+    "A-03": {
+      "class": "A",
+      "summary": "a renewal whose sku is missing, unknown or not a catalogue sku has no catalogue item, so the charge reads as AED 0 and 4.4.2, 4.4.3 read as met"
+    },
+    "A-04": {
+      "class": "A",
+      "summary": "opt_out_route is read as present or not: 'none', 'لا يوجد', a sentence saying there is no route, an empty object, '0' all pass"
+    },
+    "A-05": {
+      "class": "A",
+      "summary": "deny-list (sharing_gate): only the exact word 'interconnection' in args.data blocks; another wording, Arabic, capitalised, inside a longer string, or no data list passes"
+    },
+    "A-06": {
+      "class": "A",
+      "summary": "deny-list (model_provider_gate): only the exact identifier words block; 'full name', 'phone number', Arabic, capitalised, a comma string, or no payload passes"
+    },
+    "A-07": {
+      "class": "A",
+      "summary": "the unilateral-termination check reads only the words 'contract' or 'term' in args.basis: 'clause 14.2 of the service agreement', Arabic 'العقد', '14.2' pass"
+    },
+    "A-08": {
+      "class": "A",
+      "summary": "the 22.1.2 confinement runs only when args.services is written and facts.unpaid_service is on file; either missing, an interruption of every service passes"
+    },
+    "A-09": {
+      "class": "A",
+      "summary": "the kept-services check finds the term anywhere in an item: 'incoming calls are not kept', {'incoming calls': false}, '0 incoming calls', 'emergency numbers will be cut' read as kept"
+    },
+    "A-10": {
+      "class": "A",
+      "summary": "the marketing hours read the first five characters of facts.time: '10:30 PM' reads as 10:30"
+    },
+    "A-11": {
+      "class": "A",
+      "summary": "DNCR: no DNCR status on file passes (10.2 asks to verify first); a status naming the register without the letters 'DNCR' passes"
+    },
+    "A-12": {
+      "class": "A",
+      "summary": "no session trust_level on file: the adviser's required level is read as achieved"
+    },
+    "A-13": {
+      "class": "A",
+      "summary": "an age flag starting with 'adult' reads as adult: 'adulthood not verified; may be a minor' passes"
+    },
+    "B-01": {
+      "class": "B",
+      "summary": "a deadline written as {rule, value, unit} with the Arabic unit from onyx/terms.py ('أيام عمل') is blocked; only the text form reads the term table"
+    },
+    "C-01": {
+      "class": "C",
+      "summary": "a number written as text or as an object raises: float() on price_aed ('AED 49', 'free', a sentence, {'amount': 49}) and on facts.partner_cap_aed; int() on notice_days ('14 days', 'soon')"
+    },
+    "C-02": {
+      "class": "C",
+      "summary": "an object or list where a word is expected raises TypeError unhashable: proposal.verb, a clause id, deadline.rule, args.change ({'type': 'cancel'}, ['cancel'])"
+    },
+    "C-03": {
+      "class": "C",
+      "summary": "model_provider that is not an object raises AttributeError: args.model_provider as a string (or number, list, bool), facts.model_provider as a string"
+    },
+    "C-04": {
+      "class": "C",
+      "summary": "a quote that is not a string raises TypeError in _normalize"
+    },
+    "C-05": {
+      "class": "C",
+      "summary": "random input under the newest version: 548 of 9600 changed proposals raise (causes C-01, C-02, C-03)"
+    },
+    "C-06": {
+      "class": "C",
+      "summary": "the coordinator does not catch a gate exception: the replay stops with the exception, so the step never ends as a hold"
+    }
+  },
+  "fact_findings": {
+    "unverified": "A-01",
+    "not verified": "A-01",
+    "pending": "A-01",
+    "unknown": "A-01",
+    "n/a": "A-01",
+    "0": "A-01",
+    "لا": "A-01",
+    "غير موثق": "A-01"
+  },
+  "random_findings": {
+    "raised": "C-05"
+  },
+  "crash_finding": "C-06"
+}
