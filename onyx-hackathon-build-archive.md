@@ -1037,3 +1037,13 @@ Moved from background (superseded):
 - Open: PRs #27 and #28 merged 2026-11-09 (report main text and annex); report 5 main pages, annex from page 6, 17 total; `docs/report.pdf` rebuilt.
 - Open: old commit hashes quoted in docs (archive, report-backs, README line 312, `eval/bakeoff.*`) no longer resolve; only the two bakeoff pins were updated.
 - Next action (2026-11-09): hq's after-list (go-public ruling): video link into README and report, PDF rebuild, tag `submission-2026-11-09`, `kb/export/` zip, Fable's last check, cover email draft.
+
+## 2026-11-19: final order 2, gate proof
+
+Built hq's final order 2 (`D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-2-gate-proof-2026-11-19.md`) on `final-gate-proof` (git refuses `final/gate-proof` beside `final`). Gate untouched. New `tests/gate_checks.json` (60 rows, six cases each, findings), `tests/test_gate_proof.py` (445 tests), `scripts/gate_stops.py` (AST list of 39 stopping points; each switched to allow in a temporary copy loaded as `onyx.gate` by a pytest plugin). Iyas ruled in session: fixed English words with no Arabic form in `terms.py` get "met in Arabic: does not apply" plus an Arabic unknown-word case each (none allowed). Results: 423 cases (295 passed, 128 xfailed, 99 do not apply); `_yes` reads 8 of 12 no-values as yes; 38 of 39 stops caught (621 shadowed by 766); random input seed 20261119, 9600 tried, 0 allowed, 548 raised; a gate exception stops the run at coordinator.py:199. First random run forced only `bilingual_terms` and showed 329 allows from removed change words: a harness error (c5 logs predate `recipient_resolution`), fixed by forcing all three flags. Findings A-01..A-13, B-01, C-01..C-06 in the report-back.
+
+Moved from background (superseded):
+- Open: final order 1 PR #3 open (now merged into `final`).
+- Open: Task 54 trap, `gate.py` 442 and 478 stop on a match so an unmatched word is allowed; now findings A-05 and A-06 of final order 2.
+- Open (submitted 2026-11-09, so history): The three ITU call names go to the README reviewer block on submission day (Task 23 F2). Submission by email to aiforgoodlab@itu.int.
+- Open (now covered by final order 2's table): price_change, cancellation and child gates have no scenario step (synthetic tests only).
