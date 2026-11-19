@@ -4,7 +4,7 @@ Updated 2026-11-19 (wrap, final order 3 stopped before code, Opus). Handover for
 
 ## Objective
 
-Build hq's final order 3 (`D:\Projects\hq\mizani-for-good-hackathoninal-order-3-gate-fail-closed-2026-11-19.md`) on branch `final-gate-fail-closed` (made from `final` 9bd15bf), PR into `final`. Never main; tag `submission-2026-11-10` untouched.
+Build hq's final order 3 (`D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-3-gate-fail-closed-2026-11-19.md`) on branch `final-gate-fail-closed` (made from `final` 9bd15bf), PR into `final`. Never main; tag `submission-2026-11-10` untouched.
 
 ## State
 
