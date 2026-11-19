@@ -1,28 +1,25 @@
 # Working brief: onyx-hackathon-build
 
-Updated 2026-11-09 (wrap after going public, Opus). Handover for the next session.
+Updated 2026-11-19 (wrap after final order 1, Opus). Handover for the next session.
 
 ## Objective
 
-Submission day. The repo is public and Pages is live. What is left is hq's after-list: video link into README and
-report, PDF rebuild, tag `submission-2026-11-09`, `kb/export/` zip, Fable's last check, cover email draft.
+Post-submission "final orders" from hq (`D:\Projects\hq\mizan\ai-for-good-hackathon\`), one per session, each on a
+`final-<x>` branch cut from `final`, with a PR into `final`. Never push or merge into main; never move tag
+`submission-2026-11-10`.
 
 ## State
 
-- `origin` is the public `SHRA1M/onyx-hackathon-build`: `main` and 8 tags. Internal notes cleaned before
-  publishing.
-- 1200 tests pass, selftest 0.
-- Never write another team's name in any file.
-- Merges, force-push, Pages and visibility: the session's permission check refuses them; Iyas runs a
-  one-line `! ` command.
-- Shots folders under `docs/report-back/` are not committed, by design.
+- Final order 1 (gate faults): built, PR #3 (`final-gate-faults` into `final`), open, not merged. 1219 passed.
+- Report-backs under `docs/report-back/` for final orders stay uncommitted; hq collects them.
+- Merges: Iyas runs them (one `! ` line) when hq says so.
 
 ## Open questions
 
-1. hq: the README CI badge's first run is not checked.
-2. Earlier, still open: Task 53 check; Zaid Saaydeh's faculty; gap-15 AI reads; Task 51 items; Task 52 Arabic check.
+1. hq: merge PR #3 into `final`?
+2. Earlier, still open: Task 52 Arabic check; Task 51 items; README CI badge first run.
 
 ## Next moves
 
-1. `git status` on `main`.
-2. Take only a new order from hq; do not invent work.
+1. `git status`; `git switch final` and `git pull` once PR #3 is merged.
+2. Take the next final order from hq; do not invent work.

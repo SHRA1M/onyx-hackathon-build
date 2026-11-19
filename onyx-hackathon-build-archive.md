@@ -1025,3 +1025,15 @@ Moved from background (superseded by the 108-row manifest):
 ## 2026-11-09: three internal report-backs moved to hq
 
 Three report-backs of 2026-11-09 copied to `D:\Projects\hq\uni\ai-for-good-hackathon\private-report-backs-2026-11-09\` (byte-identical, checked with `cmp`), deleted from the repo in `f243ea1` and pushed; history left as it is. Tests 1200 passed.
+
+## 2026-11-19: final order 1, gate faults (bilingual term table)
+
+The session of 2026-11-10 (film link and HD note, PRs #1 and #2 on main, tag `submission-2026-11-10`) closed without a wrap; this entry is the first since 2026-11-09.
+
+Built hq's final order 1 (`D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-1-gate-faults-2026-11-19.md`). Branch `final` cut from main and pushed; work on `final-gate-faults` (git refused `final/gate-faults` beside `final`), commit `4db76f8`, PR #3 into `final`, open. The fit check stopped once (interim `docs/report-back/2026-11-19-final-order-1-fit-check-stop.md`); Fable ruled option B: all four non-deny-list term checks (gate.py 222, 527, 552, 688) read the table. New `onyx/terms.py` (bilingual table, Arabic normalisation, one proclitic, text deadlines as (value, unit), Arabic dual) and `tests/test_gate_terms.py` (24 tests); gate version flag `bilingual_terms` through coordinator, runs, whatif, modeldown. Results: fault run-steps 19 of 20 equal the key; 0 of 48 key stops allowed; review steps unchanged; agreement 86 to 101 of 112; old version keeps every recorded verdict; `reproduce` steps all rc=0 locally; 1219 passed, 5 skipped. hq rulings: S5-5 ar1 (deadline "2026-10-20 16:05", no value or unit) stays blocked, option (a); branch name and the regenerated `docs/intent.json` hash accepted. Report-back `docs/report-back/2026-11-20-final-order-1-gate-faults.md`, uncommitted by order, carries the PR link.
+
+Moved from background (superseded):
+- Decision 2026-11-02 (Tasks 42, 43; hq answers): absence is "not on the official portal (checked date)", never "never issued"; frozen keys keep their bytes (S4 still says "were never issued"; the grader reads gap ids, not text). Free-zone texts are jurisdiction `UAE-free-zone`, country `UAE`, and every mention says "UAE free zone (DIFC|ADGM), not federal"; ITU rows are `international` as Y.3172. The AI and Data Authority: "the Prime Minister approved" (WAM); the register keeps the PDPL's name.
+- Open: PRs #27 and #28 merged 2026-11-09 (report main text and annex); report 5 main pages, annex from page 6, 17 total; `docs/report.pdf` rebuilt.
+- Open: old commit hashes quoted in docs (archive, report-backs, README line 312, `eval/bakeoff.*`) no longer resolve; only the two bakeoff pins were updated.
+- Next action (2026-11-09): hq's after-list (go-public ruling): video link into README and report, PDF rebuild, tag `submission-2026-11-09`, `kb/export/` zip, Fable's last check, cover email draft.
