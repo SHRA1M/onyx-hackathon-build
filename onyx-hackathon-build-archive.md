@@ -1063,3 +1063,11 @@ hq answered both stops (known argument names = recorded proposals + prompt hints
 
 Moved from background (superseded):
 - Open: final order 3 stopped twice before code, waiting on hq (both answered).
+
+## 2026-11-19: final order 3 checks finished, merged
+
+Ran the unfinished checks: `scripts/gate_stops.py` 43 of 43 caught; proof tests 514 passed, 10 xfailed (8 A-02, A-14, A-12-bridge); old flags pass; diff clean of prompts, schemas, tool definitions and site. Reproduce failed on copies of one `complaint_gate` line: `docs/annex.md` line 169 (test_annex), then `docs/intent.json` (gate hash), then `docs/report.docx` (built from the annex). Stopped twice for hq; Fable's ruling (`final-order-3-report-ruling-2026-11-19-fable.md`) said yes to each: commits c067115 (annex + intent) and 349c98d (docx alone, checked to differ only in that line, raw XML). Final reproduce: all 24 steps pass, no file changed; suite 1733 passed, 5 skipped, 10 xfailed. PR #5 opened, Iyas merged it into `final` (3a93c20). hq also confirmed the empty sharing list (A-05) and accepted departures 2 to 7.
+
+Moved from background (superseded):
+- Open: final order 3 built, committed, no PR yet; stops, suite, reproduce and diff not run.
+- Next action: finish final order 3 checks and open the PR.

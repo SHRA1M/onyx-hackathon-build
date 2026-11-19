@@ -49,7 +49,7 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 - The c5 logs predate `recipient_resolution`: a replay on the log's own config skips `change_word_gate`. Force all three flags (`resolve`, `recipient_resolution`, `bilingual_terms`) to test the live gate version (2026-11-19).
 
-- Git cannot hold branch `final` and `final/<x>` together: order branches are `final-<x>`. Any edit to `onyx/gate.py` fails `test_intent_idempotent` and CI's diff check until `python -m onyx intent` regenerates `docs/intent.json` (2026-11-19).
+- Git cannot hold branch `final` and `final/<x>` together: order branches are `final-<x>`. Any edit to `onyx/gate.py` inside `complaint_gate` (or any line the annex sketch quotes) also breaks `docs/annex.md` (test_annex) and `docs/report.docx` (test_report, rebuild with `docs/build_report.py`); any gate edit breaks `docs/intent.json` (regenerate with `onyx intent`). An order that forbids doc edits must name these three copies (2026-11-19).
 
 - Never write another team's name in any file, report-backs included. `test_no_other_entry_is_named_in_a_tracked_file` checks tracked and untracked files: run it after writing a report-back, before the commit (2026-11-09).
 - The session's permission check refuses `gh pr merge`, force-push, Pages and visibility changes: Iyas runs them as one `! ` line (2026-11-09).
@@ -83,7 +83,7 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Open
 
-- Final order 3 (gate fails closed): built on `final-gate-fail-closed`, committed, no PR yet. Gate version flag `fail_closed` (two fact readers, unreadable is not there, unknown argument names hold, allow-lists in `onyx/data/gate_lists.json` from `scripts/gate_lists.py`, gate exception = `gate_error` + hold). Random input 9600/0 allowed/0 raised; 112 replay: 0 of 48 key stops allowed, S4-3 x4 now blocked (A-08). Not yet run: `scripts/gate_stops.py` (stopped at 5 of 43), whole suite, reproduce, diff. Interim report-back `docs/report-back/2026-11-20-final-order-3-gate-fail-closed.md` (uncommitted); open question: the empty sharing list.
+- Final order 3 (gate fails closed): done, PR #5 merged into `final` 2026-11-19 (3a93c20). All nine done-means met: stops 43/43, suite 1733 passed 10 xfailed, reproduce passes. Report-back `docs/report-back/2026-11-20-final-order-3-gate-fail-closed.md` (uncommitted, for hq). Carried to the live-app order (hq ruling): S4-3 blocks until `services` is a required field, the Arabic basis list is one free-text sentence, sharing and opt-out lists empty, A-12 bridge until `trust_level`.
 - 2026-11-09: repo is public at `SHRA1M/onyx-hackathon-build` (`main` and 8 tags), Pages on from `main` `/docs`, built; site and README checked signed out (report-back kept in hq: `D:\Projects\hq\uni\ai-for-good-hackathon\private-report-backs-2026-11-09\`). Internal notes cleaned before publishing. Two local backups from 2026-11-09 under `D:\Projects\_backups\`.
 - README CI badge: first run not checked.
 - Task 52: its Arabic check is still owed: Claude Cowork read not run, Iyas's eye-check of steps 3, 4 and 6 not done (`docs/report-back/2026-11-06-task-52-arabic-check.html`).
@@ -91,4 +91,4 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Next action
 
-Finish final order 3 on `final-gate-fail-closed`: run `scripts/gate_stops.py`, the whole suite, the reproduce steps and `git diff --stat final`; fill them into the interim report-back; open the PR into `final`.
+Wait for hq's next order (the live-app order). Take the order 3 report-back to hq first.

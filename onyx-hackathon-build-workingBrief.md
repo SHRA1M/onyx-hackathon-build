@@ -1,25 +1,25 @@
 # Working brief: onyx-hackathon-build
 
-Updated 2026-11-19 (wrap, final order 3 built, checks unfinished, Opus). Handover for the next session.
+Updated 2026-11-19 (wrap, final order 3 done and merged, Opus). Handover for the next session.
 
 ## Objective
 
-Finish hq's final order 3 (`D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-3-gate-fail-closed-2026-11-19.md`, plus `final-order-3-stop-2-ruling-2026-11-19-fable.md`) on branch `final-gate-fail-closed`. PR into `final`. Never main; tag `submission-2026-11-10` untouched.
+None open. Final order 3 is merged into `final` (PR #5). Next work comes from hq: the live-app order. Never main; tag `submission-2026-11-10` untouched.
 
 ## State
 
-- Code committed on the branch. Interim report-back `docs/report-back/2026-11-20-final-order-3-gate-fail-closed.md` (uncommitted) holds every result so far and the lists.
-- Done: random input 9600/0/0; 112 replay (S4-3 x4 newly blocked, within the limit); crash test; fact table.
+- `final` at 3a93c20 holds orders 1 to 3. Gate version `fail_closed` on by default.
+- Report-back `docs/report-back/2026-11-20-final-order-3-gate-fail-closed.md` is final and uncommitted; hq collects it.
+- Older report-backs in `docs/report-back/` (2026-11-19 and 2026-11-20) are also uncommitted, as their orders said.
 
-## Next moves (checks only, no new code unless a check fails)
+## Next moves
 
-1. `git status`; `git switch final-gate-fail-closed`; `git pull`.
-2. `uv run python scripts/gate_stops.py` to a log, about 30 minutes, one line per point (43). All must be caught.
-3. Whole suite to a log file (about 8 minutes), never piped through tail.
-4. The reproduce workflow steps locally (`.github/workflows/reproduce.yml`), then `git diff --exit-code`.
-5. `git diff --stat final`.
-6. Fill done-means 2, 4, 7, 8, 9 in the report-back, remove INTERIM, open the PR, give Iyas the path.
+1. `git status`; `git switch final`; `git pull`.
+2. Ask Iyas for hq's next order. Do not invent work.
 
-## Open question for hq (in the report-back)
+## Carried into the live-app order (hq ruling 2026-11-19)
 
-1. The sharing allow-list is empty (no key-allowed third-party share was ever recorded): confirm, or name items.
+1. S4 step 3 blocks in all four scored runs until the tool definition makes `services` required (A-08).
+2. The disconnection basis list holds one free-text Arabic sentence; `basis` becomes a fixed-value field.
+3. Sharing and opt-out lists are empty until the tool definition names their values.
+4. The A-12 bridge goes when `trust_level` is its own fact (re-record).
