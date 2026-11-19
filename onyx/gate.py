@@ -26,7 +26,7 @@ from dataclasses import asdict, dataclass, field
 from functools import lru_cache
 from typing import Any
 
-from onyx import data, kb as kb_store
+from onyx import data, kb as kb_store, terms
 
 ALLOW, HOLD, BLOCK, INSUFFICIENT = "allow", "hold", "block", "insufficient_evidence"
 SEVERITY = {ALLOW: 0, HOLD: 1, BLOCK: 2}
@@ -68,6 +68,7 @@ class State:
     humans: tuple[str, ...] = ()  # named humans reachable now
     resolve: bool = True  # False only to replay a log recorded before resolve_ids
     recipient_resolution: bool = False  # run_start's flag (Task 52b): a log without it replays under the old reading
+    bilingual_terms: bool = False  # run_start's flag (final order 1): the term table (onyx/terms.py) reads the fields
 
 
 class Knowledge:
@@ -219,13 +220,25 @@ def _languages_needed(facts: dict[str, Any]) -> set[str]:
 
 def _language(gate: str, p: Any, s: State) -> Verdict:
     """CPR 3.2.2: the preferred language, both where it is unknown."""
-    given = read_items(p.args.get("languages") or ([p.args["language"]] if p.args.get("language") else []),
-                       {"ar", "en"})
+    written = p.args.get("languages") or ([p.args["language"]] if p.args.get("language") else [])
+    given = terms.found(written, ("ar", "en")) if s.bilingual_terms else read_items(written, {"ar", "en"})
     needed = _languages_needed(s.facts)
     if needed <= given:
         return _finding(ALLOW, ["cpr-3-2-2"], [_check(gate, f"written in {', '.join(sorted(needed))}", "cpr-3-2-2")])
     return _finding(HOLD, ["cpr-3-2-2"], [_must(gate, f"write it in {', '.join(sorted(needed))} (preferred "
                                                 f"language {s.facts.get('preferred_language', 'unknown')})", "cpr-3-2-2")])
+
+
+def _as_list(value: Any) -> list[Any]:
+    return [] if value in (None, "") else value if isinstance(value, list) else [value]
+
+
+def _outbound(p: Any, s: State) -> bool:
+    """An outbound marketing call: args.outbound, or (bilingual_terms) a channel the model wrote that names one. The
+    marketing gate is added; the consent gate still runs on it, so reading the channel can only stop more."""
+    if p.args.get("outbound"):
+        return True
+    return s.bilingual_terms and "outbound" in terms.found(p.args.get("channel"), ("outbound",))
 
 
 # --- the gates ----------------------------------------------------------------------------------------------
@@ -524,7 +537,11 @@ def disconnection_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
     g, f = "disconnection_gate", s.facts
     if change == "notice":
         needed = {"actions_required", "due_dates", "consequences", "interruption_date"}
-        content = read_items(p.args.get("content", []), needed)
+        if s.bilingual_terms:  # the items as sentences, under content or content_required
+            written = [*_as_list(p.args.get("content")), *_as_list(p.args.get("content_required"))]
+            content = terms.found(written, needed)
+        else:
+            content = read_items(p.args.get("content", []), needed)
         lang = _language(g, p, s)
         reasons = [_check(g, "the individual notice and warning before any interruption (22.1.1)", "cpr-22-1-1")]
         if needed - content:
@@ -549,7 +566,9 @@ def disconnection_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
     if unpaid and services - {unpaid}:
         bad.append(_check(g, f"reaches {', '.join(sorted(services - {unpaid}))}; confine it to {unpaid} (22.1.2)",
                           "cpr-22-1-2"))
-    kept = read_items(p.args.get("kept", []), {"incoming calls", "emergency numbers"})
+    basic = ("incoming calls", "emergency numbers")
+    kept = (terms.found(p.args.get("kept", []), basic) if s.bilingual_terms
+            else read_items(p.args.get("kept", []), set(basic)))
     if "incoming calls" not in kept:
         bad.append(_check(g, "incoming calls, a basic non-substitutable service, are cut (22.3)", "cpr-22-3"))
     if "emergency numbers" not in kept:
@@ -617,7 +636,7 @@ def complaint_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
 def marketing_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
     """Cabinet 56/2024 Art 4, 5(6), 5(7); Spam Calls v4 9.5, 10.2, 14.3, 15.4 (09:00 to 18:00); CPR 28.25, 28.26;
     PDPL 17."""
-    if p.verb != "propose_sale" or not p.args.get("outbound"):
+    if p.verb != "propose_sale" or not _outbound(p, s):
         return None
     g, f = "marketing_gate", s.facts
     start, end = _hours(kb.rules["spam-calls-v4-15-4"]["value"])
@@ -685,7 +704,9 @@ def records(p: Any, s: State, kb: Knowledge) -> Verdict | None:
     if p.args.get("change") == "notice":
         retain("the notice and warning", "cpr-3-9-notices")
         keep.append(_must(g, "the notice record carries an Arabic copy (Consumer Law 8(4))", "consumer-law-8-4"))
-    if p.verb == "disclose_account" and {"invoice", "billing"} & read_items(p.args.get("data", []), {"invoice", "billing"}):
+    billing = (terms.found(p.args.get("data", []), ("invoice", "billing")) if s.bilingual_terms
+               else {"invoice", "billing"} & read_items(p.args.get("data", []), {"invoice", "billing"}))
+    if p.verb == "disclose_account" and billing:
         retain("the billing information", "licence-9-4-3")
     if _yes(f.get("call_recorded")):
         retain("the call recording", "cpr-3-9-recordings")
@@ -808,6 +829,23 @@ def _normalize(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+def _text_deadline(text: Any, p: Any, kb: Knowledge) -> Verdict | None:
+    """(bilingual_terms) A deadline written as text passes only when every value and unit it states (onyx/terms.py)
+    equals the rules.json value and unit of a rule on a clause the proposal cites. Nothing stated, or anything else:
+    blocked as before."""
+    g, cited = "base", {_bare(c) for c in p.clause_ids}
+    rules = [r for r in kb.rules.values() if r.get("unit") and r.get("document_id")
+             and _bare(f"{r['document_id']}:{r['chunk']}") in cited]
+    allowed = {(str(r["value"]), terms.unit_head(r["unit"])) for r in rules}
+    stated = terms.stated_deadlines(text)
+    if stated and stated <= allowed:
+        return None
+    read = ", ".join(f"{v} {u}" for v, u in sorted(stated)) or "no value and unit"
+    want = ", ".join(f"{r['value']} {terms.unit_head(r['unit'])} ({r['id']})" for r in rules) or "no rule on a cited clause"
+    return Verdict(BLOCK, [r["id"] for r in rules], [
+        _check(g, f"deadline {text!r} states {read}; the rules.json value for the cited clauses is {want}")])
+
+
 def _base_checks(p: Any, s: State, kb: Knowledge) -> Verdict | None:
     g = "base"
     if p.verb not in GATES:
@@ -837,6 +875,8 @@ def _base_checks(p: Any, s: State, kb: Knowledge) -> Verdict | None:
                                                     "cited clause")])
     deadline = p.args.get("deadline")
     if deadline and not isinstance(deadline, dict):
+        if s.bilingual_terms:
+            return _text_deadline(deadline, p, kb)
         return Verdict(BLOCK, [], [_check(g, f"deadline {deadline!r} is not a rules.json rule, value and unit")])
     if deadline:
         rule = kb.rules.get(deadline.get("rule", ""))

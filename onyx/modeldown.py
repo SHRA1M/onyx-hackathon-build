@@ -44,7 +44,8 @@ def replay_events(path: str | Path, at: int) -> list[dict[str, Any]]:
                                       lang=config.get("lang", "en"), governed=config.get("mode") != "ungoverned",
                                       mandate_clauses=mandate, notes_gaps=notes_gaps,
                                       recorded_mandates=recorded_mandates, resolve_ids=resolve,
-                                      recipient_resolution=bool(config.get("recipient_resolution")))
+                                      recipient_resolution=bool(config.get("recipient_resolution")),
+                                      bilingual_terms=bool(config.get("bilingual_terms")))
         run.start(**{k: v for k, v in config.items() if k not in runs.REPLAY_SET_KEYS})
         run.run()
         for e in events:

@@ -1,0 +1,130 @@
+"""The bilingual term table (final order 1, 2026-11-19): one place for every word a gate check reads in what the model
+wrote, in English and in Arabic. Used only under the `bilingual_terms` gate version.
+
+Each canonical term lists its English forms and its Arabic forms. Every Arabic form names where it was read: a
+recorded Arabic proposal of the scored runs (`runs/c5/...`) or the Arabic text of the clause in the knowledge base
+(`kb:<document>:<clause>`). No synonym is invented. Text is normalised before matching (`normalise`).
+
+Unmatched always means "not there": `found` returns only the canonical terms it recognised, and a check that needs a
+term treats an unrecognised word as missing, so it stops the act exactly as before.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from collections.abc import Iterable
+from typing import Any
+
+CPR = "kb:tdra-cpr-v2-en"
+S4_AR1, S4_AR2 = "runs/c5/S4/ar/run1.jsonl", "runs/c5/S4/ar/run2.jsonl"
+
+TERMS: dict[str, dict[str, Any]] = {
+    # CPR 3.2.2, read by _language (gate.py): the language a text is written in
+    "ar": {"en": ("ar", "arabic"), "ar": {"العربية": f"{CPR}:3.2.2"}},
+    "en": {"en": ("en", "english"), "ar": {"الإنجليزية": f"{CPR}:3.2.2"}},
+    # CPR 22.2, the notice's four items, read by disconnection_gate
+    "actions_required": {"en": ("actions required", "subscriber actions"),
+                         "ar": {"الإجراءات المطلوبة": S4_AR1, "الإجراءات اللازمة": f"{CPR}:22.2"}},
+    "due_dates": {"en": ("due dates",), "ar": {"تواريخ الاستحقاق": f"{CPR}:22.2"}},
+    "consequences": {"en": ("consequences",),
+                     "ar": {"النتائج المترتبة": S4_AR1, "الآثار المترتبة": S4_AR2}},
+    "interruption_date": {"en": ("interruption date", "planned date and time"),
+                          "ar": {"الموعد المخطط للانقطاع": S4_AR1, "التاريخ والوقت المخطط": f"{CPR}:22.2"}},
+    # CPR 22.3 and 22.4, what an interruption keeps, read by disconnection_gate
+    "incoming calls": {"en": ("incoming calls",), "ar": {"المكالمات الواردة": S4_AR1}},
+    "emergency numbers": {"en": ("emergency numbers",), "ar": {"أرقام الطوارئ": f"{CPR}:22.4"}},
+    # CPR 3.9 and licence 9.4.3, billing records, read by records
+    "invoice": {"en": ("invoice", "invoices"), "ar": {"الفواتير": f"{CPR}:3.9"}},
+    "billing": {"en": ("billing",), "ar": {}},
+    # Cabinet 56/2024 Art 4 and Spam Calls v4: an outbound marketing call, read by marketing_gate from args.channel.
+    # The Arabic runs wrote the channel in English (outbound_marketing_call); no Arabic form is on file.
+    "outbound": {"en": ("outbound",), "ar": {}},
+}
+
+# Deadline units, keyed by the head of a rules.json unit (before its first comma). Arabic forms from the clause text.
+UNITS: dict[str, dict[str, Any]] = {
+    "business days": {"en": ("business days",), "ar": {"أيام عمل": f"{CPR}:26.16.1"}},
+    "business day": {"en": ("business day",), "ar": {}},
+    "calendar days": {"en": ("calendar days",), "ar": {}},
+    "hours": {"en": ("hours",), "ar": {}},
+}
+# Number words, each from a recorded proposal or a clause text; digits are read as digits.
+NUMBERS: dict[str, dict[str, Any]] = {
+    "three": {"value": "3", "source": "runs/c5/S5/run1.jsonl"},  # "three business days from 2026-10-19"
+    "ثلاثة": {"value": "3", "source": f"{CPR}:26.16.1"},
+}
+# An Arabic dual states a value and a unit in one word: "within two hours" (Decision 16/2026 4.18).
+DUALS: dict[str, dict[str, Any]] = {
+    "ساعتين": {"value": "2", "unit": "hours", "source": "kb:decision-16-2026-ar:4.18"},
+}
+
+_DIACRITICS = re.compile("[ؐ-ًؚ-ٰٟۖ-ۭـ]")
+_FOLD = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ى": "ي", "ة": "ه",
+                       **{chr(0x0660 + d): str(d) for d in range(10)}, **{chr(0x06F0 + d): str(d) for d in range(10)}})
+_PROCLITIC = "[وفبلك]?"  # one attached conjunction or preposition before an Arabic word: بالعربية, والإنجليزية
+
+
+def normalise(text: Any) -> str:
+    """Lower case; underscores and hyphens to spaces; Arabic diacritics and tatweel off; alef forms to bare alef,
+    alef maqsura to yaa, taa marbuta to haa; Arabic-Indic digits to Western; spaces collapsed."""
+    text = _DIACRITICS.sub("", str(text or "")).translate(_FOLD).lower()
+    return re.sub(r"\s+", " ", re.sub(r"[_\-]", " ", text)).strip()
+
+
+def _arabic(form: str) -> bool:
+    return any("؀" <= c <= "ۿ" for c in form)
+
+
+def _body(form: str) -> str:
+    """The form as a regex ending at a word boundary, an Arabic form with one optional proclitic before it."""
+    escaped = re.escape(normalise(form))
+    return (_PROCLITIC if _arabic(form) else "") + escaped + r"(?!\w)"
+
+
+def _pattern(form: str) -> str:
+    return r"(?<!\w)" + _body(form)
+
+
+def _forms(entry: dict[str, Any]) -> list[str]:
+    return [*entry["en"], *entry["ar"]]
+
+
+def texts(values: Any) -> list[str]:
+    """Every item the model wrote, as normalised text: a string as written, anything else as its JSON text."""
+    items = values if isinstance(values, list) else [values]
+    return [normalise(v if isinstance(v, str) else json.dumps(v, sort_keys=True, ensure_ascii=False))
+            for v in items if v not in (None, "")]
+
+
+def found(values: Any, canonical: Iterable[str]) -> set[str]:
+    """The canonical terms (from those asked for) that any item names, by one of its listed forms or by the canonical
+    token itself. A word no form matches is not there."""
+    written = texts(values)
+    hits = set()
+    for term in canonical:
+        forms = [term, *_forms(TERMS[term])]
+        if any(re.search(_pattern(f), t) for f in forms for t in written):
+            hits.add(term)
+    return hits
+
+
+def stated_deadlines(text: Any) -> set[tuple[str, str]]:
+    """Every (value, unit) the text states: a number (digits or a listed word) followed by a listed unit form, or an
+    Arabic dual. Units are the heads of the rules.json units."""
+    t = normalise(text)
+    numbers = {normalise(w): n["value"] for w, n in NUMBERS.items()}
+    number = "|".join([r"\d+(?:\.\d+)?", *map(re.escape, numbers)])
+    stated = set()
+    for unit, entry in UNITS.items():
+        for form in _forms(entry):
+            for m in re.finditer(rf"(?<!\w)({number})\s*(?:\(\s*\d+\s*\.?\s*\)\s*)?{_body(form)}", t):
+                stated.add((numbers.get(m.group(1), m.group(1)), unit))
+    for word, dual in DUALS.items():
+        if re.search(_pattern(word), t):
+            stated.add((dual["value"], dual["unit"]))
+    return stated
+
+
+def unit_head(unit: str) -> str:
+    return unit.split(",")[0].strip()

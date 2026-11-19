@@ -1,10 +1,10 @@
 # onyx-hackathon-build: background
 
-Updated 2026-11-08 (ninetieth wrap, Opus: Task 56b site look built on PR #26, open).
+Updated 2026-11-19 (wrap, Opus: final order 1 built; PR #3 open).
 
 ## What this is
 
-Mizan, team Onyx's entry to the ITU AI for Good Lab Hackathon UAE 2026 (telecom T1). Agents propose JSON actions; plain-code gates decide from clauses of binding UAE text; every step goes to a hash-chained log. Orders: `docs/work-orders/` in date order, each with its report-back in `docs/report-back/` (chain to Task 16: archive, 2026-10-22). main holds every task through Task 54 (PR #25, merge 940df10); Tasks 56 and 56b are on branch `task-56`, PR #26, open; each task is one PR. hq's report-back rulings on Tasks 14 and 16 are filed at the end of those orders. Thinking and business facts: `D:\Projects\hq\uni\ai-for-good-hackathon\`. Submission 2026-11-09.
+Mizan, team Onyx's entry to the ITU AI for Good Lab Hackathon UAE 2026 (telecom T1). Agents propose JSON actions; plain-code gates decide from clauses of binding UAE text; every step goes to a hash-chained log. Orders: `docs/work-orders/` in date order, each with its report-back in `docs/report-back/` (chain to Task 16: archive, 2026-10-22). main holds every task through Task 54 (PR #25, merge 940df10); Tasks 56 and 56b are on branch `task-56`, PR #26, open; each task is one PR. hq's report-back rulings on Tasks 14 and 16 are filed at the end of those orders. Thinking and business facts: `D:\Projects\hq\uni\ai-for-good-hackathon\`. Submitted; tag `submission-2026-11-10` on main (never move or delete it). Post-submission work (hq's "final orders", `D:\Projects\hq\mizan\ai-for-good-hackathon\`) goes on branch `final`, cut from main 2026-11-19; each order is its own branch with a PR into `final`; never push or merge into main.
 
 ## Stack and how it runs
 
@@ -38,13 +38,16 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Decisions settled
 
+- 2026-11-19 (final order 1, hq rulings): gate changes ship as a new gate version, a run_start flag (`bilingual_terms`, like `recipient_resolution`); a log without the flag replays on the old gate, so every recorded verdict holds. `onyx/terms.py` is the one bilingual term table; every Arabic form names a recorded runs/c5 proposal or the clause's Arabic KB text; unmatched means not there. S5-5 ar1 (clock-time deadline) stays blocked: 19 of 20 fault run-steps meet the key. Branch name `final-gate-faults` and the regenerated `docs/intent.json` hash accepted.
+
 - 2026-11-05 (hq, Task 51 stop 1 ruling): the README Knowledge base row prints the shipped retrieval figures (51.A.6, replaces the 2026-11-04 "no number"). A strip figure must be printed in the main text; the wording may differ.
 - 2026-11-04 (hq ruling on Task 47 stop 1): retrieval figures live in `eval/results.md` and Annex A, as found and with their frame. The scored figures stay Sonnet's; the bilingual row is shown, in no scored run. No retrieval redesign, larger embedder or Sonnet-driven retrieval before the freeze.
-- 2026-11-02 (Tasks 42, 43; hq answers): absence is "not on the official portal (checked date)", never "never issued"; frozen keys keep their bytes (S4 still says "were never issued"; the grader reads gap ids, not text). Free-zone texts are jurisdiction `UAE-free-zone`, country `UAE`, and every mention says "UAE free zone (DIFC|ADGM), not federal"; ITU rows are `international` as Y.3172. The AI and Data Authority: "the Prime Minister approved" (WAM); the register keeps the PDPL's name.
 - 2026-10-29 (Iyas, `_reference/how-we-build.md`): from Part B on, every report-back pastes the full `uv run pytest` output and repeats the Limits line: touches only the named files, never `runs/` or the keys; fails closed (USD 0, nothing recorded, nothing pushed outward, stop and ask); owner of any failure is Iyas.
 - 2026-10-27: C5 is the scored run, governed (en / ar) action recall 0.96 / 1.00, 110 of 112 key steps; C3 is the ungoverned baseline. Detail: archive, 2026-11-05.
 
 ## Traps
+
+- Git cannot hold branch `final` and `final/<x>` together: order branches are `final-<x>`. Any edit to `onyx/gate.py` fails `test_intent_idempotent` and CI's diff check until `python -m onyx intent` regenerates `docs/intent.json` (2026-11-19).
 
 - Never write another team's name in any file, report-backs included. `test_no_other_entry_is_named_in_a_tracked_file` checks tracked and untracked files: run it after writing a report-back, before the commit (2026-11-09).
 - The session's permission check refuses `gh pr merge`, force-push, Pages and visibility changes: Iyas runs them as one `! ` line (2026-11-09).
@@ -78,9 +81,8 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Open
 
+- Final order 1 (gate faults): commit `4db76f8` on `final-gate-faults`, PR #3 into `final`, open, not merged. 1219 passed, 5 skipped. Report-back `docs/report-back/2026-11-20-final-order-1-gate-faults.md` and the fit-check stop file stay uncommitted (hq collects them).
 - 2026-11-09: repo is public at `SHRA1M/onyx-hackathon-build` (`main` and 8 tags), Pages on from `main` `/docs`, built; site and README checked signed out (report-back kept in hq: `D:\Projects\hq\uni\ai-for-good-hackathon\private-report-backs-2026-11-09\`). Internal notes cleaned before publishing. Two local backups from 2026-11-09 under `D:\Projects\_backups\`.
-- PRs #27 and #28 merged 2026-11-09 (report main text and annex); report 5 main pages, annex from page 6, 17 total; `docs/report.pdf` rebuilt.
-- Old commit hashes quoted in docs (archive, report-backs, README line 312, `eval/bakeoff.*`) no longer resolve; only the two bakeoff pins were updated.
 - README CI badge: first run not checked.
 - Task 52: its Arabic check is still owed: Claude Cowork read not run, Iyas's eye-check of steps 3, 4 and 6 not done (`docs/report-back/2026-11-06-task-52-arabic-check.html`).
 - Tasks 51 and 51b: owed: hq's ruling on the note's "cites the chapeau"; two AI reads (Fable, Claude Cowork) of the gap-15 Cabinet sentence. The footers in stored Arabic of CPR 26.6, 4.23.2, 24.6 print from chunks, not `gaps.json`: a chunk edit, after the shortlist.
@@ -91,4 +93,4 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Next action
 
-hq's after-list (go-public ruling): video link into README and report, PDF rebuild, tag `submission-2026-11-09`, `kb/export/` zip, Fable's last check, cover email draft. One order per session. Submission 2026-11-09.
+hq reads the final order 1 report-back and decides on PR #3 (merge into `final`, by Iyas). Then the next final order from hq, one per session, on a new `final-<x>` branch from `final`.
