@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-11-19 (wrap, Opus: final order 1 built; PR #3 open).
+Updated 2026-11-19 (wrap, Opus: final order 2 built, gate proof; PR into `final` open).
 
 ## What this is
 
@@ -47,6 +47,8 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Traps
 
+- The c5 logs predate `recipient_resolution`: a replay on the log's own config skips `change_word_gate`. Force all three flags (`resolve`, `recipient_resolution`, `bilingual_terms`) to test the live gate version (2026-11-19).
+
 - Git cannot hold branch `final` and `final/<x>` together: order branches are `final-<x>`. Any edit to `onyx/gate.py` fails `test_intent_idempotent` and CI's diff check until `python -m onyx intent` regenerates `docs/intent.json` (2026-11-19).
 
 - Never write another team's name in any file, report-backs included. `test_no_other_entry_is_named_in_a_tracked_file` checks tracked and untracked files: run it after writing a report-back, before the commit (2026-11-09).
@@ -81,16 +83,13 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Open
 
-- Final order 1 (gate faults): commit `4db76f8` on `final-gate-faults`, PR #3 into `final`, open, not merged. 1219 passed, 5 skipped. Report-back `docs/report-back/2026-11-20-final-order-1-gate-faults.md` and the fit-check stop file stay uncommitted (hq collects them).
+- Final order 2 (gate proof): branch `final-gate-proof`, PR into `final`, open. `tests/gate_checks.json` (60 rows), `tests/test_gate_proof.py`, `scripts/gate_stops.py`; gate unchanged. 21 findings (A-01..A-13, B-01, C-01..C-06) as xfail(strict) tests; 38 of 39 stopping points caught (line 621 shadowed by 766). Report-back `docs/report-back/2026-11-20-final-order-2-gate-proof.md` uncommitted (hq collects it). Order 1 PR #3 merged into `final`.
 - 2026-11-09: repo is public at `SHRA1M/onyx-hackathon-build` (`main` and 8 tags), Pages on from `main` `/docs`, built; site and README checked signed out (report-back kept in hq: `D:\Projects\hq\uni\ai-for-good-hackathon\private-report-backs-2026-11-09\`). Internal notes cleaned before publishing. Two local backups from 2026-11-09 under `D:\Projects\_backups\`.
 - README CI badge: first run not checked.
 - Task 52: its Arabic check is still owed: Claude Cowork read not run, Iyas's eye-check of steps 3, 4 and 6 not done (`docs/report-back/2026-11-06-task-52-arabic-check.html`).
 - Tasks 51 and 51b: owed: hq's ruling on the note's "cites the chapeau"; two AI reads (Fable, Claude Cowork) of the gap-15 Cabinet sentence. The footers in stored Arabic of CPR 26.6, 4.23.2, 24.6 print from chunks, not `gaps.json`: a chunk edit, after the shortlist.
-- Task 54 trap, disclosed in Annex C: `gate.py` 442 and 478 stop on a match, so an unmatched word is allowed (no recorded run did); Task 55 item 3, research first.
 - hq keeps one "done means" check on Task 45. Manifest 108 rows (100 VERIFIED, 5 REFERENCED, 3 UNVERIFIED), 86 instruments, 36 UAE instruments, 38 foreign; 161 chunks in 21 documents; register 15 gaps, 2 candidates. Sources and extracts under `kb/sources/` are gitignored, this PC only.
-- The three ITU call names go to the README reviewer block on submission day (Task 23 F2). Submission by email to aiforgoodlab@itu.int.
-- price_change, cancellation and child gates have no scenario step (synthetic tests only).
 
 ## Next action
 
-hq reads the final order 1 report-back and decides on PR #3 (merge into `final`, by Iyas). Then the next final order from hq, one per session, on a new `final-<x>` branch from `final`.
+hq (Fable) rules on the final order 2 findings and writes one fix order. Then the fix runs on a new `final-<x>` branch from `final`, and the xfails turn on.

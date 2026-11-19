@@ -1,6 +1,6 @@
 # Working brief: onyx-hackathon-build
 
-Updated 2026-11-19 (wrap after final order 1, Opus). Handover for the next session.
+Updated 2026-11-19 (wrap after final order 2, Opus). Handover for the next session.
 
 ## Objective
 
@@ -10,16 +10,17 @@ Post-submission "final orders" from hq (`D:\Projects\hq\mizan\ai-for-good-hackat
 
 ## State
 
-- Final order 1 (gate faults): built, PR #3 (`final-gate-faults` into `final`), open, not merged. 1219 passed.
-- Report-backs under `docs/report-back/` for final orders stay uncommitted; hq collects them.
-- Merges: Iyas runs them (one `! ` line) when hq says so.
+- Final order 2 (gate proof): built on `final-gate-proof`, PR into `final` open. Gate unchanged; 21 findings as
+  xfail(strict) tests. Report-back `docs/report-back/2026-11-20-final-order-2-gate-proof.md`, uncommitted (hq collects).
+- Merges: Iyas runs them when hq says so.
 
-## Open questions
+## Open questions (in the report-back)
 
-1. hq: merge PR #3 into `final`?
-2. Earlier, still open: Task 52 Arabic check; Task 51 items; README CI badge first run.
+1. Line 621 (complaint_gate) shadowed by 766: keep or rule out?
+2. Arabic for the fixed English words (change, effective, basis, outbound): source forms, or English-only by schema?
+3. A-01 (`_yes`) depends on what writes facts in the live app.
 
 ## Next moves
 
-1. `git status`; `git switch final` and `git pull` once PR #3 is merged.
-2. Take the next final order from hq; do not invent work.
+1. `git status`; `git switch final`; `git pull` once the order 2 PR is merged.
+2. Take hq's fix order; do not invent work.
