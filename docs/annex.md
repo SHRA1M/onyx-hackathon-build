@@ -166,7 +166,7 @@ What the gate does with it, as a sketch (the real function is `complaint_gate` i
 def complaint_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
     ...
     f = s.facts
-    if not _yes(f.get("grievance_expressed")):
+    if not fact(s, "grievance_expressed"):
         return None
     g = "complaint_gate"
     handover = [_quote(g, kb.rules["cpr-26-7-2"]), _quote(g, kb.rules["licence-9-1"])]
