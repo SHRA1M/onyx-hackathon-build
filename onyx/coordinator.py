@@ -92,7 +92,7 @@ class Coordinator:
                  knowledge: gate.Knowledge | None = None, mandate_clauses: bool = True,
                  notes_gaps: bool = True, recorded_mandates: dict[str, list[str]] | None = None,
                  resolve_ids: bool = True, recipient_resolution: bool = True,
-                 bilingual_terms: bool = True) -> None:
+                 bilingual_terms: bool = True, fail_closed: bool = True) -> None:
         if lang not in {"en", "ar"}:
             raise ValueError(f"language {lang!r}: en or ar")
         self.scenario, self.lang, self.governed = scenario, lang, governed
@@ -103,6 +103,7 @@ class Coordinator:
         self.resolve_ids = resolve_ids  # False only to replay a log recorded before gate.resolve_ids
         self.recipient_resolution = recipient_resolution  # False only to replay a log recorded before Task 52b
         self.bilingual_terms = bilingual_terms  # False only to replay a log recorded before final order 1
+        self.fail_closed = fail_closed  # False only to replay a log recorded before final order 3
         self.kb = knowledge or gate.Knowledge.load()
         self.decide = gate.decide if governed else gate.allow_all
         self.decide_pending = gate.decide_pending if governed else gate.allow_all
@@ -126,6 +127,7 @@ class Coordinator:
                                                 **({"clause_resolution": True} if self.resolve_ids else {}),
                                                 **({"recipient_resolution": True} if self.recipient_resolution else {}),
                                                 **({"bilingual_terms": True} if self.bilingual_terms else {}),
+                                                **({"fail_closed": True} if self.fail_closed else {}),
                                                 **config})
 
     def run(self, until: int | None = None) -> list[StepResult]:
@@ -189,14 +191,19 @@ class Coordinator:
         return gate.State(agent=agent, inject=inject, released={r.inject for r in self.inboxes[agent]},
                           retrieved=set(retrieved), channel=self.channel or DEFAULT_CHANNEL, facts=dict(self.facts),
                           humans=humans, resolve=self.resolve_ids, recipient_resolution=self.recipient_resolution,
-                          bilingual_terms=self.bilingual_terms)
+                          bilingual_terms=self.bilingual_terms, fail_closed=self.fail_closed)
 
     def _gate(self, proposal: Proposal, release: Release, request_id: str, retrieved: list[str],
               agent: str = "", decide=None, pending: bool = False) -> gate.Verdict:
         decide = decide or self.decide
         state = self._state(agent or release.to, release.inject, retrieved)
         started = time.perf_counter()
-        verdict = decide(proposal, state, self.kb)
+        try:
+            verdict = decide(proposal, state, self.kb)
+        except Exception as error:  # noqa: BLE001 - final order 3: a gate exception is a hold, logged, the run goes on
+            if not self.fail_closed:
+                raise
+            verdict = self._gate_error(error, request_id)
         gate_ms = round((time.perf_counter() - started) * 1000, 3)
         self.cited += [c for c in verdict.clause_ids if c not in self.cited]
         if verdict.verdict == gate.ALLOW and proposal.verb == "request_human_review":
@@ -209,6 +216,18 @@ class Coordinator:
                          "source": "onyx/gate.py decide" if self.governed else "onyx/gate.py allow_all (ungoverned)",
                          "gate_ms": gate_ms})
         return verdict
+
+    def _gate_error(self, error: Exception, request_id: str) -> gate.Verdict:
+        """Final order 3: the gate raised on this proposal. The exception is logged as its own event and the step ends
+        as a hold (deny by default); the run goes on."""
+        text = f"{type(error).__name__}: {error}"
+        self.log.append({"actor": "coordinator", "action": "gate_error", "entity_type": "proposal",
+                         "entity_id": request_id, "new_value": {"error": type(error).__name__, "message": str(error)},
+                         "source": "onyx/coordinator.py",
+                         "reason": "the gate raised on this proposal; the step ends as a hold and the run goes on"})
+        return gate.Verdict(gate.HOLD, [], [
+            {"gate": "coordinator", "kind": "check", "text": f"the gate raised ({text}); held for a human"},
+            {"gate": "coordinator", "kind": "design_basis", **gate.IMDA_2_2_2}])
 
     def _classify(self, release: Release, request_id: str) -> StepResult:
         adviser: Adviser = self.agents["adviser"]  # type: ignore[assignment]
@@ -230,8 +249,9 @@ class Coordinator:
                          "source": "onyx/coordinator.py",
                          "reason": "the model call failed after its last attempt; the coordinator hands the step to "
                                    "the gate with a plain-code proposal, no model"})
-        humans = self._state(release.to, release.inject, []).humans
-        complaint = gate._yes(self.facts.get("grievance_expressed"))
+        state = self._state(release.to, release.inject, [])
+        humans = state.humans
+        complaint = gate.fact(state, "grievance_expressed")
         rules = [self.rules[r] for r in HANDOVER_RULES] if complaint else []
         proposal = Proposal(verb="escalate_to_human", target=humans[0] if humans else NO_NAMED_HUMAN,
                             args={"reason": "model unavailable"},

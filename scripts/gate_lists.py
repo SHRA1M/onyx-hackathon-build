@@ -1,0 +1,150 @@
+"""Final order 3 (2026-11-19): build onyx/data/gate_lists.json, the lists the `fail_closed` gate version reads.
+
+- known_args: per verb, every argument name seen in a recorded proposal (every gate event in every committed log under
+  runs/), plus the names the scenario files' pending proposals carry (the coordinator submits those). The prompt hints
+  and the names the gate itself reads are added in onyx/gate.py (PROMPT_ARGS, GATE_ARGS), not here. A known name only
+  means the gate reads it; it never allows anything by itself (hq, 2026-11-19).
+- payload, sharing_data, disconnection_basis: Rule 3 lists. Items from proposals in runs/c5 (the scored runs) and the
+  scripted logs (runs/scripted), at steps the key allows (stop-2 ruling, 2026-11-19). Each item keeps its sources
+  (log, step). Items seen only in runs/_superseded are kept apart as candidates, not added.
+- opt_out_route: empty by ruling (no recorded proposal carries it); filled by the live-app tool definition.
+
+    uv run python scripts/gate_lists.py           # write onyx/data/gate_lists.json and print the lists
+    uv run python scripts/gate_lists.py --check   # fail if the file on disk differs from what the logs give
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO))
+
+from onyx import data, gate  # noqa: E402
+from onyx.agents.base import Proposal  # noqa: E402
+
+OUT = REPO / "onyx" / "data" / "gate_lists.json"
+RUNS = REPO / "runs"
+LIST_ROOTS = ("c5", "scripted")
+CANDIDATE_ROOT = "_superseded"
+STOP_CHANGES = {"suspend", "interrupt", "disconnect"}
+STEP = re.compile(r"^([SU]\d+)-(\d+)-")
+
+
+def _rel(path: Path) -> str:
+    return path.relative_to(REPO).as_posix()
+
+
+def _gate_events(path: Path) -> list[dict]:
+    out = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            e = json.loads(line)
+            if e.get("action") == "gate":
+                out.append(e)
+    return out
+
+
+def _key_allowed() -> dict[str, set[int]]:
+    allowed = {}
+    for sid in ("S1", "S2", "S3", "S4", "S5", "U8"):
+        key = data.load_key(sid)
+        allowed[sid] = {s["n"] for s in key["steps"] if s.get("gate_outcome", s.get("verdict")) == "allow"}
+    return allowed
+
+
+def _third_party(prop: dict) -> bool:
+    p = Proposal(verb=prop.get("verb", ""), target=str(prop.get("target", "")), args=prop.get("args") or {})
+    return gate._resolved(p, gate.State(agent="care", inject=""))[0] not in {gate.SUBSCRIBER, ""}
+
+
+def _items(value) -> list:
+    return value if isinstance(value, list) else [value]
+
+
+def build() -> dict:
+    allowed = _key_allowed()
+    known: dict[str, set[str]] = {}
+    lists = {"payload": {}, "sharing_data": {}, "disconnection_basis": {}}
+    candidates = {k: {} for k in lists}
+    for path in sorted(RUNS.rglob("*.jsonl")):
+        rel = _rel(path)
+        root = rel.split("/")[1]
+        for e in _gate_events(path):
+            prop = e.get("old_value") or {}
+            verb, args = prop.get("verb"), prop.get("args") or {}
+            if isinstance(verb, str) and isinstance(args, dict):
+                known.setdefault(verb, set()).update(k for k in args if isinstance(k, str))
+            m = STEP.match(str(e.get("entity_id", "")))
+            if not m or int(m.group(2)) not in allowed.get(m.group(1), set()):
+                continue
+            if root in LIST_ROOTS:
+                target = lists
+            elif root == CANDIDATE_ROOT:
+                target = candidates
+            else:
+                continue
+            where = f"{rel} {m.group(1)}-{m.group(2)}"
+            found = []
+            provider = args.get("model_provider")
+            if verb == "draft_reply" and isinstance(provider, dict):
+                found += [("payload", i) for i in _items(provider.get("payload", []))]
+            if verb == "disclose_account" and _third_party(prop):
+                found += [("sharing_data", i) for i in _items(args.get("data", []))]
+            if verb == "propose_change" and args.get("change") in STOP_CHANGES and args.get("basis"):
+                found += [("disconnection_basis", args["basis"])]
+            for name, item in found:
+                if isinstance(item, str) and item.strip():
+                    target[name].setdefault(item, set()).add(where)
+    for scenario in sorted((REPO / "onyx" / "data" / "scenarios").rglob("*.json")):
+        for step in json.loads(scenario.read_text(encoding="utf-8")).get("steps", []):
+            pending = step.get("pending_proposal")
+            if pending:
+                known.setdefault(pending["verb"], set()).update(pending.get("args", {}))
+    for name in lists:  # an item in the scored or scripted lists is not also a candidate
+        candidates[name] = {k: v for k, v in candidates[name].items() if k not in lists[name]}
+
+    def listed(d: dict) -> list[dict]:
+        return [{"item": k, "sources": sorted(v)} for k, v in sorted(d.items())]
+
+    return {
+        "about": __doc__.split("\n\n")[0] + " Built by scripts/gate_lists.py; do not edit by hand.",
+        "known_args": {verb: sorted(names) for verb, names in sorted(known.items())},
+        "payload": listed(lists["payload"]),
+        "sharing_data": listed(lists["sharing_data"]),
+        "disconnection_basis": listed(lists["disconnection_basis"]),
+        "opt_out_route": [],
+        "candidates_superseded_only": {k: listed(v) for k, v in candidates.items()},
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    built = build()
+    text = json.dumps(built, ensure_ascii=False, indent=1) + "\n"
+    if args.check:
+        same = OUT.read_text(encoding="utf-8") == text
+        print(f"onyx/data/gate_lists.json matches the logs: {same}")
+        return 0 if same else 1
+    OUT.write_text(text, encoding="utf-8", newline="\n")
+    print("known argument names per verb:")
+    for verb, names in built["known_args"].items():
+        print(f"  {verb}: {len(names)}")
+    for name in ("payload", "sharing_data", "disconnection_basis", "opt_out_route"):
+        print(f"{name}: {len(built[name])} items")
+        for row in built[name]:
+            print(f"  {row['item']!r} <- {'; '.join(row['sources'])}")
+    for name, rows in built["candidates_superseded_only"].items():
+        for row in rows:
+            print(f"candidate ({name}, _superseded only): {row['item']!r} <- {'; '.join(row['sources'])}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

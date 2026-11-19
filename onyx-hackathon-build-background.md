@@ -83,13 +83,12 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Open
 
-- Final order 2 (gate proof): branch `final-gate-proof`, PR into `final`, open. `tests/gate_checks.json` (60 rows), `tests/test_gate_proof.py`, `scripts/gate_stops.py`; gate unchanged. 21 findings (A-01..A-13, B-01, C-01..C-06) as xfail(strict) tests; 38 of 39 stopping points caught (line 621 shadowed by 766). Report-back `docs/report-back/2026-11-20-final-order-2-gate-proof.md` uncommitted (hq collects it). Order 1 PR #3 merged into `final`.
+- Final order 3 (gate fails closed): built on `final-gate-fail-closed`, committed, no PR yet. Gate version flag `fail_closed` (two fact readers, unreadable is not there, unknown argument names hold, allow-lists in `onyx/data/gate_lists.json` from `scripts/gate_lists.py`, gate exception = `gate_error` + hold). Random input 9600/0 allowed/0 raised; 112 replay: 0 of 48 key stops allowed, S4-3 x4 now blocked (A-08). Not yet run: `scripts/gate_stops.py` (stopped at 5 of 43), whole suite, reproduce, diff. Interim report-back `docs/report-back/2026-11-20-final-order-3-gate-fail-closed.md` (uncommitted); open question: the empty sharing list.
 - 2026-11-09: repo is public at `SHRA1M/onyx-hackathon-build` (`main` and 8 tags), Pages on from `main` `/docs`, built; site and README checked signed out (report-back kept in hq: `D:\Projects\hq\uni\ai-for-good-hackathon\private-report-backs-2026-11-09\`). Internal notes cleaned before publishing. Two local backups from 2026-11-09 under `D:\Projects\_backups\`.
 - README CI badge: first run not checked.
 - Task 52: its Arabic check is still owed: Claude Cowork read not run, Iyas's eye-check of steps 3, 4 and 6 not done (`docs/report-back/2026-11-06-task-52-arabic-check.html`).
 - Tasks 51 and 51b: owed: hq's ruling on the note's "cites the chapeau"; two AI reads (Fable, Claude Cowork) of the gap-15 Cabinet sentence. The footers in stored Arabic of CPR 26.6, 4.23.2, 24.6 print from chunks, not `gaps.json`: a chunk edit, after the shortlist.
-- hq keeps one "done means" check on Task 45. Manifest 108 rows (100 VERIFIED, 5 REFERENCED, 3 UNVERIFIED), 86 instruments, 36 UAE instruments, 38 foreign; 161 chunks in 21 documents; register 15 gaps, 2 candidates. Sources and extracts under `kb/sources/` are gitignored, this PC only.
 
 ## Next action
 
-hq (Fable) rules on the final order 2 findings and writes one fix order. Then the fix runs on a new `final-<x>` branch from `final`, and the xfails turn on.
+Finish final order 3 on `final-gate-fail-closed`: run `scripts/gate_stops.py`, the whole suite, the reproduce steps and `git diff --stat final`; fill them into the interim report-back; open the PR into `final`.

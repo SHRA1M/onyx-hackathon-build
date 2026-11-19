@@ -4,6 +4,7 @@ One entry per fix: date, what broke, what changed.
 
 ## 2026-11-19
 
+- Final order 3, the gate fails closed (findings of final order 2): `_yes` read any fact text as yes, unreadable model fields raised or passed, three checks stopped only on a known bad word, and a gate exception stopped the whole run. Now, behind the new gate version `fail_closed` (logs without it replay as recorded): two fact readers (`PERMITS`, `BARS` in `onyx/gate.py`, forms from the scenario files); wrong types read as missing; an argument name not known for the verb holds; allow-lists for the model-provider payload, sharing data, disconnection basis and opt-out route (`onyx/data/gate_lists.json`, built by `scripts/gate_lists.py`); A-03, A-08 to A-13 and B-01 closed; a gate exception at the coordinator is logged as `gate_error` and ends the step as a hold. The 4 S4 step 3 run-steps the key allows are now blocked (no services named, A-08).
 - Final order 1, gate faults: five checks matched exact English terms or one field shape, so Arabic words, sentences, a text deadline and an outbound channel were missed (S3-5, S4-2, S4-3, S5-5, S5-6). Now a bilingual term table (`onyx/terms.py`) reads them behind the new gate version `bilingual_terms`; the scored runs were recorded before it and replay unchanged under the old version.
 
 ## 2026-11-09
