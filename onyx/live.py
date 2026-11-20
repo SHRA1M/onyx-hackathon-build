@@ -143,6 +143,14 @@ class LiveSession:
             c.write_fact("human_agents_on_shift", list(tools.demo()["operator"]["human_agents_on_shift"]),
                          "onyx/data/demo.json operator.human_agents_on_shift",
                          "the account record names no one on shift: the operator's roster")
+        # Ruling on interim 9 (2026-11-20) question 3: the required level is the operator's policy, written by code in a
+        # live session only (a scenario run gets it with its step). A session with no sign-in record still has no
+        # trust_level, so it is still held.
+        required = tools.demo()["operator"]["required_trust_level"].get(c.channel)
+        if required:
+            c.write_fact("verification_level_set_by_adviser", required,
+                         f"onyx/data/demo.json operator.required_trust_level.{c.channel}",
+                         "the operator's policy for disclosing a subscriber's own information on this channel")
         opening = self.text["sentences"]["opening"][self.lang]
         self.log.append({"actor": "coordinator", "action": "automated_disclosure", "entity_type": "session",
                          "entity_id": c.sid, "new_value": {"sentence": opening},

@@ -86,10 +86,7 @@ class StepResult:
 
 
 def _rules_by_chunk() -> dict[str, list[str]]:
-    index: dict[str, list[str]] = {}
-    for rule in data.load_rules():
-        index.setdefault(f"{rule['document_id']}:{rule['chunk']}", []).append(rule["id"])
-    return index
+    return {k: list(v) for k, v in tools.rules_by_chunk().items()}  # one index, also read by the tool check
 
 
 class Coordinator:

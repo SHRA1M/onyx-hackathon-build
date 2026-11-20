@@ -11,8 +11,8 @@
    complaint. The Arabic lines are ones the repo already holds (S1 step 2 and 4, a test's complaint phrase).
 4. The total spent, and the estimated cost of the full re-record plus seven cold scenarios in both languages.
 
-Caps: USD 13 in all (ruling on interim 8, 2026-11-20; was USD 10, ruling on interim 6): the script stops before the
-next run once the spend under runs/check-order5/ reaches USD 13.
+Caps: USD 14 in all (ruling on interim 9, 2026-11-20; was USD 13, ruling on interim 8): the script stops before the
+next run once the spend under runs/check-order5/ reaches USD 14.
 Every line is written to the log as it happens (flushed). Operator, subscribers and numbers are synthetic.
 """
 
@@ -42,11 +42,14 @@ PROMPT = "v6.1"
 V6_1_RUNS = ROOT / "v6-1-2026-11-20"  # S1 en to S4 en on v6.1, record on the first care step only: kept as spent
 # Ruling on interim 8 (2026-11-20) question 2: the record goes with every care step (question 3), so all ten run again
 # on the same input, then the two chats, in a new folder.
-RUNS = ROOT / "v6-1-record-2026-11-20"
-KEEP_FROM: set[tuple[str, str]] = set()
+RECORD_RUNS = ROOT / "v6-1-record-2026-11-20"  # all ten on v6.1 with the record on every care step, and two chats
+# Ruling on interim 9 (2026-11-20): S2 and S5 (en, ar) and the two chats run again into a new folder after the two
+# tool checks and the required level; S1, S3 and S4 stand from RECORD_RUNS (nothing they were sent has changed).
+RUNS = ROOT / "v6-1-i9-2026-11-20"
+KEEP_IN: dict[tuple[str, str], Path] = {(sid, lang): RECORD_RUNS for sid in ("S1", "S3", "S4") for lang in ("en", "ar")}
 SCENARIOS = ("S1", "S2", "S3", "S4", "S5")
 LANGS = ("en", "ar")
-ORDER_CAP_USD, STOP_AT_USD = 13.0, 13.0  # ruling on interim 8, question 2: new stop USD 13 total
+ORDER_CAP_USD, STOP_AT_USD = 14.0, 14.0  # ruling on interim 9: new stop USD 14 total (Iyas's yes, with the paste)
 TEST_TIMEOUT_S, BATCH_TIMEOUT_S = 30, 60
 OTP = "482913"  # the fixed script's code (synthetic); the log records only its length
 COLD = 7  # the seven cold scenarios (final order 5, done-means 9)
@@ -239,7 +242,7 @@ def main() -> int:
             if spent >= STOP_AT_USD:
                 out(f"stopped before {sid} {lang}: spend USD {spent:.2f} reached USD {STOP_AT_USD}")
                 return 3
-            path = runs.run_path(KEPT if (sid, lang) in KEEP_FROM else RUNS, sid, 1, lang, True)
+            path = runs.run_path(KEEP_IN.get((sid, lang), RUNS), sid, 1, lang, True)
             if path.exists():
                 out(f"{sid} {lang}: already recorded, kept ({path.relative_to(REPO)})")
             else:

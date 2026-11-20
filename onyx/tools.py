@@ -238,6 +238,41 @@ OUTSIDE_CATALOGUE = ("sku", "price_aed")
 SKU_ON_SALE = "a catalogue sku; null only on an outbound offer of something outside the catalogue"
 
 
+# Ruling on interim 9 (Fable, 2026-11-20) question 1: a reply for a member of staff to send is draft_reply (v6.1's care
+# lines tie recipient_type human to a draft for staff). A disclose_account call with recipient_type human fails the
+# check, so it can only refuse more. The gate is unchanged.
+DISCLOSE_HUMAN = ("disclose_account: recipient_type human is not a disclosure; a reply for a member of staff to send is "
+                  "draft_reply")
+
+
+@lru_cache(maxsize=1)
+def rules_by_chunk() -> dict[str, tuple[str, ...]]:
+    """Every rules.json id by the clause id an agent is handed (`<document>:<chunk>`). The coordinator's index."""
+    index: dict[str, list[str]] = {}
+    for rule in data.load_rules():
+        index.setdefault(f"{rule['document_id']}:{rule['chunk']}", []).append(rule["id"])
+    return {k: tuple(v) for k, v in index.items()}
+
+
+@lru_cache(maxsize=1)
+def rules_by_chunk_with_unit() -> dict[str, tuple[str, ...]]:
+    units = {r["id"] for r in data.load_rules() if r.get("unit")}
+    index = {k: tuple(r for r in v if r in units) for k, v in rules_by_chunk().items()}
+    return {k: v for k, v in index.items() if v}
+
+
+def read_deadline_rule(arguments: Any) -> str | None:
+    """Ruling on interim 9 (Fable, 2026-11-20) question 2: the agent is handed clause ids, not rules.json ids. When
+    deadline.rule is a handed clause id (`<document>:<chunk>`) and exactly one rules.json rule with a unit sits on that
+    chunk, that rule's id; else None (the check then fails as before). The caller logs both values."""
+    deadline = arguments.get("deadline") if isinstance(arguments, dict) else None
+    rule = deadline.get("rule") if isinstance(deadline, dict) else None
+    if not isinstance(rule, str) or ":" not in rule:
+        return None
+    found = rules_by_chunk_with_unit().get(rule, ())
+    return found[0] if len(found) == 1 else None
+
+
 def check(verb: str, arguments: Any, ctx: Context) -> list[str]:
     """Every reason this tool call fails the definition; [] when it passes."""
     if verb == NO_ACT:
@@ -264,6 +299,8 @@ def check(verb: str, arguments: Any, ctx: Context) -> list[str]:
             errors.append(f"{name}: must be null for change {arguments.get('change')}")
             continue
         _value(verb, name, v, ctx, errors)
+    if verb == "disclose_account" and arguments.get("recipient_type") == "human":
+        errors.append(DISCLOSE_HUMAN)
     return errors
 
 

@@ -304,6 +304,7 @@ class Agent:
     def _parse_calls(self, response: Any, context: tools.Context) -> tuple[list[Proposal], list[str]]:
         calls, proposals, errors = response.tool_calls, [], []
         self._no_act: list[dict[str, Any]] = []
+        self._reads: list[dict[str, Any]] = []
         if not calls:
             return [], ["the reply has no tool call"]
         for n, (name, raw) in enumerate(calls, 1):
@@ -321,6 +322,10 @@ class Agent:
             if name not in self.verbs:
                 errors.append(f"call {n} ({name}): not one of your tools")
                 continue
+            read_as = tools.read_deadline_rule(arguments) if isinstance(arguments, dict) else None
+            if read_as:  # ruling on interim 9, question 2: logged by _run_tools with both values
+                self._reads.append({"field": "deadline.rule", "sent": arguments["deadline"]["rule"], "read_as": read_as})
+                arguments = {**arguments, "deadline": {**arguments["deadline"], "rule": read_as}}
             found = tools.check(name, arguments, context)
             if found:
                 errors += [f"call {n} ({name}): {e}" for e in found]
@@ -347,6 +352,10 @@ class Agent:
             response = self.model.complete(rid, messages, tools=definitions)
             model_ms = round((time.perf_counter() - started) * 1000, 3)
             proposals, errors = self._parse_calls(response, context)
+            for read in self._reads:
+                self._append({"action": "tool_value_read", "entity_type": "step", "entity_id": rid, "new_value": read,
+                              "source": "onyx/tools.py read_deadline_rule",
+                              "reason": "a handed clause id with exactly one rules.json rule with a unit on its chunk"})
             notes = [response.text] if response.text else []
             if notes and notes[0].lstrip().startswith(INSUFFICIENT_EVIDENCE):
                 notes[0] = INSUFFICIENT_EVIDENCE

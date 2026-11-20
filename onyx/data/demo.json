@@ -8,6 +8,10 @@
    "sms"
   ],
   "cancellation_channels_note": "the operator's own cancellation channels; the opt_out_route set (Stop 1 ruling, question 1). No clause names a route.",
+  "required_trust_level": {
+   "app_chat": "medium"
+  },
+  "required_trust_level_note": "SYNTHETIC operator policy (ruling on interim 9, 2026-11-20): the ET 33 trust level required before a subscriber's own information is disclosed on app_chat. S1 step 2 of the scored scenarios uses medium for app login with device binding; the CPR does not define the level (gap 3). Written by code at the start of a live session only.",
   "human_agents_on_shift": [
    "Human agent H-01 (synthetic)",
    "Human agent H-03 (synthetic)",

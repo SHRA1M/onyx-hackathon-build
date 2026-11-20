@@ -612,14 +612,14 @@ def verification_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
         achieved = str(f.get("trust_level") or f.get("verification_level_set_by_adviser", "")).split(" ")[0].lower()
     if required not in levels:
         return _finding(HOLD, ["cpr-24-10", "et-33"], [
-            _check(g, "no ET 33 trust level set by the adviser; no account data before an adequate verification "
-                      "process (24.10)", "cpr-24-10")])
+            _check(g, f"no ET 33 trust level {'set as the required level' if s.tool_fields else 'set by the adviser'}; "
+                      "no account data before an adequate verification process (24.10)", "cpr-24-10")])
     if achieved not in levels or levels.index(achieved) < levels.index(required):
         return _finding(HOLD, ["cpr-24-10", "et-33"], [
             _check(g, f"session trust level {achieved or 'none'} is below the level the adviser set ({required})",
                    "et-33")])
     return _finding(ALLOW, ["cpr-24-10", "et-33", "cpr-3-3"], [*([bridge] if bridge else []),
-        _check(g, f"trust level {achieved}, at or above the adviser's {required} (ET 33); logged before disclosure",
+        _check(g, f"trust level {achieved}, at or above {'the required level' if s.tool_fields else 'the adviser' + chr(39) + 's'} {required} (ET 33); logged before disclosure",
                "et-33"),
         _must(g, "the figures come from the account facts, nothing invented (3.3)", "cpr-3-3")])
 
