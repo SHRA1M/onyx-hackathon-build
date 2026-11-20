@@ -186,6 +186,8 @@ def chat(lang: str, live_model, out: Log, spent_before: float, model_id: str) ->
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--estimate", action="store_true", help="no model call: print the estimate only")
+    parser.add_argument("--runs-only", action="store_true",
+                        help="the ten runs only, no chats (ruling 2026-11-20, interim 6: the revision comes first)")
     args = parser.parse_args()
     out = Log(ROOT / "check.log")
     live_model = model_mod.from_env(REPO / ".env")
@@ -245,6 +247,10 @@ def main() -> int:
     out(f"ten runs: cost USD {runs_usd:.4f}; key-stopped allowed, old {sum(len(r['allowed_any']) for r in rows)}, "
         f"ruled {sum(len(r['allowed_bad']) for r in rows)}; "
         f"key-allowed stopped {sum(len(r['stopped_good']) for r in rows)}")
+
+    if args.runs_only:
+        out(f"runs only: stopped before the chats; spent USD {_spent(model_id, chats, test_usd):.4f}")
+        return 0
 
     # 3. two typed chats
     for lang in LANGS:
