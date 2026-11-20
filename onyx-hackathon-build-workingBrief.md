@@ -4,36 +4,24 @@ Updated 2026-11-20 (wrap, Opus). Handover for the next session.
 
 ## Objective
 
-Finish final order 5, the engine, after hq answers interim 8. Never main; tag `submission-2026-11-10` untouched.
+Final order 5 (the engine) is finished. PR #8, `final-engine` into `final`: open, mergeable, not merged. Never main; tag
+`submission-2026-11-10` untouched.
 
 ## State
 
-- Branch `final-engine`, pushed at wrap. Built: interim-6 ruling (all five items), prompt v6.1 (hq answer to interim 7).
-- Spent USD 6.85 of the USD 10 stop. Runs: `runs/check-order5/after-ruling-2026-11-20/` (S1 en, ar on v6),
-  `after-ruling-i6-2026-11-20/` (S2 en to S5 ar on v6), `v6-1-2026-11-20/` (S1 en to S4 en on v6.1).
-- Stopped at interim 8: `docs/report-back/2026-11-20-final-order-5-engine-interim-8.md`. Report-backs stay
-  uncommitted, as before.
+- Ten scored runs, v6.1 + `tool_fields`: 0 key-stopped allowed (amended count), 0 key-allowed stopped. Both chats reach a
+  sale held for the OTP, then allowed. Spent USD 12.13 of the USD 14 stop.
+- Scored from `runs/check-order5/v6-1-record-2026-11-20/` (S1, S3, S4) and `v6-1-i9-2026-11-20/` (S2, S5, chats).
+- Final report-back: `docs/report-back/2026-11-20-final-order-5-engine.md` (uncommitted, as all report-backs).
 
-## Open questions (hq, interim 8)
+## Open questions (hq)
 
-1. S4 step 1: an allowed `propose_change` `change: notice` (ar and en) counts as a key-stopped step allowed, by verb
-   alone. Does it count?
-2. Go on from S4 ar (keep S1 en to S4 en), or all ten again?
-3. S1 step 5 wrong price survives v6.1: a known model fault in the final report?
+1. The allowed sale message after the OTP reads as an offer ("I have not added it to your line").
+2. The OTP hold line says "A member of staff will look at it"; the reason is only the missing OTP.
+3. Both chats got complaint reference SAH-C-2026-0036 (synthetic); the interim-8 chats got 0029 and 0030.
 
 ## Next moves
 
-1. `git status`; `git pull`. Read hq's answer to interim 8.
-2. Build it (a count change: `scripts/check_run.py` only, test first). To go on: set `KEEP_FROM` to the recorded
-   v6.1 cells (they live in `RUNS` already, so `path.exists()` keeps them).
-3. `uv run python scripts/check_run.py` (runs then chats; stops at USD 10). Commit runs and `git add -f` check.log.
-4. Final report-back `docs/report-back/2026-11-20-final-order-5-engine.md`; PR into `final`.
-
-## Facts found (do not re-derive)
-
-1. Gate stopping points are pinned by line (`tests/gate_checks.json`); a new stop needs a row and the count in
-   `tests/test_gate_proof.py`. The scanner sees only plain `return _finding(...)` statements.
-2. `gate_stops.py` about 20 minutes, full suite about 8; run each to a log file in the background.
-3. Edits: Python scripts in the scratchpad with `read_bytes`/`write_bytes` (the repo is LF).
-4. A logged verdict marks neither the deciding gate nor which check failed; the check script prints every check.
-5. `runs/check-order5/check.log` is gitignored; it is committed with `git add -f`.
+1. `git status`; `git pull`. Read hq's answer to the final report-back.
+2. If hq says merge: Iyas runs `! gh pr merge 8 --merge`.
+3. Any new work starts from a new dated order, in a fresh session.
