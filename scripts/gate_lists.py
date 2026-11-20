@@ -9,6 +9,10 @@
   gate allowed (final order 4, F-3). Each item keeps its sources
   (log, step). Items seen only in runs/_superseded are kept apart as candidates, not added.
 - opt_out_route: empty by ruling (no recorded proposal carries it); filled by the live-app tool definition.
+- tool_fields (final order 5, Stop 1 ruling 2026-11-20): the same lists for the `tool_fields` gate version, filled from
+  the tool definition's fixed sets (onyx/tools.py, onyx/data/tool_sets.json) and the operator record
+  (onyx/data/demo.json: the cancellation channels). The lists above stay as they are, so the fail_closed version
+  decides every recorded log as before.
 
     uv run python scripts/gate_lists.py           # write onyx/data/gate_lists.json and print the lists
     uv run python scripts/gate_lists.py --check   # fail if the file on disk differs from what the logs give
@@ -32,6 +36,9 @@ OUT = REPO / "onyx" / "data" / "gate_lists.json"
 RUNS = REPO / "runs"
 LIST_ROOTS = ("c5", "scripted")
 CANDIDATE_ROOT = "_superseded"
+# hq answer to final order 5 interim 4 (2026-11-20), option (a): the check runs are not a scored folder and their
+# tool_fields runs do not read these lists, so the builder skips them.
+SKIP_ROOTS = ("check-order5", "check-order9")  # check runs, not scored folders (final orders 5 and 9)
 STOP_CHANGES = {"suspend", "interrupt", "disconnect"}
 STEP = re.compile(r"^([SU]\d+)-(\d+)-")
 
@@ -75,6 +82,8 @@ def build() -> dict:
     for path in sorted(RUNS.rglob("*.jsonl")):
         rel = _rel(path)
         root = rel.split("/")[1]
+        if root in SKIP_ROOTS:
+            continue
         for e in _gate_events(path):
             prop = e.get("old_value") or {}
             verb, args = prop.get("verb"), prop.get("args") or {}
@@ -121,8 +130,21 @@ def build() -> dict:
         "sharing_data": listed(lists["sharing_data"]),
         "disconnection_basis": listed(lists["disconnection_basis"]),
         "opt_out_route": [],
+        "tool_fields": _tool_lists(),
         "candidates_superseded_only": {k: listed(v) for k, v in candidates.items()},
     }
+
+
+def _tool_lists() -> dict:
+    from onyx import tools
+
+    def rows(name: str, source: str) -> list[dict]:
+        return [{"item": v, "sources": [source]} for v in tools.values(name)]
+
+    return {"payload": rows("payload", "onyx/data/tool_sets.json payload"),
+            "sharing_data": [],
+            "disconnection_basis": rows("basis", "onyx/data/tool_sets.json basis"),
+            "opt_out_route": rows("opt_out_route", "onyx/data/demo.json operator.cancellation_channels (operator record)")}
 
 
 def main() -> int:

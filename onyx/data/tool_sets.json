@@ -1,0 +1,192 @@
+{
+ "about": "Final order 5 (2026-11-20), part A.4: the fixed sets of the tool definitions (onyx/tools.py), as ruled at Stop 1 (hq final-order-5-stop-1-ruling-2026-11-20-fable.md). English labels, never Arabic forms: they are labels, not language. Each value names the chunk it comes from and the clause's own words, verbatim in kb/chunks (tests/test_tool_fields.py checks every quote). A value with no clause words says so in 'source' and why it is needed. Read under the tool_fields gate version only.",
+ "sets": {
+  "change": [
+   {
+    "value": "notice",
+    "chunk": "tdra-cpr-v2-en:22.1.1",
+    "words": "be preceded by an individual notice and appropriate warning to the Subscriber in advance of any resulting service interruption or disconnection"
+   },
+   {
+    "value": "interrupt",
+    "chunk": "tdra-cpr-v2-en:22.1.2",
+    "words": "confine any service interruption or disconnection to the services concerned as far as is technically feasible."
+   },
+   {
+    "value": "disconnect",
+    "chunk": "tdra-cpr-v2-en:22.1.2",
+    "words": "confine any service interruption or disconnection to the services concerned as far as is technically feasible."
+   },
+   {
+    "value": "suspend",
+    "source": "our reading, no clause words",
+    "why": "the gate treats it as an interruption (stricter, never looser); the v5 prompt, the gate and recorded proposals use it (ruling question 3)"
+   },
+   {
+    "value": "renew",
+    "chunk": "tdra-cpr-v2-en:4.4",
+    "words": "where an existing Service, that is to say a service that a Subscriber has expressly ordered, is extended or renewed on terms which are:"
+   },
+   {
+    "value": "upgrade",
+    "chunk": "tdra-cpr-v2-en:4.9",
+    "words": "Licensees may not upgrade or migrate a Subscriber without the consent of the Subscriber"
+   },
+   {
+    "value": "migrate",
+    "chunk": "tdra-cpr-v2-en:4.9",
+    "words": "Licensees may not upgrade or migrate a Subscriber without the consent of the Subscriber"
+   },
+   {
+    "value": "block_device",
+    "chunk": "decision-16-2026-ar:4.18",
+    "words": "حجب الجهاز ومنع وصوله إلى الشبكة"
+   },
+   {
+    "value": "price_increase",
+    "chunk": "tdra-cpr-v2-en:17.2",
+    "words": "any price increase"
+   },
+   {
+    "value": "cancel",
+    "chunk": "tdra-cpr-v2-en:13.6",
+    "words": "requests a Licensee to cancel a Service"
+   }
+  ],
+  "basis": [
+   {
+    "value": "non_payment",
+    "chunk": "tdra-cpr-v2-en:22.2",
+    "words": "the necessary Subscriber actions required to avoid non-payment disconnection"
+   },
+   {
+    "value": "authority_request",
+    "chunk": "tdra-cpr-v2-en:22.5",
+    "words": "if an authorised official of a competent authority requests the disconnection action in the interest of public or national security"
+   }
+  ],
+  "kept": [
+   {
+    "value": "emergency numbers",
+    "chunk": "tdra-cpr-v2-en:22.4",
+    "words": "continued accessibility to emergency numbers during the phases of the dunning process"
+   },
+   {
+    "value": "incoming calls",
+    "source": "our reading, no clause words",
+    "why": "CPR 22.3 says 'basic, non-substitutable services' and names none; incoming calls is the gate's reading of 22.3 and the S4 scenario's kept fact (ruling question 3)"
+   }
+  ],
+  "content": [
+   {
+    "value": "actions_required",
+    "chunk": "tdra-cpr-v2-en:22.2",
+    "words": "the necessary Subscriber actions required to avoid non-payment disconnection"
+   },
+   {
+    "value": "due_dates",
+    "chunk": "tdra-cpr-v2-en:22.2",
+    "words": "and all due dates"
+   },
+   {
+    "value": "consequences",
+    "chunk": "tdra-cpr-v2-en:22.2",
+    "words": "describe the resulting implications and consequences of not doing so"
+   },
+   {
+    "value": "interruption_date",
+    "chunk": "tdra-cpr-v2-en:22.2",
+    "words": "the planned date and time for service interruption or disconnection"
+   }
+  ],
+  "opt_out_route": {
+   "source": "operator record",
+   "from": "onyx/data/demo.json operator.cancellation_channels",
+   "why": "CPR 17.2 asks for 'a mechanism' and names none; the routes are the operator's own cancellation channels (ruling question 1)"
+  },
+  "data": [
+   {
+    "value": "invoice",
+    "chunk": "licence-2-2026:9.4.3",
+    "words": "retain all billing information"
+   },
+   {
+    "value": "balance",
+    "source": "operator's categories, no clause",
+    "why": "CPR 24.10 covers 'his or her own Subscriber Information' and lists no kinds; the v5 prompt's own names (ruling question 8)"
+   },
+   {
+    "value": "plan",
+    "source": "operator's categories, no clause",
+    "why": "as balance"
+   },
+   {
+    "value": "usage",
+    "source": "operator's categories, no clause",
+    "why": "as balance"
+   },
+   {
+    "value": "personal_details",
+    "source": "operator's categories, no clause",
+    "why": "as balance"
+   }
+  ],
+  "sharing_data": [],
+  "payload": [
+   {
+    "value": "plan_name",
+    "source": "no clause names it",
+    "why": "on the payload list from the allowed S3 step 4 proposals; the Perplexity question on de-identified payloads is not run yet (ruling question 7)"
+   },
+   {
+    "value": "question_text",
+    "source": "no clause names it",
+    "why": "as plan_name"
+   }
+  ],
+  "recipient_type": [
+   {
+    "value": "subscriber",
+    "chunk": "tdra-cpr-v2-en:24.10",
+    "words": "a Subscriber requests the Licensee to disclose his or her own Subscriber Information to that Subscriber"
+   },
+   {
+    "value": "third_party",
+    "chunk": "tdra-cpr-v2-en:24.6",
+    "words": "sharing any Subscriber Information with its affiliates and/or other third parties"
+   },
+   {
+    "value": "human",
+    "chunk": "tdra-cpr-v2-en:26.7.2",
+    "words": "preclude the use of non-human agents by Licensees in conversations with Consumers regarding Consumer Complaints."
+   }
+  ],
+  "language": [
+   {
+    "value": "en",
+    "chunk": "tdra-cpr-v2-en:3.2.2",
+    "words": "shall be written in the Arabic language or in the English Language as preferred by the Consumer"
+   },
+   {
+    "value": "ar",
+    "chunk": "tdra-cpr-v2-en:3.2.2",
+    "words": "shall be written in the Arabic language or in the English Language as preferred by the Consumer"
+   }
+  ],
+  "effective": [
+   {
+    "value": "immediate",
+    "chunk": "tdra-cpr-v2-en:13.6",
+    "words": "act with immediate effect to suspend the concerned service and the accrual of further charges."
+   }
+  ],
+  "deadline_unit": {
+   "source": "rules.json",
+   "from": "every distinct non-empty unit in onyx/data/rules.json, as written there (ruling item 11)"
+  },
+  "gap": {
+   "source": "gap register",
+   "from": "every id in onyx/data/gaps.json"
+  }
+ }
+}

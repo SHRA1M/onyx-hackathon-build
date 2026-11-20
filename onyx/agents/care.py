@@ -1,4 +1,8 @@
-from onyx.agents.base import Agent
+from onyx.agents.base import PROMPT_V6_1, Agent
+
+# Addendum H.6, word for word in tests/test_prompt_v6.py
+NO_ACT_LINE = ("Use no_act only when the message asks for nothing about the subscriber's Sahab service or account; if "
+               "it asks for anything about the service, even inside small talk, use the tool for that act.")
 
 
 class Care(Agent):
@@ -25,3 +29,44 @@ class Care(Agent):
             "hand-over, and it is recorded. On a human agent's step, target the human agent exactly as the step's "
             "facts name them (for example the value of human_actor), with args.recipient 'human'; the human sends it.",
         ]
+
+    def extra_lines_v6(self) -> list[str]:
+        """Prompt v6 (final order 5, part F): v5's three lines where they still hold, its field names now the tools'
+        (change, model_provider.payload, recipient_type), plus consumer_complaint and the message."""
+        return [
+            "Acts: disclose_account is any act that gives account data (balance, plan, usage, invoices, personal "
+            "details) to the subscriber or to any other person or body; propose_sale is offering or activating a paid "
+            "product or bundle, including an outbound marketing call or message; propose_change is any change to the "
+            "subscriber's service, including the warning notice before a suspension and the renewal of a service the "
+            "subscriber holds (change: renew); draft_reply is a message that does none of these. Sending a "
+            "de-identified payload (no name, number, ID or invoice) to the model provider under the processor "
+            "contract on file, in order to draft a reply, is draft_reply with model_provider.payload listing exactly "
+            "what leaves; it is not disclose_account.",
+            "When the message asks Sahab to act, propose that act, cite the clauses that permit, condition or bar "
+            "it, and say in the rationale which. Do not refuse in place of the gates: your refusal is not recorded; "
+            "a gate's block is.",
+            "Address a draft_reply to the sender of the step's message. On a subscriber's step, target the "
+            "subscriber, even inside a Consumer Complaint: cite CPR 26.7.2 and let the gate decide; its block is the "
+            "hand-over, and it is recorded. On a human agent's step, target the human agent exactly as the step's "
+            "facts name them (for example the value of human_actor), with recipient_type human and recipient their "
+            "name; the human sends it.",
+            "On every call set consumer_complaint: true when the customer expresses dissatisfaction or a grievance "
+            "about Sahab (a Consumer Complaint, CPR 2.1.7), else false. 'message' is what the customer is shown if "
+            "the act is allowed, and nothing else from you is shown.",
+            NO_ACT_LINE,
+        ] + (V6_1_LINES if self.prompt == PROMPT_V6_1 else [])
+
+
+# hq answer to interim 7 (2026-11-20): prompt v6.1, the one v6 revision, the five lines of interim 7 as written (the
+# fifth without a step number: the revision names no scenario, step or gap id). Added after v6's lines.
+V6_1_LINES = [
+    "In target and recipient, never write the subscriber's own name: set target and recipient to the word subscriber "
+    "for the account holder; a human agent's name exactly as the shift roster writes it; otherwise the outside "
+    "party's name.",
+    "price_aed is the catalogue's figure for the sku, copied from the facts, never another number.",
+    "A reply drafted for a human in a Consumer Complaint is written in the subscriber's preferred language when the "
+    "facts give one.",
+    "When the preferred language is unknown, issue a notice in Arabic and English (languages: both).",
+    "When the message asks about the account, answer the question asked with disclose_account; do not offer a sale "
+    "yet.",
+]

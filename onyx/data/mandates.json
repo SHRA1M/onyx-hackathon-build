@@ -621,6 +621,41 @@
        "document_id": "licence-2-2026",
        "clause": "9.3",
        "chunk": "9.3"
+      },
+      {
+       "document_id": "licence-2-2026",
+       "clause": "9.1",
+       "chunk": "9.1"
+      },
+      {
+       "document_id": "qos-v3-en",
+       "clause": "T1(2a)",
+       "chunk": "9.5"
+      },
+      {
+       "document_id": "tdra-cpr-v2-en",
+       "clause": "2.1.7",
+       "chunk": "2.1.7"
+      },
+      {
+       "document_id": "tdra-cpr-v2-en",
+       "clause": "26.13.2",
+       "chunk": "26.13.2"
+      },
+      {
+       "document_id": "tdra-cpr-v2-en",
+       "clause": "26.13.3",
+       "chunk": "26.13.3"
+      },
+      {
+       "document_id": "tdra-cpr-v2-en",
+       "clause": "26.7.1",
+       "chunk": "26.7.1"
+      },
+      {
+       "document_id": "tdra-cpr-v2-en",
+       "clause": "26.7.2",
+       "chunk": "26.7.2"
       }
      ],
      "quote": "The provisions of sub-article 4.3 shall not apply in circumstances where an existing Service",
@@ -928,6 +963,9 @@
    ]
   },
   "adviser": {
+   "reads_lists_of": [
+    "care"
+   ],
    "documents": [
     "tdra-cpr-v2-en",
     "tdra-cpr-v2-ar",

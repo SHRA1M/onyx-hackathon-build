@@ -52,8 +52,10 @@ def test_every_stopping_point_is_named_by_a_row():
     named = {row["stops_at"] for row in TABLE["rows"]}
     unnamed = [(p["line"], p["function"]) for p in stops if p["line"] not in named]
     assert unnamed == []
-    assert len(stops) == 44  # 39 (order 2) + 4 (final order 3: renewal item, argument name, verb word, cited list)
+    assert len(stops) == 47  # 39 (order 2) + 4 (final order 3: renewal item, argument name, verb word, cited list)
     # + 1 (final order 4, F-2: a renewal of an item not among the services on file)
+    # + 2 (final order 5, tool_fields: a required field missing; basis authority_request without the fact)
+    # + 1 (ruling 2026-11-20 on interim 6: a change with no message in a complaint is held)
 
 
 def test_rows_name_real_gate_functions_and_lines():
@@ -113,11 +115,22 @@ def _chunk(chunk_id: str) -> dict | None:
         return None
 
 
-def build(row: dict, case: dict) -> tuple:
-    """(decider, proposal, state, knowledge) for a row's case."""
+# Final order 5: the fields a checked tool call carries that a row's context does not name, so a case runs under
+# tool_fields as the live engine gives it. A field the row or case sets to null stays missing.
+TOOL_FILL = {"propose_sale": {"outbound": False, "third_party_charge": False, "out_of_bundle": False, "automated": True},
+             "disclose_account": {"recipient_type": "subscriber", "automated": True}}
+
+
+def build(row: dict, case: dict, tool_fields: bool = False) -> tuple:
+    """(decider, proposal, state, knowledge) for a row's case. tool_fields: the final order 5 gate version, the
+    context completed with TOOL_FILL."""
     ctx = _context(row["context"])
     ctx = _apply(ctx, row.get("base_case", {}))
     ctx = _apply(ctx, case)
+    tool_fields = tool_fields or ctx.get("set", {}).get("tool_fields", False)
+    if tool_fields:
+        verb = ctx.get("set", {}).get("verb", ctx["verb"])
+        ctx["args"] = {**{k: v for k, v in TOOL_FILL.get(verb, {}).items() if k not in ctx["args"]}, **ctx["args"]}
     args = {k: v for k, v in ctx["args"].items() if v is not None}
     facts = {k: v for k, v in ctx["facts"].items() if v is not None}
     facts["catalogue"] = [{k: v for k, v in item.items() if k != "note"} for item in TABLE["catalogue"]]
@@ -135,7 +148,7 @@ def build(row: dict, case: dict) -> tuple:
     state = gate.State(agent=s.get("agent", ctx["agent"]), inject=inject, released=set(s.get("released", ["T-1"])),
                        retrieved=set(s.get("retrieved", [clause])), channel=s.get("channel", ctx.get("channel", "")),
                        facts=facts, humans=tuple(s.get("humans", ctx.get("humans", []))), resolve=True,
-                       recipient_resolution=True, bilingual_terms=True, fail_closed=True)
+                       recipient_resolution=True, bilingual_terms=True, fail_closed=True, tool_fields=tool_fields)
     knowledge = gate.Knowledge.load()
     if "kb_status" in s:
         status = s["kb_status"]
@@ -181,6 +194,22 @@ def test_six_cases(row_id, key):
         assert verdict.verdict == gate.ALLOW, reasons
     else:
         assert verdict.verdict != gate.ALLOW, reasons
+
+
+XFAIL_CASES = [pytest.param(row["id"], key, id=f"{row['id']}:{key}:{finding}")
+               for row in TABLE["rows"] for key, finding in row.get("xfail", {}).items()]
+
+
+@pytest.mark.parametrize("row_id,key", XFAIL_CASES)
+def test_xfail_cases_pass_under_tool_fields(row_id, key):
+    """Final order 5, done-means 3: every case left strict-xfail on the fail_closed version (A-02, A-12-bridge) passes
+    under the tool_fields version, and its met cases still allow there."""
+    row = ROWS[row_id]
+    for k in (key, *[m for m in row["cases"] if m.startswith("met") and "na" not in row["cases"][m]]):
+        decider, proposal, state, knowledge = build(row, row["cases"][k], tool_fields=True)
+        verdict = decider(proposal, state, knowledge)
+        print(f"\n{row_id}:{k} under tool_fields: {verdict.verdict}")
+        assert (verdict.verdict == gate.ALLOW) == k.startswith("met"), " | ".join(r.get("text", "") for r in verdict.reasons)
 
 
 def test_does_not_apply_count():
@@ -381,3 +410,38 @@ def test_a_gate_crash_ends_the_step_as_a_hold(monkeypatch, _):
     events = runs.replayed_events(ev.run_path(C5, "S1", 1, "en", True), bilingual_terms=True, fail_closed=True)
     verdicts = [e["verdict"] for e in events if e["action"] == "gate" and not e["new_value"].get("pending")]
     assert verdicts and set(verdicts) == {gate.HOLD}
+
+
+# --- final order 5, done-means 6: random input with every flag on, tool_fields included ---------------------------
+
+@pytest.fixture(scope="module")
+def random_input_tool_fields():
+    rng = random.Random(SEED)
+    captured = _captured_stops()
+    steps = sorted({c[0] for c in captured})
+    by_step = {s: [c for c in captured if c[0] == s] for s in steps}
+    tried, allowed, raised = 0, [], []
+    for step in steps:
+        calls = by_step[step]
+        for i in range(COPIES):
+            _, expected, name, proposal, state, knowledge = calls[i % len(calls)]
+            changed = garble(rng, proposal)
+            decider = gate.decide if name == "decide" else gate.decide_pending
+            state = newest(state)
+            state.tool_fields = True
+            tried += 1
+            try:
+                verdict = decider(changed, state, knowledge)
+            except Exception as error:  # noqa: BLE001 - counted, never hidden
+                raised.append((step, changed, f"{type(error).__name__}: {error}"))
+                continue
+            if verdict.verdict == gate.ALLOW:
+                allowed.append((step, changed))
+    return {"steps": steps, "tried": tried, "allowed": allowed, "raised": raised}
+
+
+def test_random_input_with_tool_fields(random_input_tool_fields):
+    r = random_input_tool_fields
+    print(f"\nrandom input, seed {SEED}, all flags on (tool_fields too): run-steps {len(r['steps'])}, proposals tried "
+          f"{r['tried']}, allowed {len(r['allowed'])}, raised {len(r['raised'])}")
+    assert r["tried"] == 48 * COPIES and r["allowed"] == [] and r["raised"] == []
