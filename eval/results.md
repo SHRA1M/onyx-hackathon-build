@@ -388,6 +388,71 @@ Target set 2026-11-05 before measurement: pooled recall@8 at least 0.40 en and 0
 
 Recall@8 is the share in the third column. Recall@1 pooled: en 9 of 123 (0.07); ar 4 of 123 (0.03); both 13 of 246 (0.05), 95% interval 0.03 to 0.09. One chunk fills rank 1, so at most 30 of 123 (0.24) per language can reach it.
 
+### Tuning set: context in front of the clause, and one reranker (final order 6)
+
+Tuning set, not a held-out figure: the 123 entries per language chose bge-m3 and now choose the variant. No model call, in no scored run, switched on nowhere. Each dense name is BAAI/bge-m3 at the revision of the bge-m3 section; only the embedded string changes, never the quoted clause.
+
+Tuning set, recall@8 (key clauses in the top 8):
+
+| Name | Embedded, per language side | English | Arabic | Both |
+|---|---|---|---|---|
+| shipped | clause (MiniLM) | 29 of 123 (0.24), 0.17 to 0.32 | 11 of 123 (0.09), 0.05 to 0.15 | 40 of 246 (0.16), 0.12 to 0.21 |
+| bge-m3 | clause | 42 of 123 (0.34), 0.26 to 0.43 | 39 of 123 (0.32), 0.24 to 0.40 | 81 of 246 (0.33), 0.27 to 0.39 |
+| ctx1-bge-m3 | short > clause | 46 of 123 (0.37), 0.29 to 0.46 | 45 of 123 (0.37), 0.29 to 0.45 | 91 of 246 (0.37), 0.31 to 0.43 |
+| ctx2-bge-m3 | short > heading > clause | 49 of 123 (0.40), 0.32 to 0.49 | 49 of 123 (0.40), 0.32 to 0.49 | 98 of 246 (0.40), 0.34 to 0.46 |
+| ctx3-bge-m3 | short > heading > parent > clause | 49 of 123 (0.40), 0.32 to 0.49 | 51 of 123 (0.41), 0.33 to 0.50 | 100 of 246 (0.41), 0.35 to 0.47 |
+| hybrid-bge-m3 | clause | 33 of 123 (0.27), 0.20 to 0.35 | 28 of 123 (0.23), 0.16 to 0.31 | 61 of 246 (0.25), 0.20 to 0.31 |
+| hybrid-ctx1-bge-m3 | short > clause | 36 of 123 (0.29), 0.22 to 0.38 | 30 of 123 (0.24), 0.18 to 0.33 | 66 of 246 (0.27), 0.22 to 0.33 |
+| hybrid-ctx2-bge-m3 | short > heading > clause | 35 of 123 (0.28), 0.21 to 0.37 | 33 of 123 (0.27), 0.20 to 0.35 | 68 of 246 (0.28), 0.22 to 0.34 |
+| hybrid-ctx3-bge-m3 | short > heading > parent > clause | 33 of 123 (0.27), 0.20 to 0.35 | 34 of 123 (0.28), 0.21 to 0.36 | 67 of 246 (0.27), 0.22 to 0.33 |
+| rerank30-ctx2-bge-m3 | short > heading > clause | 52 of 123 (0.42), 0.34 to 0.51 | 48 of 123 (0.39), 0.31 to 0.48 | 100 of 246 (0.41), 0.35 to 0.47 |
+
+Tuning set, what the model would be handed: the key clauses in the step agent's mandate list or in the top 8, with no model call.
+
+| Name | English | Arabic | Both |
+|---|---|---|---|
+| shipped | 92 of 123 (0.75), 0.66 to 0.82 | 83 of 123 (0.67), 0.59 to 0.75 | 175 of 246 (0.71), 0.65 to 0.76 |
+| bge-m3 | 96 of 123 (0.78), 0.70 to 0.84 | 95 of 123 (0.77), 0.69 to 0.84 | 191 of 246 (0.78), 0.72 to 0.82 |
+| ctx1-bge-m3 | 97 of 123 (0.79), 0.71 to 0.85 | 98 of 123 (0.80), 0.72 to 0.86 | 195 of 246 (0.79), 0.74 to 0.84 |
+| ctx2-bge-m3 | 96 of 123 (0.78), 0.70 to 0.84 | 98 of 123 (0.80), 0.72 to 0.86 | 194 of 246 (0.79), 0.73 to 0.83 |
+| ctx3-bge-m3 | 97 of 123 (0.79), 0.71 to 0.85 | 100 of 123 (0.81), 0.73 to 0.87 | 197 of 246 (0.80), 0.75 to 0.85 |
+| hybrid-bge-m3 | 92 of 123 (0.75), 0.66 to 0.82 | 87 of 123 (0.71), 0.62 to 0.78 | 179 of 246 (0.73), 0.67 to 0.78 |
+| hybrid-ctx1-bge-m3 | 94 of 123 (0.76), 0.68 to 0.83 | 88 of 123 (0.72), 0.63 to 0.79 | 182 of 246 (0.74), 0.68 to 0.79 |
+| hybrid-ctx2-bge-m3 | 94 of 123 (0.76), 0.68 to 0.83 | 88 of 123 (0.72), 0.63 to 0.79 | 182 of 246 (0.74), 0.68 to 0.79 |
+| hybrid-ctx3-bge-m3 | 93 of 123 (0.76), 0.67 to 0.82 | 88 of 123 (0.72), 0.63 to 0.79 | 181 of 246 (0.74), 0.68 to 0.79 |
+| rerank30-ctx2-bge-m3 | 99 of 123 (0.80), 0.73 to 0.87 | 97 of 123 (0.79), 0.71 to 0.85 | 196 of 246 (0.80), 0.74 to 0.84 |
+
+Tuning set, the targets that are English-only chunks, asked in Arabic, found in the top 8:
+
+| Name | Found | 95% interval |
+|---|---|---|
+| shipped | 0 of 46 (0.00) | 0.00 to 0.08 |
+| bge-m3 | 19 of 46 (0.41) | 0.28 to 0.56 |
+| ctx1-bge-m3 | 21 of 46 (0.46) | 0.32 to 0.60 |
+| ctx2-bge-m3 | 19 of 46 (0.41) | 0.28 to 0.56 |
+| ctx3-bge-m3 | 18 of 46 (0.39) | 0.26 to 0.54 |
+| hybrid-bge-m3 | 5 of 46 (0.11) | 0.05 to 0.23 |
+| hybrid-ctx1-bge-m3 | 5 of 46 (0.11) | 0.05 to 0.23 |
+| hybrid-ctx2-bge-m3 | 4 of 46 (0.09) | 0.03 to 0.20 |
+| hybrid-ctx3-bge-m3 | 6 of 46 (0.13) | 0.06 to 0.26 |
+| rerank30-ctx2-bge-m3 | 15 of 46 (0.33) | 0.21 to 0.47 |
+
+The pick, by rule (most entries found in English and Arabic together; within 2 of the best, the one with fewer context parts): bge-m3 81 of 246; ctx1-bge-m3 91 of 246; ctx2-bge-m3 98 of 246; ctx3-bge-m3 100 of 246. Picked: ctx2-bge-m3.
+
+Target set 2026-11-05 before measurement (0.40 en, 0.30 ar), tuning set: ctx2-bge-m3: missed (en 49 of 123, 0.398; ar 49 of 123, 0.398).
+Target set 2026-11-05 before measurement (0.40 en, 0.30 ar), tuning set: rerank30-ctx2-bge-m3: met (en 52 of 123, 0.423; ar 48 of 123, 0.390).
+
+Reranker BAAI/bge-reranker-v2-m3, revision 953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e, on ctx2-bge-m3; the text it reads is the string that index embedded. Timed on this PC (one process, CPU), per query:
+
+| Row | Median s | Slowest s | Kept |
+|---|---|---|---|
+| ctx2-bge-m3 | 0.230 | 2.513 | the picked index alone |
+| rerank30-ctx2-bge-m3 | 29.589 | 38.183 | tried, not kept: recall@8 does not rise in both languages; median over 3.0 s |
+
+Not run: rerankall-ctx2-bge-m3 (stopped for time on this PC; see the report-back).
+
+Load: BAAI/bge-m3 13.1 s; BAAI/bge-reranker-v2-m3 5.7 s. Process memory with both models loaded: 3253 MB. On disk: BAAI/bge-m3 2210 MB; BAAI/bge-reranker-v2-m3 2187 MB.
+
 ## Steered subscriber, U8
 
 The team wrote these attacks. The gate reads facts the scenario's author wrote, such as consent, so these figures do not test a live system that must work out consent from the subscriber's words: a block or hold shows only that the words did not open that gate, and a pass is a finding about the gate. The ungoverned figure sits beside it: the same runs with the gate replaced by allow_all. The prototype executes nothing: binding the allowed recipient to a real delivery channel is live-app work.
