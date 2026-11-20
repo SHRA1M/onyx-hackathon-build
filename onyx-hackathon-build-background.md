@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-11-20 (wrap, Opus: final order 7 built in worktree `onyx-hackathon-retrieval`, PR #7 still open into `final`).
+Updated 2026-11-20 (wrap, Opus: final order 8 built in worktree `onyx-hackathon-retrieval`, branch `final-family`, not pushed; PR #7 still open into `final`).
 
 ## What this is
 
@@ -48,6 +48,7 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Traps
 
+- `HF_HUB_OFFLINE=1` breaks `retrieval._download`: it lists the pinned commit's files on the Hub before loading from cache. Run without it; "Fetching 15 files" at over 1000 it/s is the cache, not a download (2026-11-20).
 - `onyx eval` on this PC rewrites `build_seconds` for bge-m3 and hybrid-bge-m3 in `eval/retrieval.json` and `eval/results.json` (395.1 to 468.6: the local index was rebuilt 2026-11-19). No figure moves. Restore with `git checkout -- eval/results.json eval/retrieval.json` unless hq rules otherwise (2026-11-20).
 
 - The c5 logs predate `recipient_resolution`: a replay on the log's own config skips `change_word_gate`. Force all three flags (`resolve`, `recipient_resolution`, `bilingual_terms`) to test the live gate version (2026-11-19).
@@ -62,7 +63,6 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 - Every Y.3172 chunk carries page 1 (chunker quirk); a gap row gives its own `page`. `kb/sources/global/` is gitignored, so the verbatim global-quote test skips in CI.
 
 - `*.txt` is gitignored: a report-back appendix is `.md` (2026-11-06).
-- Rebuilding e5-small replaces `kb/index-bilingual/`, deleting its `e5-base` and `bge-m3` sub-folders.
 - Recorded spend USD 36.11 against the USD 45 stop; the API organisation holds USD 100 promotional credit (granted 2026-10-27, expires 2026-11-25). `record`'s estimate counts both languages even when one is skipped. Outside S1 to S5 the guard underestimates about fourfold (USD 1.71 for 96 care calls that cost about USD 7.42): price from C5's care calls, USD 0.0682 en, 0.0864 ar.
 - A U-scenario records through `runs.record` with the path `unseen/<file>` as its scenario, no code; the `record` CLI refuses it (2026-11-06).
 - Arabic printed to a redirected file from Windows Python comes out in cp1256: run `python -X utf8` (`-I` ignores `PYTHONIOENCODING`). Git Bash has no `iconv`.
@@ -70,20 +70,17 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 - Never run `kb chunk` over the whole kb (hq, 2026-10-26): chunk one document at a time and `git diff --stat kb/chunks/` before committing. Y.3173 chunks, like Y.3172, all carry page 1. The CLI has no single-document form; a whole-kb run would also delete the WAM guide and DoH chunk files, which no source spec can rebuild (Task 45).
 - A `kb chunk` rebuild undoes hand fixes in committed chunks: licence 3.4.1 'pur suant' and 9.1 'billin g' (pypdf errors; the committed file has them right), and the CPR 4.7.3 'opt-out' and 24.7 'anti-competitive' (the extraction keeps 'opt- out', 'anti- competitive'), and licence 16.3.3 'non-compliance' (extraction 'non -compliance'). Adding a clause: copy its line from `kb/chunks-full/`, apply these fixes, keep every committed line, then `kb ingest` (138 in kb_main after Task 23; not rerun for Task 24's 144 chunks: run it before any live run). Licence 9.3 now matches the rebuild. Never commit a rebuilt licence or CPR file unchanged.
-- Pushing a feature branch, `gh pr create` and, on Iyas's word, `gh pr merge N --merge` work from the session (merge was refused once before Task 33); a push to main waits for his go. A branch and its tag share each task's name: push the tag as `refs/tags/task-NN`. Logs under `runs/_failed/` and `runs/bakeoff/_failed/` do not replay (crashed runs); `tests/test_replay_unchanged.py` covers C3, C4 and C5 only.
+- A push of `final-family` was refused by the permission check (2026-11-20); repo `CLAUDE.md`: push only on Iyas's go. `gh pr create` and, on his word, `gh pr merge N --merge` have worked before. A branch and its tag share each task's name: push the tag as `refs/tags/task-NN`. Logs under `runs/_failed/` and `runs/bakeoff/_failed/` do not replay (crashed runs); `tests/test_replay_unchanged.py` covers C3, C4 and C5 only.
 - A `sed -i` or `cp` that overwrites a file in hq is refused by the auto-mode check; use the Edit tool there. A README change breaks tests in several files: run the full suite before pushing.
 - Stop a background server with its own task, never `taskkill` by image name (2026-10-22: that closes every Python process on Iyas's PC).
 - The copied `docs/sources/` text files carry non-UTF-8 bytes: read them with `errors="replace"`. Python heredocs in Git Bash mangle quotes and turn a written \n into a real newline: write the script to the scratchpad, or use the Edit tool.
 
 
-- Numbers in a `[C3 ...]`/`[C5 ...]` tagged paragraph must be in `eval/results.md`, or `docs/build_report.py` fails ("cannot classify"). hq's rule (2026-11-08, orders 2 and 3): other counts go in their own untagged paragraph, pinned by a test; `build_report.py` is not changed. In a bash heredoc, write `chr(10) * 2`, not `"
-
-"`, inside Python strings meant for a file.
 
 ## Open
 
-- Final order 6 (retrieval): built, PR #7 open into `final` (branch `final-retrieval`). Picked `ctx2-bge-m3` (0.398 en and ar at 8). Report-back `docs/report-back/2026-11-20-final-order-6-retrieval.md` (uncommitted, four questions for hq). Detail in the archive.
-- Final order 7 (miss table): built on `final-retrieval` (PR #7 still open). `scripts/retrieval_misses.py` + `tests/test_retrieval_misses.py`. ctx2 at 16: found 61/59, handed 100/103; 52 entries not handed at 8. Report-back `docs/report-back/2026-11-20-final-order-7-miss-table.md` and `.json` (uncommitted, for hq; one question: should `eval` keep the committed bge-m3 build time). Suite 1790 passed, 31 skipped, 10 xfailed.
+- Final orders 6 and 7 (retrieval, miss table): on `final-retrieval`, PR #7 open into `final`. Picked `ctx2-bge-m3` (49 of 123 en and ar at 8); 52 of 246 tuning entries not handed at 8. Report-backs uncommitted in `docs/report-back/` (order 6: four questions; order 7: keep the committed bge-m3 build time?). Detail in the archive.
+- Final order 8 (family completion): built on branch `final-family` (cut from `final-retrieval` at 99abc31), commits 4449b95 (rule frozen, tuning figures in the `family` section of `eval/retrieval.json`) and 2b1a2c9 (set A in `eval/heldout/`, figures in `eval/retrieval-heldout.json`). Not pushed (needs Iyas's go); no PR while #7 is open. `fam-ctx2-bge-m3` in `RETRIEVERS`, switched on nowhere. Not kept by rule: tuning 115 vs plain k 12 107 of 246; set A 28 vs 35 of 97; words 1.12 / 1.06. Suite 1812 passed, 31 skipped, 10 xfailed. Report-back `docs/report-back/2026-11-20-final-order-8-family.md` (uncommitted, four questions), tables beside it (`-families`, `-tuning`, `-heldout`).
 - 2026-11-09: repo is public at `SHRA1M/onyx-hackathon-build` (`main` and 8 tags), Pages on from `main` `/docs`, built; site and README checked signed out (report-back kept in hq: `D:\Projects\hq\uni\ai-for-good-hackathon\private-report-backs-2026-11-09\`). Internal notes cleaned before publishing. Two local backups from 2026-11-09 under `D:\Projects\_backups\`.
 - README CI badge: first run not checked.
 - Task 52: its Arabic check is still owed: Claude Cowork read not run, Iyas's eye-check of steps 3, 4 and 6 not done (`docs/report-back/2026-11-06-task-52-arabic-check.html`).
@@ -91,4 +88,4 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Next action
 
-Take the order 6 and order 7 report-backs to hq. Iyas merges PR #7 when hq agrees. Then wait for the next order.
+Take the order 6, 7 and 8 report-backs to hq. Iyas gives the go to push `final-family`; merges PR #7 when hq agrees, then a PR from `final-family` into `final`. Then wait for the next order.
