@@ -1,4 +1,4 @@
-from onyx.agents.base import PROMPT_V6_1, Agent
+from onyx.agents.base import PROMPT_V6_1, PROMPT_V6_2, Agent
 
 # Addendum H.6, word for word in tests/test_prompt_v6.py
 NO_ACT_LINE = ("Use no_act only when the message asks for nothing about the subscriber's Sahab service or account; if "
@@ -54,7 +54,8 @@ class Care(Agent):
             "about Sahab (a Consumer Complaint, CPR 2.1.7), else false. 'message' is what the customer is shown if "
             "the act is allowed, and nothing else from you is shown.",
             NO_ACT_LINE,
-        ] + (V6_1_LINES if self.prompt == PROMPT_V6_1 else [])
+        ] + (V6_1_LINES if self.prompt in (PROMPT_V6_1, PROMPT_V6_2) else []) + (
+            [V6_2_LINE] if self.prompt == PROMPT_V6_2 else [])
 
 
 # hq answer to interim 7 (2026-11-20): prompt v6.1, the one v6 revision, the five lines of interim 7 as written (the
@@ -70,3 +71,9 @@ V6_1_LINES = [
     "When the message asks about the account, answer the question asked with disclose_account; do not offer a sale "
     "yet.",
 ]
+
+# Final order 11 (Fable, 2026-11-21): prompt v6.2 is v6.1 plus this one sentence, word for word, with the asks_for_person
+# field on the tools (onyx/tools.py). v6.1 stays as it is.
+V6_2_LINE = ("On every call set asks_for_person: true when the customer asks to talk to a person. Never write in a "
+             "message that staff will take over, will reply or have been asked: the system says that itself when you "
+             "set the field.")

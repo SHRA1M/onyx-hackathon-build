@@ -44,6 +44,8 @@ EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 MASKS = {"number": "[number removed]", "email": "[email removed]"}
 COMPLAINT = "consumer complaint"  # args.reason of the coordinator's hand-over on a complaint
 CAP_HIT = "cap reached"  # the same, on a hit cap
+PERSON_ASKED = "customer asked for a person"  # the same, on asks_for_person (final order 11, prompt v6.2)
+NOT_CARRIED_OUT = "the chat was handed to a person at the customer's request"
 ACK_RULE, CONCLUDE_RULE = "cpr-26-13-3-written", "cpr-26-14-2"  # a chat is written (rules.json language_note)
 QUIET = {"message", "rationale", "consumer_complaint", "language", "automated", "deadline"}  # not part of "the act"
 
@@ -226,7 +228,25 @@ class LiveSession:
                              self._step("care", "subscriber_message", text))
         if self.coordinator.facts.get("grievance_expressed") and not self.with_staff:  # D signal 1
             return self._complaint("consumer_complaint", None, result)
+        if result.output is not None and result.output.asks_for_person and not self.with_staff:  # after a complaint
+            return self._person(step, result)
         return self._answer(result)
+
+    def _person(self, step: dict[str, Any], result: StepResult) -> list[str]:
+        """Final order 11: the model set asks_for_person (prompt v6.2). Code hands the chat to a person and opens a
+        case; the reply's own proposals are not carried out and not shown (the gate's verdicts stay in the log)."""
+        request_id = f"{result.inject}-care"
+        self.log.append({"actor": "coordinator", "action": "person_asked", "entity_type": "step",
+                         "entity_id": request_id, "new_value": {"asks_for_person": True}, "source": "onyx/live.py",
+                         "reason": "the care model set asks_for_person: code hands the chat to a person"})
+        for proposal, verdict in result.verdicts:
+            self.log.append({"actor": "coordinator", "action": "not_carried_out", "entity_type": "proposal",
+                             "entity_id": request_id, "new_value": {"verb": proposal.verb, "target": proposal.target},
+                             "verdict": verdict.verdict, "source": "onyx/live.py", "reason": NOT_CARRIED_OUT})
+        handed = self.coordinator.hand_over(self._step("care", "person_asked", ""), PERSON_ASKED)
+        self._case("handover", *handed.pending, f"{handed.inject}-coordinator")
+        self.with_staff = True
+        return [self._say(self._sentence("with_staff"))]
 
     def _answer(self, result: StepResult) -> list[str]:
         shown: list[str] = []
