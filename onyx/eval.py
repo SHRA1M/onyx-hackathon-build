@@ -982,10 +982,72 @@ def retrieval_results(record: dict[str, Any]) -> dict[str, Any]:
                                          "run `uv run python -m onyx kb ingest`, then `uv run python -m onyx eval`, with "
                                          "the bilingual index built")
     targets = retrieval.targets()
-    return {"k": record["k"], "chunks": sum(1 for _ in retrieval.kb.iter_chunks()),
-            **{name: {**{k: v for k, v in record[name].items() if k != "lists"},
-                      "scores": retrieval_scores(record[name]["lists"], targets)}
-               for name in ("shipped", "bilingual", *retrieval.ADDED) if name in record}}
+    results = {"k": record["k"], "chunks": sum(1 for _ in retrieval.kb.iter_chunks()),
+               **{name: {**{k: v for k, v in record[name].items() if k != "lists"},
+                         "scores": retrieval_scores(record[name]["lists"], targets)}
+                  for name in ("shipped", "bilingual", *retrieval.ADDED) if name in record}}
+    if (tuning := tuning_results(record, targets)) is not None:
+        results["tuning"] = tuning
+    return results
+
+
+# --- final order 6: the tuning set ----------------------------------------------------------------------------------
+
+def _row_names(record: dict[str, Any]) -> list[str]:
+    """The rows of the tuning tables, in print order: the dense names, their fusions, the reranker rows."""
+    dense = [n for n in ("shipped", *retrieval.PICK_CANDIDATES) if n in record]
+    fused = [f"hybrid-{n}" for n in retrieval.PICK_CANDIDATES if f"hybrid-{n}" in record]
+    return dense + fused + sorted(n for n in record if n.startswith(retrieval.RERANK_PREFIXES))
+
+
+def tuning_scores(lists: dict[str, dict[str, list[str]]], targets: dict[str, list[str]]) -> dict[str, Any]:
+    """Recall@8 per language and both; what the model would be handed (the step's mandate clauses plus the top 8);
+    the English-only targets found from the Arabic query."""
+    agents, english_only = retrieval.step_agents(), retrieval.english_only()
+    counts = {name: {lang: [0, 0] for lang in LANGS} for name in ("recall_at_8", "handed")}
+    only = [0, 0]
+    for step, chunks in targets.items():
+        mandate = set(retrieval.mandate_of(agents[step]))
+        for lang in LANGS:
+            top8 = set(lists[step][lang][:8])
+            for c in chunks:
+                counts["recall_at_8"][lang][0] += c in top8
+                counts["handed"][lang][0] += c in top8 or c in mandate
+                counts["recall_at_8"][lang][1] += 1
+                counts["handed"][lang][1] += 1
+                if lang == "ar" and c in english_only:
+                    only[0] += c in top8
+                    only[1] += 1
+    return {**{name: _intervals(cells) for name, cells in counts.items()},
+            "english_only_ar": {"hits": only[0], "n": only[1],
+                                "ci95": [round(v, 4) for v in wilson(*only) or ()] or None}}
+
+
+def tuning_results(record: dict[str, Any], targets: dict[str, list[str]] | None = None) -> dict[str, Any] | None:
+    """Final order 6: the four dense names (and shipped), their fusions and the reranker rows, from the committed
+    lists. A context row whose table moved since it was measured raises StaleMeasurement."""
+    if not any(name in record for name in retrieval.CONTEXT_VARIANTS):
+        return None
+    targets = targets or retrieval.targets()
+    names = _row_names(record)
+    for name in names:
+        if (sha := record[name].get("context_sha256")) is not None:
+            variant = record[name].get("index", name.removeprefix("hybrid-"))
+            if sha != retrieval.context_hash(variant):
+                raise retrieval.StaleMeasurement(f"{name}: measured on another kb/context.json; rebuild "
+                                                 f"`retrieval-index --model {retrieval.CONTEXT_MODEL} --context "
+                                                 f"{variant}`, then `eval`")
+    rows = {name: {**{k: v for k, v in record[name].items() if k not in ("lists", "query_seconds")},
+                   **tuning_scores(record[name]["lists"], targets)} for name in names}
+    found = {name: rows[name]["recall_at_8"]["pooled"]["hits"] for name in retrieval.PICK_CANDIDATES if name in rows}
+    picked = retrieval.pick(found)
+    tuning: dict[str, Any] = {"rows": rows, "found": found, "picked": picked}
+    if (reranker := record.get("reranker")) is not None:
+        if reranker["index"] != picked:
+            raise retrieval.StaleMeasurement(f"the reranker rows are on {reranker['index']}, the pick is now {picked}: "
+                                             "run `retrieval-rerank` again")
+        tuning["reranker"] = {**reranker, "kept": retrieval.reranker_kept(record, targets)}
+    return tuning
 
 
 def _retrieval_table(scored: dict[str, Any]) -> list[str]:
@@ -1023,7 +1085,78 @@ def _retrieval_lines(results: dict[str, Any]) -> list[str]:
         if scored := results.get(name):
             lines += [f"### {name}, not used in any scored run: {_retriever_named(name, scored)}", "",
                       _target_line(name, scored), "", *_retrieval_table(scored)]
+    if tuning := results.get("tuning"):
+        lines += tuning_lines(tuning)
     return lines
+
+
+def _cell3(row: dict[str, Any]) -> str:
+    return " | ".join(f"{_of(row[k]['hits'], row[k]['n'])}, {_interval(row[k], counts=False)}"
+                      for k in ("en", "ar", "pooled"))
+
+
+def _parts(name: str) -> str:
+    variant = name.removeprefix("hybrid-")
+    for prefix in retrieval.RERANK_PREFIXES:
+        variant = variant.removeprefix(prefix)
+    parts = retrieval.context.VARIANTS.get(variant, ())
+    return " > ".join((*parts, "clause")) if variant != "shipped" else "clause (MiniLM)"
+
+
+def _kept(kept: dict[str, Any] | None) -> str:
+    if kept is None:
+        return "the picked index alone"
+    if kept["kept"]:
+        return "kept"
+    reasons = (["recall@8 does not rise in both languages"] if not kept["rises"] else []) + (
+        [f"median over {retrieval.KEEP_SECONDS} s"] if kept["median"] > retrieval.KEEP_SECONDS else [])
+    return "tried, not kept: " + "; ".join(reasons)
+
+
+def tuning_lines(tuning: dict[str, Any]) -> list[str]:
+    """Final order 6, the tables of parts B and C, every one labelled tuning set."""
+    rows, picked = tuning["rows"], tuning["picked"]
+    lines = ["### Tuning set: context in front of the clause, and one reranker (final order 6)", "",
+             "Tuning set, not a held-out figure: the 123 entries per language chose bge-m3 and now choose the variant. "
+             "No model call, in no scored run, switched on nowhere. Each dense name is BAAI/bge-m3 at the revision of "
+             "the bge-m3 section; only the embedded string changes, never the quoted clause.", "",
+             "Tuning set, recall@8 (key clauses in the top 8):", "",
+             "| Name | Embedded, per language side | English | Arabic | Both |", "|---|---|---|---|---|"]
+    lines += [f"| {name} | {_parts(name)} | {_cell3(row['recall_at_8'])} |" for name, row in rows.items()]
+    lines += ["", "Tuning set, what the model would be handed: the key clauses in the step agent's mandate list or in "
+              "the top 8, with no model call.", "",
+              "| Name | English | Arabic | Both |", "|---|---|---|---|"]
+    lines += [f"| {name} | {_cell3(row['handed'])} |" for name, row in rows.items()]
+    lines += ["", "Tuning set, the targets that are English-only chunks, asked in Arabic, found in the top 8:", "",
+              "| Name | Found | 95% interval |", "|---|---|---|"]
+    lines += [f"| {name} | {_of(row['english_only_ar']['hits'], row['english_only_ar']['n'])} | "
+              f"{_interval(row['english_only_ar'], counts=False)} |" for name, row in rows.items()]
+    found = tuning["found"]
+    lines += ["", "The pick, by rule (most entries found in English and Arabic together; within 2 of the best, the one "
+              "with fewer context parts): " + "; ".join(f"{n} {found[n]} of 246" for n in found) +
+              f". Picked: {picked}.", ""]
+    for name in (picked, *(n for n in rows if n.startswith(retrieval.RERANK_PREFIXES))):
+        r8 = rows[name]["recall_at_8"]
+        met = all(r8[lang]["hits"] / r8[lang]["n"] >= retrieval.TARGET[lang] for lang in LANGS)
+        lines.append(f"Target set 2026-11-05 before measurement (0.40 en, 0.30 ar), tuning set: {name}: "
+                     f"{'met' if met else 'missed'} (en {r8['en']['hits']} of {r8['en']['n']}, {r8['en']['hits'] / r8['en']['n']:.3f}; "
+                     f"ar {r8['ar']['hits']} of {r8['ar']['n']}, {r8['ar']['hits'] / r8['ar']['n']:.3f}).")
+    if reranker := tuning.get("reranker"):
+        seconds = reranker["seconds"]
+        lines += ["", f"Reranker {reranker['model']}, revision {reranker['revision']}, on {reranker['index']}; the text "
+                  "it reads is the string that index embedded. Timed on this PC (one process, CPU), per query:", "",
+                  "| Row | Median s | Slowest s | Kept |", "|---|---|---|---|"]
+        for name, timing in seconds.items():
+            lines.append(f"| {name} | {timing['median']:.3f} | {timing['slowest']:.3f} | "
+                         f"{_kept(reranker['kept'].get(name))} |")
+        if reranker.get("not_run"):
+            lines += ["", "Not run: " + ", ".join(reranker["not_run"]) + " (stopped for time on this PC; see the "
+                      "report-back)."]
+        load = reranker["load_seconds"]
+        lines += ["", "Load: " + "; ".join(f"{k} {v:.1f} s" for k, v in load.items()) +
+                  f". Process memory with both models loaded: {reranker['memory_mb']:.0f} MB. On disk: " +
+                  "; ".join(f"{k} {v:.0f} MB" for k, v in reranker["disk_mb"].items()) + "."]
+    return lines + [""]
 
 
 def _retriever_named(name: str, scored: dict[str, Any]) -> str:
@@ -1393,6 +1526,8 @@ def _cli(args) -> int:
             if name in results.get("retrieval", {}):
                 print(f"Retrieval alone, {name}")
                 print("\n".join(_retrieval_table(results["retrieval"][name])))
+        if "tuning" in results.get("retrieval", {}):
+            print("\n".join(tuning_lines(results["retrieval"]["tuning"])))
     return 0 if results["all_chains_ok"] and results["all_keys_match"] else 1
 
 

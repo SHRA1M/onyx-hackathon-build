@@ -28,9 +28,10 @@ from collections import Counter
 from functools import lru_cache
 from importlib import metadata
 from pathlib import Path
+from statistics import median
 from typing import Any, Callable
 
-from onyx import data, kb
+from onyx import context, data, kb
 from onyx.agents import AGENTS
 from onyx.agents.base import ChromaRetriever, HybridRetriever, Retriever, chunk_id
 from onyx.runs import LANGS, SCENARIOS, RetrieverRefused
@@ -55,6 +56,17 @@ BM25 = "bm25"
 # In the order results.md prints them, after the shipped and bilingual sections.
 ADDED = (BM25, *DENSE, *(f"hybrid-{name}" for name in DENSE))
 TARGET = {"en": 0.40, "ar": 0.30}  # Fable, 2026-11-05, set before any measurement
+# Final order 6: bge-m3 over the clause with context in front (onyx/context.py), each its own index folder and
+# record section; their fusions with bm25; the reranker rows on the picked index. A tuning set from now on.
+CONTEXT_VARIANTS = tuple(context.VARIANTS)
+CONTEXT_MODEL = DENSE["bge-m3"]
+RERANKER = "BAAI/bge-reranker-v2-m3"
+RERANK_DEPTH = 30
+RERANK_MAX_TOKENS = 512  # the model card's max_length
+KEEP_SECONDS = 3.0  # Fable, final order 6 part C
+PICK_CANDIDATES = ("bge-m3", *CONTEXT_VARIANTS)
+RERANK_PREFIXES = ("rerank30-", "rerankall-")  # the reranker on the picked index: its top 30, the whole scope
+HELDOUT = kb.REPO / "eval" / "retrieval-heldout.json"
 BM25_K1, BM25_B = 1.5, 0.75
 _ALEF_TAA_YAA_TATWEEL = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ة": "ه", "ى": "ي", "ـ": None})
 _DIACRITICS = re.compile("[ً-ٰٟ]")
@@ -135,6 +147,46 @@ def inputs_hash() -> str:
     return hashlib.sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
 
 
+def context_corpus(variant: str, table: dict[str, Any] | None = None) -> dict[str, dict[str, Any]]:
+    """Chunk id to the string a context variant embeds (and a reranker reads), and its document. `bge-m3` is the
+    clause alone, as `_corpus()` has it."""
+    if variant not in context.VARIANTS:
+        return _corpus()
+    table = table or context.load()
+    return {chunk_id(c): {"text": context.embedded(c, variant, table), "document_id": c["document_id"]}
+            for c in kb.iter_chunks()}
+
+
+def context_hash(variant: str) -> str:
+    texts = {cid: c["text"] for cid, c in context_corpus(variant).items()}
+    return hashlib.sha256(json.dumps(texts, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
+
+
+def step_agents() -> dict[str, str]:
+    """Per key step with a must_cite list, the agent the step goes to."""
+    return {f"{sid}-{step['n']}": step["agent"]
+            for sid in SCENARIOS for step in data.load_key(sid)["steps"] if step["must_cite"]}
+
+
+@lru_cache(maxsize=None)
+def mandate_of(agent: str) -> tuple[str, ...]:
+    """The chunk ids the agent's mandate list puts in front of the model, as Agent.mandate_chunks gives them."""
+    return tuple(chunk_id(c) for c in AGENTS[agent](None, None).mandate_chunks())
+
+
+def english_only() -> set[str]:
+    """Chunks with no Arabic text."""
+    return {chunk_id(c) for c in kb.iter_chunks() if not c["text_ar"].strip()}
+
+
+def pick(found: dict[str, int]) -> str:
+    """Final order 6, part B, by rule: the most entries found in English and Arabic together; any name within 2 of
+    the best that has fewer context parts wins (fewer parts, then more found, then the order of PICK_CANDIDATES)."""
+    best = max(found.values())
+    near = [name for name in PICK_CANDIDATES if name in found and found[name] >= best - 2]
+    return min(near, key=lambda name: (context.context_parts(name), -found[name], PICK_CANDIDATES.index(name)))
+
+
 def measure(retriever: Retriever) -> dict[str, dict[str, list[str]]]:
     lists: dict[str, dict[str, list[str]]] = {}
     for q in queries():
@@ -183,19 +235,21 @@ def _collection(path: Path) -> Any | None:
         return None
 
 
-def _require_current(collection: Any, name: str, fix: str) -> None:
+def _require_current(collection: Any, name: str, fix: str, corpus: dict[str, dict[str, Any]] | None = None) -> None:
     """An index of other chunks would print a figure about the wrong corpus."""
     held = collection.get(include=["documents"])
-    if dict(zip(held["ids"], held["documents"])) != {cid: c["text"] for cid, c in _corpus().items()}:
+    if dict(zip(held["ids"], held["documents"])) != {cid: c["text"] for cid, c in (corpus or _corpus()).items()}:
         raise StaleMeasurement(f"{name}: the index does not hold the chunks in kb/chunks; run `{fix}`")
 
 
 def write_index(path: str | Path, name: str, revision: str, seconds: float, encode_passages: Encoder,
-                encode_queries: Encoder, command: str = "") -> None:
-    """Embed every chunk and every query into a separate index. Nothing here touches data/chromadb."""
+                encode_queries: Encoder, command: str = "",
+                corpus: dict[str, dict[str, Any]] | None = None) -> None:
+    """Embed every chunk and every query into a separate index. Nothing here touches data/chromadb. `corpus` is the
+    embedded string per chunk (final order 6: a context variant); `_corpus()` when not given."""
     import chromadb
 
-    path, corpus = Path(path), _corpus()
+    path, corpus = Path(path), corpus or _corpus()
     texts = sorted({q["text"] for q in queries()})
     passages, vectors = encode_passages([c["text"] for c in corpus.values()]), encode_queries(texts)
     if path.exists():
@@ -222,6 +276,7 @@ def refresh(record_path: str | Path = RECORD, chroma_dir: str | Path = kb.CHROMA
     record = load_record(record_path) or {}
     shipped, bilingual = _collection(Path(chroma_dir)), _collection(Path(bilingual_dir))
     dense = {name: _collection(Path(bilingual_dir) / name) for name in DENSE}
+    contexts = {name: _collection(Path(bilingual_dir) / name) for name in CONTEXT_VARIANTS}
     if shipped is None:
         lines.append(SHIPPED_NOT_BUILT)
     else:
@@ -234,7 +289,7 @@ def refresh(record_path: str | Path = RECORD, chroma_dir: str | Path = kb.CHROMA
         meta = json.loads((Path(bilingual_dir) / META).read_text(encoding="utf-8"))
         record["bilingual"] = {**{k: meta[k] for k in ("embedder", "revision", "build_seconds", "command")},
                                "lists": measure(StoredQueryRetriever(bilingual, meta["query_vectors"]))}
-    if shipped is not None or bilingual is not None or any(c is not None for c in dense.values()):
+    if shipped is not None or bilingual is not None or any(c is not None for c in (*dense.values(), *contexts.values())):
         bm25 = BM25Retriever()
         record[BM25] = {"lists": measure(bm25)}
         for name, collection in dense.items():
@@ -243,6 +298,16 @@ def refresh(record_path: str | Path = RECORD, chroma_dir: str | Path = kb.CHROMA
                 meta = json.loads((Path(bilingual_dir) / name / META).read_text(encoding="utf-8"))
                 stored = StoredQueryRetriever(collection, meta["query_vectors"])
                 built = {k: meta[k] for k in ("embedder", "revision", "build_seconds", "command")}
+                record[name] = {**built, "lists": measure(stored)}
+                record[f"hybrid-{name}"] = {**built, "lists": measure(HybridRetriever(bm25, stored))}
+        for name, collection in contexts.items():  # final order 6
+            if collection is not None:
+                corpus = context_corpus(name)
+                _require_current(collection, name, f"retrieval-index --model {CONTEXT_MODEL} --context {name}", corpus)
+                meta = json.loads((Path(bilingual_dir) / name / META).read_text(encoding="utf-8"))
+                stored = StoredQueryRetriever(collection, meta["query_vectors"])
+                built = {**{k: meta[k] for k in ("embedder", "revision", "build_seconds", "command")},
+                         "context_sha256": context_hash(name)}
                 record[name] = {**built, "lists": measure(stored)}
                 record[f"hybrid-{name}"] = {**built, "lists": measure(HybridRetriever(bm25, stored))}
         record.update(inputs_sha256=inputs_hash(), k=K)
@@ -305,6 +370,240 @@ def build_bilingual(out: str | Path | None = None, models: list[str] | None = No
     return 1
 
 
+def _load_encoder(name: str, revision: str) -> Callable[[str, list[str]], list[list[float]]]:
+    """A sentence-transformers encoder at one commit, encoding as build_bilingual does."""
+    from sentence_transformers import SentenceTransformer
+
+    encoder = SentenceTransformer(str(_download(name, revision)[0]))
+    return lambda prefix, items: encoder.encode([prefix + t for t in items], batch_size=8, normalize_embeddings=True,
+                                                show_progress_bar=False).tolist()
+
+
+def build_context_index(variant: str, out: str | Path | None = None,
+                        load: Callable[[str, str], Callable[[str, list[str]], list[list[float]]]] = _load_encoder) -> int:
+    """Final order 6: bge-m3, at the revision the repo's bge-m3 index names, over a context variant's string. Each
+    variant its own folder of kb/index-bilingual/. Prints one line when it ends."""
+    record = load_record() or {}
+    if "bge-m3" not in record:
+        print("no bge-m3 section in eval/retrieval.json: its revision is the one to embed with", file=sys.stderr)
+        return 1
+    revision = record["bge-m3"]["revision"]
+    corpus = context_corpus(variant)
+    texts = sorted({q["text"] for q in queries()})
+    query_prefix, passage_prefix = MODELS[CONTEXT_MODEL]
+    started = time.perf_counter()
+    encode = load(CONTEXT_MODEL, revision)
+    passages = encode(passage_prefix, [c["text"] for c in corpus.values()])
+    vectors = encode(query_prefix, texts)
+    seconds = round(time.perf_counter() - started, 1)
+    try:
+        version = metadata.version("sentence-transformers")
+    except metadata.PackageNotFoundError:
+        version = "?"
+    command = (f"uv run --with sentence-transformers=={version} python -m onyx retrieval-index "
+               f"--model {CONTEXT_MODEL} --context {variant}")
+    path = Path(out) if out else BILINGUAL_DIR / variant
+    write_index(path, CONTEXT_MODEL, revision, seconds, lambda _: passages, lambda _: vectors, command, corpus)
+    print(f"{variant}: {len(corpus)} chunks and {len(texts)} queries embedded in {seconds} s at {revision}; "
+          f"index in {path}", flush=True)
+    return 0
+
+
+# --- final order 6, part C: the reranker, one try ---------------------------------------------------------------------
+
+Scorer = Callable[[str, list[str]], list[float]]
+
+
+def found_by(record: dict[str, Any]) -> dict[str, int]:
+    """Per pick candidate in the record, the entries found in the top 8, English and Arabic together."""
+    targets_ = targets()
+    return {name: sum(c in record[name]["lists"][step][lang][:K] for step, chunks in targets_.items()
+                      for c in chunks for lang in LANGS)
+            for name in PICK_CANDIDATES if name in record}
+
+
+def _found(lists: dict[str, dict[str, list[str]]], targets_: dict[str, list[str]], lang: str) -> int:
+    return sum(c in lists[step][lang][:K] for step, chunks in targets_.items() for c in chunks)
+
+
+def reranker_kept(record: dict[str, Any], targets_: dict[str, list[str]] | None = None) -> dict[str, dict[str, Any]]:
+    """Final order 6, part C: a reranker row is kept only if recall@8 rises in English and in Arabic against the picked
+    index alone and its median is KEEP_SECONDS or less."""
+    if (reranker := record.get("reranker")) is None:
+        return {}
+    targets_ = targets_ or targets()
+    base = record[reranker["index"]]["lists"]
+    kept = {}
+    for name in sorted(n for n in record if n.startswith(RERANK_PREFIXES)):
+        rises = all(_found(record[name]["lists"], targets_, lang) > _found(base, targets_, lang) for lang in LANGS)
+        median_ = reranker["seconds"][name]["median"]
+        kept[name] = {"kept": rises and median_ <= KEEP_SECONDS, "rises": rises, "median": median_}
+    return kept
+
+
+def _rank(score: Scorer, query: str, cids: list[str], texts: dict[str, str]) -> list[str]:
+    scores = score(query, [texts[c] for c in cids])
+    return [c for _, c in sorted(zip(scores, cids), key=lambda pair: (-pair[0], pair[1]))][:K]
+
+
+PARTIAL = BILINGUAL_DIR / "rerank-partial.json"  # git-ignored: the batch so far, written after each query
+
+
+def rerank_measure(picked: str, collection: Any, encode: Callable[[str], list[float]], score: Scorer,
+                   log: Callable[[str], None] = print, prefixes: tuple[str, ...] = RERANK_PREFIXES,
+                   partial: str | Path | None = None) -> tuple[dict[str, dict[str, dict[str, list[str]]]],
+                                                               dict[str, dict[str, float]]]:
+    """Per query: the picked index alone (encode, then search the top 8) and each reranker row asked for (its top 30
+    reranked to 8; the whole document scope reranked to 8). Returns the rows' lists and the seconds per query of the
+    picked index and each row. With `partial`, the lists and seconds so far are written after each query, and a run
+    that was stopped resumes from that file."""
+    corpus = context_corpus(picked)
+    texts = {cid: c["text"] for cid, c in corpus.items()}
+    rows = [p + picked for p in prefixes]
+    state: dict[str, Any] = {"index": picked, "rows": rows, "lists": {r: {} for r in rows},
+                             "seconds": {n: {} for n in (picked, *rows)}}
+    if partial is not None and Path(partial).exists():
+        held = json.loads(Path(partial).read_text(encoding="utf-8"))
+        if held["index"] == picked and held["rows"] == rows:
+            state = held
+    all_queries = queries()
+    for n, q in enumerate(all_queries, 1):
+        key = f"{q['step']} {q['lang']}"
+        if key in state["seconds"][picked]:
+            continue
+        where = {"document_id": {"$in": q["documents"]}} if len(q["documents"]) > 1 else {
+            "document_id": q["documents"][0]}
+
+        def search(k: int) -> list[str]:
+            return collection.query(query_embeddings=[encode(q["text"])], n_results=k, where=where)["ids"][0]
+        started = time.perf_counter()
+        search(K)
+        took = {picked: time.perf_counter() - started}
+        scope = sorted(cid for cid, c in corpus.items() if c["document_id"] in q["documents"])
+        for prefix, row in zip(prefixes, rows):
+            started = time.perf_counter()
+            ranked = _rank(score, q["text"], search(RERANK_DEPTH) if prefix == "rerank30-" else scope, texts)
+            took[row] = time.perf_counter() - started
+            state["lists"][row].setdefault(q["step"], {})[q["lang"]] = ranked
+        for name, value in took.items():
+            state["seconds"][name][key] = value
+        if partial is not None:
+            Path(partial).write_text(json.dumps(state, sort_keys=True, ensure_ascii=False), encoding="utf-8")
+        log(f"{n}/{len(all_queries)} {key}: " + ", ".join(f"{name} {value:.3f} s" for name, value in took.items()) +
+            (f" ({len(scope)} pairs in scope)" if "rerankall-" in prefixes else ""))
+    timing = {name: {"median": round(median(v.values()), 4), "slowest": round(max(v.values()), 4)}
+              for name, v in state["seconds"].items()}
+    return state["lists"], timing
+
+
+def _process_mb() -> float:
+    """The working set of this process, in MB."""
+    if sys.platform == "win32":
+        import ctypes
+        from ctypes import wintypes
+
+        class Counters(ctypes.Structure):
+            _fields_ = [("cb", wintypes.DWORD), ("PageFaultCount", wintypes.DWORD),
+                        *((f, ctypes.c_size_t) for f in ("PeakWorkingSetSize", "WorkingSetSize",
+                                                          "QuotaPeakPagedPoolUsage", "QuotaPagedPoolUsage",
+                                                          "QuotaPeakNonPagedPoolUsage", "QuotaNonPagedPoolUsage",
+                                                          "PagefileUsage", "PeakPagefileUsage"))]
+        counters = Counters()
+        counters.cb = ctypes.sizeof(Counters)
+        kernel32, psapi = ctypes.WinDLL("kernel32"), ctypes.WinDLL("psapi")
+        kernel32.GetCurrentProcess.restype = wintypes.HANDLE
+        psapi.GetProcessMemoryInfo.argtypes = [wintypes.HANDLE, ctypes.POINTER(Counters), wintypes.DWORD]
+        if not psapi.GetProcessMemoryInfo(kernel32.GetCurrentProcess(), ctypes.byref(counters), counters.cb):
+            raise OSError(ctypes.get_last_error())
+        return counters.WorkingSetSize / 2**20
+    import resource
+    return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024
+
+
+def _disk_mb(folder: Path) -> float:
+    return sum(p.resolve().stat().st_size for p in folder.rglob("*") if p.is_file()) / 2**20
+
+
+def _load_reranker(path: Path) -> Scorer:
+    """As the model card has it (https://huggingface.co/BAAI/bge-reranker-v2-m3/raw/main/README.md, read 2026-11-20)."""
+    import torch
+    from transformers import AutoModelForSequenceClassification, AutoTokenizer
+
+    tokenizer = AutoTokenizer.from_pretrained(str(path))
+    model = AutoModelForSequenceClassification.from_pretrained(str(path))
+    model.eval()
+
+    def score(query: str, passages: list[str]) -> list[float]:
+        out: list[float] = []
+        with torch.no_grad():
+            for start in range(0, len(passages), 16):
+                pairs = [[query, p] for p in passages[start:start + 16]]
+                inputs = tokenizer(pairs, padding=True, truncation=True, return_tensors="pt",
+                                   max_length=RERANK_MAX_TOKENS)
+                out += model(**inputs, return_dict=True).logits.view(-1, ).float().tolist()
+        return out
+    return score
+
+
+def rerank(record_path: str | Path = RECORD, bilingual_dir: str | Path = BILINGUAL_DIR,
+           prefixes: tuple[str, ...] = RERANK_PREFIXES) -> int:
+    """`retrieval-rerank`: the reranker on the picked index, one test pair first, then the batch, a line per query."""
+    record_path = Path(record_path)
+    record = load_record(record_path) or {}
+    found = found_by(record)
+    if not any(name in found for name in CONTEXT_VARIANTS):
+        print("no context section in eval/retrieval.json: build the variants and run `eval` first", file=sys.stderr)
+        return 1
+    picked = pick(found)
+    print(f"picked by rule: {picked} ({'; '.join(f'{n} {v}' for n, v in found.items())})", flush=True)
+    folder = Path(bilingual_dir) / picked
+    collection = _collection(folder)
+    if collection is None:
+        print(f"{picked}: index not built", file=sys.stderr)
+        return 1
+    _require_current(collection, picked, f"retrieval-index --model {CONTEXT_MODEL} --context {picked}",
+                     context_corpus(picked))
+    meta = json.loads((folder / META).read_text(encoding="utf-8"))
+    started = time.perf_counter()
+    print(f"{RERANKER}: downloading (limit 30 minutes)", flush=True)
+    rerank_path, rerank_revision = _download(RERANKER)
+    print(f"{RERANKER}: revision {rerank_revision}, in {time.perf_counter() - started:.0f} s", flush=True)
+    started = time.perf_counter()
+    encode_texts = _load_encoder(meta["embedder"], meta["revision"])
+    load_encoder = round(time.perf_counter() - started, 1)
+    started = time.perf_counter()
+    score = _load_reranker(rerank_path)
+    load_reranker = round(time.perf_counter() - started, 1)
+    print(f"loaded: {meta['embedder']} {load_encoder} s, {RERANKER} {load_reranker} s", flush=True)
+    first = queries()[0]
+    target = targets()[first["step"]][0]
+    test = score(first["text"], [context_corpus(picked)[target]["text"]])
+    print(f"test pair ({first['step']} {first['lang']}, {target}): score {test[0]:.4f}", flush=True)
+    if len(test) != 1 or not math.isfinite(test[0]):
+        print("the test pair did not score: batch not run", file=sys.stderr)
+        return 1
+    lists, timing = rerank_measure(picked, collection, lambda text: encode_texts(MODELS[CONTEXT_MODEL][0], [text])[0],
+                                   score, log=lambda line: print(line, flush=True), prefixes=prefixes,
+                                   partial=Path(bilingual_dir) / PARTIAL.name)
+    memory = round(_process_mb(), 1)
+    disk = {meta["embedder"]: round(_disk_mb(_download(meta["embedder"], meta["revision"])[0]), 1),
+            RERANKER: round(_disk_mb(rerank_path), 1)}
+    sha = context_hash(picked)
+    for name, by_step in lists.items():
+        record[name] = {"index": picked, "context_sha256": sha, "lists": by_step}
+    record["reranker"] = {"model": RERANKER, "revision": rerank_revision, "index": picked, "context_sha256": sha,
+                          "load_seconds": {meta["embedder"]: load_encoder, RERANKER: load_reranker},
+                          "memory_mb": memory, "disk_mb": disk, "seconds": timing,
+                          "not_run": [p + picked for p in RERANK_PREFIXES if p not in prefixes],
+                          "command": "uv run --with sentence-transformers==6.2.0 python -m onyx retrieval-rerank --rows "
+                                     + " ".join(p.rstrip("-") for p in prefixes)}
+    record_path.write_text(json.dumps(record, indent=1, sort_keys=True, ensure_ascii=False) + "\n",
+                           encoding="utf-8", newline="\n")
+    print(f"memory {memory} MB; disk {disk}; per query {timing}; written to {record_path}", flush=True)
+    (Path(bilingual_dir) / PARTIAL.name).unlink(missing_ok=True)
+    return 0
+
+
 @lru_cache(maxsize=None)
 def _query_model(name: str, revision: str) -> Any:
     try:
@@ -322,23 +621,141 @@ def _encode_query(name: str, revision: str, text: str) -> list[float]:
                                                show_progress_bar=False).tolist()[0]
 
 
-def named_retriever(name: str, bilingual_dir: str | Path = BILINGUAL_DIR,
-                    encode_query: Callable[[str, str, str], list[float]] = _encode_query) -> Retriever:
-    """A `record --retriever` name, built: fusion of bm25 and that dense index, refused when the index is missing or
-    holds other chunks. `retrieval="kb_main"` stays true of it: each index folder holds a collection of that name."""
-    short = name.removeprefix("hybrid-")
-    folder = Path(bilingual_dir) / short
+class RerankedRetriever:
+    """Final order 6: the reranker over a dense index's top 30 (`depth` 30) or over the whole document scope (`depth`
+    None), top k in the shipped shape. It reads the string the index embedded. In no scored run."""
+
+    def __init__(self, dense: Retriever, texts: dict[str, str], score: Callable[[], Scorer],
+                 depth: int | None) -> None:
+        self.dense, self.texts, self.score, self.depth = dense, texts, score, depth
+
+    def __call__(self, query: str, documents: list[str], k: int) -> list[dict[str, Any]]:
+        if not documents:
+            return []
+        if self.depth is None:
+            candidates = sorted(cid for cid in self.texts if cid.split(":", 1)[0] in documents)
+        else:
+            candidates = [chunk_id(hit) for hit in self.dense(query, documents, self.depth)]
+        ranked = _rank(self.score(), query, candidates, self.texts)[:k]
+        return [kb.get_chunk(*cid.split(":", 1)) for cid in ranked]
+
+
+@lru_cache(maxsize=None)
+def _reranker(revision: str) -> Scorer:
+    try:
+        import transformers  # noqa: F401
+    except ImportError as error:
+        raise RetrieverRefused("a reranker row needs transformers: run with "
+                               "`uv run --with sentence-transformers==6.2.0`; nothing written") from error
+    return _load_reranker(_download(RERANKER, revision)[0])
+
+
+def _fix(short: str) -> str:
+    if short in CONTEXT_VARIANTS:
+        return f"retrieval-index --model {CONTEXT_MODEL} --context {short}"
+    return f"retrieval-index --model {DENSE[short]}"
+
+
+def _dense_live(short: str, bilingual_dir: Path, encode_query: Callable[[str, str, str], list[float]],
+                name: str) -> EncodingRetriever:
+    folder = bilingual_dir / short
     collection = _collection(folder)
     if collection is None:
-        raise RetrieverRefused(f"{name}: index not built; run `retrieval-index --model {DENSE[short]}`; nothing written")
-    _require_current(collection, short, f"retrieval-index --model {DENSE[short]}")
+        raise RetrieverRefused(f"{name}: index not built; run `{_fix(short)}`; nothing written")
+    _require_current(collection, short, _fix(short), context_corpus(short))
     meta = json.loads((folder / META).read_text(encoding="utf-8"))
-    dense = EncodingRetriever(collection, meta["query_vectors"],
-                              lambda text: encode_query(meta["embedder"], meta["revision"], text))
-    return HybridRetriever(BM25Retriever(), dense)
+    return EncodingRetriever(collection, meta["query_vectors"],
+                             lambda text: encode_query(meta["embedder"], meta["revision"], text))
+
+
+def named_retriever(name: str, bilingual_dir: str | Path = BILINGUAL_DIR,
+                    encode_query: Callable[[str, str, str], list[float]] = _encode_query,
+                    reranker: Callable[[str], Scorer] = _reranker) -> Retriever:
+    """A `record --retriever` name, built, refused when its index is missing or holds other chunks: `hybrid-<x>` is
+    the fusion of bm25 and that dense index; a context name or `bge-m3` is that dense index alone (final order 6);
+    `rerank30-<x>` and `rerankall-<x>` are the reranker on it, at the revision the record measured. A query the index
+    never stored is encoded live. `retrieval="kb_main"` stays true: each index folder holds a collection of that name."""
+    bilingual_dir = Path(bilingual_dir)
+    if name.startswith("hybrid-"):
+        return HybridRetriever(BM25Retriever(), _dense_live(name.removeprefix("hybrid-"), bilingual_dir,
+                                                            encode_query, name))
+    for prefix in RERANK_PREFIXES:
+        if name.startswith(prefix):
+            short = name.removeprefix(prefix)
+            measured = (load_record() or {}).get("reranker")
+            if measured is None or measured["index"] != short:
+                raise RetrieverRefused(f"{name}: no reranker measured on {short}; run `retrieval-rerank`; "
+                                       "nothing written")
+            dense = _dense_live(short, bilingual_dir, encode_query, name)
+            texts = {cid: c["text"] for cid, c in context_corpus(short).items()}
+            return RerankedRetriever(dense, texts, lambda: reranker(measured["revision"]),
+                                     RERANK_DEPTH if prefix == "rerank30-" else None)
+    return _dense_live(name, bilingual_dir, encode_query, name)
+
+
+# --- final order 6, part D: the held-out command ----------------------------------------------------------------------
+
+def heldout_names(record: dict[str, Any]) -> list[str]:
+    """shipped, bge-m3, the picked index, and each reranker row part C kept."""
+    picked = pick(found_by(record))
+    kept = [name for name, row in reranker_kept(record).items() if row["kept"]]
+    return list(dict.fromkeys(("shipped", "bge-m3", picked, *kept)))
+
+
+def heldout(path: str | Path, retrievers: dict[str, Retriever], out: str | Path = HELDOUT,
+            log: Callable[[str], None] = print) -> dict[str, Any]:
+    """Recall@8 per language of each retriever on a file of {id, lang, text, agent, targets}. Writes `out`, never the
+    123-entry record."""
+    path, out = Path(path), Path(out)
+    if out.resolve() == RECORD.resolve():
+        raise ValueError("the held-out figures never go into eval/retrieval.json")
+    raw = path.read_bytes()
+    sha = hashlib.sha256(raw).hexdigest()
+    log(f"{path.name}: sha256 {sha}")
+    entries = json.loads(raw.decode("utf-8"))
+    known = {chunk_id(c) for c in kb.iter_chunks()}
+    for e in entries:
+        unknown = [t for t in e["targets"] if t not in known]
+        if e["lang"] not in LANGS or e["agent"] not in AGENTS or unknown:
+            raise ValueError(f"{e['id']}: lang, agent or targets not known ({', '.join(unknown)})")
+    result: dict[str, Any] = {"queries_sha256": sha, "file": path.name, "k": K, "entries": len(entries), "names": {}}
+    for name, retriever in retrievers.items():
+        lists, counts = {}, {lang: {"hits": 0, "n": 0} for lang in LANGS}
+        for e in entries:
+            ranked = [chunk_id(h) for h in retriever(e["text"], AGENTS[e["agent"]].documents_of(), K)]
+            lists[e["id"]] = ranked
+            counts[e["lang"]]["hits"] += sum(t in ranked[:K] for t in e["targets"])
+            counts[e["lang"]]["n"] += len(e["targets"])
+        result["names"][name] = {"recall_at_8": counts, "lists": lists}
+        log(f"{name}: " + "; ".join(f"{lang} {c['hits']} of {c['n']}" + (f" ({c['hits'] / c['n']:.2f})" if c["n"]
+                                                                            else "") for lang, c in counts.items()))
+    out.write_text(json.dumps(result, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8",
+                   newline="\n")
+    log(f"written to {out}")
+    return result
+
+
+def _heldout_cli(args) -> int:
+    record = load_record() or {}
+    names = heldout_names(record)
+    try:
+        shipped = _collection(kb.CHROMA_DIR)
+        if shipped is None:
+            raise RetrieverRefused("shipped index not built; run `kb ingest`")
+        built = {name: ChromaRetriever(shipped) if name == "shipped" else named_retriever(name) for name in names}
+    except RetrieverRefused as error:
+        print(f"stopped: {error}")
+        return 2
+    heldout(args.queries, built)
+    return 0
 
 
 def _cli(args) -> int:
+    if args.context:
+        if args.model != CONTEXT_MODEL:
+            print(f"--context takes --model {CONTEXT_MODEL}", file=sys.stderr)
+            return 2
+        return build_context_index(args.context)
     return build_bilingual(models=[args.model] if args.model else None)
 
 
@@ -346,4 +763,17 @@ def register(subparsers) -> None:
     parser = subparsers.add_parser("retrieval-index", help="build the bilingual index the retrieval benchmark reads "
                                    "(kb/index-bilingual, git-ignored; needs `uv run --with sentence-transformers`)")
     parser.add_argument("--model", choices=list(MODELS), help="one model instead of the order's list")
+    parser.add_argument("--context", choices=CONTEXT_VARIANTS,
+                        help="final order 6: bge-m3 over the clause with this context in front (kb/context.json)")
     parser.set_defaults(func=_cli)
+    rerank_parser = subparsers.add_parser("retrieval-rerank", help=f"final order 6: {RERANKER} on the picked index, "
+                                          "its top 30 and the whole document scope, timed (needs `uv run --with "
+                                          "sentence-transformers`)")
+    rerank_parser.add_argument("--rows", nargs="+", choices=[p.rstrip("-") for p in RERANK_PREFIXES],
+                               default=[p.rstrip("-") for p in RERANK_PREFIXES], help="the reranker rows to measure")
+    rerank_parser.set_defaults(func=lambda args: rerank(prefixes=tuple(f"{r}-" for r in args.rows)))
+    heldout_parser = subparsers.add_parser("retrieval-heldout", help="final order 6: recall@8 of shipped, bge-m3, the "
+                                           "picked index and a kept reranker row on a held-out file; writes "
+                                           "eval/retrieval-heldout.json")
+    heldout_parser.add_argument("--queries", required=True, help="a JSON list of {id, lang, text, agent, targets}")
+    heldout_parser.set_defaults(func=_heldout_cli)

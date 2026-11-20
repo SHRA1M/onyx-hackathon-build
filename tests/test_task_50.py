@@ -287,7 +287,7 @@ def test_the_command_line_offers_the_three_names_the_ruling_lists(capsys):
     with pytest.raises(SystemExit):
         __main__.main(["record", "--source", "scripted", "--retriever", "bm25"])
     assert "shipped" in capsys.readouterr().err
-    assert runs.RETRIEVERS == ("shipped", "hybrid-e5-base", "hybrid-bge-m3")
+    assert runs.RETRIEVERS == ("shipped", "hybrid-e5-base", "hybrid-bge-m3", "ctx2-bge-m3")  # final order 6 adds the pick
 
 
 def _built(tmp_path, short="e5-base"):

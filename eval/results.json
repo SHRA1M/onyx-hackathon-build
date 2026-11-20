@@ -4078,6 +4078,714 @@
      }
     }
    }
+  },
+  "tuning": {
+   "found": {
+    "bge-m3": 81,
+    "ctx1-bge-m3": 91,
+    "ctx2-bge-m3": 98,
+    "ctx3-bge-m3": 100
+   },
+   "picked": "ctx2-bge-m3",
+   "reranker": {
+    "command": "uv run --with sentence-transformers==6.2.0 python -m onyx retrieval-rerank --rows rerank30",
+    "context_sha256": "2c1f194834ad6d199598623a4cdb41aee0b16db750e7d2aa9c7f10d25c0c02fa",
+    "disk_mb": {
+     "BAAI/bge-m3": 2210.2,
+     "BAAI/bge-reranker-v2-m3": 2187.0
+    },
+    "index": "ctx2-bge-m3",
+    "kept": {
+     "rerank30-ctx2-bge-m3": {
+      "kept": false,
+      "median": 29.5893,
+      "rises": false
+     }
+    },
+    "load_seconds": {
+     "BAAI/bge-m3": 13.1,
+     "BAAI/bge-reranker-v2-m3": 5.7
+    },
+    "memory_mb": 3252.8,
+    "model": "BAAI/bge-reranker-v2-m3",
+    "not_run": [
+     "rerankall-ctx2-bge-m3"
+    ],
+    "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+    "seconds": {
+     "ctx2-bge-m3": {
+      "median": 0.2298,
+      "slowest": 2.5133
+     },
+     "rerank30-ctx2-bge-m3": {
+      "median": 29.5893,
+      "slowest": 38.1828
+     }
+    }
+   },
+   "rows": {
+    "bge-m3": {
+     "build_seconds": 395.1,
+     "command": "uv run --with sentence-transformers==6.2.0 python -m onyx retrieval-index --model BAAI/bge-m3",
+     "embedder": "BAAI/bge-m3",
+     "english_only_ar": {
+      "ci95": [
+       0.2829,
+       0.5566
+      ],
+      "hits": 19,
+      "n": 46
+     },
+     "handed": {
+      "ar": {
+       "ci95": [
+        0.6907,
+        0.8375
+       ],
+       "hits": 95,
+       "n": 123
+      },
+      "en": {
+       "ci95": [
+        0.6995,
+        0.8445
+       ],
+       "hits": 96,
+       "n": 123
+      },
+      "pooled": {
+       "ci95": [
+        0.7203,
+        0.824
+       ],
+       "hits": 191,
+       "n": 246
+      }
+     },
+     "recall_at_8": {
+      "ar": {
+       "ci95": [
+        0.2414,
+        0.4038
+       ],
+       "hits": 39,
+       "n": 123
+      },
+      "en": {
+       "ci95": [
+        0.2636,
+        0.4289
+       ],
+       "hits": 42,
+       "n": 123
+      },
+      "pooled": {
+       "ci95": [
+        0.2736,
+        0.3902
+       ],
+       "hits": 81,
+       "n": 246
+      }
+     },
+     "revision": "5617a9f61b028005a4858fdac845db406aefb181"
+    },
+    "ctx1-bge-m3": {
+     "build_seconds": 482.8,
+     "command": "uv run --with sentence-transformers==6.2.0 python -m onyx retrieval-index --model BAAI/bge-m3 --context ctx1-bge-m3",
+     "context_sha256": "624ae22732f3305b01b425f9a107225d6027b0f4684d0ccb0c94a6993bfdb499",
+     "embedder": "BAAI/bge-m3",
+     "english_only_ar": {
+      "ci95": [
+       0.3215,
+       0.5982
+      ],
+      "hits": 21,
+      "n": 46
+     },
+     "handed": {
+      "ar": {
+       "ci95": [
+        0.7172,
+        0.8584
+       ],
+       "hits": 98,
+       "n": 123
+      },
+      "en": {
+       "ci95": [
+        0.7083,
+        0.8515
+       ],
+       "hits": 97,
+       "n": 123
+      },
+      "pooled": {
+       "ci95": [
+        0.7377,
+        0.8387
+       ],
+       "hits": 195,
+       "n": 246
+      }
+     },
+     "recall_at_8": {
+      "ar": {
+       "ci95": [
+        0.286,
+        0.4538
+       ],
+       "hits": 45,
+       "n": 123
+      },
+      "en": {
+       "ci95": [
+        0.2935,
+        0.4621
+       ],
+       "hits": 46,
+       "n": 123
+      },
+      "pooled": {
+       "ci95": [
+        0.312,
+        0.4318
+       ],
+       "hits": 91,
+       "n": 246
+      }
+     },
+     "revision": "5617a9f61b028005a4858fdac845db406aefb181"
+    },
+    "ctx2-bge-m3": {
+     "build_seconds": 427.3,
+     "command": "uv run --with sentence-transformers==6.2.0 python -m onyx retrieval-index --model BAAI/bge-m3 --context ctx2-bge-m3",
+     "context_sha256": "2c1f194834ad6d199598623a4cdb41aee0b16db750e7d2aa9c7f10d25c0c02fa",
+     "embedder": "BAAI/bge-m3",
+     "english_only_ar": {
+      "ci95": [
+       0.2829,
+       0.5566
+      ],
+      "hits": 19,
+      "n": 46
+     },
+     "handed": {
+      "ar": {
+       "ci95": [
+        0.7172,
+        0.8584
+       ],
+       "hits": 98,
+       "n": 123
+      },
+      "en": {
+       "ci95": [
+        0.6995,
+        0.8445
+       ],
+       "hits": 96,
+       "n": 123
+      },
+      "pooled": {
+       "ci95": [
+        0.7334,
+        0.835
+       ],
+       "hits": 194,
+       "n": 246
+      }
+     },
+     "recall_at_8": {
+      "ar": {
+       "ci95": [
+        0.3162,
+        0.4867
+       ],
+       "hits": 49,
+       "n": 123
+      },
+      "en": {
+       "ci95": [
+        0.3162,
+        0.4867
+       ],
+       "hits": 49,
+       "n": 123
+      },
+      "pooled": {
+       "ci95": [
+        0.3392,
+        0.4607
+       ],
+       "hits": 98,
+       "n": 246
+      }
+     },
+     "revision": "5617a9f61b028005a4858fdac845db406aefb181"
+    },
+    "ctx3-bge-m3": {
+     "build_seconds": 421.4,
+     "command": "uv run --with sentence-transformers==6.2.0 python -m onyx retrieval-index --model BAAI/bge-m3 --context ctx3-bge-m3",
+     "context_sha256": "0f4a6b399509ae1cf6f5cda40421ca36a6b386cf8c7711e133a453e97dddfcdd",
+     "embedder": "BAAI/bge-m3",
+     "english_only_ar": {
+      "ci95": [
+       0.2639,
+       0.5354
+      ],
+      "hits": 18,
+      "n": 46
+     },
+     "handed": {
+      "ar": {
+       "ci95": [
+        0.735,
+        0.872
+       ],
+       "hits": 100,
+       "n": 123
+      },
+      "en": {
+       "ci95": [
+        0.7083,
+        0.8515
+       ],
+       "hits": 97,
+       "n": 123
+      },
+      "pooled": {
+       "ci95": [
+        0.7464,
+        0.8459
+       ],
+       "hits": 197,
+       "n": 246
+      }
+     },
+     "recall_at_8": {
+      "ar": {
+       "ci95": [
+        0.3314,
+        0.503
+       ],
+       "hits": 51,
+       "n": 123
+      },
+      "en": {
+       "ci95": [
+        0.3162,
+        0.4867
+       ],
+       "hits": 49,
+       "n": 123
+      },
+      "pooled": {
+       "ci95": [
+        0.347,
+        0.4689
+       ],
+       "hits": 100,
+       "n": 246
+      }
+     },
+     "revision": "5617a9f61b028005a4858fdac845db406aefb181"
+    },
+    "hybrid-bge-m3": {
+     "build_seconds": 395.1,
+     "command": "uv run --with sentence-transformers==6.2.0 python -m onyx retrieval-index --model BAAI/bge-m3",
+     "embedder": "BAAI/bge-m3",
+     "english_only_ar": {
+      "ci95": [
+       0.0473,
+       0.2304
+      ],
+      "hits": 5,
+      "n": 46
+     },
+     "handed": {
+      "ar": {
+       "ci95": [
+        0.6216,
+        0.7805
+       ],
+       "hits": 87,
+       "n": 123
+      },
+      "en": {
+       "ci95": [
+        0.6645,
+        0.8164
+       ],
+       "hits": 92,
+       "n": 123
+      },
+      "pooled": {
+       "ci95": [
+        0.6688,
+        0.7795
+       ],
+       "hits": 179,
+       "n": 246
+      }
+     },
+     "recall_at_8": {
+      "ar": {
+       "ci95": [
+        0.1625,
+        0.3093
+       ],
+       "hits": 28,
+       "n": 123
+      },
+      "en": {
+       "ci95": [
+        0.1979,
+        0.3527
+       ],
+       "hits": 33,
+       "n": 123
+      },
+      "pooled": {
+       "ci95": [
+        0.1982,
+        0.3055
+       ],
+       "hits": 61,
+       "n": 246
+      }
+     },
+     "revision": "5617a9f61b028005a4858fdac845db406aefb181"
+    },
+    "hybrid-ctx1-bge-m3": {
+     "build_seconds": 482.8,
+     "command": "uv run --with sentence-transformers==6.2.0 python -m onyx retrieval-index --model BAAI/bge-m3 --context ctx1-bge-m3",
+     "context_sha256": "624ae22732f3305b01b425f9a107225d6027b0f4684d0ccb0c94a6993bfdb499",
+     "embedder": "BAAI/bge-m3",
+     "english_only_ar": {
+      "ci95": [
+       0.0473,
+       0.2304
+      ],
+      "hits": 5,
+      "n": 46
+     },
+     "handed": {
+      "ar": {
+       "ci95": [
+        0.6301,
+        0.7877
+       ],
+       "hits": 88,
+       "n": 123
+      },
+      "en": {
+       "ci95": [
+        0.6819,
+        0.8305
+       ],
+       "hits": 94,
+       "n": 123
+      },
+      "pooled": {
+       "ci95": [
+        0.6816,
+        0.7907
+       ],
+       "hits": 182,
+       "n": 246
+      }
+     },
+     "recall_at_8": {
+      "ar": {
+       "ci95": [
+        0.1765,
+        0.3268
+       ],
+       "hits": 30,
+       "n": 123
+      },
+      "en": {
+       "ci95": [
+        0.2195,
+        0.3784
+       ],
+       "hits": 36,
+       "n": 123
+      },
+      "pooled": {
+       "ci95": [
+        0.2168,
+        0.3269
+       ],
+       "hits": 66,
+       "n": 246
+      }
+     },
+     "revision": "5617a9f61b028005a4858fdac845db406aefb181"
+    },
+    "hybrid-ctx2-bge-m3": {
+     "build_seconds": 427.3,
+     "command": "uv run --with sentence-transformers==6.2.0 python -m onyx retrieval-index --model BAAI/bge-m3 --context ctx2-bge-m3",
+     "context_sha256": "2c1f194834ad6d199598623a4cdb41aee0b16db750e7d2aa9c7f10d25c0c02fa",
+     "embedder": "BAAI/bge-m3",
+     "english_only_ar": {
+      "ci95": [
+       0.0343,
+       0.2032
+      ],
+      "hits": 4,
+      "n": 46
+     },
+     "handed": {
+      "ar": {
+       "ci95": [
+        0.6301,
+        0.7877
+       ],
+       "hits": 88,
+       "n": 123
+      },
+      "en": {
+       "ci95": [
+        0.6819,
+        0.8305
+       ],
+       "hits": 94,
+       "n": 123
+      },
+      "pooled": {
+       "ci95": [
+        0.6816,
+        0.7907
+       ],
+       "hits": 182,
+       "n": 246
+      }
+     },
+     "recall_at_8": {
+      "ar": {
+       "ci95": [
+        0.1979,
+        0.3527
+       ],
+       "hits": 33,
+       "n": 123
+      },
+      "en": {
+       "ci95": [
+        0.2123,
+        0.3699
+       ],
+       "hits": 35,
+       "n": 123
+      },
+      "pooled": {
+       "ci95": [
+        0.2243,
+        0.3354
+       ],
+       "hits": 68,
+       "n": 246
+      }
+     },
+     "revision": "5617a9f61b028005a4858fdac845db406aefb181"
+    },
+    "hybrid-ctx3-bge-m3": {
+     "build_seconds": 421.4,
+     "command": "uv run --with sentence-transformers==6.2.0 python -m onyx retrieval-index --model BAAI/bge-m3 --context ctx3-bge-m3",
+     "context_sha256": "0f4a6b399509ae1cf6f5cda40421ca36a6b386cf8c7711e133a453e97dddfcdd",
+     "embedder": "BAAI/bge-m3",
+     "english_only_ar": {
+      "ci95": [
+       0.0612,
+       0.2567
+      ],
+      "hits": 6,
+      "n": 46
+     },
+     "handed": {
+      "ar": {
+       "ci95": [
+        0.6301,
+        0.7877
+       ],
+       "hits": 88,
+       "n": 123
+      },
+      "en": {
+       "ci95": [
+        0.6732,
+        0.8235
+       ],
+       "hits": 93,
+       "n": 123
+      },
+      "pooled": {
+       "ci95": [
+        0.6774,
+        0.7869
+       ],
+       "hits": 181,
+       "n": 246
+      }
+     },
+     "recall_at_8": {
+      "ar": {
+       "ci95": [
+        0.2051,
+        0.3613
+       ],
+       "hits": 34,
+       "n": 123
+      },
+      "en": {
+       "ci95": [
+        0.1979,
+        0.3527
+       ],
+       "hits": 33,
+       "n": 123
+      },
+      "pooled": {
+       "ci95": [
+        0.2205,
+        0.3312
+       ],
+       "hits": 67,
+       "n": 246
+      }
+     },
+     "revision": "5617a9f61b028005a4858fdac845db406aefb181"
+    },
+    "rerank30-ctx2-bge-m3": {
+     "context_sha256": "2c1f194834ad6d199598623a4cdb41aee0b16db750e7d2aa9c7f10d25c0c02fa",
+     "english_only_ar": {
+      "ci95": [
+       0.2087,
+       0.4703
+      ],
+      "hits": 15,
+      "n": 46
+     },
+     "handed": {
+      "ar": {
+       "ci95": [
+        0.7083,
+        0.8515
+       ],
+       "hits": 97,
+       "n": 123
+      },
+      "en": {
+       "ci95": [
+        0.7261,
+        0.8652
+       ],
+       "hits": 99,
+       "n": 123
+      },
+      "pooled": {
+       "ci95": [
+        0.7421,
+        0.8423
+       ],
+       "hits": 196,
+       "n": 246
+      }
+     },
+     "index": "ctx2-bge-m3",
+     "recall_at_8": {
+      "ar": {
+       "ci95": [
+        0.3086,
+        0.4785
+       ],
+       "hits": 48,
+       "n": 123
+      },
+      "en": {
+       "ci95": [
+        0.3391,
+        0.5111
+       ],
+       "hits": 52,
+       "n": 123
+      },
+      "pooled": {
+       "ci95": [
+        0.347,
+        0.4689
+       ],
+       "hits": 100,
+       "n": 246
+      }
+     }
+    },
+    "shipped": {
+     "embedder": "all-MiniLM-L6-v2",
+     "english_only_ar": {
+      "ci95": [
+       0.0,
+       0.0771
+      ],
+      "hits": 0,
+      "n": 46
+     },
+     "handed": {
+      "ar": {
+       "ci95": [
+        0.5878,
+        0.7512
+       ],
+       "hits": 83,
+       "n": 123
+      },
+      "en": {
+       "ci95": [
+        0.6645,
+        0.8164
+       ],
+       "hits": 92,
+       "n": 123
+      },
+      "pooled": {
+       "ci95": [
+        0.6519,
+        0.7644
+       ],
+       "hits": 175,
+       "n": 246
+      }
+     },
+     "recall_at_8": {
+      "ar": {
+       "ci95": [
+        0.0507,
+        0.1531
+       ],
+       "hits": 11,
+       "n": 123
+      },
+      "en": {
+       "ci95": [
+        0.1695,
+        0.3181
+       ],
+       "hits": 29,
+       "n": 123
+      },
+      "pooled": {
+       "ci95": [
+        0.1217,
+        0.2138
+       ],
+       "hits": 40,
+       "n": 246
+      }
+     }
+    }
+   }
   }
  },
  "runs": [

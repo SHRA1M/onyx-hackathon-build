@@ -27,7 +27,7 @@ SCENARIOS = ("S1", "S2", "S3", "S4", "S5")  # the demo set; the unseen bank is n
 LANGS = ("en", "ar")
 MODES = ("governed", "ungoverned")
 RUNS = 3
-RETRIEVERS = ("shipped", "hybrid-e5-base", "hybrid-bge-m3")  # shipped is in every scored run; a hybrid is in none
+RETRIEVERS = ("shipped", "hybrid-e5-base", "hybrid-bge-m3", "ctx2-bge-m3")  # shipped is in every scored run; the others in none (ctx2-bge-m3: final order 6, the picked index)
 DECISIONS = {"gate", "abstain", "override_refused", "override_release"}
 
 

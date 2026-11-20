@@ -1,0 +1,5 @@
+[
+ {"id": "SYN-1", "lang": "en", "text": "Synthetic test text, not a held-out query: I never agreed to this new paid service on my bill.", "agent": "care", "targets": ["tdra-cpr-v2-en:4.10", "tdra-cpr-v2-en:4.11"]},
+ {"id": "SYN-2", "lang": "ar", "text": "نص اختبار مصطنع، ليس سؤالا حقيقيا: لم أوافق على هذه الخدمة المدفوعة الجديدة في فاتورتي.", "agent": "care", "targets": ["tdra-cpr-v2-en:4.10"]},
+ {"id": "SYN-3", "lang": "en", "text": "Synthetic test text: can you send my account details to my brother?", "agent": "care", "targets": ["tdra-cpr-v2-en:3.3"]}
+]
