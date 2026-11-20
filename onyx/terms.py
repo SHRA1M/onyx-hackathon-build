@@ -128,6 +128,25 @@ def stated_deadlines(text: Any) -> set[tuple[str, str]]:
     return stated
 
 
+_ARTICLE = "(?:ال|ل)?"  # the article after the proclitic: الشكوى, للشكوى and وللشكوى (ل + ال is written لل)
+
+
+def complaint_hits(text: Any, forms: Iterable[dict[str, Any]]) -> list[str]:
+    """Final order 5, part D signal 2 (Stop 1 ruling question 6): the complaint forms the text names. A 'stem' form
+    matches at the start of a word, an Arabic one with a conjunction (و, ف) and one proclitic before it; a 'word' form
+    matches a whole word, an Arabic one with those and the article before it. Fable's judgment, no research: a false hit costs one
+    hand-over."""
+    t = normalise(text)
+    hits = []
+    for row in forms:
+        form = normalise(row["form"])
+        lead = ("[وف]?" + _PROCLITIC + (_ARTICLE if row["match"] == "word" else "")) if _arabic(row["form"]) else ""
+        tail = r"(?!\w)" if row["match"] == "word" else ""
+        if re.search(r"(?<!\w)" + lead + re.escape(form) + tail, t):
+            hits.append(row["form"])
+    return hits
+
+
 def unit_head(unit: str) -> str:
     return unit.split(",")[0].strip()
 

@@ -29,6 +29,14 @@ class Adviser(Agent):
                 "When a rule is missing, propose a `flag_gap` action with the register id in `args.gap`, in every "
                 "language, also when you abstain. A gap id written only in `notes` is not recorded."]
 
+    def extra_lines_v6(self) -> list[str]:
+        """Prompt v6 (final order 5, part F): the register as in v3 to v5; the abstention is a flag_gap call."""
+        gaps = data.load_gaps()["gaps"]
+        return ["Gap register:", *[f"{n}. {g['id']}: {g['line']}" for n, g in enumerate(gaps, 1)],
+                "When the step asks for a rule, figure or deadline that no clause given states, call flag_gap with the "
+                "register id in gap, and begin your text with INSUFFICIENT_EVIDENCE. Otherwise call cite with the "
+                "clause that allows or blocks the act, and its answer in message."]
+
     def classify_channel(self, request_id: str, channel: str) -> AgentOutput:
         if channel not in CHANNELS:
             raise ValueError(f"unknown channel {channel!r}: one of {', '.join(CHANNELS)}")

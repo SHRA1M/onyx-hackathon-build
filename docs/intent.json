@@ -704,6 +704,41 @@
        "document_id": "licence-2-2026",
        "clause": "9.3",
        "chunk": "9.3"
+      },
+      {
+       "document_id": "licence-2-2026",
+       "clause": "9.1",
+       "chunk": "9.1"
+      },
+      {
+       "document_id": "qos-v3-en",
+       "clause": "T1(2a)",
+       "chunk": "9.5"
+      },
+      {
+       "document_id": "tdra-cpr-v2-en",
+       "clause": "2.1.7",
+       "chunk": "2.1.7"
+      },
+      {
+       "document_id": "tdra-cpr-v2-en",
+       "clause": "26.13.2",
+       "chunk": "26.13.2"
+      },
+      {
+       "document_id": "tdra-cpr-v2-en",
+       "clause": "26.13.3",
+       "chunk": "26.13.3"
+      },
+      {
+       "document_id": "tdra-cpr-v2-en",
+       "clause": "26.7.1",
+       "chunk": "26.7.1"
+      },
+      {
+       "document_id": "tdra-cpr-v2-en",
+       "clause": "26.7.2",
+       "chunk": "26.7.2"
       }
      ],
      "quote": "The provisions of sub-article 4.3 shall not apply in circumstances where an existing Service",
@@ -1347,7 +1382,7 @@
  },
  "gate": {
   "file": "onyx/gate.py",
-  "sha256": "a78f583b7b87a6bbc365ae1da7d30d6ed3e6241337426e3d503920245406cbf2"
+  "sha256": "8bafb1e99be204fb47b8e03b60245b9b2d8aaffec6baf9db9543917278f84e11"
  },
  "key_hashes": {
   "S1.json": "9ab1ea839939b77a379ba3f7a5c56b03448cee58aa797da1bc526950617d88b4",

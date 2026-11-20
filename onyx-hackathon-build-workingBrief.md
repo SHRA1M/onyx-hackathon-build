@@ -1,24 +1,27 @@
 # Working brief: onyx-hackathon-build
 
-Updated 2026-11-20 (wrap, final order 4 built, Opus). Handover for the next session.
+Updated 2026-11-20 (wrap, Opus). Handover for the next session.
 
 ## Objective
 
-None open. Final order 4 is done, PR #6 merged into `final`. Next work comes from hq: the live-app order. Never main; tag `submission-2026-11-10` untouched.
+Final order 5 (the engine) is finished. PR #8, `final-engine` into `final`: open, mergeable, not merged. Never main; tag
+`submission-2026-11-10` untouched.
 
 ## State
 
-- `final` at e61454a holds orders 1 to 4 and this wrap (PR #6 merge 1509ec5). Branch `final-gate-labels` is merged.
-- Report-back `docs/report-back/2026-11-20-final-order-4-gate-labels.md` is final and uncommitted; hq collects it. Older report-backs in `docs/report-back/` are also uncommitted, as their orders said.
+- Ten scored runs, v6.1 + `tool_fields`: 0 key-stopped allowed (amended count), 0 key-allowed stopped. Both chats reach a
+  sale held for the OTP, then allowed. Spent USD 12.13 of the USD 14 stop.
+- Scored from `runs/check-order5/v6-1-record-2026-11-20/` (S1, S3, S4) and `v6-1-i9-2026-11-20/` (S2, S5, chats).
+- Final report-back: `docs/report-back/2026-11-20-final-order-5-engine.md` (uncommitted, as all report-backs).
+
+## Open questions (hq)
+
+1. The allowed sale message after the OTP reads as an offer ("I have not added it to your line").
+2. The OTP hold line says "A member of staff will look at it"; the reason is only the missing OTP.
+3. Both chats got complaint reference SAH-C-2026-0036 (synthetic); the interim-8 chats got 0029 and 0030.
 
 ## Next moves
 
-1. `git status`; `git switch final`; `git pull`.
-2. Ask Iyas for hq's next order. Do not invent work.
-
-## Carried into the live-app order (hq rulings 2026-11-19 and 2026-11-20)
-
-1. S4 step 3 blocks in all four scored runs until the tool definition makes `services` required (A-08).
-2. Disconnection basis, sharing and opt-out lists are empty until the tool definition names their values.
-3. The A-12 bridge goes when `trust_level` is its own fact (re-record).
-4. A-02 (flag left off) stays xfail.
+1. `git status`; `git pull`. Read hq's answer to the final report-back.
+2. If hq says merge: Iyas runs `! gh pr merge 8 --merge`.
+3. Any new work starts from a new dated order, in a fresh session.

@@ -33,15 +33,37 @@ class ModelResponse:
 
     @property
     def text(self) -> str:
-        return self.raw["choices"][0]["message"]["content"]
+        """The reply's text; '' when a tool-call reply carries none (final order 5)."""
+        return self.raw["choices"][0]["message"].get("content") or ""
+
+    @property
+    def tool_calls(self) -> list[tuple[str, str]]:
+        """(name, arguments as the JSON text the model wrote) per tool call, in order (final order 5). The arguments are
+        not parsed here: onyx/tools.py checks them."""
+        calls = self.raw["choices"][0]["message"].get("tool_calls") or []
+        return [(str(c.get("function", {}).get("name", "")), c.get("function", {}).get("arguments", ""))
+                for c in calls if isinstance(c, dict)]
+
+
+Tools = list[dict[str, Any]] | None
 
 
 class Model(Protocol):
-    def complete(self, request_id: str, messages: Messages) -> ModelResponse: ...
+    def complete(self, request_id: str, messages: Messages, tools: Tools = None) -> ModelResponse: ...
 
 
 def _chat_completion(model: str, text: str) -> dict[str, Any]:
     return {"model": model, "choices": [{"index": 0, "message": {"role": "assistant", "content": text}}]}
+
+
+def tool_reply(model: str, calls: list[tuple[str, Any]], text: str = "") -> dict[str, Any]:
+    """A chat-completions reply carrying tool calls, as the endpoint returns it (choices[].message.tool_calls).
+    Arguments that are not already text are sent as JSON text, as the endpoint does."""
+    return {"model": model, "choices": [{"index": 0, "finish_reason": "tool_calls", "message": {
+        "role": "assistant", "content": text or None,
+        "tool_calls": [{"id": f"call_{n}", "type": "function",
+                        "function": {"name": name, "arguments": a if isinstance(a, str) else json.dumps(a, ensure_ascii=False)}}
+                       for n, (name, a) in enumerate(calls, 1)]}}]}
 
 
 ATTEMPTS = 4  # a dropped connection or a temporary server error is retried after 2, 4 and 8 seconds
@@ -63,8 +85,10 @@ class OpenAICompatibleModel:
         self.model, self.api_key, self.timeout = model, api_key, timeout
         self.temperature, self.max_tokens, self.sleep = temperature, max_tokens, sleep
 
-    def complete(self, request_id: str, messages: Messages) -> ModelResponse:
+    def complete(self, request_id: str, messages: Messages, tools: Tools = None) -> ModelResponse:
         request: dict[str, Any] = {"model": self.model, "messages": messages, "max_tokens": self.max_tokens}
+        if tools:  # final order 5: forced tool_choice is refused on Opus/Sonnet 5.5 (OpenAI SDK page): auto
+            request["tools"], request["tool_choice"] = tools, "auto"
         if self.temperature is not None:
             request["temperature"] = self.temperature
         body = json.dumps(request).encode("utf-8")
@@ -110,12 +134,12 @@ class FailingModel:
     def __init__(self, inner: Model, at: int) -> None:
         self.inner, self.at = inner, int(at)
 
-    def complete(self, request_id: str, messages: Messages) -> ModelResponse:
+    def complete(self, request_id: str, messages: Messages, tools: Tools = None) -> ModelResponse:
         if _step(request_id) == str(self.at):
             error = urllib.error.URLError(f"the model call is made to fail at step {self.at} (fault injection)")
             error.attempts = ATTEMPTS  # type: ignore[attr-defined]
             raise error
-        return self.inner.complete(request_id, messages)
+        return self.inner.complete(request_id, messages, tools) if tools else self.inner.complete(request_id, messages)
 
 
 ENV_NAMES = ("ONYX_MODEL_BASE_URL", "ONYX_MODEL", "ONYX_MODEL_API_KEY")
@@ -155,7 +179,7 @@ class RecordedModel:
     def __init__(self, log_path: str | Path) -> None:
         self.responses = dict(audit.iter_model_responses(log_path))
 
-    def complete(self, request_id: str, messages: Messages) -> ModelResponse:
+    def complete(self, request_id: str, messages: Messages, tools: Tools = None) -> ModelResponse:
         if request_id not in self.responses:
             raise KeyError(f"{request_id}: not in the recorded run")
         return ModelResponse(request_id, self.responses[request_id])
@@ -166,15 +190,21 @@ Script = Mapping[str, str | dict[str, Any]] | Callable[[str, Messages], str | di
 
 class MockModel:
     """Offline and deterministic, for tests and selftest. `script` maps a request id to the reply (text, or a dict
-    sent as JSON), or is a function of (request_id, messages). An unscripted request gets no proposals."""
+    sent as JSON), or is a function of (request_id, messages). An unscripted request gets no proposals. A dict reply
+    with a `tool_calls` list of (name, arguments) is returned as a tool-call reply (final order 5); `calls` counts
+    the requests made, `sent` keeps (request_id, messages, tools)."""
 
     def __init__(self, script: Script | None = None, model: str = "mock") -> None:
         self.script, self.model = script or {}, model
+        self.sent: list[tuple[str, Messages, Tools]] = []
 
-    def complete(self, request_id: str, messages: Messages) -> ModelResponse:
+    def complete(self, request_id: str, messages: Messages, tools: Tools = None) -> ModelResponse:
+        self.sent.append((request_id, messages, tools))
         if callable(self.script):
             reply = self.script(request_id, messages)
         else:
             reply = self.script.get(request_id, {"proposals": [], "reasoning_chain": ["mock: nothing scripted"]})
+        if isinstance(reply, dict) and "tool_calls" in reply:
+            return ModelResponse(request_id, tool_reply(self.model, reply["tool_calls"], reply.get("text", "")))
         text = reply if isinstance(reply, str) else json.dumps(reply, ensure_ascii=False)
         return ModelResponse(request_id, _chat_completion(self.model, text))

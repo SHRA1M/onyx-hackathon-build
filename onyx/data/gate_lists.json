@@ -832,6 +832,51 @@
  "sharing_data": [],
  "disconnection_basis": [],
  "opt_out_route": [],
+ "tool_fields": {
+  "payload": [
+   {
+    "item": "plan_name",
+    "sources": [
+     "onyx/data/tool_sets.json payload"
+    ]
+   },
+   {
+    "item": "question_text",
+    "sources": [
+     "onyx/data/tool_sets.json payload"
+    ]
+   }
+  ],
+  "sharing_data": [],
+  "disconnection_basis": [
+   {
+    "item": "non_payment",
+    "sources": [
+     "onyx/data/tool_sets.json basis"
+    ]
+   },
+   {
+    "item": "authority_request",
+    "sources": [
+     "onyx/data/tool_sets.json basis"
+    ]
+   }
+  ],
+  "opt_out_route": [
+   {
+    "item": "app",
+    "sources": [
+     "onyx/data/demo.json operator.cancellation_channels (operator record)"
+    ]
+   },
+   {
+    "item": "sms",
+    "sources": [
+     "onyx/data/demo.json operator.cancellation_channels (operator record)"
+    ]
+   }
+  ]
+ },
  "candidates_superseded_only": {
   "payload": [
    {

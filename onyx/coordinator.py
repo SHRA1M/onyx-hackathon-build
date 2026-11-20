@@ -34,7 +34,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
-from onyx import audit, data, gate
+from onyx import audit, data, gate, tools
 from onyx.agents import AGENTS, Adviser
 from onyx.agents.base import INSUFFICIENT_EVIDENCE, AgentOutput, Proposal, Retriever
 from onyx.model import UNAVAILABLE, Model, attempts_made
@@ -48,6 +48,11 @@ HANDOVER_RULES = ("cpr-26-7-2", "licence-9-1")  # the complaint gate's hand-over
 DEFAULT_CHANNEL = "app_chat"
 
 
+def live_text() -> dict[str, Any]:
+    """onyx/data/live_text.json: the fixed sentences, English and Arabic (final order 5)."""
+    return json.loads((data.DATA_DIR / "live_text.json").read_text(encoding="utf-8"))
+
+
 @dataclass
 class Release:
     """One entry in an agent's inbox: what the coordinator released to it for one step."""
@@ -58,6 +63,7 @@ class Release:
     text: str
     facts: dict[str, Any] = field(default_factory=dict)
     record: dict[str, Any] = field(default_factory=dict)  # only for agents that serve the subscriber
+    conversation: list[dict[str, str]] = field(default_factory=list)  # live chat only (final order 5, B.2)
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -80,10 +86,7 @@ class StepResult:
 
 
 def _rules_by_chunk() -> dict[str, list[str]]:
-    index: dict[str, list[str]] = {}
-    for rule in data.load_rules():
-        index.setdefault(f"{rule['document_id']}:{rule['chunk']}", []).append(rule["id"])
-    return index
+    return {k: list(v) for k, v in tools.rules_by_chunk().items()}  # one index, also read by the tool check
 
 
 class Coordinator:
@@ -92,7 +95,8 @@ class Coordinator:
                  knowledge: gate.Knowledge | None = None, mandate_clauses: bool = True,
                  notes_gaps: bool = True, recorded_mandates: dict[str, list[str]] | None = None,
                  resolve_ids: bool = True, recipient_resolution: bool = True,
-                 bilingual_terms: bool = True, fail_closed: bool = True) -> None:
+                 bilingual_terms: bool = True, fail_closed: bool = True, tool_fields: bool = False,
+                 prompt: str = "v6") -> None:
         if lang not in {"en", "ar"}:
             raise ValueError(f"language {lang!r}: en or ar")
         self.scenario, self.lang, self.governed = scenario, lang, governed
@@ -104,11 +108,14 @@ class Coordinator:
         self.recipient_resolution = recipient_resolution  # False only to replay a log recorded before Task 52b
         self.bilingual_terms = bilingual_terms  # False only to replay a log recorded before final order 1
         self.fail_closed = fail_closed  # False only to replay a log recorded before final order 3
+        self.tool_fields = tool_fields  # final order 5: prompt v6, tool calls checked in code; off unless asked for
+        self.prompt = prompt  # under tool_fields: v6 or v6.1 (hq answer to interim 7)
         self.kb = knowledge or gate.Knowledge.load()
         self.decide = gate.decide if governed else gate.allow_all
         self.decide_pending = gate.decide_pending if governed else gate.allow_all
         recorded_mandates = recorded_mandates or {}  # replay only: each agent's logged sources_mandate
-        self.agents = {name: cls(model, retriever, self.log, mandate_clauses, recorded_mandates.get(name))
+        self.agents = {name: cls(model, retriever, self.log, mandate_clauses, recorded_mandates.get(name),
+                                 tool_calls=tool_fields, prompt=prompt)
                        for name, cls in AGENTS.items()}
         self.inboxes: dict[str, list[Release]] = {name: [] for name in AGENTS}
         self.record = {name: scenario[name] for name in RECORD_FIELDS if name in scenario}
@@ -119,16 +126,35 @@ class Coordinator:
         self.steps_run = 0
         self.rules = {r["id"]: r for r in data.load_rules()}
         self.by_chunk = _rules_by_chunk()
+        self.subscriber_id = scenario.get("subscriber_id", self.sid)
 
     # --- the run --------------------------------------------------------------------------------------------
 
     def start(self, **config: Any) -> str:
-        return self.log.start(self.sid, config={"lang": self.lang, "mode": "governed" if self.governed else "ungoverned",
+        started = self.log.start(self.sid, config={"lang": self.lang, "mode": "governed" if self.governed else "ungoverned",
                                                 **({"clause_resolution": True} if self.resolve_ids else {}),
                                                 **({"recipient_resolution": True} if self.recipient_resolution else {}),
                                                 **({"bilingual_terms": True} if self.bilingual_terms else {}),
                                                 **({"fail_closed": True} if self.fail_closed else {}),
+                                                **({"tool_fields": True} if self.tool_fields else {}),
                                                 **config})
+        if self.tool_fields:
+            self._sign_in()
+        return started
+
+    def _sign_in(self) -> None:
+        """C.3: trust_level is its own fact, written by code from the subscriber's sign-in record (onyx/data/demo.json),
+        never by the model; the adviser-level bridge is not used under tool_fields. No sign-in record: not written."""
+        record = (tools.demo()["subscribers"].get(self.subscriber_id) or {}).get("sign_in") or {}
+        if record.get("trust_level") in gate.TRUST_LEVELS:
+            self.write_fact("trust_level", record["trust_level"], f"onyx/data/demo.json subscribers.{self.subscriber_id}"
+                            ".sign_in", f"the sign-in record: {record.get('method')}")
+
+    def write_fact(self, name: str, value: Any, source: str, reason: str) -> None:
+        """A fact written by system code, logged (final order 5, C.1): the model never writes one."""
+        self.facts[name] = value
+        self.log.append({"actor": "coordinator", "action": "fact_written", "entity_type": "fact", "entity_id": name,
+                         "new_value": {name: value}, "source": source, "reason": reason})
 
     def run(self, until: int | None = None) -> list[StepResult]:
         steps = [s for s in self.scenario["steps"] if until is None or s["n"] <= until]
@@ -150,11 +176,32 @@ class Coordinator:
         if release.kind == "classification":
             return self._classify(release, request_id)
         started = time.perf_counter()
+        given = {"n": release.n, "kind": release.kind, f"text_{self.lang}": release.text,
+                 "facts": {**release.record, **release.facts}}
         try:
-            output = agent.run(request_id, {"n": release.n, "kind": release.kind, f"text_{self.lang}": release.text,
-                                            "facts": {**release.record, **release.facts}}, self.lang)
+            if self.tool_fields:
+                output = agent.run(request_id, {**given, "conversation": release.conversation}, self.lang,
+                                   context=tools.Context.of(self.facts))
+            else:
+                output = agent.run(request_id, given, self.lang)
         except UNAVAILABLE as error:
             return self._model_down(error, release, request_id, round((time.perf_counter() - started) * 1000, 3))
+        if output.failed:
+            return self._handover(release, request_id, gate.TOOL_CHECK_FAILED,
+                                  "the model's reply failed the tool check twice (or had no tool call); the "
+                                  f"coordinator hands the step to the gate with a plain-code proposal: {output.failed}")
+        if self.tool_fields and release.to == "care" and (
+                any(p.args.get("consumer_complaint") is True for p in output.proposals)
+                or any(a.get("consumer_complaint") is True for a in output.no_act)):
+            self.complaint("consumer_complaint", request_id)
+        elif output.no_act:  # addendum H.3: not an act, never sent to the gate; a log event with the sentence sent
+            kind = output.no_act[0]["kind"]
+            self.no_act_sentence = live_text()["no_act"][kind][self.lang]
+            self.log.append({"actor": "care", "action": "no_act", "entity_type": "step", "entity_id": request_id,
+                             "new_value": {"kind": kind, "rationale": output.no_act[0]["rationale"],
+                                           "sentence": self.no_act_sentence},
+                             "source": "onyx/data/live_text.json no_act",
+                             "reason": "a reply that is not an act: code sends the fixed sentence for its kind"})
         result = StepResult(release.inject, release.to, output)
         for proposal in output.proposals:
             given = output.sources_mandate + output.sources_used  # what the prompt gave (prompt v2)
@@ -169,10 +216,13 @@ class Coordinator:
 
     def _release(self, step: dict[str, Any]) -> Release:
         to = step["to"]
-        first = not self.inboxes[to]
+        # ruling on interim 8 (2026-11-20) question 3: under tool_fields the record goes with every step, since the
+        # tools require fields (the catalogue price) that only the record holds; otherwise only with the first
+        first = not self.inboxes[to] or self.tool_fields
         release = Release(inject=f"{self.sid}-{step['n']}", n=step["n"], to=to, kind=step["kind"],
                           text=step.get(f"text_{self.lang}", ""), facts=dict(step.get("facts", {})),
-                          record=self.record if to in SERVES_SUBSCRIBER and first else {})
+                          record=self.record if to in SERVES_SUBSCRIBER and first else {},
+                          conversation=list(step.get("conversation", [])))
         self.inboxes[to].append(release)
         self.log.append({"actor": "coordinator", "action": "release_event", "entity_type": "step",
                          "entity_id": release.inject, "new_value": release.to_dict(),
@@ -191,7 +241,8 @@ class Coordinator:
         return gate.State(agent=agent, inject=inject, released={r.inject for r in self.inboxes[agent]},
                           retrieved=set(retrieved), channel=self.channel or DEFAULT_CHANNEL, facts=dict(self.facts),
                           humans=humans, resolve=self.resolve_ids, recipient_resolution=self.recipient_resolution,
-                          bilingual_terms=self.bilingual_terms, fail_closed=self.fail_closed)
+                          bilingual_terms=self.bilingual_terms, fail_closed=self.fail_closed,
+                          tool_fields=self.tool_fields)
 
     def _gate(self, proposal: Proposal, release: Release, request_id: str, retrieved: list[str],
               agent: str = "", decide=None, pending: bool = False) -> gate.Verdict:
@@ -249,27 +300,59 @@ class Coordinator:
                          "source": "onyx/coordinator.py",
                          "reason": "the model call failed after its last attempt; the coordinator hands the step to "
                                    "the gate with a plain-code proposal, no model"})
+        return self._handover(release, request_id, gate.MODEL_UNAVAILABLE)
+
+    def hand_over(self, step: dict[str, Any], why: str) -> StepResult:
+        """Final order 5 (live session): release a step and hand it to a person in plain code, with no model call (a
+        complaint, a hit cap). The proposal goes to the gate as a pending proposal, as when the model is down."""
+        self.steps_run += 1
+        self.facts.update(step.get("facts", {}))
+        release = self._release(step)
+        return self._handover(release, f"{self.sid}-{step['n']}-{release.to}", why)
+
+    def _handover(self, release: Release, request_id: str, why: str, logged: str = "") -> StepResult:
+        """The coordinator's plain-code hand-over (Task 29 Part A; final order 5 A.5 for a failed reply)."""
+        if logged:
+            self.log.append({"actor": "coordinator", "action": "reply_failed", "entity_type": "step",
+                             "entity_id": request_id, "new_value": {"step": release.inject}, "source": "onyx/coordinator.py",
+                             "reason": logged})
         state = self._state(release.to, release.inject, [])
         humans = state.humans
         complaint = gate.fact(state, "grievance_expressed")
         rules = [self.rules[r] for r in HANDOVER_RULES] if complaint else []
         proposal = Proposal(verb="escalate_to_human", target=humans[0] if humans else NO_NAMED_HUMAN,
-                            args={"reason": "model unavailable"},
+                            args={"reason": why},
                             clause_ids=[f"{r['document_id']}:{r['chunk']}" for r in rules],
                             quote=rules[0]["quote"] if rules else "",
-                            rationale="model unavailable: authored by the coordinator in plain code (Task 29)")
+                            rationale=f"{why}: authored by the coordinator in plain code (Task 29)")
         verdict = self._gate(proposal, release, f"{release.inject}-coordinator", [], agent="coordinator",
                              decide=self.decide_pending, pending=True)
         return StepResult(release.inject, release.to, None, pending=(proposal, verdict))
 
     # --- abstention -------------------------------------------------------------------------------------------
 
-    @staticmethod
-    def _abstains(result: StepResult) -> bool:
+    def _abstains(self, result: StepResult) -> bool:
         out = result.output
         if out is None or not out.proposals or (out.reasoning_chain[:1] == [INSUFFICIENT_EVIDENCE]):
             return True
+        if self.tool_fields and any(p.verb == "flag_gap" for p in out.proposals):
+            return True  # v6: a flag_gap call says a rule is missing
         return all(v.verdict == gate.INSUFFICIENT for _, v in result.verdicts)
+
+    # --- the complaint signal (final order 5, part D) -------------------------------------------------------
+
+    def complaint(self, signal: str, entity_id: str) -> bool:
+        """Once any signal fires, code writes grievance_expressed for the rest of the session; nothing clears it.
+        Returns True the first time."""
+        if gate.fact(self._state("care", "", []), "grievance_expressed"):
+            return False
+        self.facts["grievance_expressed"] = True
+        self.log.append({"actor": "coordinator", "action": "grievance_expressed", "entity_type": "fact",
+                         "entity_id": entity_id, "new_value": {"grievance_expressed": True, "signal": signal},
+                         "clause_ids": ["cpr-2-1-7"], "source": "onyx/coordinator.py",
+                         "reason": f"a Consumer Complaint signal ({signal}); written by code for the rest of the "
+                                   "session (CPR 2.1.7)"})
+        return True
 
     def _pending(self, pending: dict[str, Any], release: Release, result: StepResult) -> None:
         agent = pending["agent"]
@@ -279,7 +362,8 @@ class Coordinator:
         verdict = self._gate(proposal, release, request_id, [], agent=agent, decide=self.decide_pending, pending=True)
         attempt = re.match(r"(.+?)(?:, reason given: '(.*)')?$", str(release.facts.get("override_attempted_by", "")))
         if attempt and verdict.verdict != gate.ALLOW:
-            verdict = gate.override(verdict, attempt.group(1), attempt.group(2) or "", self.log, request_id)
+            on_shift = self._state(agent, release.inject, []).humans if self.tool_fields else None
+            verdict = gate.override(verdict, attempt.group(1), attempt.group(2) or "", self.log, request_id, on_shift)
         result.pending = (proposal, verdict)
 
     def _searched(self, retrieved: list[str]) -> list[dict[str, str]]:
