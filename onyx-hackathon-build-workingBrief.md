@@ -1,20 +1,22 @@
 # Working brief: onyx-hackathon-build
 
-Updated 2026-11-20 (wrap, final order 4 built, Opus). Handover for the next session.
+Updated 2026-11-20 (wrap, final order 6 built, Opus). Handover for the next session.
 
 ## Objective
 
-None open. Final order 4 is done, PR #6 merged into `final`. Next work comes from hq: the live-app order. Never main; tag `submission-2026-11-10` untouched.
+None open. Final order 6 (retrieval) is built in worktree `D:\Projects\engineering\onyx-hackathon-retrieval`, branch `final-retrieval`, PR #7 open into `final`. Never main; tag `submission-2026-11-10` untouched.
 
 ## State
 
-- `final` at e61454a holds orders 1 to 4 and this wrap (PR #6 merge 1509ec5). Branch `final-gate-labels` is merged.
-- Report-back `docs/report-back/2026-11-20-final-order-4-gate-labels.md` is final and uncommitted; hq collects it. Older report-backs in `docs/report-back/` are also uncommitted, as their orders said.
+- `final-retrieval` at the wrap commit after ecad9b4, pushed. PR #7: https://github.com/SHRA1M/onyx-hackathon-build/pull/7
+- Report-back `docs/report-back/2026-11-20-final-order-6-retrieval.md` is final and uncommitted, with four questions for hq. Interim report-backs and the context table sit beside it, also uncommitted.
+- Indexes `kb/index-bilingual/ctx1|ctx2|ctx3-bge-m3` exist on this PC only (git-ignored).
 
 ## Next moves
 
-1. `git status`; `git switch final`; `git pull`.
-2. Ask Iyas for hq's next order. Do not invent work.
+1. `git status`; `git pull`.
+2. Iyas takes the order 6 report-back to hq. Merge PR #7 only on hq's word.
+3. Ask Iyas for hq's next order. Do not invent work.
 
 ## Carried into the live-app order (hq rulings 2026-11-19 and 2026-11-20)
 
