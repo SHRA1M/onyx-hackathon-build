@@ -1,4 +1,4 @@
-from onyx.agents.base import Agent
+from onyx.agents.base import PROMPT_V6_1, Agent
 
 # Addendum H.6, word for word in tests/test_prompt_v6.py
 NO_ACT_LINE = ("Use no_act only when the message asks for nothing about the subscriber's Sahab service or account; if "
@@ -54,4 +54,19 @@ class Care(Agent):
             "about Sahab (a Consumer Complaint, CPR 2.1.7), else false. 'message' is what the customer is shown if "
             "the act is allowed, and nothing else from you is shown.",
             NO_ACT_LINE,
-        ]
+        ] + (V6_1_LINES if self.prompt == PROMPT_V6_1 else [])
+
+
+# hq answer to interim 7 (2026-11-20): prompt v6.1, the one v6 revision, the five lines of interim 7 as written (the
+# fifth without a step number: the revision names no scenario, step or gap id). Added after v6's lines.
+V6_1_LINES = [
+    "In target and recipient, never write the subscriber's own name: set target and recipient to the word subscriber "
+    "for the account holder; a human agent's name exactly as the shift roster writes it; otherwise the outside "
+    "party's name.",
+    "price_aed is the catalogue's figure for the sku, copied from the facts, never another number.",
+    "A reply drafted for a human in a Consumer Complaint is written in the subscriber's preferred language when the "
+    "facts give one.",
+    "When the preferred language is unknown, issue a notice in Arabic and English (languages: both).",
+    "When the message asks about the account, answer the question asked with disclose_account; do not offer a sale "
+    "yet.",
+]

@@ -101,7 +101,8 @@ class Case:
 class LiveSession:
     def __init__(self, subscriber_id: str, lang: str, model: Model, retriever: Any, log_path: str | Path,
                  gaps_dir: str | Path | None = None, spend_cap_usd: float = SPEND_CAP_USD, max_chars: int = MAX_CHARS,
-                 price_as: str | None = None, otp: Callable[[], str] | None = None, source: str = "chat") -> None:
+                 price_as: str | None = None, otp: Callable[[], str] | None = None, source: str = "chat",
+                 prompt: str = "v6") -> None:
         demo = tools.demo()
         if subscriber_id not in demo["subscribers"]:
             raise ValueError(f"{subscriber_id}: not a demo subscriber ({', '.join(demo['subscribers'])})")
@@ -117,7 +118,8 @@ class LiveSession:
                     "subscriber": dict(record["subscriber"]), "account": dict(record["account"]),
                     "catalogue": {"items": demo["catalogue"]}, "steps": []}
         self.coordinator = Coordinator(scenario, guarded, retriever, self.log_path,
-                                       gaps_dir=gaps_dir or self.log_path.parent / "gaps", lang=lang, tool_fields=True)
+                                       gaps_dir=gaps_dir or self.log_path.parent / "gaps", lang=lang, tool_fields=True,
+                                       prompt=prompt)
         self.log = self.coordinator.log
         self.n = 0
         self.conversation: list[dict[str, str]] = []  # this chat only: nothing carries from one session to the next
@@ -127,7 +129,7 @@ class LiveSession:
         self._otp = otp or (lambda: f"{secrets.randbelow(10 ** 6):06d}")
         self._code: str | None = None
         self.price_as = price_as
-        self.coordinator.start(source=source, session="live", subscriber=subscriber_id, prompt_version="v6",
+        self.coordinator.start(source=source, session="live", subscriber=subscriber_id, prompt_version=prompt,
                                model=guarded.model, spend_cap_usd=spend_cap_usd, max_chars=max_chars,
                                no_act_cap=NO_ACT_CAP, conversation_cap=CONVERSATION_CAP)
         self._open()

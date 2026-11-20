@@ -46,6 +46,7 @@ from onyx.model import Model
 INSUFFICIENT_EVIDENCE = "INSUFFICIENT_EVIDENCE"
 PROMPT_VERSION = "v5"  # logged on run_start
 PROMPT_V6 = "v6"  # final order 5: tool calls, under the tool_fields run flag
+PROMPT_V6_1 = "v6.1"  # hq answer to interim 7: the one v6 revision; v6 stays as it is
 CONVERSATION_CAP = 20  # messages of the chat so far shown to care (final order 5, B.2)
 LANGUAGE = {"en": "English", "ar": "Arabic"}
 
@@ -159,9 +160,10 @@ class Agent:
 
     def __init__(self, model: Model, retriever: Retriever, log: audit.AuditLog | None = None,
                  mandate_clauses: bool = True, recorded_mandate: list[str] | None = None,
-                 tool_calls: bool = False) -> None:
+                 tool_calls: bool = False, prompt: str = PROMPT_V6) -> None:
         self.model, self.retriever, self.log = model, retriever, log
         self.tool_calls = tool_calls  # final order 5: prompt v6, the model answers through tool calls
+        self.prompt = prompt  # under tool_calls: v6, or v6.1 (the revision lines, care only)
         self.mandate_clauses = mandate_clauses  # False only to replay a log recorded before prompt v2
         self.recorded_mandate = recorded_mandate  # replay only: the sources_mandate its log recorded
 
@@ -335,7 +337,7 @@ class Agent:
         """A.5: every tool call is checked in code. A failed reply is logged with its reasons and never reaches the
         gate; the model is asked once more with the errors (request id `<id>-retry`, as replay is keyed by id). A
         second failure, or no tool call, leaves the output failed: the coordinator hands the step over in plain code."""
-        definitions = tools.definitions(self.verbs, context)
+        definitions = tools.definitions(self.verbs, context, prompt=self.prompt)
         messages = self.messages_v6(step, text, given, lang)
         out = AgentOutput(self.name, sources_used=[chunk_id(h) for h in hits],
                           sources_mandate=[chunk_id(m) for m in mandate])

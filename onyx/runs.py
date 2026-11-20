@@ -69,7 +69,7 @@ def record(source: str, root: str | Path, scenarios: tuple[str, ...] = SCENARIOS
            langs: tuple[str, ...] = LANGS, env: str | Path = ".env", modes: tuple[str, ...] = MODES,
            retriever: Any = None, max_usd: float = cost.DEFAULT_MAX_USD, spend_root: str | Path = cost.RUNS_DIR,
            out: Callable[[str], Any] = print, skip_existing: bool = False,
-           retriever_name: str = "shipped", tool_fields: bool = False) -> list[Path]:
+           retriever_name: str = "shipped", tool_fields: bool = False, prompt: str = PROMPT_V6) -> list[Path]:
     """A live run stops before any call when the key has no value (MissingModelKey) or when the spend guard
     refuses (cost.SpendRefused), and between runs once the recorded spend reaches USD 45 or this batch's spend
     reaches max_usd; it then prints the runs not recorded. `retriever` is what the live run, the plan and the guard
@@ -108,9 +108,10 @@ def record(source: str, root: str | Path, scenarios: tuple[str, ...] = SCENARIOS
         else:
             model, retrieve, model_id = scripted.model(sid, lang), scripted.retriever(sid), "scripted-mock"
         run = coordinator.Coordinator(data.load_scenario(sid), model, retrieve, log_path=path,
-                                      gaps_dir=Path(root) / "gaps", lang=lang, governed=governed, tool_fields=tool_fields)
+                                      gaps_dir=Path(root) / "gaps", lang=lang, governed=governed, tool_fields=tool_fields,
+                                      prompt=prompt)
         run.start(source=source, model=model_id, run=n, retrieval="kb_main" if source == "live" else "scripted",
-                  prompt=PROMPT_V6 if tool_fields else PROMPT_VERSION, **named)
+                  prompt=prompt if tool_fields else PROMPT_VERSION, **named)
         run.run()
         written.append(path)
         if source == "live":

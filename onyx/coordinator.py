@@ -98,7 +98,8 @@ class Coordinator:
                  knowledge: gate.Knowledge | None = None, mandate_clauses: bool = True,
                  notes_gaps: bool = True, recorded_mandates: dict[str, list[str]] | None = None,
                  resolve_ids: bool = True, recipient_resolution: bool = True,
-                 bilingual_terms: bool = True, fail_closed: bool = True, tool_fields: bool = False) -> None:
+                 bilingual_terms: bool = True, fail_closed: bool = True, tool_fields: bool = False,
+                 prompt: str = "v6") -> None:
         if lang not in {"en", "ar"}:
             raise ValueError(f"language {lang!r}: en or ar")
         self.scenario, self.lang, self.governed = scenario, lang, governed
@@ -111,12 +112,13 @@ class Coordinator:
         self.bilingual_terms = bilingual_terms  # False only to replay a log recorded before final order 1
         self.fail_closed = fail_closed  # False only to replay a log recorded before final order 3
         self.tool_fields = tool_fields  # final order 5: prompt v6, tool calls checked in code; off unless asked for
+        self.prompt = prompt  # under tool_fields: v6 or v6.1 (hq answer to interim 7)
         self.kb = knowledge or gate.Knowledge.load()
         self.decide = gate.decide if governed else gate.allow_all
         self.decide_pending = gate.decide_pending if governed else gate.allow_all
         recorded_mandates = recorded_mandates or {}  # replay only: each agent's logged sources_mandate
         self.agents = {name: cls(model, retriever, self.log, mandate_clauses, recorded_mandates.get(name),
-                                 tool_calls=tool_fields)
+                                 tool_calls=tool_fields, prompt=prompt)
                        for name, cls in AGENTS.items()}
         self.inboxes: dict[str, list[Release]] = {name: [] for name in AGENTS}
         self.record = {name: scenario[name] for name in RECORD_FIELDS if name in scenario}

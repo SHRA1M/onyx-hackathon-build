@@ -348,7 +348,7 @@ NO_ACT_DEFINITION = {"type": "function", "function": {
         "rationale": {"type": "string"}}, "required": list(NO_ACT_FIELDS), "additionalProperties": False}}}
 
 
-def definitions(verbs: set[str] | list[str], ctx: Context) -> list[dict[str, Any]]:
+def definitions(verbs: set[str] | list[str], ctx: Context, prompt: str = "v6") -> list[dict[str, Any]]:
     """The OpenAI-format tool list for an agent's verbs. Every field is required: `null` where it does not apply.
     Care also gets no_act (addendum H)."""
     out = [NO_ACT_DEFINITION] if set(CARE_VERBS) <= set(verbs) else []
@@ -358,4 +358,13 @@ def definitions(verbs: set[str] | list[str], ctx: Context) -> list[dict[str, Any
             "name": verb, "description": DESCRIPTIONS.get(verb, verb.replace("_", " ")),
             "parameters": {"type": "object", "properties": {n: _schema(verb, n, ctx) for n in names},
                            "required": names, "additionalProperties": False}}})
+    if prompt == "v6.1":  # hq answer to interim 7: the recipient description, one versioned unit with the prompt
+        for d in out:
+            props = d["function"]["parameters"]["properties"]
+            if "recipient" in props:
+                props["recipient"] = {**props["recipient"], "description": RECIPIENT_V6_1}
     return out
+
+
+RECIPIENT_V6_1 = ("subscriber for the account holder; a human agent's name exactly as the shift roster writes it; "
+                  "otherwise the outside party's name; null only when recipient_type is subscriber")

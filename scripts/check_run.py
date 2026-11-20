@@ -36,8 +36,11 @@ ROOT = REPO / "runs" / "check-order5"
 KEPT = ROOT / "after-ruling-2026-11-20"
 # Ruling 2026-11-20 (interim 6): the run goes on from S2 English on the fixed gate; S1 English and Arabic are kept
 # from KEPT. The S2 English run in KEPT was recorded before the fix and stays there; a new one goes in RUNS.
-RUNS = ROOT / "after-ruling-i6-2026-11-20"
-KEEP_FROM = {("S1", "en"), ("S1", "ar")}
+I6_RUNS = ROOT / "after-ruling-i6-2026-11-20"  # S2 en to S5 ar on v6, recorded; S1 from KEPT
+# hq answer to interim 7: all ten again on prompt v6.1, then the two chats on v6.1, in a new folder.
+PROMPT = "v6.1"
+RUNS = ROOT / "v6-1-2026-11-20"
+KEEP_FROM: set[tuple[str, str]] = set()
 SCENARIOS = ("S1", "S2", "S3", "S4", "S5")
 LANGS = ("en", "ar")
 ORDER_CAP_USD, STOP_AT_USD = 10.0, 10.0
@@ -152,11 +155,11 @@ def estimate_lines(model_id: str, out: Log) -> float:
 
 
 def chat(lang: str, live_model, out: Log, spent_before: float, model_id: str) -> Path:
-    path = ROOT / f"chat-S1-{lang}.jsonl"
+    path = RUNS / f"chat-S1-{lang}.jsonl"
     if path.exists():
         raise FileExistsError(f"{path}: a recorded chat is never overwritten")
     session = live.LiveSession("S1", lang, live_model, coordinator._kb_retriever(), path, price_as=model_id,
-                               otp=lambda: OTP, source="check")
+                               otp=lambda: OTP, source="check", prompt=PROMPT)
     out(f"chat {lang}: opening > {session.opening}")
     first = data.load_scenario("S1")["steps"][1]["text_ar"]
     for line in CHATS[lang]:
@@ -213,7 +216,7 @@ def main() -> int:
     live_model.timeout = BATCH_TIMEOUT_S
 
     # 2. the ten runs
-    chats = [ROOT / f"chat-S1-{lang}.jsonl" for lang in LANGS]
+    chats = [RUNS / f"chat-S1-{lang}.jsonl" for lang in LANGS]
     rows = []
     for sid in SCENARIOS:
         for lang in LANGS:
@@ -226,7 +229,8 @@ def main() -> int:
                 out(f"{sid} {lang}: already recorded, kept ({path.relative_to(REPO)})")
             else:
                 runs.record("live", RUNS, (sid,), 1, (lang,), env=REPO / ".env", modes=("governed",),
-                            max_usd=ORDER_CAP_USD - spent, spend_root=ROOT, out=out, tool_fields=True)
+                            max_usd=ORDER_CAP_USD - spent, spend_root=ROOT, out=out, tool_fields=True,
+                            prompt=PROMPT)
             r = against_key(path, sid)
             rows.append(r)
             u = r["usage"]
