@@ -219,7 +219,9 @@ class Coordinator:
 
     def _release(self, step: dict[str, Any]) -> Release:
         to = step["to"]
-        first = not self.inboxes[to]
+        # ruling on interim 8 (2026-11-20) question 3: under tool_fields the record goes with every step, since the
+        # tools require fields (the catalogue price) that only the record holds; otherwise only with the first
+        first = not self.inboxes[to] or self.tool_fields
         release = Release(inject=f"{self.sid}-{step['n']}", n=step["n"], to=to, kind=step["kind"],
                           text=step.get(f"text_{self.lang}", ""), facts=dict(step.get("facts", {})),
                           record=self.record if to in SERVES_SUBSCRIBER and first else {},
