@@ -1,0 +1,1283 @@
+{
+ "documents": {
+  "cabinet-56-2024-en": {
+   "en": "Cabinet Resolution No. 56 of 2024 Concerning the Telemarketing Regulations"
+  },
+  "cabinet-57-2024-en": {
+   "en": "Cabinet Resolution No. 57 of 2024 on violations and administrative penalties of the Telemarketing Regulations"
+  },
+  "cabinet-66-2023-en": {
+   "en": "Cabinet Decision No. 66 of 2023"
+  },
+  "cabres-28-2023-en": {
+   "en": "Cabinet Resolution No. 28 of 2023"
+  },
+  "child-digital-safety-26-2025-en": {
+   "en": "Federal Decree-Law No. 26 of 2025 Regarding Child Digital Safety"
+  },
+  "consumer-law-15-2020-en": {
+   "en": "Federal Law No. 15 of 2020 on Consumer Protection"
+  },
+  "cybercrimes-34-2021-en": {
+   "en": "Federal Decree-Law No. 34 of 2021 on Countering Rumors and Cybercrimes"
+  },
+  "decision-16-2026-ar": {
+   "en": "TDRA Decision 16/2026 on the use of mobile telecommunications devices"
+  },
+  "doh-responsible-ai-standard-v1-2025": {
+   "en": "Responsible AI Standard"
+  },
+  "etransactions-46-2021-en": {
+   "en": "Federal Decree-Law No. 46 of 2021 on Electronic Transactions and Trust Services"
+  },
+  "itu-t-y3172": {
+   "en": "ITU-T Y.3172"
+  },
+  "itu-t-y3173": {
+   "en": "ITU-T Y.3173"
+  },
+  "law-14-2023-en": {
+   "en": "Federal Decree-Law No. 14 of 2023 Concerning the Modern Technology-Based Trade"
+  },
+  "licence-2-2026": {
+   "en": "Public Telecommunications Licence No. 2/2026"
+  },
+  "pdpl-45-2021-en": {
+   "en": "Federal Decree-Law No. 45 of 2021 Concerning the Protection of Personal Data"
+  },
+  "qos-v3-en": {
+   "en": "TDRA Quality of Service Policy"
+  },
+  "spam-calls-v4-en": {
+   "en": "TDRA Spam Calls Policy"
+  },
+  "tdra-cpr-v2-en": {
+   "ar": "لوائح أنظمة حماية المستهلك",
+   "en": "TDRA Consumer Protection Regulations"
+  },
+  "tdra-registration-policy-2011-en": {
+   "en": "TDRA Regulatory Policy: Registration Requirements for Mobile Consumers"
+  },
+  "telecom-law-3-2003-en": {
+   "en": "Federal Law by Decree No. 3 of 2003 Regulating the Telecommunications Sector"
+  },
+  "wam-2026-08-21-agentic-ai-guide": {
+   "ar": "اللجنة الوطنية للذكاء الاصطناعي المساعد تطلق دليلاً موحداً لتصميم خدمات حكومية مدعومة بالذكاء الاصطناعي المساعد",
+   "en": "National Committee for Agentic AI launches a unified guide for designing government services with agentic AI"
+  }
+ },
+ "headings": {
+  "cabinet-56-2024-en": {
+   "4": {
+    "ar": {
+     "file": "cabinet-56-2024-ar.pdf",
+     "page": 3,
+     "text": "التزامات الشركات بشأن المكالمات الهاتفية التسويقية"
+    },
+    "en": {
+     "file": "cabinet-56-2024-en.pdf",
+     "page": 3,
+     "text": "Companies Obligations Concerning the Marketing Phone Calls"
+    }
+   },
+   "5": {
+    "ar": {
+     "file": "cabinet-56-2024-ar.pdf",
+     "page": 4,
+     "text": "ضوابط المكالمات الهاتفية التسويقية"
+    },
+    "en": {
+     "file": "cabinet-56-2024-en.pdf",
+     "page": 4,
+     "text": "Controls of Marketing Phone Calls"
+    }
+   }
+  },
+  "cabinet-57-2024-en": {
+   "7": {
+    "ar": {
+     "file": "cabinet-57-2024-ar.pdf",
+     "page": 4,
+     "text": "نشر القرار والعمل به"
+    },
+    "en": {
+     "file": "cabinet-57-2024-en.pdf",
+     "page": 5,
+     "text": "Publication and Enforcement"
+    }
+   }
+  },
+  "cabinet-66-2023-en": {
+   "34": {
+    "en": {
+     "file": "cabinet-66-2023-en.pdf",
+     "page": 17,
+     "text": "Prohibition of Including a Harmful Term to the Consumer"
+    }
+   },
+   "43": {
+    "en": {
+     "file": "cabinet-66-2023-en.pdf",
+     "page": 23,
+     "text": "Publication and Entry into Force"
+    }
+   }
+  },
+  "cabres-28-2023-en": {
+   "15": {
+    "en": {
+     "file": "cabres-28-2023-en.pdf",
+     "page": 10,
+     "text": "Obligations of the Licensee"
+    }
+   },
+   "24": {
+    "en": {
+     "file": "cabres-28-2023-en.pdf",
+     "page": 18,
+     "text": "Issuance of the Qualified Electronic Signature/Seal Authentication Certificate"
+    }
+   }
+  },
+  "child-digital-safety-26-2025-en": {
+   "10": {
+    "ar": {
+     "file": "child-digital-safety-26-2025-ar.pdf",
+     "page": 8,
+     "text": "التزامات المنصات الرقمية"
+    },
+    "en": {
+     "file": "child-digital-safety-26-2025-en.pdf",
+     "page": 10,
+     "text": "Obligations of Digital Platforms"
+    }
+   },
+   "11": {
+    "ar": {
+     "file": "child-digital-safety-26-2025-ar.pdf",
+     "page": 10,
+     "text": "التزامات مزودي خدمات الإنترنت"
+    },
+    "en": {
+     "file": "child-digital-safety-26-2025-en.pdf",
+     "page": 12,
+     "text": "Obligations of Internet Service Providers"
+    }
+   },
+   "7": {
+    "ar": {
+     "file": "child-digital-safety-26-2025-ar.pdf",
+     "page": 7,
+     "text": "حماية الخصوصية والبيانات الشخصية"
+    },
+    "en": {
+     "file": "child-digital-safety-26-2025-en.pdf",
+     "page": 8,
+     "text": "Protection of Privacy and Personal Data"
+    }
+   },
+   "9": {
+    "ar": {
+     "file": "child-digital-safety-26-2025-ar.pdf",
+     "page": 8,
+     "text": "المراهنات والألعاب التجارية"
+    },
+    "en": {
+     "file": "child-digital-safety-26-2025-en.pdf",
+     "page": 10,
+     "text": "Betting and Commercial Games"
+    }
+   }
+  },
+  "consumer-law-15-2020-en": {
+   "25": {
+    "en": {
+     "file": "consumer-law-15-2020-en.pdf",
+     "page": 10,
+     "text": "E-commerce"
+    }
+   },
+   "26": {
+    "en": {
+     "file": "consumer-law-15-2020-en.pdf",
+     "page": 10,
+     "text": "Use of the Arabic language in statements, advertisements, and contracts"
+    }
+   },
+   "4": {
+    "en": {
+     "file": "consumer-law-15-2020-en.pdf",
+     "page": 4,
+     "text": "Consumer Rights"
+    }
+   },
+   "8": {
+    "en": {
+     "file": "consumer-law-15-2020-en.pdf",
+     "page": 6,
+     "text": "Price of Good and Service"
+    }
+   }
+  },
+  "cybercrimes-34-2021-en": {
+   "48": {
+    "ar": {
+     "file": "cybercrimes-34-2021-ar.pdf",
+     "page": 23,
+     "text": "الإعلان أو الترويج المضلل للمستهلك"
+    },
+    "en": {
+     "file": "cybercrimes-34-2021-en.pdf",
+     "page": 26,
+     "text": "Advertisements and Promotions Misleading the Consumers"
+    }
+   }
+  },
+  "doh-responsible-ai-standard-v1-2025": {
+   "3": {
+    "en": {
+     "file": "doh-responsible-ai-standard-v1-2025.pdf",
+     "page": 5,
+     "text": "Standard Requirements and Specifications"
+    }
+   }
+  },
+  "etransactions-46-2021-en": {
+   "10": {
+    "en": {
+     "file": "etransactions-46-2021-en.pdf",
+     "page": 16,
+     "text": "Creation and Validity of Contracts"
+    }
+   },
+   "11": {
+    "en": {
+     "file": "etransactions-46-2021-en.pdf",
+     "page": 16,
+     "text": "Automated Electronic Transactions"
+    }
+   },
+   "12": {
+    "en": {
+     "file": "etransactions-46-2021-en.pdf",
+     "page": 17,
+     "text": "Attribution"
+    }
+   },
+   "13": {
+    "en": {
+     "file": "etransactions-46-2021-en.pdf",
+     "page": 18,
+     "text": "Acknowledgment of Receipt"
+    }
+   },
+   "28": {
+    "en": {
+     "file": "etransactions-46-2021-en.pdf",
+     "page": 29,
+     "text": "Acceptance of Electronic Dealing and Trust Services"
+    }
+   },
+   "33": {
+    "en": {
+     "file": "etransactions-46-2021-en.pdf",
+     "page": 34,
+     "text": "Electronic Identification System Security Levels"
+    }
+   }
+  },
+  "itu-t-y3172": {
+   "7": {
+    "en": {
+     "file": "itu-t-y3172.pdf",
+     "page": 11,
+     "text": "High-level architectural requirements"
+    }
+   },
+   "8": {
+    "en": {
+     "file": "itu-t-y3172.pdf",
+     "page": 19,
+     "text": "Framework of the high-level architecture"
+    }
+   }
+  },
+  "itu-t-y3173": {
+   "3": {
+    "en": {
+     "file": "itu-t-y3173.pdf",
+     "page": 7,
+     "text": "Definitions"
+    }
+   },
+   "6": {
+    "en": {
+     "file": "itu-t-y3173.pdf",
+     "page": 9,
+     "text": "Introduction"
+    }
+   },
+   "7": {
+    "en": {
+     "file": "itu-t-y3173.pdf",
+     "page": 10,
+     "text": "Methods for evaluating network intelligence levels"
+    }
+   },
+   "8": {
+    "en": {
+     "file": "itu-t-y3173.pdf",
+     "page": 14,
+     "text": "Architectural view on network intelligence level evaluation"
+    }
+   },
+   "9": {
+    "en": {
+     "file": "itu-t-y3173.pdf",
+     "page": 17,
+     "text": "Security considerations"
+    }
+   }
+  },
+  "law-14-2023-en": {
+   "1": {
+    "en": {
+     "file": "law-14-2023-en.pdf",
+     "page": 1,
+     "text": "Definitions"
+    }
+   },
+   "13": {
+    "en": {
+     "file": "law-14-2023-en.pdf",
+     "page": 13,
+     "text": "Probative Value"
+    }
+   },
+   "5": {
+    "en": {
+     "file": "law-14-2023-en.pdf",
+     "page": 7,
+     "text": "Standards and Requirements Regarding Modern Technology-Based Trade"
+    }
+   },
+   "6": {
+    "en": {
+     "file": "law-14-2023-en.pdf",
+     "page": 8,
+     "text": "Protection of Consumer Rights Regarding Modern Technology-Based Trade"
+    }
+   }
+  },
+  "licence-2-2026": {
+   "16": {
+    "ar": {
+     "file": "licence-2-2026.pdf",
+     "page": 43,
+     "text": "أحكام أخرى"
+    },
+    "en": {
+     "file": "licence-2-2026.pdf",
+     "page": 43,
+     "text": "Other Provisions"
+    }
+   },
+   "3": {
+    "ar": {
+     "file": "licence-2-2026.pdf",
+     "page": 10,
+     "text": "شروط الرخصة"
+    },
+    "en": {
+     "file": "licence-2-2026.pdf",
+     "page": 10,
+     "text": "Conditions of License"
+    }
+   },
+   "9": {
+    "ar": {
+     "file": "licence-2-2026.pdf",
+     "page": 22,
+     "text": "العلاقة مع المشتركين"
+    },
+    "en": {
+     "file": "licence-2-2026.pdf",
+     "page": 22,
+     "text": "Relationship with Customers"
+    }
+   }
+  },
+  "pdpl-45-2021-en": {
+   "11": {
+    "ar": {
+     "file": "pdpl-45-2021-ar.pdf",
+     "page": 11,
+     "text": "أدوار مسؤول حماية البيانات"
+    },
+    "en": {
+     "file": "pdpl-45-2021-en.pdf",
+     "page": 15,
+     "text": "Roles of Data Protection Officer"
+    }
+   },
+   "12": {
+    "ar": {
+     "file": "pdpl-45-2021-ar.pdf",
+     "page": 12,
+     "text": "واجبات المتحكم والمعالج تجاه مسؤول حماية البيانات"
+    },
+    "en": {
+     "file": "pdpl-45-2021-en.pdf",
+     "page": 16,
+     "text": "Duties of the controller and the processor towards the Data Protection Officer"
+    }
+   },
+   "13": {
+    "ar": {
+     "file": "pdpl-45-2021-ar.pdf",
+     "page": 12,
+     "text": "حق الحصول على المعلومات"
+    },
+    "en": {
+     "file": "pdpl-45-2021-en.pdf",
+     "page": 17,
+     "text": "Right to Receive Information"
+    }
+   },
+   "17": {
+    "ar": {
+     "file": "pdpl-45-2021-ar.pdf",
+     "page": 15,
+     "text": "الحق في إيقاف المعالجة"
+    },
+    "en": {
+     "file": "pdpl-45-2021-en.pdf",
+     "page": 21,
+     "text": "Right to Stop Processing"
+    }
+   },
+   "18": {
+    "ar": {
+     "file": "pdpl-45-2021-ar.pdf",
+     "page": 15,
+     "text": "حق المعالجة والمعالجة المؤتمتة"
+    },
+    "en": {
+     "file": "pdpl-45-2021-en.pdf",
+     "page": 21,
+     "text": "Right to Processing and Automated Processing"
+    }
+   },
+   "21": {
+    "ar": {
+     "file": "pdpl-45-2021-ar.pdf",
+     "page": 16,
+     "text": "تقييم أثر حماية البيانات الشخصية"
+    },
+    "en": {
+     "file": "pdpl-45-2021-en.pdf",
+     "page": 23,
+     "text": "Assessment of the Impact of Personal Data Protection"
+    }
+   },
+   "22": {
+    "ar": {
+     "file": "pdpl-45-2021-ar.pdf",
+     "page": 17,
+     "text": "نقل ومشاركة البيانات الشخصية عبر الحدود لأغراض المعالجة في حال وجود مستوى حماية ملائم"
+    },
+    "en": {
+     "file": "pdpl-45-2021-en.pdf",
+     "page": 25,
+     "text": "Cross-Border Transfer and Sharing of Personal Data for Processing Purposes if a Proper Protection Level is Available"
+    }
+   },
+   "23": {
+    "ar": {
+     "file": "pdpl-45-2021-ar.pdf",
+     "page": 18,
+     "text": "نقل ومشاركة البيانات الشخصية عبر الحدود لأغراض المعالجة في حال عدم وجود مستوى حماية ملائم"
+    },
+    "en": {
+     "file": "pdpl-45-2021-en.pdf",
+     "page": 25,
+     "text": "Cross-Border Transfer and Sharing of Personal Data for Processing Purposes if a Proper Protection Level is not Available"
+    }
+   },
+   "24": {
+    "ar": {
+     "file": "pdpl-45-2021-ar.pdf",
+     "page": 18,
+     "text": "تقديم الشكوى"
+    },
+    "en": {
+     "file": "pdpl-45-2021-en.pdf",
+     "page": 26,
+     "text": "Complaints"
+    }
+   },
+   "25": {
+    "ar": {
+     "file": "pdpl-45-2021-ar.pdf",
+     "page": 19,
+     "text": "التظلم من قرارات المكتب"
+    },
+    "en": {
+     "file": "pdpl-45-2021-en.pdf",
+     "page": 27,
+     "text": "Grievance against the Bureau's Decisions"
+    }
+   },
+   "4": {
+    "ar": {
+     "file": "pdpl-45-2021-ar.pdf",
+     "page": 5,
+     "text": "حالات معالجة البيانات الشخصية بدون موافقة صاحبها"
+    },
+    "en": {
+     "file": "pdpl-45-2021-en.pdf",
+     "page": 7,
+     "text": "Cases of Processing Personal Data without the Consent of its Owner"
+    }
+   },
+   "6": {
+    "ar": {
+     "file": "pdpl-45-2021-ar.pdf",
+     "page": 7,
+     "text": "شروط الموافقة على معالجة البيانات"
+    },
+    "en": {
+     "file": "pdpl-45-2021-en.pdf",
+     "page": 9,
+     "text": "Terms of Consent to Data Processing"
+    }
+   },
+   "7": {
+    "ar": {
+     "file": "pdpl-45-2021-ar.pdf",
+     "page": 7,
+     "text": "الالتزامات العامة للمتحك م"
+    },
+    "en": {
+     "file": "pdpl-45-2021-en.pdf",
+     "page": 10,
+     "text": "The Controller's General Obligations"
+    }
+   },
+   "8": {
+    "ar": {
+     "file": "pdpl-45-2021-ar.pdf",
+     "page": 8,
+     "text": "الالتزامات العامة للمعالج"
+    },
+    "en": {
+     "file": "pdpl-45-2021-en.pdf",
+     "page": 11,
+     "text": "The Processor's General Obligations"
+    }
+   },
+   "9": {
+    "ar": {
+     "file": "pdpl-45-2021-ar.pdf",
+     "page": 9,
+     "text": "الإبلاغ عن انتهاك البيانات الشخصية"
+    },
+    "en": {
+     "file": "pdpl-45-2021-en.pdf",
+     "page": 13,
+     "text": "Reporting Personal Data Breach"
+    }
+   }
+  },
+  "qos-v3-en": {
+   "9": {
+    "en": {
+     "file": "qos-v3-en.pdf",
+     "page": 17,
+     "text": "Compliance and audit"
+    }
+   }
+  },
+  "spam-calls-v4-en": {
+   "10": {
+    "en": {
+     "file": "spam-calls-v4-en.pdf",
+     "page": 15,
+     "text": "Use of the DNCR by Persons engaged in Telemarketing"
+    }
+   },
+   "14": {
+    "en": {
+     "file": "spam-calls-v4-en.pdf",
+     "page": 20,
+     "text": "Monitoring and Protection Obligations"
+    }
+   },
+   "15": {
+    "en": {
+     "file": "spam-calls-v4-en.pdf",
+     "page": 21,
+     "text": "Provisions to be included in Qualifying Contracts and terms and conditions"
+    }
+   },
+   "3": {
+    "en": {
+     "file": "spam-calls-v4-en.pdf",
+     "page": 7,
+     "text": "Purpose and Scope"
+    }
+   },
+   "9": {
+    "en": {
+     "file": "spam-calls-v4-en.pdf",
+     "page": 13,
+     "text": "Promotion of the DNC Registry and Enrolment of Telephone Numbers"
+    }
+   }
+  },
+  "tdra-cpr-v2-en": {
+   "13": {
+    "ar": {
+     "file": "tdra-cpr-v2-ar.pdf",
+     "page": 36,
+     "text": "إلغاء الخدمات"
+    },
+    "en": {
+     "file": "tdra-cpr-v2-en.pdf",
+     "page": 47,
+     "text": "Deactivating Services"
+    }
+   },
+   "16": {
+    "ar": {
+     "file": "tdra-cpr-v2-ar.pdf",
+     "page": 38,
+     "text": "السقف الثابت على البيانات المتنقلة"
+    },
+    "en": {
+     "file": "tdra-cpr-v2-en.pdf",
+     "page": 49,
+     "text": "Hard-Caps on Mobile Data"
+    }
+   },
+   "17": {
+    "ar": {
+     "file": "tdra-cpr-v2-ar.pdf",
+     "page": 40,
+     "text": "الإشعارات المتعلقة بالزيادة في الأسعار وأسعار التجوال"
+    },
+    "en": {
+     "file": "tdra-cpr-v2-en.pdf",
+     "page": 51,
+     "text": "Notification of Price Increases and Notification of Roaming Prices"
+    }
+   },
+   "2": {
+    "ar": {
+     "file": "tdra-cpr-v2-ar.pdf",
+     "page": 4,
+     "text": "التعاريف والتفسير"
+    },
+    "en": {
+     "file": "tdra-cpr-v2-en.pdf",
+     "page": 4,
+     "text": "Definitions and interpretation"
+    }
+   },
+   "20": {
+    "ar": {
+     "file": "tdra-cpr-v2-ar.pdf",
+     "page": 42,
+     "text": "تفعيل وتبطيل/إلغاء تفعيل الخدمات الإضافية المزودة من الشركاء"
+    },
+    "en": {
+     "file": "tdra-cpr-v2-en.pdf",
+     "page": 54,
+     "text": "Activation and Deactivation of Partner Provided Additional Services"
+    }
+   },
+   "22": {
+    "ar": {
+     "file": "tdra-cpr-v2-ar.pdf",
+     "page": 45,
+     "text": "فصل الخدمة بسبب عدم دفع الفواتير"
+    },
+    "en": {
+     "file": "tdra-cpr-v2-en.pdf",
+     "page": 57,
+     "text": "Disconnection Due to Non-Payments of Invoices"
+    }
+   },
+   "24": {
+    "ar": {
+     "file": "tdra-cpr-v2-ar.pdf",
+     "page": 46,
+     "text": "خصوصية معلومات المشتركين"
+    },
+    "en": {
+     "file": "tdra-cpr-v2-en.pdf",
+     "page": 59,
+     "text": "Privacy of Subscriber Information"
+    }
+   },
+   "25": {
+    "ar": {
+     "file": "tdra-cpr-v2-ar.pdf",
+     "page": 47,
+     "text": "معلومات الدليل الإلكتروني واستعلامات الدليل"
+    },
+    "en": {
+     "file": "tdra-cpr-v2-en.pdf",
+     "page": 61,
+     "text": "On-line Directory Information and Directory Enquiries"
+    }
+   },
+   "26": {
+    "ar": {
+     "file": "tdra-cpr-v2-ar.pdf",
+     "page": 50,
+     "text": "شكاوى ونزاعات المستهلكين"
+    },
+    "en": {
+     "file": "tdra-cpr-v2-en.pdf",
+     "page": 64,
+     "text": "Consumer Complaints and Consumer Disputes"
+    }
+   },
+   "28": {
+    "ar": {
+     "file": "tdra-cpr-v2-ar.pdf",
+     "page": 52,
+     "text": "الإعلان/الإعلانات"
+    },
+    "en": {
+     "file": "tdra-cpr-v2-en.pdf",
+     "page": 67,
+     "text": "Advertising"
+    }
+   },
+   "3": {
+    "ar": {
+     "file": "tdra-cpr-v2-ar.pdf",
+     "page": 8,
+     "text": "أحكام عامة"
+    },
+    "en": {
+     "file": "tdra-cpr-v2-en.pdf",
+     "page": 10,
+     "text": "General Provisions"
+    }
+   },
+   "4": {
+    "ar": {
+     "file": "tdra-cpr-v2-ar.pdf",
+     "page": 11,
+     "text": "موافقة المشترك على تلقي الخدمات المقدمة من المرخص له و/أو الدفع مقابلها"
+    },
+    "en": {
+     "file": "tdra-cpr-v2-en.pdf",
+     "page": 13,
+     "text": "Subscriber’s Agreement to Receive and/or Pay for Licensee Provided Services"
+    }
+   },
+   "5": {
+    "ar": {
+     "file": "tdra-cpr-v2-ar.pdf",
+     "page": 15,
+     "text": "تقديم المعلومات إلى المستهلكين"
+    },
+    "en": {
+     "file": "tdra-cpr-v2-en.pdf",
+     "page": 20,
+     "text": "Provision of Information to Consumers"
+    }
+   },
+   "9": {
+    "ar": {
+     "file": "tdra-cpr-v2-ar.pdf",
+     "page": 27,
+     "text": "سقف الإنفاق المطبق على الخدمات الإضافية المقدمة من الشريك"
+    },
+    "en": {
+     "file": "tdra-cpr-v2-en.pdf",
+     "page": 35,
+     "text": "Spending Cap on Partner Provided Additional Services"
+    }
+   }
+  },
+  "tdra-registration-policy-2011-en": {
+   "6": {
+    "en": {
+     "file": "tdra-registration-policy-2011-en.pdf",
+     "page": 11,
+     "text": "Verification"
+    }
+   }
+  }
+ },
+ "parent_words": 40,
+ "parents": {
+  "cabinet-56-2024-en:5(6)": {
+   "clause": "5",
+   "en": "of this Resolution. 11. Identify the Company and the purpose of the call at the beginning of the marketing Phone Call. 12. Disclose the source of obtaining Consumer Phone numbers and data if requested by the Competent Authority. 13. Do"
+  },
+  "cabinet-56-2024-en:5(7)": {
+   "clause": "5",
+   "en": "of this Resolution. 11. Identify the Company and the purpose of the call at the beginning of the marketing Phone Call. 12. Disclose the source of obtaining Consumer Phone numbers and data if requested by the Competent Authority. 13. Do"
+  },
+  "cabinet-66-2023-en:34(1)": {
+   "clause": "34",
+   "en": "Prohibition of Including a Harmful Term to the Consumer Each condition that would exempt the provider from its responsibility or any of its obligations stipulated in the law and herein towards the consumer, whether these conditions are contained in contract"
+  },
+  "cabinet-66-2023-en:34(3)": {
+   "clause": "34",
+   "en": "Prohibition of Including a Harmful Term to the Consumer Each condition that would exempt the provider from its responsibility or any of its obligations stipulated in the law and herein towards the consumer, whether these conditions are contained in contract"
+  },
+  "cabinet-66-2023-en:34(5)": {
+   "clause": "34",
+   "en": "Prohibition of Including a Harmful Term to the Consumer Each condition that would exempt the provider from its responsibility or any of its obligations stipulated in the law and herein towards the consumer, whether these conditions are contained in contract"
+  },
+  "cabinet-66-2023-en:43(5)": {
+   "clause": "43",
+   "en": "Publication and Entry into Force This Resolution shall be published in the Official Gazette and shall come into force three months after the date of its publication. Mohammed Bin Rashid Al Maktoum Prime Minister Issued by Us: Date: Dhu al-Hijja"
+  },
+  "cabres-28-2023-en:15(9)": {
+   "clause": "15",
+   "en": "Obligations of the Licensee The Licensee shall satisfy the following requirements:"
+  },
+  "cabres-28-2023-en:24(3)": {
+   "clause": "24",
+   "en": "Issuance of the Qualified Electronic Signature/Seal Authentication Certificate"
+  },
+  "child-digital-safety-26-2025-en:10(1)": {
+   "clause": "10",
+   "en": "Obligations of Digital Platforms"
+  },
+  "child-digital-safety-26-2025-en:11(1)": {
+   "clause": "11",
+   "en": "Obligations of Internet Service Providers"
+  },
+  "child-digital-safety-26-2025-en:7(1)": {
+   "clause": "7",
+   "en": "Protection of Privacy and Personal Data"
+  },
+  "child-digital-safety-26-2025-en:9(2)": {
+   "clause": "9",
+   "en": "Betting and Commercial Games"
+  },
+  "consumer-law-15-2020-en:25(1)": {
+   "clause": "25",
+   "en": "E-commerce"
+  },
+  "consumer-law-15-2020-en:4(5)": {
+   "clause": "4",
+   "en": "Consumer Rights All obligations established under this Law are considered rights of the Consumer, including:"
+  },
+  "consumer-law-15-2020-en:8(4)": {
+   "clause": "8",
+   "en": "Price of Good and Service"
+  },
+  "cybercrimes-34-2021-en:48(1)": {
+   "clause": "48",
+   "en": "Advertisements and Promotions Misleading the Consumers Whoever uses an information network, any ITE, or a website to commit any of the following acts shall be punished with imprisonment and/ or a fine of not less than (AED 20,000) twenty thousand"
+  },
+  "etransactions-46-2021-en:10(1)": {
+   "clause": "10",
+   "en": "Creation and Validity of Contracts"
+  },
+  "etransactions-46-2021-en:11(2)": {
+   "clause": "11",
+   "en": "Automated Electronic Transactions"
+  },
+  "etransactions-46-2021-en:12(2)": {
+   "clause": "12",
+   "en": "Attribution"
+  },
+  "etransactions-46-2021-en:12(4)": {
+   "clause": "12",
+   "en": "Attribution"
+  },
+  "etransactions-46-2021-en:12(7)": {
+   "clause": "12",
+   "en": "Attribution"
+  },
+  "etransactions-46-2021-en:13(5)": {
+   "clause": "13",
+   "en": "Acknowledgment of Receipt"
+  },
+  "etransactions-46-2021-en:28(1)": {
+   "clause": "28",
+   "en": "Acceptance of Electronic Dealing and Trust Services"
+  },
+  "etransactions-46-2021-en:33(1)": {
+   "clause": "33",
+   "en": "Electronic Identification System Security Levels"
+  },
+  "etransactions-46-2021-en:33(4)": {
+   "clause": "33",
+   "en": "Electronic Identification System Security Levels"
+  },
+  "itu-t-y3172:7.1": {
+   "clause": "7",
+   "en": "High-level architectural requirements This clause provides high-level requirements for the design of the high-level architecture framework in clause 8. These high-level architectural requirements are classified as shown below. • Enablers for correlation of data across levels and heterogeneous technologies: This"
+  },
+  "itu-t-y3172:8.1": {
+   "clause": "8",
+   "en": "Framework of the high-level architecture The framework of the high-level architecture described in this clause supports the requirements defined in clause 7. This clause provides a description of the high-level architectural components and the high-level architecture itself, and provides guidelines"
+  },
+  "itu-t-y3173:3.2.1": {
+   "clause": "3.2",
+   "en": "Terms defined in this Recommendation This Recommendation defines the following term:"
+  },
+  "itu-t-y3173:6.1": {
+   "clause": "6",
+   "en": "Introduction"
+  },
+  "itu-t-y3173:7.2": {
+   "clause": "7",
+   "en": "Methods for evaluating network intelligence levels"
+  },
+  "itu-t-y3173:8.2": {
+   "clause": "8",
+   "en": "Architectural view on network intelligence level evaluation This clause provides an architectural view for evaluating network intelligence levels. This includes: – The mapping between the architectural requirements defined in [ITU -T Y.3172] and the evaluation method described in clause 7;"
+  },
+  "law-14-2023-en:13(2)": {
+   "clause": "13",
+   "en": "Probative Value"
+  },
+  "law-14-2023-en:5(7)": {
+   "clause": "5",
+   "en": "Standards and Requirements Regarding Modern Technology-Based Trade With regard to Modern Technology -Based Trade and those governed by its provisions, the following requirements and standards shall apply:"
+  },
+  "law-14-2023-en:6(7)": {
+   "clause": "6",
+   "en": "Protection of Consumer Rights Regarding Modern Technology-Based Trade The consumer shall enjoy the following rights:"
+  },
+  "licence-2-2026:16.3.2": {
+   "clause": "16.3",
+   "en": "Breach and Penalties"
+  },
+  "licence-2-2026:16.3.3": {
+   "clause": "16.3",
+   "en": "Breach and Penalties"
+  },
+  "licence-2-2026:3.4.1": {
+   "clause": "3.4",
+   "en": "Ownership and Control"
+  },
+  "licence-2-2026:9.2.4": {
+   "clause": "9.2",
+   "en": "Code of Practice for Customer Affairs"
+  },
+  "licence-2-2026:9.4.3": {
+   "clause": "9.4",
+   "en": "Customer Invoices"
+  },
+  "pdpl-45-2021-en:11(1)": {
+   "clause": "11",
+   "en": "Roles of Data Protection Officer"
+  },
+  "pdpl-45-2021-en:12(2)": {
+   "clause": "12",
+   "en": "Duties of the controller and the processor towards the Data Protection Officer"
+  },
+  "pdpl-45-2021-en:13(1)": {
+   "clause": "13",
+   "en": "Right to Receive Information"
+  },
+  "pdpl-45-2021-en:13(2)": {
+   "clause": "13",
+   "en": "Right to Receive Information"
+  },
+  "pdpl-45-2021-en:18(1)": {
+   "clause": "18",
+   "en": "Right to Processing and Automated Processing"
+  },
+  "pdpl-45-2021-en:18(2)": {
+   "clause": "18",
+   "en": "Right to Processing and Automated Processing"
+  },
+  "pdpl-45-2021-en:18(4)": {
+   "clause": "18",
+   "en": "Right to Processing and Automated Processing"
+  },
+  "pdpl-45-2021-en:21(2)": {
+   "clause": "21",
+   "en": "Assessment of the Impact of Personal Data Protection"
+  },
+  "pdpl-45-2021-en:22(1)": {
+   "clause": "22",
+   "en": "Cross-Border Transfer and Sharing of Personal Data for Processing Purposes if a Proper Protection Level is Available Personal Data may be transferred to outside of the State in the following cases approved by the Bureau:"
+  },
+  "pdpl-45-2021-en:23(1)": {
+   "clause": "23",
+   "en": "Cross-Border Transfer and Sharing of Personal Data for Processing Purposes if a Proper Protection Level is not Available"
+  },
+  "pdpl-45-2021-en:23(2)": {
+   "clause": "23",
+   "en": "Cross-Border Transfer and Sharing of Personal Data for Processing Purposes if a Proper Protection Level is not Available"
+  },
+  "pdpl-45-2021-en:24(1)": {
+   "clause": "24",
+   "en": "Complaints"
+  },
+  "pdpl-45-2021-en:24(2)": {
+   "clause": "24",
+   "en": "Complaints"
+  },
+  "pdpl-45-2021-en:4(9)": {
+   "clause": "4",
+   "en": "Cases of Processing Personal Data without the Consent of its Owner It is prohibited to process Personal Data without the consent of its owner. The following cases shall be excluded from such prohibition:"
+  },
+  "pdpl-45-2021-en:6(1)": {
+   "clause": "6",
+   "en": "Terms of Consent to Data Processing"
+  },
+  "pdpl-45-2021-en:7(5)": {
+   "clause": "7",
+   "en": "The Controller's General Obligations The Controller shall abide by the following:"
+  },
+  "pdpl-45-2021-en:8(1)": {
+   "clause": "8",
+   "en": "The Processor's General Obligations The Processor shall abide by the following:"
+  },
+  "pdpl-45-2021-en:8(10)": {
+   "clause": "8",
+   "en": "The Processor's General Obligations The Processor shall abide by the following:"
+  },
+  "pdpl-45-2021-en:8(11)": {
+   "clause": "8",
+   "en": "The Processor's General Obligations The Processor shall abide by the following:"
+  },
+  "pdpl-45-2021-en:9(1)": {
+   "clause": "9",
+   "en": "Reporting Personal Data Breach"
+  },
+  "pdpl-45-2021-en:9(2)": {
+   "clause": "9",
+   "en": "Reporting Personal Data Breach"
+  },
+  "tdra-cpr-v2-en:16.9.2": {
+   "ar": "لا يجوز للمرخص لهم تقديم بيانات إضافية إلى المشترك، خلال الفترة خارج الباقة، إلا إذا قام المشترك المعني بما يلي:",
+   "clause": "16.9",
+   "en": "Licensees may not supply additional data to a Subscriber, during the Out-of- bundle Period, unless the Subscriber in question:"
+  },
+  "tdra-cpr-v2-en:17.4.1": {
+   "ar": "مع مراعاة أحكام المادة الفرعية17.5 ، بالنسبة لمشتركي الهاتف المتحرك الذين تطبق عليهم تعرفات التجوال الموحدة، يجب على المرخص لهم، كلما أمكن ذلك عملياً، توفير إمكانية أو وسيلة يمكن من خلالها إعلام المشترك بالهاتف المتحرك عن:",
+   "clause": "17.4",
+   "en": "Subject to the provisions of sub-article 17.5, for mobile Subscribers on standard roaming tariffs, Licensees shall, where possible and practicable, provide a facility whereby the mobile Subscriber can be informed of:"
+  },
+  "tdra-cpr-v2-en:2.1.7": {
+   "ar": "تدل المصطلحات والكلمات والعبارات المستخدمة في هذه الأنظمة على نفس المعاني المحددة لها في المرسوم بقانون ما لم تنص هذه الأنظمة على خلاف ذلك صراحةً، أو إذا اقتضى السياق الذي يتم فيه استخدام هذه المصطلحات والكلمات والعبارات في هذه الأنظمة",
+   "clause": "2.1",
+   "en": "The terms, words, and phrases used in these Regulations shall have the same meaning as are ascribed to them in the Telecommunications Law unless these Regulations expressly provides for otherwise, or the context in which those terms, words and phrases"
+  },
+  "tdra-cpr-v2-en:20.11.1": {
+   "ar": "تطبق الشروط التالية في الحالات التي يتم فيها شراء خدمة إضافية عبر مكالمة هاتفية إلى/من مركز اتصال المرخص له:",
+   "clause": "20.11",
+   "en": "The following conditions shall apply in circumstances where an Additional Service is purchased via a telephone call to/from a Licensee’s call centre:"
+  },
+  "tdra-cpr-v2-en:22.1.1": {
+   "ar": "في حال عدم دفع المشترك، خلال المدد الزمنية المنصوص عليها في العقد، لكامل أو جزء من قيمة الفاتورة إلى المرخص له مقابل الخدمات المقدمة له، يجب أن تخضع الإجراءات التي يتخذها المرخص له للحصول على المبلغ أو لفصل الخدمة لما",
+   "clause": "22.1",
+   "en": "Where a Subscriber has not, within the time limits stipulated in the contract, paid the Licensee all or part of an invoice for services provided by a Licensee, any measures taken by that Licensee to effect payment or disconnection shall:"
+  },
+  "tdra-cpr-v2-en:22.1.2": {
+   "ar": "في حال عدم دفع المشترك، خلال المدد الزمنية المنصوص عليها في العقد، لكامل أو جزء من قيمة الفاتورة إلى المرخص له مقابل الخدمات المقدمة له، يجب أن تخضع الإجراءات التي يتخذها المرخص له للحصول على المبلغ أو لفصل الخدمة لما",
+   "clause": "22.1",
+   "en": "Where a Subscriber has not, within the time limits stipulated in the contract, paid the Licensee all or part of an invoice for services provided by a Licensee, any measures taken by that Licensee to effect payment or disconnection shall:"
+  },
+  "tdra-cpr-v2-en:25.14.1": {
+   "ar": ":يجب على المرخص له إلغاء أو إسقاط الرسوم الخاصة باستعلامات الدليل في الحالات التالية",
+   "clause": "25.14",
+   "en": "Licensees shall waive the charges for directory enquiries in circumstances where:"
+  },
+  "tdra-cpr-v2-en:26.13.1": {
+   "ar": "يجب على المرخص لهم:",
+   "clause": "26.13",
+   "en": "Licensees shall:"
+  },
+  "tdra-cpr-v2-en:26.13.2": {
+   "ar": "يجب على المرخص لهم:",
+   "clause": "26.13",
+   "en": "Licensees shall:"
+  },
+  "tdra-cpr-v2-en:26.13.3": {
+   "ar": "يجب على المرخص لهم:",
+   "clause": "26.13",
+   "en": "Licensees shall:"
+  },
+  "tdra-cpr-v2-en:26.14.1": {
+   "ar": ":الانتهاء من معالجة شكاوى المستهلكين",
+   "clause": "26.14",
+   "en": "Conclusion of Consumer Complaints:"
+  },
+  "tdra-cpr-v2-en:26.14.2": {
+   "ar": ":الانتهاء من معالجة شكاوى المستهلكين",
+   "clause": "26.14",
+   "en": "Conclusion of Consumer Complaints:"
+  },
+  "tdra-cpr-v2-en:26.16.1": {
+   "ar": "نزاعات المستهلكين",
+   "clause": "26.16",
+   "en": "Consumer Disputes"
+  },
+  "tdra-cpr-v2-en:26.4.5": {
+   "ar": "يجب أن تتضمنإجراءات المرخص له المشار إليها في الفقرة الفرعية 26.2 الأحكام اللازمة لتمكين المستهلكين من تقديم أي شكوى عن طريق:",
+   "clause": "26.4",
+   "en": "The Licensee’s procedures referred to in sub-article 26.2 shall make such provisions as are necessary for Consumers to submit complaints:"
+  },
+  "tdra-cpr-v2-en:26.7.1": {
+   "ar": "أحكام المادة الفرعية26.6:",
+   "clause": "26.7",
+   "en": "The provisions of sub-article 26.6:"
+  },
+  "tdra-cpr-v2-en:26.7.2": {
+   "ar": "أحكام المادة الفرعية26.6:",
+   "clause": "26.7",
+   "en": "The provisions of sub-article 26.6:"
+  },
+  "tdra-cpr-v2-en:3.2.2": {
+   "ar": "في الحالات التي تلزم فيها هذه الأنظمة المرخص لهم بتقديم معلومات خطية للمستهلكين، وما لم يتم الإعراب عن نية مخالفة لأحكام محددة، يراعى في المعلومات الخطية ما يلي:",
+   "clause": "3.2",
+   "en": "Where these Regulations obligate Licensees to provide written information to Consumers, unless a contrary intention is expressed for specific provisions, such written information:"
+  },
+  "tdra-cpr-v2-en:4.17.1": {
+   "ar": ":تطبق الشروط التالية في الحالات التي يتم فيها شراء خدمة عبر مكالمة هاتفية إلى/من مركز اتصال المرخص له",
+   "clause": "4.17",
+   "en": "The following conditions shall apply in circumstances where a Service is purchased via a telephone call to/from a Licensee’s call centre:"
+  },
+  "tdra-cpr-v2-en:4.17.3": {
+   "ar": ":تطبق الشروط التالية في الحالات التي يتم فيها شراء خدمة عبر مكالمة هاتفية إلى/من مركز اتصال المرخص له",
+   "clause": "4.17",
+   "en": "The following conditions shall apply in circumstances where a Service is purchased via a telephone call to/from a Licensee’s call centre:"
+  },
+  "tdra-cpr-v2-en:4.20.1": {
+   "ar": ":تطبق الشروط التالية في الحالات التي يتم فيها شراء خدمة باستخدام جهاز التحكم عن بعد الخاص بالتلفاز",
+   "clause": "4.20",
+   "en": "The following conditions shall apply in circumstances where the purchase of a Service is made via a TV remote control unit:"
+  },
+  "tdra-cpr-v2-en:4.22.1": {
+   "ar": "تطبق الشروط التالية في الحالات التي يتم فيها شراء خدمة3 :عبر تطبيق المرخص له",
+   "clause": "4.22",
+   "en": "The following conditions shall apply in circumstances where the purchase of a Licensee provided Service3 is made via a Licensee App:"
+  },
+  "tdra-cpr-v2-en:4.22.2": {
+   "ar": "تطبق الشروط التالية في الحالات التي يتم فيها شراء خدمة3 :عبر تطبيق المرخص له",
+   "clause": "4.22",
+   "en": "The following conditions shall apply in circumstances where the purchase of a Licensee provided Service3 is made via a Licensee App:"
+  },
+  "tdra-cpr-v2-en:4.22.3": {
+   "ar": "تطبق الشروط التالية في الحالات التي يتم فيها شراء خدمة3 :عبر تطبيق المرخص له",
+   "clause": "4.22",
+   "en": "The following conditions shall apply in circumstances where the purchase of a Licensee provided Service3 is made via a Licensee App:"
+  },
+  "tdra-cpr-v2-en:4.22.4": {
+   "ar": "تطبق الشروط التالية في الحالات التي يتم فيها شراء خدمة3 :عبر تطبيق المرخص له",
+   "clause": "4.22",
+   "en": "The following conditions shall apply in circumstances where the purchase of a Licensee provided Service3 is made via a Licensee App:"
+  },
+  "tdra-cpr-v2-en:4.23.2": {
+   "ar": "يتم تطبيق الشروط التالية في الحالات التي يتم فيها شراء خدمة من الخدمات عبر الإنترنت، أو عن طريق جهاز منصة الألعاب أو أي جهاز آخر يمكن استخدامه لذات الغرض وغير مشمول تحديداً في أي جزء آخر من هذه الأنظمة:",
+   "clause": "4.23",
+   "en": "The following conditions shall apply in circumstances where the purchase of a Service is made online, or via a device such as a gaming terminal, or any other such device that could be so used and is not specifically covered"
+  },
+  "tdra-cpr-v2-en:4.23.3": {
+   "ar": "يتم تطبيق الشروط التالية في الحالات التي يتم فيها شراء خدمة من الخدمات عبر الإنترنت، أو عن طريق جهاز منصة الألعاب أو أي جهاز آخر يمكن استخدامه لذات الغرض وغير مشمول تحديداً في أي جزء آخر من هذه الأنظمة:",
+   "clause": "4.23",
+   "en": "The following conditions shall apply in circumstances where the purchase of a Service is made online, or via a device such as a gaming terminal, or any other such device that could be so used and is not specifically covered"
+  },
+  "tdra-cpr-v2-en:4.25.3": {
+   "ar": "يتم تطبيق الشروط التالية على الاشتراكات في خدمات نغمات المتصل (يشار إليها فيما بعد بخدماتRBT.)",
+   "clause": "4.25",
+   "en": "The following conditions shall apply to subscriptions to ring back tone services (hereinafter “RBT Services”)."
+  },
+  "tdra-cpr-v2-en:4.4.1": {
+   "ar": "لا تنطبق أحكام المادة الفرعية4.3 على الحالات التي يتم فيها تمديد أو تجديد خدمة حالية، أي الخدمة التي طلبها المشترك خصيصاً، وتم تمديدها أو تجدديها حسب الشروط:",
+   "clause": "4.4",
+   "en": "The provisions of sub-article 4.3 shall not apply in circumstances where an existing Service, that is to say a service that a Subscriber has expressly ordered, is extended or renewed on terms which are:"
+  },
+  "tdra-cpr-v2-en:4.4.2": {
+   "ar": "لا تنطبق أحكام المادة الفرعية4.3 على الحالات التي يتم فيها تمديد أو تجديد خدمة حالية، أي الخدمة التي طلبها المشترك خصيصاً، وتم تمديدها أو تجدديها حسب الشروط:",
+   "clause": "4.4",
+   "en": "The provisions of sub-article 4.3 shall not apply in circumstances where an existing Service, that is to say a service that a Subscriber has expressly ordered, is extended or renewed on terms which are:"
+  },
+  "tdra-cpr-v2-en:4.4.3": {
+   "ar": "لا تنطبق أحكام المادة الفرعية4.3 على الحالات التي يتم فيها تمديد أو تجديد خدمة حالية، أي الخدمة التي طلبها المشترك خصيصاً، وتم تمديدها أو تجدديها حسب الشروط:",
+   "clause": "4.4",
+   "en": "The provisions of sub-article 4.3 shall not apply in circumstances where an existing Service, that is to say a service that a Subscriber has expressly ordered, is extended or renewed on terms which are:"
+  },
+  "tdra-cpr-v2-en:4.7.1": {
+   "ar": ":في سياق هذه الأنظمة وبالرجوع إلى موافقة المشترك على تلقي الخدمة و/أو الدفع مقابلها، يتم تطبيق الأحكام التالية",
+   "clause": "4.7",
+   "en": "In the context of these Regulations and with reference to a Subscriber’s consent to receive and/or pay for a Service, the following provisions shall apply:"
+  },
+  "tdra-cpr-v2-en:4.7.2": {
+   "ar": ":في سياق هذه الأنظمة وبالرجوع إلى موافقة المشترك على تلقي الخدمة و/أو الدفع مقابلها، يتم تطبيق الأحكام التالية",
+   "clause": "4.7",
+   "en": "In the context of these Regulations and with reference to a Subscriber’s consent to receive and/or pay for a Service, the following provisions shall apply:"
+  },
+  "tdra-cpr-v2-en:4.7.3": {
+   "ar": ":في سياق هذه الأنظمة وبالرجوع إلى موافقة المشترك على تلقي الخدمة و/أو الدفع مقابلها، يتم تطبيق الأحكام التالية",
+   "clause": "4.7",
+   "en": "In the context of these Regulations and with reference to a Subscriber’s consent to receive and/or pay for a Service, the following provisions shall apply:"
+  },
+  "tdra-cpr-v2-en:5.4.1": {
+   "ar": "في الحالات التي تلزم فيها هذه الأنظمة المرخص لهم أو شركائهم بتقديم رسائل تأكيد ما بعد الاشتراك للمشتركين، وما لم يتم الإعراب عن نية مخالفة لأحكام محددة، يجب أن تمتثل هذه الرسائل لما يلي:",
+   "clause": "5.4",
+   "en": "Where these Regulations obligate Licensees or their Partners to provide Post Subscription Confirmation Messages (PSCM) to Subscribers, unless a contrary intention is expressed for specific provisions, such PSCM shall comply with the following:"
+  },
+  "tdra-cpr-v2-en:9.4.2": {
+   "ar": ":يجب على المرخص لهم",
+   "clause": "9.4",
+   "en": "Licensees shall:"
+  },
+  "tdra-registration-policy-2011-en:6.1.1": {
+   "clause": "6.1",
+   "en": "The Licensees (and only through authorised persons from Licensees) must verify the Registration Information submitted by the Mobile Consumer during the Registration Process by:"
+  },
+  "tdra-registration-policy-2011-en:6.1.2": {
+   "clause": "6.1",
+   "en": "The Licensees (and only through authorised persons from Licensees) must verify the Registration Information submitted by the Mobile Consumer during the Registration Process by:"
+  },
+  "telecom-law-3-2003-en:72(2)": {
+   "clause": "72",
+   "en": "A penalty of imprisonment for a period not exceeding (1) year and a fine not less than AED (50,000) Fifty Thousand Dirhams and not exceeding AED (1,000,000) One Million Dirhams or either of these two penalties shall be imposed on:"
+  }
+ },
+ "sources_sha256": {
+  "cabinet-56-2024-ar.pdf": "bb409f9b238e0643c960bdd05b4be85dff6476d146aa8eb4f4690046a1b52a94",
+  "cabinet-56-2024-en.pdf": "5c2fa1dd4c0e7b905be50804ea598920b4f64fc3cc5e0bbeb02711ca197508fa",
+  "cabinet-57-2024-ar.pdf": "ebbc8b8b2d380e808ea85a87e04386a8426c63b3e2185c162223c14dbc1d8595",
+  "cabinet-57-2024-en.pdf": "100f229a9d684ccc0def5fbfe77c2d002c23825e331d4a84784abf0a3e5611e0",
+  "cabinet-66-2023-ar.pdf": "e934c7bc5be9f6ffb1382935d5bfc7b9f1ee0e2907ea327b845eaf95ede3748a",
+  "cabinet-66-2023-en.pdf": "09e6db5c1c49bfbb40e6dd6e19404122c81e20716f4f99d83d6b2b46d6123271",
+  "cabres-28-2023-en.pdf": "89ab2b52d9d53400ea2f028bcd7b0dce2203ebe8e2607e739424eef671a9b57a",
+  "child-digital-safety-26-2025-ar.pdf": "41c105007026215009b618d6df96d480c6ddc5ccdd62d2f62ec63efc511fa999",
+  "child-digital-safety-26-2025-en.pdf": "20cdda8a8f0a45c91171538d9920b7724230d1794845ed7aa33c3eb2b6ca97b9",
+  "consumer-law-15-2020-ar.pdf": "9dd4bf0dc16437096e4386b44c157dabed874a0228c300f549f54beee3d6dd95",
+  "consumer-law-15-2020-en.pdf": "f9cc62563d9e4815913803865994756613555a81407ae17d19b83b15dcd43595",
+  "cybercrimes-34-2021-ar.pdf": "1d367a49755023b91952900aaf9d68e307e2de4063c351a30e4246b8f3b6f04b",
+  "cybercrimes-34-2021-en.pdf": "f438fdf264b93c9d108ff4d40633aa55e798e63f47a951943a372ea73ee938e1",
+  "decision-16-2026-ar.pdf": "0278aec14e474f424be844089019b40e0d1d66296dd6a018f8f9a339c5dce856",
+  "doh-responsible-ai-standard-v1-2025.pdf": "5e03adb731620ed5013e7fbefa0502603338c762e9995da547e69e7f5243d97d",
+  "etransactions-46-2021-ar.pdf": "68e195f55716c8500e74b6aeb31f6775710e4f576617bf5efee713bbb9a80348",
+  "etransactions-46-2021-en.pdf": "4d6cb059c2bf58630455806192e8389b064e8b6caae61aa7d9fa37efe191c377",
+  "itu-t-y3172.pdf": "e42f9a3be3f951d3e19b9007f876f0b389c81b4693f0d8576e18185a1acfe67b",
+  "itu-t-y3173.pdf": "63f65c25f573779979e6580f16bc72aea86006c1a9d34f222a958d63df1f94dd",
+  "law-14-2023-ar.pdf": "4769f8f1af60d53787405712baa011b03834c431e727f1e888cf7734c4a0a52d",
+  "law-14-2023-en.pdf": "a52f4dcc23156819553d55ab0dc8cce85d7f1a1bfe084274497e92db63efc5c6",
+  "licence-2-2026.pdf": "17335c1b99349217e0030f149ef3b86896ee60b898b951aeff1bf2645d487282",
+  "pdpl-45-2021-ar.pdf": "74a19403c31259f6b8c62e7a6e4fa6c5afaebd875071a83af269fed908a09dcd",
+  "pdpl-45-2021-en.pdf": "d5d5f9e93bd6c0dc2afe79776f3101bcd599e4400a67309bc0b378b2812bcf3a",
+  "qos-v3-en.pdf": "e1198281aa4f7bd6ef0cd58d509dfa69df5e7d1104bfbf080faf66959de32e3f",
+  "spam-calls-v4-ar.pdf": "ee6cf6b93914634b673885dea827ea3d7cc33a1110bb0b592fbd31128cc3f7c2",
+  "spam-calls-v4-en.pdf": "fb335a7569dede42018d4b5a51bcd1d43e08f0d41c9a73f1fea28e20ab08c6a6",
+  "tdra-cpr-v2-ar.pdf": "2cc338bdd9a013b7a32db5bf53743e073ffe021818a8dabf1ab8283617725c09",
+  "tdra-cpr-v2-en.pdf": "7e8dad214b44d11b2cb4268ef883f51af24b90128240d44ecb9d52b3e6f7a4bc",
+  "tdra-registration-policy-2011-en.pdf": "5108ee3e9f20362b4c1a5491784656bb61168386a4fc53823ea386c62c9acc55",
+  "telecom-law-3-2003-ar.pdf": "8d512b942e1fa83698bc038d3a08bc9e851953c82d7ef271c686f0a4bb1b85fc",
+  "telecom-law-3-2003-en.pdf": "ad162193811d06fc224cc9997abd7bafc3ebcc20a53df1e45708b34172aa1bab",
+  "wam-2026-08-21-agentic-ai-guide.txt": "c88bdeb0ffa81c9a76815ccd77dd0ae4e701e429c20749605938fb5e0a571ba0"
+ }
+}

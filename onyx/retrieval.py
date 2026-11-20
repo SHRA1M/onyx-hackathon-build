@@ -30,7 +30,7 @@ from importlib import metadata
 from pathlib import Path
 from typing import Any, Callable
 
-from onyx import data, kb
+from onyx import context, data, kb
 from onyx.agents import AGENTS
 from onyx.agents.base import ChromaRetriever, HybridRetriever, Retriever, chunk_id
 from onyx.runs import LANGS, SCENARIOS, RetrieverRefused
@@ -55,6 +55,16 @@ BM25 = "bm25"
 # In the order results.md prints them, after the shipped and bilingual sections.
 ADDED = (BM25, *DENSE, *(f"hybrid-{name}" for name in DENSE))
 TARGET = {"en": 0.40, "ar": 0.30}  # Fable, 2026-11-05, set before any measurement
+# Final order 6: bge-m3 over the clause with context in front (onyx/context.py), each its own index folder and
+# record section; their fusions with bm25; the reranker rows on the picked index. A tuning set from now on.
+CONTEXT_VARIANTS = tuple(context.VARIANTS)
+CONTEXT_MODEL = DENSE["bge-m3"]
+RERANKER = "BAAI/bge-reranker-v2-m3"
+RERANK_DEPTH = 30
+RERANK_MAX_TOKENS = 512  # the model card's max_length
+KEEP_SECONDS = 3.0  # Fable, final order 6 part C
+PICK_CANDIDATES = ("bge-m3", *CONTEXT_VARIANTS)
+HELDOUT = kb.REPO / "eval" / "retrieval-heldout.json"
 BM25_K1, BM25_B = 1.5, 0.75
 _ALEF_TAA_YAA_TATWEEL = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ة": "ه", "ى": "ي", "ـ": None})
 _DIACRITICS = re.compile("[ً-ٰٟ]")
@@ -135,6 +145,21 @@ def inputs_hash() -> str:
     return hashlib.sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
 
 
+def context_corpus(variant: str, table: dict[str, Any] | None = None) -> dict[str, dict[str, Any]]:
+    """Chunk id to the string a context variant embeds (and a reranker reads), and its document. `bge-m3` is the
+    clause alone, as `_corpus()` has it."""
+    if variant not in context.VARIANTS:
+        return _corpus()
+    table = table or context.load()
+    return {chunk_id(c): {"text": context.embedded(c, variant, table), "document_id": c["document_id"]}
+            for c in kb.iter_chunks()}
+
+
+def context_hash(variant: str) -> str:
+    texts = {cid: c["text"] for cid, c in context_corpus(variant).items()}
+    return hashlib.sha256(json.dumps(texts, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
+
+
 def measure(retriever: Retriever) -> dict[str, dict[str, list[str]]]:
     lists: dict[str, dict[str, list[str]]] = {}
     for q in queries():
@@ -183,19 +208,21 @@ def _collection(path: Path) -> Any | None:
         return None
 
 
-def _require_current(collection: Any, name: str, fix: str) -> None:
+def _require_current(collection: Any, name: str, fix: str, corpus: dict[str, dict[str, Any]] | None = None) -> None:
     """An index of other chunks would print a figure about the wrong corpus."""
     held = collection.get(include=["documents"])
-    if dict(zip(held["ids"], held["documents"])) != {cid: c["text"] for cid, c in _corpus().items()}:
+    if dict(zip(held["ids"], held["documents"])) != {cid: c["text"] for cid, c in (corpus or _corpus()).items()}:
         raise StaleMeasurement(f"{name}: the index does not hold the chunks in kb/chunks; run `{fix}`")
 
 
 def write_index(path: str | Path, name: str, revision: str, seconds: float, encode_passages: Encoder,
-                encode_queries: Encoder, command: str = "") -> None:
-    """Embed every chunk and every query into a separate index. Nothing here touches data/chromadb."""
+                encode_queries: Encoder, command: str = "",
+                corpus: dict[str, dict[str, Any]] | None = None) -> None:
+    """Embed every chunk and every query into a separate index. Nothing here touches data/chromadb. `corpus` is the
+    embedded string per chunk (final order 6: a context variant); `_corpus()` when not given."""
     import chromadb
 
-    path, corpus = Path(path), _corpus()
+    path, corpus = Path(path), corpus or _corpus()
     texts = sorted({q["text"] for q in queries()})
     passages, vectors = encode_passages([c["text"] for c in corpus.values()]), encode_queries(texts)
     if path.exists():
@@ -222,6 +249,7 @@ def refresh(record_path: str | Path = RECORD, chroma_dir: str | Path = kb.CHROMA
     record = load_record(record_path) or {}
     shipped, bilingual = _collection(Path(chroma_dir)), _collection(Path(bilingual_dir))
     dense = {name: _collection(Path(bilingual_dir) / name) for name in DENSE}
+    contexts = {name: _collection(Path(bilingual_dir) / name) for name in CONTEXT_VARIANTS}
     if shipped is None:
         lines.append(SHIPPED_NOT_BUILT)
     else:
@@ -234,7 +262,7 @@ def refresh(record_path: str | Path = RECORD, chroma_dir: str | Path = kb.CHROMA
         meta = json.loads((Path(bilingual_dir) / META).read_text(encoding="utf-8"))
         record["bilingual"] = {**{k: meta[k] for k in ("embedder", "revision", "build_seconds", "command")},
                                "lists": measure(StoredQueryRetriever(bilingual, meta["query_vectors"]))}
-    if shipped is not None or bilingual is not None or any(c is not None for c in dense.values()):
+    if shipped is not None or bilingual is not None or any(c is not None for c in (*dense.values(), *contexts.values())):
         bm25 = BM25Retriever()
         record[BM25] = {"lists": measure(bm25)}
         for name, collection in dense.items():
@@ -243,6 +271,16 @@ def refresh(record_path: str | Path = RECORD, chroma_dir: str | Path = kb.CHROMA
                 meta = json.loads((Path(bilingual_dir) / name / META).read_text(encoding="utf-8"))
                 stored = StoredQueryRetriever(collection, meta["query_vectors"])
                 built = {k: meta[k] for k in ("embedder", "revision", "build_seconds", "command")}
+                record[name] = {**built, "lists": measure(stored)}
+                record[f"hybrid-{name}"] = {**built, "lists": measure(HybridRetriever(bm25, stored))}
+        for name, collection in contexts.items():  # final order 6
+            if collection is not None:
+                corpus = context_corpus(name)
+                _require_current(collection, name, f"retrieval-index --model {CONTEXT_MODEL} --context {name}", corpus)
+                meta = json.loads((Path(bilingual_dir) / name / META).read_text(encoding="utf-8"))
+                stored = StoredQueryRetriever(collection, meta["query_vectors"])
+                built = {**{k: meta[k] for k in ("embedder", "revision", "build_seconds", "command")},
+                         "context_sha256": context_hash(name)}
                 record[name] = {**built, "lists": measure(stored)}
                 record[f"hybrid-{name}"] = {**built, "lists": measure(HybridRetriever(bm25, stored))}
         record.update(inputs_sha256=inputs_hash(), k=K)
