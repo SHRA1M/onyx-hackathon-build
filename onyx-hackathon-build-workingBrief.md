@@ -4,24 +4,22 @@ Updated 2026-11-20 (wrap, Opus). Handover for the next session.
 
 ## Objective
 
-Final order 5 (the engine) is finished. PR #8, `final-engine` into `final`: open, mergeable, not merged. Never main; tag
-`submission-2026-11-10` untouched.
+Final order 9 (`D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-9-adviser-2026-11-20.md`): parts A to C built and
+committed on `final-adviser` (3dcba31, pushed). Part D, the paid check run, is next and needs Iyas's go.
 
 ## State
 
-- Ten scored runs, v6.1 + `tool_fields`: 0 key-stopped allowed (amended count), 0 key-allowed stopped. Both chats reach a
-  sale held for the OTP, then allowed. Spent USD 12.13 of the USD 14 stop.
-- Scored from `runs/check-order5/v6-1-record-2026-11-20/` (S1, S3, S4) and `v6-1-i9-2026-11-20/` (S2, S5, chats).
-- Final report-back: `docs/report-back/2026-11-20-final-order-5-engine.md` (uncommitted, as all report-backs).
+- Flag `adviser_reads_all` (only with `tool_fields`): adviser gets care's clause list (95), the whole session, prompt v7.
+- Offline checks done: suite 1945 passed; gate_stops 47/47; random 0 allowed 0 raised; replay unchanged.
+- Interim report-back: `docs/report-back/2026-11-20-final-order-9-adviser.md` (uncommitted), section 4 says what part D needs.
+- `runs/check-order9/check.log` holds the `--estimate` dry-run lines; the paid run appends.
 
 ## Open questions (hq)
 
-1. The allowed sale message after the OTP reads as an offer ("I have not added it to your line").
-2. The OTP hold line says "A member of staff will look at it"; the reason is only the missing OTP.
-3. Both chats got complaint reference SAH-C-2026-0036 (synthetic); the interim-8 chats got 0029 and 0030.
+None from order 9 yet. Order 5's three chat observations still wait for hq.
 
 ## Next moves
 
-1. `git status`; `git pull`. Read hq's answer to the final report-back.
-2. If hq says merge: Iyas runs `! gh pr merge 8 --merge`.
-3. Any new work starts from a new dated order, in a fresh session.
+1. `git status`; `git pull` on `final-adviser`.
+2. With Iyas's go: `uv run python scripts/check_run_order9.py` in the background, log line per run, about 40 minutes, stops at USD 5.
+3. Read the eight prints against the stop-and-ask list; at most one v7 revision; final report-back; PR into `final`.
