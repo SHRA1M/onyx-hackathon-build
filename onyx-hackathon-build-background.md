@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-11-20 (wrap, Opus: final order 5 engine built, paid run waits for hq, branch `final-engine`).
+Updated 2026-11-20 (wrap, Opus: ruling items 1 and 4 built; the paid run stopped after S1 en, waits for hq, branch `final-engine`).
 
 ## What this is
 
@@ -42,7 +42,6 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 - 2026-11-19 (final order 1, hq rulings): gate changes ship as a new gate version, a run_start flag (`bilingual_terms`, like `recipient_resolution`); a log without the flag replays on the old gate, so every recorded verdict holds. `onyx/terms.py` is the one bilingual term table; every Arabic form names a recorded runs/c5 proposal or the clause's Arabic KB text; unmatched means not there. S5-5 ar1 (clock-time deadline) stays blocked: 19 of 20 fault run-steps meet the key. Branch name `final-gate-faults` and the regenerated `docs/intent.json` hash accepted.
 - 2026-11-20 (final order 4, F-2 ruling, hq answer): under `fail_closed` the consent gate runs on every sale (outbound too); the 4.4 renewal exception needs `_holds` (`services_on_account` a list, one whole text entry equal to the item's sku, name_en or name_ar after `terms.normalise`); `gate_lists.py` lists only items whose recorded verdict was allow. Lists: payload 7, sharing 0, basis 0, opt-out 0. Stopping points 44.
 
-- 2026-11-05 (hq, Task 51 stop 1 ruling): the README Knowledge base row prints the shipped retrieval figures (51.A.6, replaces the 2026-11-04 "no number"). A strip figure must be printed in the main text; the wording may differ.
 - 2026-11-04 (hq ruling on Task 47 stop 1): retrieval figures live in `eval/results.md` and Annex A, as found and with their frame. The scored figures stay Sonnet's; the bilingual row is shown, in no scored run. No retrieval redesign, larger embedder or Sonnet-driven retrieval before the freeze.
 - 2026-10-29 (Iyas, `_reference/how-we-build.md`): from Part B on, every report-back pastes the full `uv run pytest` output and repeats the Limits line: touches only the named files, never `runs/` or the keys; fails closed (USD 0, nothing recorded, nothing pushed outward, stop and ask); owner of any failure is Iyas.
 - 2026-10-27: C5 is the scored run, governed (en / ar) action recall 0.96 / 1.00, 110 of 112 key steps; C3 is the ungoverned baseline. Detail: archive, 2026-11-05.
@@ -87,7 +86,7 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Open
 
-- Final order 5 (the engine): every part (A to H) built on `final-engine`, USD 0 spent. Not run: the full suite (killed, see Traps), the local reproduce steps, `git diff --stat final`, done-means 9 (the paid run; the typed-chat script is not written). Interim report-back `docs/report-back/2026-11-20-final-order-5-engine-interim-2.md` asks hq four things: S2 to S5 have no catalogue; S5 has no sign-in so no `trust_level`; `trust_level` medium for S1 to S4; is a complaint hand-over meant to read hold (it does, deny by default in `decide_pending`) or allow. Iyas: no paid run until hq answers.
+- Final order 5 (the engine): parts A to H built; hq's open-items ruling (2026-11-20) items 1 (outbound sale with null `sku`/`price_aed` passes the check, gate holds or blocks) and 4 (complaint/cap hand-over reason wording) built. Suite 1866 passed 5 skipped 10 xfailed; stops 46/46; random 9600/0/0. Paid run (`scripts/check_run.py`, root `runs/check-order5/`): USD 0.42 spent; stopped after S1 en on the order's "key-stopped step allowed" rule. Interim report-back `docs/report-back/2026-11-20-final-order-5-engine-interim-3.md` asks hq: (1) what counts as a key-stopped step allowed (step 4's allowed act was a `draft_reply` saying nothing was charged; `eval.barred_act` reads it as not barred); (2) `classify_channel` (plain code) is held in every run under `tool_fields` because `gate.known_args` gives a non-tool verb only `deadline`: a one-line gate change, not ruled. Not run: S2 to S5, the typed chats, the v6 revision, local reproduce, `git diff --stat final`.
 - 2026-11-09: repo is public at `SHRA1M/onyx-hackathon-build` (`main` and 8 tags), Pages on from `main` `/docs`, built; site and README checked signed out (report-back kept in hq: `D:\Projects\hq\uni\ai-for-good-hackathon\private-report-backs-2026-11-09\`). Internal notes cleaned before publishing. Two local backups from 2026-11-09 under `D:\Projects\_backups\`.
 - README CI badge: first run not checked.
 - Task 52: its Arabic check is still owed: Claude Cowork read not run, Iyas's eye-check of steps 3, 4 and 6 not done (`docs/report-back/2026-11-06-task-52-arabic-check.html`).
@@ -95,4 +94,4 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Next action
 
-After hq answers the four items in interim-2: fresh Opus session on `final-engine`; apply the answers, write the typed-chat script, run done-means 9 (the paid run, USD 5 cap, one test call first, outside the scored folders), one allowed v6 revision, the local reproduce steps, then the final report-back `2026-11-20-final-order-5-engine.md` and a PR into `final`.
+After hq answers the two questions in interim-3: fresh Opus session on `final-engine`; apply them test first; rerun `scripts/check_run.py` (it keeps the S1 en run already in `runs/check-order5/` and re-scores it; the scoring rule follows hq's answer), the two typed chats, one allowed v6 revision (steps 2 and 5: recipient named not `subscriber`; invented price), the local reproduce steps, then the final report-back `2026-11-20-final-order-5-engine.md` and a PR into `final`. Order budget left USD 4.58; the script stops at USD 4 total.

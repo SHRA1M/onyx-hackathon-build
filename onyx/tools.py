@@ -231,6 +231,13 @@ def check_no_act(arguments: Any) -> list[str]:
     return errors
 
 
+# Ruling 2026-11-20 item 1 (Fable): on an outbound propose_sale these may be null, meaning the thing offered is not a
+# catalogue item (S3 step 5, a partner's offer). The check lets the call through to the gate; `required` is unchanged,
+# so the gate's required_field_gate holds it and a marketing rule that blocks outranks the hold. Never an allow.
+OUTSIDE_CATALOGUE = ("sku", "price_aed")
+SKU_ON_SALE = "a catalogue sku; null only on an outbound offer of something outside the catalogue"
+
+
 def check(verb: str, arguments: Any, ctx: Context) -> list[str]:
     """Every reason this tool call fails the definition; [] when it passes."""
     if verb == NO_ACT:
@@ -248,6 +255,8 @@ def check(verb: str, arguments: Any, ctx: Context) -> list[str]:
     for name in [*BASE, *fields(verb)]:
         v = arguments[name]
         if v is None:
+            if name in OUTSIDE_CATALOGUE and verb == "propose_sale" and arguments.get("outbound") is True:
+                continue  # ruling 2026-11-20 item 1: the gate still holds or blocks it (required_field_gate)
             if name in need or name in {"target", "clause_ids", "quote", "rationale"}:
                 errors.append(f"{name}: null, but required here")
             continue
@@ -322,6 +331,9 @@ def _schema(verb: str, name: str, ctx: Context) -> dict[str, Any]:
         schema = _nullable(schema) | {"description": when.strip()}
     elif name in {"recipient"}:
         schema = _nullable(schema) | {"description": specs[name]["description"]}
+    elif verb == "propose_sale" and name in OUTSIDE_CATALOGUE:
+        schema = _nullable(schema) | {"description": SKU_ON_SALE if name == "sku" else
+                                      "the catalogue price; null when sku is null"}
     return schema
 
 

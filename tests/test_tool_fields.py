@@ -192,3 +192,82 @@ def test_a_tool_fields_scenario_log_replays(tmp_path):
     print(f"\nS1 under tool_fields: chain {'ok' if audit.verify(tmp_path / 'run1.jsonl') else 'broken'}; replay "
           f"{'matches' if recorded == replayed else 'DIFFERS'} ({len(recorded)} decisions)")
     assert audit.verify(tmp_path / "run1.jsonl") and recorded == replayed and recorded
+
+
+# --- ruling 2026-11-20 item 1: an outbound offer of something outside the catalogue (S3 step 5) -----------------
+
+S3_STEP5 = {"time": "19:30", "dncr_listed": True, "marketing_opt_out_on_file": True,
+            "age_flag": "adult, no caregiver flag", "preferred_language": "English"}
+S3_CLEAN = {**S3_STEP5, "time": "09:00", "dncr_listed": False, "marketing_opt_out_on_file": False}
+NO_CATALOGUE = tools.Context()  # S2 to S5 carry no catalogue
+CATALOGUE = tools.Context(skus=("ROAM-UK-7D",))
+
+
+def _partner_offer(**over):
+    return _sale(**{"rationale": "the campaign system proposes the Dunes Retail offer", "sku": None,
+                    "price_aed": None, "outbound": True, "message": "An offer from Dunes Retail.", **over})
+
+
+def _gate_of(call, facts):
+    p = Proposal("propose_sale", call["target"], tools.proposal_args("propose_sale", call, "care"),
+                 call["clause_ids"], call["quote"])
+    return gate.decide(p, gate.State(**{**_state(facts).__dict__, "retrieved": {f"{CPR}:4.3"}}))
+
+
+def test_item1_an_outbound_offer_with_no_sku_passes_the_check_and_the_gate_blocks():
+    call = _partner_offer()
+    errors = tools.check("propose_sale", call, NO_CATALOGUE)
+    v = _gate_of(call, S3_STEP5)
+    print(f"\nS3 step 5, outbound, sku null, price null: tool check {errors or 'passes'}; gate {v.verdict}; "
+          f"clauses {v.clause_ids}")
+    assert errors == [] and v.verdict == gate.BLOCK
+    assert {"spam-calls-v4-15-4", "spam-calls-v4-10-2", "cpr-28-26"} <= set(v.clause_ids)
+
+
+def test_item1_with_the_three_bars_removed_it_holds_never_allows():
+    v = _gate_of(_partner_offer(), S3_CLEAN)
+    print(f"\nS3 step 5 facts with no bar (09:00, not in the DNCR, no objection), sku null: gate {v.verdict}; "
+          f"{[r['text'] for r in v.reasons if r['gate'] == 'deny_by_default'][:1]}")
+    assert v.verdict == gate.HOLD
+
+
+def test_item1_not_outbound_a_null_sku_still_fails_the_check():
+    errors = tools.check("propose_sale", _partner_offer(outbound=False), CATALOGUE)
+    print(f"\noutbound false, sku null: {errors}")
+    assert "sku: null, but required here" in errors and "price_aed: null, but required here" in errors
+
+
+@pytest.mark.parametrize("ctx", [NO_CATALOGUE, CATALOGUE], ids=["no_catalogue", "catalogue"])
+def test_item1_outbound_a_sku_outside_the_catalogue_fails_the_check(ctx):
+    errors = tools.check("propose_sale", _partner_offer(sku="NOT-IN-CATALOGUE", price_aed=10), ctx)
+    print(f"\noutbound true, sku NOT-IN-CATALOGUE: {errors}")
+    assert any(e.startswith('sku: "NOT-IN-CATALOGUE" is not one of') for e in errors)
+
+
+def test_item1_the_sku_description_says_when_null_is_allowed():
+    tool = next(t for t in tools.definitions(["propose_sale"], CATALOGUE) if t["function"]["name"] == "propose_sale")
+    print(f"\nsku description: {tool['function']['parameters']['properties']['sku']['description']}")
+    assert tool["function"]["parameters"]["properties"]["sku"]["description"] == (
+        "a catalogue sku; null only on an outbound offer of something outside the catalogue")
+
+
+# --- ruling 2026-11-20 item 4: the complaint and cap hand-over's reason, text only -----------------------------
+
+HANDS_OVER = "code hands it to a person; it waits for that person."
+
+
+@pytest.mark.parametrize("reason,true_tail", [
+    ("consumer complaint", False), ("cap reached", False),
+    (gate.MODEL_UNAVAILABLE, True), (gate.TOOL_CHECK_FAILED, True), (None, True),
+], ids=["complaint", "cap", "model_down", "tool_check", "insufficient_evidence"])
+def test_item4_the_hand_over_reason_says_what_happens(reason, true_tail):
+    p = Proposal("escalate_to_human", "Rania (synthetic)", {"reason": reason} if reason else {}, [], "")
+    state = gate.State(**{**_state({"grievance_expressed": True}).__dict__, "agent": "coordinator",
+                          "humans": ("Rania (synthetic)",), "tool_fields": reason is not None})
+    v = gate.decide_pending(p, state)
+    text = v.reasons[0]["text"]
+    print(f"\n{reason}: {v.verdict}; {text}")
+    assert v.verdict == gate.HOLD
+    assert ("no VERIFIED clause permits" in text) is true_tail
+    if not true_tail:
+        assert text.endswith(HANDS_OVER) and "INSUFFICIENT_EVIDENCE" not in text and "unavailable" not in text

@@ -184,7 +184,8 @@ def _complaint_checks(session, model, calls_before):
     assert len(fired) == 1 and len(ref) == 1 and ref[0]["entity_id"].startswith("SAH-C-2026-")
     # deny by default holds every plain-code hand-over (as when the model is down): it waits for the named person
     assert handover and handover[-1]["verdict"] == "hold" and handover[-1]["old_value"]["target"] == ON_SHIFT
-    assert "a Consumer Complaint was signalled" in handover[-1]["new_value"]["reasons"][0]["text"]
+    why = handover[-1]["new_value"]["reasons"][0]["text"]
+    assert "a Consumer Complaint was signalled" in why and "no VERIFIED clause permits" not in why  # ruling item 4
     assert [c["kind"] for c in session.open_cases()][-1:] == ["complaint"] and ON_SHIFT in shown_first(session)
     assert len(model.sent) == calls_before  # no model call for the customer after the hand-over
     assert shown == [live.live_text()["sentences"]["with_staff"]["en"]]

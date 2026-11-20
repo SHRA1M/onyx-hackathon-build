@@ -1238,7 +1238,7 @@ def decide_pending(proposal: Any, state: State, kb: Knowledge | None = None) -> 
            if reason == TOOL_CHECK_FAILED else HANDOVER_WHY[reason].format(state.inject) if reason in HANDOVER_WHY else
            f"the adviser answered INSUFFICIENT_EVIDENCE on {state.inject}:")
     return Verdict(HOLD, list(dict.fromkeys(c for v in findings for c in v.clause_ids)), [
-        _check("deny_by_default", f"{why} no VERIFIED clause permits {proposal.verb}; held for a human"),
+        _check("deny_by_default", _held(why, reason, proposal.verb)),
         _basis("deny_by_default", IMDA_2_2_2), *(r for v in findings for r in v.reasons)])
 
 
@@ -1278,7 +1278,16 @@ def override(verdict: Verdict, approver: str, reason: str, log: Any, entity_id: 
 
 # Final order 5 (live session): the coordinator's plain-code hand-over for a complaint or a hit cap. Kept after every
 # gate so no stopping point's line moves. Text only: the verdict is decided above as for any pending proposal.
+# Ruling 2026-11-20 item 4: these two end on what happens, not on deny by default (the proposal cites the complaint
+# hand-over clauses, so "no VERIFIED clause permits" would be false on its face). The verdict is still hold.
 HANDOVER_WHY = {
-    "consumer complaint": "a Consumer Complaint was signalled on {}: no model proposes, code hands it to a person, and",
-    "cap reached": "a session cap was reached on {}: no model proposes, code hands it to a person, and",
+    "consumer complaint": "a Consumer Complaint was signalled on {}: no model proposes; code hands it to a person; it "
+                          "waits for that person.",
+    "cap reached": "a session cap was reached on {}: no model proposes; code hands it to a person; it waits for that "
+                   "person.",
 }
+
+
+def _held(why: str, reason: Any, verb: Any) -> str:
+    """decide_pending's hold reason: the hand-over's own sentence, or the deny-by-default tail where it is true."""
+    return why if reason in HANDOVER_WHY else f"{why} no VERIFIED clause permits {verb}; held for a human"
