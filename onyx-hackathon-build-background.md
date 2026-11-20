@@ -50,7 +50,7 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 - `gate_stops.py` finds a stopping point only as a plain `return _finding(...)` statement: a return inside a conditional expression hides it (2026-11-20). `runs/check-order5/check.log` is gitignored: `git add -f`. In a Bash heredoc, never start with a bare `cat >` line: it waits on input.
 
 - `tests/gate_checks.json` pins the gate's stopping points by line number: never add a line inside a gate function; put a new helper or table at the end of `onyx/gate.py` (as `HANDOVER_WHY`, 2026-11-20), then rerun `scripts/gate_stops.py` (about 10 minutes, run it in the background to a log).
-- Under `tool_fields` the gate's recipient reader (`_resolved`) reads a reply as to a human only when `recipient` is the word "human"; v6 and the tool ask for the human's name there, which reads as an outside party and is blocked (found 2026-11-20, interim 6). `scripts/gate_lists.py` skips `runs/check-order5/` (hq, interim 4): a committed check run otherwise breaks `test_gate_lists_match_the_logs`. The paid check runs are `tool_fields` logs outside every scored set: a gate fix may change their replay.
+- Under `tool_fields`, `_resolved` reads a `draft_reply` as to a human when `recipient` is `human`, or when `recipient_type` is exactly `human`, `recipient` exactly a roster name and `target` that name or empty (interim-6 ruling, 2026-11-20).
 
 - The c5 logs predate `recipient_resolution`: a replay on the log's own config skips `change_word_gate`. Force all three flags (`resolve`, `recipient_resolution`, `bilingual_terms`) to test the live gate version (2026-11-19).
 
