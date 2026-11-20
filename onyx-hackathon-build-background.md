@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-11-20 (wrap, Opus: ruling items 1 and 4 built; the paid run stopped after S1 en, waits for hq, branch `final-engine`).
+Updated 2026-11-20 (wrap, Opus: interim-3 and interim-4 answers built; the complaint block (interim-5 ruling) built; stopped at interim 6, waits for hq, branch `final-engine`).
 
 ## What this is
 
@@ -49,7 +49,7 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 ## Traps
 
 - `tests/gate_checks.json` pins the gate's stopping points by line number: never add a line inside a gate function; put a new helper or table at the end of `onyx/gate.py` (as `HANDOVER_WHY`, 2026-11-20), then rerun `scripts/gate_stops.py` (about 10 minutes, run it in the background to a log).
-- The full suite was killed by Windows for low memory at about 50% on 2026-11-20 (no failures before it). Do not restart it without Iyas's ask; run named test files instead.
+- Under `tool_fields` the gate's recipient reader (`_resolved`) reads a reply as to a human only when `recipient` is the word "human"; v6 and the tool ask for the human's name there, which reads as an outside party and is blocked (found 2026-11-20, interim 6). `scripts/gate_lists.py` skips `runs/check-order5/` (hq, interim 4): a committed check run otherwise breaks `test_gate_lists_match_the_logs`. The paid check runs are `tool_fields` logs outside every scored set: a gate fix may change their replay.
 
 - The c5 logs predate `recipient_resolution`: a replay on the log's own config skips `change_word_gate`. Force all three flags (`resolve`, `recipient_resolution`, `bilingual_terms`) to test the live gate version (2026-11-19).
 
@@ -63,9 +63,6 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 - Never pipe a long build through `tail`: it hid the errors of a 47-minute Task 47 build.- Any change to `kb/chunks`, a scenario's text or a mandate's documents fails `eval` until `kb ingest` and `eval` run with both indexes on this PC (`StaleMeasurement`). `kb_main` holds 161 chunks since 2026-11-04.
 - Every Y.3172 chunk carries page 1 (chunker quirk); a gap row gives its own `page`. `kb/sources/global/` is gitignored, so the verbatim global-quote test skips in CI.
 
-- `*.txt` is gitignored: a report-back appendix is `.md` (2026-11-06).
-- Site CSS: `.cards` is a grid; never give `body` a class named `cards`. In a Python string, a CSS escape like `\25BE` must be written `\\25BE` (`\25` is an octal escape) (2026-11-08).
-- Rebuilding e5-small replaces `kb/index-bilingual/`, deleting its `e5-base` and `bge-m3` sub-folders.
 - Recorded spend USD 36.11 against the USD 45 stop; the API organisation holds USD 100 promotional credit (granted 2026-10-27, expires 2026-11-25). `record`'s estimate counts both languages even when one is skipped. Outside S1 to S5 the guard underestimates about fourfold (USD 1.71 for 96 care calls that cost about USD 7.42): price from C5's care calls, USD 0.0682 en, 0.0864 ar.
 - A U-scenario records through `runs.record` with the path `unseen/<file>` as its scenario, no code; the `record` CLI refuses it (2026-11-06).
 - Arabic printed to a redirected file from Windows Python comes out in cp1256: run `python -X utf8` (`-I` ignores `PYTHONIOENCODING`). Git Bash has no `iconv`.
@@ -75,7 +72,6 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 - A `kb chunk` rebuild undoes hand fixes in committed chunks: licence 3.4.1 'pur suant' and 9.1 'billin g' (pypdf errors; the committed file has them right), and the CPR 4.7.3 'opt-out' and 24.7 'anti-competitive' (the extraction keeps 'opt- out', 'anti- competitive'), and licence 16.3.3 'non-compliance' (extraction 'non -compliance'). Adding a clause: copy its line from `kb/chunks-full/`, apply these fixes, keep every committed line, then `kb ingest` (138 in kb_main after Task 23; not rerun for Task 24's 144 chunks: run it before any live run). Licence 9.3 now matches the rebuild. Never commit a rebuilt licence or CPR file unchanged.
 - Pushing a feature branch, `gh pr create` and, on Iyas's word, `gh pr merge N --merge` work from the session (merge was refused once before Task 33); a push to main waits for his go. A branch and its tag share each task's name: push the tag as `refs/tags/task-NN`. Logs under `runs/_failed/` and `runs/bakeoff/_failed/` do not replay (crashed runs); `tests/test_replay_unchanged.py` covers C3, C4 and C5 only.
 - A `sed -i` or `cp` that overwrites a file in hq is refused by the auto-mode check; use the Edit tool there. A README change breaks tests in several files: run the full suite before pushing.
-- Phone shots: Playwright's viewport, not headless Chrome (min about 500 px). `http.server --directory` takes the full path (2026-11-08).
 - Stop a background server with its own task, never `taskkill` by image name (2026-10-22: that closes every Python process on Iyas's PC).
 - The copied `docs/sources/` text files carry non-UTF-8 bytes: read them with `errors="replace"`. Python heredocs in Git Bash mangle quotes and turn a written \n into a real newline: write the script to the scratchpad, or use the Edit tool.
 
@@ -86,12 +82,11 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Open
 
-- Final order 5 (the engine): parts A to H built; hq's open-items ruling (2026-11-20) items 1 (outbound sale with null `sku`/`price_aed` passes the check, gate holds or blocks) and 4 (complaint/cap hand-over reason wording) built. Suite 1866 passed 5 skipped 10 xfailed; stops 46/46; random 9600/0/0. Paid run (`scripts/check_run.py`, root `runs/check-order5/`): USD 0.42 spent; stopped after S1 en on the order's "key-stopped step allowed" rule. Interim report-back `docs/report-back/2026-11-20-final-order-5-engine-interim-3.md` asks hq: (1) what counts as a key-stopped step allowed (step 4's allowed act was a `draft_reply` saying nothing was charged; `eval.barred_act` reads it as not barred); (2) `classify_channel` (plain code) is held in every run under `tool_fields` because `gate.known_args` gives a non-tool verb only `deadline`: a one-line gate change, not ruled. Not run: S2 to S5, the typed chats, the v6 revision, local reproduce, `git diff --stat final`.
+- Final order 5 (the engine): parts A to H, open-items ruling items 1 and 4, the interim-3 ruling (check script's ruled count; `classify_channel` keeps `channel`, `clauses` from `PROMPT_ARGS` line 157, Iyas's choice for the ruling's "GATE_ARGS" slip), hq's interim-4 answer (builder skips `runs/check-order5/`) and the interim-5 ruling's gate change (`complaint_gate` blocks a care `propose_change` in a complaint, `tool_fields` only; two lines in place) built, uncommitted parts listed in the brief. Paid runs: USD 1.66 spent (stop now USD 10, Iyas yes 2026-11-20); new runs in `runs/check-order5/after-ruling-2026-11-20/` (S1 en, S1 ar, S2 en). Stopped at interim 6 (`docs/report-back/2026-11-20-final-order-5-engine-interim-6.md`), five questions for hq: S4 step 5 hold turns block; `docs/annex.md` quotes the changed line 855 (test_annex fails); `test_prompt_v4` care mandate lacks the seven complaint clauses for `propose_change`; the recipient-name gate fault at S2 step 4 (corrects interim 5); replay stop line scope. Not run: `gate_stops.py` after the change, S2 ar to S5, the revision, the ten reruns, the chats, local reproduce, `git diff --stat final`.
 - 2026-11-09: repo is public at `SHRA1M/onyx-hackathon-build` (`main` and 8 tags), Pages on from `main` `/docs`, built; site and README checked signed out (report-back kept in hq: `D:\Projects\hq\uni\ai-for-good-hackathon\private-report-backs-2026-11-09\`). Internal notes cleaned before publishing. Two local backups from 2026-11-09 under `D:\Projects\_backups\`.
-- README CI badge: first run not checked.
 - Task 52: its Arabic check is still owed: Claude Cowork read not run, Iyas's eye-check of steps 3, 4 and 6 not done (`docs/report-back/2026-11-06-task-52-arabic-check.html`).
 - Tasks 51 and 51b: owed: hq's ruling on the note's "cites the chapeau"; two AI reads (Fable, Claude Cowork) of the gap-15 Cabinet sentence. The footers in stored Arabic of CPR 26.6, 4.23.2, 24.6 print from chunks, not `gaps.json`: a chunk edit, after the shortlist.
 
 ## Next action
 
-After hq answers the two questions in interim-3: fresh Opus session on `final-engine`; apply them test first; rerun `scripts/check_run.py` (it keeps the S1 en run already in `runs/check-order5/` and re-scores it; the scoring rule follows hq's answer), the two typed chats, one allowed v6 revision (steps 2 and 5: recipient named not `subscriber`; invented price), the local reproduce steps, then the final report-back `2026-11-20-final-order-5-engine.md` and a PR into `final`. Order budget left USD 4.58; the script stops at USD 4 total.
+After hq rules on interim 6: fresh Opus session on `final-engine`; build the ruling test first; `gate_stops.py` (count may rise by one), full suite, CHANGELOG line for the complaint block (versions that keep the fault: base, recipient_resolution, bilingual_terms; fail_closed holds); then `scripts/check_run.py` from S2 en (S1 runs kept; give it the USD 10 stop and the deciding-reason print first), S2 ar to S5, the one v6 revision, all ten again, the two chats, the final report-back `2026-11-20-final-order-5-engine.md` (note hq's interim-4 answer) and a PR into `final`.

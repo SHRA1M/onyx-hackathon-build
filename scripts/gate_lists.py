@@ -36,6 +36,9 @@ OUT = REPO / "onyx" / "data" / "gate_lists.json"
 RUNS = REPO / "runs"
 LIST_ROOTS = ("c5", "scripted")
 CANDIDATE_ROOT = "_superseded"
+# hq answer to final order 5 interim 4 (2026-11-20), option (a): the check runs are not a scored folder and their
+# tool_fields runs do not read these lists, so the builder skips them.
+SKIP_ROOTS = ("check-order5",)
 STOP_CHANGES = {"suspend", "interrupt", "disconnect"}
 STEP = re.compile(r"^([SU]\d+)-(\d+)-")
 
@@ -79,6 +82,8 @@ def build() -> dict:
     for path in sorted(RUNS.rglob("*.jsonl")):
         rel = _rel(path)
         root = rel.split("/")[1]
+        if root in SKIP_ROOTS:
+            continue
         for e in _gate_events(path):
             prop = e.get("old_value") or {}
             verb, args = prop.get("verb"), prop.get("args") or {}

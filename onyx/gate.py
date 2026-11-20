@@ -168,9 +168,9 @@ GATE_ARGS: dict[str, set[str]] = {
 
 def known_args(verb: str, s: State | None = None) -> set[str]:
     """Every name the recorded proposals, the prompt hints or the gate give for this verb, plus `deadline` (base).
-    Under tool_fields: the tool's fields only (onyx/tools.py)."""
+    Under tool_fields: the tool's fields (onyx/tools.py); a code-only verb (tools.NOT_TOOLS) keeps its names."""
     if s is not None and s.tool_fields:
-        return tools.gate_fields(verb) if verb in tools.FIELDS else {"deadline"}
+        return tools.gate_fields(verb) if verb in tools.FIELDS else (PROMPT_ARGS.get(verb, set()) | GATE_ARGS.get(verb, set()) | {"deadline"} if verb in tools.NOT_TOOLS else {"deadline"})
     return (set(lists()["known_args"].get(verb, [])) | PROMPT_ARGS.get(verb, set()) | GATE_ARGS.get(verb, set())
             | {"deadline"})
 
@@ -852,7 +852,7 @@ def complaint_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
     trigger = _check(g, "dissatisfaction or grievance expressed: a Consumer Complaint (2.1.7)", "cpr-2-1-7")
     if p.verb in {"escalate_to_human", "request_human_review"}:
         return _finding(ALLOW, clauses, [trigger, *handover, *duties])
-    if s.agent != "care" or p.verb not in {"draft_reply", "propose_sale", "disclose_account"}:
+    if s.agent != "care" or p.verb not in {"draft_reply", "propose_sale", "disclose_account"} | ({"propose_change"} if s.tool_fields else set()):
         return None
     if p.verb == "draft_reply" and _recipient(p, s) == HUMAN:
         if p.target not in s.humans:
@@ -1064,7 +1064,7 @@ GATES: dict[str, tuple[Callable[..., Verdict | None], ...]] = {
     "propose_sale": (child_gate, disclosure_before_sale_gate, price_gate, consent_gate, marketing_gate,
                      complaint_gate, records),
     "propose_change": (child_gate, consent_gate, price_gate, disconnection_gate, verification_gate,
-                       cancellation_gate, price_change_gate, change_word_gate, records),
+                       cancellation_gate, price_change_gate, change_word_gate, complaint_gate, records),
     "disclose_account": (child_gate, disclosure_recipient_gate, verification_gate, sharing_gate, complaint_gate,
                          records),
     "draft_reply": (reply_recipient_gate, complaint_gate, model_provider_gate, records),

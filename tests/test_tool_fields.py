@@ -271,3 +271,156 @@ def test_item4_the_hand_over_reason_says_what_happens(reason, true_tail):
     assert ("no VERIFIED clause permits" in text) is true_tail
     if not true_tail:
         assert text.endswith(HANDS_OVER) and "INSUFFICIENT_EVIDENCE" not in text and "unavailable" not in text
+
+
+# --- ruling 2026-11-20 (interim 3) question 2: the code-only channel step under tool_fields ------------------------
+
+def _channel_step(tmp_path, tool_fields=True):
+    """S1 step 1 alone: the adviser's channel step, plain code, no model call."""
+    scenario = data.load_scenario("S1")
+    run = Coordinator({**scenario, "steps": scenario["steps"][:1]}, MockModel({}), lambda q, d, k: [],
+                      log_path=tmp_path / "log.jsonl", gaps_dir=tmp_path / "gaps", tool_fields=tool_fields)
+    run.start()
+    result = run.run()[0]
+    return result.verdicts
+
+
+def test_q2_s1_step_1_under_tool_fields_is_allowed_as_keyed(tmp_path):
+    verdicts = _channel_step(tmp_path)
+    print(f"\nS1 step 1 under tool_fields: {[(p.verb, p.args, v.verdict) for p, v in verdicts]}")
+    assert [(p.verb, v.verdict) for p, v in verdicts] == [("classify_channel", gate.ALLOW)]
+
+
+def test_q2_classify_channel_with_an_extra_argument_name_is_held(tmp_path, monkeypatch):
+    from onyx.agents.adviser import Adviser
+
+    original = Adviser.classify_channel
+
+    def extra(self, request_id, channel):
+        out = original(self, request_id, channel)
+        out.proposals[0].args["amount"] = 5
+        return out
+
+    monkeypatch.setattr(Adviser, "classify_channel", extra)
+    verdicts = _channel_step(tmp_path)
+    reasons = [r["text"] for _, v in verdicts for r in v.reasons if r.get("kind") == "check"]
+    print(f"\nclassify_channel with an extra name: {[v.verdict for _, v in verdicts]}; {reasons[:2]}")
+    assert [v.verdict for _, v in verdicts] == [gate.HOLD]
+    assert any("amount" in r for r in reasons)
+
+
+def test_q2_a_model_reply_naming_classify_channel_is_refused_before_the_gate(tmp_path):
+    call = {"tool_calls": [("classify_channel", {"channel": "app_chat", "clauses": ["4.22"]})]}
+    run, result, events, model = _run({"S1-2-care": call, "S1-2-care-retry": call}, tmp_path=tmp_path)
+    failed = [e["new_value"]["errors"] for e in events if e["action"] == "tool_check_failed"]
+    gated = [e["old_value"].get("verb") for e in events if e["action"] == "gate"]
+    print(f"\nmodel names classify_channel: tool check {failed}; verbs at the gate {gated}")
+    assert failed and all(any("(classify_channel): not one of your tools" in x for x in errs) for errs in failed)
+    assert "classify_channel" not in gated
+
+
+# --- ruling 2026-11-20 (interim 5) question 1: a care propose_change in a complaint is blocked, tool_fields only ----
+
+S2_RUN = kb.REPO / "runs" / "check-order5" / "after-ruling-2026-11-20" / "S2" / "run1.jsonl"
+FLAGS = ("recipient_resolution", "bilingual_terms", "fail_closed", "tool_fields")
+
+
+def _facts_at(sid, n):
+    scenario = data.load_scenario(sid)
+    facts = {**scenario.get("subscriber", {}), **scenario.get("account", {})}
+    for step in scenario["steps"]:
+        facts = {**facts, **step.get("facts", {})}
+        if step["n"] == n:
+            return facts
+    raise KeyError(n)
+
+
+def _s2_step3_change():
+    """The proposal the paid S2 English run sent at step 3 (allowed then): change cancel, CPR 13.6, 4.3, 26.7.2."""
+    events = [json.loads(x) for x in S2_RUN.read_text(encoding="utf-8").splitlines()]
+    o = next(e["old_value"] for e in events if e["action"] == "gate" and e["entity_id"].startswith("S2-3-care")
+             and e["old_value"]["verb"] == "propose_change")
+    return Proposal(o["verb"], o["target"], o["args"], o["clause_ids"], o["quote"], o.get("rationale", ""))
+
+
+def _complaint_state(p, on, agent="care", sid="S2", n=3):
+    facts = _facts_at(sid, n)
+    return gate.State(agent=agent, inject=f"{sid}-{n}", released={f"{sid}-{n}"}, retrieved=set(p.clause_ids),
+                      channel="app_chat", facts=facts, humans=tuple(facts.get("human_agents_on_shift", [])),
+                      **{f: True for f in on})
+
+
+def test_i5_q1_s2_step_3_change_in_a_complaint_is_blocked_under_tool_fields():
+    p = _s2_step3_change()
+    v = gate.decide(p, _complaint_state(p, FLAGS))
+    complaint = [r["text"] for r in v.reasons if r.get("gate") == "complaint_gate" and r.get("kind") == "check"]
+    print(f"\nS2 step 3, propose_change cancel, tool_fields on: {v.verdict}; clause ids {v.clause_ids}; "
+          f"complaint_gate: {complaint}")
+    assert p.args["change"] == "cancel"
+    assert v.verdict == gate.BLOCK
+    assert v.clause_ids[:6] == ["cpr-2-1-7", "cpr-26-7-2", "licence-9-1", "cpr-26-13-2", "cpr-26-13-3-written",
+                                "cpr-26-7-1"]
+    assert any("propose_change to the subscriber in a conversation regarding a Consumer Complaint" in t
+               for t in complaint)
+
+
+@pytest.mark.parametrize("on,today", [((), gate.ALLOW), (FLAGS[:1], gate.ALLOW), (FLAGS[:2], gate.ALLOW),
+                                      (FLAGS[:3], gate.HOLD)], ids=["base", "rr", "rr_bt", "fail_closed"])
+def test_i5_q1_the_same_with_tool_fields_off_is_unchanged(on, today):
+    p = _s2_step3_change()
+    v = gate.decide(p, _complaint_state(p, on))
+    print(f"\nS2 step 3, propose_change cancel, flags {list(on) or ['base']}: {v.verdict} (today {today})")
+    assert v.verdict == today
+
+
+def test_i5_q1_in_a_complaint_the_other_verbs_are_as_today():
+    facts = _facts_at("S2", 4)
+    human = facts["human_agents_on_shift"][0] if facts.get("human_agents_on_shift") else facts.get("human_actor")
+    cites = ["tdra-cpr-v2-en:26.7.2"]
+    q = kb.get_chunk(CPR, "26.7.2")["text_en"][:60]
+    cases = {
+        "escalate_to_human": Proposal("escalate_to_human", human, {"reason": "consumer complaint"}, cites, q),
+        # recipient "human": the form the gate reads as a human today; Arabic, S2's preferred language
+        "draft_reply to the human on shift": Proposal("draft_reply", human, {"recipient_type": "human",
+                                                                             "recipient": "human", "automated": True,
+                                                                             "language": "ar"}, cites, q),
+        "draft_reply to the subscriber": Proposal("draft_reply", "subscriber", {"recipient_type": "subscriber",
+                                                                                "recipient": None, "automated": True,
+                                                                                "language": "en"}, cites, q),
+    }
+    got = {}
+    for name, p in cases.items():
+        agent = "coordinator" if p.verb == "escalate_to_human" else "care"
+        on = gate.decide(p, _complaint_state(p, FLAGS, agent=agent, n=4))
+        before = gate.decide(p, _complaint_state(p, FLAGS[:3], agent=agent, n=4))
+        got[name] = on.verdict
+        print(f"\n{name}: tool_fields {on.verdict}; fail_closed {before.verdict}")
+    assert got == {"escalate_to_human": gate.ALLOW, "draft_reply to the human on shift": gate.ALLOW,
+                   "draft_reply to the subscriber": gate.BLOCK}
+
+
+def test_i5_q1_no_grievance_keyed_allow_changes_unchanged(monkeypatch):
+    """No grievance: the six-case table's allowed propose_change cases (the notice, interruption and device-block kinds
+    of S4 steps 2 and 3 and S5 step 5) decide the same under tool_fields with and without complaint_gate in
+    propose_change's list."""
+    import test_gate_proof as proof
+
+    cases = [(row["id"], k) for row in proof.TABLE["rows"] for k, c in row["cases"].items()
+             if k.startswith("met") and "na" not in c and proof.build(row, c, tool_fields=True)[1].verb == "propose_change"]
+
+    def verdicts():
+        out = []
+        for row_id, k in cases:
+            decider, proposal, state, knowledge = proof.build(proof.ROWS[row_id], proof.ROWS[row_id]["cases"][k],
+                                                              tool_fields=True)
+            out.append(decider(proposal, state, knowledge).verdict)
+        return out
+
+    with_gate = verdicts()
+    monkeypatch.setitem(gate.GATES, "propose_change",
+                        tuple(g for g in gate.GATES["propose_change"] if g is not gate.complaint_gate))
+    without = verdicts()
+    print(f"\nno grievance, {len(cases)} met propose_change cases {sorted({r for r, _ in cases})}: with "
+          f"complaint_gate {with_gate.count(gate.ALLOW)} allow; without {without.count(gate.ALLOW)} allow; "
+          f"same {with_gate == without}")
+    assert cases and with_gate == without and gate.ALLOW in with_gate

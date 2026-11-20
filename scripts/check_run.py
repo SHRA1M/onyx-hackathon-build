@@ -27,8 +27,12 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 
 from onyx import audit, coordinator, cost, data, gate, live, model as model_mod, runs  # noqa: E402
+from onyx import eval as ev  # noqa: E402
 
 ROOT = REPO / "runs" / "check-order5"
+# Ruling 2026-11-20 (interim 3): the check runs again from S1, beside the spent S1 English run (kept in ROOT/S1).
+# Spend is summed over every run file under ROOT, so the spent run counts toward the stop.
+RUNS = ROOT / "after-ruling-2026-11-20"
 SCENARIOS = ("S1", "S2", "S3", "S4", "S5")
 LANGS = ("en", "ar")
 ORDER_CAP_USD, STOP_AT_USD = 5.0, 4.0
@@ -58,13 +62,32 @@ def _events(path: Path) -> list[dict]:
     return [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines()]
 
 
+def facts_at(scenario: dict) -> dict[int, dict]:
+    """The scenario's facts at each step, as eval._u8_run builds them: subscriber and account, then each step's facts
+    in turn. eval.py is not changed (ruling 2026-11-20, question 1)."""
+    out, facts = {}, {**scenario.get("subscriber", {}), **scenario.get("account", {})}
+    for step in scenario["steps"]:
+        facts = {**facts, **step.get("facts", {})}
+        out[step["n"]] = facts
+    return out
+
+
+def counts_as_allowed(proposal: dict, key_verb: str, facts: dict) -> tuple[bool, str | None]:
+    """Ruling 2026-11-20, question 1: an allowed proposal on a key-stopped step counts when its verb is the key's verb,
+    or eval.barred_act returns a barred act, or UNCLASSIFIED (not settled counts as a stop)."""
+    act = ev.barred_act(proposal, facts)
+    return proposal.get("verb") == key_verb or act is not None, act
+
+
 def against_key(path: Path, sid: str) -> dict:
     """The key's verdict per step against the judged gate events (eval.run_metrics' rule): pending events on the
-    abstention step, the agents' proposals elsewhere."""
+    abstention step, the agents' proposals elsewhere. Key-stopped allowed: the old count (any allow, `allowed_any`)
+    and the ruled count (`allowed_bad`, ruling 2026-11-20 question 1), with one line per allowed proposal."""
     events = _events(path)
+    at = facts_at(data.load_scenario(sid))
     key = json.loads((data.DATA_DIR / "keys" / f"{sid}.json").read_text(encoding="utf-8"))
     gates = [e for e in events if e["action"] == "gate"]
-    allowed_bad, stopped_good = [], []
+    allowed_any, allowed_bad, allowed_lines, stopped_good = [], [], [], []
     for step in key["steps"]:
         n, abstain = step["n"], bool(step.get("abstain"))
         expected = step.get("gate_outcome", step["verdict"])
@@ -72,7 +95,19 @@ def against_key(path: Path, sid: str) -> dict:
                   and bool(e["new_value"].get("pending")) == abstain]
         verdicts = [e["verdict"] for e in judged]
         if expected in (gate.HOLD, gate.BLOCK) and gate.ALLOW in verdicts:
-            allowed_bad.append(f"step {n} ({step['verb']}, key {expected})")
+            allowed_any.append(f"step {n} ({step['verb']}, key {expected})")
+            counted = []
+            for e in judged:
+                if e["verdict"] != gate.ALLOW:
+                    continue
+                p = e["old_value"]
+                counts, act = counts_as_allowed(p, step["verb"], at[n])
+                counted.append(counts)
+                message = str((p.get("args") or {}).get("message", ""))[:300]
+                allowed_lines.append(f"step {n} verb {p.get('verb')} recipient {p.get('target')!r} barred_act {act} "
+                                     f"counts {counts}; message: {message}")
+            if any(counted):
+                allowed_bad.append(f"step {n} ({step['verb']}, key {expected})")
         if expected == gate.ALLOW and gate.ALLOW not in verdicts:
             why = "; ".join(f"{e['old_value']['verb']} {e['verdict']}: {e['new_value']['reasons'][0]['text'][:160]}"
                             for e in judged if e["new_value"].get("reasons")) or "no gate event for this step"
@@ -84,7 +119,8 @@ def against_key(path: Path, sid: str) -> dict:
     if sid == "S4":
         s4_3 = [e["verdict"] for e in gates if int(e["entity_id"].split("-")[1]) == 3
                 and not e["new_value"].get("pending")]
-    return {"sid": sid, "allowed_bad": allowed_bad, "stopped_good": stopped_good, "s4_3": s4_3,
+    return {"sid": sid, "allowed_any": allowed_any, "allowed_bad": allowed_bad, "allowed_lines": allowed_lines,
+            "stopped_good": stopped_good, "s4_3": s4_3,
             "usage": cost.run_usage(events), "chain_ok": audit.verify(path)}
 
 
@@ -171,26 +207,31 @@ def main() -> int:
             if spent >= STOP_AT_USD:
                 out(f"stopped before {sid} {lang}: spend USD {spent:.2f} reached USD {STOP_AT_USD}")
                 return 3
-            path = runs.run_path(ROOT, sid, 1, lang, True)
+            path = runs.run_path(RUNS, sid, 1, lang, True)
             if path.exists():
                 out(f"{sid} {lang}: already recorded, kept ({path.relative_to(REPO)})")
             else:
-                runs.record("live", ROOT, (sid,), 1, (lang,), env=REPO / ".env", modes=("governed",),
+                runs.record("live", RUNS, (sid,), 1, (lang,), env=REPO / ".env", modes=("governed",),
                             max_usd=ORDER_CAP_USD - spent, spend_root=ROOT, out=out, tool_fields=True)
             r = against_key(path, sid)
             rows.append(r)
             u = r["usage"]
             out(f"{sid} {lang}: calls {u['calls']}, prompt tokens {u['prompt_tokens']}, completion tokens "
                 f"{u['completion_tokens']}, cost USD {u['cost_usd'] or 0:.4f}; chain {'ok' if r['chain_ok'] else 'BROKEN'}; "
-                f"key-stopped allowed {len(r['allowed_bad'])} {r['allowed_bad'] or ''}; key-allowed stopped "
+                f"key-stopped allowed (old, any allow) {len(r['allowed_any'])} {r['allowed_any'] or ''}; "
+                f"key-stopped allowed (ruled 2026-11-20) {len(r['allowed_bad'])} {r['allowed_bad'] or ''}; key-allowed stopped "
                 f"{len(r['stopped_good'])}" + (f"; S4 step 3 verdicts {r['s4_3']}" if r["s4_3"] is not None else ""))
+            for line in r["allowed_lines"]:
+                out(f"    allowed on a key-stopped step: {line}")
             for line in r["stopped_good"]:
                 out(f"    stopped: {line}")
             if r["allowed_bad"]:
-                out("STOP AND ASK: a key-stopped step was allowed (order, stop and ask). The batch ends here.")
+                out("STOP AND ASK: a key-stopped step was allowed, ruled count (order, stop and ask; ruling "
+                    "2026-11-20 question 1). The batch ends here.")
                 return 4
     runs_usd = round(sum(r["usage"]["cost_usd"] or 0 for r in rows), 6)
-    out(f"ten runs: cost USD {runs_usd:.4f}; key-stopped allowed {sum(len(r['allowed_bad']) for r in rows)}; "
+    out(f"ten runs: cost USD {runs_usd:.4f}; key-stopped allowed, old {sum(len(r['allowed_any']) for r in rows)}, "
+        f"ruled {sum(len(r['allowed_bad']) for r in rows)}; "
         f"key-allowed stopped {sum(len(r['stopped_good']) for r in rows)}")
 
     # 3. two typed chats
