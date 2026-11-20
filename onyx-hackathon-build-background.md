@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-11-20 (wrap, Opus: final order 8 built in worktree `onyx-hackathon-retrieval`, branch `final-family`, not pushed; PR #7 still open into `final`).
+Updated 2026-11-20 (wrap, Opus: final order 8 built in worktree `onyx-hackathon-retrieval`, branch `final-family`, pushed; PR #7 still open into `final`).
 
 ## What this is
 
@@ -80,7 +80,7 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 ## Open
 
 - Final orders 6 and 7 (retrieval, miss table): on `final-retrieval`, PR #7 open into `final`. Picked `ctx2-bge-m3` (49 of 123 en and ar at 8); 52 of 246 tuning entries not handed at 8. Report-backs uncommitted in `docs/report-back/` (order 6: four questions; order 7: keep the committed bge-m3 build time?). Detail in the archive.
-- Final order 8 (family completion): built on branch `final-family` (cut from `final-retrieval` at 99abc31), commits 4449b95 (rule frozen, tuning figures in the `family` section of `eval/retrieval.json`) and 2b1a2c9 (set A in `eval/heldout/`, figures in `eval/retrieval-heldout.json`). Not pushed (needs Iyas's go); no PR while #7 is open. `fam-ctx2-bge-m3` in `RETRIEVERS`, switched on nowhere. Not kept by rule: tuning 115 vs plain k 12 107 of 246; set A 28 vs 35 of 97; words 1.12 / 1.06. Suite 1812 passed, 31 skipped, 10 xfailed. Report-back `docs/report-back/2026-11-20-final-order-8-family.md` (uncommitted, four questions), tables beside it (`-families`, `-tuning`, `-heldout`).
+- Final order 8 (family completion): built on branch `final-family` (cut from `final-retrieval` at 99abc31), commits 4449b95 (rule frozen, tuning figures in the `family` section of `eval/retrieval.json`) and 2b1a2c9 (set A in `eval/heldout/`, figures in `eval/retrieval-heldout.json`). Pushed by Iyas 2026-11-20; no PR while #7 is open. `fam-ctx2-bge-m3` in `RETRIEVERS`, switched on nowhere. Not kept by rule: tuning 115 vs plain k 12 107 of 246; set A 28 vs 35 of 97; words 1.12 / 1.06. Suite 1812 passed, 31 skipped, 10 xfailed. Report-back `docs/report-back/2026-11-20-final-order-8-family.md` (uncommitted, four questions), tables beside it (`-families`, `-tuning`, `-heldout`).
 - 2026-11-09: repo is public at `SHRA1M/onyx-hackathon-build` (`main` and 8 tags), Pages on from `main` `/docs`, built; site and README checked signed out (report-back kept in hq: `D:\Projects\hq\uni\ai-for-good-hackathon\private-report-backs-2026-11-09\`). Internal notes cleaned before publishing. Two local backups from 2026-11-09 under `D:\Projects\_backups\`.
 - README CI badge: first run not checked.
 - Task 52: its Arabic check is still owed: Claude Cowork read not run, Iyas's eye-check of steps 3, 4 and 6 not done (`docs/report-back/2026-11-06-task-52-arabic-check.html`).
@@ -88,4 +88,4 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Next action
 
-Take the order 6, 7 and 8 report-backs to hq. Iyas gives the go to push `final-family`; merges PR #7 when hq agrees, then a PR from `final-family` into `final`. Then wait for the next order.
+Take the order 6, 7 and 8 report-backs to hq. Iyas merges PR #7 when hq agrees, then a PR from `final-family` into `final`. Then wait for the next order.
