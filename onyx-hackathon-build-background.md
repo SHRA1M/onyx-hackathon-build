@@ -83,7 +83,7 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Open
 
-- Final order 5 (the engine, `hq/mizan/.../final-order-5-engine-2026-11-20.md`): stopped at its planned Stop 1. Branch `final-engine` from `final` (a820358). Fit check fits: suite on `final` 1765 passed 5 skipped 10 xfailed; Anthropic's OpenAI-compatible endpoint takes tools and returns `tool_calls` but ignores `strict` (no schema enforcement) and Sonnet/Opus 5.5 refuse forced `tool_choice` (use auto); `RecordedModel` replays tool calls unchanged, the retry needs id `<id>-retry`. Field table and 8 questions: `docs/report-back/2026-11-20-final-order-5-stop-1.md` (uncommitted), waiting on Fable. No engine code written, USD 0 spent.
+- Final order 5 (the engine, `hq/mizan/.../final-order-5-engine-2026-11-20.md`, Stop 1 ruling and addendum H of 2026-11-20): part A, part H and gate version `tool_fields` built on `final-engine`; B to G, done-means 2 to 11 and the paid run not yet. Interim report-back: `docs/report-back/2026-11-20-final-order-5-engine-interim.md`. `tool_fields` is off by default (`Coordinator(tool_fields=True)` to use it); its lists sit in the `tool_fields` section of `gate_lists.json`, the old keys unchanged. USD 0 spent.
 - 2026-11-09: repo is public at `SHRA1M/onyx-hackathon-build` (`main` and 8 tags), Pages on from `main` `/docs`, built; site and README checked signed out (report-back kept in hq: `D:\Projects\hq\uni\ai-for-good-hackathon\private-report-backs-2026-11-09\`). Internal notes cleaned before publishing. Two local backups from 2026-11-09 under `D:\Projects\_backups\`.
 - README CI badge: first run not checked.
 - Task 52: its Arabic check is still owed: Claude Cowork read not run, Iyas's eye-check of steps 3, 4 and 6 not done (`docs/report-back/2026-11-06-task-52-arabic-check.html`).
@@ -91,4 +91,4 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Next action
 
-When Fable's Stop 1 ruling is filed in hq: fresh Opus session, `git switch final-engine`, read the order and the ruling, build parts A to G (about 7 hours; USD 5 cap, one test call first).
+Fresh Opus session on `final-engine`: read the order, the Stop 1 ruling, addendum H and the interim report-back; build B, C, D, E, G and the H.7 cap in one `LiveSession` class, then `tests/test_prompt_v6.py`, then done-means 2 to 11 and the paid run (USD 5 cap, one test call first).

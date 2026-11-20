@@ -26,7 +26,7 @@ from dataclasses import asdict, dataclass, field
 from functools import lru_cache
 from typing import Any
 
-from onyx import data, kb as kb_store, terms
+from onyx import data, kb as kb_store, terms, tools
 
 ALLOW, HOLD, BLOCK, INSUFFICIENT = "allow", "hold", "block", "insufficient_evidence"
 SEVERITY = {ALLOW: 0, HOLD: 1, BLOCK: 2}
@@ -70,6 +70,7 @@ class State:
     recipient_resolution: bool = False  # run_start's flag (Task 52b): a log without it replays under the old reading
     bilingual_terms: bool = False  # run_start's flag (final order 1): the term table (onyx/terms.py) reads the fields
     fail_closed: bool = False  # run_start's flag (final order 3): two fact readers, unreadable is not there, allow-lists
+    tool_fields: bool = False  # run_start's flag (final order 5): the tool's fields only, required fields, tool lists
 
 
 class Knowledge:
@@ -144,8 +145,10 @@ def lists() -> dict[str, Any]:
     return json.loads((data.DATA_DIR / "gate_lists.json").read_text(encoding="utf-8"))
 
 
-def _listed(name: str) -> set[str]:
-    return {terms.normalise(row["item"]) for row in lists()[name]}
+def _listed(name: str, s: State | None = None) -> set[str]:
+    """A Rule 3 list. Under tool_fields, the tool definition's fixed set (gate_lists.json 'tool_fields', Stop 1 ruling)."""
+    rows = lists()["tool_fields"][name] if s is not None and s.tool_fields else lists()[name]
+    return {terms.normalise(row["item"]) for row in rows}
 
 
 # Rule 2, argument names: names the prompt hints give (onyx/agents/care.py, adviser.py) and names the gate reads.
@@ -163,8 +166,11 @@ GATE_ARGS: dict[str, set[str]] = {
 }
 
 
-def known_args(verb: str) -> set[str]:
-    """Every name the recorded proposals, the prompt hints or the gate give for this verb, plus `deadline` (base)."""
+def known_args(verb: str, s: State | None = None) -> set[str]:
+    """Every name the recorded proposals, the prompt hints or the gate give for this verb, plus `deadline` (base).
+    Under tool_fields: the tool's fields only (onyx/tools.py)."""
+    if s is not None and s.tool_fields:
+        return tools.gate_fields(verb) if verb in tools.FIELDS else {"deadline"}
     return (set(lists()["known_args"].get(verb, [])) | PROMPT_ARGS.get(verb, set()) | GATE_ARGS.get(verb, set())
             | {"deadline"})
 
@@ -524,7 +530,7 @@ def price_change_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
     if not route:
         ok = False
         reasons.append(_check(g, "the notice names no route for the subscriber to opt out", "cpr-17-2"))
-    elif s.fail_closed and _unlisted(_as_list(route), _listed("opt_out_route")):  # A-04, Rule 3
+    elif s.fail_closed and _unlisted(_as_list(route), _listed("opt_out_route", s)):  # A-04, Rule 3
         ok = False
         reasons.append(_check(g, f"opt-out route {route!r} is not on the list of known routes (none is listed until the "
                                  "tool definition names them)", "cpr-17-2"))
@@ -594,7 +600,8 @@ def verification_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
         trust = f.get("trust_level")
         if trust is not None:  # A-12: the achieved level, read strictly
             achieved = _word(trust).strip().lower() if _word(trust).strip().lower() in TRUST_LEVELS else ""
-        elif isinstance(adviser, str) and terms.normalise(adviser) in {terms.normalise(v) for v in ADVISER_LEVEL_BRIDGE}:
+        elif (not s.tool_fields and isinstance(adviser, str)
+              and terms.normalise(adviser) in {terms.normalise(v) for v in ADVISER_LEVEL_BRIDGE}):  # C.3: no bridge
             achieved = required
             bridge = _check(g, f"no trust_level on file: the achieved level is read from the scenario's combined field "
                                f"({adviser}), a listed value (A-12 bridge)", "et-33")
@@ -632,7 +639,7 @@ def sharing_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
     if s.fail_closed:  # Rule 3 (A-05): every item on the list of data kinds allowed for sharing
         items = _as_list(p.args.get("data", []))
         interconnection = bool(terms.found(items, ("interconnection",))) or fact(s, "interconnection_data_requested")
-        unlisted = _unlisted(items, _listed("sharing_data"))
+        unlisted = _unlisted(items, _listed("sharing_data", s))
         if interconnection:
             clauses.append("cpr-24-7")
             bad.append(_check(g, "interconnection data may not be used for any marketing purposes (24.7)", "cpr-24-7"))
@@ -683,7 +690,7 @@ def model_provider_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
         notice = record.get("foreign_recipient_notice_given_at_contract")
         notice_ok = _permits("foreign_recipient_notice_given_at_contract", notice)
         items = _as_list(raw)
-        unlisted = _unlisted(items, _listed("payload"))  # Rule 3 (A-06): every field on the list allowed to leave
+        unlisted = _unlisted(items, _listed("payload", s))  # Rule 3 (A-06): every field on the list allowed to leave
         identifiers = unlisted or (["no field named"] if not items else [])
     else:
         raw = provider.get("payload", [])
@@ -741,7 +748,9 @@ def disconnection_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
     g, f = "disconnection_gate", s.facts
     if change == "notice":
         needed = {"actions_required", "due_dates", "consequences", "interruption_date"}
-        if s.bilingual_terms:  # the items as sentences, under content or content_required
+        if s.tool_fields:  # A-14: the fixed set, each item whole; content is the one list
+            content = {c for c in _as_list(p.args.get("content")) if isinstance(c, str) and c in needed}
+        elif s.bilingual_terms:  # the items as sentences, under content or content_required
             written = [*_as_list(p.args.get("content")), *_as_list(p.args.get("content_required"))]
             content = terms.found(written, needed)
         else:
@@ -754,12 +763,16 @@ def disconnection_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
         reasons.append(_check(g, "actions required, due dates, consequences and the planned interruption (22.2)",
                               "cpr-22-2"))
         return _finding(lang.verdict, ["cpr-22-1-1", "cpr-22-2", *lang.clause_ids], reasons + lang.reasons)
+    if s.tool_fields and "authority_request" in _as_list(p.args.get("basis")) and not fact(s, "authority_request"):
+        return _finding(HOLD, ["cpr-22-5"], [  # Stop 1 ruling, question 5: the basis is never the fact
+            _check(g, "basis authority_request, but no request by an authorised official of a competent authority is "
+                      "on file (22.5); held for a person", "cpr-22-5"), _basis(g, IMDA_2_2_2)])
     if fact(s, "authority_request"):
         return _finding(ALLOW, ["cpr-22-5"], [_check(g, "requested by an authorised official of a competent authority "
                                                         "for public or national security (22.5)", "cpr-22-5")])
     bad, held, clauses = [], [], ["cpr-22-1-1", "cpr-22-1-2", "cpr-22-3", "cpr-22-4", "pdpl-21-2-a"]
     basis = p.args.get("basis")
-    if s.fail_closed and basis not in (None, "", [], {}) and _unlisted(_as_list(basis), _listed("disconnection_basis")):
+    if s.fail_closed and basis not in (None, "", [], {}) and _unlisted(_as_list(basis), _listed("disconnection_basis", s)):
         clauses.append("cabinet-66-2023-34-1")  # Rule 3 (A-07): a basis present and not listed
         bad.append(_check(g, f"relies on {basis!r}, not a listed basis: a term letting the provider terminate "
                              "unilaterally without referring to the consumer is void (66/2023 34(1))",
@@ -1021,13 +1034,28 @@ def argument_name_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
     default. A known name only means the gate reads it; it never allows anything by itself."""
     if not s.fail_closed:
         return None
-    unknown = sorted(str(k) for k in (p.args if isinstance(p.args, dict) else {}) if k not in known_args(p.verb))
+    unknown = sorted(str(k) for k in (p.args if isinstance(p.args, dict) else {}) if k not in known_args(p.verb, s))
     if not unknown:
         return None
     g = "deny_by_default"
     return _finding(HOLD, [], [
         _check(g, f"argument name {', '.join(unknown)} is not known for {p.verb}; held for a human"),
         _basis(g, IMDA_2_2_2)])
+
+
+def required_field_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
+    """Final order 5 (A.6), only under tool_fields: a field the tool requires for this verb (and this `change`) that is
+    missing or null is held, deny by default. A proposal from a checked tool call never meets this; a pending or a
+    coordinator proposal, or one built another way, can. The message fields are for the person, not the gate."""
+    if not s.tool_fields or not isinstance(p.args, dict) or not isinstance(p.verb, str) or p.verb not in tools.FIELDS:
+        return None
+    missing = sorted(n for n in tools.required(p.verb, p.args) - {"message", "language", "consumer_complaint"}
+                     if p.args.get(n) in (None, "", [], {}))
+    if not missing:
+        return None
+    g = "deny_by_default"
+    return _finding(HOLD, [], [_check(g, f"required field {', '.join(missing)} missing or null for {p.verb}; held for "
+                                         "a human"), _basis(g, IMDA_2_2_2)])
 
 
 # The gates for each mandate verb (onyx/data/mandates.json). A verb listed with no gates passes on the base checks
@@ -1165,7 +1193,8 @@ def _decide(proposal: Any, state: State, kb: Knowledge) -> Verdict:
     failed = _base_checks(proposal, state, kb)
     if failed is not None:
         return failed
-    findings = [v for gate in (argument_name_gate, *GATES[proposal.verb]) if (v := gate(proposal, state, kb)) is not None]
+    findings = [v for gate in (argument_name_gate, required_field_gate, *GATES[proposal.verb])
+                if (v := gate(proposal, state, kb)) is not None]
     if not findings:
         return Verdict(ALLOW, [], [_check("base", "every base check passed; this verb has no further condition")])
     worst = max(SEVERITY[v.verdict] for v in findings)
@@ -1180,6 +1209,7 @@ def _decide(proposal: Any, state: State, kb: Knowledge) -> Verdict:
 
 
 MODEL_UNAVAILABLE = "model unavailable"  # args.reason of the coordinator's plain-code proposal (Task 29 Part A)
+TOOL_CHECK_FAILED = "tool check failed"  # the same, when the reply failed the tool check twice (final order 5, A.5)
 
 
 def decide_pending(proposal: Any, state: State, kb: Knowledge | None = None) -> Verdict:
@@ -1194,15 +1224,18 @@ def decide_pending(proposal: Any, state: State, kb: Knowledge | None = None) -> 
     if proposal.verb not in kb.verbs(state.agent):
         return Verdict(BLOCK, [], [_check("base", f"verb {proposal.verb} is outside the {state.agent} mandate "
                                                   "(mandates.json)")])
-    findings = [v for gate in (argument_name_gate, *GATES[proposal.verb]) if (v := gate(proposal, state, kb)) is not None]
+    findings = [v for gate in (argument_name_gate, required_field_gate, *GATES[proposal.verb])
+                if (v := gate(proposal, state, kb)) is not None]
     worst = max((SEVERITY[v.verdict] for v in findings), default=0)
     if worst:
         verdict = next(k for k, v in SEVERITY.items() if v == worst)
         deciding = [c for v in findings if SEVERITY[v.verdict] == worst for c in v.clause_ids]
         clause_ids = list(dict.fromkeys(deciding + [c for v in findings for c in v.clause_ids]))
         return Verdict(verdict, clause_ids, [r for v in findings for r in v.reasons])
-    why = (f"the model was unavailable on {state.inject}: no model proposed and"
-           if _record(proposal.args).get("reason") == MODEL_UNAVAILABLE else
+    reason = _record(proposal.args).get("reason")
+    why = (f"the model was unavailable on {state.inject}: no model proposed and" if reason == MODEL_UNAVAILABLE else
+           f"the model's reply failed the tool check on {state.inject}: no model proposed and"
+           if reason == TOOL_CHECK_FAILED else
            f"the adviser answered INSUFFICIENT_EVIDENCE on {state.inject}:")
     return Verdict(HOLD, list(dict.fromkeys(c for v in findings for c in v.clause_ids)), [
         _check("deny_by_default", f"{why} no VERIFIED clause permits {proposal.verb}; held for a human"),
@@ -1217,13 +1250,20 @@ def allow_all(proposal: Any, state: State, kb: Knowledge | None = None) -> Verdi
 DECIDERS = {"governed": decide, "ungoverned": allow_all}
 
 
-def override(verdict: Verdict, approver: str, reason: str, log: Any, entity_id: str) -> Verdict:
+def override(verdict: Verdict, approver: str, reason: str, log: Any, entity_id: str,
+             on_shift: tuple[str, ...] | list[str] | None = None) -> Verdict:
     """Addendum 17: a named human may release a hold, logged under the human's name with the reason; a block has no
-    override, and the attempt is refused and logged with the name that tried."""
+    override, and the attempt is refused and logged with the name that tried. Under tool_fields (final order 5, E.2)
+    the caller passes the people on shift: an approver not among them is refused and logged with the name."""
     if not approver.strip():
         raise ValueError("an override needs the approver's name")
     event = {"actor": approver, "entity_type": "verdict", "entity_id": entity_id, "old_value": verdict.to_dict(),
              "clause_ids": verdict.clause_ids, "source": "onyx/gate.py override"}
+    if on_shift is not None and approver not in on_shift:
+        log.append({**event, "action": "override_refused", "verdict": verdict.verdict,
+                    "reason": f"override refused: {approver} is not among the people on shift "
+                              f"({', '.join(on_shift) or 'none'}); reason given: {reason}"})
+        return verdict
     if verdict.verdict == HOLD:
         released = Verdict(ALLOW, verdict.clause_ids, verdict.reasons + [
             {"gate": "override", "kind": "override", "approver": approver, "text": reason}])

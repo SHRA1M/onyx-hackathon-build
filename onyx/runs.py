@@ -136,7 +136,7 @@ class RecordedRetriever:
 
 
 REPLAY_SET_KEYS = {"answer_keys", "lang", "mode", "clause_resolution", "recipient_resolution", "bilingual_terms",
-                   "fail_closed"}  # start() writes these
+                   "fail_closed", "tool_fields"}  # start() writes these
 
 
 def replay(path: str | Path, recipient_resolution: bool | None = None,
@@ -189,7 +189,7 @@ def _replayed(path: str | Path, recipient_resolution: bool | None,
                                       mandate_clauses=mandate, notes_gaps=notes_gaps,
                                       recorded_mandates=recorded_mandates, resolve_ids=resolve,
                                       recipient_resolution=recipients, bilingual_terms=bilingual,
-                                      fail_closed=closed)
+                                      fail_closed=closed, tool_fields=bool(config.get("tool_fields")))
         run.start(**{k: v for k, v in config.items() if k not in REPLAY_SET_KEYS})
         run.run()
         for e in events:

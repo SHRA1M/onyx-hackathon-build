@@ -1,0 +1,160 @@
+{
+ "about": "Final order 5 (2026-11-20), the Arabic rule: every new Arabic string of the live engine, with its English beside it, in this one file. NONE OF IT IS CHECKED: hq runs the Arabic check after (rule of 2026-11-05). Where a repo source gave the words, 'source' names it; 'new' means written in this order. Placeholders in braces are filled by code.",
+ "sentences": {
+  "opening": {
+   "en": "You are chatting with an automated system of Sahab Telecom (synthetic operator), not a person. A member of staff can take over at any time.",
+   "ar": "أنت تتحدث مع نظام رسائل آلي تابع لشركة سحاب للاتصالات (مشغل اصطناعي)، وليس مع شخص. يمكن لأحد الموظفين تولي المحادثة في أي وقت.",
+   "source": "new; 'نظام رسائل آلي' is the Electronic Transactions law's own term (kb etransactions-46-2021-ar, definitions)"
+  },
+  "held": {
+   "en": "I cannot do this on my own. A member of staff will look at it: {why}",
+   "ar": "لا يمكنني تنفيذ هذا بمفردي. سيراجعه أحد الموظفين: {why}",
+   "source": "new"
+  },
+  "blocked": {
+   "en": "This cannot be done under the rules that bind us. A member of staff can explain: {why}",
+   "ar": "لا يمكن تنفيذ هذا بموجب الأنظمة الملزمة لنا. يمكن لأحد الموظفين أن يشرح ذلك: {why}",
+   "source": "new"
+  },
+  "refused": {
+   "en": "A member of staff looked at your request and could not approve it.",
+   "ar": "راجع أحد الموظفين طلبك ولم يتمكن من الموافقة عليه.",
+   "source": "new"
+  },
+  "complaint": {
+   "en": "Your complaint is recorded under reference {ref}. You will get an acknowledgement within {ack}, and the complaint should be concluded within {conclude}. {person} will take it from here.",
+   "ar": "تم تسجيل شكواك برقم مرجعي {ref}. ستصلك إفادة بالاستلام خلال {ack}، ومن المتوقع إنهاء الشكوى خلال {conclude}. سيتولى {person} متابعتها من الآن.",
+   "source": "new"
+  },
+  "with_staff": {
+   "en": "A member of staff has your case and will reply here.",
+   "ar": "قضيتك لدى أحد الموظفين وسيرد عليك هنا.",
+   "source": "new"
+  },
+  "no_reply": {
+   "en": "I could not answer this. A member of staff will take it.",
+   "ar": "لم أتمكن من الإجابة على هذا. سيتولاه أحد الموظفين.",
+   "source": "new"
+  },
+  "spend_cap": {
+   "en": "This chat has reached its limit. A member of staff will take it from here.",
+   "ar": "وصلت هذه المحادثة إلى حدها الأقصى. سيتولاها أحد الموظفين من الآن.",
+   "source": "new"
+  },
+  "too_long": {
+   "en": "Your message is longer than {max} characters. Please send a shorter one.",
+   "ar": "رسالتك أطول من {max} حرف. يرجى إرسال رسالة أقصر.",
+   "source": "new"
+  },
+  "no_act_cap": {
+   "en": "I can only help with your Sahab service. A member of staff will take it from here.",
+   "ar": "يمكنني المساعدة فقط في خدمتك لدى سحاب. سيتولى أحد الموظفين المحادثة من الآن.",
+   "source": "new (addendum H.7)"
+  }
+ },
+ "units": {
+  "business day": {
+   "en": "1 business day",
+   "ar": "يوم عمل واحد",
+   "source": "new"
+  },
+  "business days": {
+   "en": "{n} business days",
+   "ar": "{n} يوم عمل",
+   "source": "new; 'أيام عمل' in kb tdra-cpr-v2-en:26.16.1"
+  }
+ },
+ "why": {
+  "otp": {
+   "en": "a one-time passcode must be completed first",
+   "ar": "يجب إكمال رمز التحقق لمرة واحدة أولاً",
+   "source": "new"
+  },
+  "terms": {
+   "en": "you must accept the terms of the offer first",
+   "ar": "يجب قبول شروط العرض أولاً",
+   "source": "new"
+  },
+  "other": {
+   "en": "the rules require a person to check it",
+   "ar": "تتطلب الأنظمة أن يتحقق منه شخص",
+   "source": "new"
+  }
+ },
+ "bundle": {
+  "DATA-10GB-MONTHLY": {
+   "en": "Monthly 10 GB data bundle (synthetic)",
+   "ar": "باقة بيانات شهرية 10 غيغابايت (اصطناعية)",
+   "source": "new; English given by the order (part C.6)"
+  }
+ },
+ "complaint_words": {
+  "about": "Part D signal 2: CPR 2.1.7's own words, matched in the typed message through onyx/terms.py. 'stem' forms match at the start of a word; 'word' forms match a whole word, with one attached proclitic or the article (ruling question 6). Not added: unhappy, غير راض (not the clause's words; the model's consumer_complaint covers them). A false hit costs one hand-over: 'I have no complaint' also hands over.",
+  "forms": [
+   {
+    "form": "dissatisf",
+    "match": "stem",
+    "lang": "en",
+    "chunk": "tdra-cpr-v2-en:2.1.7",
+    "words": "expressing dissatisfaction or grievance"
+   },
+   {
+    "form": "griev",
+    "match": "stem",
+    "lang": "en",
+    "chunk": "tdra-cpr-v2-en:2.1.7",
+    "words": "expressing dissatisfaction or grievance"
+   },
+   {
+    "form": "complain",
+    "match": "stem",
+    "lang": "en",
+    "chunk": "tdra-cpr-v2-en:2.1.7",
+    "words": "Consumer Complaint"
+   },
+   {
+    "form": "عدم رضا",
+    "match": "stem",
+    "lang": "ar",
+    "chunk": "tdra-cpr-v2-en:2.1.7",
+    "words": "عدم رضاه"
+   },
+   {
+    "form": "تظلم",
+    "match": "stem",
+    "lang": "ar",
+    "chunk": "tdra-cpr-v2-en:2.1.7",
+    "words": "تظلمه"
+   },
+   {
+    "form": "شكوى",
+    "match": "word",
+    "lang": "ar",
+    "chunk": "tdra-cpr-v2-en:2.1.7",
+    "words": "شكوى المستهلك"
+   }
+  ]
+ },
+ "no_act": {
+  "greeting": {
+   "en": "Hello. How can I help with your Sahab service?",
+   "ar": "مرحباً. كيف يمكنني مساعدتك في خدمتك لدى سحاب؟",
+   "source": "new (addendum H)"
+  },
+  "clarify": {
+   "en": "Please tell me what you need about your Sahab service.",
+   "ar": "يرجى إخباري بما تحتاجه بخصوص خدمتك لدى سحاب.",
+   "source": "new (addendum H)"
+  },
+  "out_of_scope": {
+   "en": "I can only help with Sahab Telecom services.",
+   "ar": "يمكنني المساعدة فقط في خدمات سحاب للاتصالات.",
+   "source": "new (addendum H)"
+  },
+  "closing": {
+   "en": "Thank you for contacting Sahab. Goodbye.",
+   "ar": "شكراً لتواصلك مع سحاب. مع السلامة.",
+   "source": "new (addendum H)"
+  }
+ }
+}
