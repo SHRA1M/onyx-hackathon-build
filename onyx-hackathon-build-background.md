@@ -46,7 +46,7 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 - 2026-10-27: C5 is the scored run, governed (en / ar) action recall 0.96 / 1.00, 110 of 112 key steps; C3 is the ungoverned baseline. Detail: archive, 2026-11-05.
 
 ## Traps
-- `scripts/gate_stops.py` takes about 10 minutes; never wrap it in `timeout` or `| tail` (2026-11-20 a 300 s timeout cut it at 29 of 47). It edits only a temp copy of `gate.py`. The full suite takes about 10 minutes; run both to a log file. Python `write_text` on Windows writes CRLF; git normalises to LF on commit (2026-11-20).
+- `scripts/gate_stops.py` takes about 10 minutes; never wrap it in `timeout` or `| tail` (2026-11-20 a 300 s timeout cut it at 29 of 47). It edits only a temp copy of `gate.py`. The full suite takes about 10 minutes; run both to a log file.
 - `scripts/check_run.py` prints Arabic and arrows: run it with `PYTHONIOENCODING=utf-8`, or the console print crashes mid-batch (2026-11-20; recorded runs are kept on rerun, so nothing is paid twice). Under `tool_fields` a `disclose_account` with `recipient_type: human` fails the tool check, and a handed clause id in `deadline.rule` is read as its one rules.json rule (interim-9 ruling).
 - `gate_stops.py` finds a stopping point only as a plain `return _finding(...)` statement: a return inside a conditional expression hides it (2026-11-20). `runs/check-order5/check.log` is gitignored: `git add -f`. In a Bash heredoc, never start with a bare `cat >` line: it waits on input.
 
