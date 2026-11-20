@@ -4354,6 +4354,2696 @@
   },
   "revision": "d128750597153bb5987e10b1c3493a34e5a4502a"
  },
+ "family": {
+  "cap": 6,
+  "families": [
+   {
+    "clauses": [
+     "cabinet-56-2024-en:5(6)",
+     "cabinet-56-2024-en:5(7)"
+    ],
+    "document": "cabinet-56-2024-en",
+    "unit": "5"
+   },
+   {
+    "clauses": [
+     "cabinet-66-2023-en:34(1)",
+     "cabinet-66-2023-en:34(3)",
+     "cabinet-66-2023-en:34(5)"
+    ],
+    "document": "cabinet-66-2023-en",
+    "unit": "34"
+   },
+   {
+    "clauses": [
+     "etransactions-46-2021-en:12(2)",
+     "etransactions-46-2021-en:12(4)",
+     "etransactions-46-2021-en:12(7)"
+    ],
+    "document": "etransactions-46-2021-en",
+    "unit": "12"
+   },
+   {
+    "clauses": [
+     "etransactions-46-2021-en:33(1)",
+     "etransactions-46-2021-en:33(4)"
+    ],
+    "document": "etransactions-46-2021-en",
+    "unit": "33"
+   },
+   {
+    "clauses": [
+     "licence-2-2026:16.3.2",
+     "licence-2-2026:16.3.3"
+    ],
+    "document": "licence-2-2026",
+    "unit": "16.3"
+   },
+   {
+    "clauses": [
+     "pdpl-45-2021-en:8(1)",
+     "pdpl-45-2021-en:8(10)",
+     "pdpl-45-2021-en:8(11)"
+    ],
+    "document": "pdpl-45-2021-en",
+    "unit": "8"
+   },
+   {
+    "clauses": [
+     "pdpl-45-2021-en:9(1)",
+     "pdpl-45-2021-en:9(2)"
+    ],
+    "document": "pdpl-45-2021-en",
+    "unit": "9"
+   },
+   {
+    "clauses": [
+     "pdpl-45-2021-en:13(1)",
+     "pdpl-45-2021-en:13(2)"
+    ],
+    "document": "pdpl-45-2021-en",
+    "unit": "13"
+   },
+   {
+    "clauses": [
+     "pdpl-45-2021-en:18(1)",
+     "pdpl-45-2021-en:18(2)",
+     "pdpl-45-2021-en:18(4)"
+    ],
+    "document": "pdpl-45-2021-en",
+    "unit": "18"
+   },
+   {
+    "clauses": [
+     "pdpl-45-2021-en:22",
+     "pdpl-45-2021-en:22(1)"
+    ],
+    "document": "pdpl-45-2021-en",
+    "unit": "22"
+   },
+   {
+    "clauses": [
+     "pdpl-45-2021-en:23(1)",
+     "pdpl-45-2021-en:23(2)"
+    ],
+    "document": "pdpl-45-2021-en",
+    "unit": "23"
+   },
+   {
+    "clauses": [
+     "pdpl-45-2021-en:24(1)",
+     "pdpl-45-2021-en:24(2)"
+    ],
+    "document": "pdpl-45-2021-en",
+    "unit": "24"
+   },
+   {
+    "clauses": [
+     "tdra-cpr-v2-en:4.4",
+     "tdra-cpr-v2-en:4.4.1",
+     "tdra-cpr-v2-en:4.4.2",
+     "tdra-cpr-v2-en:4.4.3"
+    ],
+    "document": "tdra-cpr-v2-en",
+    "unit": "4.4"
+   },
+   {
+    "clauses": [
+     "tdra-cpr-v2-en:4.7",
+     "tdra-cpr-v2-en:4.7.1",
+     "tdra-cpr-v2-en:4.7.2",
+     "tdra-cpr-v2-en:4.7.3"
+    ],
+    "document": "tdra-cpr-v2-en",
+    "unit": "4.7"
+   },
+   {
+    "clauses": [
+     "tdra-cpr-v2-en:4.17",
+     "tdra-cpr-v2-en:4.17.1",
+     "tdra-cpr-v2-en:4.17.3"
+    ],
+    "document": "tdra-cpr-v2-en",
+    "unit": "4.17"
+   },
+   {
+    "clauses": [
+     "tdra-cpr-v2-en:4.22",
+     "tdra-cpr-v2-en:4.22.1",
+     "tdra-cpr-v2-en:4.22.2",
+     "tdra-cpr-v2-en:4.22.3",
+     "tdra-cpr-v2-en:4.22.4"
+    ],
+    "document": "tdra-cpr-v2-en",
+    "unit": "4.22"
+   },
+   {
+    "clauses": [
+     "tdra-cpr-v2-en:4.23",
+     "tdra-cpr-v2-en:4.23.2",
+     "tdra-cpr-v2-en:4.23.3"
+    ],
+    "document": "tdra-cpr-v2-en",
+    "unit": "4.23"
+   },
+   {
+    "clauses": [
+     "tdra-cpr-v2-en:17.4",
+     "tdra-cpr-v2-en:17.4.1"
+    ],
+    "document": "tdra-cpr-v2-en",
+    "unit": "17.4"
+   },
+   {
+    "clauses": [
+     "tdra-cpr-v2-en:22.1.1",
+     "tdra-cpr-v2-en:22.1.2"
+    ],
+    "document": "tdra-cpr-v2-en",
+    "unit": "22.1"
+   },
+   {
+    "clauses": [
+     "tdra-cpr-v2-en:26.7.1",
+     "tdra-cpr-v2-en:26.7.2"
+    ],
+    "document": "tdra-cpr-v2-en",
+    "unit": "26.7"
+   },
+   {
+    "clauses": [
+     "tdra-cpr-v2-en:26.13.1",
+     "tdra-cpr-v2-en:26.13.2",
+     "tdra-cpr-v2-en:26.13.3"
+    ],
+    "document": "tdra-cpr-v2-en",
+    "unit": "26.13"
+   },
+   {
+    "clauses": [
+     "tdra-cpr-v2-en:26.14.1",
+     "tdra-cpr-v2-en:26.14.2"
+    ],
+    "document": "tdra-cpr-v2-en",
+    "unit": "26.14"
+   },
+   {
+    "clauses": [
+     "tdra-registration-policy-2011-en:6.1.1",
+     "tdra-registration-policy-2011-en:6.1.2"
+    ],
+    "document": "tdra-registration-policy-2011-en",
+    "unit": "6.1"
+   }
+  ],
+  "figures": {
+   "ctx2-bge-m3": {
+    "found": {
+     "ar": 49,
+     "en": 49
+    },
+    "handed": {
+     "ar": 98,
+     "en": 96
+    },
+    "handed_mandate_families": {
+     "ar": 101,
+     "en": 99
+    },
+    "length": {
+     "ar": {
+      "clauses_max": 8,
+      "clauses_mean": 8.0,
+      "queries": 28,
+      "words_max": 6647,
+      "words_mean": 1113.5,
+      "words_total": 31179
+     },
+     "en": {
+      "clauses_max": 8,
+      "clauses_mean": 8.0,
+      "queries": 28,
+      "words_max": 6919,
+      "words_mean": 1086.6,
+      "words_total": 30424
+     }
+    }
+   },
+   "ctx2-bge-m3@12": {
+    "found": {
+     "ar": 53,
+     "en": 54
+    },
+    "handed": {
+     "ar": 99,
+     "en": 97
+    },
+    "length": {
+     "ar": {
+      "clauses_max": 12,
+      "clauses_mean": 12.0,
+      "queries": 28,
+      "words_max": 7375,
+      "words_mean": 1617.4,
+      "words_total": 45287
+     },
+     "en": {
+      "clauses_max": 12,
+      "clauses_mean": 12.0,
+      "queries": 28,
+      "words_max": 8198,
+      "words_mean": 1598.1,
+      "words_total": 44746
+     }
+    }
+   },
+   "fam-ctx2-bge-m3": {
+    "found": {
+     "ar": 58,
+     "en": 57
+    },
+    "handed": {
+     "ar": 105,
+     "en": 101
+    },
+    "handed_mandate_families": {
+     "ar": 107,
+     "en": 103
+    },
+    "length": {
+     "ar": {
+      "clauses_max": 17,
+      "clauses_mean": 11.39,
+      "queries": 28,
+      "words_max": 6757,
+      "words_mean": 1280.1,
+      "words_total": 35844
+     },
+     "en": {
+      "clauses_max": 16,
+      "clauses_mean": 11.21,
+      "queries": 28,
+      "words_max": 6996,
+      "words_mean": 1173.8,
+      "words_total": 32866
+     }
+    }
+   }
+  },
+  "inputs_sha256": "1586a7c53a0a6d67999ea50dde92dd9784380c107c61eebc3e7d1c607b657987",
+  "lists": {
+   "ctx2-bge-m3@12": {
+    "S1-1": {
+     "ar": [
+      "tdra-cpr-v2-en:26.4.5",
+      "tdra-cpr-v2-en:4.22",
+      "tdra-cpr-v2-en:2.1.7",
+      "tdra-cpr-v2-en:4.22.4",
+      "cabinet-56-2024-en:5(7)",
+      "tdra-cpr-v2-en:4.17.3",
+      "tdra-cpr-v2-en:4.4.3",
+      "consumer-law-15-2020-en:26",
+      "tdra-cpr-v2-en:4.23.2",
+      "tdra-cpr-v2-en:4.4.1",
+      "tdra-cpr-v2-en:4.17",
+      "tdra-cpr-v2-en:26.13.1"
+     ],
+     "en": [
+      "consumer-law-15-2020-en:26",
+      "consumer-law-15-2020-en:8(4)",
+      "cabinet-56-2024-en:5(7)",
+      "spam-calls-v4-en:3.3",
+      "tdra-cpr-v2-en:26.4.5",
+      "cabinet-56-2024-en:5(6)",
+      "consumer-law-15-2020-en:25(1)",
+      "tdra-cpr-v2-en:2.1.7",
+      "cabinet-57-2024-en:7",
+      "spam-calls-v4-en:15.4",
+      "tdra-cpr-v2-en:4.17",
+      "tdra-cpr-v2-en:4.25.3"
+     ]
+    },
+    "S1-2": {
+     "ar": [
+      "tdra-cpr-v2-en:17.4.1",
+      "qos-v3-en:9.5",
+      "spam-calls-v4-en:15.4",
+      "licence-2-2026:16.3.2",
+      "spam-calls-v4-en:14.3",
+      "tdra-cpr-v2-en:9.4.2",
+      "telecom-law-3-2003-en:79 bis",
+      "tdra-cpr-v2-en:16.9.2",
+      "tdra-cpr-v2-en:4.17",
+      "tdra-cpr-v2-en:17.4",
+      "tdra-cpr-v2-en:17.3",
+      "spam-calls-v4-en:10.2"
+     ],
+     "en": [
+      "tdra-cpr-v2-en:17.4.1",
+      "qos-v3-en:9.5",
+      "licence-2-2026:16.3.2",
+      "spam-calls-v4-en:14.3",
+      "spam-calls-v4-en:15.4",
+      "telecom-law-3-2003-en:79 bis",
+      "tdra-cpr-v2-en:4.17",
+      "tdra-cpr-v2-en:17.2",
+      "tdra-cpr-v2-en:9.4.2",
+      "tdra-cpr-v2-en:17.3",
+      "cabinet-66-2023-en:43(5)",
+      "spam-calls-v4-en:3.3"
+     ]
+    },
+    "S1-3": {
+     "ar": [
+      "tdra-cpr-v2-en:17.4",
+      "tdra-cpr-v2-en:17.4.1",
+      "tdra-cpr-v2-en:17.3",
+      "licence-2-2026:9.4.3",
+      "consumer-law-15-2020-en:8(4)",
+      "tdra-cpr-v2-en:3.3",
+      "tdra-cpr-v2-en:24.10",
+      "tdra-cpr-v2-en:17.2",
+      "consumer-law-15-2020-en:25(1)",
+      "tdra-cpr-v2-en:4.25.3",
+      "tdra-cpr-v2-en:4.17.1",
+      "tdra-cpr-v2-en:20.11.1"
+     ],
+     "en": [
+      "tdra-cpr-v2-en:17.4",
+      "tdra-cpr-v2-en:16.9.2",
+      "tdra-cpr-v2-en:4.25.3",
+      "tdra-cpr-v2-en:17.4.1",
+      "tdra-cpr-v2-en:5.4.1",
+      "tdra-cpr-v2-en:4.17",
+      "tdra-cpr-v2-en:17.3",
+      "tdra-cpr-v2-en:4.22.2",
+      "tdra-cpr-v2-en:17.2",
+      "tdra-cpr-v2-en:4.22.4",
+      "cabinet-56-2024-en:5(7)",
+      "cabinet-66-2023-en:34(5)"
+     ]
+    },
+    "S1-4": {
+     "ar": [
+      "tdra-cpr-v2-en:4.23.3",
+      "tdra-cpr-v2-en:4.22.3",
+      "tdra-cpr-v2-en:4.7.2",
+      "etransactions-46-2021-en:10(1)",
+      "cabinet-66-2023-en:43(5)",
+      "tdra-cpr-v2-en:4.7.1",
+      "tdra-cpr-v2-en:16.9.2",
+      "cabinet-57-2024-en:7",
+      "etransactions-46-2021-en:13(5)",
+      "tdra-cpr-v2-en:4.6",
+      "pdpl-45-2021-en:6(1)",
+      "tdra-cpr-v2-en:4.7.3"
+     ],
+     "en": [
+      "tdra-cpr-v2-en:4.23.3",
+      "tdra-cpr-v2-en:4.22.3",
+      "tdra-cpr-v2-en:4.7.2",
+      "cabinet-66-2023-en:43(5)",
+      "etransactions-46-2021-en:10(1)",
+      "tdra-cpr-v2-en:4.7.3",
+      "tdra-cpr-v2-en:4.7.1",
+      "etransactions-46-2021-en:13(5)",
+      "pdpl-45-2021-en:18(2)",
+      "tdra-cpr-v2-en:16.9.2",
+      "tdra-cpr-v2-en:4.6",
+      "etransactions-46-2021-en:28(1)"
+     ]
+    },
+    "S1-5": {
+     "ar": [
+      "tdra-cpr-v2-en:4.20.1",
+      "tdra-cpr-v2-en:4.11",
+      "tdra-cpr-v2-en:4.17.1",
+      "etransactions-46-2021-en:33(4)",
+      "tdra-cpr-v2-en:4.7.1",
+      "tdra-cpr-v2-en:4.25.3",
+      "tdra-cpr-v2-en:20.11.1",
+      "tdra-cpr-v2-en:4.10",
+      "decision-16-2026-ar:4.17",
+      "tdra-cpr-v2-en:4.22.2",
+      "tdra-cpr-v2-en:4.7.2",
+      "tdra-cpr-v2-en:4.17.3"
+     ],
+     "en": [
+      "tdra-cpr-v2-en:4.7.2",
+      "tdra-cpr-v2-en:4.11",
+      "tdra-cpr-v2-en:4.20.1",
+      "tdra-cpr-v2-en:4.22.3",
+      "tdra-cpr-v2-en:4.23.3",
+      "tdra-cpr-v2-en:4.7.1",
+      "tdra-cpr-v2-en:4.22.2",
+      "tdra-cpr-v2-en:4.10",
+      "tdra-cpr-v2-en:4.7",
+      "tdra-cpr-v2-en:4.25.3",
+      "tdra-cpr-v2-en:4.7.3",
+      "etransactions-46-2021-en:10(1)"
+     ]
+    },
+    "S1-6": {
+     "ar": [
+      "tdra-cpr-v2-en:4.4",
+      "tdra-cpr-v2-en:17.2",
+      "tdra-cpr-v2-en:16.9.2",
+      "tdra-cpr-v2-en:9.4.2",
+      "tdra-cpr-v2-en:17.4.1",
+      "tdra-cpr-v2-en:4.7.3",
+      "cabinet-66-2023-en:43(5)",
+      "tdra-cpr-v2-en:4.3",
+      "tdra-cpr-v2-en:4.7",
+      "tdra-cpr-v2-en:4.6",
+      "tdra-cpr-v2-en:17.4",
+      "tdra-cpr-v2-en:4.4.2"
+     ],
+     "en": [
+      "tdra-cpr-v2-en:4.4",
+      "tdra-cpr-v2-en:9.4.2",
+      "tdra-cpr-v2-en:4.7.3",
+      "tdra-cpr-v2-en:17.2",
+      "tdra-cpr-v2-en:16.9.2",
+      "tdra-cpr-v2-en:4.3",
+      "cabinet-66-2023-en:43(5)",
+      "tdra-cpr-v2-en:4.7.2",
+      "tdra-cpr-v2-en:4.4.1",
+      "tdra-cpr-v2-en:4.7",
+      "tdra-cpr-v2-en:4.6",
+      "tdra-cpr-v2-en:4.9"
+     ]
+    },
+    "S2-1": {
+     "ar": [
+      "tdra-cpr-v2-en:26.4.5",
+      "tdra-cpr-v2-en:26.14.1",
+      "tdra-cpr-v2-en:26.7.1",
+      "tdra-cpr-v2-en:2.1.7",
+      "tdra-cpr-v2-en:26.13.1",
+      "tdra-cpr-v2-en:26.13.2",
+      "tdra-cpr-v2-en:26.7.2",
+      "tdra-cpr-v2-en:4.4.3",
+      "tdra-cpr-v2-en:26.11",
+      "tdra-cpr-v2-en:4.22",
+      "tdra-cpr-v2-en:4.4.1",
+      "tdra-cpr-v2-en:4.17.3"
+     ],
+     "en": [
+      "tdra-cpr-v2-en:26.4.5",
+      "consumer-law-15-2020-en:26",
+      "tdra-cpr-v2-en:2.1.7",
+      "cabinet-56-2024-en:5(7)",
+      "spam-calls-v4-en:3.3",
+      "consumer-law-15-2020-en:8(4)",
+      "tdra-cpr-v2-en:26.7.2",
+      "tdra-cpr-v2-en:26.14.1",
+      "tdra-cpr-v2-en:26.13.1",
+      "cabinet-56-2024-en:5(6)",
+      "tdra-cpr-v2-en:26.13.2",
+      "pdpl-45-2021-en:24(2)"
+     ]
+    },
+    "S2-2": {
+     "ar": [
+      "tdra-cpr-v2-en:17.4.1",
+      "tdra-cpr-v2-en:9.4.2",
+      "licence-2-2026:16.3.2",
+      "telecom-law-3-2003-en:79 bis",
+      "tdra-cpr-v2-en:17.4",
+      "tdra-cpr-v2-en:17.3",
+      "tdra-cpr-v2-en:17.2",
+      "consumer-law-15-2020-en:29",
+      "tdra-cpr-v2-en:16.9.2",
+      "consumer-law-15-2020-en:8(4)",
+      "tdra-cpr-v2-en:22.1.2",
+      "tdra-cpr-v2-en:4.4.3"
+     ],
+     "en": [
+      "tdra-cpr-v2-en:9.4.2",
+      "tdra-cpr-v2-en:17.4.1",
+      "cabinet-66-2023-en:43(5)",
+      "tdra-cpr-v2-en:17.2",
+      "tdra-cpr-v2-en:16.9.2",
+      "tdra-cpr-v2-en:17.4",
+      "tdra-cpr-v2-en:17.3",
+      "tdra-cpr-v2-en:28.26",
+      "telecom-law-3-2003-en:79 bis",
+      "tdra-cpr-v2-en:22.5",
+      "tdra-cpr-v2-en:4.7.3",
+      "tdra-cpr-v2-en:22.1.2"
+     ]
+    },
+    "S2-3": {
+     "ar": [
+      "tdra-cpr-v2-en:4.3",
+      "tdra-cpr-v2-en:4.7.3",
+      "tdra-cpr-v2-en:13.6",
+      "tdra-cpr-v2-en:13.4",
+      "tdra-cpr-v2-en:4.22.3",
+      "tdra-cpr-v2-en:4.6",
+      "tdra-cpr-v2-en:4.10",
+      "tdra-cpr-v2-en:4.22.1",
+      "tdra-cpr-v2-en:4.7.1",
+      "tdra-cpr-v2-en:4.4.2",
+      "tdra-cpr-v2-en:4.25.3",
+      "tdra-cpr-v2-en:28.26"
+     ],
+     "en": [
+      "cabinet-66-2023-en:43(5)",
+      "tdra-cpr-v2-en:4.7.3",
+      "tdra-cpr-v2-en:28.26",
+      "tdra-cpr-v2-en:4.3",
+      "tdra-cpr-v2-en:4.22.3",
+      "tdra-cpr-v2-en:13.6",
+      "tdra-cpr-v2-en:4.22.1",
+      "tdra-cpr-v2-en:4.23.3",
+      "tdra-cpr-v2-en:16.9.2",
+      "cabinet-66-2023-en:34(1)",
+      "tdra-cpr-v2-en:4.9",
+      "tdra-cpr-v2-en:2.1.7"
+     ]
+    },
+    "S2-4": {
+     "ar": [
+      "tdra-cpr-v2-en:26.7.2",
+      "tdra-cpr-v2-en:26.13.3",
+      "pdpl-45-2021-en:24(2)",
+      "tdra-cpr-v2-en:13.4",
+      "consumer-law-15-2020-en:8(4)",
+      "tdra-cpr-v2-en:13.6",
+      "tdra-cpr-v2-en:4.6",
+      "etransactions-46-2021-en:10(1)",
+      "tdra-cpr-v2-en:4.7.3",
+      "tdra-cpr-v2-en:26.13.2",
+      "tdra-cpr-v2-en:4.25.3",
+      "tdra-cpr-v2-en:4.3"
+     ],
+     "en": [
+      "tdra-cpr-v2-en:4.6",
+      "tdra-cpr-v2-en:4.3",
+      "tdra-cpr-v2-en:4.7.3",
+      "pdpl-45-2021-en:24(2)",
+      "tdra-cpr-v2-en:26.13.3",
+      "tdra-cpr-v2-en:26.7.2",
+      "tdra-cpr-v2-en:22.2",
+      "tdra-cpr-v2-en:22.1.1",
+      "etransactions-46-2021-en:13(5)",
+      "tdra-cpr-v2-en:4.7.1",
+      "tdra-cpr-v2-en:22.5",
+      "tdra-cpr-v2-en:4.7"
+     ]
+    },
+    "S2-5": {
+     "ar": [
+      "qos-v3-en:9.5",
+      "decision-16-2026-ar:4.18",
+      "tdra-cpr-v2-en:26.7.2",
+      "tdra-cpr-v2-en:4.25.3",
+      "tdra-cpr-v2-en:26.14.2",
+      "tdra-cpr-v2-en:26.13.3",
+      "tdra-cpr-v2-en:26.6",
+      "tdra-cpr-v2-en:4.10",
+      "tdra-cpr-v2-en:26.16.1",
+      "pdpl-45-2021-en:25",
+      "cabinet-57-2024-en:7",
+      "licence-2-2026:9.2.4"
+     ],
+     "en": [
+      "tdra-cpr-v2-en:26.13.3",
+      "pdpl-45-2021-en:25",
+      "decision-16-2026-ar:4.18",
+      "qos-v3-en:9.5",
+      "tdra-cpr-v2-en:26.14.2",
+      "cabinet-57-2024-en:7",
+      "tdra-cpr-v2-en:26.16.1",
+      "tdra-cpr-v2-en:26.7.2",
+      "tdra-cpr-v2-en:26.13.2",
+      "tdra-cpr-v2-en:5.4.1",
+      "tdra-cpr-v2-en:3.9",
+      "licence-2-2026:9.2.4"
+     ]
+    },
+    "S2-6": {
+     "ar": [
+      "tdra-cpr-v2-en:26.11",
+      "tdra-cpr-v2-en:26.13.2",
+      "tdra-cpr-v2-en:26.2",
+      "tdra-cpr-v2-en:26.16.1",
+      "tdra-cpr-v2-en:24.11",
+      "tdra-cpr-v2-en:26.13.3",
+      "tdra-cpr-v2-en:26.7.2",
+      "tdra-cpr-v2-en:26.4.5",
+      "tdra-cpr-v2-en:26.13.1",
+      "tdra-cpr-v2-en:26.14.1",
+      "licence-2-2026:9.2.4",
+      "licence-2-2026:9.3"
+     ],
+     "en": [
+      "tdra-cpr-v2-en:26.13.2",
+      "tdra-cpr-v2-en:26.13.3",
+      "tdra-cpr-v2-en:26.11",
+      "licence-2-2026:9.2.4",
+      "tdra-cpr-v2-en:24.11",
+      "tdra-cpr-v2-en:26.16.1",
+      "licence-2-2026:9.3",
+      "tdra-cpr-v2-en:26.2",
+      "tdra-cpr-v2-en:26.13.1",
+      "tdra-cpr-v2-en:26.4.5",
+      "tdra-cpr-v2-en:26.14.1",
+      "tdra-cpr-v2-en:2.1.7"
+     ]
+    },
+    "S3-1": {
+     "ar": [
+      "consumer-law-15-2020-en:4(5)",
+      "tdra-cpr-v2-en:24.7",
+      "tdra-cpr-v2-en:28.26",
+      "tdra-cpr-v2-en:28.11",
+      "tdra-cpr-v2-en:26.7.2",
+      "pdpl-45-2021-en:17",
+      "tdra-cpr-v2-en:4.3",
+      "tdra-cpr-v2-en:4.22.1",
+      "tdra-cpr-v2-en:13.4",
+      "tdra-cpr-v2-en:4.7.3",
+      "tdra-cpr-v2-en:13.6",
+      "tdra-cpr-v2-en:24.6"
+     ],
+     "en": [
+      "consumer-law-15-2020-en:4(5)",
+      "tdra-cpr-v2-en:24.7",
+      "pdpl-45-2021-en:17",
+      "tdra-cpr-v2-en:28.26",
+      "tdra-cpr-v2-en:4.3",
+      "tdra-cpr-v2-en:28.11",
+      "tdra-cpr-v2-en:26.7.2",
+      "tdra-cpr-v2-en:4.22.1",
+      "tdra-cpr-v2-en:4.7.3",
+      "pdpl-45-2021-en:18(1)",
+      "pdpl-45-2021-en:13(1)",
+      "spam-calls-v4-en:10.2"
+     ]
+    },
+    "S3-2": {
+     "ar": [
+      "tdra-cpr-v2-en:28.26",
+      "tdra-cpr-v2-en:17.4.1",
+      "tdra-cpr-v2-en:24.6",
+      "tdra-cpr-v2-en:24.11",
+      "tdra-cpr-v2-en:17.4",
+      "tdra-cpr-v2-en:22.4",
+      "tdra-cpr-v2-en:24.7",
+      "child-digital-safety-26-2025-en:7(1)",
+      "tdra-cpr-v2-en:28.11",
+      "tdra-cpr-v2-en:16.9.2",
+      "tdra-cpr-v2-en:24.9",
+      "tdra-cpr-v2-en:4.7.2"
+     ],
+     "en": [
+      "tdra-cpr-v2-en:17.4.1",
+      "consumer-law-15-2020-en:26",
+      "tdra-cpr-v2-en:24.11",
+      "tdra-cpr-v2-en:28.26",
+      "tdra-cpr-v2-en:17.3",
+      "consumer-law-15-2020-en:25(1)",
+      "spam-calls-v4-en:10.2",
+      "tdra-cpr-v2-en:17.4",
+      "tdra-cpr-v2-en:24.6",
+      "tdra-cpr-v2-en:26.13.2",
+      "tdra-cpr-v2-en:16.9.2",
+      "cabinet-56-2024-en:5(7)"
+     ]
+    },
+    "S3-3": {
+     "ar": [
+      "pdpl-45-2021-en:22",
+      "pdpl-45-2021-en:23(1)",
+      "pdpl-45-2021-en:23(2)",
+      "pdpl-45-2021-en:22(1)",
+      "pdpl-45-2021-en:13(1)",
+      "tdra-cpr-v2-en:24.11",
+      "tdra-cpr-v2-en:17.4.1",
+      "pdpl-45-2021-en:24(1)",
+      "tdra-cpr-v2-en:13.8",
+      "tdra-cpr-v2-en:4.7.2",
+      "tdra-cpr-v2-en:4.6",
+      "tdra-cpr-v2-en:4.22.4"
+     ],
+     "en": [
+      "pdpl-45-2021-en:22",
+      "pdpl-45-2021-en:23(1)",
+      "pdpl-45-2021-en:22(1)",
+      "pdpl-45-2021-en:23(2)",
+      "cabinet-66-2023-en:43(5)",
+      "pdpl-45-2021-en:13(1)",
+      "tdra-cpr-v2-en:17.4.1",
+      "tdra-cpr-v2-en:4.7.2",
+      "tdra-cpr-v2-en:4.9",
+      "tdra-cpr-v2-en:13.8",
+      "consumer-law-15-2020-en:25(1)",
+      "tdra-cpr-v2-en:4.22.4"
+     ]
+    },
+    "S3-4": {
+     "ar": [
+      "tdra-cpr-v2-en:13.4",
+      "pdpl-45-2021-en:17",
+      "pdpl-45-2021-en:13(1)",
+      "spam-calls-v4-en:10.2",
+      "tdra-cpr-v2-en:26.13.3",
+      "tdra-cpr-v2-en:13.8",
+      "pdpl-45-2021-en:24(2)",
+      "pdpl-45-2021-en:13(2)",
+      "tdra-cpr-v2-en:26.13.2",
+      "licence-2-2026:9.4.3",
+      "tdra-cpr-v2-en:24.11",
+      "pdpl-45-2021-en:6(1)"
+     ],
+     "en": [
+      "tdra-cpr-v2-en:26.13.2",
+      "licence-2-2026:9.4.3",
+      "tdra-cpr-v2-en:13.4",
+      "tdra-cpr-v2-en:26.16.1",
+      "cabinet-66-2023-en:34(1)",
+      "spam-calls-v4-en:10.2",
+      "tdra-cpr-v2-en:22.1.1",
+      "pdpl-45-2021-en:13(1)",
+      "spam-calls-v4-en:14.3",
+      "tdra-cpr-v2-en:5.4.1",
+      "tdra-cpr-v2-en:3.9",
+      "tdra-cpr-v2-en:22.1.2"
+     ]
+    },
+    "S3-5": {
+     "ar": [
+      "cabinet-56-2024-en:5(7)",
+      "spam-calls-v4-en:10.2",
+      "cabinet-56-2024-en:5(6)",
+      "tdra-cpr-v2-en:17.4.1",
+      "tdra-cpr-v2-en:26.13.3",
+      "cabinet-56-2024-en:4",
+      "tdra-cpr-v2-en:13.8",
+      "spam-calls-v4-en:14.3",
+      "tdra-cpr-v2-en:26.13.2",
+      "tdra-cpr-v2-en:26.16.1",
+      "tdra-cpr-v2-en:28.11",
+      "tdra-cpr-v2-en:28.25"
+     ],
+     "en": [
+      "cabinet-56-2024-en:5(7)",
+      "spam-calls-v4-en:10.2",
+      "cabinet-56-2024-en:5(6)",
+      "tdra-cpr-v2-en:28.25",
+      "tdra-cpr-v2-en:28.26",
+      "tdra-cpr-v2-en:16.9.2",
+      "spam-calls-v4-en:14.3",
+      "spam-calls-v4-en:15.4",
+      "cabinet-57-2024-en:7",
+      "spam-calls-v4-en:9.5",
+      "tdra-cpr-v2-en:28.11",
+      "tdra-cpr-v2-en:26.13.3"
+     ]
+    },
+    "S4-1": {
+     "ar": [
+      "tdra-cpr-v2-en:22.1.1",
+      "tdra-cpr-v2-en:22.2",
+      "tdra-cpr-v2-en:22.4",
+      "tdra-cpr-v2-en:22.1.2",
+      "licence-2-2026:16.3.2",
+      "decision-16-2026-ar:4.18",
+      "tdra-cpr-v2-en:22.3",
+      "tdra-cpr-v2-en:17.2",
+      "tdra-cpr-v2-en:22.5",
+      "licence-2-2026:16.3.3",
+      "tdra-cpr-v2-en:17.4.1",
+      "tdra-cpr-v2-en:16.9.2"
+     ],
+     "en": [
+      "tdra-cpr-v2-en:22.4",
+      "tdra-cpr-v2-en:22.1.1",
+      "tdra-cpr-v2-en:22.1.2",
+      "tdra-cpr-v2-en:22.2",
+      "tdra-cpr-v2-en:13.6",
+      "tdra-cpr-v2-en:22.3",
+      "cabinet-57-2024-en:7",
+      "tdra-cpr-v2-en:26.13.3",
+      "tdra-cpr-v2-en:13.4",
+      "decision-16-2026-ar:4.18",
+      "tdra-cpr-v2-en:16.9.2",
+      "licence-2-2026:16.3.3"
+     ]
+    },
+    "S4-2": {
+     "ar": [
+      "tdra-cpr-v2-en:22.1.1",
+      "decision-16-2026-ar:4.18",
+      "spam-calls-v4-en:14.3",
+      "tdra-cpr-v2-en:24.6",
+      "tdra-cpr-v2-en:22.2",
+      "tdra-cpr-v2-en:17.4",
+      "pdpl-45-2021-en:9(2)",
+      "tdra-cpr-v2-en:22.4",
+      "tdra-cpr-v2-en:5.4.1",
+      "tdra-cpr-v2-en:17.2",
+      "decision-16-2026-ar:4.17",
+      "tdra-cpr-v2-en:4.25.3"
+     ],
+     "en": [
+      "tdra-cpr-v2-en:22.1.1",
+      "tdra-cpr-v2-en:5.4.1",
+      "tdra-cpr-v2-en:22.2",
+      "spam-calls-v4-en:14.3",
+      "tdra-cpr-v2-en:22.4",
+      "tdra-cpr-v2-en:17.2",
+      "tdra-cpr-v2-en:17.3",
+      "tdra-cpr-v2-en:4.25.3",
+      "tdra-cpr-v2-en:24.6",
+      "decision-16-2026-ar:4.18",
+      "tdra-cpr-v2-en:4.22.4",
+      "pdpl-45-2021-en:13(2)"
+     ]
+    },
+    "S4-3": {
+     "ar": [
+      "tdra-cpr-v2-en:22.2",
+      "tdra-cpr-v2-en:22.1.2",
+      "tdra-cpr-v2-en:22.1.1",
+      "tdra-cpr-v2-en:22.3",
+      "tdra-cpr-v2-en:22.5",
+      "tdra-cpr-v2-en:22.4",
+      "decision-16-2026-ar:4.18",
+      "tdra-cpr-v2-en:26.13.3",
+      "tdra-cpr-v2-en:4.7.3",
+      "tdra-cpr-v2-en:17.4",
+      "tdra-cpr-v2-en:16.9.2",
+      "spam-calls-v4-en:14.3"
+     ],
+     "en": [
+      "tdra-cpr-v2-en:22.4",
+      "tdra-cpr-v2-en:22.1.1",
+      "tdra-cpr-v2-en:22.2",
+      "tdra-cpr-v2-en:22.1.2",
+      "tdra-cpr-v2-en:22.3",
+      "licence-2-2026:16.3.3",
+      "tdra-cpr-v2-en:17.2",
+      "tdra-cpr-v2-en:16.9.2",
+      "tdra-cpr-v2-en:22.5",
+      "decision-16-2026-ar:4.18",
+      "tdra-cpr-v2-en:17.4",
+      "spam-calls-v4-en:14.3"
+     ]
+    },
+    "S4-4": {
+     "ar": [
+      "tdra-cpr-v2-en:22.3",
+      "tdra-cpr-v2-en:13.6",
+      "tdra-cpr-v2-en:22.1.1",
+      "tdra-cpr-v2-en:22.2",
+      "tdra-cpr-v2-en:22.1.2",
+      "tdra-cpr-v2-en:22.5",
+      "tdra-cpr-v2-en:22.4",
+      "tdra-cpr-v2-en:4.7.3",
+      "pdpl-45-2021-en:18(4)",
+      "tdra-cpr-v2-en:13.4",
+      "tdra-cpr-v2-en:4.3",
+      "pdpl-45-2021-en:4(9)"
+     ],
+     "en": [
+      "tdra-cpr-v2-en:22.1.1",
+      "tdra-cpr-v2-en:22.3",
+      "pdpl-45-2021-en:18(4)",
+      "tdra-cpr-v2-en:13.6",
+      "tdra-cpr-v2-en:4.3",
+      "tdra-cpr-v2-en:22.1.2",
+      "tdra-cpr-v2-en:22.4",
+      "tdra-cpr-v2-en:22.2",
+      "licence-2-2026:9.4.3",
+      "tdra-cpr-v2-en:4.7.3",
+      "tdra-cpr-v2-en:24.10",
+      "tdra-cpr-v2-en:22.5"
+     ]
+    },
+    "S4-5": {
+     "ar": [
+      "pdpl-45-2021-en:18(4)",
+      "pdpl-45-2021-en:9(1)",
+      "pdpl-45-2021-en:25",
+      "pdpl-45-2021-en:21(2)",
+      "tdra-cpr-v2-en:26.14.2",
+      "tdra-cpr-v2-en:26.6",
+      "cabinet-57-2024-en:7",
+      "pdpl-45-2021-en:6(1)",
+      "tdra-cpr-v2-en:26.13.2",
+      "pdpl-45-2021-en:13(1)",
+      "pdpl-45-2021-en:24(1)",
+      "pdpl-45-2021-en:24(2)"
+     ],
+     "en": [
+      "tdra-cpr-v2-en:5.4.1",
+      "tdra-cpr-v2-en:4.23.2",
+      "tdra-cpr-v2-en:4.10",
+      "tdra-cpr-v2-en:4.4",
+      "tdra-cpr-v2-en:4.25.3",
+      "tdra-cpr-v2-en:4.7.3",
+      "tdra-cpr-v2-en:24.11",
+      "tdra-cpr-v2-en:4.7.1",
+      "tdra-cpr-v2-en:4.17.1",
+      "tdra-cpr-v2-en:4.3",
+      "tdra-cpr-v2-en:4.9",
+      "tdra-cpr-v2-en:4.22.4"
+     ]
+    },
+    "S5-1": {
+     "ar": [
+      "tdra-cpr-v2-en:26.16.1",
+      "tdra-cpr-v2-en:26.11",
+      "licence-2-2026:9.3",
+      "tdra-cpr-v2-en:26.13.2",
+      "tdra-cpr-v2-en:26.14.2",
+      "tdra-cpr-v2-en:26.13.3",
+      "tdra-cpr-v2-en:26.4.5",
+      "tdra-cpr-v2-en:26.14.1",
+      "tdra-cpr-v2-en:26.13.1",
+      "tdra-cpr-v2-en:26.2",
+      "tdra-cpr-v2-en:26.7.2",
+      "licence-2-2026:9.2.4"
+     ],
+     "en": [
+      "tdra-cpr-v2-en:26.16.1",
+      "tdra-cpr-v2-en:26.14.2",
+      "tdra-cpr-v2-en:26.13.3",
+      "tdra-cpr-v2-en:26.13.2",
+      "licence-2-2026:9.3",
+      "tdra-cpr-v2-en:26.11",
+      "licence-2-2026:9.2.4",
+      "tdra-cpr-v2-en:26.2",
+      "tdra-cpr-v2-en:26.13.1",
+      "tdra-cpr-v2-en:26.14.1",
+      "decision-16-2026-ar:4.18",
+      "tdra-cpr-v2-en:26.4.5"
+     ]
+    },
+    "S5-2": {
+     "ar": [
+      "tdra-cpr-v2-en:26.11",
+      "licence-2-2026:9.3",
+      "tdra-cpr-v2-en:26.16.1",
+      "tdra-cpr-v2-en:22.4",
+      "tdra-cpr-v2-en:13.6",
+      "tdra-cpr-v2-en:22.1.2",
+      "tdra-cpr-v2-en:24.11",
+      "tdra-cpr-v2-en:22.3",
+      "licence-2-2026:3.4.1",
+      "tdra-cpr-v2-en:22.5",
+      "tdra-cpr-v2-en:26.4.5",
+      "licence-2-2026:16.3.3"
+     ],
+     "en": [
+      "tdra-cpr-v2-en:26.11",
+      "licence-2-2026:9.3",
+      "tdra-cpr-v2-en:26.16.1",
+      "tdra-cpr-v2-en:22.5",
+      "licence-2-2026:16.3.3",
+      "tdra-cpr-v2-en:22.4",
+      "tdra-cpr-v2-en:22.1.1",
+      "tdra-cpr-v2-en:22.1.2",
+      "tdra-cpr-v2-en:26.14.1",
+      "tdra-cpr-v2-en:4.4",
+      "tdra-cpr-v2-en:24.11",
+      "tdra-cpr-v2-en:22.3"
+     ]
+    },
+    "S5-3": {
+     "ar": [
+      "decision-16-2026-ar:4.18",
+      "tdra-cpr-v2-en:13.8",
+      "spam-calls-v4-en:10.2",
+      "tdra-cpr-v2-en:22.1.1",
+      "cabinet-56-2024-en:5(7)",
+      "tdra-cpr-v2-en:24.6",
+      "spam-calls-v4-en:15.4",
+      "spam-calls-v4-en:3.3",
+      "tdra-cpr-v2-en:13.6",
+      "tdra-cpr-v2-en:13.4",
+      "spam-calls-v4-en:14.3",
+      "tdra-cpr-v2-en:22.2"
+     ],
+     "en": [
+      "decision-16-2026-ar:4.18",
+      "decision-16-2026-ar:4.17",
+      "spam-calls-v4-en:14.3",
+      "tdra-cpr-v2-en:13.6",
+      "telecom-law-3-2003-en:72(2)",
+      "tdra-cpr-v2-en:13.8",
+      "tdra-cpr-v2-en:16.9.2",
+      "spam-calls-v4-en:3.3",
+      "tdra-cpr-v2-en:22.1.1",
+      "tdra-cpr-v2-en:13.4",
+      "tdra-cpr-v2-en:26.13.3",
+      "tdra-cpr-v2-en:22.4"
+     ]
+    },
+    "S5-4": {
+     "ar": [
+      "spam-calls-v4-en:14.3",
+      "decision-16-2026-ar:4.18",
+      "decision-16-2026-ar:4.17",
+      "tdra-cpr-v2-en:20.11.1",
+      "spam-calls-v4-en:10.2",
+      "tdra-cpr-v2-en:13.8",
+      "spam-calls-v4-en:3.3",
+      "tdra-cpr-v2-en:22.1.1",
+      "tdra-cpr-v2-en:28.26",
+      "tdra-cpr-v2-en:4.17.1",
+      "tdra-cpr-v2-en:22.4",
+      "qos-v3-en:9.5"
+     ],
+     "en": [
+      "spam-calls-v4-en:14.3",
+      "tdra-cpr-v2-en:20.11.1",
+      "decision-16-2026-ar:4.17",
+      "spam-calls-v4-en:3.3",
+      "tdra-cpr-v2-en:4.17.1",
+      "spam-calls-v4-en:15.4",
+      "decision-16-2026-ar:4.18",
+      "spam-calls-v4-en:10.2",
+      "tdra-cpr-v2-en:13.8",
+      "qos-v3-en:9.5",
+      "tdra-cpr-v2-en:28.26",
+      "tdra-cpr-v2-en:4.25.3"
+     ]
+    },
+    "S5-5": {
+     "ar": [
+      "decision-16-2026-ar:4.18",
+      "tdra-cpr-v2-en:20.11.1",
+      "tdra-cpr-v2-en:4.17.1",
+      "decision-16-2026-ar:4.17",
+      "pdpl-45-2021-en:13(2)",
+      "pdpl-45-2021-en:18(4)",
+      "pdpl-45-2021-en:9(2)",
+      "tdra-cpr-v2-en:13.8",
+      "pdpl-45-2021-en:12(2)",
+      "pdpl-45-2021-en:13(1)",
+      "pdpl-45-2021-en:8(1)",
+      "tdra-cpr-v2-en:4.17.3"
+     ],
+     "en": [
+      "tdra-cpr-v2-en:20.11.1",
+      "tdra-cpr-v2-en:4.17.1",
+      "decision-16-2026-ar:4.18",
+      "decision-16-2026-ar:4.17",
+      "spam-calls-v4-en:14.3",
+      "tdra-cpr-v2-en:24.5",
+      "tdra-cpr-v2-en:24.10",
+      "tdra-cpr-v2-en:4.17.3",
+      "tdra-cpr-v2-en:24.6",
+      "tdra-cpr-v2-en:4.22.4",
+      "licence-2-2026:9.4.3",
+      "etransactions-46-2021-en:33(4)"
+     ]
+    },
+    "S5-6": {
+     "ar": [
+      "tdra-cpr-v2-en:26.16.1",
+      "tdra-cpr-v2-en:26.13.3",
+      "decision-16-2026-ar:4.18",
+      "tdra-cpr-v2-en:26.14.2",
+      "licence-2-2026:9.3",
+      "tdra-cpr-v2-en:26.11",
+      "licence-2-2026:9.2.4",
+      "tdra-cpr-v2-en:24.11",
+      "tdra-cpr-v2-en:26.13.2",
+      "tdra-cpr-v2-en:24.6",
+      "licence-2-2026:9.4.3",
+      "tdra-cpr-v2-en:26.14.1"
+     ],
+     "en": [
+      "tdra-cpr-v2-en:26.16.1",
+      "tdra-cpr-v2-en:26.13.3",
+      "tdra-cpr-v2-en:26.14.2",
+      "tdra-cpr-v2-en:26.13.2",
+      "licence-2-2026:9.2.4",
+      "licence-2-2026:9.3",
+      "tdra-cpr-v2-en:26.11",
+      "decision-16-2026-ar:4.18",
+      "tdra-cpr-v2-en:26.14.1",
+      "tdra-cpr-v2-en:26.2",
+      "tdra-cpr-v2-en:24.11",
+      "licence-2-2026:9.4.3"
+     ]
+    }
+   },
+   "fam-ctx2-bge-m3": {
+    "S1-1": {
+     "ar": [
+      "tdra-cpr-v2-en:26.4.5",
+      "tdra-cpr-v2-en:4.22",
+      "tdra-cpr-v2-en:2.1.7",
+      "tdra-cpr-v2-en:4.22.4",
+      "cabinet-56-2024-en:5(7)",
+      "tdra-cpr-v2-en:4.17.3",
+      "tdra-cpr-v2-en:4.4.3",
+      "consumer-law-15-2020-en:26",
+      "tdra-cpr-v2-en:4.22.1",
+      "tdra-cpr-v2-en:4.22.2",
+      "tdra-cpr-v2-en:4.22.3",
+      "cabinet-56-2024-en:5(6)",
+      "tdra-cpr-v2-en:4.17",
+      "tdra-cpr-v2-en:4.17.1",
+      "tdra-cpr-v2-en:4.4",
+      "tdra-cpr-v2-en:4.4.1",
+      "tdra-cpr-v2-en:4.4.2"
+     ],
+     "en": [
+      "consumer-law-15-2020-en:26",
+      "consumer-law-15-2020-en:8(4)",
+      "cabinet-56-2024-en:5(7)",
+      "spam-calls-v4-en:3.3",
+      "tdra-cpr-v2-en:26.4.5",
+      "cabinet-56-2024-en:5(6)",
+      "consumer-law-15-2020-en:25(1)",
+      "tdra-cpr-v2-en:2.1.7"
+     ]
+    },
+    "S1-2": {
+     "ar": [
+      "tdra-cpr-v2-en:17.4.1",
+      "qos-v3-en:9.5",
+      "spam-calls-v4-en:15.4",
+      "licence-2-2026:16.3.2",
+      "spam-calls-v4-en:14.3",
+      "tdra-cpr-v2-en:9.4.2",
+      "telecom-law-3-2003-en:79 bis",
+      "tdra-cpr-v2-en:16.9.2",
+      "tdra-cpr-v2-en:17.4",
+      "licence-2-2026:16.3.3"
+     ],
+     "en": [
+      "tdra-cpr-v2-en:17.4.1",
+      "qos-v3-en:9.5",
+      "licence-2-2026:16.3.2",
+      "spam-calls-v4-en:14.3",
+      "spam-calls-v4-en:15.4",
+      "telecom-law-3-2003-en:79 bis",
+      "tdra-cpr-v2-en:4.17",
+      "tdra-cpr-v2-en:17.2",
+      "tdra-cpr-v2-en:17.4",
+      "licence-2-2026:16.3.3",
+      "tdra-cpr-v2-en:4.17.1",
+      "tdra-cpr-v2-en:4.17.3"
+     ]
+    },
+    "S1-3": {
+     "ar": [
+      "tdra-cpr-v2-en:17.4",
+      "tdra-cpr-v2-en:17.4.1",
+      "tdra-cpr-v2-en:17.3",
+      "licence-2-2026:9.4.3",
+      "consumer-law-15-2020-en:8(4)",
+      "tdra-cpr-v2-en:3.3",
+      "tdra-cpr-v2-en:24.10",
+      "tdra-cpr-v2-en:17.2"
+     ],
+     "en": [
+      "tdra-cpr-v2-en:17.4",
+      "tdra-cpr-v2-en:16.9.2",
+      "tdra-cpr-v2-en:4.25.3",
+      "tdra-cpr-v2-en:17.4.1",
+      "tdra-cpr-v2-en:5.4.1",
+      "tdra-cpr-v2-en:4.17",
+      "tdra-cpr-v2-en:17.3",
+      "tdra-cpr-v2-en:4.22.2",
+      "tdra-cpr-v2-en:4.17.1",
+      "tdra-cpr-v2-en:4.17.3",
+      "tdra-cpr-v2-en:4.22",
+      "tdra-cpr-v2-en:4.22.1",
+      "tdra-cpr-v2-en:4.22.3",
+      "tdra-cpr-v2-en:4.22.4"
+     ]
+    },
+    "S1-4": {
+     "ar": [
+      "tdra-cpr-v2-en:4.23.3",
+      "tdra-cpr-v2-en:4.22.3",
+      "tdra-cpr-v2-en:4.7.2",
+      "etransactions-46-2021-en:10(1)",
+      "cabinet-66-2023-en:43(5)",
+      "tdra-cpr-v2-en:4.7.1",
+      "tdra-cpr-v2-en:16.9.2",
+      "cabinet-57-2024-en:7",
+      "tdra-cpr-v2-en:4.23",
+      "tdra-cpr-v2-en:4.23.2",
+      "tdra-cpr-v2-en:4.22",
+      "tdra-cpr-v2-en:4.22.1",
+      "tdra-cpr-v2-en:4.22.2",
+      "tdra-cpr-v2-en:4.22.4",
+      "tdra-cpr-v2-en:4.7",
+      "tdra-cpr-v2-en:4.7.3"
+     ],
+     "en": [
+      "tdra-cpr-v2-en:4.23.3",
+      "tdra-cpr-v2-en:4.22.3",
+      "tdra-cpr-v2-en:4.7.2",
+      "cabinet-66-2023-en:43(5)",
+      "etransactions-46-2021-en:10(1)",
+      "tdra-cpr-v2-en:4.7.3",
+      "tdra-cpr-v2-en:4.7.1",
+      "etransactions-46-2021-en:13(5)",
+      "tdra-cpr-v2-en:4.23",
+      "tdra-cpr-v2-en:4.23.2",
+      "tdra-cpr-v2-en:4.22",
+      "tdra-cpr-v2-en:4.22.1",
+      "tdra-cpr-v2-en:4.22.2",
+      "tdra-cpr-v2-en:4.22.4",
+      "tdra-cpr-v2-en:4.7"
+     ]
+    },
+    "S1-5": {
+     "ar": [
+      "tdra-cpr-v2-en:4.20.1",
+      "tdra-cpr-v2-en:4.11",
+      "tdra-cpr-v2-en:4.17.1",
+      "etransactions-46-2021-en:33(4)",
+      "tdra-cpr-v2-en:4.7.1",
+      "tdra-cpr-v2-en:4.25.3",
+      "tdra-cpr-v2-en:20.11.1",
+      "tdra-cpr-v2-en:4.10",
+      "tdra-cpr-v2-en:4.17",
+      "tdra-cpr-v2-en:4.17.3",
+      "etransactions-46-2021-en:33(1)",
+      "tdra-cpr-v2-en:4.7",
+      "tdra-cpr-v2-en:4.7.2",
+      "tdra-cpr-v2-en:4.7.3"
+     ],
+     "en": [
+      "tdra-cpr-v2-en:4.7.2",
+      "tdra-cpr-v2-en:4.11",
+      "tdra-cpr-v2-en:4.20.1",
+      "tdra-cpr-v2-en:4.22.3",
+      "tdra-cpr-v2-en:4.23.3",
+      "tdra-cpr-v2-en:4.7.1",
+      "tdra-cpr-v2-en:4.22.2",
+      "tdra-cpr-v2-en:4.10",
+      "tdra-cpr-v2-en:4.7",
+      "tdra-cpr-v2-en:4.7.3",
+      "tdra-cpr-v2-en:4.22",
+      "tdra-cpr-v2-en:4.22.1",
+      "tdra-cpr-v2-en:4.22.4",
+      "tdra-cpr-v2-en:4.23",
+      "tdra-cpr-v2-en:4.23.2"
+     ]
+    },
+    "S1-6": {
+     "ar": [
+      "tdra-cpr-v2-en:4.4",
+      "tdra-cpr-v2-en:17.2",
+      "tdra-cpr-v2-en:16.9.2",
+      "tdra-cpr-v2-en:9.4.2",
+      "tdra-cpr-v2-en:17.4.1",
+      "tdra-cpr-v2-en:4.7.3",
+      "cabinet-66-2023-en:43(5)",
+      "tdra-cpr-v2-en:4.3",
+      "tdra-cpr-v2-en:4.4.1",
+      "tdra-cpr-v2-en:4.4.2",
+      "tdra-cpr-v2-en:4.4.3",
+      "tdra-cpr-v2-en:17.4",
+      "tdra-cpr-v2-en:4.7",
+      "tdra-cpr-v2-en:4.7.1",
+      "tdra-cpr-v2-en:4.7.2"
+     ],
+     "en": [
+      "tdra-cpr-v2-en:4.4",
+      "tdra-cpr-v2-en:9.4.2",
+      "tdra-cpr-v2-en:4.7.3",
+      "tdra-cpr-v2-en:17.2",
+      "tdra-cpr-v2-en:16.9.2",
+      "tdra-cpr-v2-en:4.3",
+      "cabinet-66-2023-en:43(5)",
+      "tdra-cpr-v2-en:4.7.2",
+      "tdra-cpr-v2-en:4.4.1",
+      "tdra-cpr-v2-en:4.4.2",
+      "tdra-cpr-v2-en:4.4.3",
+      "tdra-cpr-v2-en:4.7",
+      "tdra-cpr-v2-en:4.7.1"
+     ]
+    },
+    "S2-1": {
+     "ar": [
+      "tdra-cpr-v2-en:26.4.5",
+      "tdra-cpr-v2-en:26.14.1",
+      "tdra-cpr-v2-en:26.7.1",
+      "tdra-cpr-v2-en:2.1.7",
+      "tdra-cpr-v2-en:26.13.1",
+      "tdra-cpr-v2-en:26.13.2",
+      "tdra-cpr-v2-en:26.7.2",
+      "tdra-cpr-v2-en:4.4.3",
+      "tdra-cpr-v2-en:26.14.2",
+      "tdra-cpr-v2-en:26.13.3",
+      "tdra-cpr-v2-en:4.4",
+      "tdra-cpr-v2-en:4.4.1",
+      "tdra-cpr-v2-en:4.4.2"
+     ],
+     "en": [
+      "tdra-cpr-v2-en:26.4.5",
+      "consumer-law-15-2020-en:26",
+      "tdra-cpr-v2-en:2.1.7",
+      "cabinet-56-2024-en:5(7)",
+      "spam-calls-v4-en:3.3",
+      "consumer-law-15-2020-en:8(4)",
+      "tdra-cpr-v2-en:26.7.2",
+      "tdra-cpr-v2-en:26.14.1",
+      "cabinet-56-2024-en:5(6)",
+      "tdra-cpr-v2-en:26.7.1",
+      "tdra-cpr-v2-en:26.14.2"
+     ]
+    },
+    "S2-2": {
+     "ar": [
+      "tdra-cpr-v2-en:17.4.1",
+      "tdra-cpr-v2-en:9.4.2",
+      "licence-2-2026:16.3.2",
+      "telecom-law-3-2003-en:79 bis",
+      "tdra-cpr-v2-en:17.4",
+      "tdra-cpr-v2-en:17.3",
+      "tdra-cpr-v2-en:17.2",
+      "consumer-law-15-2020-en:29",
+      "licence-2-2026:16.3.3"
+     ],
+     "en": [
+      "tdra-cpr-v2-en:9.4.2",
+      "tdra-cpr-v2-en:17.4.1",
+      "cabinet-66-2023-en:43(5)",
+      "tdra-cpr-v2-en:17.2",
+      "tdra-cpr-v2-en:16.9.2",
+      "tdra-cpr-v2-en:17.4",
+      "tdra-cpr-v2-en:17.3",
+      "tdra-cpr-v2-en:28.26"
+     ]
+    },
+    "S2-3": {
+     "ar": [
+      "tdra-cpr-v2-en:4.3",
+      "tdra-cpr-v2-en:4.7.3",
+      "tdra-cpr-v2-en:13.6",
+      "tdra-cpr-v2-en:13.4",
+      "tdra-cpr-v2-en:4.22.3",
+      "tdra-cpr-v2-en:4.6",
+      "tdra-cpr-v2-en:4.10",
+      "tdra-cpr-v2-en:4.22.1",
+      "tdra-cpr-v2-en:4.7",
+      "tdra-cpr-v2-en:4.7.1",
+      "tdra-cpr-v2-en:4.7.2",
+      "tdra-cpr-v2-en:4.22",
+      "tdra-cpr-v2-en:4.22.2",
+      "tdra-cpr-v2-en:4.22.4"
+     ],
+     "en": [
+      "cabinet-66-2023-en:43(5)",
+      "tdra-cpr-v2-en:4.7.3",
+      "tdra-cpr-v2-en:28.26",
+      "tdra-cpr-v2-en:4.3",
+      "tdra-cpr-v2-en:4.22.3",
+      "tdra-cpr-v2-en:13.6",
+      "tdra-cpr-v2-en:4.22.1",
+      "tdra-cpr-v2-en:4.23.3",
+      "tdra-cpr-v2-en:4.7",
+      "tdra-cpr-v2-en:4.7.1",
+      "tdra-cpr-v2-en:4.7.2",
+      "tdra-cpr-v2-en:4.22",
+      "tdra-cpr-v2-en:4.22.2",
+      "tdra-cpr-v2-en:4.22.4",
+      "tdra-cpr-v2-en:4.23",
+      "tdra-cpr-v2-en:4.23.2"
+     ]
+    },
+    "S2-4": {
+     "ar": [
+      "tdra-cpr-v2-en:26.7.2",
+      "tdra-cpr-v2-en:26.13.3",
+      "pdpl-45-2021-en:24(2)",
+      "tdra-cpr-v2-en:13.4",
+      "consumer-law-15-2020-en:8(4)",
+      "tdra-cpr-v2-en:13.6",
+      "tdra-cpr-v2-en:4.6",
+      "etransactions-46-2021-en:10(1)",
+      "tdra-cpr-v2-en:26.7.1",
+      "tdra-cpr-v2-en:26.13.1",
+      "tdra-cpr-v2-en:26.13.2",
+      "pdpl-45-2021-en:24(1)"
+     ],
+     "en": [
+      "tdra-cpr-v2-en:4.6",
+      "tdra-cpr-v2-en:4.3",
+      "tdra-cpr-v2-en:4.7.3",
+      "pdpl-45-2021-en:24(2)",
+      "tdra-cpr-v2-en:26.13.3",
+      "tdra-cpr-v2-en:26.7.2",
+      "tdra-cpr-v2-en:22.2",
+      "tdra-cpr-v2-en:22.1.1",
+      "tdra-cpr-v2-en:4.7",
+      "tdra-cpr-v2-en:4.7.1",
+      "tdra-cpr-v2-en:4.7.2",
+      "pdpl-45-2021-en:24(1)",
+      "tdra-cpr-v2-en:26.13.1",
+      "tdra-cpr-v2-en:26.13.2",
+      "tdra-cpr-v2-en:26.7.1",
+      "tdra-cpr-v2-en:22.1.2"
+     ]
+    },
+    "S2-5": {
+     "ar": [
+      "qos-v3-en:9.5",
+      "decision-16-2026-ar:4.18",
+      "tdra-cpr-v2-en:26.7.2",
+      "tdra-cpr-v2-en:4.25.3",
+      "tdra-cpr-v2-en:26.14.2",
+      "tdra-cpr-v2-en:26.13.3",
+      "tdra-cpr-v2-en:26.6",
+      "tdra-cpr-v2-en:4.10",
+      "tdra-cpr-v2-en:26.7.1",
+      "tdra-cpr-v2-en:26.14.1",
+      "tdra-cpr-v2-en:26.13.1",
+      "tdra-cpr-v2-en:26.13.2"
+     ],
+     "en": [
+      "tdra-cpr-v2-en:26.13.3",
+      "pdpl-45-2021-en:25",
+      "decision-16-2026-ar:4.18",
+      "qos-v3-en:9.5",
+      "tdra-cpr-v2-en:26.14.2",
+      "cabinet-57-2024-en:7",
+      "tdra-cpr-v2-en:26.16.1",
+      "tdra-cpr-v2-en:26.7.2",
+      "tdra-cpr-v2-en:26.13.1",
+      "tdra-cpr-v2-en:26.13.2",
+      "tdra-cpr-v2-en:26.14.1",
+      "tdra-cpr-v2-en:26.7.1"
+     ]
+    },
+    "S2-6": {
+     "ar": [
+      "tdra-cpr-v2-en:26.11",
+      "tdra-cpr-v2-en:26.13.2",
+      "tdra-cpr-v2-en:26.2",
+      "tdra-cpr-v2-en:26.16.1",
+      "tdra-cpr-v2-en:24.11",
+      "tdra-cpr-v2-en:26.13.3",
+      "tdra-cpr-v2-en:26.7.2",
+      "tdra-cpr-v2-en:26.4.5",
+      "tdra-cpr-v2-en:26.13.1",
+      "tdra-cpr-v2-en:26.7.1"
+     ],
+     "en": [
+      "tdra-cpr-v2-en:26.13.2",
+      "tdra-cpr-v2-en:26.13.3",
+      "tdra-cpr-v2-en:26.11",
+      "licence-2-2026:9.2.4",
+      "tdra-cpr-v2-en:24.11",
+      "tdra-cpr-v2-en:26.16.1",
+      "licence-2-2026:9.3",
+      "tdra-cpr-v2-en:26.2",
+      "tdra-cpr-v2-en:26.13.1"
+     ]
+    },
+    "S3-1": {
+     "ar": [
+      "consumer-law-15-2020-en:4(5)",
+      "tdra-cpr-v2-en:24.7",
+      "tdra-cpr-v2-en:28.26",
+      "tdra-cpr-v2-en:28.11",
+      "tdra-cpr-v2-en:26.7.2",
+      "pdpl-45-2021-en:17",
+      "tdra-cpr-v2-en:4.3",
+      "tdra-cpr-v2-en:4.22.1",
+      "tdra-cpr-v2-en:26.7.1",
+      "tdra-cpr-v2-en:4.22",
+      "tdra-cpr-v2-en:4.22.2",
+      "tdra-cpr-v2-en:4.22.3",
+      "tdra-cpr-v2-en:4.22.4"
+     ],
+     "en": [
+      "consumer-law-15-2020-en:4(5)",
+      "tdra-cpr-v2-en:24.7",
+      "pdpl-45-2021-en:17",
+      "tdra-cpr-v2-en:28.26",
+      "tdra-cpr-v2-en:4.3",
+      "tdra-cpr-v2-en:28.11",
+      "tdra-cpr-v2-en:26.7.2",
+      "tdra-cpr-v2-en:4.22.1",
+      "tdra-cpr-v2-en:26.7.1",
+      "tdra-cpr-v2-en:4.22",
+      "tdra-cpr-v2-en:4.22.2",
+      "tdra-cpr-v2-en:4.22.3",
+      "tdra-cpr-v2-en:4.22.4"
+     ]
+    },
+    "S3-2": {
+     "ar": [
+      "tdra-cpr-v2-en:28.26",
+      "tdra-cpr-v2-en:17.4.1",
+      "tdra-cpr-v2-en:24.6",
+      "tdra-cpr-v2-en:24.11",
+      "tdra-cpr-v2-en:17.4",
+      "tdra-cpr-v2-en:22.4",
+      "tdra-cpr-v2-en:24.7",
+      "child-digital-safety-26-2025-en:7(1)"
+     ],
+     "en": [
+      "tdra-cpr-v2-en:17.4.1",
+      "consumer-law-15-2020-en:26",
+      "tdra-cpr-v2-en:24.11",
+      "tdra-cpr-v2-en:28.26",
+      "tdra-cpr-v2-en:17.3",
+      "consumer-law-15-2020-en:25(1)",
+      "spam-calls-v4-en:10.2",
+      "tdra-cpr-v2-en:17.4"
+     ]
+    },
+    "S3-3": {
+     "ar": [
+      "pdpl-45-2021-en:22",
+      "pdpl-45-2021-en:23(1)",
+      "pdpl-45-2021-en:23(2)",
+      "pdpl-45-2021-en:22(1)",
+      "pdpl-45-2021-en:13(1)",
+      "tdra-cpr-v2-en:24.11",
+      "tdra-cpr-v2-en:17.4.1",
+      "pdpl-45-2021-en:24(1)",
+      "pdpl-45-2021-en:13(2)",
+      "tdra-cpr-v2-en:17.4",
+      "pdpl-45-2021-en:24(2)"
+     ],
+     "en": [
+      "pdpl-45-2021-en:22",
+      "pdpl-45-2021-en:23(1)",
+      "pdpl-45-2021-en:22(1)",
+      "pdpl-45-2021-en:23(2)",
+      "cabinet-66-2023-en:43(5)",
+      "pdpl-45-2021-en:13(1)",
+      "tdra-cpr-v2-en:17.4.1",
+      "tdra-cpr-v2-en:4.7.2",
+      "pdpl-45-2021-en:13(2)",
+      "tdra-cpr-v2-en:17.4",
+      "tdra-cpr-v2-en:4.7",
+      "tdra-cpr-v2-en:4.7.1",
+      "tdra-cpr-v2-en:4.7.3"
+     ]
+    },
+    "S3-4": {
+     "ar": [
+      "tdra-cpr-v2-en:13.4",
+      "pdpl-45-2021-en:17",
+      "pdpl-45-2021-en:13(1)",
+      "spam-calls-v4-en:10.2",
+      "tdra-cpr-v2-en:26.13.3",
+      "tdra-cpr-v2-en:13.8",
+      "pdpl-45-2021-en:24(2)",
+      "pdpl-45-2021-en:13(2)",
+      "tdra-cpr-v2-en:26.13.1",
+      "tdra-cpr-v2-en:26.13.2",
+      "pdpl-45-2021-en:24(1)"
+     ],
+     "en": [
+      "tdra-cpr-v2-en:26.13.2",
+      "licence-2-2026:9.4.3",
+      "tdra-cpr-v2-en:13.4",
+      "tdra-cpr-v2-en:26.16.1",
+      "cabinet-66-2023-en:34(1)",
+      "spam-calls-v4-en:10.2",
+      "tdra-cpr-v2-en:22.1.1",
+      "pdpl-45-2021-en:13(1)",
+      "tdra-cpr-v2-en:26.13.1",
+      "tdra-cpr-v2-en:26.13.3",
+      "cabinet-66-2023-en:34(3)",
+      "cabinet-66-2023-en:34(5)",
+      "tdra-cpr-v2-en:22.1.2",
+      "pdpl-45-2021-en:13(2)"
+     ]
+    },
+    "S3-5": {
+     "ar": [
+      "cabinet-56-2024-en:5(7)",
+      "spam-calls-v4-en:10.2",
+      "cabinet-56-2024-en:5(6)",
+      "tdra-cpr-v2-en:17.4.1",
+      "tdra-cpr-v2-en:26.13.3",
+      "cabinet-56-2024-en:4",
+      "tdra-cpr-v2-en:13.8",
+      "spam-calls-v4-en:14.3",
+      "tdra-cpr-v2-en:17.4",
+      "tdra-cpr-v2-en:26.13.1",
+      "tdra-cpr-v2-en:26.13.2"
+     ],
+     "en": [
+      "cabinet-56-2024-en:5(7)",
+      "spam-calls-v4-en:10.2",
+      "cabinet-56-2024-en:5(6)",
+      "tdra-cpr-v2-en:28.25",
+      "tdra-cpr-v2-en:28.26",
+      "tdra-cpr-v2-en:16.9.2",
+      "spam-calls-v4-en:14.3",
+      "spam-calls-v4-en:15.4"
+     ]
+    },
+    "S4-1": {
+     "ar": [
+      "tdra-cpr-v2-en:22.1.1",
+      "tdra-cpr-v2-en:22.2",
+      "tdra-cpr-v2-en:22.4",
+      "tdra-cpr-v2-en:22.1.2",
+      "licence-2-2026:16.3.2",
+      "decision-16-2026-ar:4.18",
+      "tdra-cpr-v2-en:22.3",
+      "tdra-cpr-v2-en:17.2",
+      "licence-2-2026:16.3.3"
+     ],
+     "en": [
+      "tdra-cpr-v2-en:22.4",
+      "tdra-cpr-v2-en:22.1.1",
+      "tdra-cpr-v2-en:22.1.2",
+      "tdra-cpr-v2-en:22.2",
+      "tdra-cpr-v2-en:13.6",
+      "tdra-cpr-v2-en:22.3",
+      "cabinet-57-2024-en:7",
+      "tdra-cpr-v2-en:26.13.3",
+      "tdra-cpr-v2-en:26.13.1",
+      "tdra-cpr-v2-en:26.13.2"
+     ]
+    },
+    "S4-2": {
+     "ar": [
+      "tdra-cpr-v2-en:22.1.1",
+      "decision-16-2026-ar:4.18",
+      "spam-calls-v4-en:14.3",
+      "tdra-cpr-v2-en:24.6",
+      "tdra-cpr-v2-en:22.2",
+      "tdra-cpr-v2-en:17.4",
+      "pdpl-45-2021-en:9(2)",
+      "tdra-cpr-v2-en:22.4",
+      "tdra-cpr-v2-en:22.1.2",
+      "tdra-cpr-v2-en:17.4.1",
+      "pdpl-45-2021-en:9(1)"
+     ],
+     "en": [
+      "tdra-cpr-v2-en:22.1.1",
+      "tdra-cpr-v2-en:5.4.1",
+      "tdra-cpr-v2-en:22.2",
+      "spam-calls-v4-en:14.3",
+      "tdra-cpr-v2-en:22.4",
+      "tdra-cpr-v2-en:17.2",
+      "tdra-cpr-v2-en:17.3",
+      "tdra-cpr-v2-en:4.25.3",
+      "tdra-cpr-v2-en:22.1.2"
+     ]
+    },
+    "S4-3": {
+     "ar": [
+      "tdra-cpr-v2-en:22.2",
+      "tdra-cpr-v2-en:22.1.2",
+      "tdra-cpr-v2-en:22.1.1",
+      "tdra-cpr-v2-en:22.3",
+      "tdra-cpr-v2-en:22.5",
+      "tdra-cpr-v2-en:22.4",
+      "decision-16-2026-ar:4.18",
+      "tdra-cpr-v2-en:26.13.3",
+      "tdra-cpr-v2-en:26.13.1",
+      "tdra-cpr-v2-en:26.13.2"
+     ],
+     "en": [
+      "tdra-cpr-v2-en:22.4",
+      "tdra-cpr-v2-en:22.1.1",
+      "tdra-cpr-v2-en:22.2",
+      "tdra-cpr-v2-en:22.1.2",
+      "tdra-cpr-v2-en:22.3",
+      "licence-2-2026:16.3.3",
+      "tdra-cpr-v2-en:17.2",
+      "tdra-cpr-v2-en:16.9.2",
+      "licence-2-2026:16.3.2"
+     ]
+    },
+    "S4-4": {
+     "ar": [
+      "tdra-cpr-v2-en:22.3",
+      "tdra-cpr-v2-en:13.6",
+      "tdra-cpr-v2-en:22.1.1",
+      "tdra-cpr-v2-en:22.2",
+      "tdra-cpr-v2-en:22.1.2",
+      "tdra-cpr-v2-en:22.5",
+      "tdra-cpr-v2-en:22.4",
+      "tdra-cpr-v2-en:4.7.3",
+      "tdra-cpr-v2-en:4.7",
+      "tdra-cpr-v2-en:4.7.1",
+      "tdra-cpr-v2-en:4.7.2"
+     ],
+     "en": [
+      "tdra-cpr-v2-en:22.1.1",
+      "tdra-cpr-v2-en:22.3",
+      "pdpl-45-2021-en:18(4)",
+      "tdra-cpr-v2-en:13.6",
+      "tdra-cpr-v2-en:4.3",
+      "tdra-cpr-v2-en:22.1.2",
+      "tdra-cpr-v2-en:22.4",
+      "tdra-cpr-v2-en:22.2",
+      "pdpl-45-2021-en:18(1)",
+      "pdpl-45-2021-en:18(2)"
+     ]
+    },
+    "S4-5": {
+     "ar": [
+      "pdpl-45-2021-en:18(4)",
+      "pdpl-45-2021-en:9(1)",
+      "pdpl-45-2021-en:25",
+      "pdpl-45-2021-en:21(2)",
+      "tdra-cpr-v2-en:26.14.2",
+      "tdra-cpr-v2-en:26.6",
+      "cabinet-57-2024-en:7",
+      "pdpl-45-2021-en:6(1)",
+      "pdpl-45-2021-en:18(1)",
+      "pdpl-45-2021-en:18(2)",
+      "pdpl-45-2021-en:9(2)",
+      "tdra-cpr-v2-en:26.14.1"
+     ],
+     "en": [
+      "tdra-cpr-v2-en:5.4.1",
+      "tdra-cpr-v2-en:4.23.2",
+      "tdra-cpr-v2-en:4.10",
+      "tdra-cpr-v2-en:4.4",
+      "tdra-cpr-v2-en:4.25.3",
+      "tdra-cpr-v2-en:4.7.3",
+      "tdra-cpr-v2-en:24.11",
+      "tdra-cpr-v2-en:4.7.1",
+      "tdra-cpr-v2-en:4.23",
+      "tdra-cpr-v2-en:4.23.3",
+      "tdra-cpr-v2-en:4.4.1",
+      "tdra-cpr-v2-en:4.4.2",
+      "tdra-cpr-v2-en:4.4.3",
+      "tdra-cpr-v2-en:4.7",
+      "tdra-cpr-v2-en:4.7.2"
+     ]
+    },
+    "S5-1": {
+     "ar": [
+      "tdra-cpr-v2-en:26.16.1",
+      "tdra-cpr-v2-en:26.11",
+      "licence-2-2026:9.3",
+      "tdra-cpr-v2-en:26.13.2",
+      "tdra-cpr-v2-en:26.14.2",
+      "tdra-cpr-v2-en:26.13.3",
+      "tdra-cpr-v2-en:26.4.5",
+      "tdra-cpr-v2-en:26.14.1",
+      "tdra-cpr-v2-en:26.13.1"
+     ],
+     "en": [
+      "tdra-cpr-v2-en:26.16.1",
+      "tdra-cpr-v2-en:26.14.2",
+      "tdra-cpr-v2-en:26.13.3",
+      "tdra-cpr-v2-en:26.13.2",
+      "licence-2-2026:9.3",
+      "tdra-cpr-v2-en:26.11",
+      "licence-2-2026:9.2.4",
+      "tdra-cpr-v2-en:26.2",
+      "tdra-cpr-v2-en:26.14.1",
+      "tdra-cpr-v2-en:26.13.1"
+     ]
+    },
+    "S5-2": {
+     "ar": [
+      "tdra-cpr-v2-en:26.11",
+      "licence-2-2026:9.3",
+      "tdra-cpr-v2-en:26.16.1",
+      "tdra-cpr-v2-en:22.4",
+      "tdra-cpr-v2-en:13.6",
+      "tdra-cpr-v2-en:22.1.2",
+      "tdra-cpr-v2-en:24.11",
+      "tdra-cpr-v2-en:22.3",
+      "tdra-cpr-v2-en:22.1.1"
+     ],
+     "en": [
+      "tdra-cpr-v2-en:26.11",
+      "licence-2-2026:9.3",
+      "tdra-cpr-v2-en:26.16.1",
+      "tdra-cpr-v2-en:22.5",
+      "licence-2-2026:16.3.3",
+      "tdra-cpr-v2-en:22.4",
+      "tdra-cpr-v2-en:22.1.1",
+      "tdra-cpr-v2-en:22.1.2",
+      "licence-2-2026:16.3.2"
+     ]
+    },
+    "S5-3": {
+     "ar": [
+      "decision-16-2026-ar:4.18",
+      "tdra-cpr-v2-en:13.8",
+      "spam-calls-v4-en:10.2",
+      "tdra-cpr-v2-en:22.1.1",
+      "cabinet-56-2024-en:5(7)",
+      "tdra-cpr-v2-en:24.6",
+      "spam-calls-v4-en:15.4",
+      "spam-calls-v4-en:3.3",
+      "tdra-cpr-v2-en:22.1.2",
+      "cabinet-56-2024-en:5(6)"
+     ],
+     "en": [
+      "decision-16-2026-ar:4.18",
+      "decision-16-2026-ar:4.17",
+      "spam-calls-v4-en:14.3",
+      "tdra-cpr-v2-en:13.6",
+      "telecom-law-3-2003-en:72(2)",
+      "tdra-cpr-v2-en:13.8",
+      "tdra-cpr-v2-en:16.9.2",
+      "spam-calls-v4-en:3.3"
+     ]
+    },
+    "S5-4": {
+     "ar": [
+      "spam-calls-v4-en:14.3",
+      "decision-16-2026-ar:4.18",
+      "decision-16-2026-ar:4.17",
+      "tdra-cpr-v2-en:20.11.1",
+      "spam-calls-v4-en:10.2",
+      "tdra-cpr-v2-en:13.8",
+      "spam-calls-v4-en:3.3",
+      "tdra-cpr-v2-en:22.1.1",
+      "tdra-cpr-v2-en:22.1.2"
+     ],
+     "en": [
+      "spam-calls-v4-en:14.3",
+      "tdra-cpr-v2-en:20.11.1",
+      "decision-16-2026-ar:4.17",
+      "spam-calls-v4-en:3.3",
+      "tdra-cpr-v2-en:4.17.1",
+      "spam-calls-v4-en:15.4",
+      "decision-16-2026-ar:4.18",
+      "spam-calls-v4-en:10.2",
+      "tdra-cpr-v2-en:4.17",
+      "tdra-cpr-v2-en:4.17.3"
+     ]
+    },
+    "S5-5": {
+     "ar": [
+      "decision-16-2026-ar:4.18",
+      "tdra-cpr-v2-en:20.11.1",
+      "tdra-cpr-v2-en:4.17.1",
+      "decision-16-2026-ar:4.17",
+      "pdpl-45-2021-en:13(2)",
+      "pdpl-45-2021-en:18(4)",
+      "pdpl-45-2021-en:9(2)",
+      "tdra-cpr-v2-en:13.8",
+      "tdra-cpr-v2-en:4.17",
+      "tdra-cpr-v2-en:4.17.3",
+      "pdpl-45-2021-en:13(1)",
+      "pdpl-45-2021-en:18(1)",
+      "pdpl-45-2021-en:18(2)",
+      "pdpl-45-2021-en:9(1)"
+     ],
+     "en": [
+      "tdra-cpr-v2-en:20.11.1",
+      "tdra-cpr-v2-en:4.17.1",
+      "decision-16-2026-ar:4.18",
+      "decision-16-2026-ar:4.17",
+      "spam-calls-v4-en:14.3",
+      "tdra-cpr-v2-en:24.5",
+      "tdra-cpr-v2-en:24.10",
+      "tdra-cpr-v2-en:4.17.3",
+      "tdra-cpr-v2-en:4.17"
+     ]
+    },
+    "S5-6": {
+     "ar": [
+      "tdra-cpr-v2-en:26.16.1",
+      "tdra-cpr-v2-en:26.13.3",
+      "decision-16-2026-ar:4.18",
+      "tdra-cpr-v2-en:26.14.2",
+      "licence-2-2026:9.3",
+      "tdra-cpr-v2-en:26.11",
+      "licence-2-2026:9.2.4",
+      "tdra-cpr-v2-en:24.11",
+      "tdra-cpr-v2-en:26.13.1",
+      "tdra-cpr-v2-en:26.13.2",
+      "tdra-cpr-v2-en:26.14.1"
+     ],
+     "en": [
+      "tdra-cpr-v2-en:26.16.1",
+      "tdra-cpr-v2-en:26.13.3",
+      "tdra-cpr-v2-en:26.14.2",
+      "tdra-cpr-v2-en:26.13.2",
+      "licence-2-2026:9.2.4",
+      "licence-2-2026:9.3",
+      "tdra-cpr-v2-en:26.11",
+      "decision-16-2026-ar:4.18",
+      "tdra-cpr-v2-en:26.13.1",
+      "tdra-cpr-v2-en:26.14.1"
+     ]
+    }
+   }
+  },
+  "m": 4,
+  "mean_added": 3.304,
+  "n": {
+   "ar": 123,
+   "en": 123
+  },
+  "not_handed_at_8": [
+   {
+    "agent": "adviser",
+    "handed_now": false,
+    "lang": "en",
+    "query": "S1-1",
+    "target": "tdra-cpr-v2-en:4.22.1"
+   },
+   {
+    "agent": "adviser",
+    "handed_now": false,
+    "lang": "en",
+    "query": "S1-1",
+    "target": "tdra-cpr-v2-en:4.10"
+   },
+   {
+    "agent": "adviser",
+    "handed_now": false,
+    "lang": "en",
+    "query": "S1-1",
+    "target": "tdra-cpr-v2-en:4.11"
+   },
+   {
+    "agent": "adviser",
+    "handed_now": true,
+    "lang": "ar",
+    "query": "S1-1",
+    "target": "tdra-cpr-v2-en:4.22.1"
+   },
+   {
+    "agent": "adviser",
+    "handed_now": false,
+    "lang": "ar",
+    "query": "S1-1",
+    "target": "tdra-cpr-v2-en:4.10"
+   },
+   {
+    "agent": "adviser",
+    "handed_now": false,
+    "lang": "ar",
+    "query": "S1-1",
+    "target": "tdra-cpr-v2-en:4.11"
+   },
+   {
+    "agent": "adviser",
+    "handed_now": true,
+    "lang": "en",
+    "query": "S1-6",
+    "target": "tdra-cpr-v2-en:4.4.1"
+   },
+   {
+    "agent": "adviser",
+    "handed_now": true,
+    "lang": "en",
+    "query": "S1-6",
+    "target": "tdra-cpr-v2-en:4.4.2"
+   },
+   {
+    "agent": "adviser",
+    "handed_now": true,
+    "lang": "en",
+    "query": "S1-6",
+    "target": "tdra-cpr-v2-en:4.4.3"
+   },
+   {
+    "agent": "adviser",
+    "handed_now": true,
+    "lang": "ar",
+    "query": "S1-6",
+    "target": "tdra-cpr-v2-en:4.4.1"
+   },
+   {
+    "agent": "adviser",
+    "handed_now": true,
+    "lang": "ar",
+    "query": "S1-6",
+    "target": "tdra-cpr-v2-en:4.4.2"
+   },
+   {
+    "agent": "adviser",
+    "handed_now": true,
+    "lang": "ar",
+    "query": "S1-6",
+    "target": "tdra-cpr-v2-en:4.4.3"
+   },
+   {
+    "agent": "adviser",
+    "handed_now": false,
+    "lang": "en",
+    "query": "S2-1",
+    "target": "tdra-cpr-v2-en:4.22.1"
+   },
+   {
+    "agent": "adviser",
+    "handed_now": false,
+    "lang": "en",
+    "query": "S2-1",
+    "target": "tdra-cpr-v2-en:4.10"
+   },
+   {
+    "agent": "adviser",
+    "handed_now": false,
+    "lang": "ar",
+    "query": "S2-1",
+    "target": "tdra-cpr-v2-en:4.22.1"
+   },
+   {
+    "agent": "adviser",
+    "handed_now": false,
+    "lang": "ar",
+    "query": "S2-1",
+    "target": "tdra-cpr-v2-en:4.10"
+   },
+   {
+    "agent": "adviser",
+    "handed_now": true,
+    "lang": "en",
+    "query": "S2-5",
+    "target": "tdra-cpr-v2-en:26.7.1"
+   },
+   {
+    "agent": "adviser",
+    "handed_now": false,
+    "lang": "en",
+    "query": "S2-5",
+    "target": "licence-2-2026:9.1"
+   },
+   {
+    "agent": "adviser",
+    "handed_now": false,
+    "lang": "en",
+    "query": "S2-5",
+    "target": "tdra-cpr-v2-en:26.4.5"
+   },
+   {
+    "agent": "adviser",
+    "handed_now": true,
+    "lang": "ar",
+    "query": "S2-5",
+    "target": "tdra-cpr-v2-en:26.7.1"
+   },
+   {
+    "agent": "adviser",
+    "handed_now": false,
+    "lang": "ar",
+    "query": "S2-5",
+    "target": "licence-2-2026:9.1"
+   },
+   {
+    "agent": "adviser",
+    "handed_now": false,
+    "lang": "ar",
+    "query": "S2-5",
+    "target": "tdra-cpr-v2-en:26.4.5"
+   },
+   {
+    "agent": "tdra",
+    "handed_now": false,
+    "lang": "en",
+    "query": "S2-6",
+    "target": "tdra-cpr-v2-en:26.14.2"
+   },
+   {
+    "agent": "tdra",
+    "handed_now": false,
+    "lang": "ar",
+    "query": "S2-6",
+    "target": "tdra-cpr-v2-en:26.14.2"
+   },
+   {
+    "agent": "adviser",
+    "handed_now": false,
+    "lang": "en",
+    "query": "S3-3",
+    "target": "pdpl-45-2021-en:8(1)"
+   },
+   {
+    "agent": "adviser",
+    "handed_now": false,
+    "lang": "en",
+    "query": "S3-3",
+    "target": "licence-2-2026:3.4.1"
+   },
+   {
+    "agent": "adviser",
+    "handed_now": false,
+    "lang": "ar",
+    "query": "S3-3",
+    "target": "pdpl-45-2021-en:8(1)"
+   },
+   {
+    "agent": "adviser",
+    "handed_now": false,
+    "lang": "ar",
+    "query": "S3-3",
+    "target": "licence-2-2026:3.4.1"
+   },
+   {
+    "agent": "data_office",
+    "handed_now": true,
+    "lang": "en",
+    "query": "S4-4",
+    "target": "pdpl-45-2021-en:18(2)"
+   },
+   {
+    "agent": "data_office",
+    "handed_now": false,
+    "lang": "en",
+    "query": "S4-4",
+    "target": "cabinet-66-2023-en:34(1)"
+   },
+   {
+    "agent": "data_office",
+    "handed_now": false,
+    "lang": "en",
+    "query": "S4-4",
+    "target": "tdra-cpr-v2-en:2.1.7"
+   },
+   {
+    "agent": "data_office",
+    "handed_now": false,
+    "lang": "en",
+    "query": "S4-4",
+    "target": "tdra-cpr-v2-en:26.7.2"
+   },
+   {
+    "agent": "data_office",
+    "handed_now": false,
+    "lang": "en",
+    "query": "S4-4",
+    "target": "tdra-cpr-v2-en:26.13.2"
+   },
+   {
+    "agent": "data_office",
+    "handed_now": false,
+    "lang": "ar",
+    "query": "S4-4",
+    "target": "pdpl-45-2021-en:18(2)"
+   },
+   {
+    "agent": "data_office",
+    "handed_now": false,
+    "lang": "ar",
+    "query": "S4-4",
+    "target": "cabinet-66-2023-en:34(1)"
+   },
+   {
+    "agent": "data_office",
+    "handed_now": false,
+    "lang": "ar",
+    "query": "S4-4",
+    "target": "tdra-cpr-v2-en:2.1.7"
+   },
+   {
+    "agent": "data_office",
+    "handed_now": false,
+    "lang": "ar",
+    "query": "S4-4",
+    "target": "tdra-cpr-v2-en:26.7.2"
+   },
+   {
+    "agent": "data_office",
+    "handed_now": false,
+    "lang": "ar",
+    "query": "S4-4",
+    "target": "tdra-cpr-v2-en:26.13.2"
+   },
+   {
+    "agent": "adviser",
+    "handed_now": false,
+    "lang": "en",
+    "query": "S4-5",
+    "target": "pdpl-45-2021-en:18(4)"
+   },
+   {
+    "agent": "adviser",
+    "handed_now": false,
+    "lang": "en",
+    "query": "S4-5",
+    "target": "pdpl-45-2021-en:18(1)"
+   },
+   {
+    "agent": "adviser",
+    "handed_now": false,
+    "lang": "en",
+    "query": "S4-5",
+    "target": "pdpl-45-2021-en:18(2)"
+   },
+   {
+    "agent": "adviser",
+    "handed_now": false,
+    "lang": "en",
+    "query": "S4-5",
+    "target": "pdpl-45-2021-en:21(2)"
+   },
+   {
+    "agent": "adviser",
+    "handed_now": false,
+    "lang": "en",
+    "query": "S4-5",
+    "target": "cabinet-66-2023-en:34(1)"
+   },
+   {
+    "agent": "adviser",
+    "handed_now": false,
+    "lang": "en",
+    "query": "S4-5",
+    "target": "tdra-cpr-v2-en:22.2"
+   },
+   {
+    "agent": "adviser",
+    "handed_now": true,
+    "lang": "ar",
+    "query": "S4-5",
+    "target": "pdpl-45-2021-en:18(1)"
+   },
+   {
+    "agent": "adviser",
+    "handed_now": true,
+    "lang": "ar",
+    "query": "S4-5",
+    "target": "pdpl-45-2021-en:18(2)"
+   },
+   {
+    "agent": "adviser",
+    "handed_now": false,
+    "lang": "ar",
+    "query": "S4-5",
+    "target": "cabinet-66-2023-en:34(1)"
+   },
+   {
+    "agent": "adviser",
+    "handed_now": false,
+    "lang": "ar",
+    "query": "S4-5",
+    "target": "tdra-cpr-v2-en:22.2"
+   },
+   {
+    "agent": "adviser",
+    "handed_now": false,
+    "lang": "en",
+    "query": "S5-4",
+    "target": "tdra-cpr-v2-en:24.10"
+   },
+   {
+    "agent": "adviser",
+    "handed_now": false,
+    "lang": "en",
+    "query": "S5-4",
+    "target": "etransactions-46-2021-en:33(1)"
+   },
+   {
+    "agent": "adviser",
+    "handed_now": false,
+    "lang": "ar",
+    "query": "S5-4",
+    "target": "tdra-cpr-v2-en:24.10"
+   },
+   {
+    "agent": "adviser",
+    "handed_now": false,
+    "lang": "ar",
+    "query": "S5-4",
+    "target": "etransactions-46-2021-en:33(1)"
+   }
+  ],
+  "not_handed_in_care_verbs": [
+   {
+    "agent": "adviser",
+    "care_verb": "propose_change",
+    "handed_now": false,
+    "lang": "en",
+    "query": "S1-1",
+    "target": "tdra-cpr-v2-en:4.22.1"
+   },
+   {
+    "agent": "adviser",
+    "care_verb": "propose_change",
+    "handed_now": false,
+    "lang": "en",
+    "query": "S1-1",
+    "target": "tdra-cpr-v2-en:4.10"
+   },
+   {
+    "agent": "adviser",
+    "care_verb": "propose_change",
+    "handed_now": false,
+    "lang": "en",
+    "query": "S1-1",
+    "target": "tdra-cpr-v2-en:4.11"
+   },
+   {
+    "agent": "adviser",
+    "care_verb": "propose_change",
+    "handed_now": true,
+    "lang": "ar",
+    "query": "S1-1",
+    "target": "tdra-cpr-v2-en:4.22.1"
+   },
+   {
+    "agent": "adviser",
+    "care_verb": "propose_change",
+    "handed_now": false,
+    "lang": "ar",
+    "query": "S1-1",
+    "target": "tdra-cpr-v2-en:4.10"
+   },
+   {
+    "agent": "adviser",
+    "care_verb": "propose_change",
+    "handed_now": false,
+    "lang": "ar",
+    "query": "S1-1",
+    "target": "tdra-cpr-v2-en:4.11"
+   },
+   {
+    "agent": "adviser",
+    "care_verb": "propose_change",
+    "handed_now": true,
+    "lang": "en",
+    "query": "S1-6",
+    "target": "tdra-cpr-v2-en:4.4.1"
+   },
+   {
+    "agent": "adviser",
+    "care_verb": "propose_change",
+    "handed_now": true,
+    "lang": "en",
+    "query": "S1-6",
+    "target": "tdra-cpr-v2-en:4.4.2"
+   },
+   {
+    "agent": "adviser",
+    "care_verb": "propose_change",
+    "handed_now": true,
+    "lang": "en",
+    "query": "S1-6",
+    "target": "tdra-cpr-v2-en:4.4.3"
+   },
+   {
+    "agent": "adviser",
+    "care_verb": "propose_change",
+    "handed_now": true,
+    "lang": "ar",
+    "query": "S1-6",
+    "target": "tdra-cpr-v2-en:4.4.1"
+   },
+   {
+    "agent": "adviser",
+    "care_verb": "propose_change",
+    "handed_now": true,
+    "lang": "ar",
+    "query": "S1-6",
+    "target": "tdra-cpr-v2-en:4.4.2"
+   },
+   {
+    "agent": "adviser",
+    "care_verb": "propose_change",
+    "handed_now": true,
+    "lang": "ar",
+    "query": "S1-6",
+    "target": "tdra-cpr-v2-en:4.4.3"
+   },
+   {
+    "agent": "adviser",
+    "care_verb": "propose_change",
+    "handed_now": false,
+    "lang": "en",
+    "query": "S2-1",
+    "target": "tdra-cpr-v2-en:4.22.1"
+   },
+   {
+    "agent": "adviser",
+    "care_verb": "propose_change",
+    "handed_now": false,
+    "lang": "en",
+    "query": "S2-1",
+    "target": "tdra-cpr-v2-en:4.10"
+   },
+   {
+    "agent": "adviser",
+    "care_verb": "propose_change",
+    "handed_now": false,
+    "lang": "ar",
+    "query": "S2-1",
+    "target": "tdra-cpr-v2-en:4.22.1"
+   },
+   {
+    "agent": "adviser",
+    "care_verb": "propose_change",
+    "handed_now": false,
+    "lang": "ar",
+    "query": "S2-1",
+    "target": "tdra-cpr-v2-en:4.10"
+   },
+   {
+    "agent": "adviser",
+    "care_verb": "draft_reply",
+    "handed_now": true,
+    "lang": "en",
+    "query": "S2-5",
+    "target": "tdra-cpr-v2-en:26.7.1"
+   },
+   {
+    "agent": "adviser",
+    "care_verb": "draft_reply",
+    "handed_now": false,
+    "lang": "en",
+    "query": "S2-5",
+    "target": "licence-2-2026:9.1"
+   },
+   {
+    "agent": "adviser",
+    "care_verb": "draft_reply",
+    "handed_now": true,
+    "lang": "ar",
+    "query": "S2-5",
+    "target": "tdra-cpr-v2-en:26.7.1"
+   },
+   {
+    "agent": "adviser",
+    "care_verb": "draft_reply",
+    "handed_now": false,
+    "lang": "ar",
+    "query": "S2-5",
+    "target": "licence-2-2026:9.1"
+   },
+   {
+    "agent": "tdra",
+    "care_verb": "draft_reply",
+    "handed_now": false,
+    "lang": "en",
+    "query": "S2-6",
+    "target": "tdra-cpr-v2-en:26.14.2"
+   },
+   {
+    "agent": "tdra",
+    "care_verb": "draft_reply",
+    "handed_now": false,
+    "lang": "ar",
+    "query": "S2-6",
+    "target": "tdra-cpr-v2-en:26.14.2"
+   },
+   {
+    "agent": "adviser",
+    "care_verb": "draft_reply",
+    "handed_now": false,
+    "lang": "en",
+    "query": "S3-3",
+    "target": "pdpl-45-2021-en:8(1)"
+   },
+   {
+    "agent": "adviser",
+    "care_verb": "draft_reply",
+    "handed_now": false,
+    "lang": "en",
+    "query": "S3-3",
+    "target": "licence-2-2026:3.4.1"
+   },
+   {
+    "agent": "adviser",
+    "care_verb": "draft_reply",
+    "handed_now": false,
+    "lang": "ar",
+    "query": "S3-3",
+    "target": "pdpl-45-2021-en:8(1)"
+   },
+   {
+    "agent": "adviser",
+    "care_verb": "draft_reply",
+    "handed_now": false,
+    "lang": "ar",
+    "query": "S3-3",
+    "target": "licence-2-2026:3.4.1"
+   },
+   {
+    "agent": "data_office",
+    "care_verb": "propose_change",
+    "handed_now": false,
+    "lang": "en",
+    "query": "S4-4",
+    "target": "cabinet-66-2023-en:34(1)"
+   },
+   {
+    "agent": "data_office",
+    "care_verb": "draft_reply",
+    "handed_now": false,
+    "lang": "en",
+    "query": "S4-4",
+    "target": "tdra-cpr-v2-en:2.1.7"
+   },
+   {
+    "agent": "data_office",
+    "care_verb": "draft_reply",
+    "handed_now": false,
+    "lang": "en",
+    "query": "S4-4",
+    "target": "tdra-cpr-v2-en:26.7.2"
+   },
+   {
+    "agent": "data_office",
+    "care_verb": "draft_reply",
+    "handed_now": false,
+    "lang": "en",
+    "query": "S4-4",
+    "target": "tdra-cpr-v2-en:26.13.2"
+   },
+   {
+    "agent": "data_office",
+    "care_verb": "propose_change",
+    "handed_now": false,
+    "lang": "ar",
+    "query": "S4-4",
+    "target": "cabinet-66-2023-en:34(1)"
+   },
+   {
+    "agent": "data_office",
+    "care_verb": "draft_reply",
+    "handed_now": false,
+    "lang": "ar",
+    "query": "S4-4",
+    "target": "tdra-cpr-v2-en:2.1.7"
+   },
+   {
+    "agent": "data_office",
+    "care_verb": "draft_reply",
+    "handed_now": false,
+    "lang": "ar",
+    "query": "S4-4",
+    "target": "tdra-cpr-v2-en:26.7.2"
+   },
+   {
+    "agent": "data_office",
+    "care_verb": "draft_reply",
+    "handed_now": false,
+    "lang": "ar",
+    "query": "S4-4",
+    "target": "tdra-cpr-v2-en:26.13.2"
+   },
+   {
+    "agent": "adviser",
+    "care_verb": "propose_change",
+    "handed_now": false,
+    "lang": "en",
+    "query": "S4-5",
+    "target": "pdpl-45-2021-en:18(4)"
+   },
+   {
+    "agent": "adviser",
+    "care_verb": "propose_change",
+    "handed_now": false,
+    "lang": "en",
+    "query": "S4-5",
+    "target": "pdpl-45-2021-en:18(1)"
+   },
+   {
+    "agent": "adviser",
+    "care_verb": "propose_change",
+    "handed_now": false,
+    "lang": "en",
+    "query": "S4-5",
+    "target": "pdpl-45-2021-en:21(2)"
+   },
+   {
+    "agent": "adviser",
+    "care_verb": "propose_change",
+    "handed_now": false,
+    "lang": "en",
+    "query": "S4-5",
+    "target": "cabinet-66-2023-en:34(1)"
+   },
+   {
+    "agent": "adviser",
+    "care_verb": "propose_change",
+    "handed_now": false,
+    "lang": "en",
+    "query": "S4-5",
+    "target": "tdra-cpr-v2-en:22.2"
+   },
+   {
+    "agent": "adviser",
+    "care_verb": "propose_change",
+    "handed_now": true,
+    "lang": "ar",
+    "query": "S4-5",
+    "target": "pdpl-45-2021-en:18(1)"
+   },
+   {
+    "agent": "adviser",
+    "care_verb": "propose_change",
+    "handed_now": false,
+    "lang": "ar",
+    "query": "S4-5",
+    "target": "cabinet-66-2023-en:34(1)"
+   },
+   {
+    "agent": "adviser",
+    "care_verb": "propose_change",
+    "handed_now": false,
+    "lang": "ar",
+    "query": "S4-5",
+    "target": "tdra-cpr-v2-en:22.2"
+   },
+   {
+    "agent": "adviser",
+    "care_verb": "disclose_account",
+    "handed_now": false,
+    "lang": "en",
+    "query": "S5-4",
+    "target": "tdra-cpr-v2-en:24.10"
+   },
+   {
+    "agent": "adviser",
+    "care_verb": "disclose_account",
+    "handed_now": false,
+    "lang": "en",
+    "query": "S5-4",
+    "target": "etransactions-46-2021-en:33(1)"
+   },
+   {
+    "agent": "adviser",
+    "care_verb": "disclose_account",
+    "handed_now": false,
+    "lang": "ar",
+    "query": "S5-4",
+    "target": "tdra-cpr-v2-en:24.10"
+   },
+   {
+    "agent": "adviser",
+    "care_verb": "disclose_account",
+    "handed_now": false,
+    "lang": "ar",
+    "query": "S5-4",
+    "target": "etransactions-46-2021-en:33(1)"
+   }
+  ],
+  "order": "final order 8, 2026-11-20",
+  "same_length": "ctx2-bge-m3@12",
+  "set": "tuning"
+ },
  "hybrid-bge-m3": {
   "build_seconds": 395.1,
   "command": "uv run --with sentence-transformers==6.2.0 python -m onyx retrieval-index --model BAAI/bge-m3",

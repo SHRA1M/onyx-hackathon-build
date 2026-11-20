@@ -650,6 +650,82 @@ def _reranker(revision: str) -> Scorer:
     return _load_reranker(_download(RERANKER, revision)[0])
 
 
+# --- final order 8: family completion ---------------------------------------------------------------------------------
+
+FAMILY_PREFIX = "fam-"
+FAMILY_CAP = 6  # Fable, final order 8 part A: a unit of more clauses is not a family
+_DOTTED = re.compile(r"[0-9]+(?:\.[0-9]+)+")
+_BRACKETED = re.compile(r"([0-9]+)\(.+\)")
+_BARE = re.compile(r"[0-9]+")
+
+
+def unit_of(clause: str, bracketed: set[str] | frozenset[str] = frozenset()) -> str | None:
+    """Final order 8 part A, from the clause id alone: dotted with three or more numbers, the id without its last
+    number; dotted with two, the id itself; a number with a bracket, the number before it; a bare number, that number
+    when `bracketed` (the numbers this document has with a bracket) holds it; anything else, no unit."""
+    if _DOTTED.fullmatch(clause):
+        parts = clause.split(".")
+        return ".".join(parts[:-1]) if len(parts) >= 3 else clause
+    if match := _BRACKETED.fullmatch(clause):
+        return match.group(1)
+    if _BARE.fullmatch(clause) and clause in bracketed:
+        return clause
+    return None
+
+
+def _units(chunks: list[dict[str, Any]]) -> dict[tuple[str, str], list[str]]:
+    """(document, unit) to its clause ids, in file order."""
+    bracketed: dict[str, set[str]] = {}
+    for c in chunks:
+        if match := _BRACKETED.fullmatch(c["clause"]):
+            bracketed.setdefault(c["document_id"], set()).add(match.group(1))
+    units: dict[tuple[str, str], list[str]] = {}
+    for c in chunks:
+        if (unit := unit_of(c["clause"], bracketed.get(c["document_id"], set()))) is not None:
+            units.setdefault((c["document_id"], unit), []).append(chunk_id(c))
+    return units
+
+
+def family_of(chunks: list[dict[str, Any]] | None = None) -> dict[str, list[str]]:
+    """Clause id to its family (every clause of its document and unit, file order, itself included), for each clause
+    in a family of 2 to FAMILY_CAP."""
+    chunks = list(kb.iter_chunks()) if chunks is None else list(chunks)
+    return {cid: members for members in _units(chunks).values() if 2 <= len(members) <= FAMILY_CAP
+            for cid in members}
+
+
+def oversized_units(chunks: list[dict[str, Any]] | None = None) -> dict[tuple[str, str], list[str]]:
+    """The units of more than FAMILY_CAP clauses: not families (the order: print them, stop and ask)."""
+    chunks = list(kb.iter_chunks()) if chunks is None else list(chunks)
+    return {key: members for key, members in _units(chunks).items() if len(members) > FAMILY_CAP}
+
+
+class FamilyRetriever:
+    """Final order 8 part B: the inner retriever's top k, unchanged and in its order, then each hit's family members
+    not already in the list, in hit order, within the call's documents. No clause twice. In no scored run."""
+
+    def __init__(self, inner: Retriever, chunks: list[dict[str, Any]] | None = None) -> None:
+        chunks = list(kb.iter_chunks()) if chunks is None else list(chunks)
+        self.inner, self.by_id, self.family = inner, {chunk_id(c): c for c in chunks}, family_of(chunks)
+
+    def __call__(self, query: str, documents: list[str], k: int) -> list[dict[str, Any]]:
+        hits = list(self.inner(query, documents, k))
+        out, seen = list(hits), {chunk_id(h) for h in hits}
+        for hit in hits:
+            for member in self.family.get(chunk_id(hit), ()):
+                if member not in seen and self.by_id[member]["document_id"] in documents:
+                    seen.add(member)
+                    out.append(self.by_id[member])
+        return out
+
+
+def shown_words(chunk: dict[str, Any], lang: str) -> int:
+    """Words of a clause as the agent shows it, as final order 7 part 2 counted them: English text, plus the Arabic
+    text for an Arabic query."""
+    text = chunk["text_en"] + (" " + chunk["text_ar"] if lang == "ar" and chunk["text_ar"] else "")
+    return len(text.split())
+
+
 def _fix(short: str) -> str:
     if short in CONTEXT_VARIANTS:
         return f"retrieval-index --model {CONTEXT_MODEL} --context {short}"
@@ -676,6 +752,9 @@ def named_retriever(name: str, bilingual_dir: str | Path = BILINGUAL_DIR,
     `rerank30-<x>` and `rerankall-<x>` are the reranker on it, at the revision the record measured. A query the index
     never stored is encoded live. `retrieval="kb_main"` stays true: each index folder holds a collection of that name."""
     bilingual_dir = Path(bilingual_dir)
+    if name.startswith(FAMILY_PREFIX):  # final order 8: family completion on that dense index
+        short = name.removeprefix(FAMILY_PREFIX)
+        return FamilyRetriever(_dense_live(short, bilingual_dir, encode_query, name))
     if name.startswith("hybrid-"):
         return HybridRetriever(BM25Retriever(), _dense_live(name.removeprefix("hybrid-"), bilingual_dir,
                                                             encode_query, name))
@@ -702,10 +781,40 @@ def heldout_names(record: dict[str, Any]) -> list[str]:
     return list(dict.fromkeys(("shipped", "bge-m3", picked, *kept)))
 
 
+def _heldout_row(retriever: Retriever, entries: list[dict[str, Any]], k: int,
+                 log: Callable[[str], None], name: str) -> dict[str, Any]:
+    """One retriever over the file at k. recall_at_8: targets in the top 8 (final order 6). Final order 8: found,
+    targets anywhere in the list it returns; handed, found or in the entry's agent's mandate list; length, clauses and
+    words (shown_words) per query."""
+    lists, counts = {}, {what: {lang: {"hits": 0, "n": 0} for lang in LANGS}
+                         for what in ("recall_at_8", "found", "handed")}
+    sizes: dict[str, list[tuple[int, int]]] = {lang: [] for lang in LANGS}
+    for n, e in enumerate(entries, 1):
+        hits = retriever(e["text"], AGENTS[e["agent"]].documents_of(), k)
+        ranked = [chunk_id(h) for h in hits]
+        lists[e["id"]] = ranked
+        mandate = set(mandate_of(e["agent"]))
+        for t in e["targets"]:
+            for what, hit in (("recall_at_8", t in ranked[:K]), ("found", t in ranked),
+                              ("handed", t in ranked or t in mandate)):
+                counts[what][e["lang"]]["hits"] += hit
+                counts[what][e["lang"]]["n"] += 1
+        sizes[e["lang"]].append((len(hits), sum(shown_words(h, e["lang"]) for h in hits)))
+        log(f"{name} {n}/{len(entries)} {e['id']} {e['lang']}: {len(hits)} clauses, "
+            f"{sum(t in ranked for t in e['targets'])} of {len(e['targets'])} found")
+    length = {lang: {"clauses_mean": round(sum(s[0] for s in v) / len(v), 2), "clauses_max": max(s[0] for s in v),
+                     "words_mean": round(sum(s[1] for s in v) / len(v), 1), "words_max": max(s[1] for s in v)}
+              for lang, v in sizes.items() if v}
+    words = {e["id"]: sum(shown_words(kb.get_chunk(*c.split(":", 1)), e["lang"]) for c in lists[e["id"]])
+             for e in entries}
+    return {**counts, "k": k, "length": length, "words": words, "lists": lists}
+
+
 def heldout(path: str | Path, retrievers: dict[str, Retriever], out: str | Path = HELDOUT,
-            log: Callable[[str], None] = print) -> dict[str, Any]:
+            log: Callable[[str], None] = print, same_length: tuple[str, str] | None = None) -> dict[str, Any]:
     """Recall@8 per language of each retriever on a file of {id, lang, text, agent, targets}. Writes `out`, never the
-    123-entry record."""
+    123-entry record. Final order 8: with `same_length` (inner, family), the inner retriever is asked once more at
+    k = 8 + m, m the mean clauses the family row adds per query on this file, rounded up."""
     path, out = Path(path), Path(out)
     if out.resolve() == RECORD.resolve():
         raise ValueError("the held-out figures never go into eval/retrieval.json")
@@ -719,16 +828,22 @@ def heldout(path: str | Path, retrievers: dict[str, Retriever], out: str | Path 
         if e["lang"] not in LANGS or e["agent"] not in AGENTS or unknown:
             raise ValueError(f"{e['id']}: lang, agent or targets not known ({', '.join(unknown)})")
     result: dict[str, Any] = {"queries_sha256": sha, "file": path.name, "k": K, "entries": len(entries), "names": {}}
+    def run(name: str, retriever: Retriever, k: int) -> None:
+        row = _heldout_row(retriever, entries, k, log, name)
+        result["names"][name] = row
+        log(f"{name} (k {k}): found " + "; ".join(
+            f"{lang} {c['hits']} of {c['n']}" + (f" ({c['hits'] / c['n']:.2f})" if c["n"] else "")
+            for lang, c in row["found"].items()))
     for name, retriever in retrievers.items():
-        lists, counts = {}, {lang: {"hits": 0, "n": 0} for lang in LANGS}
-        for e in entries:
-            ranked = [chunk_id(h) for h in retriever(e["text"], AGENTS[e["agent"]].documents_of(), K)]
-            lists[e["id"]] = ranked
-            counts[e["lang"]]["hits"] += sum(t in ranked[:K] for t in e["targets"])
-            counts[e["lang"]]["n"] += len(e["targets"])
-        result["names"][name] = {"recall_at_8": counts, "lists": lists}
-        log(f"{name}: " + "; ".join(f"{lang} {c['hits']} of {c['n']}" + (f" ({c['hits'] / c['n']:.2f})" if c["n"]
-                                                                            else "") for lang, c in counts.items()))
+        run(name, retriever, K)
+    if same_length and all(n in result["names"] for n in same_length):
+        inner, family = (result["names"][n]["lists"] for n in same_length)
+        added = [len(family[i]) - len(inner[i]) for i in inner]
+        m = math.ceil(sum(added) / len(added)) if added else 0
+        name = f"{same_length[0]}@{K + m}"
+        result["same_length"] = {"of": same_length[1], "mean_added": round(sum(added) / len(added), 3) if added else 0,
+                                 "m": m, "k": K + m, "name": name}
+        run(name, retrievers[same_length[0]], K + m)
     out.write_text(json.dumps(result, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8",
                    newline="\n")
     log(f"written to {out}")
@@ -738,6 +853,8 @@ def heldout(path: str | Path, retrievers: dict[str, Retriever], out: str | Path 
 def _heldout_cli(args) -> int:
     record = load_record() or {}
     names = heldout_names(record)
+    picked = pick(found_by(record))
+    names.append(FAMILY_PREFIX + picked)  # final order 8: the pick with family completion, then the same-length row
     try:
         shipped = _collection(kb.CHROMA_DIR)
         if shipped is None:
@@ -746,7 +863,7 @@ def _heldout_cli(args) -> int:
     except RetrieverRefused as error:
         print(f"stopped: {error}")
         return 2
-    heldout(args.queries, built)
+    heldout(args.queries, built, same_length=(picked, FAMILY_PREFIX + picked))
     return 0
 
 
