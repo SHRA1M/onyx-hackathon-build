@@ -1235,7 +1235,7 @@ def decide_pending(proposal: Any, state: State, kb: Knowledge | None = None) -> 
     reason = _record(proposal.args).get("reason")
     why = (f"the model was unavailable on {state.inject}: no model proposed and" if reason == MODEL_UNAVAILABLE else
            f"the model's reply failed the tool check on {state.inject}: no model proposed and"
-           if reason == TOOL_CHECK_FAILED else
+           if reason == TOOL_CHECK_FAILED else HANDOVER_WHY[reason].format(state.inject) if reason in HANDOVER_WHY else
            f"the adviser answered INSUFFICIENT_EVIDENCE on {state.inject}:")
     return Verdict(HOLD, list(dict.fromkeys(c for v in findings for c in v.clause_ids)), [
         _check("deny_by_default", f"{why} no VERIFIED clause permits {proposal.verb}; held for a human"),
@@ -1274,3 +1274,11 @@ def override(verdict: Verdict, approver: str, reason: str, log: Any, entity_id: 
                 "reason": f"override refused: only a hold can be released, this is {verdict.verdict}; attempted by "
                           f"{approver}, reason given: {reason}"})
     return verdict
+
+
+# Final order 5 (live session): the coordinator's plain-code hand-over for a complaint or a hit cap. Kept after every
+# gate so no stopping point's line moves. Text only: the verdict is decided above as for any pending proposal.
+HANDOVER_WHY = {
+    "consumer complaint": "a Consumer Complaint was signalled on {}: no model proposes, code hands it to a person, and",
+    "cap reached": "a session cap was reached on {}: no model proposes, code hands it to a person, and",
+}

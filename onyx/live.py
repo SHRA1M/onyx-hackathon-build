@@ -1,0 +1,542 @@
+"""The live chat engine (final order 5, parts B to E, G and H.7): one LiveSession per chat, made from one demo subscriber
+(onyx/data/demo.json) and a language. It drives the existing Coordinator, under the tool_fields gate version and prompt
+v6, one step per typed message (from the subscriber, to care), so staged release, the gate and the hash-chained log
+work as they do for a scenario. SYNTHETIC operator, subscribers and numbers.
+
+What code does, never the model:
+- the first line of every session (an automated system is answering), logged, then `automated_disclosure_logged`;
+- every fact: the account record at session start, `channel`, `trust_level` (the coordinator, from the sign-in
+  record), the OTP and the terms (session calls, never chat text), `grievance_expressed`, the complaint reference;
+- what the customer sees: the `message` of an allowed act, or a fixed sentence from onyx/data/live_text.json;
+- the complaint signals (part D, Fable's judgment, no research): the model's `consumer_complaint` flag, the CPR 2.1.7
+  words in the typed message (onyx/terms.py complaint_hits), and `file_complaint()`. Any one hands the chat to the
+  first person on shift with a reference number and the time-frame; the care model is not called again;
+- the mask (part G, Fable's judgment, no research): runs of 7 or more digits and email addresses, before the model
+  or the log see a typed message. It does not catch names, street addresses, or a number written with spaces or
+  dashes between its digits;
+- the caps: spend per session (cost.guard before every model call), message length, and 5 `no_act` replies in a row.
+
+Every session call is logged as a `session_call` event before it runs, so `replay` re-drives the session offline with
+the recorded model replies and must reach the same gate decisions.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import secrets
+import tempfile
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+from onyx import audit, cost, gate, terms, tools
+from onyx.agents.base import CONVERSATION_CAP, Proposal
+from onyx.coordinator import Coordinator, StepResult, live_text
+from onyx.model import Messages, Model, ModelResponse, Tools
+
+SPEND_CAP_USD = 0.50  # per session, checked before every model call (part G.2)
+MAX_CHARS = 1000  # per typed message (part G.2)
+NO_ACT_CAP = 5  # no_act replies in a row; the next message gets the cap sentence (addendum H.7)
+DIGITS = re.compile(r"\d{7,}")  # \d is any Unicode digit, so Arabic-Indic runs are caught too
+EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+MASKS = {"number": "[number removed]", "email": "[email removed]"}
+COMPLAINT = "consumer complaint"  # args.reason of the coordinator's hand-over on a complaint
+CAP_HIT = "cap reached"  # the same, on a hit cap
+ACK_RULE, CONCLUDE_RULE = "cpr-26-13-3-written", "cpr-26-14-2"  # a chat is written (rules.json language_note)
+QUIET = {"message", "rationale", "consumer_complaint", "language", "automated", "deadline"}  # not part of "the act"
+
+
+def mask(text: str) -> tuple[str, list[str]]:
+    """The text with digit runs and email addresses replaced by a marker, and which kinds were found (part G.1)."""
+    found = []
+    if EMAIL.search(text):
+        text, found = EMAIL.sub(MASKS["email"], text), found + ["email"]
+    if DIGITS.search(text):
+        text, found = DIGITS.sub(MASKS["number"], text), found + ["number"]
+    return text, found
+
+
+def complaint_forms() -> list[dict[str, Any]]:
+    return live_text()["complaint_words"]["forms"]
+
+
+class GuardedModel:
+    """The session's model: cost.guard runs before every call (part G.2). It prices a call from this session's own
+    log folder (onyx/cost.py: the medians of recorded live calls there, else the prompt's size at 4 bytes a token), and
+    refuses one that would take the session past its cap: cost.SpendRefused, and no call is made. Reading all of
+    runs/ takes about 4 seconds, too slow before every call, so the folder is the session's own."""
+
+    def __init__(self, inner: Model, price_as: str, cap_usd: float, spent: Callable[[], float], spend_root: Path,
+                 notes: list[str]) -> None:
+        self.inner, self.price_as, self.cap_usd, self.spent = inner, price_as, cap_usd, spent
+        self.spend_root, self.notes = spend_root, notes
+
+    @property
+    def model(self) -> str:
+        return getattr(self.inner, "model", "")
+
+    def complete(self, request_id: str, messages: Messages, tools: Tools = None) -> ModelResponse:
+        size = len(json.dumps([messages, tools], ensure_ascii=False).encode("utf-8"))
+        left = round(self.cap_usd - self.spent(), 6)
+        cost.guard(self.price_as, cost.Plan(1, [size]), max_usd=left, spend_root=self.spend_root,
+                   out=self.notes.append)
+        return self.inner.complete(request_id, messages, tools)
+
+
+@dataclass
+class Case:
+    """A held act, a stopped act or a hand-over, waiting for a person (part E.1, E.6)."""
+    id: str
+    kind: str  # hold, block, handover, complaint
+    proposal: Proposal
+    verdict: gate.Verdict
+    request_id: str
+    release: Any = None  # the coordinator's Release the act answered (to send it to the gate again)
+    given: list[str] = field(default_factory=list)  # the clauses the agent was given (what the gate counts)
+    status: str = "open"  # open, released, refused, carried_out, superseded
+
+
+class LiveSession:
+    def __init__(self, subscriber_id: str, lang: str, model: Model, retriever: Any, log_path: str | Path,
+                 gaps_dir: str | Path | None = None, spend_cap_usd: float = SPEND_CAP_USD, max_chars: int = MAX_CHARS,
+                 price_as: str | None = None, otp: Callable[[], str] | None = None, source: str = "chat") -> None:
+        demo = tools.demo()
+        if subscriber_id not in demo["subscribers"]:
+            raise ValueError(f"{subscriber_id}: not a demo subscriber ({', '.join(demo['subscribers'])})")
+        record = demo["subscribers"][subscriber_id]
+        self.subscriber_id, self.lang, self.max_chars = subscriber_id, lang, max_chars
+        self.text = live_text()
+        self.log_path = Path(log_path)
+        self.notes: list[str] = []  # the guard's estimate lines
+        price_as = price_as or getattr(model, "model", "")
+        self.spend_cap_usd = spend_cap_usd
+        guarded = GuardedModel(model, price_as, spend_cap_usd, self.spent_usd, self.log_path.parent, self.notes)
+        scenario = {"id": f"chat-{subscriber_id}", "subscriber_id": subscriber_id, "channel": demo["operator"]["channel"],
+                    "subscriber": dict(record["subscriber"]), "account": dict(record["account"]),
+                    "catalogue": {"items": demo["catalogue"]}, "steps": []}
+        self.coordinator = Coordinator(scenario, guarded, retriever, self.log_path,
+                                       gaps_dir=gaps_dir or self.log_path.parent / "gaps", lang=lang, tool_fields=True)
+        self.log = self.coordinator.log
+        self.n = 0
+        self.conversation: list[dict[str, str]] = []  # this chat only: nothing carries from one session to the next
+        self.cases: list[Case] = []
+        self.with_staff = False  # a complaint or a hit cap: the care model is not called for the customer again
+        self.no_act_streak = 0
+        self._otp = otp or (lambda: f"{secrets.randbelow(10 ** 6):06d}")
+        self._code: str | None = None
+        self.price_as = price_as
+        self.coordinator.start(source=source, session="live", subscriber=subscriber_id, prompt_version="v6",
+                               model=guarded.model, spend_cap_usd=spend_cap_usd, max_chars=max_chars,
+                               no_act_cap=NO_ACT_CAP, conversation_cap=CONVERSATION_CAP)
+        self._open()
+
+    # --- the start of a session (B.4, C.2, C.4) -----------------------------------------------------------------
+
+    def _open(self) -> None:
+        c = self.coordinator
+        c.write_fact("channel", c.channel, "onyx/data/demo.json operator.channel", "the session's channel (C.4)")
+        if not c.facts.get("human_agents_on_shift"):
+            c.write_fact("human_agents_on_shift", list(tools.demo()["operator"]["human_agents_on_shift"]),
+                         "onyx/data/demo.json operator.human_agents_on_shift",
+                         "the account record names no one on shift: the operator's roster")
+        opening = self.text["sentences"]["opening"][self.lang]
+        self.log.append({"actor": "coordinator", "action": "automated_disclosure", "entity_type": "session",
+                         "entity_id": c.sid, "new_value": {"sentence": opening},
+                         "source": "onyx/data/live_text.json sentences.opening",
+                         "reason": "the first line of every session is written by code: an automated system is answering"})
+        c.write_fact("automated_disclosure_logged", True, "onyx/live.py LiveSession._open",
+                     "the opening line was sent and logged")
+        self.opening = opening
+        self.conversation.append({"from": "assistant", "text": opening})
+
+    # --- what the customer sees ---------------------------------------------------------------------------------
+
+    def _say(self, text: str, actor: str = "coordinator", source: str = "onyx/data/live_text.json") -> str:
+        self.log.append({"actor": actor, "action": "message_to_customer", "entity_type": "session",
+                         "entity_id": self.coordinator.sid, "new_value": {"text": text}, "source": source})
+        self.conversation.append({"from": "staff" if actor not in {"coordinator", "care"} else "assistant",
+                                  "text": text})
+        return text
+
+    def _sentence(self, name: str, **values: Any) -> str:
+        return self.text["sentences"][name][self.lang].format(**values)
+
+    def _why(self, verdict: gate.Verdict) -> str:
+        texts = " ".join(r.get("text", "") for r in verdict.reasons)
+        key = "otp" if "an OTP completed" in texts else "terms" if "acceptance of the terms" in texts else "other"
+        return self.text["why"][key][self.lang]
+
+    def _call(self, call: str, **args: Any) -> None:
+        self.log.append({"actor": "session", "action": "session_call", "entity_type": "session",
+                         "entity_id": self.coordinator.sid, "new_value": {"call": call, **args},
+                         "source": "onyx/live.py"})
+
+    def spent_usd(self) -> float:
+        """What this session's model calls cost, from each reply's usage (0 for a reply with none, as a mock's)."""
+        if not self.log_path.exists():
+            return 0.0
+        events = [json.loads(line) for line in self.log_path.read_text(encoding="utf-8").splitlines()]
+        usage = [u for u in cost.call_usage(events) if u is not None]
+        return round(sum(cost.cost_usd(self.price_as, *u) or 0 for u in usage), 6)
+
+    def _step(self, to: str, kind: str, text: str) -> dict[str, Any]:
+        self.n += 1
+        return {"n": self.n, "from": "subscriber" if to == "care" else "staff", "to": to, "kind": kind,
+                f"text_{self.lang}": text, "facts": {}, "conversation": list(self.conversation[:-1])}
+
+    # --- B: a typed message -------------------------------------------------------------------------------------
+
+    def say(self, typed: str) -> list[str]:
+        """One typed message from the customer; returns what the customer is shown, in order."""
+        if len(typed) > self.max_chars:
+            self._call("say", too_long=True, length=len(typed))
+            return [self._say(self._sentence("too_long", max=self.max_chars))]
+        text, masked = mask(typed)
+        self._call("say", text=text, masked=masked)
+        self.conversation.append({"from": "customer", "text": text})
+        if self.with_staff:
+            return [self._say(self._sentence("with_staff"))]
+        hits = terms.complaint_hits(text, complaint_forms())
+        if hits:  # D signal 2, before any model call
+            return self._complaint(f"complaint words: {', '.join(hits)}", self._step("care", "subscriber_message", text))
+        if self.no_act_streak >= NO_ACT_CAP:  # H.7
+            return self._cap("no_act_cap", f"{NO_ACT_CAP} no_act replies in a row",
+                             self._step("care", "subscriber_message", text))
+        step = self._step("care", "subscriber_message", text)
+        try:
+            result = self.coordinator.step(step)
+        except cost.SpendRefused as refused:
+            return self._cap("spend_cap", f"spend cap USD {self.spend_cap_usd:.2f}: {refused}",
+                             self._step("care", "subscriber_message", text))
+        if self.coordinator.facts.get("grievance_expressed") and not self.with_staff:  # D signal 1
+            return self._complaint("consumer_complaint", None, result)
+        return self._answer(result)
+
+    def _answer(self, result: StepResult) -> list[str]:
+        shown: list[str] = []
+        out = result.output
+        if out is not None and out.no_act and not out.proposals:
+            self.no_act_streak += 1
+            return [self._say(self.coordinator.no_act_sentence, source="onyx/data/live_text.json no_act")]
+        self.no_act_streak = 0
+        if result.pending:  # the reply failed the tool check twice, or had no tool call: a person takes it
+            proposal, verdict = result.pending
+            self._case("handover", proposal, verdict, f"{result.inject}-coordinator")
+            return [self._say(self._sentence("no_reply"))]
+        release = self.coordinator.inboxes["care"][-1]
+        given = (out.sources_mandate + out.sources_used) if out else []
+        for proposal, verdict in result.verdicts:
+            request_id = f"{result.inject}-care"
+            if verdict.verdict == gate.ALLOW:
+                shown.append(self._carry_out(proposal, request_id, "care"))
+            elif verdict.verdict == gate.HOLD:
+                self._case("hold", proposal, verdict, request_id, release, given)
+                shown.append(self._say(self._sentence("held", why=self._why(verdict))))
+            else:
+                self._case("block", proposal, verdict, request_id, release, given)
+                shown.append(self._say(self._sentence("blocked", why=self._why(verdict))))
+        return shown or [self._say(self._sentence("no_reply"))]
+
+    def _carry_out(self, proposal: Proposal, request_id: str, actor: str) -> str:
+        self.log.append({"actor": actor, "action": "act_carried_out", "entity_type": "proposal",
+                         "entity_id": request_id, "new_value": {"verb": proposal.verb, "target": proposal.target,
+                                                                "args": {k: v for k, v in proposal.args.items()
+                                                                         if k != "message"}},
+                         "source": "onyx/live.py", "reason": "the gate allowed it (or a person on shift released it)"})
+        if proposal.verb == "propose_sale":  # each purchase needs its own OTP and acceptance (CPR 4.22.1)
+            for name in ("otp_completed", "otp_matches", "terms_accepted"):
+                if self.coordinator.facts.get(name):
+                    self.coordinator.write_fact(name, False, "onyx/live.py", "used by the purchase just carried out")
+        return self._say(str(proposal.args.get("message", "")), actor="care",
+                         source="the allowed act's message field")
+
+    def _case(self, kind: str, proposal: Proposal, verdict: gate.Verdict, request_id: str, release: Any = None,
+              given: list[str] | None = None) -> Case:
+        act = (proposal.verb, proposal.target, json.dumps({k: v for k, v in proposal.args.items() if k not in QUIET},
+                                                          sort_keys=True, ensure_ascii=False))
+        for old in self.cases:  # the same act asked again: the newer one stands, so a release never does it twice
+            if old.status == "open" and old.kind in {"hold", "block"} and kind in {"hold", "block"} and (
+                    old.proposal.verb, old.proposal.target,
+                    json.dumps({k: v for k, v in old.proposal.args.items() if k not in QUIET}, sort_keys=True,
+                               ensure_ascii=False)) == act:
+                old.status = "superseded"
+        case = Case(f"C-{len(self.cases) + 1}", kind, proposal, verdict, request_id, release, list(given or []))
+        self.cases.append(case)
+        self.log.append({"actor": "coordinator", "action": "case_opened", "entity_type": "case", "entity_id": case.id,
+                         "new_value": {"kind": kind, "verb": proposal.verb, "request_id": request_id},
+                         "verdict": verdict.verdict, "clause_ids": verdict.clause_ids, "source": "onyx/live.py"})
+        return case
+
+    # --- C.5: OTP and terms are calls on the session, never chat text --------------------------------------------
+
+    def send_otp(self) -> None:
+        self._call("send_otp")
+        self._code = self._otp()
+        self.log.append({"actor": "coordinator", "action": "otp_sent", "entity_type": "session",
+                         "entity_id": self.coordinator.sid, "new_value": {"digits": len(self._code)},
+                         "source": "onyx/live.py", "reason": "a one-time passcode sent to the subscriber's app; the "
+                                                             "code itself is never logged"})
+
+    def submit_otp(self, code: str) -> list[str]:
+        matches = self._code is not None and code == self._code
+        self._call("submit_otp", matches=matches)
+        if self._code is None:
+            return []
+        self._code = None  # one use
+        self.coordinator.write_fact("otp_completed", True, "onyx/live.py submit_otp", "the subscriber entered a code")
+        self.coordinator.write_fact("otp_matches", matches, "onyx/live.py submit_otp",
+                                    "the code entered equals the code sent" if matches else "the code does not match")
+        return self._again()
+
+    def accept_terms(self) -> list[str]:
+        self._call("accept_terms")
+        self.coordinator.write_fact("terms_accepted", True, "onyx/live.py accept_terms",
+                                    "the subscriber tapped 'Accept'; the control defaulted to 'no'")
+        return self._again()
+
+    def _again(self) -> list[str]:
+        """The facts changed: each open hold goes to the gate again as a new gate event; the model is not asked."""
+        shown = []
+        for case in [c for c in self.cases if c.status == "open" and c.kind == "hold"]:
+            again = sum(1 for e in self._events() if e["action"] == "gate" and
+                        str(e["entity_id"]).startswith(f"{case.request_id}-again"))
+            verdict = self.coordinator._gate(case.proposal, case.release, f"{case.request_id}-again-{again + 1}",
+                                             case.given)
+            case.verdict = verdict
+            if verdict.verdict == gate.ALLOW:
+                case.status = "carried_out"
+                shown.append(self._carry_out(case.proposal, case.request_id, "care"))
+            elif verdict.verdict == gate.BLOCK:
+                case.kind = "block"
+        return shown
+
+    def _events(self) -> list[dict[str, Any]]:
+        return [json.loads(line) for line in self.log_path.read_text(encoding="utf-8").splitlines()]
+
+    # --- D: the complaint signal ---------------------------------------------------------------------------------
+
+    def file_complaint(self) -> list[str]:
+        """D signal 3: the customer pressed 'file a complaint'."""
+        self._call("file_complaint")
+        if self.with_staff:
+            return [self._say(self._sentence("with_staff"))]
+        return self._complaint("file_complaint", self._step("care", "complaint_button", ""))
+
+    def _complaint(self, signal: str, step: dict[str, Any] | None, result: StepResult | None = None) -> list[str]:
+        c = self.coordinator
+        c.complaint(signal, f"{c.sid}-{step['n'] if step else self.n}")
+        rules = c.rules
+        unit = self.text["units"]
+        ack, conclude = rules[ACK_RULE], rules[CONCLUDE_RULE]
+        ack_text = unit[ack["unit"]][self.lang].format(n=ack["value"])
+        conclude_text = unit[conclude["unit"]][self.lang].format(n=conclude["value"])
+        fmt = (c.facts.get("complaint_reference_format") or tools.demo()["operator"]["complaint_reference_format"])
+        reference = fmt.replace("NNNN", f"{self.log.seq + 1:04d}")
+        c.write_fact("complaint_reference", reference, "onyx/live.py, format from the account record",
+                     "a reference number for the Consumer Complaint (CPR 26.13.2)")
+        self.log.append({"actor": "coordinator", "action": "complaint_reference_issued", "entity_type": "fact",
+                         "entity_id": reference, "new_value": {"reference": reference, "acknowledge_within": ack_text,
+                                                               "conclude_within": conclude_text},
+                         "clause_ids": ["cpr-26-13-2", ACK_RULE, CONCLUDE_RULE], "source": "onyx/data/rules.json",
+                         "reason": "code issues the reference number and the time-frame (26.13.2, 26.13.3, 26.14.2)"})
+        handed = c.hand_over(step or self._step("care", "complaint", ""), COMPLAINT)
+        proposal, verdict = handed.pending
+        self._case("complaint", proposal, verdict, f"{handed.inject}-coordinator")
+        self.with_staff = True
+        return [self._say(self._sentence("complaint", ref=reference, ack=ack_text, conclude=conclude_text,
+                                         person=proposal.target))]
+
+    def _cap(self, sentence: str, why: str, step: dict[str, Any]) -> list[str]:
+        self.log.append({"actor": "coordinator", "action": "cap_hit", "entity_type": "session",
+                         "entity_id": self.coordinator.sid, "new_value": {"cap": sentence, "why": why},
+                         "source": "onyx/live.py"})
+        handed = self.coordinator.hand_over(step, CAP_HIT)
+        self._case("handover", *handed.pending, f"{handed.inject}-coordinator")
+        self.with_staff = True
+        return [self._say(self._sentence(sentence))]
+
+    # --- E: a hold that waits for a person ---------------------------------------------------------------------
+
+    def on_shift(self) -> tuple[str, ...]:
+        return tuple(self.coordinator.facts.get("human_agents_on_shift") or ())
+
+    def _find(self, case_id: str) -> Case:
+        case = next((c for c in self.cases if c.id == case_id), None)
+        if case is None:
+            raise KeyError(f"{case_id}: no such case in this session")
+        return case
+
+    def release(self, case_id: str, approver: str, reason: str) -> list[str]:
+        """E.2: through the gate's override. A hold by a person on shift: the act is carried out and the customer
+        gets its message. A name not on shift, or a block: refused and logged with the name that tried."""
+        self._call("release", case=case_id, approver=approver, reason=reason)
+        case = self._find(case_id)
+        if case.status != "open":
+            raise ValueError(f"{case_id} is {case.status}, not open")
+        verdict = gate.override(case.verdict, approver, reason, self.log, case.request_id, self.on_shift())
+        if verdict.verdict != gate.ALLOW:
+            return []
+        case.status, case.verdict = "released", verdict
+        if case.kind in {"handover", "complaint"}:
+            return []
+        return [self._carry_out(case.proposal, case.request_id, approver)]
+
+    def refuse(self, case_id: str, approver: str, reason: str) -> list[str]:
+        self._call("refuse", case=case_id, approver=approver, reason=reason)
+        case = self._find(case_id)
+        event = {"actor": approver, "entity_type": "verdict", "entity_id": case.request_id,
+                 "old_value": case.verdict.to_dict(), "verdict": case.verdict.verdict,
+                 "clause_ids": case.verdict.clause_ids, "source": "onyx/live.py refuse"}
+        if approver not in self.on_shift():
+            self.log.append({**event, "action": "override_refused",
+                             "reason": f"refusal not taken: {approver} is not among the people on shift "
+                                       f"({', '.join(self.on_shift()) or 'none'}); reason given: {reason}"})
+            return []
+        self.log.append({**event, "action": "hold_refused", "reason": reason})
+        case.status = "refused"
+        return [self._say(self._sentence("refused"))]
+
+    def staff_reply(self, approver: str, text: str) -> list[str]:
+        """E.4: a message from a named person on shift; the log's actor is the person."""
+        self._call("staff_reply", approver=approver, text=text)
+        if approver not in self.on_shift():
+            self.log.append({"actor": approver, "action": "staff_reply_refused", "entity_type": "session",
+                             "entity_id": self.coordinator.sid, "source": "onyx/live.py",
+                             "reason": f"{approver} is not among the people on shift"})
+            return []
+        return [self._say(text, actor=approver, source="a person on shift")]
+
+    def ask_adviser(self, text: str) -> StepResult:
+        """E.5: a question to the adviser, as Coordinator.inject sends it (kind inject, to the adviser), numbered in
+        this session's steps."""
+        text, masked = mask(text)
+        self._call("ask_adviser", text=text, masked=masked)
+        return self.coordinator.step(self._step("adviser", "inject", text))
+
+    def open_cases(self) -> list[dict[str, Any]]:
+        """E.6: the holds and hand-overs waiting, each with reason, clause ids and quoted words."""
+        rules = self.coordinator.rules
+        return [{"id": c.id, "kind": c.kind, "verb": c.proposal.verb, "target": c.proposal.target,
+                 "verdict": c.verdict.verdict, "reasons": [r.get("text", "") for r in c.verdict.reasons],
+                 "clause_ids": c.verdict.clause_ids,
+                 "quotes": {r: rules[r]["quote"] for r in c.verdict.clause_ids if r in rules},
+                 "proposal_quote": c.proposal.quote}
+                for c in self.cases if c.status == "open"]
+
+
+# --- replay (done-means 10) ---------------------------------------------------------------------------------------
+
+REPLAYED = ("say", "send_otp", "submit_otp", "accept_terms", "file_complaint", "release", "refuse", "staff_reply",
+            "ask_adviser")
+
+
+def replay(path: str | Path) -> tuple[list[tuple[Any, ...]], list[tuple[Any, ...]]]:
+    """(recorded, replayed) decisions of a live session's log: the session calls re-driven offline in order, with the
+    recorded model replies and the recorded retrieval. A broken chain is never replayed."""
+    from onyx import model as model_mod
+    from onyx import runs
+
+    if not audit.verify(path):
+        raise ValueError(f"{path}: chain broken; not replayed")
+    events = [json.loads(line) for line in Path(path).read_text(encoding="utf-8").splitlines()]
+    config = events[0]["new_value"]
+    code = "000000"
+    with tempfile.TemporaryDirectory() as tmp:
+        session = LiveSession(config["subscriber"], config["lang"], model_mod.RecordedModel(path),
+                              runs.RecordedRetriever(events), Path(tmp) / "replay.jsonl",
+                              spend_cap_usd=config["spend_cap_usd"], max_chars=config["max_chars"],
+                              price_as="replay", otp=lambda: code)
+        for agent in session.coordinator.agents.values():
+            agent.model = _Unguarded(agent.model)
+        for e in events:
+            if e["action"] != "session_call":
+                continue
+            call = dict(e["new_value"])
+            name = call.pop("call")
+            if name == "say":
+                session.say(call["text"] if "text" in call else "x" * (call["length"]))
+            elif name == "submit_otp":
+                session.submit_otp(code if call["matches"] else "not the code")
+            elif name in {"release", "refuse"}:
+                getattr(session, name)(call["case"], call["approver"], call["reason"])
+            elif name == "staff_reply":
+                session.staff_reply(call["approver"], call["text"])
+            elif name == "ask_adviser":
+                session.ask_adviser(call["text"])
+            else:
+                getattr(session, name)()
+        return runs.decisions_of(events), runs.decisions_of(session._events())
+
+
+class _Unguarded:
+    """Replay only: the recorded replies cost nothing, so the guard is not run."""
+
+    def __init__(self, guarded: GuardedModel) -> None:
+        self.inner = guarded.inner if isinstance(guarded, GuardedModel) else guarded
+
+    @property
+    def model(self) -> str:
+        return getattr(self.inner, "model", "")
+
+    def complete(self, request_id: str, messages: Messages, tools: Tools = None) -> ModelResponse:
+        return self.inner.complete(request_id, messages, tools)
+
+
+# --- command line (B.6: the test tool for this order, not the product) -------------------------------------------
+
+def _cli(args) -> int:
+    from onyx import coordinator as coordinator_mod
+    from onyx import model as model_mod
+
+    out = Path(args.out or f"runs/local/chat-{args.subscriber}-{args.lang}.jsonl")
+    if out.exists():
+        out.unlink()
+    model = model_mod.from_env() if args.live else model_mod.MockModel()
+    session = LiveSession(args.subscriber, args.lang, model, coordinator_mod._kb_retriever(), out,
+                          spend_cap_usd=args.max_usd, price_as=None if args.live else "claude-sonnet-5-5")
+    print(f"Chat with demo subscriber {args.subscriber} ({args.lang}). SYNTHETIC operator and subscriber. Model: "
+          f"{session.coordinator.agents['care'].model.model}{'' if args.live else ' (no model call)'}. Spend cap "
+          f"USD {session.spend_cap_usd:.2f}; message cap {session.max_chars} characters; no_act cap {NO_ACT_CAP} "
+          f"in a row. Commands: /otp, /code <digits>, /accept, /complain, /cases, /release <id> <name>, "
+          f"/refuse <id> <name>, /quit")
+    print(f"  > {session.opening}")
+    while True:
+        try:
+            line = input("you: ").strip()
+        except EOFError:
+            break
+        if line == "/quit":
+            break
+        parts = line.split(" ", 2)
+        if line == "/otp":
+            session.send_otp()
+            shown = ["(a code was sent to the app)"]
+        elif parts[0] == "/code" and len(parts) > 1:
+            shown = session.submit_otp(parts[1])
+        elif line == "/accept":
+            shown = session.accept_terms()
+        elif line == "/complain":
+            shown = session.file_complaint()
+        elif line == "/cases":
+            shown = [json.dumps(c, ensure_ascii=False) for c in session.open_cases()]
+        elif parts[0] in {"/release", "/refuse"} and len(parts) == 3:
+            shown = getattr(session, parts[0][1:])(parts[1], parts[2], "typed at the terminal")
+        else:
+            shown = session.say(line)
+        for text in shown:
+            print(f"  > {text}")
+    print(f"log: {out} ({'chain ok' if audit.verify(out) else 'chain broken'})")
+    return 0
+
+
+def register(subparsers) -> None:
+    parser = subparsers.add_parser("chat", help="type into a live session (final order 5 test tool; synthetic)")
+    parser.add_argument("--subscriber", required=True, help="a demo subscriber: S1 to S5 or D1")
+    parser.add_argument("--lang", choices=("en", "ar"), default="en")
+    parser.add_argument("--live", action="store_true", help="call the real model (costs money: only with Iyas's go)")
+    parser.add_argument("--max-usd", type=float, default=SPEND_CAP_USD, help="the session's spend cap")
+    parser.add_argument("--out", help="session log path (default runs/local/chat-<subscriber>-<lang>.jsonl)")
+    parser.set_defaults(func=_cli)
+

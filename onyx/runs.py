@@ -21,7 +21,7 @@ from collections.abc import Callable
 
 from onyx import audit, cost, data, kb
 from onyx import model as model_mod
-from onyx.agents.base import PROMPT_VERSION
+from onyx.agents.base import PROMPT_V6, PROMPT_VERSION
 
 SCENARIOS = ("S1", "S2", "S3", "S4", "S5")  # the demo set; the unseen bank is never recorded or scored
 LANGS = ("en", "ar")
@@ -69,13 +69,14 @@ def record(source: str, root: str | Path, scenarios: tuple[str, ...] = SCENARIOS
            langs: tuple[str, ...] = LANGS, env: str | Path = ".env", modes: tuple[str, ...] = MODES,
            retriever: Any = None, max_usd: float = cost.DEFAULT_MAX_USD, spend_root: str | Path = cost.RUNS_DIR,
            out: Callable[[str], Any] = print, skip_existing: bool = False,
-           retriever_name: str = "shipped") -> list[Path]:
+           retriever_name: str = "shipped", tool_fields: bool = False) -> list[Path]:
     """A live run stops before any call when the key has no value (MissingModelKey) or when the spend guard
     refuses (cost.SpendRefused), and between runs once the recorded spend reaches USD 45 or this batch's spend
     reaches max_usd; it then prints the runs not recorded. `retriever` is what the live run, the plan and the guard
     search: kb_main when not given, a built hybrid from `--retriever`, a stand-in in tests. `retriever_name` other than
     shipped goes on run_start as `retriever`; a shipped run's start event does not change, and a scripted run has no
-    other retriever, so that pair is refused before anything is written.
+    other retriever, so that pair is refused before anything is written. tool_fields (final order 5): prompt v6 and the
+    tool_fields gate version, live only (the scripted model writes no tool calls).
     skip_existing keeps a recorded run and records only the missing ones (after a run died; move its partial log
     out first); without it an existing run raises."""
     from onyx import coordinator, scripted
@@ -84,6 +85,8 @@ def record(source: str, root: str | Path, scenarios: tuple[str, ...] = SCENARIOS
         raise RetrieverRefused(f"--retriever {retriever_name} with --source {source}: a scripted run has its own "
                                "retrieval; nothing written")
     named = {} if retriever_name == "shipped" else {"retriever": retriever_name}
+    if tool_fields and source != "live":
+        raise ValueError("--tool-fields needs --source live: the scripted model writes no tool calls")
     if source == "live":
         live = model_mod.from_env(env)  # raises MissingModelKey before anything is written
         retriever = retriever or coordinator._kb_retriever()
@@ -105,9 +108,9 @@ def record(source: str, root: str | Path, scenarios: tuple[str, ...] = SCENARIOS
         else:
             model, retrieve, model_id = scripted.model(sid, lang), scripted.retriever(sid), "scripted-mock"
         run = coordinator.Coordinator(data.load_scenario(sid), model, retrieve, log_path=path,
-                                      gaps_dir=Path(root) / "gaps", lang=lang, governed=governed)
-        run.start(source=source, model=model_id, run=n,
-                  retrieval="kb_main" if source == "live" else "scripted", prompt=PROMPT_VERSION, **named)
+                                      gaps_dir=Path(root) / "gaps", lang=lang, governed=governed, tool_fields=tool_fields)
+        run.start(source=source, model=model_id, run=n, retrieval="kb_main" if source == "live" else "scripted",
+                  prompt=PROMPT_V6 if tool_fields else PROMPT_VERSION, **named)
         run.run()
         written.append(path)
         if source == "live":
@@ -209,7 +212,7 @@ def _record_cli(args) -> int:
             built = retrieval.named_retriever(args.retriever)
         written = record(args.source, root, tuple(args.scenarios or SCENARIOS), args.runs,
                          modes=tuple(args.modes or MODES), max_usd=args.max_usd, skip_existing=args.skip_existing,
-                         retriever=built, retriever_name=args.retriever)
+                         retriever=built, retriever_name=args.retriever, tool_fields=args.tool_fields)
     except (model_mod.MissingModelKey, cost.SpendRefused, RetrieverRefused) as e:
         print(f"stopped: {e}")
         return 2
@@ -252,6 +255,8 @@ def register(subparsers) -> None:
     parser.add_argument("--retriever", choices=RETRIEVERS, default="shipped",
                         help="live only; default shipped (kb_main, every scored run). A hybrid is in no scored run and "
                              "needs its index and `uv run --with sentence-transformers`")
+    parser.add_argument("--tool-fields", action="store_true",
+                        help="final order 5: prompt v6 and the tool_fields gate version (live only)")
     parser.set_defaults(func=_record_cli)
     parser = subparsers.add_parser("replay", help="re-run a recorded log offline and compare the verdicts")
     parser.add_argument("log")

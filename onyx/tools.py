@@ -121,11 +121,18 @@ class Context:
 
 # --- the null rules -------------------------------------------------------------------------------------------
 
+def _change(args: Any) -> str | None:
+    """The `change` as text, or None: a list, an object or a number names no listed change (the gate's random-input
+    check, final order 5 done-means 6, found a list here raising)."""
+    change = args.get("change") if isinstance(args, dict) else None
+    return change if isinstance(change, str) else None
+
+
 def required(verb: str, args: dict[str, Any]) -> set[str]:
     """The fields that must carry a value for this verb (and this `change`)."""
     names = set(fields(verb))
     if verb == "propose_change":
-        change = args.get("change")
+        change = _change(args)
         names = {n for n in names if n not in CHANGE_FIELDS or change in CHANGE_FIELDS[n]}
     if verb in {"disclose_account", "draft_reply"} and args.get("recipient_type") == "subscriber":
         names.discard("recipient")
@@ -138,7 +145,7 @@ def must_be_null(verb: str, args: dict[str, Any]) -> set[str]:
     """propose_change: the conditional fields that do not apply to this `change`."""
     if verb != "propose_change":
         return set()
-    change = args.get("change")
+    change = _change(args)
     return {n for n, changes in CHANGE_FIELDS.items() if change not in changes}
 
 

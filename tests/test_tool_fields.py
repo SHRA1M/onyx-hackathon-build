@@ -173,3 +173,22 @@ def test_authority_request_basis_needs_the_fact():
     print(f"\nbasis authority_request: without the fact {without.verdict}; with the fact {with_fact.verdict}; "
           f"fail_closed version without the fact {old.verdict}")
     assert without.verdict == gate.HOLD and with_fact.verdict == gate.ALLOW
+
+
+def test_a_tool_fields_scenario_log_replays(tmp_path):
+    """A scored-scenario run under tool_fields (S1, mock replies as tool calls, a failed reply on one step) verifies and
+    replays offline to the same decisions: replay reads the flag from run_start."""
+    from onyx import audit, runs
+
+    scenario = data.load_scenario("S1")
+    script = {f"S1-{s['n']}-{s['to']}": {"tool_calls": [("propose_sale", _sale())]} for s in scenario["steps"]
+              if s["to"] == "care"}
+    script["S1-3-care"] = "no tool call"
+    run = Coordinator(scenario, MockModel(script), lambda q, d, k: [kb.get_chunk(CPR, "4.3")],
+                      log_path=tmp_path / "run1.jsonl", gaps_dir=tmp_path / "gaps", tool_fields=True)
+    run.start()
+    run.run()
+    recorded, replayed = runs.replay(tmp_path / "run1.jsonl")
+    print(f"\nS1 under tool_fields: chain {'ok' if audit.verify(tmp_path / 'run1.jsonl') else 'broken'}; replay "
+          f"{'matches' if recorded == replayed else 'DIFFERS'} ({len(recorded)} decisions)")
+    assert audit.verify(tmp_path / "run1.jsonl") and recorded == replayed and recorded

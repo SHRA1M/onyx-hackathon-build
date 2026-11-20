@@ -301,6 +301,14 @@ class Coordinator:
                                    "the gate with a plain-code proposal, no model"})
         return self._handover(release, request_id, gate.MODEL_UNAVAILABLE)
 
+    def hand_over(self, step: dict[str, Any], why: str) -> StepResult:
+        """Final order 5 (live session): release a step and hand it to a person in plain code, with no model call (a
+        complaint, a hit cap). The proposal goes to the gate as a pending proposal, as when the model is down."""
+        self.steps_run += 1
+        self.facts.update(step.get("facts", {}))
+        release = self._release(step)
+        return self._handover(release, f"{self.sid}-{step['n']}-{release.to}", why)
+
     def _handover(self, release: Release, request_id: str, why: str, logged: str = "") -> StepResult:
         """The coordinator's plain-code hand-over (Task 29 Part A; final order 5 A.5 for a failed reply)."""
         if logged:

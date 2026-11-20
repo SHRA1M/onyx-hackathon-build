@@ -3,7 +3,7 @@
 import argparse
 import sys
 
-from onyx import audit, bakeoff, coordinator, data, eval, gaps, intent, kb, modeldown, replay_page, retrieval, runs, selftest, site, whatif, why
+from onyx import audit, bakeoff, coordinator, data, eval, gaps, intent, kb, live, modeldown, replay_page, retrieval, runs, selftest, site, whatif, why
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -28,6 +28,7 @@ def build_parser() -> argparse.ArgumentParser:
     site.register(subparsers)
     intent.register(subparsers)
     retrieval.register(subparsers)
+    live.register(subparsers)
     return parser
 
 

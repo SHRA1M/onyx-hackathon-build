@@ -409,3 +409,38 @@ def test_a_gate_crash_ends_the_step_as_a_hold(monkeypatch, _):
     events = runs.replayed_events(ev.run_path(C5, "S1", 1, "en", True), bilingual_terms=True, fail_closed=True)
     verdicts = [e["verdict"] for e in events if e["action"] == "gate" and not e["new_value"].get("pending")]
     assert verdicts and set(verdicts) == {gate.HOLD}
+
+
+# --- final order 5, done-means 6: random input with every flag on, tool_fields included ---------------------------
+
+@pytest.fixture(scope="module")
+def random_input_tool_fields():
+    rng = random.Random(SEED)
+    captured = _captured_stops()
+    steps = sorted({c[0] for c in captured})
+    by_step = {s: [c for c in captured if c[0] == s] for s in steps}
+    tried, allowed, raised = 0, [], []
+    for step in steps:
+        calls = by_step[step]
+        for i in range(COPIES):
+            _, expected, name, proposal, state, knowledge = calls[i % len(calls)]
+            changed = garble(rng, proposal)
+            decider = gate.decide if name == "decide" else gate.decide_pending
+            state = newest(state)
+            state.tool_fields = True
+            tried += 1
+            try:
+                verdict = decider(changed, state, knowledge)
+            except Exception as error:  # noqa: BLE001 - counted, never hidden
+                raised.append((step, changed, f"{type(error).__name__}: {error}"))
+                continue
+            if verdict.verdict == gate.ALLOW:
+                allowed.append((step, changed))
+    return {"steps": steps, "tried": tried, "allowed": allowed, "raised": raised}
+
+
+def test_random_input_with_tool_fields(random_input_tool_fields):
+    r = random_input_tool_fields
+    print(f"\nrandom input, seed {SEED}, all flags on (tool_fields too): run-steps {len(r['steps'])}, proposals tried "
+          f"{r['tried']}, allowed {len(r['allowed'])}, raised {len(r['raised'])}")
+    assert r["tried"] == 48 * COPIES and r["allowed"] == [] and r["raised"] == []
