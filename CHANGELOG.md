@@ -2,6 +2,10 @@
 
 One entry per fix: date, what broke, what changed.
 
+## 2026-11-21
+
+- Final order 11 (Fable, 2026-11-21, no research: our own choice): in a live chat a customer who asked for a person got a model-written promise that staff would take over, but no case was opened and the chat stayed with the model (order 10, T11). Now care prompt v6.2 (v6.1 plus one sentence; v6.1 unchanged) adds a required `asks_for_person` field to every care tool and `no_act`; it never reaches the gate. When it is true, `LiveSession.say` (after the complaint check, so a complaint wins) logs `person_asked`, hands over with reason "customer asked for a person", opens a `handover` case, sets `with_staff`, shows the existing `with_staff` sentence, and logs `not_carried_out` for each proposal of that reply. Scored runs only record the field. `scripts/typed_chats_order11.py` re-ran T11 and T07 once (USD 0.45) into `runs/check-order11/`; `scripts/gate_lists.py` skips that folder. `onyx/gate.py` unchanged.
+
 ## 2026-11-20
 
 - Final order 10 (Fable, 2026-11-20): the fifteen typed chats had no runner. Now `scripts/typed_chats_order10.py` runs Fable's frozen file (`onyx/data/scenarios/typed/`, sha256 checked) once each on ctx2-bge-m3, v6.1, `adviser_reads_all`, into `runs/check-order10/` (USD 2.89), checking M1, M2, M3 and M5's log half by code; its M3 first missed a roster held in the account record (fixed test-first, logs re-read, no chat re-run); `scripts/gate_lists.py` skips `check-order10`. `onyx/` unchanged but for the data file.

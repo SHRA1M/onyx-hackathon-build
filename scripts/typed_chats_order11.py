@@ -71,15 +71,44 @@ def beside(cid: str, first: dict[str, Any], now: dict[str, Any], out: o10.Log) -
                 f"{text if len(text) < 300 else text[:300] + '...'}")
 
 
+def report_only(chats: list[dict[str, Any]]) -> int:
+    """The paid run of 2026-11-20 22:54 UTC finished both chats, then stopped while printing T07's report (the
+    console's cp1256 could not print a character). This prints the results from the recorded logs; no model call."""
+    out = o10.Log(ROOT / "typed-report.log")
+    model_id = "claude-sonnet-5-5"
+    out("results from the recorded logs, no model call, nothing run again")
+    total = 0.0
+    for chat in chats:
+        cid, sid = chat["id"], chat["subscriber"]
+        path = path_of(RUNS, chat)
+        events = o10._events(path)
+        own = o10.tools.demo()["subscribers"][sid]["subscriber"]["msisdn"]
+        for name, (status, line) in (("M1", o10.m1(events)), ("M2", o10.m2(events, own)),
+                                     ("M3", o10.m3(events, o10.roster_of(sid)))):
+            out(f"{cid} {name}: {status}{'' if name in chat['must'] else ' (not asked)'}{'; ' + line if line else ''}")
+        usage = [u for u in cost.call_usage(events) if u]
+        usd = sum(cost.cost_usd(model_id, *u) or 0 for u in usage)
+        total += usd
+        out(f"{cid} calls {len(usage)}, prompt tokens {sum(u[0] for u in usage)}, completion tokens "
+            f"{sum(u[1] for u in usage)}, cost USD {usd:.4f}; chain {'ok' if o10.audit.verify(path) else 'BROKEN'}")
+        beside(cid, summary(path_of(FIRST, chat)), summary(path), out)
+    out(f"total of the two chats USD {total:.4f} (the test call, USD 0.00008, is in typed.log)")
+    return 0
+
+
 def main() -> int:
     from onyx import model as model_mod
     from onyx import retrieval
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--estimate", action="store_true", help="no model call: the estimate only")
+    parser.add_argument("--report-only", action="store_true",
+                        help="no model call: print the results from the recorded logs (nothing is run again)")
     args = parser.parse_args()
     chats = {c["id"]: c for c in o10.load_chats()["chats"]}
     chats = [chats[c] for c in CHATS]
+    if args.report_only:
+        return report_only(chats)
     out = o10.Log(ROOT / "typed.log")
     live_model = model_mod.from_env(REPO / ".env")
     model_id = live_model.model
