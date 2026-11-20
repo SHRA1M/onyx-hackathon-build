@@ -1150,4 +1150,4 @@ Fit check passed: eval counts gap flags per run (`_flagged`, `gap_recall`), seve
 
 Moved from background:
 - 2026-11-04 (hq ruling on Task 47 stop 1): retrieval figures live in `eval/results.md` and Annex A, as found and with their frame. The scored figures stay Sonnet's; the bilingual row is shown, in no scored run. No retrieval redesign, larger embedder or Sonnet-driven retrieval before the freeze.
-
+- 2026-11-19 (final order 1, hq rulings): gate changes ship as a new gate version, a run_start flag (`bilingual_terms`, like `recipient_resolution`); a log without the flag replays on the old gate, so every recorded verdict holds. `onyx/terms.py` is the one bilingual term table; every Arabic form names a recorded runs/c5 proposal or the clause's Arabic KB text; unmatched means not there. S5-5 ar1 (clock-time deadline) stays blocked: 19 of 20 fault run-steps meet the key. Branch name `final-gate-faults` and the regenerated `docs/intent.json` hash accepted.

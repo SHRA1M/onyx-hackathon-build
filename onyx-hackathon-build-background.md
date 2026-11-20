@@ -39,7 +39,6 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Decisions settled
 
-- 2026-11-19 (final order 1, hq rulings): gate changes ship as a new gate version, a run_start flag (`bilingual_terms`, like `recipient_resolution`); a log without the flag replays on the old gate, so every recorded verdict holds. `onyx/terms.py` is the one bilingual term table; every Arabic form names a recorded runs/c5 proposal or the clause's Arabic KB text; unmatched means not there. S5-5 ar1 (clock-time deadline) stays blocked: 19 of 20 fault run-steps meet the key. Branch name `final-gate-faults` and the regenerated `docs/intent.json` hash accepted.
 - 2026-11-20 (final order 5, interim-8 and 9 rulings): under `tool_fields` the record goes with every care step; the check counts a notice `barred_act` does not bar as not allowed; a live session writes the required trust level from `demo.json` `operator.required_trust_level` (synthetic, `medium` on app_chat); scenario runs do not.
 - 2026-11-20 (final order 4, F-2 ruling, hq answer): under `fail_closed` the consent gate runs on every sale (outbound too); the 4.4 renewal exception needs `_holds` (`services_on_account` a list, one whole text entry equal to the item's sku, name_en or name_ar after `terms.normalise`); `gate_lists.py` lists only items whose recorded verdict was allow. Lists: payload 7, sharing 0, basis 0, opt-out 0. Stopping points 44.
 
