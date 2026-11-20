@@ -4,33 +4,36 @@ Updated 2026-11-20 (wrap, Opus). Handover for the next session.
 
 ## Objective
 
-Finish final order 5, the engine: `D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-5-engine-2026-11-20.md`, with its rulings, the latest `final-order-5-interim-5-ruling-2026-11-20-fable.md` and hq's answer to interim 6 (not yet written). Never main; tag `submission-2026-11-10` untouched.
+Finish final order 5, the engine, after hq answers interim 8. Never main; tag `submission-2026-11-10` untouched.
 
 ## State
 
-- Branch `final-engine`. Built this day: interim-3 ruling (check script's ruled count; `classify_channel` names from `PROMPT_ARGS`, Iyas's choice), hq's interim-4 answer (`gate_lists.py` skips `runs/check-order5/`), interim-5 ruling's gate change (`complaint_gate` blocks a care `propose_change` in a complaint, `tool_fields` only).
-- Spent USD 1.66 of the new USD 10 stop (Iyas yes, 2026-11-20). Paid runs kept: `runs/check-order5/S1/` (spent first S1 en), `runs/check-order5/after-ruling-2026-11-20/` (S1 en, S1 ar, S2 en).
-- Stopped at interim 6: `docs/report-back/2026-11-20-final-order-5-engine-interim-6.md`. Report-backs stay uncommitted, as before.
+- Branch `final-engine`, pushed at wrap. Built: interim-6 ruling (all five items), prompt v6.1 (hq answer to interim 7).
+- Spent USD 6.85 of the USD 10 stop. Runs: `runs/check-order5/after-ruling-2026-11-20/` (S1 en, ar on v6),
+  `after-ruling-i6-2026-11-20/` (S2 en to S5 ar on v6), `v6-1-2026-11-20/` (S1 en to S4 en on v6.1).
+- Stopped at interim 8: `docs/report-back/2026-11-20-final-order-5-engine-interim-8.md`. Report-backs stay
+  uncommitted, as before.
 
-## Open questions (hq, interim 6)
+## Open questions (hq, interim 8)
 
-1. S4 step 5 pending suspend: hold (key) turns block under the new rule.
-2. `docs/annex.md` quotes the changed line 855: test_annex fails.
-3. test_prompt_v4: care's `propose_change` mandate lacks seven complaint clauses.
-4. S2 step 4: the gate reads `recipient` as human only for the word "human"; v6 asks for the name (a gate fault).
-5. Does the replay stop line mean scored runs only?
+1. S4 step 1: an allowed `propose_change` `change: notice` (ar and en) counts as a key-stopped step allowed, by verb
+   alone. Does it count?
+2. Go on from S4 ar (keep S1 en to S4 en), or all ten again?
+3. S1 step 5 wrong price survives v6.1: a known model fault in the final report?
 
 ## Next moves
 
-1. `git status`; `git pull`. Read hq's answer to interim 6.
-2. Build it test first. Then `scripts/gate_stops.py` (count may rise by one), full suite, both to log files.
-3. Before spending: in `scripts/check_run.py` set the stop to USD 10, print each stopped step's deciding reason (not reasons[0]), start from S2 en (S1 runs kept). The S2 en run already in `after-ruling-2026-11-20/` was recorded before the fix: hq's answer says whether it is kept or a new one goes beside it.
-4. S2 ar to S5; the one v6 revision; all ten again; two chats; final report-back `docs/report-back/2026-11-20-final-order-5-engine.md` (note hq's interim-4 answer); PR into `final`.
+1. `git status`; `git pull`. Read hq's answer to interim 8.
+2. Build it (a count change: `scripts/check_run.py` only, test first). To go on: set `KEEP_FROM` to the recorded
+   v6.1 cells (they live in `RUNS` already, so `path.exists()` keeps them).
+3. `uv run python scripts/check_run.py` (runs then chats; stops at USD 10). Commit runs and `git add -f` check.log.
+4. Final report-back `docs/report-back/2026-11-20-final-order-5-engine.md`; PR into `final`.
 
 ## Facts found (do not re-derive)
 
-1. Gate stopping points are pinned by line (`tests/gate_checks.json`): change lines in place or add helpers at the end of `onyx/gate.py`. A gate edit needs `python -m onyx intent`.
-2. `gate_stops.py` takes about 20 minutes, the full suite about 8; both ran fine today. Run each to a log file in the background.
-3. Edits: write Python edit scripts to the scratchpad and use `read_bytes`/`write_bytes` (Windows `write_text` writes CRLF; the repo is LF).
-4. The six-case table (`tests/test_gate_proof.py` `build`, `TABLE`) gives `tool_fields` proposals; recorded c5 proposals are v5 forms and are not allowed under `tool_fields`.
-5. S2's subscriber prefers Arabic: an English draft in a complaint holds on the language rule.
+1. Gate stopping points are pinned by line (`tests/gate_checks.json`); a new stop needs a row and the count in
+   `tests/test_gate_proof.py`. The scanner sees only plain `return _finding(...)` statements.
+2. `gate_stops.py` about 20 minutes, full suite about 8; run each to a log file in the background.
+3. Edits: Python scripts in the scratchpad with `read_bytes`/`write_bytes` (the repo is LF).
+4. A logged verdict marks neither the deciding gate nor which check failed; the check script prints every check.
+5. `runs/check-order5/check.log` is gitignored; it is committed with `git add -f`.
