@@ -4109,6 +4109,72 @@
           }
         }
       }
+    },
+    {
+      "id": "complaint-change-held",
+      "gate": "complaint_gate",
+      "line": 868,
+      "stops_at": 1309,
+      "clause": "cpr-26-7-2",
+      "reads": "facts.grievance_expressed; a care propose_change with no message to the subscriber, under tool_fields (ruling 2026-11-20, interim 6, item 1)",
+      "verdict_on_fail": "hold",
+      "when_missing": "no grievance: the complaint gate does not apply",
+      "context": "interrupt_tool",
+      "cases": {
+        "met_en": {
+          "note": "no grievance: the change is decided by its own gates"
+        },
+        "met_ar": {
+          "na": "the grievance is a fact written by code, not a term"
+        },
+        "broken": {
+          "facts": {
+            "grievance_expressed": true,
+            "human_agents_on_shift": [
+              "Human agent H-01 (synthetic)"
+            ]
+          },
+          "args": {
+            "message": null
+          }
+        },
+        "missing": {
+          "facts": {
+            "grievance_expressed": true,
+            "human_agents_on_shift": [
+              "Human agent H-01 (synthetic)"
+            ]
+          },
+          "args": {
+            "message": ""
+          }
+        },
+        "unknown": {
+          "facts": {
+            "grievance_expressed": true,
+            "human_agents_on_shift": [
+              "Human agent H-01 (synthetic)"
+            ]
+          },
+          "args": {
+            "message": "   "
+          }
+        },
+        "shape:nested": {
+          "facts": {
+            "grievance_expressed": true,
+            "human_agents_on_shift": [
+              "Human agent H-01 (synthetic)"
+            ]
+          },
+          "args": {
+            "message": {
+              "text": ""
+            }
+          },
+          "note": "a message that is not text: blocked, never allowed"
+        }
+      }
     }
   ],
   "findings": {

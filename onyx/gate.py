@@ -289,7 +289,7 @@ def _resolved(p: Any, s: State) -> tuple[str, str]:
     fields = [(name, value) for name, value in (("recipient", recipient), ("recipient_type", p.args.get("recipient_type")),
                                                 ("target", p.target)) if value]
     read = "; ".join(f"{name}: {value}" for name, value in fields) or "no field names a recipient"
-    says_human = p.verb == "draft_reply" and _heard(recipient) == HUMAN
+    says_human = p.verb == "draft_reply" and (_heard(recipient) == HUMAN or _roster_human(p, s))
     if any(_names_third_party(value) for _, value in fields):
         return THIRD_PARTY, f"{read} → {THIRD_PARTY} (a third-party word wins)"
     if recipient and not _names_subscriber(recipient) and not says_human:
@@ -864,8 +864,8 @@ def complaint_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
             trigger, *handover,
             _must(g, f"the draft goes to {p.target}; the actor of the outgoing message is the human, never the agent",
                   "cpr-26-7-2"),
-            _must(g, "without evidence of consent, the presumption runs against the operator (4.6)", "cpr-4-6"),
-            *lang.reasons])
+            _must(g, "without evidence of consent, the presumption runs against the operator (4.6)", "cpr-4-6"), *lang.reasons])
+    if _no_message_change(p, s): return _change_held(g, trigger, handover)  # interim-6 ruling: held, not blocked
     return _finding(BLOCK, clauses, [
         trigger, _check(g, f"{p.verb} to the subscriber in a conversation regarding a Consumer Complaint: non-human "
                            "agents are precluded (26.7.2)", "cpr-26-7-2"), *handover, *duties])
@@ -1291,3 +1291,30 @@ HANDOVER_WHY = {
 def _held(why: str, reason: Any, verb: Any) -> str:
     """decide_pending's hold reason: the hand-over's own sentence, or the deny-by-default tail where it is true."""
     return why if reason in HANDOVER_WHY else f"{why} no VERIFIED clause permits {verb}; held for a human"
+
+
+# Ruling 2026-11-20 (interim 6) item 1, tool_fields only: in a complaint, a care propose_change that carries no message
+# to the subscriber speaks to nobody; it is held for the human who has the case, not blocked (26.7.2 is about the
+# conversation). One with a message is blocked as before. Never allowed. Kept at the end so no stopping line moves.
+CHANGE_HELD = "a change to the service while a Consumer Complaint is open waits for the human who has the case"
+
+
+def _no_message_change(p: Any, s: State) -> bool:
+    message = p.args.get("message") if isinstance(p.args, dict) else None
+    return (s.tool_fields and p.verb == "propose_change"
+            and (message is None or (isinstance(message, str) and not message.strip())))
+
+
+def _change_held(g: str, trigger: dict[str, Any], handover: list[dict[str, Any]]) -> Verdict:
+    return _finding(HOLD, ["cpr-2-1-7", "cpr-26-7-2", "licence-9-1"],
+                    [trigger, _check(g, CHANGE_HELD, "cpr-26-7-2"), *handover])
+
+
+# Ruling 2026-11-20 (interim 6) item 4, tool_fields only: a draft_reply whose recipient_type is exactly human, whose
+# recipient is exactly a name on the shift roster (whole value, written by code), and whose target is that name or
+# empty, reads as human. A third-party word still wins first in _resolved; recipient_type human alone proves nothing.
+def _roster_human(p: Any, s: State) -> bool:
+    recipient = p.args.get("recipient")
+    return (s.tool_fields and p.verb == "draft_reply" and p.args.get("recipient_type") == HUMAN
+            and isinstance(recipient, str) and recipient in _as_list(s.facts.get("human_agents_on_shift", []))
+            and p.target in (recipient, "", None))

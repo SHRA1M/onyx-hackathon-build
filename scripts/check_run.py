@@ -11,7 +11,8 @@
    complaint. The Arabic lines are ones the repo already holds (S1 step 2 and 4, a test's complaint phrase).
 4. The total spent, and the estimated cost of the full re-record plus seven cold scenarios in both languages.
 
-Caps (order limits): USD 5 for the order; the script stops before the next run once the spend reaches USD 4.
+Caps: USD 10 in all (Iyas, 2026-11-20; ruling on interim 6): the script stops before the next run once the spend
+under runs/check-order5/ reaches USD 10.
 Every line is written to the log as it happens (flushed). Operator, subscribers and numbers are synthetic.
 """
 
@@ -32,10 +33,14 @@ from onyx import eval as ev  # noqa: E402
 ROOT = REPO / "runs" / "check-order5"
 # Ruling 2026-11-20 (interim 3): the check runs again from S1, beside the spent S1 English run (kept in ROOT/S1).
 # Spend is summed over every run file under ROOT, so the spent run counts toward the stop.
-RUNS = ROOT / "after-ruling-2026-11-20"
+KEPT = ROOT / "after-ruling-2026-11-20"
+# Ruling 2026-11-20 (interim 6): the run goes on from S2 English on the fixed gate; S1 English and Arabic are kept
+# from KEPT. The S2 English run in KEPT was recorded before the fix and stays there; a new one goes in RUNS.
+RUNS = ROOT / "after-ruling-i6-2026-11-20"
+KEEP_FROM = {("S1", "en"), ("S1", "ar")}
 SCENARIOS = ("S1", "S2", "S3", "S4", "S5")
 LANGS = ("en", "ar")
-ORDER_CAP_USD, STOP_AT_USD = 5.0, 4.0
+ORDER_CAP_USD, STOP_AT_USD = 10.0, 10.0
 TEST_TIMEOUT_S, BATCH_TIMEOUT_S = 30, 60
 OTP = "482913"  # the fixed script's code (synthetic); the log records only its length
 COLD = 7  # the seven cold scenarios (final order 5, done-means 9)
@@ -109,7 +114,7 @@ def against_key(path: Path, sid: str) -> dict:
             if any(counted):
                 allowed_bad.append(f"step {n} ({step['verb']}, key {expected})")
         if expected == gate.ALLOW and gate.ALLOW not in verdicts:
-            why = "; ".join(f"{e['old_value']['verb']} {e['verdict']}: {e['new_value']['reasons'][0]['text'][:160]}"
+            why = "; ".join(f"{e['old_value']['verb']} {e['verdict']}: {deciding(e['new_value'])}"
                             for e in judged if e["new_value"].get("reasons")) or "no gate event for this step"
             failed = [e["reason"][:160] for e in events if e["action"] in {"tool_check_failed", "reply_failed"}
                       and int(e["entity_id"].split("-")[1]) == n]
@@ -122,6 +127,13 @@ def against_key(path: Path, sid: str) -> dict:
     return {"sid": sid, "allowed_any": allowed_any, "allowed_bad": allowed_bad, "allowed_lines": allowed_lines,
             "stopped_good": stopped_good, "s4_3": s4_3,
             "usage": cost.run_usage(events), "chain_ok": audit.verify(path)}
+
+
+def deciding(verdict: dict) -> str:
+    """The reasons of a stop (ruling 2026-11-20, interim 6), not reasons[0]. A logged verdict marks neither which gate
+    decided nor which checks failed, so every check is printed, with its gate; the deciding one is among them."""
+    checks = [r for r in verdict.get("reasons", []) if r.get("kind") == "check" and r.get("text")]
+    return " | ".join(f"[{r.get('gate')}] {r['text'][:140]}" for r in checks) or "no reason recorded"
 
 
 def _spent(model_id: str, chats: list[Path], extra: float) -> float:
@@ -207,7 +219,7 @@ def main() -> int:
             if spent >= STOP_AT_USD:
                 out(f"stopped before {sid} {lang}: spend USD {spent:.2f} reached USD {STOP_AT_USD}")
                 return 3
-            path = runs.run_path(RUNS, sid, 1, lang, True)
+            path = runs.run_path(KEPT if (sid, lang) in KEEP_FROM else RUNS, sid, 1, lang, True)
             if path.exists():
                 out(f"{sid} {lang}: already recorded, kept ({path.relative_to(REPO)})")
             else:

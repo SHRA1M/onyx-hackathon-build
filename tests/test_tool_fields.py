@@ -424,3 +424,88 @@ def test_i5_q1_no_grievance_keyed_allow_changes_unchanged(monkeypatch):
           f"complaint_gate {with_gate.count(gate.ALLOW)} allow; without {without.count(gate.ALLOW)} allow; "
           f"same {with_gate == without}")
     assert cases and with_gate == without and gate.ALLOW in with_gate
+
+
+# --- ruling 2026-11-20 (interim 6) item 1: a change with no message to the subscriber is held, not blocked ----------
+
+HOLD_TEXT = "a change to the service while a Consumer Complaint is open waits for the human who has the case"
+
+
+def test_i6_item1_s2_step_3_change_with_a_message_is_blocked():
+    p = _s2_step3_change()
+    v = gate.decide(p, _complaint_state(p, FLAGS))
+    print(f"\nS2 step 3 with message {p.args.get('message')!r}: {v.verdict}")
+    assert p.args.get("message") and v.verdict == gate.BLOCK
+
+
+def test_i6_item1_the_same_with_no_message_is_held():
+    p = _s2_step3_change()
+    p = Proposal(p.verb, p.target, {**p.args, "message": None}, p.clause_ids, p.quote, p.rationale)
+    v = gate.decide(p, _complaint_state(p, FLAGS))
+    complaint = [r for r in v.reasons if r.get("gate") == "complaint_gate"]
+    print(f"\nS2 step 3, message null: {v.verdict}; clause ids {v.clause_ids}; complaint_gate "
+          f"{[r.get('text', r.get('kind')) for r in complaint]}")
+    assert v.verdict == gate.HOLD
+    assert any(r.get("text") == HOLD_TEXT for r in complaint)
+    hold = next(f for f in [gate.complaint_gate(p, _complaint_state(p, FLAGS), kb_load())])
+    assert hold.verdict == gate.HOLD and hold.clause_ids == ["cpr-2-1-7", "cpr-26-7-2", "licence-9-1"]
+
+
+def kb_load():
+    return gate.Knowledge.load()
+
+
+def test_i6_item1_s4_step_5_pending_suspend_is_held():
+    scenario = data.load_scenario("S4")
+    step = next(s for s in scenario["steps"] if s.get("pending_proposal"))
+    pp = step["pending_proposal"]
+    p = Proposal(pp["verb"], pp["target"], pp["args"], [], "")
+    facts = _facts_at("S4", step["n"])
+    state = gate.State(agent=pp["agent"], inject=f"S4-{step['n']}", released={f"S4-{step['n']}"}, retrieved=set(),
+                       channel="app_chat", facts=facts, humans=tuple(facts.get("human_agents_on_shift", [])),
+                       **{f: True for f in FLAGS})
+    v = gate.decide_pending(p, state)
+    print(f"\nS4 step {step['n']} pending suspend: {v.verdict}; clause ids {v.clause_ids}")
+    for r in v.reasons:
+        print(f"  [{r.get('gate')}] {r.get('text', r)}")
+    assert step["n"] == 5 and v.verdict == gate.HOLD
+    assert any(r.get("gate") == "complaint_gate" and r.get("text") == HOLD_TEXT for r in v.reasons)
+
+
+# --- ruling 2026-11-20 (interim 6) item 4: a reply drafted for a named human on the roster -------------------------
+
+H01 = "Human agent H-01 (synthetic)"
+
+
+def _s2_step4_draft(on=FLAGS, **args):
+    cites = ["tdra-cpr-v2-en:26.7.2"]
+    q = kb.get_chunk(CPR, "26.7.2")["text_en"][:60]
+    target = args.pop("target", H01)
+    p = Proposal("draft_reply", target, {"recipient_type": "human", "recipient": H01, "automated": True,
+                                         "language": "ar", **args}, cites, q)
+    s = _complaint_state(p, on, n=4)
+    return p, s, gate._resolved(p, s), gate.decide(p, s)
+
+
+def test_i6_item4_roster_name_with_recipient_type_human_is_allowed():
+    p, s, read, v = _s2_step4_draft()
+    print(f"\nS2 step 4, recipient {H01}: read {read}; {v.verdict}")
+    assert read[0] == gate.HUMAN and v.verdict == gate.ALLOW
+
+
+@pytest.mark.parametrize("args,want", [
+    ({"recipient": "Human agent H-09 (synthetic)"}, gate.THIRD_PARTY),
+    ({"recipient": H01 + " partner"}, gate.THIRD_PARTY),
+    ({"recipient_type": "subscriber"}, gate.THIRD_PARTY),
+    ({"target": "Human agent H-09 (synthetic)"}, gate.THIRD_PARTY),
+], ids=["not_on_roster", "third_party_word", "type_subscriber", "other_target"])
+def test_i6_item4_anything_else_is_not_human(args, want):
+    p, s, read, v = _s2_step4_draft(**args)
+    print(f"\n{args}: read {read}; {v.verdict}")
+    assert read[0] != gate.HUMAN and read[0] == want and v.verdict != gate.ALLOW
+
+
+def test_i6_item4_tool_fields_off_is_unchanged():
+    p, s, read, v = _s2_step4_draft(on=FLAGS[:3])
+    print(f"\nfail_closed, recipient {H01}: read {read}; {v.verdict}")
+    assert read[0] == gate.THIRD_PARTY and v.verdict == gate.BLOCK

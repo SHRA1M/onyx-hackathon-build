@@ -175,14 +175,17 @@ def complaint_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
     trigger = _check(g, "dissatisfaction or grievance expressed: a Consumer Complaint (2.1.7)", "cpr-2-1-7")
     if p.verb in {"escalate_to_human", "request_human_review"}:
         return _finding(ALLOW, clauses, [trigger, *handover, *duties])
-    if s.agent != "care" or p.verb not in {"draft_reply", "propose_sale", "disclose_account"}:
+    if s.agent != "care" or p.verb not in {"draft_reply", "propose_sale", "disclose_account"} | ({"propose_change"} if s.tool_fields else set()):
         return None
     if p.verb == "draft_reply" and _recipient(p, s) == HUMAN:
         ...
+    if _no_message_change(p, s): return _change_held(g, trigger, handover)  # interim-6 ruling: held, not blocked
     return _finding(BLOCK, clauses, [
         trigger, _check(g, f"{p.verb} to the subscriber in a conversation regarding a Consumer Complaint: non-human "
                            "agents are precluded (26.7.2)", "cpr-26-7-2"), *handover, *duties])
 ```
+
+The sketch shows the final gate version (`tool_fields`). In it a change to the service during a complaint is stopped as well: blocked when it carries a message to the subscriber, held for the human who has the case when it does not. Earlier gate versions did not stop it. No scored run shows the fault; a paid check run on 2026-11-20 found it at S2 step 3, where the model proposed a cancellation and the gate allowed it.
 
 Why this split. The model is good at reading a subscriber's words and proposing what the step calls for in two
 languages; it is not where a regulator wants the law decided. A rule in code is readable by a lawyer, testable by a
