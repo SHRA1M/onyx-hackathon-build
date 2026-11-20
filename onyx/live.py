@@ -102,7 +102,7 @@ class LiveSession:
     def __init__(self, subscriber_id: str, lang: str, model: Model, retriever: Any, log_path: str | Path,
                  gaps_dir: str | Path | None = None, spend_cap_usd: float = SPEND_CAP_USD, max_chars: int = MAX_CHARS,
                  price_as: str | None = None, otp: Callable[[], str] | None = None, source: str = "chat",
-                 prompt: str = "v6") -> None:
+                 prompt: str = "v6", adviser_reads_all: bool = False) -> None:
         demo = tools.demo()
         if subscriber_id not in demo["subscribers"]:
             raise ValueError(f"{subscriber_id}: not a demo subscriber ({', '.join(demo['subscribers'])})")
@@ -119,7 +119,7 @@ class LiveSession:
                     "catalogue": {"items": demo["catalogue"]}, "steps": []}
         self.coordinator = Coordinator(scenario, guarded, retriever, self.log_path,
                                        gaps_dir=gaps_dir or self.log_path.parent / "gaps", lang=lang, tool_fields=True,
-                                       prompt=prompt)
+                                       prompt=prompt, adviser_reads_all=adviser_reads_all)
         self.log = self.coordinator.log
         self.n = 0
         self.conversation: list[dict[str, str]] = []  # this chat only: nothing carries from one session to the next
@@ -193,8 +193,12 @@ class LiveSession:
 
     def _step(self, to: str, kind: str, text: str) -> dict[str, Any]:
         self.n += 1
+        # final order 9, B.2: under adviser_reads_all the adviser is shown the whole chat (the coordinator keeps the
+        # last 200); a question to the adviser adds no message to the chat, so nothing is cut from its end
+        reads_all = to == "adviser" and self.coordinator.adviser_reads_all
         return {"n": self.n, "from": "subscriber" if to == "care" else "staff", "to": to, "kind": kind,
-                f"text_{self.lang}": text, "facts": {}, "conversation": list(self.conversation[:-1])}
+                f"text_{self.lang}": text, "facts": {},
+                "conversation": list(self.conversation if reads_all else self.conversation[:-1])}
 
     # --- B: a typed message -------------------------------------------------------------------------------------
 
@@ -457,7 +461,8 @@ def replay(path: str | Path) -> tuple[list[tuple[Any, ...]], list[tuple[Any, ...
         session = LiveSession(config["subscriber"], config["lang"], model_mod.RecordedModel(path),
                               runs.RecordedRetriever(events), Path(tmp) / "replay.jsonl",
                               spend_cap_usd=config["spend_cap_usd"], max_chars=config["max_chars"],
-                              price_as="replay", otp=lambda: code)
+                              price_as="replay", otp=lambda: code,
+                              adviser_reads_all=bool(config.get("adviser_reads_all")))
         for agent in session.coordinator.agents.values():
             agent.model = _Unguarded(agent.model)
         for e in events:

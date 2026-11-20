@@ -69,7 +69,8 @@ def record(source: str, root: str | Path, scenarios: tuple[str, ...] = SCENARIOS
            langs: tuple[str, ...] = LANGS, env: str | Path = ".env", modes: tuple[str, ...] = MODES,
            retriever: Any = None, max_usd: float = cost.DEFAULT_MAX_USD, spend_root: str | Path = cost.RUNS_DIR,
            out: Callable[[str], Any] = print, skip_existing: bool = False,
-           retriever_name: str = "shipped", tool_fields: bool = False, prompt: str = PROMPT_V6) -> list[Path]:
+           retriever_name: str = "shipped", tool_fields: bool = False, prompt: str = PROMPT_V6,
+           adviser_reads_all: bool = False) -> list[Path]:
     """A live run stops before any call when the key has no value (MissingModelKey) or when the spend guard
     refuses (cost.SpendRefused), and between runs once the recorded spend reaches USD 45 or this batch's spend
     reaches max_usd; it then prints the runs not recorded. `retriever` is what the live run, the plan and the guard
@@ -109,7 +110,7 @@ def record(source: str, root: str | Path, scenarios: tuple[str, ...] = SCENARIOS
             model, retrieve, model_id = scripted.model(sid, lang), scripted.retriever(sid), "scripted-mock"
         run = coordinator.Coordinator(data.load_scenario(sid), model, retrieve, log_path=path,
                                       gaps_dir=Path(root) / "gaps", lang=lang, governed=governed, tool_fields=tool_fields,
-                                      prompt=prompt)
+                                      prompt=prompt, adviser_reads_all=adviser_reads_all)
         run.start(source=source, model=model_id, run=n, retrieval="kb_main" if source == "live" else "scripted",
                   prompt=prompt if tool_fields else PROMPT_VERSION, **named)
         run.run()
@@ -140,7 +141,8 @@ class RecordedRetriever:
 
 
 REPLAY_SET_KEYS = {"answer_keys", "lang", "mode", "clause_resolution", "recipient_resolution", "bilingual_terms",
-                   "fail_closed", "tool_fields"}  # start() writes these
+                   "fail_closed", "tool_fields", "adviser_reads_all", "adviser_prompt",
+                   "adviser_conversation_cap"}  # start() writes these
 
 
 def replay(path: str | Path, recipient_resolution: bool | None = None,
@@ -193,7 +195,8 @@ def _replayed(path: str | Path, recipient_resolution: bool | None,
                                       mandate_clauses=mandate, notes_gaps=notes_gaps,
                                       recorded_mandates=recorded_mandates, resolve_ids=resolve,
                                       recipient_resolution=recipients, bilingual_terms=bilingual,
-                                      fail_closed=closed, tool_fields=bool(config.get("tool_fields")))
+                                      fail_closed=closed, tool_fields=bool(config.get("tool_fields")),
+                                      adviser_reads_all=bool(config.get("adviser_reads_all")))
         run.start(**{k: v for k, v in config.items() if k not in REPLAY_SET_KEYS})
         run.run()
         for e in events:
@@ -213,7 +216,8 @@ def _record_cli(args) -> int:
             built = retrieval.named_retriever(args.retriever)
         written = record(args.source, root, tuple(args.scenarios or SCENARIOS), args.runs,
                          modes=tuple(args.modes or MODES), max_usd=args.max_usd, skip_existing=args.skip_existing,
-                         retriever=built, retriever_name=args.retriever, tool_fields=args.tool_fields)
+                         retriever=built, retriever_name=args.retriever, tool_fields=args.tool_fields,
+                         adviser_reads_all=args.adviser_reads_all)
     except (model_mod.MissingModelKey, cost.SpendRefused, RetrieverRefused) as e:
         print(f"stopped: {e}")
         return 2
@@ -258,6 +262,9 @@ def register(subparsers) -> None:
                              "needs its index and `uv run --with sentence-transformers`")
     parser.add_argument("--tool-fields", action="store_true",
                         help="final order 5: prompt v6 and the tool_fields gate version (live only)")
+    parser.add_argument("--adviser-reads-all", action="store_true",
+                        help="final order 9: the adviser reads every care clause and the whole session, prompt v7 "
+                             "(only with --tool-fields)")
     parser.set_defaults(func=_record_cli)
     parser = subparsers.add_parser("replay", help="re-run a recorded log offline and compare the verdicts")
     parser.add_argument("log")

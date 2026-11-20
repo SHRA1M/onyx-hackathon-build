@@ -963,6 +963,9 @@
    ]
   },
   "adviser": {
+   "reads_lists_of": [
+    "care"
+   ],
    "documents": [
     "tdra-cpr-v2-en",
     "tdra-cpr-v2-ar",
