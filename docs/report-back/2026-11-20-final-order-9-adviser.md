@@ -98,7 +98,7 @@ no gap id, scenario or step (tested).
 | 5 | Part D, the eight prints | Run. Section 4 |
 | 6 | `docs/intent.json` | Regenerated before part D: no difference. Part D added only `runs/check-order9/`, which is not hashed |
 | 6 | CHANGELOG | One line, 2026-11-20 |
-| 6 | PR into `final` | Opened (link in the PR list of `SHRA1M/onyx-hackathon-build`, branch `final-adviser`) |
+| 6 | PR into `final` | Opened: PR #9, https://github.com/SHRA1M/onyx-hackathon-build/pull/9 |
 
 After part D, with `runs/check-order9/` in place, the 16 test files that scan `runs/` or cover this order were
 rerun: `689 passed, 2 skipped, 1 xfailed in 274.38s`. The full suite was not rerun after part D (no code changed).
