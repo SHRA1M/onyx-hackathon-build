@@ -1,24 +1,25 @@
 # Working brief: onyx-hackathon-build
 
-Updated 2026-11-20 (wrap, final order 4 built, Opus). Handover for the next session.
+Updated 2026-11-20 (wrap, final order 5 at Stop 1, Opus). Handover for the next session.
 
 ## Objective
 
-None open. Final order 4 is done, PR #6 merged into `final`. Next work comes from hq: the live-app order. Never main; tag `submission-2026-11-10` untouched.
+Build final order 5, the engine: `D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-5-engine-2026-11-20.md`. Stopped at its planned Stop 1; waiting for Fable's ruling on the field table. Never main; tag `submission-2026-11-10` untouched.
 
 ## State
 
-- `final` at e61454a holds orders 1 to 4 and this wrap (PR #6 merge 1509ec5). Branch `final-gate-labels` is merged.
-- Report-back `docs/report-back/2026-11-20-final-order-4-gate-labels.md` is final and uncommitted; hq collects it. Older report-backs in `docs/report-back/` are also uncommitted, as their orders said.
+- Branch `final-engine`, cut from `final` (a820358); holds only this wrap commit. No engine code yet. USD 0 spent.
+- Stop 1 file: `docs/report-back/2026-11-20-final-order-5-stop-1.md` (uncommitted, for hq). Fit check answers are in it.
 
 ## Next moves
 
-1. `git status`; `git switch final`; `git pull`.
-2. Ask Iyas for hq's next order. Do not invent work.
+1. `git status`; `git switch final-engine`; `git pull`.
+2. Read the order and Fable's Stop 1 ruling (in the hq folder). If no ruling is filed, stop and ask.
+3. Build parts A to G, tests first; USD 5 cap set before the first call; one test call first. Report-back `docs/report-back/2026-11-20-final-order-5-engine.md`, not committed.
 
-## Carried into the live-app order (hq rulings 2026-11-19 and 2026-11-20)
+## Facts found at Stop 1 (do not re-derive)
 
-1. S4 step 3 blocks in all four scored runs until the tool definition makes `services` required (A-08).
-2. Disconnection basis, sharing and opt-out lists are empty until the tool definition names their values.
-3. The A-12 bridge goes when `trust_level` is its own fact (re-record).
-4. A-02 (flag left off) stays xfail.
+1. Endpoint ignores `strict`; code must check every tool call. Forced `tool_choice` is refused on Opus/Sonnet 5.5: send `auto`; a reply with no tool call is a failed reply.
+2. Retry after a failed check needs request id `<id>-retry` (replay is keyed by id).
+3. Null where allowed: drop the key before the gate, so `price_gate` and `_renewal` never read a `null` (they would block or hold on it).
+4. Strict xfails to close: A-02 rows (consent-partner-cap, consent-out-of-bundle, price incl. shape:renamed, marketing-outbound x4), A-14 (`test_a_negated_notice_item_does_not_count`), A-12 bridge (`verification-level-achieved:missing`).
