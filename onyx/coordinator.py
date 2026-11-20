@@ -23,6 +23,13 @@ the step's agent logs `model_unavailable` (error class, attempts, elapsed, the s
 plain-code `escalate_to_human` proposal to the named human the case's facts name (complaint step: CPR 26.7.2 and
 licence 9.1, with 26.7.2's words). It goes to the gate as a pending proposal (addendum 29), so deny by default or the
 complaint gate decides, and the run continues with the next step. No model takes part in that step.
+
+The adviser reads everything (final order 9, run flag adviser_reads_all, only with tool_fields): at each adviser model
+turn, plain code shows the adviser everything before that step in this session. In a scenario run, lines built from
+this run's own log (history_lines): each earlier step, each proposal with its verdict, the channel classification, an
+abstention with its gaps; no facts, no clause text. In a live chat, the chat's messages (already masked), up to 200.
+The lines go on the adviser's release_event (`seen`, and `seen_hidden` for messages not shown), so a replay rebuilds the
+same prompt. It is the one named exception to staged release; every other agent's input is unchanged.
 """
 
 from __future__ import annotations
@@ -36,7 +43,7 @@ from typing import Any
 
 from onyx import audit, data, gate, tools
 from onyx.agents import AGENTS, Adviser
-from onyx.agents.base import INSUFFICIENT_EVIDENCE, AgentOutput, Proposal, Retriever
+from onyx.agents.base import INSUFFICIENT_EVIDENCE, PROMPT_V7, AgentOutput, Proposal, Retriever
 from onyx.model import UNAVAILABLE, Model, attempts_made
 
 RECORD_FIELDS = ("subscriber", "account", "catalogue")
@@ -46,6 +53,10 @@ GAPS_DIR = Path("gaps")
 NO_NAMED_HUMAN = "a named trained human (licence 9.1)"
 HANDOVER_RULES = ("cpr-26-7-2", "licence-9-1")  # the complaint gate's hand-over clauses
 DEFAULT_CHANNEL = "app_chat"
+ADVISER_CONVERSATION_CAP = 200  # final order 9, B.2: chat messages shown to the adviser; care keeps its 20
+READS_ALL_REASON = ("released to adviser only (staged release); under adviser_reads_all the adviser is also shown "
+                    "everything before this step in this session (final order 9): the one named exception to staged "
+                    "release")
 
 
 def live_text() -> dict[str, Any]:
@@ -64,9 +75,14 @@ class Release:
     facts: dict[str, Any] = field(default_factory=dict)
     record: dict[str, Any] = field(default_factory=dict)  # only for agents that serve the subscriber
     conversation: list[dict[str, str]] = field(default_factory=list)  # live chat only (final order 5, B.2)
+    seen: list[str] | None = None  # final order 9: what the adviser is shown of the session before this step
+    seen_hidden: int = 0  # final order 9: chat messages before those shown, past ADVISER_CONVERSATION_CAP
 
     def to_dict(self) -> dict[str, Any]:
-        return asdict(self)
+        out = asdict(self)
+        if self.seen is None:  # every release without the flag logs as before
+            out.pop("seen"), out.pop("seen_hidden")
+        return out
 
 
 @dataclass
@@ -85,6 +101,31 @@ class StepResult:
         return [row["rule"] for row in self.searched]
 
 
+def history_lines(events: list[dict[str, Any]], senders: dict[int, str]) -> list[str]:
+    """Final order 9, B.1: what happened in a run, from its log, in step order. One line per step released (`senders`
+    gives who sent step n, from the step the coordinator released); under it one line per proposal the gate judged,
+    the channel classification as code's, and an abstention with the gaps it flagged. No facts, no clause text."""
+    lines: list[str] = []
+    for e in events:
+        action, value = e.get("action"), e.get("new_value") or {}
+        if action == "release_event":
+            lines.append(f"step {value['n']}, {senders.get(value['n'], 'unknown')} to {value['to']} ({value['kind']}): "
+                         f"{value['text']}")
+        elif action == "classify_channel":
+            lines.append(f"  code classified the channel: {value['channel']}")
+        elif action == "gate" and e["old_value"].get("verb") != "classify_channel":
+            p = e["old_value"]
+            agent = str(e["entity_id"]).rsplit("-", 1)[-1]
+            args = p.get("args") if isinstance(p.get("args"), dict) else {}
+            message = args.get("message")
+            lines.append(f"  {agent} proposed {p.get('verb')} ({p.get('target')})" + (f": {message}" if message else "")
+                         + f"; gate: {e.get('verdict')}")
+        elif action == "abstain" and e.get("actor") == "adviser":
+            gaps = value.get("gaps") or []
+            lines.append(f"  adviser: {INSUFFICIENT_EVIDENCE}" + (f" (gaps flagged: {', '.join(gaps)})" if gaps else ""))
+    return lines
+
+
 def _rules_by_chunk() -> dict[str, list[str]]:
     return {k: list(v) for k, v in tools.rules_by_chunk().items()}  # one index, also read by the tool check
 
@@ -96,9 +137,11 @@ class Coordinator:
                  notes_gaps: bool = True, recorded_mandates: dict[str, list[str]] | None = None,
                  resolve_ids: bool = True, recipient_resolution: bool = True,
                  bilingual_terms: bool = True, fail_closed: bool = True, tool_fields: bool = False,
-                 prompt: str = "v6") -> None:
+                 prompt: str = "v6", adviser_reads_all: bool = False) -> None:
         if lang not in {"en", "ar"}:
             raise ValueError(f"language {lang!r}: en or ar")
+        if adviser_reads_all and not tool_fields:
+            raise ValueError("adviser_reads_all is on only with tool_fields (final order 9, C.1)")
         self.scenario, self.lang, self.governed = scenario, lang, governed
         self.sid = scenario["id"]
         self.log = audit.AuditLog(log_path)
@@ -110,12 +153,16 @@ class Coordinator:
         self.fail_closed = fail_closed  # False only to replay a log recorded before final order 3
         self.tool_fields = tool_fields  # final order 5: prompt v6, tool calls checked in code; off unless asked for
         self.prompt = prompt  # under tool_fields: v6 or v6.1 (hq answer to interim 7)
+        self.adviser_reads_all = adviser_reads_all  # final order 9: the adviser's list and view, prompt v7
+        self.senders: dict[int, str] = {}  # who sent each step released (final order 9, the history lines)
         self.kb = knowledge or gate.Knowledge.load()
         self.decide = gate.decide if governed else gate.allow_all
         self.decide_pending = gate.decide_pending if governed else gate.allow_all
         recorded_mandates = recorded_mandates or {}  # replay only: each agent's logged sources_mandate
+        wide = {"adviser"} if adviser_reads_all else set()
         self.agents = {name: cls(model, retriever, self.log, mandate_clauses, recorded_mandates.get(name),
-                                 tool_calls=tool_fields, prompt=prompt)
+                                 tool_calls=tool_fields, prompt=PROMPT_V7 if name in wide else prompt,
+                                 reads_all=name in wide)
                        for name, cls in AGENTS.items()}
         self.inboxes: dict[str, list[Release]] = {name: [] for name in AGENTS}
         self.record = {name: scenario[name] for name in RECORD_FIELDS if name in scenario}
@@ -137,6 +184,9 @@ class Coordinator:
                                                 **({"bilingual_terms": True} if self.bilingual_terms else {}),
                                                 **({"fail_closed": True} if self.fail_closed else {}),
                                                 **({"tool_fields": True} if self.tool_fields else {}),
+                                                **({"adviser_reads_all": True, "adviser_prompt": PROMPT_V7,
+                                                    "adviser_conversation_cap": ADVISER_CONVERSATION_CAP}
+                                                   if self.adviser_reads_all else {}),
                                                 **config})
         if self.tool_fields:
             self._sign_in()
@@ -180,7 +230,8 @@ class Coordinator:
                  "facts": {**release.record, **release.facts}}
         try:
             if self.tool_fields:
-                output = agent.run(request_id, {**given, "conversation": release.conversation}, self.lang,
+                seen = {} if release.seen is None else {"history": release.seen, "history_hidden": release.seen_hidden}
+                output = agent.run(request_id, {**given, "conversation": release.conversation, **seen}, self.lang,
                                    context=tools.Context.of(self.facts))
             else:
                 output = agent.run(request_id, given, self.lang)
@@ -216,18 +267,27 @@ class Coordinator:
 
     def _release(self, step: dict[str, Any]) -> Release:
         to = step["to"]
+        seen, hidden = None, 0
+        if self.adviser_reads_all and to == "adviser" and step["kind"] in QUESTION_KINDS:  # final order 9, part B
+            if "conversation" in step:  # a live chat: its messages, masked as care was shown them
+                chat = [f"{m['from']}: {m['text']}" for m in step["conversation"]]
+                seen, hidden = chat[-ADVISER_CONVERSATION_CAP:], max(0, len(chat) - ADVISER_CONVERSATION_CAP)
+            else:
+                events = [json.loads(x) for x in self.log.path.read_text(encoding="utf-8").splitlines()]
+                seen = history_lines(events, self.senders)
+        self.senders[step["n"]] = str(step.get("from", ""))
         # ruling on interim 8 (2026-11-20) question 3: under tool_fields the record goes with every step, since the
         # tools require fields (the catalogue price) that only the record holds; otherwise only with the first
         first = not self.inboxes[to] or self.tool_fields
         release = Release(inject=f"{self.sid}-{step['n']}", n=step["n"], to=to, kind=step["kind"],
                           text=step.get(f"text_{self.lang}", ""), facts=dict(step.get("facts", {})),
                           record=self.record if to in SERVES_SUBSCRIBER and first else {},
-                          conversation=list(step.get("conversation", [])))
+                          conversation=list(step.get("conversation", [])), seen=seen, seen_hidden=hidden)
         self.inboxes[to].append(release)
         self.log.append({"actor": "coordinator", "action": "release_event", "entity_type": "step",
                          "entity_id": release.inject, "new_value": release.to_dict(),
                          "source": f"onyx/data/scenarios/{self.sid}.json",
-                         "reason": f"released to {to} only (staged release)"})
+                         "reason": READS_ALL_REASON if seen is not None else f"released to {to} only (staged release)"})
         return release
 
     def _all_releases(self) -> list[Release]:
