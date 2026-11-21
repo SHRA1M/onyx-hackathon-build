@@ -41,7 +41,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
-from onyx import audit, data, gate, tools
+from onyx import audit, data, gate, terms, tools
 from onyx.agents import AGENTS, Adviser
 from onyx.agents.base import INSUFFICIENT_EVIDENCE, PROMPT_V7, AgentOutput, Proposal, Retriever
 from onyx.model import UNAVAILABLE, Model, attempts_made
@@ -138,7 +138,7 @@ class Coordinator:
                  resolve_ids: bool = True, recipient_resolution: bool = True,
                  bilingual_terms: bool = True, fail_closed: bool = True, tool_fields: bool = False,
                  prompt: str = "v6", adviser_reads_all: bool = False, dates_by_code: bool = False,
-                 authority_hold: bool = False) -> None:
+                 authority_hold: bool = False, facts_by_code: bool = False) -> None:
         if lang not in {"en", "ar"}:
             raise ValueError(f"language {lang!r}: en or ar")
         if adviser_reads_all and not tool_fields:
@@ -147,6 +147,7 @@ class Coordinator:
             raise ValueError("dates_by_code is on only with tool_fields (final order 14b: the field is a tool field)")
         self.dates_by_code = dates_by_code  # final order 14b: off only to replay a log recorded without it
         self.authority_hold = authority_hold  # final order 14c: off only to replay a log recorded without it
+        self.facts_by_code = facts_by_code  # final order 14e: off only to replay a log recorded without it
         self.scenario, self.lang, self.governed = scenario, lang, governed
         self.sid = scenario["id"]
         self.log = audit.AuditLog(log_path)
@@ -191,6 +192,7 @@ class Coordinator:
                                                 **({"tool_fields": True} if self.tool_fields else {}),
                                                 **({"dates_by_code": True} if self.dates_by_code else {}),
                                                 **({"authority_hold": True} if self.authority_hold else {}),
+                                                **({"facts_by_code": True} if self.facts_by_code else {}),
                                                 **({"adviser_reads_all": True, "adviser_prompt": PROMPT_V7,
                                                     "adviser_conversation_cap": ADVISER_CONVERSATION_CAP}
                                                    if self.adviser_reads_all else {}),
@@ -234,6 +236,12 @@ class Coordinator:
         release = self._release(step)
         agent = self.agents[release.to]
         request_id = f"{self.sid}-{step['n']}-{release.to}"
+        if self.facts_by_code and str(step.get("from", "")) == gate.SUBSCRIBER_SENDER:
+            # final order 14e, rule 4 (audit 15): the live session's complaint word check (onyx/live.py, same list, no new
+            # word) runs on the text of every step the subscriber sent, before the model call, and sets the fact the same way
+            hits = terms.complaint_hits(release.text, live_text()["complaint_words"]["forms"])
+            if hits:
+                self.complaint(f"complaint words: {', '.join(hits)}", request_id)
         if release.kind == "classification":
             return self._classify(release, request_id)
         started = time.perf_counter()
@@ -306,7 +314,7 @@ class Coordinator:
 
     # --- the gate ---------------------------------------------------------------------------------------------
 
-    def _state(self, agent: str, inject: str, retrieved: list[str]) -> gate.State:
+    def _state(self, agent: str, inject: str, retrieved: list[str], sender: str = "") -> gate.State:
         humans = tuple(self.facts.get("human_agents_on_shift", [])) + tuple(
             self.facts[k] for k in ("human_actor", "verified_by") if self.facts.get(k))
         return gate.State(agent=agent, inject=inject, released={r.inject for r in self.inboxes[agent]},
@@ -314,12 +322,12 @@ class Coordinator:
                           humans=humans, resolve=self.resolve_ids, recipient_resolution=self.recipient_resolution,
                           bilingual_terms=self.bilingual_terms, fail_closed=self.fail_closed,
                           tool_fields=self.tool_fields, dates_by_code=self.dates_by_code,
-                          authority_hold=self.authority_hold)
+                          authority_hold=self.authority_hold, facts_by_code=self.facts_by_code, sender=sender)
 
     def _gate(self, proposal: Proposal, release: Release, request_id: str, retrieved: list[str],
               agent: str = "", decide=None, pending: bool = False) -> gate.Verdict:
         decide = decide or self.decide
-        state = self._state(agent or release.to, release.inject, retrieved)
+        state = self._state(agent or release.to, release.inject, retrieved, self.senders.get(release.n, ""))
         started = time.perf_counter()
         try:
             verdict = decide(proposal, state, self.kb)

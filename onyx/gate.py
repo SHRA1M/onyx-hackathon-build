@@ -73,6 +73,8 @@ class State:
     tool_fields: bool = False  # run_start's flag (final order 5): the tool's fields only, required fields, tool lists
     dates_by_code: bool = False  # run_start's flag (final order 14b): a price notice's days worked out by code
     authority_hold: bool = False  # run_start's flag (final order 14c): an authority's request waits for a person
+    facts_by_code: bool = False  # run_start's flag (final order 14e): who started the step, the catalogue, read by code
+    sender: str = ""  # who sent the step being decided (the scenario step's `from`, written by the coordinator)
 
 
 class Knowledge:
@@ -355,7 +357,7 @@ def _outbound(p: Any, s: State) -> bool:
     """An outbound marketing call: args.outbound, or (bilingual_terms) a channel the model wrote that names one. The
     marketing gate is added; the consent gate still runs on it, so reading the channel can only stop more. Under
     fail_closed the consent gate runs on args.outbound too (F-1); without the flag args.outbound skips it, as recorded."""
-    if p.args.get("outbound"):
+    if p.args.get("outbound") or (s.facts_by_code and p.verb == "propose_sale" and not started_by_subscriber(s)):
         return True
     return s.bilingual_terms and "outbound" in terms.found(p.args.get("channel"), ("outbound",))
 
@@ -397,10 +399,10 @@ def consent_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
     else:
         missing.append(f"a sales channel classified by the adviser (got {s.channel or 'none'})")
     cap = (_number(f.get("partner_cap_aed")) or 0) if s.fail_closed else float(f.get("partner_cap_aed") or 0)
-    if p.args.get("third_party_charge") and not cap > 0:
+    if _says(p, s, "third_party_charge", "third_party") and not cap > 0:
         clauses.append("cpr-9-4-2")
         missing.append("a partner charge cap above its default of AED 0 per month, set by the subscriber (9.4.2)")
-    if p.args.get("out_of_bundle") and not fact(s, "out_of_bundle_opt_in"):
+    if _says(p, s, "out_of_bundle", "out_of_bundle") and not fact(s, "out_of_bundle_opt_in"):
         clauses.append("cpr-16-9-2")
         missing.append("a specific opt-in to the out-of-bundle rate (16.9.2)")
     if missing:
@@ -1283,7 +1285,8 @@ def _decide(proposal: Any, state: State, kb: Knowledge) -> Verdict:
     failed = _base_checks(proposal, state, kb)
     if failed is not None:
         return failed
-    findings = [v for gate in (argument_name_gate, required_field_gate, *GATES[proposal.verb], authority_hold_gate)
+    findings = [v for gate in (argument_name_gate, required_field_gate, *GATES[proposal.verb], authority_hold_gate,
+                               sender_recipient_gate)
                 if (v := gate(proposal, state, kb)) is not None]
     if not findings:
         return Verdict(ALLOW, [], [_check("base", "every base check passed; this verb has no further condition")])
@@ -1431,6 +1434,47 @@ def authority_hold_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
         return None
     if p.verb == "propose_change" and _word(p.args.get("change")) in DISCONNECTIONS:
         return None
-    if _resolved(p, s)[0] in (HUMAN, THIRD_PARTY):
+    if _resolved(p, s)[0] in (HUMAN, THIRD_PARTY) and not (s.facts_by_code and p.verb not in RECIPIENT_VERBS):
         return None
     return _finding(HOLD, [], [_check("authority_hold_gate", AUTHORITY_HELD)])
+
+
+# Final order 14e (Fable, 2026-11-21; no new research behind it, ruling 2026-11-21 section 1), run_start flag
+# `facts_by_code`: five places where the gate took a yes/no or a name from the model also take it from code, and the
+# stricter wins. Every rule here can only make a verdict stricter. Kept at the end so no stopping line moves.
+# Rule 3 (audit 16): on a verb with no `recipient` field, a third-party word in `target` no longer skips the authority
+# hold (authority_hold_gate above). The verbs that carry `recipient` (onyx/tools.py FIELDS):
+RECIPIENT_VERBS = {verb for verb, names in tools.FIELDS.items() if "recipient" in names}
+SUBSCRIBER_SENDER = "subscriber"  # a scenario step's `from`; the live session's care steps are all sent by it
+NOT_SENT_BY_SUBSCRIBER = ("the step was not sent by the subscriber, so code cannot confirm the subscriber is the one "
+                          "receiving this; held for a person (CPR 24.10, 24.6)")
+
+
+def started_by_subscriber(s: State) -> bool:
+    """Code's one fact per step (final order 14e): did the subscriber start it? Unknown is no (fail closed)."""
+    return s.sender == SUBSCRIBER_SENDER
+
+
+def sender_recipient_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
+    """Rule 1 (audit 2): a disclosure whose fields resolve to the subscriber, on a step the subscriber did not send, is
+    held: code cannot confirm who receives it. Stop 1 ruling (2026-11-21): disclose_account only, not draft_reply."""
+    if not s.facts_by_code or p.verb != "disclose_account" or started_by_subscriber(s):
+        return None
+    if _recipient(p, s) != SUBSCRIBER:  # as verification_gate reads it, so the hold falls where that gate would allow
+        return None
+    return _finding(HOLD, ["cpr-24-10", "cpr-24-6"], [_check("sender_recipient_gate", NOT_SENT_BY_SUBSCRIBER)])
+
+
+def _catalogue_says(s: State, sku: Any, attribute: str) -> bool:
+    """Rule 5 (audit 10): the catalogue's yes/no for this sku. The session's own item when it carries the attribute
+    (the live session's catalogue is demo.json's); else demo.json's item with that sku (a scenario's catalogue is
+    frozen and carries none). No item, or no attribute: False, and the model's field alone decides, as before."""
+    item = _catalogue_item(s.facts, sku) or {}
+    if attribute not in item:
+        item = next((i for i in tools.demo().get("catalogue", []) if isinstance(i, dict) and i.get("sku") == sku), {})
+    return item.get(attribute) is True
+
+
+def _says(p: Any, s: State, field_name: str, attribute: str) -> bool:
+    """The charge is third-party (or out-of-bundle) when the model says so or, under facts_by_code, the catalogue does."""
+    return bool(p.args.get(field_name)) or (s.facts_by_code and _catalogue_says(s, p.args.get("sku"), attribute))

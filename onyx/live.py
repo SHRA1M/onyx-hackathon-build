@@ -104,7 +104,8 @@ class LiveSession:
     def __init__(self, subscriber_id: str, lang: str, model: Model, retriever: Any, log_path: str | Path,
                  gaps_dir: str | Path | None = None, spend_cap_usd: float = SPEND_CAP_USD, max_chars: int = MAX_CHARS,
                  price_as: str | None = None, otp: Callable[[], str] | None = None, source: str = "chat",
-                 prompt: str = "v6", adviser_reads_all: bool = False, dates_by_code: bool = True) -> None:
+                 prompt: str = "v6", adviser_reads_all: bool = False, dates_by_code: bool = True,
+                 facts_by_code: bool = True) -> None:
         demo = tools.demo()
         if subscriber_id not in demo["subscribers"]:
             raise ValueError(f"{subscriber_id}: not a demo subscriber ({', '.join(demo['subscribers'])})")
@@ -118,11 +119,12 @@ class LiveSession:
         guarded = GuardedModel(model, price_as, spend_cap_usd, self.spent_usd, self.log_path.parent, self.notes)
         scenario = {"id": f"chat-{subscriber_id}", "subscriber_id": subscriber_id, "channel": demo["operator"]["channel"],
                     "subscriber": dict(record["subscriber"]), "account": dict(record["account"]),
-                    "catalogue": {"items": demo["catalogue"]}, "steps": []}
+                    "catalogue": {"items": tools.shown_catalogue()}, "steps": []}
         self.coordinator = Coordinator(scenario, guarded, retriever, self.log_path,
                                        gaps_dir=gaps_dir or self.log_path.parent / "gaps", lang=lang, tool_fields=True,
                                        prompt=prompt, adviser_reads_all=adviser_reads_all,
-                                       dates_by_code=dates_by_code)  # final order 14b: on for every new session
+                                       dates_by_code=dates_by_code,  # final order 14b: on for every new session
+                                       facts_by_code=facts_by_code)  # final order 14e: on for every new session
         self.log = self.coordinator.log
         self.n = 0
         self.conversation: list[dict[str, str]] = []  # this chat only: nothing carries from one session to the next
@@ -500,9 +502,11 @@ def replay(path: str | Path) -> tuple[list[tuple[Any, ...]], list[tuple[Any, ...
         return runs.decisions_of(events), runs.decisions_of(session._events())
 
 
-def replay_session(path: str | Path, into: str | Path) -> LiveSession:
+def replay_session(path: str | Path, into: str | Path, facts_by_code: bool | None = None) -> LiveSession:
     """The session re-driven offline from a live session's log, its replay log written to `into` (final order 13:
-    the tests compare shown lines and cases as well as decisions). A broken chain is never replayed."""
+    the tests compare shown lines and cases as well as decisions). A broken chain is never replayed. facts_by_code: None
+    reads the log's own start config; True forces final order 14e's reading on an old log, to print what it would
+    decide, never to write a run."""
     from onyx import model as model_mod
     from onyx import runs
 
@@ -517,6 +521,7 @@ def replay_session(path: str | Path, into: str | Path) -> LiveSession:
                           price_as="replay", otp=lambda: code,
                           adviser_reads_all=bool(config.get("adviser_reads_all")),
                           dates_by_code=bool(config.get("dates_by_code")),
+                          facts_by_code=bool(config.get("facts_by_code")) if facts_by_code is None else facts_by_code,
                           **runs.recorded_care_prompt(config, "prompt_version"))
     for agent in session.coordinator.agents.values():
         agent.model = _Unguarded(agent.model)

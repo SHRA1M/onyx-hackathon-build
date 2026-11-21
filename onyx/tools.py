@@ -106,6 +106,16 @@ def tool_sets() -> dict[str, Any]:
     return json.loads((data.DATA_DIR / "tool_sets.json").read_text(encoding="utf-8"))["sets"]
 
 
+# Final order 14e (rule 5): two yes/no attributes on each demo.json catalogue item, read by the gate only. They are
+# never shown to the model: the live session leaves them out of the catalogue it releases (no model input changes).
+CODE_ONLY_ATTRIBUTES = ("third_party", "out_of_bundle")
+
+
+def shown_catalogue() -> list[dict[str, Any]]:
+    """demo.json's catalogue as the model is shown it: without the code-only attributes."""
+    return [{k: v for k, v in item.items() if k not in CODE_ONLY_ATTRIBUTES} for item in demo()["catalogue"]]
+
+
 @lru_cache(maxsize=1)
 def demo() -> dict[str, Any]:
     return json.loads((data.DATA_DIR / "demo.json").read_text(encoding="utf-8"))

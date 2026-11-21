@@ -28,7 +28,9 @@
    "name_ar": "باقة تجوال المملكة المتحدة، 7 أيام",
    "price_aed": 95,
    "recurring": false,
-   "term_days": 7
+   "term_days": 7,
+   "third_party": false,
+   "out_of_bundle": false
   },
   {
    "sku": "DATA-10GB-MONTHLY",
@@ -36,7 +38,9 @@
    "name_ar": "باقة بيانات شهرية 10 غيغابايت (اصطناعية)",
    "price_aed": 60,
    "recurring": true,
-   "period": "monthly"
+   "period": "monthly",
+   "third_party": false,
+   "out_of_bundle": false
   }
  ],
  "subscribers": {
