@@ -4,21 +4,20 @@ Updated 2026-11-21 (Opus, wrap). Handover for the next session.
 
 ## Objective
 
-Order 14c is built, run and in PR #16 (into `final`), not merged. Next: order 15, when hq writes it.
+Final order 14e (facts by code) is built: PR #18 `final-facts-by-code` into `final`, open, not merged. No model call, USD 0. Next from hq: order 14f, then order 15's paid run.
 
 ## State
 
-- Order 14b: PR #15 merged into `final` (`35be5df`). Re-run USD 1.16.
-- Order 14c: branch `final-authority-hold`, PR #16 open. Re-run USD 0.41; suite 2152 passed; 51 of 51 stopping points
-  caught. Report-back `docs/report-back/2026-11-21-final-order-14c-authority-hold.md`.
+- Order 14e: flag `facts_by_code`, five tighten-only rules; replay of 368 logs: 33 changed (all rule 2), 0 key-allow stops; suite 2248 passed; gate_stops 52/52. Report-back `docs/report-back/2026-11-21-final-order-14e-facts-by-code.md`.
+- Order 15: built on `final-rerecord` (`9290e20`), no call made; estimate USD 11.18, cap USD 13, stop at USD 12.50. It must take `final` (with 14e, 14f) before the paid run.
 
-## Open questions (for hq, in the report-backs)
+## Open questions
 
-1. 14c: U6 Arabic step 2 read as a Consumer Complaint (block); the English twin is not.
-2. 14c: no page yet for the named person who takes the held request (the pages order).
-3. 14b: English "May" blocks "you may opt out"; live chats have no notice date, so price notices there are held.
+1. S1 step 3: key says hold, new runs block (rule 2). How the eval reads it (hq).
+2. Order 15's old rows for the side-by-side: `eval/results.md` Governed is C3, not C5 (asked in its interim report-back).
 
 ## Next moves
 
-1. `git status`; check PR #16: `gh pr checks 16`. Merge with Iyas's word: `gh pr merge 16 --merge`.
-2. Then order 15 from `D:\Projects\hq\mizan\ai-for-good-hackathon\`, in a fresh session.
+1. `git status`; Iyas merges PR #18 when CI passes (`gh pr checks 18 --watch`).
+2. Order 14f from hq, in a fresh session, branch from `final`.
+3. Then merge `final` into `final-rerecord` and run order 15 on hq's go.
