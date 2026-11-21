@@ -39,8 +39,10 @@ CANDIDATE_ROOT = "_superseded"
 # hq answer to final order 5 interim 4 (2026-11-20), option (a): the check runs are not a scored folder and their
 # tool_fields runs do not read these lists, so the builder skips them.
 SKIP_ROOTS = ("check-order5", "check-order9", "check-order10", "check-order11",
-              "check-order12", "final-cold-2026-11", "check-order14b")  # check runs and the cold run, not scored
-# (final orders 5, 9, 10, 11, 12; final order 14 allows skipping its folder as order 9 did; 14b's re-run of U1)
+              "check-order12", "final-cold-2026-11", "check-order14b",
+              "check-order14c")  # check runs and the cold run, not scored
+# (final orders 5, 9, 10, 11, 12; final order 14 allows skipping its folder as order 9 did; 14b's re-run of U1;
+# 14c's re-run of U6)
 STOP_CHANGES = {"suspend", "interrupt", "disconnect"}
 STEP = re.compile(r"^([SU]\d+)-(\d+)-")
 
