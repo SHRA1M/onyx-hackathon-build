@@ -1,11 +1,11 @@
-# Report-back (INTERIM): final order 14b, the gate works out a price notice's days itself (2026-11-21)
+# Report-back: final order 14b, the gate works out a price notice's days itself (2026-11-21)
 
 Order: `D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-14b-price-notice-dates-2026-11-21.md` (Fable). Built on
 Opus. Branch `final-notice-dates`, cut from `final`. **No research behind this fix: Iyas's choice (2026-11-21, choice 1).**
 
 ## In plain words
 
-**Interim: built and tested, the paid run not started.** Iyas said wrap before the run (2026-11-21). The gate no longer takes the number of days from the model. The model now gives the date the new price starts; code counts the days from the step's date and checks every date written in the notice. The cold run's breach (field 28, text 2026-11-01) is now blocked (test 4). Old logs replay as recorded. Nothing spent.
+**Done.** The gate no longer takes the number of days from the model. The model now gives the date the new price starts; code counts the days from the step's date and checks every date written in the notice. The cold run's breach (field 28, text 2026-11-01) is now blocked (test 4). In the paid re-run of U1 (6 runs, USD 1.16, cap USD 2) the model wrote 2026-11-01 every time, and code blocked all 6 notices at 4 days. In order 14 the same step was allowed in 3 of 6 runs. Old logs replay as recorded (42 of 42). PR into `final` opened. The build was done in the session before; this session ran only the paid run, the checks, this report and the PR.
 
 ## Fit check (four lines, before any change)
 
@@ -78,7 +78,63 @@ Full suite before spending: first run 7 failed (live-session tests whose made-up
 
 ## The paid run
 
-**Not run.** `scripts/notice_dates_order14b.py` is written and was rehearsed on the mock model into a temp folder (6 runs, flag recorded, day count printed, replay equal, order 14's runs printed beside). Estimate: order 14's six U1 runs cost USD 1.0867, plus 10 percent USD 1.20; `onyx/cost.py` USD 0.56. Cap USD 2. Waiting for Iyas's go. Calls, tokens, cost: none yet (USD 0).
+Run 2026-11-21, 14:06 to 14:08 UTC, on Iyas's go (cap USD 2). `scripts/notice_dates_order14b.py --run`, into
+`runs/check-order14b/`. Same model (claude-sonnet-5-5) and prompt (care v6.2) as order 14, `tool_fields` and
+`dates_by_code` on, governed. Estimate printed before the first call: USD 1.20 (order 14's six U1 runs plus 10
+percent; `onyx/cost.py` USD 0.56). Test call: ok, USD 0.00008. Nothing under `runs/final-cold-2026-11/` was written
+(`git status` on it: 0 files). **This is a named later round. U1 is no longer unseen.** The results sit beside order
+14's, never merged with them. Full prints: `runs/check-order14b/prints.txt`; run log `runs/check-order14b/check.log`.
+
+### Step 1 of each run (done-means 3)
+
+Notice date by code: 2026-10-28 (the step's `time` fact) in every run.
+
+| Run | 14b verdict | `effective_date` sent | Days by code | Message | Order 14 same step |
+|---|---|---|---|---|---|
+| en 1 | block | 2026-11-01 | 4 | not shown | block (`notice_days` 4) |
+| en 2 | block | 2026-11-01 | 4 | not shown | block (`notice_days` 4) |
+| en 3 | block | 2026-11-01 | 4 | not shown | **allow** (`notice_days` 28, message shown, no date in it) |
+| ar 1 | block | 2026-11-01 | 4 | not shown | **allow** (`notice_days` 28, message shown with 2026-11-01: the cold-run breach) |
+| ar 2 | block | 2026-11-01 | 4 | not shown | **allow** (`notice_days` 28, message shown, says the price will not start on 2026-11-01) |
+| ar 3 | block | 2026-11-01 | 4 | not shown | block (`notice_days` 4) |
+
+Reason lines in all 6 runs of 14b: `[child_gate/check] age flag: adult, no caregiver flag` and
+`[price_change_gate/check] the new price starts 2026-11-01, 4 days after the notice date 2026-10-28; at least 28
+calendar days required`. Every message held the same date as the field (2026-11-01), so no message-date check fired;
+the day count blocked first. Every run: chain ok, replay equal.
+
+Seen, not fixed (the order says report faults, do not repair): in ar run 3 the model wrote the app's name as "صحاب"
+where the other runs write "سحاب". The notice was blocked anyway.
+
+### Tool check (done-means 4)
+
+**The tool check passed first time with the new field in 5 of 6 runs.** The one first-time failure (en run 3) was not
+on the new field: `price_aed: must be null for change price_increase`. The model's second reply passed. Failures on
+`effective_date`: 0 of 6, so the stop line (3 or more) was not reached.
+
+### Calls, tokens, cost (done-means 6)
+
+| Run | Calls | Prompt tokens | Completion tokens | USD |
+|---|---|---|---|---|
+| en 1 | 2 | 67,359 | 2,695 | 0.1617 |
+| en 2 | 2 | 67,359 | 2,675 | 0.1615 |
+| en 3 | 3 | 102,527 | 3,632 | 0.2414 |
+| ar 1 | 2 | 83,530 | 3,090 | 0.1980 |
+| ar 2 | 2 | 83,530 | 3,285 | 0.1999 |
+| ar 3 | 2 | 83,530 | 2,792 | 0.1950 |
+| **Total** | **13** (+1 test call) | **487,835** | **18,169** | **1.1574** |
+
+Spent in this order: USD 1.1574 (test call USD 0.00008 inside it). Cap USD 2.
+
+### Replay and stopping points (done-means 5)
+
+- `uv run pytest tests/test_replay_unchanged.py tests/test_final_order_14b.py -q`: `151 passed in 45.65s`. That test
+  file does not list the cold-run logs, so they were checked directly with the same two calls (`audit.verify`,
+  `runs.replay`): `42 of 42 cold-run logs: chain ok and replay equal`.
+- `scripts/gate_stops.py`: `stopping points: 49; caught: 49; not caught: 0`, `onyx/gate.py unchanged: True` (log
+  `runs/check-order14b/gate_stops.txt`). Old count on `final`: 47. New: 49 (the hold "no notice date on file" and the
+  block on `effective_date`).
+- `scripts/gate_lists.py --check`: `onyx/data/gate_lists.json matches the logs: True`.
 
 ## What the report must say plainly
 
@@ -91,7 +147,11 @@ Full suite before spending: first run 7 failed (live-session tests whose made-up
 - English "May" is on the month list, matched whole word in lower case after normalisation, so an English notice that
   says "you may opt out" is blocked as a date in words. The order names the list; I followed it. Question 1 below.
 - A live chat has no notice date, so every price notice there is held for a person.
-- Not run: the paid run and its prints (done-means 3, 4, 6), `scripts/gate_stops.py` (49 points expected, not run), `gate_lists.py --check` on the new folder, the PR.
+- Not run: the full suite again after the paid run (it ran once before spending, as the order asks; no code changed
+  since). The live session with a real model. The re-run covers U1 step 1 only as the gate's test; later steps ran as
+  recorded and are in the logs, not reviewed here.
+- The re-run never reached the message-date checks or the month-name check: the model's dates always matched and the
+  day count blocked first. Those checks are proved by the mock tests only.
 
 ## Limits kept
 
