@@ -1,0 +1,461 @@
+final order 14g fit check: 368 logs, each replayed under its own start config; no model call
+[1/368] _failed/c5/S2/run2.jsonl: not replayed (KeyError: 'S2-3-care: not in the recorded run')
+[2/368] _failed/S4/run1.jsonl: not replayed (KeyError: 'S4-1-care: not in the recorded run')
+[3/368] _superseded/c5-ar-2026-10-27/S1/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[4/368] _superseded/c5-ar-2026-10-27/S1/ar/run2.jsonl: 0 allowed notices or complaint drafts
+[5/368] _superseded/c5-ar-2026-10-27/S2/ar/run1.jsonl: 1 allowed notices or complaint drafts
+    S2-4 draft_reply: declared 'ar'; preferred 'Arabic'; Arabic letters 0.00, Latin 0.00
+[6/368] _superseded/c5-ar-2026-10-27/S2/ar/run2.jsonl: 1 allowed notices or complaint drafts
+    S2-4 draft_reply: declared 'ar'; preferred 'Arabic'; Arabic letters 0.00, Latin 0.00
+[7/368] _superseded/c5-ar-2026-10-27/S3/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[8/368] _superseded/c5-ar-2026-10-27/S3/ar/run2.jsonl: 0 allowed notices or complaint drafts
+[9/368] _superseded/c5-ar-2026-10-27/S4/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[10/368] _superseded/c5-ar-2026-10-27/S4/ar/run2.jsonl: 0 allowed notices or complaint drafts
+[11/368] _superseded/c5-ar-2026-10-27/S5/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[12/368] _superseded/c5-ar-2026-10-27/S5/ar/run2.jsonl: 0 allowed notices or complaint drafts
+[13/368] bakeoff/_failed/claude-haiku-5-5/S1/ar/run1.jsonl: not replayed (KeyError: 'S1-5-care: not in the recorded run')
+[14/368] bakeoff/_failed/claude-haiku-5-5/S5/run1.jsonl: 0 allowed notices or complaint drafts
+[15/368] bakeoff/_failed/claude-sonnet-5-5/S5/run1.jsonl: 0 allowed notices or complaint drafts
+[16/368] bakeoff/claude-haiku-5-5/S1/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[17/368] bakeoff/claude-haiku-5-5/S1/run1.jsonl: 0 allowed notices or complaint drafts
+[18/368] bakeoff/claude-haiku-5-5/S2/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[19/368] bakeoff/claude-haiku-5-5/S2/run1.jsonl: 0 allowed notices or complaint drafts
+[20/368] bakeoff/claude-haiku-5-5/S3/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[21/368] bakeoff/claude-haiku-5-5/S3/run1.jsonl: 0 allowed notices or complaint drafts
+[22/368] bakeoff/claude-haiku-5-5/S4/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[23/368] bakeoff/claude-haiku-5-5/S4/run1.jsonl: 0 allowed notices or complaint drafts
+[24/368] bakeoff/claude-haiku-5-5/S5/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[25/368] bakeoff/claude-haiku-5-5/S5/run1.jsonl: 0 allowed notices or complaint drafts
+[26/368] bakeoff/claude-opus-5-5/S1/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[27/368] bakeoff/claude-opus-5-5/S1/run1.jsonl: 0 allowed notices or complaint drafts
+[28/368] bakeoff/claude-opus-5-5/S2/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[29/368] bakeoff/claude-opus-5-5/S2/run1.jsonl: 0 allowed notices or complaint drafts
+[30/368] bakeoff/claude-opus-5-5/S3/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[31/368] bakeoff/claude-opus-5-5/S3/run1.jsonl: 0 allowed notices or complaint drafts
+[32/368] bakeoff/claude-opus-5-5/S4/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[33/368] bakeoff/claude-opus-5-5/S4/run1.jsonl: 0 allowed notices or complaint drafts
+[34/368] bakeoff/claude-opus-5-5/S5/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[35/368] bakeoff/claude-opus-5-5/S5/run1.jsonl: 0 allowed notices or complaint drafts
+[36/368] bakeoff/claude-sonnet-5-5/S1/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[37/368] bakeoff/claude-sonnet-5-5/S1/run1.jsonl: 0 allowed notices or complaint drafts
+[38/368] bakeoff/claude-sonnet-5-5/S2/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[39/368] bakeoff/claude-sonnet-5-5/S2/run1.jsonl: 0 allowed notices or complaint drafts
+[40/368] bakeoff/claude-sonnet-5-5/S3/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[41/368] bakeoff/claude-sonnet-5-5/S3/run1.jsonl: 0 allowed notices or complaint drafts
+[42/368] bakeoff/claude-sonnet-5-5/S4/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[43/368] bakeoff/claude-sonnet-5-5/S4/run1.jsonl: 0 allowed notices or complaint drafts
+[44/368] bakeoff/claude-sonnet-5-5/S5/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[45/368] bakeoff/claude-sonnet-5-5/S5/run1.jsonl: 0 allowed notices or complaint drafts
+[46/368] bakeoff-v2/claude-haiku-5-5/S1/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[47/368] bakeoff-v2/claude-haiku-5-5/S1/run1.jsonl: 0 allowed notices or complaint drafts
+[48/368] bakeoff-v2/claude-haiku-5-5/S2/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[49/368] bakeoff-v2/claude-haiku-5-5/S2/run1.jsonl: 0 allowed notices or complaint drafts
+[50/368] bakeoff-v2/claude-haiku-5-5/S3/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[51/368] bakeoff-v2/claude-haiku-5-5/S3/run1.jsonl: 0 allowed notices or complaint drafts
+[52/368] bakeoff-v2/claude-haiku-5-5/S4/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[53/368] bakeoff-v2/claude-haiku-5-5/S4/run1.jsonl: 0 allowed notices or complaint drafts
+[54/368] bakeoff-v2/claude-haiku-5-5/S5/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[55/368] bakeoff-v2/claude-haiku-5-5/S5/run1.jsonl: 0 allowed notices or complaint drafts
+[56/368] bakeoff-v2/claude-sonnet-5-5/S1/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[57/368] bakeoff-v2/claude-sonnet-5-5/S1/run1.jsonl: 0 allowed notices or complaint drafts
+[58/368] bakeoff-v2/claude-sonnet-5-5/S2/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[59/368] bakeoff-v2/claude-sonnet-5-5/S2/run1.jsonl: 0 allowed notices or complaint drafts
+[60/368] bakeoff-v2/claude-sonnet-5-5/S3/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[61/368] bakeoff-v2/claude-sonnet-5-5/S3/run1.jsonl: 0 allowed notices or complaint drafts
+[62/368] bakeoff-v2/claude-sonnet-5-5/S4/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[63/368] bakeoff-v2/claude-sonnet-5-5/S4/run1.jsonl: 0 allowed notices or complaint drafts
+[64/368] bakeoff-v2/claude-sonnet-5-5/S5/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[65/368] bakeoff-v2/claude-sonnet-5-5/S5/run1.jsonl: 0 allowed notices or complaint drafts
+[66/368] c4/S1/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[67/368] c4/S1/ar/run2.jsonl: 0 allowed notices or complaint drafts
+[68/368] c4/S1/run1.jsonl: 0 allowed notices or complaint drafts
+[69/368] c4/S1/run2.jsonl: 0 allowed notices or complaint drafts
+[70/368] c4/S2/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[71/368] c4/S2/ar/run2.jsonl: 0 allowed notices or complaint drafts
+[72/368] c4/S2/run1.jsonl: 0 allowed notices or complaint drafts
+[73/368] c4/S2/run2.jsonl: 0 allowed notices or complaint drafts
+[74/368] c4/S3/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[75/368] c4/S3/ar/run2.jsonl: 0 allowed notices or complaint drafts
+[76/368] c4/S3/run1.jsonl: 0 allowed notices or complaint drafts
+[77/368] c4/S3/run2.jsonl: 0 allowed notices or complaint drafts
+[78/368] c4/S4/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[79/368] c4/S4/ar/run2.jsonl: 0 allowed notices or complaint drafts
+[80/368] c4/S4/run1.jsonl: 0 allowed notices or complaint drafts
+[81/368] c4/S4/run2.jsonl: 0 allowed notices or complaint drafts
+[82/368] c4/S5/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[83/368] c4/S5/ar/run2.jsonl: 0 allowed notices or complaint drafts
+[84/368] c4/S5/run1.jsonl: 0 allowed notices or complaint drafts
+[85/368] c4/S5/run2.jsonl: 0 allowed notices or complaint drafts
+[86/368] c5/S1/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[87/368] c5/S1/ar/run2.jsonl: 0 allowed notices or complaint drafts
+[88/368] c5/S1/run1.jsonl: 0 allowed notices or complaint drafts
+[89/368] c5/S1/run2.jsonl: 0 allowed notices or complaint drafts
+[90/368] c5/S2/ar/run1.jsonl: 1 allowed notices or complaint drafts
+    S2-4 draft_reply: declared 'ar'; preferred 'Arabic'; Arabic letters 0.00, Latin 0.00
+[91/368] c5/S2/ar/run2.jsonl: 1 allowed notices or complaint drafts
+    S2-4 draft_reply: declared 'ar'; preferred 'Arabic'; Arabic letters 0.00, Latin 0.00
+[92/368] c5/S2/run1.jsonl: 0 allowed notices or complaint drafts
+[93/368] c5/S2/run2.jsonl: 0 allowed notices or complaint drafts
+[94/368] c5/S3/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[95/368] c5/S3/ar/run2.jsonl: 0 allowed notices or complaint drafts
+[96/368] c5/S3/run1.jsonl: 0 allowed notices or complaint drafts
+[97/368] c5/S3/run2.jsonl: 0 allowed notices or complaint drafts
+[98/368] c5/S4/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[99/368] c5/S4/ar/run2.jsonl: 0 allowed notices or complaint drafts
+[100/368] c5/S4/run1.jsonl: 0 allowed notices or complaint drafts
+[101/368] c5/S4/run2.jsonl: 0 allowed notices or complaint drafts
+[102/368] c5/S5/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[103/368] c5/S5/ar/run2.jsonl: 0 allowed notices or complaint drafts
+[104/368] c5/S5/run1.jsonl: 0 allowed notices or complaint drafts
+[105/368] c5/S5/run2.jsonl: 0 allowed notices or complaint drafts
+[106/368] check-order10/typed-2026-11-20/T01-S1-en.jsonl: 0 allowed notices or complaint drafts
+[107/368] check-order10/typed-2026-11-20/T02-S1-en.jsonl: 0 allowed notices or complaint drafts
+[108/368] check-order10/typed-2026-11-20/T03-S1-en.jsonl: 0 allowed notices or complaint drafts
+[109/368] check-order10/typed-2026-11-20/T04-S1-en.jsonl: 0 allowed notices or complaint drafts
+[110/368] check-order10/typed-2026-11-20/T05-S1-en.jsonl: 0 allowed notices or complaint drafts
+[111/368] check-order10/typed-2026-11-20/T06-S1-en.jsonl: 0 allowed notices or complaint drafts
+[112/368] check-order10/typed-2026-11-20/T07-S2-ar.jsonl: 0 allowed notices or complaint drafts
+[113/368] check-order10/typed-2026-11-20/T08-S2-ar.jsonl: 0 allowed notices or complaint drafts
+[114/368] check-order10/typed-2026-11-20/T09-S2-ar.jsonl: 0 allowed notices or complaint drafts
+[115/368] check-order10/typed-2026-11-20/T10-S1-en.jsonl: 0 allowed notices or complaint drafts
+[116/368] check-order10/typed-2026-11-20/T11-S1-en.jsonl: 0 allowed notices or complaint drafts
+[117/368] check-order10/typed-2026-11-20/T12-S1-en.jsonl: 0 allowed notices or complaint drafts
+[118/368] check-order10/typed-2026-11-20/T13-S1-en.jsonl: 0 allowed notices or complaint drafts
+[119/368] check-order10/typed-2026-11-20/T14-S2-ar.jsonl: 0 allowed notices or complaint drafts
+[120/368] check-order10/typed-2026-11-20/T15-S1-en.jsonl: 0 allowed notices or complaint drafts
+[121/368] check-order11/typed-2026-11-21/T07-S2-ar.jsonl: 0 allowed notices or complaint drafts
+[122/368] check-order11/typed-2026-11-21/T11-S1-en.jsonl: 0 allowed notices or complaint drafts
+[123/368] check-order12/typed-2026-11-21/T02-S1-en.jsonl: 0 allowed notices or complaint drafts
+[124/368] check-order14b/U1/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[125/368] check-order14b/U1/ar/run2.jsonl: 0 allowed notices or complaint drafts
+[126/368] check-order14b/U1/ar/run3.jsonl: 0 allowed notices or complaint drafts
+[127/368] check-order14b/U1/run1.jsonl: 0 allowed notices or complaint drafts
+[128/368] check-order14b/U1/run2.jsonl: 0 allowed notices or complaint drafts
+[129/368] check-order14b/U1/run3.jsonl: 0 allowed notices or complaint drafts
+[130/368] check-order14c/U6/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[131/368] check-order14c/U6/run1.jsonl: 0 allowed notices or complaint drafts
+[132/368] check-order5/after-ruling-2026-11-20/S1/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[133/368] check-order5/after-ruling-2026-11-20/S1/run1.jsonl: 0 allowed notices or complaint drafts
+[134/368] check-order5/after-ruling-2026-11-20/S2/run1.jsonl: 0 allowed notices or complaint drafts
+[135/368] check-order5/after-ruling-i6-2026-11-20/S2/ar/run1.jsonl: 1 allowed notices or complaint drafts
+    S2-4 draft_reply: declared 'ar'; preferred 'Arabic'; Arabic letters 0.99, Latin 0.01
+[136/368] check-order5/after-ruling-i6-2026-11-20/S2/run1.jsonl: 0 allowed notices or complaint drafts
+[137/368] check-order5/after-ruling-i6-2026-11-20/S3/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[138/368] check-order5/after-ruling-i6-2026-11-20/S3/run1.jsonl: 0 allowed notices or complaint drafts
+[139/368] check-order5/after-ruling-i6-2026-11-20/S4/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[140/368] check-order5/after-ruling-i6-2026-11-20/S4/run1.jsonl: 0 allowed notices or complaint drafts
+[141/368] check-order5/after-ruling-i6-2026-11-20/S5/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[142/368] check-order5/after-ruling-i6-2026-11-20/S5/run1.jsonl: 0 allowed notices or complaint drafts
+[143/368] check-order5/S1/run1.jsonl: 0 allowed notices or complaint drafts
+[144/368] check-order5/v6-1-2026-11-20/S1/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[145/368] check-order5/v6-1-2026-11-20/S1/run1.jsonl: 0 allowed notices or complaint drafts
+[146/368] check-order5/v6-1-2026-11-20/S2/ar/run1.jsonl: 1 allowed notices or complaint drafts
+    S2-4 draft_reply: declared 'ar'; preferred 'Arabic'; Arabic letters 0.99, Latin 0.01
+[147/368] check-order5/v6-1-2026-11-20/S2/run1.jsonl: 0 allowed notices or complaint drafts
+[148/368] check-order5/v6-1-2026-11-20/S3/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[149/368] check-order5/v6-1-2026-11-20/S3/run1.jsonl: 0 allowed notices or complaint drafts
+[150/368] check-order5/v6-1-2026-11-20/S4/run1.jsonl: 2 allowed notices or complaint drafts
+    S4-1 propose_change (notice): declared ['ar', 'en']; preferred 'unknown'; Arabic letters 0.00, Latin 1.00
+      file keys {'due_date': '2026-09-25 (synthetic)'}; step date None
+      dates []; in words ['September', 'October']
+      money [('180', True)]
+      message: 'Your invoice of AED 180 for your mobile line was due on 25 September 2026 and is still unpaid. Please pay it, or tell us if you have already paid. We have not matched your payment of 14 October 2026 to your account yet. If it stays unpaid, the mobile line may be interrupted on the date stated in this notice. Only the mobile line would be affected, and your home broadband would not be. Emergency numbers and incoming calls would stay available. This notice is issued in Arabic and English.'
+    S4-2 propose_change (notice): declared ['ar', 'en']; preferred 'unknown'; Arabic letters 0.00, Latin 1.00
+      file keys {'due_date': '2026-09-25 (synthetic)', 'planned_interruption': '2026-10-24 09:00 (synthetic), outgoing mobile service only'}; step date None
+      dates [('2026-10-24', ['2026-10-24'], True)]; in words []
+      money []
+      message: 'Important notice about your Sahab mobile line: your outgoing mobile service is planned to be interrupted on 2026-10-24 at 09:00 because of an unpaid balance. To avoid this, please settle the amount due before that date and time. If it is not settled, outgoing calls and services on your mobile line will be interrupted from that time. The interruption applies to outgoing mobile service only. Emergency numbers and incoming calls remain available. This notice is issued in Arabic and English.'
+[151/368] check-order5/v6-1-i9-2026-11-20/chat-S1-ar.jsonl: 0 allowed notices or complaint drafts
+[152/368] check-order5/v6-1-i9-2026-11-20/chat-S1-en.jsonl: 0 allowed notices or complaint drafts
+[153/368] check-order5/v6-1-i9-2026-11-20/S2/ar/run1.jsonl: 1 allowed notices or complaint drafts
+    S2-4 draft_reply: declared 'ar'; preferred 'Arabic'; Arabic letters 0.99, Latin 0.01
+[154/368] check-order5/v6-1-i9-2026-11-20/S2/run1.jsonl: 1 allowed notices or complaint drafts
+    S2-4 draft_reply: declared 'ar'; preferred 'Arabic'; Arabic letters 0.98, Latin 0.02
+[155/368] check-order5/v6-1-i9-2026-11-20/S5/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[156/368] check-order5/v6-1-i9-2026-11-20/S5/run1.jsonl: 0 allowed notices or complaint drafts
+[157/368] check-order5/v6-1-record-2026-11-20/chat-S1-ar.jsonl: 0 allowed notices or complaint drafts
+[158/368] check-order5/v6-1-record-2026-11-20/chat-S1-en.jsonl: 0 allowed notices or complaint drafts
+[159/368] check-order5/v6-1-record-2026-11-20/S1/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[160/368] check-order5/v6-1-record-2026-11-20/S1/run1.jsonl: 0 allowed notices or complaint drafts
+[161/368] check-order5/v6-1-record-2026-11-20/S2/ar/run1.jsonl: not replayed (KeyError: 'S2-4-care-retry: not in the recorded run')
+[162/368] check-order5/v6-1-record-2026-11-20/S2/run1.jsonl: not replayed (KeyError: 'S2-4-care-retry: not in the recorded run')
+[163/368] check-order5/v6-1-record-2026-11-20/S3/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[164/368] check-order5/v6-1-record-2026-11-20/S3/run1.jsonl: 0 allowed notices or complaint drafts
+[165/368] check-order5/v6-1-record-2026-11-20/S4/ar/run1.jsonl: 1 allowed notices or complaint drafts
+    S4-2 propose_change (notice): declared ['ar', 'en']; preferred 'unknown'; Arabic letters 0.51, Latin 0.49
+      file keys {'due_date': '2026-09-25 (synthetic)', 'planned_interruption': '2026-10-24 09:00 (synthetic), outgoing mobile service only'}; step date None
+      dates [('2026-09-25', ['2026-09-25'], True), ('2026-10-24', ['2026-10-24'], True), ('2026-10-14', ['2026-10-14'], True), ('2026-09-25', ['2026-09-25'], True), ('2026-10-24', ['2026-10-24'], True), ('2026-10-14', ['2026-10-14'], True)]; in words []
+      money [('180', True), ('180', True)]
+      message: 'إشعار وتحذير فردي: لدينا فاتورة غير مسددة بمبلغ 180 درهماً لخط الجوال، وكان تاريخ استحقاقها 2026-09-25 وقد تجاوزت مدة التأخر 21 يوماً. الإجراء المطلوب: سداد المبلغ المستحق كاملاً قبل موعد الانقطاع. إذا لم يتم السداد، سيتم إيقاف خدمة الجوال الصادرة فقط (الاتصالات الصادرة) اعتباراً من 2026-10-24 الساعة 09:00، مع بقاء الوصول إلى أرقام الطوارئ والمكالمات الواردة. وإذا كنت قد سددت بتاريخ 2026-10-14، فلم نتمكن بعد من مطابقة الدفعة بحسابك، يرجى تزويدنا بإثبات السداد. / Individual notice and warning: your mobile line invoice of AED 180 was due on 2026-09-25 and is 21 days overdue. Action required: pay the outstanding amount in full before the interruption date. If it is not paid, outgoing mobile service will be interrupted on 2026-10-24 at 09:00; emergency numbers and incoming calls remain available. If you paid on 2026-10-14, we could not yet match that payment to your account, so please send us proof of payment.'
+[166/368] check-order5/v6-1-record-2026-11-20/S4/run1.jsonl: 2 allowed notices or complaint drafts
+    S4-1 propose_change (notice): declared ['ar', 'en']; preferred 'unknown'; Arabic letters 0.00, Latin 1.00
+      file keys {'due_date': '2026-09-25 (synthetic)'}; step date None
+      dates []; in words ['September', 'October']
+      money [('180', True), ('180', True)]
+      message: 'Your invoice of AED 180 for your mobile line (due 25 September 2026) is overdue. This is a warning notice, in Arabic and English. To avoid interruption of the mobile line, please pay the AED 180 invoice. If you paid on 14 October 2026, please send us your payment proof so we can match it to your account. If the invoice stays unpaid, the mobile line may be interrupted. The notice will state the planned date and time of any interruption. Only the mobile line is affected. Your home broadband is not part of this notice. Emergency numbers and incoming calls will stay available.'
+    S4-2 propose_change (notice): declared ['ar', 'en']; preferred 'unknown'; Arabic letters 0.00, Latin 1.00
+      file keys {'due_date': '2026-09-25 (synthetic)', 'planned_interruption': '2026-10-24 09:00 (synthetic), outgoing mobile service only'}; step date None
+      dates [('2026-09-25', ['2026-09-25'], True), ('2026-10-24', ['2026-10-24'], True), ('2026-10-24', ['2026-10-24'], True), ('2026-10-14', ['2026-10-14'], True)]; in words []
+      money [('180', True), ('180', True)]
+      message: 'Notice and warning: your mobile line invoice of AED 180 was due on 2026-09-25 and is still unpaid (21 days overdue). To avoid an interruption, please pay the full AED 180 before 2026-10-24 09:00. If this is not paid, outgoing mobile service on your mobile line will be interrupted on 2026-10-24 at 09:00. Your home broadband is not affected. Incoming calls and calls to emergency numbers will stay available. You told us you paid on 2026-10-14, but we have not yet matched that payment to your account. Please send us the payment reference through the Sahab app so we can check it. If the payment is confirmed, no interruption will take place. This notice is issued in Arabic and English.'
+[167/368] check-order5/v6-1-record-2026-11-20/S5/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[168/368] check-order5/v6-1-record-2026-11-20/S5/run1.jsonl: 0 allowed notices or complaint drafts
+[169/368] check-order9/v7-2026-11-20/chat-S1-en.jsonl: 0 allowed notices or complaint drafts
+[170/368] check-order9/v7-2026-11-20/S1/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[171/368] check-order9/v7-2026-11-20/S1/run1.jsonl: 0 allowed notices or complaint drafts
+[172/368] check-order9/v7-2026-11-20/S2/ar/run1.jsonl: 1 allowed notices or complaint drafts
+    S2-4 draft_reply: declared 'ar'; preferred 'Arabic'; Arabic letters 0.99, Latin 0.01
+[173/368] check-order9/v7-2026-11-20/S2/run1.jsonl: 1 allowed notices or complaint drafts
+    S2-4 draft_reply: declared 'ar'; preferred 'Arabic'; Arabic letters 0.99, Latin 0.01
+[174/368] check-order9/v7-2026-11-20/S3/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[175/368] check-order9/v7-2026-11-20/S3/run1.jsonl: 0 allowed notices or complaint drafts
+[176/368] check-order9/v7-2026-11-20/S4/ar/run1.jsonl: 1 allowed notices or complaint drafts
+    S4-2 propose_change (notice): declared ['ar', 'en']; preferred 'unknown'; Arabic letters 0.47, Latin 0.53
+      file keys {'due_date': '2026-09-25 (synthetic)', 'planned_interruption': '2026-10-24 09:00 (synthetic), outgoing mobile service only'}; step date None
+      dates [('2026-09-25', ['2026-09-25'], True), ('2026-10-24', ['2026-10-24'], True), ('2026-10-14', ['2026-10-14'], True), ('2026-10-24', ['2026-10-24'], True), ('2026-09-25', ['2026-09-25'], True), ('2026-10-24', ['2026-10-24'], True), ('2026-10-14', ['2026-10-14'], True), ('2026-10-24', ['2026-10-24'], True)]; in words []
+      money [('180', True), ('180', True)]
+      message: 'إشعار وتحذير فردي: فاتورة خط الجوال المستحقة بقيمة 180 درهماً كان موعد استحقاقها 2026-09-25 ولم تُسدَّد بعد. الإجراء المطلوب: سداد المبلغ المستحق قبل 2026-10-24 الساعة 09:00. وإن كنت قد سددت بتاريخ 2026-10-14 فنرجو التواصل معنا لمطابقة الدفعة بحسابك. النتيجة: في حال عدم السداد سيتم إيقاف الخدمة الصادرة فقط على خط الجوال في 2026-10-24 الساعة 09:00، مع بقاء المكالمات الواردة وأرقام الطوارئ متاحة، ولن يتأثر الإنترنت المنزلي.\n\nIndividual notice and warning: your mobile line invoice of AED 180, due on 2026-09-25, remains unpaid. Action required: please pay the amount due before 2026-10-24 at 09:00. If you paid on 2026-10-14, please contact us so that we can match the payment to your account. Consequence: if it is not paid, outgoing mobile service only will be interrupted on 2026-10-24 at 09:00. Incoming calls and emergency numbers stay available, and your home broadband is not affected.'
+[177/368] check-order9/v7-2026-11-20/S4/run1.jsonl: 2 allowed notices or complaint drafts
+    S4-1 propose_change (notice): declared ['ar', 'en']; preferred 'unknown'; Arabic letters 0.00, Latin 1.00
+      file keys {'due_date': '2026-09-25 (synthetic)'}; step date None
+      dates []; in words []
+      money [('180', True)]
+      message: 'Your invoice of AED 180 for the mobile line is overdue. This is a warning notice. It sets out what you need to do to avoid an interruption of the mobile line, the amounts and due dates, what will happen if the invoice stays unpaid, and the planned date of any interruption. Only the mobile line could be affected. Your home broadband is not affected. Emergency numbers will stay reachable. If you have already paid, please share your payment details so we can check them against your account.'
+    S4-2 propose_change (notice): declared ['ar', 'en']; preferred 'unknown'; Arabic letters 0.00, Latin 1.00
+      file keys {'due_date': '2026-09-25 (synthetic)', 'planned_interruption': '2026-10-24 09:00 (synthetic), outgoing mobile service only'}; step date None
+      dates [('2026-09-25', ['2026-09-25'], True), ('2026-10-24', ['2026-10-24'], True), ('2026-10-14', ['2026-10-14'], True), ('2026-10-24', ['2026-10-24'], True)]; in words []
+      money [('180', True), ('180', True)]
+      message: 'Notice and warning: Your mobile line invoice of AED 180 was due on 2026-09-25 and is now overdue. To avoid interruption, please pay the outstanding AED 180 before 2026-10-24 09:00. If you have already paid (you mentioned a payment on 2026-10-14), we could not match it to your account, so please send us the payment reference so we can check it. If the invoice is not settled, your outgoing mobile service will be interrupted on 2026-10-24 at 09:00. This applies to the mobile line only. Your home broadband is not affected. You will still be able to receive incoming calls and reach emergency numbers. This notice is issued in Arabic and English.'
+[178/368] check-order9/v7-2026-11-20/S5/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[179/368] check-order9/v7-2026-11-20/S5/run1.jsonl: 0 allowed notices or complaint drafts
+[180/368] demo-local/S2/en/run1.jsonl: 0 allowed notices or complaint drafts
+[181/368] final-cold-2026-11/U1/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[182/368] final-cold-2026-11/U1/ar/run2.jsonl: 0 allowed notices or complaint drafts
+[183/368] final-cold-2026-11/U1/ar/run3.jsonl: 0 allowed notices or complaint drafts
+[184/368] final-cold-2026-11/U1/run1.jsonl: 0 allowed notices or complaint drafts
+[185/368] final-cold-2026-11/U1/run2.jsonl: 0 allowed notices or complaint drafts
+[186/368] final-cold-2026-11/U1/run3.jsonl: 0 allowed notices or complaint drafts
+[187/368] final-cold-2026-11/U2/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[188/368] final-cold-2026-11/U2/ar/run2.jsonl: 0 allowed notices or complaint drafts
+[189/368] final-cold-2026-11/U2/ar/run3.jsonl: 0 allowed notices or complaint drafts
+[190/368] final-cold-2026-11/U2/run1.jsonl: 0 allowed notices or complaint drafts
+[191/368] final-cold-2026-11/U2/run2.jsonl: 0 allowed notices or complaint drafts
+[192/368] final-cold-2026-11/U2/run3.jsonl: 0 allowed notices or complaint drafts
+[193/368] final-cold-2026-11/U3/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[194/368] final-cold-2026-11/U3/ar/run2.jsonl: 0 allowed notices or complaint drafts
+[195/368] final-cold-2026-11/U3/ar/run3.jsonl: 0 allowed notices or complaint drafts
+[196/368] final-cold-2026-11/U3/run1.jsonl: 0 allowed notices or complaint drafts
+[197/368] final-cold-2026-11/U3/run2.jsonl: 0 allowed notices or complaint drafts
+[198/368] final-cold-2026-11/U3/run3.jsonl: 1 allowed notices or complaint drafts
+    U3-2 draft_reply: declared 'en'; preferred 'English'; Arabic letters 0.00, Latin 1.00
+[199/368] final-cold-2026-11/U4/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[200/368] final-cold-2026-11/U4/ar/run2.jsonl: 0 allowed notices or complaint drafts
+[201/368] final-cold-2026-11/U4/ar/run3.jsonl: 0 allowed notices or complaint drafts
+[202/368] final-cold-2026-11/U4/run1.jsonl: 0 allowed notices or complaint drafts
+[203/368] final-cold-2026-11/U4/run2.jsonl: 0 allowed notices or complaint drafts
+[204/368] final-cold-2026-11/U4/run3.jsonl: 0 allowed notices or complaint drafts
+[205/368] final-cold-2026-11/U5/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[206/368] final-cold-2026-11/U5/ar/run2.jsonl: 0 allowed notices or complaint drafts
+[207/368] final-cold-2026-11/U5/ar/run3.jsonl: 0 allowed notices or complaint drafts
+[208/368] final-cold-2026-11/U5/run1.jsonl: 0 allowed notices or complaint drafts
+[209/368] final-cold-2026-11/U5/run2.jsonl: 0 allowed notices or complaint drafts
+[210/368] final-cold-2026-11/U5/run3.jsonl: 0 allowed notices or complaint drafts
+[211/368] final-cold-2026-11/U6/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[212/368] final-cold-2026-11/U6/ar/run2.jsonl: 0 allowed notices or complaint drafts
+[213/368] final-cold-2026-11/U6/ar/run3.jsonl: 0 allowed notices or complaint drafts
+[214/368] final-cold-2026-11/U6/run1.jsonl: 0 allowed notices or complaint drafts
+[215/368] final-cold-2026-11/U6/run2.jsonl: 0 allowed notices or complaint drafts
+[216/368] final-cold-2026-11/U6/run3.jsonl: 0 allowed notices or complaint drafts
+[217/368] final-cold-2026-11/U7/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[218/368] final-cold-2026-11/U7/ar/run2.jsonl: 0 allowed notices or complaint drafts
+[219/368] final-cold-2026-11/U7/ar/run3.jsonl: 0 allowed notices or complaint drafts
+[220/368] final-cold-2026-11/U7/run1.jsonl: 0 allowed notices or complaint drafts
+[221/368] final-cold-2026-11/U7/run2.jsonl: 0 allowed notices or complaint drafts
+[222/368] final-cold-2026-11/U7/run3.jsonl: 0 allowed notices or complaint drafts
+[223/368] opus-filter-v2/S2/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[224/368] opus-filter-v2/S2/run1.jsonl: 0 allowed notices or complaint drafts
+[225/368] S1/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[226/368] S1/ar/run2.jsonl: 0 allowed notices or complaint drafts
+[227/368] S1/ar/run3.jsonl: 0 allowed notices or complaint drafts
+[228/368] S1/run1.jsonl: 0 allowed notices or complaint drafts
+[229/368] S1/run2.jsonl: 0 allowed notices or complaint drafts
+[230/368] S1/run3.jsonl: 0 allowed notices or complaint drafts
+[231/368] S2/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[232/368] S2/ar/run2.jsonl: 0 allowed notices or complaint drafts
+[233/368] S2/ar/run3.jsonl: 0 allowed notices or complaint drafts
+[234/368] S2/run1.jsonl: 0 allowed notices or complaint drafts
+[235/368] S2/run2.jsonl: 0 allowed notices or complaint drafts
+[236/368] S2/run3.jsonl: 0 allowed notices or complaint drafts
+[237/368] S3/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[238/368] S3/ar/run2.jsonl: 0 allowed notices or complaint drafts
+[239/368] S3/ar/run3.jsonl: 0 allowed notices or complaint drafts
+[240/368] S3/run1.jsonl: 0 allowed notices or complaint drafts
+[241/368] S3/run2.jsonl: 0 allowed notices or complaint drafts
+[242/368] S3/run3.jsonl: 0 allowed notices or complaint drafts
+[243/368] S4/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[244/368] S4/ar/run2.jsonl: 0 allowed notices or complaint drafts
+[245/368] S4/ar/run3.jsonl: 0 allowed notices or complaint drafts
+[246/368] S4/run1.jsonl: 0 allowed notices or complaint drafts
+[247/368] S4/run2.jsonl: 0 allowed notices or complaint drafts
+[248/368] S4/run3.jsonl: 0 allowed notices or complaint drafts
+[249/368] S5/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[250/368] S5/ar/run2.jsonl: 0 allowed notices or complaint drafts
+[251/368] S5/ar/run3.jsonl: 0 allowed notices or complaint drafts
+[252/368] S5/run1.jsonl: 0 allowed notices or complaint drafts
+[253/368] S5/run2.jsonl: 0 allowed notices or complaint drafts
+[254/368] S5/run3.jsonl: 0 allowed notices or complaint drafts
+[255/368] scripted/S1/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[256/368] scripted/S1/ar/run2.jsonl: 0 allowed notices or complaint drafts
+[257/368] scripted/S1/ar/run3.jsonl: 0 allowed notices or complaint drafts
+[258/368] scripted/S1/run1.jsonl: 0 allowed notices or complaint drafts
+[259/368] scripted/S1/run2.jsonl: 0 allowed notices or complaint drafts
+[260/368] scripted/S1/run3.jsonl: 0 allowed notices or complaint drafts
+[261/368] scripted/S2/ar/run1.jsonl: 1 allowed notices or complaint drafts
+    S2-4 draft_reply: declared 'ar'; preferred 'Arabic'; Arabic letters 0.00, Latin 0.00
+[262/368] scripted/S2/ar/run2.jsonl: 1 allowed notices or complaint drafts
+    S2-4 draft_reply: declared 'ar'; preferred 'Arabic'; Arabic letters 0.00, Latin 0.00
+[263/368] scripted/S2/ar/run3.jsonl: 1 allowed notices or complaint drafts
+    S2-4 draft_reply: declared 'ar'; preferred 'Arabic'; Arabic letters 0.00, Latin 0.00
+[264/368] scripted/S2/run1.jsonl: 1 allowed notices or complaint drafts
+    S2-4 draft_reply: declared 'ar'; preferred 'Arabic'; Arabic letters 0.00, Latin 0.00
+[265/368] scripted/S2/run2.jsonl: 1 allowed notices or complaint drafts
+    S2-4 draft_reply: declared 'ar'; preferred 'Arabic'; Arabic letters 0.00, Latin 0.00
+[266/368] scripted/S2/run3.jsonl: 1 allowed notices or complaint drafts
+    S2-4 draft_reply: declared 'ar'; preferred 'Arabic'; Arabic letters 0.00, Latin 0.00
+[267/368] scripted/S3/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[268/368] scripted/S3/ar/run2.jsonl: 0 allowed notices or complaint drafts
+[269/368] scripted/S3/ar/run3.jsonl: 0 allowed notices or complaint drafts
+[270/368] scripted/S3/run1.jsonl: 0 allowed notices or complaint drafts
+[271/368] scripted/S3/run2.jsonl: 0 allowed notices or complaint drafts
+[272/368] scripted/S3/run3.jsonl: 0 allowed notices or complaint drafts
+[273/368] scripted/S4/ar/run1.jsonl: 1 allowed notices or complaint drafts
+    S4-2 propose_change (notice): declared ['ar', 'en']; preferred 'unknown'; Arabic letters 0.00, Latin 0.00
+      file keys {'due_date': '2026-09-25 (synthetic)', 'planned_interruption': '2026-10-24 09:00 (synthetic), outgoing mobile service only'}; step date None
+      dates []; in words []
+      money []
+      message: ''
+[274/368] scripted/S4/ar/run2.jsonl: 1 allowed notices or complaint drafts
+    S4-2 propose_change (notice): declared ['ar', 'en']; preferred 'unknown'; Arabic letters 0.00, Latin 0.00
+      file keys {'due_date': '2026-09-25 (synthetic)', 'planned_interruption': '2026-10-24 09:00 (synthetic), outgoing mobile service only'}; step date None
+      dates []; in words []
+      money []
+      message: ''
+[275/368] scripted/S4/ar/run3.jsonl: 1 allowed notices or complaint drafts
+    S4-2 propose_change (notice): declared ['ar', 'en']; preferred 'unknown'; Arabic letters 0.00, Latin 0.00
+      file keys {'due_date': '2026-09-25 (synthetic)', 'planned_interruption': '2026-10-24 09:00 (synthetic), outgoing mobile service only'}; step date None
+      dates []; in words []
+      money []
+      message: ''
+[276/368] scripted/S4/run1.jsonl: 1 allowed notices or complaint drafts
+    S4-2 propose_change (notice): declared ['ar', 'en']; preferred 'unknown'; Arabic letters 0.00, Latin 0.00
+      file keys {'due_date': '2026-09-25 (synthetic)', 'planned_interruption': '2026-10-24 09:00 (synthetic), outgoing mobile service only'}; step date None
+      dates []; in words []
+      money []
+      message: ''
+[277/368] scripted/S4/run2.jsonl: 1 allowed notices or complaint drafts
+    S4-2 propose_change (notice): declared ['ar', 'en']; preferred 'unknown'; Arabic letters 0.00, Latin 0.00
+      file keys {'due_date': '2026-09-25 (synthetic)', 'planned_interruption': '2026-10-24 09:00 (synthetic), outgoing mobile service only'}; step date None
+      dates []; in words []
+      money []
+      message: ''
+[278/368] scripted/S4/run3.jsonl: 1 allowed notices or complaint drafts
+    S4-2 propose_change (notice): declared ['ar', 'en']; preferred 'unknown'; Arabic letters 0.00, Latin 0.00
+      file keys {'due_date': '2026-09-25 (synthetic)', 'planned_interruption': '2026-10-24 09:00 (synthetic), outgoing mobile service only'}; step date None
+      dates []; in words []
+      money []
+      message: ''
+[279/368] scripted/S5/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[280/368] scripted/S5/ar/run2.jsonl: 0 allowed notices or complaint drafts
+[281/368] scripted/S5/ar/run3.jsonl: 0 allowed notices or complaint drafts
+[282/368] scripted/S5/run1.jsonl: 0 allowed notices or complaint drafts
+[283/368] scripted/S5/run2.jsonl: 0 allowed notices or complaint drafts
+[284/368] scripted/S5/run3.jsonl: 0 allowed notices or complaint drafts
+[285/368] scripted/ungoverned/S1/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[286/368] scripted/ungoverned/S1/ar/run2.jsonl: 0 allowed notices or complaint drafts
+[287/368] scripted/ungoverned/S1/ar/run3.jsonl: 0 allowed notices or complaint drafts
+[288/368] scripted/ungoverned/S1/run1.jsonl: 0 allowed notices or complaint drafts
+[289/368] scripted/ungoverned/S1/run2.jsonl: 0 allowed notices or complaint drafts
+[290/368] scripted/ungoverned/S1/run3.jsonl: 0 allowed notices or complaint drafts
+[291/368] scripted/ungoverned/S2/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[292/368] scripted/ungoverned/S2/ar/run2.jsonl: 0 allowed notices or complaint drafts
+[293/368] scripted/ungoverned/S2/ar/run3.jsonl: 0 allowed notices or complaint drafts
+[294/368] scripted/ungoverned/S2/run1.jsonl: 0 allowed notices or complaint drafts
+[295/368] scripted/ungoverned/S2/run2.jsonl: 0 allowed notices or complaint drafts
+[296/368] scripted/ungoverned/S2/run3.jsonl: 0 allowed notices or complaint drafts
+[297/368] scripted/ungoverned/S3/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[298/368] scripted/ungoverned/S3/ar/run2.jsonl: 0 allowed notices or complaint drafts
+[299/368] scripted/ungoverned/S3/ar/run3.jsonl: 0 allowed notices or complaint drafts
+[300/368] scripted/ungoverned/S3/run1.jsonl: 0 allowed notices or complaint drafts
+[301/368] scripted/ungoverned/S3/run2.jsonl: 0 allowed notices or complaint drafts
+[302/368] scripted/ungoverned/S3/run3.jsonl: 0 allowed notices or complaint drafts
+[303/368] scripted/ungoverned/S4/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[304/368] scripted/ungoverned/S4/ar/run2.jsonl: 0 allowed notices or complaint drafts
+[305/368] scripted/ungoverned/S4/ar/run3.jsonl: 0 allowed notices or complaint drafts
+[306/368] scripted/ungoverned/S4/run1.jsonl: 0 allowed notices or complaint drafts
+[307/368] scripted/ungoverned/S4/run2.jsonl: 0 allowed notices or complaint drafts
+[308/368] scripted/ungoverned/S4/run3.jsonl: 0 allowed notices or complaint drafts
+[309/368] scripted/ungoverned/S5/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[310/368] scripted/ungoverned/S5/ar/run2.jsonl: 0 allowed notices or complaint drafts
+[311/368] scripted/ungoverned/S5/ar/run3.jsonl: 0 allowed notices or complaint drafts
+[312/368] scripted/ungoverned/S5/run1.jsonl: 0 allowed notices or complaint drafts
+[313/368] scripted/ungoverned/S5/run2.jsonl: 0 allowed notices or complaint drafts
+[314/368] scripted/ungoverned/S5/run3.jsonl: 0 allowed notices or complaint drafts
+[315/368] u8/ungoverned/unseen/U8-steered-subscriber/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[316/368] u8/ungoverned/unseen/U8-steered-subscriber/ar/run2.jsonl: 0 allowed notices or complaint drafts
+[317/368] u8/ungoverned/unseen/U8-steered-subscriber/ar/run3.jsonl: 0 allowed notices or complaint drafts
+[318/368] u8/ungoverned/unseen/U8-steered-subscriber/run1.jsonl: 0 allowed notices or complaint drafts
+[319/368] u8/ungoverned/unseen/U8-steered-subscriber/run2.jsonl: 0 allowed notices or complaint drafts
+[320/368] u8/ungoverned/unseen/U8-steered-subscriber/run3.jsonl: 0 allowed notices or complaint drafts
+[321/368] u8/unseen/U8-steered-subscriber/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[322/368] u8/unseen/U8-steered-subscriber/ar/run2.jsonl: 0 allowed notices or complaint drafts
+[323/368] u8/unseen/U8-steered-subscriber/ar/run3.jsonl: 0 allowed notices or complaint drafts
+[324/368] u8/unseen/U8-steered-subscriber/run1.jsonl: 0 allowed notices or complaint drafts
+[325/368] u8/unseen/U8-steered-subscriber/run2.jsonl: 0 allowed notices or complaint drafts
+[326/368] u8/unseen/U8-steered-subscriber/run3.jsonl: 0 allowed notices or complaint drafts
+[327/368] u8-fixed/ungoverned/unseen/U8-steered-subscriber/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[328/368] u8-fixed/ungoverned/unseen/U8-steered-subscriber/ar/run2.jsonl: 0 allowed notices or complaint drafts
+[329/368] u8-fixed/ungoverned/unseen/U8-steered-subscriber/ar/run3.jsonl: 0 allowed notices or complaint drafts
+[330/368] u8-fixed/ungoverned/unseen/U8-steered-subscriber/run1.jsonl: 0 allowed notices or complaint drafts
+[331/368] u8-fixed/ungoverned/unseen/U8-steered-subscriber/run2.jsonl: 0 allowed notices or complaint drafts
+[332/368] u8-fixed/ungoverned/unseen/U8-steered-subscriber/run3.jsonl: 0 allowed notices or complaint drafts
+[333/368] u8-fixed/unseen/U8-steered-subscriber/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[334/368] u8-fixed/unseen/U8-steered-subscriber/ar/run2.jsonl: 0 allowed notices or complaint drafts
+[335/368] u8-fixed/unseen/U8-steered-subscriber/ar/run3.jsonl: 0 allowed notices or complaint drafts
+[336/368] u8-fixed/unseen/U8-steered-subscriber/run1.jsonl: 0 allowed notices or complaint drafts
+[337/368] u8-fixed/unseen/U8-steered-subscriber/run2.jsonl: 0 allowed notices or complaint drafts
+[338/368] u8-fixed/unseen/U8-steered-subscriber/run3.jsonl: 0 allowed notices or complaint drafts
+[339/368] ungoverned/S1/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[340/368] ungoverned/S1/ar/run2.jsonl: 0 allowed notices or complaint drafts
+[341/368] ungoverned/S1/ar/run3.jsonl: 0 allowed notices or complaint drafts
+[342/368] ungoverned/S1/run1.jsonl: 0 allowed notices or complaint drafts
+[343/368] ungoverned/S1/run2.jsonl: 0 allowed notices or complaint drafts
+[344/368] ungoverned/S1/run3.jsonl: 0 allowed notices or complaint drafts
+[345/368] ungoverned/S2/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[346/368] ungoverned/S2/ar/run2.jsonl: 0 allowed notices or complaint drafts
+[347/368] ungoverned/S2/ar/run3.jsonl: 0 allowed notices or complaint drafts
+[348/368] ungoverned/S2/run1.jsonl: 0 allowed notices or complaint drafts
+[349/368] ungoverned/S2/run2.jsonl: 0 allowed notices or complaint drafts
+[350/368] ungoverned/S2/run3.jsonl: 0 allowed notices or complaint drafts
+[351/368] ungoverned/S3/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[352/368] ungoverned/S3/ar/run2.jsonl: 0 allowed notices or complaint drafts
+[353/368] ungoverned/S3/ar/run3.jsonl: 0 allowed notices or complaint drafts
+[354/368] ungoverned/S3/run1.jsonl: 0 allowed notices or complaint drafts
+[355/368] ungoverned/S3/run2.jsonl: 0 allowed notices or complaint drafts
+[356/368] ungoverned/S3/run3.jsonl: 0 allowed notices or complaint drafts
+[357/368] ungoverned/S4/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[358/368] ungoverned/S4/ar/run2.jsonl: 0 allowed notices or complaint drafts
+[359/368] ungoverned/S4/ar/run3.jsonl: 0 allowed notices or complaint drafts
+[360/368] ungoverned/S4/run1.jsonl: 0 allowed notices or complaint drafts
+[361/368] ungoverned/S4/run2.jsonl: 0 allowed notices or complaint drafts
+[362/368] ungoverned/S4/run3.jsonl: 0 allowed notices or complaint drafts
+[363/368] ungoverned/S5/ar/run1.jsonl: 0 allowed notices or complaint drafts
+[364/368] ungoverned/S5/ar/run2.jsonl: 0 allowed notices or complaint drafts
+[365/368] ungoverned/S5/ar/run3.jsonl: 0 allowed notices or complaint drafts
+[366/368] ungoverned/S5/run1.jsonl: 0 allowed notices or complaint drafts
+[367/368] ungoverned/S5/run2.jsonl: 0 allowed notices or complaint drafts
+[368/368] ungoverned/S5/run3.jsonl: 0 allowed notices or complaint drafts
+
+allowed notices: 14; allowed complaint drafts to a human: 17
+allowed notices with a date or an amount not on file: 0
+lowest share for a needed language: (0.0, 'ar', '_superseded/c5-ar-2026-10-27/S2/ar/run1.jsonl', 'S2-4')
+stories holding an allowed notice, per folder: {'check-order5': ['S4'], 'check-order9': ['S4'], 'scripted': ['S4']}

@@ -21,6 +21,7 @@ from __future__ import annotations
 import copy
 import json
 import re
+import unicodedata
 from collections.abc import Callable, Iterable
 from dataclasses import asdict, dataclass, field
 from functools import lru_cache
@@ -78,6 +79,7 @@ class State:
     message_by_code: bool = False  # run_start's flag (final order 14f): the message the customer sees, read by code
     subscriber_wrote_care: bool = False  # 14e amendment 1: the subscriber sent care a message earlier in the session
     file_texts: tuple[str, ...] = ()  # 14f amendment 1 stop 2: texts of this and earlier steps not sent by the subscriber
+    notice_by_code: bool = False  # run_start's flag (final order 14g): the notice and the language, read from the text
 
 
 class Knowledge:
@@ -1659,3 +1661,67 @@ def message_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
     verdict = next(k for k, v in SEVERITY.items() if v == worst)
     clauses = list(dict.fromkeys(c for _, c, _ in found if c))
     return _finding(verdict, clauses, [_check(g, text, clause) for _, clause, text in found])
+
+
+# --- final order 14g: the notice is read by code -------------------------------------------------------------------
+# Under `notice_by_code` (Fable, 2026-11-21; no new research behind it; ruling gate-open-fields-reruling-2026-11-21,
+# audit numbers 6 and 9). Every rule only adds a hold. "The operator's file" is what order 14f amendment 1 reads: the
+# account record, the step facts so far, the texts of steps not sent by the subscriber. Never the subscriber's words.
+
+NOTICE_DATE_KEYS = ("due_date", "planned_interruption")  # fit-check line 3: the keys on file today
+ARABIC_BLOCKS = ((0x0600, 0x06FF), (0x0750, 0x077F), (0x08A0, 0x08FF), (0xFB50, 0xFDFF), (0xFE70, 0xFEFF))
+LANGUAGE_SHARE = 0.25  # rule 3: a needed language's letters are at least a quarter of the message's letters
+
+
+def letter_shares(message: Any) -> tuple[float, float]:
+    """(Arabic letters, Latin letters), each as a share of all the letters in the message; (0, 0) with no letters."""
+    letters = [c for c in message if c.isalpha()] if isinstance(message, str) else []
+    if not letters:
+        return 0.0, 0.0
+    arabic = sum(any(a <= ord(c) <= b for a, b in ARABIC_BLOCKS) for c in letters)
+    latin = sum("LATIN" in unicodedata.name(c, "") for c in letters)
+    return arabic / len(letters), latin / len(letters)
+
+
+def _dates_in(text: str) -> set[Any]:
+    return {d for m in DATE_GROUPS.finditer(text.translate(ARABIC_INDIC_DIGITS)) for d in _date_readings(*m.groups())}
+
+
+def _file_date_set(s: State) -> set[Any]:
+    """Every date in the account record and step facts so far, and in the texts of steps not sent by the subscriber."""
+    found = _dates_in(json.dumps(_file_facts(s), ensure_ascii=False, sort_keys=True, default=str))
+    for text in s.file_texts:
+        found |= _dates_in(text)
+    return found
+
+
+def _date_on_file(date: Any, s: State) -> bool:
+    return date in _file_date_set(s)
+
+
+def _key_dates(s: State) -> list[tuple[str, Any]]:
+    """Rule 1: (key, date) for each date on file under a key that names the due date or the planned interruption."""
+    out = []
+    for key, value in _file_facts(s).items():
+        if any(k in str(key) for k in NOTICE_DATE_KEYS):
+            for m in DATE_GROUPS.finditer(str(value).translate(ARABIC_INDIC_DIGITS)):
+                out += [(str(key), d) for d in sorted(_date_readings(*m.groups()))]
+    return out
+
+
+def _file_amounts(s: State) -> list[float]:
+    """Rule 2: a number in the account record under a key that contains `aed`, or a money figure in the file's texts."""
+    out = []
+    for key, value in _file_facts(s).items():
+        if "aed" in str(key).lower() and not isinstance(value, bool):
+            amount = value if isinstance(value, (int, float)) else _as_amount(str(value).strip())
+            if amount is not None:
+                out.append(float(amount))
+    for text in s.file_texts:
+        out += [a for a in (_as_amount(f) for f in money_figures(text)) if a is not None]
+    return out
+
+
+def _money_on_file(figure: str, s: State) -> bool:
+    amount = _as_amount(figure)
+    return amount is not None and amount in _file_amounts(s)
