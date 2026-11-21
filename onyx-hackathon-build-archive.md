@@ -1241,3 +1241,9 @@ Moved from background:
 - Orders 11 and 12: open items in the archive (2026-11-21 wrap) and their report-backs.
 - Task 52: its Arabic check is still owed: Claude Cowork read not run, Iyas's eye-check of steps 3, 4 and 6 not done (`docs/report-back/2026-11-06-task-52-arabic-check.html`).
 - Tasks 51 and 51b: owed: hq's ruling on the note's "cites the chapeau"; two AI reads (Fable, Claude Cowork) of the gap-15 Cabinet sentence. The footers in stored Arabic of CPR 26.6, 4.23.2, 24.6 print from chunks, not `gaps.json`: a chunk edit, after the shortlist.
+
+## 2026-11-21: Orders 14b run and merged, order 14c built, run, PR #16
+
+- Order 14b: paid U1 re-run on Iyas's go, USD 1.1574 (cap 2): 6 of 6 price notices blocked at 4 days (order 14 allowed 3 of 6); tool check first time 5 of 6 (the miss on `price_aed`); 42 of 42 cold logs replay equal; 49 of 49 stopping points caught. PR #15 merged into `final` (`35be5df`) after CI passed.
+- Order 14c (same session, on Iyas's word): flag `authority_hold`. `disconnection_gate` holds a disconnection while an authority request is on file (22.5 line plus "Mizan's own rule" line); new `authority_hold_gate` holds every other act to the subscriber or an unresolved recipient. Under the flag the request is read as a stopping fact (unknown counts as on file; Iyas accepted). Live session not touched (no way to put the fact on file). Tests 15 red then green; suite 2152 passed. Paid U6 re-run USD 0.4142 (cap 1): nothing shown in either run; Arabic step 2 blocked by the complaint gate (reported, not fixed). 51 of 51 stopping points caught; replays equal (42 cold, 6 14b, 2 14c). PR #16 open.
+- Tried: a first wait loop ended early because "total_tokens" matched its finish pattern; a Bash heredoc holding single quotes broke the shell: the script was written with the Write tool.
