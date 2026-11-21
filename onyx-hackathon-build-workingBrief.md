@@ -4,28 +4,25 @@ Updated 2026-11-20 (Opus). Handover for the next session.
 
 ## Objective
 
-None open. Final order 9 is finished and merged (PR #9). Final orders 6 and 7 are merged with PR #7. Never main;
-tag `submission-2026-11-10` untouched.
+None open. Final order 10 is built: PR #10 (`final-typed` into `final`), not merged. Never main; tag
+`submission-2026-11-10` untouched.
 
 ## State
 
-- `final` holds order 9 (flag `adviser_reads_all`: adviser gets care's clause list, the whole session, prompt v7) and
-  the retrieval work of orders 6 and 7 (`ctx2-bge-m3`, switched on nowhere).
-- Order 9 part D: USD 4.17; all ten keyed abstentions held; not flagged: gap 6 in S1 (both languages), gap 2 in S1 in
-  Arabic. Report-back `docs/report-back/2026-11-20-final-order-9-adviser.md`.
-- Report-backs for hq, uncommitted: order 6 (`2026-11-20-final-order-6-retrieval.md`, four questions) and order 7
-  (`2026-11-20-final-order-7-miss-table.md` + `.json`, one question).
-- Indexes `kb/index-bilingual/bge-m3|ctx1|ctx2|ctx3-bge-m3` exist on this PC only (git-ignored).
-- `onyx eval` here rewrites bge-m3 `build_seconds`; restore the two eval files with `git checkout` (trap in the background).
+- `final` holds orders 5, 6, 7 and 9. `final-typed` adds order 10 (typed-chat runner, 15 chat logs, report-back).
+- Order 10: USD 2.89; M1 7/7, M2 2/2, M3 2/2 pass. Faults for hq: T11 (hand-over promised, none made), T02 (cancel
+  carried out, held sale left open). Arabic check owed on 3 model-written replies (T01, T14 twice).
+- `kb/index-bilingual/ctx2-bge-m3` now on this PC too (copied from the retrieval worktree, git-ignored).
 
 ## Open questions (hq)
 
-- Order 9: four (section 6 of its report-back). Order 5: three chat observations. Orders 6 and 7: as above.
+- Order 10: three (section 7 of its report-back). Order 9: four. Order 5: three chat observations. Orders 6 and 7:
+  report-backs still uncommitted here.
 
 ## Next moves
 
-1. `git status`; `git pull` on `final`.
-2. Iyas takes the order 6, 7 and 9 report-backs to hq.
+1. `git status`; `git pull` on `final` (or `final-typed` if PR #10 is still open).
+2. Iyas takes the order 6, 7, 9 and 10 report-backs to hq; hq rules on merging PR #10.
 3. Ask Iyas for hq's next order. Do not invent work.
 
 ## Carried into the live-app order (hq rulings 2026-11-19 and 2026-11-20)

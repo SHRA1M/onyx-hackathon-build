@@ -45,6 +45,8 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 - 2026-10-27: C5 is the scored run, governed (en / ar) action recall 0.96 / 1.00, 110 of 112 key steps; C3 is the ungoverned baseline. Detail: archive, 2026-11-05.
 
 ## Traps
+
+- `ctx2-bge-m3` index: git-ignored; on this PC copied 2026-11-20 from `../onyx-hackathon-retrieval/kb/index-bilingual/`. Queries need `uv run --with sentence-transformers==6.2.0`.
 - `scripts/gate_stops.py` takes about 10 minutes; never wrap it in `timeout` or `| tail` (2026-11-20 a 300 s timeout cut it at 29 of 47). It edits only a temp copy of `gate.py`. The full suite takes about 10 minutes; run both to a log file.
 - `scripts/check_run.py` prints Arabic and arrows: run it with `PYTHONIOENCODING=utf-8`, or the console print crashes mid-batch (2026-11-20; recorded runs are kept on rerun, so nothing is paid twice). Under `tool_fields` a `disclose_account` with `recipient_type: human` fails the tool check, and a handed clause id in `deadline.rule` is read as its one rules.json rule (interim-9 ruling).
 - `gate_stops.py` finds a stopping point only as a plain `return _finding(...)` statement: a return inside a conditional expression hides it (2026-11-20). `runs/check-order5/check.log` is gitignored: `git add -f`. In a Bash heredoc, never start with a bare `cat >` line: it waits on input.
@@ -84,7 +86,8 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Open
 
-- Final order 9 (the adviser reads the whole conversation): done. PR #9 merged into `final` 2026-11-20 20:56 UTC. Behind run flag `adviser_reads_all` (off by default, only with `tool_fields`): adviser handed its own 6 clauses then care's (95; `mandates.json` adviser `reads_lists_of: ["care"]`), shown everything before its step (`coordinator.history_lines` from the log; live chat up to 200 masked messages), recorded on its `release_event` as `seen`; prompt v7 adviser only, care stays v6.1. Part D (`scripts/check_run_order9.py`, shipped retriever) spent USD 4.17: all ten keyed abstention steps held with the keyed gap, 0 flags in no key, 0 key-stopped steps allowed; gap 2 in S1 flagged from earlier steps in English; not flagged: gap 6 in S1 (both languages), gap 2 in S1 in Arabic. No v7 revision (Iyas's call). Runs in `runs/check-order9/` (skipped by `gate_lists.py`). Report-back `docs/report-back/2026-11-20-final-order-9-adviser.md` (committed), four questions for hq (gap 6, the en/ar spread, USD 28.55 re-record estimate, PR #7).
+- Final order 10 (typed chats): built 2026-11-20, PR #10 `final-typed` into `final`, not merged. `scripts/typed_chats_order10.py` runs Fable's frozen 15 chats (`onyx/data/scenarios/typed/`, sha256 a6eb8fab, commit 2fe0f8f) on ctx2-bge-m3, v6.1, `adviser_reads_all`; S1 en, S2 ar (Iyas). Spent USD 2.89, each chat once, logs `runs/check-order10/` (skipped by `gate_lists.py`). M1 7/7, M2 2/2, M3 2/2 pass. Faults for hq: T11 promises a hand-over none is made; T02 cancel carried out while the held sale stays open. Report-back `docs/report-back/2026-11-20-final-order-10-typed-chats.md`; Arabic check owed on 3 model-written replies.
+- Final order 9 (adviser reads all): PR #9 merged 2026-11-20; flag `adviser_reads_all`, prompt v7 adviser only; USD 4.17; four questions in `docs/report-back/2026-11-20-final-order-9-adviser.md`. Detail in the archive.
 - Final order 5 (the engine): PR #8 merged into `final` 2026-11-20 18:49 UTC. Report-back `docs/report-back/2026-11-20-final-order-5-engine.md`; open for hq: three chat observations (sale message reads as an offer; OTP hold line says staff will look; both chats got reference SAH-C-2026-0036).
 - Final orders 6 and 7 (retrieval): PR #7, branch `final-retrieval`, merged into `final` 2026-11-20 21:08 UTC after `final` was merged into it. Order 6 picked `ctx2-bge-m3` (0.398 en and ar at 8), switched on nowhere. Order 7: `scripts/retrieval_misses.py` + `tests/test_retrieval_misses.py`; ctx2 at 16: found 61/59, handed 100/103; 52 entries not handed at 8. Report-backs (uncommitted, for hq): `docs/report-back/2026-11-20-final-order-6-retrieval.md` (four questions) and `docs/report-back/2026-11-20-final-order-7-miss-table.md` + `.json` (one question: should `eval` keep the committed bge-m3 build time).
 - Final order 8 (`final-family`, worktree `D:\Projects\engineering\onyx-hackathon-retrieval`): family completion built, not kept.
@@ -94,4 +97,4 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Next action
 
-Take the order 6, 7 and 9 report-backs to hq. Then wait for the next order.
+Take the order 6, 7, 9 and 10 report-backs to hq; hq decides on merging PR #10. Then wait for the next order.
