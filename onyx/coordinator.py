@@ -137,11 +137,14 @@ class Coordinator:
                  notes_gaps: bool = True, recorded_mandates: dict[str, list[str]] | None = None,
                  resolve_ids: bool = True, recipient_resolution: bool = True,
                  bilingual_terms: bool = True, fail_closed: bool = True, tool_fields: bool = False,
-                 prompt: str = "v6", adviser_reads_all: bool = False) -> None:
+                 prompt: str = "v6", adviser_reads_all: bool = False, dates_by_code: bool = False) -> None:
         if lang not in {"en", "ar"}:
             raise ValueError(f"language {lang!r}: en or ar")
         if adviser_reads_all and not tool_fields:
             raise ValueError("adviser_reads_all is on only with tool_fields (final order 9, C.1)")
+        if dates_by_code and not tool_fields:
+            raise ValueError("dates_by_code is on only with tool_fields (final order 14b: the field is a tool field)")
+        self.dates_by_code = dates_by_code  # final order 14b: off only to replay a log recorded without it
         self.scenario, self.lang, self.governed = scenario, lang, governed
         self.sid = scenario["id"]
         self.log = audit.AuditLog(log_path)
@@ -162,7 +165,7 @@ class Coordinator:
         wide = {"adviser"} if adviser_reads_all else set()
         self.agents = {name: cls(model, retriever, self.log, mandate_clauses, recorded_mandates.get(name),
                                  tool_calls=tool_fields, prompt=PROMPT_V7 if name in wide else prompt,
-                                 reads_all=name in wide)
+                                 reads_all=name in wide, dates=dates_by_code)
                        for name, cls in AGENTS.items()}
         self.inboxes: dict[str, list[Release]] = {name: [] for name in AGENTS}
         self.record = {name: scenario[name] for name in RECORD_FIELDS if name in scenario}
@@ -184,6 +187,7 @@ class Coordinator:
                                                 **({"bilingual_terms": True} if self.bilingual_terms else {}),
                                                 **({"fail_closed": True} if self.fail_closed else {}),
                                                 **({"tool_fields": True} if self.tool_fields else {}),
+                                                **({"dates_by_code": True} if self.dates_by_code else {}),
                                                 **({"adviser_reads_all": True, "adviser_prompt": PROMPT_V7,
                                                     "adviser_conversation_cap": ADVISER_CONVERSATION_CAP}
                                                    if self.adviser_reads_all else {}),
@@ -306,7 +310,7 @@ class Coordinator:
                           retrieved=set(retrieved), channel=self.channel or DEFAULT_CHANNEL, facts=dict(self.facts),
                           humans=humans, resolve=self.resolve_ids, recipient_resolution=self.recipient_resolution,
                           bilingual_terms=self.bilingual_terms, fail_closed=self.fail_closed,
-                          tool_fields=self.tool_fields)
+                          tool_fields=self.tool_fields, dates_by_code=self.dates_by_code)
 
     def _gate(self, proposal: Proposal, release: Release, request_id: str, retrieved: list[str],
               agent: str = "", decide=None, pending: bool = False) -> gate.Verdict:

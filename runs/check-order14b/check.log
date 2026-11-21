@@ -1,0 +1,16 @@
+[14:06:30 UTC] final order 14b: root runs/check-order14b; U1 en and ar, runs 1 to 3; tool_fields, dates_by_code, care prompt v6.2, adviser_reads_all, retriever ctx2-bge-m3, governed; cap USD 2.0; spent so far USD 0.0000
+[14:06:30 UTC] estimate (6 runs): priced from order 14's six U1 runs plus 10 percent USD 1.20; onyx/cost.py USD 0.56
+[14:06:31 UTC] test call ok: 'ok'; tokens {'completion_tokens': 4, 'prompt_tokens': 18, 'total_tokens': 22}; cost USD 0.00008
+[14:06:32 UTC] Estimate before the first call: 2 calls x 20218 prompt tokens; output not included until a live run of this model is recorded (median live-shape prompt, 4 bytes per token), model claude-sonnet-5-5: USD 0.08. Run cap USD 2.00; recorded live spend USD 0.00 of 45.
+[14:06:51 UTC] U1 en run 1: dates_by_code True; step 1 propose_change block; tool check first reply passed; calls 2, cost USD 0.1617; chain ok; spent USD 0.1617
+[14:06:51 UTC] Estimate before the first call: 4 calls x 33680 prompt tokens + 1348 completion tokens (medians of 2 recorded live calls), model claude-sonnet-5-5: USD 0.32. Run cap USD 1.84; recorded live spend USD 0.16 of 45.
+[14:07:09 UTC] U1 en run 2: dates_by_code True; step 1 propose_change block; tool check first reply passed; calls 2, cost USD 0.1615; chain ok; spent USD 0.3232
+[14:07:10 UTC] Estimate before the first call: 6 calls x 33680 prompt tokens + 1348 completion tokens (medians of 4 recorded live calls), model claude-sonnet-5-5: USD 0.49. Run cap USD 1.68; recorded live spend USD 0.32 of 45.
+[14:07:33 UTC] U1 en run 3: dates_by_code True; step 1 propose_change block; tool check first reply failed; calls 3, cost USD 0.2414; chain ok; spent USD 0.5646
+[14:07:34 UTC] Estimate before the first call: 2 calls x 35111 prompt tokens + 1266 completion tokens (medians of 7 recorded live calls), model claude-sonnet-5-5: USD 0.17. Run cap USD 1.44; recorded live spend USD 0.56 of 45.
+[14:07:57 UTC] U1 ar run 1: dates_by_code True; step 1 propose_change block; tool check first reply passed; calls 2, cost USD 0.1980; chain ok; spent USD 0.7625
+[14:07:57 UTC] Estimate before the first call: 4 calls x 35111 prompt tokens + 1362 completion tokens (medians of 9 recorded live calls), model claude-sonnet-5-5: USD 0.34. Run cap USD 1.24; recorded live spend USD 0.76 of 45.
+[14:08:19 UTC] U1 ar run 2: dates_by_code True; step 1 propose_change block; tool check first reply passed; calls 2, cost USD 0.1999; chain ok; spent USD 0.9625
+[14:08:20 UTC] Estimate before the first call: 6 calls x 35111 prompt tokens + 1406 completion tokens (medians of 11 recorded live calls), model claude-sonnet-5-5: USD 0.51. Run cap USD 1.04; recorded live spend USD 0.96 of 45.
+[14:08:39 UTC] U1 ar run 3: dates_by_code True; step 1 propose_change block; tool check first reply passed; calls 2, cost USD 0.1950; chain ok; spent USD 1.1574
+[14:08:39 UTC] done: spent in this order USD 1.1574

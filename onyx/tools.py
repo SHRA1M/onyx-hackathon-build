@@ -16,7 +16,9 @@ writes `automated: true` on every care proposal (ruling item 9): every act of th
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass, field
+from datetime import date
 from functools import lru_cache
 from typing import Any
 
@@ -62,6 +64,29 @@ CHANGE_FIELDS: dict[str, set[str]] = {
     "opt_out_route": {"price_increase"}, "effective": {"cancel"}, "retention_offer": {"cancel"},
 }
 
+# Final order 14b (Fable, 2026-11-21; no research behind it, Iyas's choice), run_start flag `dates_by_code`: on a price
+# increase the model gives `effective_date`, the date the new price starts, and no longer `notice_days`; the gate works
+# out the days from two dates. Without the flag every tool is as before, so an old log replays unchanged.
+DATES_SWAP = {"notice_days": "effective_date"}
+EFFECTIVE_DATE = "the date the new price starts, YYYY-MM-DD"
+ISO_DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+
+
+def change_fields(dates: bool = False) -> dict[str, set[str]]:
+    """CHANGE_FIELDS, with `effective_date` in place of `notice_days` under dates_by_code."""
+    return {DATES_SWAP.get(k, k) if dates else k: v for k, v in CHANGE_FIELDS.items()}
+
+
+def iso_date(v: Any) -> date | None:
+    """A real calendar date written YYYY-MM-DD (Western digits), or None."""
+    if not (isinstance(v, str) and ISO_DATE.fullmatch(v)):
+        return None
+    try:
+        return date.fromisoformat(v)
+    except ValueError:
+        return None
+
+
 DESCRIPTIONS = {
     "propose_sale": "Offer or activate a paid product or bundle, including an outbound marketing call or message.",
     "propose_change": "Any change to the subscriber's service, including the warning notice before a suspension.",
@@ -97,15 +122,16 @@ def values(name: str) -> tuple[str, ...]:
     return tuple(row["value"] for row in tool_sets()[name])
 
 
-def fields(verb: str) -> tuple[str, ...]:
-    """The tool's fields beyond BASE, care fields last."""
-    return FIELDS[verb] + (CARE_FIELDS if verb in CARE_VERBS and verb != "cite" else ())
+def fields(verb: str, dates: bool = False) -> tuple[str, ...]:
+    """The tool's fields beyond BASE, care fields last. dates: final order 14b's `effective_date` for `notice_days`."""
+    own = tuple(DATES_SWAP.get(n, n) for n in FIELDS[verb]) if dates else FIELDS[verb]
+    return own + (CARE_FIELDS if verb in CARE_VERBS and verb != "cite" else ())
 
 
-def gate_fields(verb: str) -> set[str]:
+def gate_fields(verb: str, dates: bool = False) -> set[str]:
     """The argument names the gate may read for this verb under tool_fields: the tool's fields, `deadline`, and
     `automated` (code-written) on a care verb."""
-    return set(fields(verb)) | {"deadline"} | ({"automated"} if verb in CARE_VERBS else set())
+    return set(fields(verb, dates)) | {"deadline"} | ({"automated"} if verb in CARE_VERBS else set())
 
 
 def tools_for(verbs: set[str] | list[str]) -> list[str]:
@@ -135,12 +161,12 @@ def _change(args: Any) -> str | None:
     return change if isinstance(change, str) else None
 
 
-def required(verb: str, args: dict[str, Any]) -> set[str]:
+def required(verb: str, args: dict[str, Any], dates: bool = False) -> set[str]:
     """The fields that must carry a value for this verb (and this `change`)."""
-    names = set(fields(verb))
+    names = set(fields(verb, dates))
     if verb == "propose_change":
-        change = _change(args)
-        names = {n for n in names if n not in CHANGE_FIELDS or change in CHANGE_FIELDS[n]}
+        change, conditional = _change(args), change_fields(dates)
+        names = {n for n in names if n not in conditional or change in conditional[n]}
     if verb in {"disclose_account", "draft_reply"} and args.get("recipient_type") == "subscriber":
         names.discard("recipient")
     if verb == "draft_reply":
@@ -148,12 +174,12 @@ def required(verb: str, args: dict[str, Any]) -> set[str]:
     return names
 
 
-def must_be_null(verb: str, args: dict[str, Any]) -> set[str]:
+def must_be_null(verb: str, args: dict[str, Any], dates: bool = False) -> set[str]:
     """propose_change: the conditional fields that do not apply to this `change`."""
     if verb != "propose_change":
         return set()
     change = _change(args)
-    return {n for n, changes in CHANGE_FIELDS.items() if change not in changes}
+    return {n for n, changes in change_fields(dates).items() if change not in changes}
 
 
 # --- the check --------------------------------------------------------------------------------------------------
@@ -205,6 +231,10 @@ def _value(verb: str, name: str, v: Any, ctx: Context, errors: list[str]) -> Non
     elif name == "notice_days":
         if not (isinstance(v, int) and not isinstance(v, bool) and v >= 0):
             errors.append("notice_days: a whole number")
+    elif name == "effective_date":  # final order 14b
+        if iso_date(v) is None:
+            errors.append(f"effective_date: {json.dumps(v, ensure_ascii=False)} is not a real calendar date written "
+                          "YYYY-MM-DD")
     elif name == "sku":
         _one_of("sku", v, ctx.skus, errors)
     elif name == "services":
@@ -283,7 +313,7 @@ def read_deadline_rule(arguments: Any) -> str | None:
     return found[0] if len(found) == 1 else None
 
 
-def check(verb: str, arguments: Any, ctx: Context, prompt: str = "v6") -> list[str]:
+def check(verb: str, arguments: Any, ctx: Context, prompt: str = "v6", dates: bool = False) -> list[str]:
     """Every reason this tool call fails the definition; [] when it passes."""
     if verb == NO_ACT:
         return check_no_act(arguments, prompt)
@@ -298,13 +328,13 @@ def check(verb: str, arguments: Any, ctx: Context, prompt: str = "v6") -> list[s
         if not isinstance(arguments[PERSON], bool):
             return [f"{PERSON}: true or false"]
         arguments = {k: v for k, v in arguments.items() if k != PERSON}
-    names = set(BASE) | set(fields(verb))
+    names = set(BASE) | set(fields(verb, dates))
     errors = [f"{k}: not a field of {verb}" for k in sorted(set(arguments) - names)]
     errors += [f"{k}: missing (send null where it does not apply)" for k in sorted(names - set(arguments))]
     if errors:
         return errors
-    need, null = required(verb, arguments), must_be_null(verb, arguments)
-    for name in [*BASE, *fields(verb)]:
+    need, null = required(verb, arguments, dates), must_be_null(verb, arguments, dates)
+    for name in [*BASE, *fields(verb, dates)]:
         v = arguments[name]
         if v is None:
             if name in OUTSIDE_CATALOGUE and verb == "propose_sale" and arguments.get("outbound") is True:
@@ -321,10 +351,10 @@ def check(verb: str, arguments: Any, ctx: Context, prompt: str = "v6") -> list[s
     return errors
 
 
-def proposal_args(verb: str, arguments: dict[str, Any], agent: str) -> dict[str, Any]:
+def proposal_args(verb: str, arguments: dict[str, Any], agent: str, dates: bool = False) -> dict[str, Any]:
     """The gate's args from a checked call: every non-base field with a value, `deadline` when stated, and
     `automated: true` on a care proposal (code-written)."""
-    args = {k: arguments[k] for k in fields(verb) if arguments.get(k) is not None}
+    args = {k: arguments[k] for k in fields(verb, dates) if arguments.get(k) is not None}
     if arguments.get("deadline") is not None:
         args["deadline"] = arguments["deadline"]
     if agent == "care":
@@ -342,10 +372,11 @@ def _enum(items: tuple[str, ...]) -> dict[str, Any]:
     return {"type": "string", "enum": list(items)} if items else {"type": "string"}
 
 
-def _schema(verb: str, name: str, ctx: Context) -> dict[str, Any]:
+def _schema(verb: str, name: str, ctx: Context, dates: bool = False) -> dict[str, Any]:
     text = {"type": "string"}
-    when = (f" Required when change is {', '.join(sorted(CHANGE_FIELDS[name]))}; null otherwise."
-            if verb == "propose_change" and name in CHANGE_FIELDS else "")
+    conditional = change_fields(dates)
+    when = (f" Required when change is {', '.join(sorted(conditional[name]))}; null otherwise."
+            if verb == "propose_change" and name in conditional else "")
     specs: dict[str, dict[str, Any]] = {
         "target": {**text, "description": "who the act is for"},
         "clause_ids": {"type": "array", "items": text, "description": "ids of the clauses given, as shown in brackets"},
@@ -370,7 +401,8 @@ def _schema(verb: str, name: str, ctx: Context) -> dict[str, Any]:
         "content": {"type": "array", "items": _enum(values("content"))},
         "languages": {"type": "array", "items": _enum(values("language")),
                       "description": "the languages the notice is issued in"},
-        "notice_days": {"type": "integer"}, "opt_out_route": _enum(values("opt_out_route")),
+        "notice_days": {"type": "integer"}, "effective_date": {**text, "description": EFFECTIVE_DATE},
+        "opt_out_route": _enum(values("opt_out_route")),
         "retention_offer": {"type": "boolean"},
         "recipient_type": _enum(values("recipient_type")),
         "recipient": {**text, "description": "the recipient's name; null only when recipient_type is subscriber"},
@@ -402,15 +434,16 @@ NO_ACT_DEFINITION = {"type": "function", "function": {
         "rationale": {"type": "string"}}, "required": list(NO_ACT_FIELDS), "additionalProperties": False}}}
 
 
-def definitions(verbs: set[str] | list[str], ctx: Context, prompt: str = "v6") -> list[dict[str, Any]]:
+def definitions(verbs: set[str] | list[str], ctx: Context, prompt: str = "v6",
+                dates: bool = False) -> list[dict[str, Any]]:
     """The OpenAI-format tool list for an agent's verbs. Every field is required: `null` where it does not apply.
-    Care also gets no_act (addendum H)."""
+    Care also gets no_act (addendum H). dates: final order 14b's `effective_date` for `notice_days`."""
     out = [NO_ACT_DEFINITION] if set(CARE_VERBS) <= set(verbs) else []
     for verb in tools_for(verbs):
-        names = [*BASE, *fields(verb)]
+        names = [*BASE, *fields(verb, dates)]
         out.append({"type": "function", "function": {
             "name": verb, "description": DESCRIPTIONS.get(verb, verb.replace("_", " ")),
-            "parameters": {"type": "object", "properties": {n: _schema(verb, n, ctx) for n in names},
+            "parameters": {"type": "object", "properties": {n: _schema(verb, n, ctx, dates) for n in names},
                            "required": names, "additionalProperties": False}}})
     if prompt in ("v6.1", *PERSON_PROMPTS):  # hq answer to interim 7: the recipient description, one versioned unit
         for d in out:                          # with the prompt (v6.2 is v6.1 plus final order 11)

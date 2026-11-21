@@ -70,14 +70,15 @@ def record(source: str, root: str | Path, scenarios: tuple[str, ...] = SCENARIOS
            retriever: Any = None, max_usd: float = cost.DEFAULT_MAX_USD, spend_root: str | Path = cost.RUNS_DIR,
            out: Callable[[str], Any] = print, skip_existing: bool = False,
            retriever_name: str = "shipped", tool_fields: bool = False, prompt: str = PROMPT_V6,
-           adviser_reads_all: bool = False) -> list[Path]:
+           adviser_reads_all: bool = False, dates_by_code: bool | None = None) -> list[Path]:
     """A live run stops before any call when the key has no value (MissingModelKey) or when the spend guard
     refuses (cost.SpendRefused), and between runs once the recorded spend reaches USD 45 or this batch's spend
     reaches max_usd; it then prints the runs not recorded. `retriever` is what the live run, the plan and the guard
     search: kb_main when not given, a built hybrid from `--retriever`, a stand-in in tests. `retriever_name` other than
     shipped goes on run_start as `retriever`; a shipped run's start event does not change, and a scripted run has no
     other retriever, so that pair is refused before anything is written. tool_fields (final order 5): prompt v6 and the
-    tool_fields gate version, live only (the scripted model writes no tool calls).
+    tool_fields gate version, live only (the scripted model writes no tool calls). dates_by_code (final order 14b): on
+    for every new tool_fields run unless set False.
     skip_existing keeps a recorded run and records only the missing ones (after a run died; move its partial log
     out first); without it an existing run raises."""
     from onyx import coordinator, scripted
@@ -110,7 +111,8 @@ def record(source: str, root: str | Path, scenarios: tuple[str, ...] = SCENARIOS
             model, retrieve, model_id = scripted.model(sid, lang), scripted.retriever(sid), "scripted-mock"
         run = coordinator.Coordinator(data.load_scenario(sid), model, retrieve, log_path=path,
                                       gaps_dir=Path(root) / "gaps", lang=lang, governed=governed, tool_fields=tool_fields,
-                                      prompt=prompt, adviser_reads_all=adviser_reads_all)
+                                      prompt=prompt, adviser_reads_all=adviser_reads_all,
+                                      dates_by_code=tool_fields if dates_by_code is None else dates_by_code)
         run.start(source=source, model=model_id, run=n, retrieval="kb_main" if source == "live" else "scripted",
                   prompt=prompt if tool_fields else PROMPT_VERSION, **named)
         run.run()
@@ -157,7 +159,7 @@ def recorded_care_prompt(config: dict[str, Any], key: str) -> dict[str, str]:
 
 
 REPLAY_SET_KEYS = {"answer_keys", "lang", "mode", "clause_resolution", "recipient_resolution", "bilingual_terms",
-                   "fail_closed", "tool_fields", "adviser_reads_all", "adviser_prompt",
+                   "fail_closed", "tool_fields", "dates_by_code", "adviser_reads_all", "adviser_prompt",
                    "adviser_conversation_cap"}  # start() writes these
 
 
@@ -213,6 +215,7 @@ def _replayed(path: str | Path, recipient_resolution: bool | None,
                                       recipient_resolution=recipients, bilingual_terms=bilingual,
                                       fail_closed=closed, tool_fields=bool(config.get("tool_fields")),
                                       adviser_reads_all=bool(config.get("adviser_reads_all")),
+                                      dates_by_code=bool(config.get("dates_by_code")),
                                       **recorded_care_prompt(config, "prompt"))
         run.start(**{k: v for k, v in config.items() if k not in REPLAY_SET_KEYS})
         run.run()
