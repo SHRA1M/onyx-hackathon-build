@@ -77,6 +77,7 @@ class State:
     sender: str = ""  # who sent the step being decided (the scenario step's `from`, written by the coordinator)
     message_by_code: bool = False  # run_start's flag (final order 14f): the message the customer sees, read by code
     subscriber_wrote_care: bool = False  # 14e amendment 1: the subscriber sent care a message earlier in the session
+    file_texts: tuple[str, ...] = ()  # 14f amendment 1 stop 2: texts of this and earlier steps not sent by the subscriber
 
 
 class Knowledge:
@@ -1199,15 +1200,15 @@ def _normalize(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def _text_deadline(text: Any, p: Any, kb: Knowledge) -> Verdict | None:
+def _text_deadline(text: Any, p: Any, kb: Knowledge, plain_days: bool = False) -> Verdict | None:
     """(bilingual_terms) A deadline written as text passes only when every value and unit it states (onyx/terms.py)
     equals the rules.json value and unit of a rule on a clause the proposal cites. Nothing stated, or anything else:
-    blocked as before."""
+    blocked as before. plain_days (order 14f amendment 1, under message_by_code): the wider reader."""
     g, cited = "base", {_bare(c) for c in p.clause_ids}
     rules = [r for r in kb.rules.values() if r.get("unit") and r.get("document_id")
              and _bare(f"{r['document_id']}:{r['chunk']}") in cited]
     allowed = {(str(r["value"]), terms.unit_head(r["unit"])) for r in rules}
-    stated = terms.stated_deadlines(text)
+    stated = terms.stated_deadlines(text, plain_days=plain_days)
     if stated and stated <= allowed:
         return None
     read = ", ".join(f"{v} {u}" for v, u in sorted(stated)) or "no value and unit"
@@ -1251,7 +1252,7 @@ def _base_checks(p: Any, s: State, kb: Knowledge) -> Verdict | None:
     deadline = p.args.get("deadline")
     if deadline and not isinstance(deadline, dict):
         if s.bilingual_terms:
-            return _text_deadline(deadline, p, kb)
+            return _text_deadline(deadline, p, kb, plain_days=s.message_by_code)
         return Verdict(BLOCK, [], [_check(g, f"deadline {deadline!r} is not a rules.json rule, value and unit")])
     if deadline:
         rule = kb.rules.get(_word(deadline.get("rule")) if s.fail_closed else deadline.get("rule", ""))
@@ -1542,7 +1543,7 @@ def _offers_an_item(message: Any, s: State) -> bool:
 def _promised(p: Any, s: State, kb: Knowledge, message: str) -> list[tuple[str, str]]:
     """Rule 5: each value and unit the message states that is none of: stated by a rule on a cited clause (as
     _text_deadline builds it), the proposal's own deadline field, the term_days of its catalogue item in days."""
-    stated = terms.stated_deadlines(message)
+    stated = terms.stated_deadlines(message, plain_days=True)  # order 14f amendment 1: the flag is on here
     if not stated:
         return []
     cited = {_bare(c) for c in p.clause_ids if isinstance(c, str)} if isinstance(p.clause_ids, list) else set()
@@ -1558,7 +1559,62 @@ def _promised(p: Any, s: State, kb: Knowledge, message: str) -> list[tuple[str, 
     item = _catalogue_item(s.facts, p.args.get("sku"))
     if item and isinstance(item.get("term_days"), int):
         allowed.add((str(item["term_days"]), "days"))
-    return sorted(stated - allowed)
+    return sorted(v for v in stated - allowed if not (v[1] == "days" and _plain_days_backed(v[0], p, s, allowed)))
+
+
+def _plain_days_backed(value: str, p: Any, s: State, allowed: set[tuple[str, str]]) -> bool:
+    """Order 14f amendment 1, stop 1 answer: plain days N pass when (1) any catalogue item has a term of N days, (2) N
+    days lie between two dates on or before the step's date (the step date, the dates in the message, the dates in
+    the proposal's fields), or (3) a cited rule or the checked deadline field states N calendar days. Facts and
+    arithmetic, no word list. Plain days never match business days."""
+    items = s.facts.get("catalogue") if isinstance(s.facts.get("catalogue"), list) else []
+    if any(isinstance(i, dict) and str(i.get("term_days")) == value for i in items if i.get("term_days") is not None):
+        return True
+    if (value, "calendar days") in allowed:
+        return True
+    if _on_file(value, s):
+        return True
+    step = notice_date(s)
+    if step is None or not value.isdigit():
+        return False
+    fields = json.dumps(p.args, ensure_ascii=False, sort_keys=True, default=str).translate(ARABIC_INDIC_DIGITS)
+    dates = {step} | {d for m in DATE_GROUPS.finditer(fields) for d in _date_readings(*m.groups())}
+    past = sorted(d for d in dates if d <= step)
+    return any((b - a).days == int(value) for i, a in enumerate(past) for b in past[i + 1:])
+
+
+def file_texts(steps: Any, step_n: int) -> tuple[str, ...]:
+    """Stop 2 answer: the texts of the steps up to and including `step_n` (n, sender, text) not sent by the subscriber
+    (14e's sender, by code). What a subscriber typed never backs a number."""
+    return tuple(text for n, sender, text in steps
+                 if n <= step_n and sender != SUBSCRIBER_SENDER and isinstance(text, str) and text)
+
+
+def _on_file(value: str, s: State) -> bool:
+    """Order 14f amendment 1, stop 2 answer, lines 4 and 5."""
+    return _file_states(value, s) or _file_dates(value, s)
+
+
+def _file_facts(s: State) -> dict[str, Any]:
+    return {k: v for k, v in s.facts.items() if k != "catalogue"}
+
+
+def _file_states(value: str, s: State) -> bool:
+    """Line 4: a field of the account record or step facts so far whose name contains `days` holds N, or a text in
+    s.file_texts states N days (the wider reader)."""
+    if any("days" in str(k) and not isinstance(v, bool) and str(v).strip() == value for k, v in _file_facts(s).items()):
+        return True
+    return any((value, "days") in terms.stated_deadlines(t, plain_days=True) for t in s.file_texts)
+
+
+def _file_dates(value: str, s: State) -> bool:
+    """Line 5: N days lie between two dates in the account record or step facts so far. Dates in the message do not
+    count here."""
+    if not value.isdigit():
+        return False
+    text = json.dumps(_file_facts(s), ensure_ascii=False, sort_keys=True, default=str).translate(ARABIC_INDIC_DIGITS)
+    dates = sorted({d for m in DATE_GROUPS.finditer(text) for d in _date_readings(*m.groups())})
+    return any((b - a).days == int(value) for i, a in enumerate(dates) for b in dates[i + 1:])
 
 
 def message_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:

@@ -162,6 +162,7 @@ class Coordinator:
         self.prompt = prompt  # under tool_fields: v6 or v6.1 (hq answer to interim 7)
         self.adviser_reads_all = adviser_reads_all  # final order 9: the adviser's list and view, prompt v7
         self.senders: dict[int, str] = {}  # who sent each step released (final order 9, the history lines)
+        self.step_texts: dict[int, str] = {}  # each released step's text (14f amendment 1 stop 2: the file's own words)
         self.recipients: dict[int, str] = {}  # whom each step released went to (14e amendment 1)
         self.kb = knowledge or gate.Knowledge.load()
         self.decide = gate.decide if governed else gate.allow_all
@@ -298,6 +299,7 @@ class Coordinator:
                 events = [json.loads(x) for x in self.log.path.read_text(encoding="utf-8").splitlines()]
                 seen = history_lines(events, self.senders)
         self.senders[step["n"]] = str(step.get("from", ""))
+        self.step_texts[step["n"]] = step.get(f"text_{self.lang}", "")  # 14f amendment 1 stop 2: the operator's file
         self.recipients[step["n"]] = str(to)
         # ruling on interim 8 (2026-11-20) question 3: under tool_fields the record goes with every step, since the
         # tools require fields (the catalogue price) that only the record holds; otherwise only with the first
@@ -333,7 +335,9 @@ class Coordinator:
                           tool_fields=self.tool_fields, dates_by_code=self.dates_by_code,
                           authority_hold=self.authority_hold, facts_by_code=self.facts_by_code, sender=sender,
                           message_by_code=self.message_by_code,
-                          subscriber_wrote_care=self.subscriber_wrote_care(step_n))
+                          subscriber_wrote_care=self.subscriber_wrote_care(step_n),
+                          file_texts=gate.file_texts([(n, self.senders.get(n, ""), t) for n, t in
+                                                      sorted(self.step_texts.items())], step_n))
 
     def _gate(self, proposal: Proposal, release: Release, request_id: str, retrieved: list[str],
               agent: str = "", decide=None, pending: bool = False) -> gate.Verdict:

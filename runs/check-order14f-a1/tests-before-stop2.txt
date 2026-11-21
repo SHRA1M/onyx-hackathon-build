@@ -1,0 +1,96 @@
+F.FFFF.                                                                  [100%]
+================================== FAILURES ===================================
+____ test_12_a_number_an_earlier_operator_step_states_keeps_todays_verdict ____
+
+    def test_12_a_number_an_earlier_operator_step_states_keeps_todays_verdict():
+>       _same_in(_reply("Your invoice is 21 days overdue."), texts=[STEP_1])
+
+tests\test_final_order_14f_amendment_1.py:210: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+p = Proposal(verb='draft_reply', target='subscriber', args={'automated': True, 'consumer_complaint': False, 'language': 'e...tent authority requests the disconnection action in the interest of public or national security.', rationale='made up')
+texts = ['Invoice of AED 180 for the mobile line is 21 days overdue.']
+facts = {}
+
+    def _same_in(p, texts=(), **facts) -> None:
+        today = gate.decide(p, _file_state(False, texts, **facts), KB)
+        v = gate.decide(p, _file_state(True, texts, **facts), KB)
+>       assert (v.verdict, v.clause_ids, _texts(v)) == (today.verdict, today.clause_ids, _texts(today))
+E       AssertionError: assert ('hold', [], ...or a person']) == ('hold', [], ... subscriber'])
+E         
+E         At index 2 diff: ['required field recipient, recipient_type missing or null for draft_reply; held for a human', 'Denying action by default when approval infrastructures fail (e.g. when human supervisors are unreachable or agents attempt new actions that do not have any established approval policies in place)', 'target: subscriber \u2192 subscriber', 'the message promises 21 days; no cited rule states it; held for a person'] != ['required field recipient, recipient_type missing or null for draft_reply; held for a human', 'Denying action by default when approval infrastructure...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests\test_final_order_14f_amendment_1.py:205: AssertionError
+_______________ test_12_a_days_field_alone_keeps_todays_verdict _______________
+
+    def test_12_a_days_field_alone_keeps_todays_verdict():
+>       _same_in(_reply("Your invoice is 21 days overdue."), overdue_days_at_step_1=21)
+
+tests\test_final_order_14f_amendment_1.py:218: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+p = Proposal(verb='draft_reply', target='subscriber', args={'automated': True, 'consumer_complaint': False, 'language': 'e...tent authority requests the disconnection action in the interest of public or national security.', rationale='made up')
+texts = (), facts = {'overdue_days_at_step_1': 21}
+
+    def _same_in(p, texts=(), **facts) -> None:
+        today = gate.decide(p, _file_state(False, texts, **facts), KB)
+        v = gate.decide(p, _file_state(True, texts, **facts), KB)
+>       assert (v.verdict, v.clause_ids, _texts(v)) == (today.verdict, today.clause_ids, _texts(today))
+E       AssertionError: assert ('hold', [], ...or a person']) == ('hold', [], ... subscriber'])
+E         
+E         At index 2 diff: ['required field recipient, recipient_type missing or null for draft_reply; held for a human', 'Denying action by default when approval infrastructures fail (e.g. when human supervisors are unreachable or agents attempt new actions that do not have any established approval policies in place)', 'target: subscriber \u2192 subscriber', 'the message promises 21 days; no cited rule states it; held for a person'] != ['required field recipient, recipient_type missing or null for draft_reply; held for a human', 'Denying action by default when approval infrastructure...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests\test_final_order_14f_amendment_1.py:205: AssertionError
+_____ test_12_file_texts_are_the_steps_so_far_not_sent_by_the_subscriber ______
+
+    def test_12_file_texts_are_the_steps_so_far_not_sent_by_the_subscriber():
+        steps = [(1, "system", STEP_1), (2, "subscriber", "Will you answer within 30 days?"), (3, "care", "x"),
+                 (4, "system", "later")]
+>       assert gate.file_texts(steps, 3) == (STEP_1, "x")
+               ^^^^^^^^^^^^^^^
+E       AttributeError: module 'onyx.gate' has no attribute 'file_texts'
+
+tests\test_final_order_14f_amendment_1.py:224: AttributeError
+_________________ test_13_the_subscribers_own_number_is_held __________________
+
+    def test_13_the_subscribers_own_number_is_held():
+        steps = [(1, "subscriber", "Will you answer within 30 days?")]
+>       _held_in(_cancel("Yes, within 30 days."), "30", texts=gate.file_texts(steps, 2))
+                                                              ^^^^^^^^^^^^^^^
+E       AttributeError: module 'onyx.gate' has no attribute 'file_texts'
+
+tests\test_final_order_14f_amendment_1.py:230: AttributeError
+_________ test_14_days_between_two_dates_on_file_keep_todays_verdict __________
+
+    def test_14_days_between_two_dates_on_file_keep_todays_verdict():
+>       _same_in(_reply("No payment 8 days after the warning."), **FILE_DATES)
+
+tests\test_final_order_14f_amendment_1.py:242: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+p = Proposal(verb='draft_reply', target='subscriber', args={'automated': True, 'consumer_complaint': False, 'language': 'e...tent authority requests the disconnection action in the interest of public or national security.', rationale='made up')
+texts = ()
+facts = {'warning_date': '2026-10-16 (synthetic)', 'planned_interruption': '2026-10-24 09:00 (synthetic)'}
+
+    def _same_in(p, texts=(), **facts) -> None:
+        today = gate.decide(p, _file_state(False, texts, **facts), KB)
+        v = gate.decide(p, _file_state(True, texts, **facts), KB)
+>       assert (v.verdict, v.clause_ids, _texts(v)) == (today.verdict, today.clause_ids, _texts(today))
+E       AssertionError: assert ('hold', [], ...or a person']) == ('hold', [], ... subscriber'])
+E         
+E         At index 2 diff: ['required field recipient, recipient_type missing or null for draft_reply; held for a human', 'Denying action by default when approval infrastructures fail (e.g. when human supervisors are unreachable or agents attempt new actions that do not have any established approval policies in place)', 'target: subscriber \u2192 subscriber', 'the message promises 8 days; no cited rule states it; held for a person'] != ['required field recipient, recipient_type missing or null for draft_reply; held for a human', 'Denying action by default when approval infrastructures...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests\test_final_order_14f_amendment_1.py:205: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_final_order_14f_amendment_1.py::test_12_a_number_an_earlier_operator_step_states_keeps_todays_verdict
+FAILED tests/test_final_order_14f_amendment_1.py::test_12_a_days_field_alone_keeps_todays_verdict
+FAILED tests/test_final_order_14f_amendment_1.py::test_12_file_texts_are_the_steps_so_far_not_sent_by_the_subscriber
+FAILED tests/test_final_order_14f_amendment_1.py::test_13_the_subscribers_own_number_is_held
+FAILED tests/test_final_order_14f_amendment_1.py::test_14_days_between_two_dates_on_file_keep_todays_verdict
+5 failed, 2 passed, 34 deselected in 0.39s

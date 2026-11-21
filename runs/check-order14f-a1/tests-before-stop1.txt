@@ -1,0 +1,128 @@
+F.F...F.FF..                                                             [100%]
+================================== FAILURES ===================================
+_________ test_8_a_catalogue_term_without_a_sku_keeps_todays_verdict __________
+
+    def test_8_a_catalogue_term_without_a_sku_keeps_todays_verdict():
+>       _same(_reply("About the UK roaming bundle (7 days): it is not active yet."))
+
+tests\test_final_order_14f_amendment_1.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+p = Proposal(verb='draft_reply', target='subscriber', args={'automated': True, 'consumer_complaint': False, 'language': 'e...tent authority requests the disconnection action in the interest of public or national security.', rationale='made up')
+kb = <onyx.gate.Knowledge object at 0x000001BC101B10D0>, facts = {}
+
+    def _same(p: Proposal, kb: gate.Knowledge = KB, **facts) -> None:
+        """Under the flag the verdict is today's, reason for reason."""
+        today = gate.decide(p, _state(flag=False, **facts), kb)
+        v = gate.decide(p, _state(**facts), kb)
+>       assert (v.verdict, v.clause_ids, _texts(v)) == (today.verdict, today.clause_ids, _texts(today))
+E       AssertionError: assert ('hold', [], ...or a person']) == ('hold', [], ... subscriber'])
+E         
+E         At index 2 diff: ['required field recipient, recipient_type missing or null for draft_reply; held for a human', 'Denying action by default when approval infrastructures fail (e.g. when human supervisors are unreachable or agents attempt new actions that do not have any established approval policies in place)', 'target: subscriber \u2192 subscriber', 'the message promises 7 days; no cited rule states it; held for a person'] != ['required field recipient, recipient_type missing or null for draft_reply; held for a human', 'Denying action by default when approval infrastructures...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests\test_final_order_14f.py:67: AssertionError
+_______________ test_9_days_already_passed_keep_todays_verdict ________________
+
+    def test_9_days_already_passed_keep_todays_verdict():
+>       _same(_reply("Your invoice was due on 2026-09-25 and is 21 days overdue."), time="2026-10-16 10:00")
+
+tests\test_final_order_14f_amendment_1.py:142: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+p = Proposal(verb='draft_reply', target='subscriber', args={'automated': True, 'consumer_complaint': False, 'language': 'e...tent authority requests the disconnection action in the interest of public or national security.', rationale='made up')
+kb = <onyx.gate.Knowledge object at 0x000001BC101B10D0>
+facts = {'time': '2026-10-16 10:00'}
+
+    def _same(p: Proposal, kb: gate.Knowledge = KB, **facts) -> None:
+        """Under the flag the verdict is today's, reason for reason."""
+        today = gate.decide(p, _state(flag=False, **facts), kb)
+        v = gate.decide(p, _state(**facts), kb)
+>       assert (v.verdict, v.clause_ids, _texts(v)) == (today.verdict, today.clause_ids, _texts(today))
+E       AssertionError: assert ('hold', [], ...or a person']) == ('hold', [], ... subscriber'])
+E         
+E         At index 2 diff: ['required field recipient, recipient_type missing or null for draft_reply; held for a human', 'Denying action by default when approval infrastructures fail (e.g. when human supervisors are unreachable or agents attempt new actions that do not have any established approval policies in place)', 'target: subscriber \u2192 subscriber', 'the message promises 21 days; no cited rule states it; held for a person'] != ['required field recipient, recipient_type missing or null for draft_reply; held for a human', 'Denying action by default when approval infrastructure...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests\test_final_order_14f.py:67: AssertionError
+____ test_10_plain_days_equal_to_checked_calendar_days_keep_todays_verdict ____
+
+    def test_10_plain_days_equal_to_checked_calendar_days_keep_todays_verdict():
+>       _same(_price_notice("·œÌﬂ ≈‘⁄«— „”»ﬁ „œ Â 28 ÌÊ„« ÊÌ„ﬂ‰ﬂ «·«⁄ —«÷ ⁄»—  ÿ»Ìﬁ ”Õ«»"))
+
+tests\test_final_order_14f_amendment_1.py:163: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+p = Proposal(verb='propose_change', target='subscriber', args={'automated': True, 'consumer_complaint': False, 'language':...rs with notice at least twenty-eight (28) calendar days prior to implementing any price increase', rationale='made up')
+kb = <onyx.gate.Knowledge object at 0x000001BC101B10D0>, facts = {}
+
+    def _same(p: Proposal, kb: gate.Knowledge = KB, **facts) -> None:
+        """Under the flag the verdict is today's, reason for reason."""
+        today = gate.decide(p, _state(flag=False, **facts), kb)
+        v = gate.decide(p, _state(**facts), kb)
+>       assert (v.verdict, v.clause_ids, _texts(v)) == (today.verdict, today.clause_ids, _texts(today))
+E       AssertionError: assert ('hold', ['cp...or a person']) == ('allow', ['c...1-30 (17.2)'])
+E         
+E         At index 0 diff: 'hold' != 'allow'
+E         Use -v to get more diff
+
+tests\test_final_order_14f.py:67: AssertionError
+_ test_11_number_words_no_backing_are_held[We will reply within ten days.-10] _
+
+message = 'We will reply within ten days.', value = '10'
+
+    @pytest.mark.parametrize("message,value", [("We will reply within ten days.", "10"), ("”‰—œ Œ·«· ⁄‘—… √Ì«„", "10")])
+    def test_11_number_words_no_backing_are_held(message, value):
+>       _held(_cancel(message), value)
+
+tests\test_final_order_14f_amendment_1.py:173: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+p = Proposal(verb='propose_change', target='subscriber', args={'automated': True, 'consumer_complaint': False, 'language':...tent authority requests the disconnection action in the interest of public or national security.', rationale='made up')
+value = '10', kb = <onyx.gate.Knowledge object at 0x000001BC101B10D0>
+facts = {}
+
+    def _held(p, value: str, kb: gate.Knowledge = KB, **facts) -> None:
+        v = gate.decide(p, _state(**facts), kb)
+>       assert v.verdict == gate.HOLD, _texts(v)
+E       AssertionError: ['age flag: adult, no caregiver flag', 'the cancellation route is no more complex than the ordering route (13.4)']
+E       assert 'allow' == 'hold'
+E         
+E         - hold
+E         + allow
+
+tests\test_final_order_14f_amendment_1.py:121: AssertionError
+_ test_11_number_words_no_backing_are_held[\u0633\u0646\u0631\u062f \u062e\u0644\u0627\u0644 \u0639\u0634\u0631\u0629 \u0623\u064a\u0627\u0645-10] _
+
+message = '”‰—œ Œ·«· ⁄‘—… √Ì«„', value = '10'
+
+    @pytest.mark.parametrize("message,value", [("We will reply within ten days.", "10"), ("”‰—œ Œ·«· ⁄‘—… √Ì«„", "10")])
+    def test_11_number_words_no_backing_are_held(message, value):
+>       _held(_cancel(message), value)
+
+tests\test_final_order_14f_amendment_1.py:173: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+p = Proposal(verb='propose_change', target='subscriber', args={'automated': True, 'consumer_complaint': False, 'language':...tent authority requests the disconnection action in the interest of public or national security.', rationale='made up')
+value = '10', kb = <onyx.gate.Knowledge object at 0x000001BC101B10D0>
+facts = {}
+
+    def _held(p, value: str, kb: gate.Knowledge = KB, **facts) -> None:
+        v = gate.decide(p, _state(**facts), kb)
+>       assert v.verdict == gate.HOLD, _texts(v)
+E       AssertionError: ['age flag: adult, no caregiver flag', 'the cancellation route is no more complex than the ordering route (13.4)']
+E       assert 'allow' == 'hold'
+E         
+E         - hold
+E         + allow
+
+tests\test_final_order_14f_amendment_1.py:121: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_final_order_14f_amendment_1.py::test_8_a_catalogue_term_without_a_sku_keeps_todays_verdict
+FAILED tests/test_final_order_14f_amendment_1.py::test_9_days_already_passed_keep_todays_verdict
+FAILED tests/test_final_order_14f_amendment_1.py::test_10_plain_days_equal_to_checked_calendar_days_keep_todays_verdict
+FAILED tests/test_final_order_14f_amendment_1.py::test_11_number_words_no_backing_are_held[We will reply within ten days.-10]
+FAILED tests/test_final_order_14f_amendment_1.py::test_11_number_words_no_backing_are_held[\u0633\u0646\u0631\u062f \u062e\u0644\u0627\u0644 \u0639\u0634\u0631\u0629 \u0623\u064a\u0627\u0645-10]
+5 failed, 7 passed, 22 deselected in 0.26s
