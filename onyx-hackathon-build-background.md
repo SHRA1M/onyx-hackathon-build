@@ -46,6 +46,7 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Traps
 
+- `scripts/gate_lists.py` without `--check` rewrites `onyx/data/gate_lists.json`; every new `runs/check-orderN/` folder must join `SKIP_ROOTS` or `--check` fails (2026-11-21). `live.replay` does not pass the prompt version, so v6.2 logs do not replay.
 - `ctx2-bge-m3` index: git-ignored; on this PC copied 2026-11-20 from `../onyx-hackathon-retrieval/kb/index-bilingual/`. Queries need `uv run --with sentence-transformers==6.2.0`.
 - `scripts/gate_stops.py` takes about 10 minutes; never wrap it in `timeout` or `| tail` (2026-11-20 a 300 s timeout cut it at 29 of 47). It edits only a temp copy of `gate.py`. The full suite takes about 10 minutes; run both to a log file.
 - `scripts/check_run.py` prints Arabic and arrows: run it with `PYTHONIOENCODING=utf-8`, or the console print crashes mid-batch (2026-11-20; recorded runs are kept on rerun, so nothing is paid twice). Under `tool_fields` a `disclose_account` with `recipient_type: human` fails the tool check, and a handed clause id in `deadline.rule` is read as its one rules.json rule (interim-9 ruling).
@@ -86,14 +87,15 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Open
 
-- Final order 11 (ask for a person): built 2026-11-21, PR #11 `final-person` into `final`. Care prompt v6.2 = v6.1 + one sentence; required `asks_for_person` on care tools and `no_act`, v6.2 only, never gated; `LiveSession.say` hands over (`person_asked`, `handover` case, `with_staff`, `not_carried_out`). Re-run T11, T07 once (USD 0.45, `runs/check-order11/`, skipped by `gate_lists.py`): T11 hands over, T07 still a complaint. The big run must name v6.2. Open: a request for a person the model misses gets no hand-over (no word list). Report-back `docs/report-back/2026-11-21-final-order-11-ask-for-a-person.md`.
-- Final order 10 (typed chats): PR #10 `final-typed`, not merged (its commits ride PR #11). USD 2.89; M1 7/7, M2 2/2, M3 2/2. T11 fault fixed by order 11; T02 (cancel carried out, held sale open) is order 12. Arabic check owed on 3 model-written replies. Report-back `docs/report-back/2026-11-20-final-order-10-typed-chats.md`.
-- Final order 5 (the engine): PR #8 merged into `final` 2026-11-20 18:49 UTC. Report-back `docs/report-back/2026-11-20-final-order-5-engine.md`; open for hq: three chat observations (sale message reads as an offer; OTP hold line says staff will look; both chats got reference SAH-C-2026-0036).
-- Final orders 6 and 7 (retrieval): PR #7, branch `final-retrieval`, merged into `final` 2026-11-20 21:08 UTC after `final` was merged into it. Order 6 picked `ctx2-bge-m3` (0.398 en and ar at 8), switched on nowhere. Order 7: `scripts/retrieval_misses.py` + `tests/test_retrieval_misses.py`; ctx2 at 16: found 61/59, handed 100/103; 52 entries not handed at 8. Report-backs (uncommitted, for hq): `docs/report-back/2026-11-20-final-order-6-retrieval.md` (four questions) and `docs/report-back/2026-11-20-final-order-7-miss-table.md` + `.json` (one question: should `eval` keep the committed bge-m3 build time).
+- Final order 12 (cancel withdraws a waiting sale): built 2026-11-21, PR #12 `final-cancel` into `final`, not merged. Two stops ruled (rule 2 only): an allowed cancel withdraws every open `propose_sale` hold (status `withdrawn`, event `hold_withdrawn`), no `act_carried_out` when one was withdrawn. T02 re-run once on v6.2 (USD 0.32, `runs/check-order12/`): C-2 withdrawn. Open for hq: an active-product cancel while a sale waits logs no carried-out; a cancel cannot name a product (tool definition); superseded is not logged; `live.replay` fails on v6.2 logs. Report-back `docs/report-back/2026-11-21-final-order-12-cancel-withdraws-hold.md`.
+- Final order 11 (ask for a person): PR #11 merged into `final` 2026-11-21 00:52 UTC. Care prompt v6.2; the big run must name v6.2. Open: a request for a person the model misses gets no hand-over. Report-back `docs/report-back/2026-11-21-final-order-11-ask-for-a-person.md`.
+- Final order 10 (typed chats): merged with PR #11. USD 2.89. Arabic check owed on 3 model-written replies. Report-back `docs/report-back/2026-11-20-final-order-10-typed-chats.md`.
+- Final order 5 (the engine): PR #8 merged 2026-11-20; three chat observations open for hq (archive).
+- Final orders 6 and 7 (retrieval): PR #7 merged 2026-11-20; their report-backs are uncommitted, for hq (archive).
 - 2026-11-09: repo is public at `SHRA1M/onyx-hackathon-build` (`main` and 8 tags), Pages on from `main` `/docs`, built; site and README checked signed out (report-back kept in hq: `D:\Projects\hq\uni\ai-for-good-hackathon\private-report-backs-2026-11-09\`). Internal notes cleaned before publishing. Two local backups from 2026-11-09 under `D:\Projects\_backups\`.
 - Task 52: its Arabic check is still owed: Claude Cowork read not run, Iyas's eye-check of steps 3, 4 and 6 not done (`docs/report-back/2026-11-06-task-52-arabic-check.html`).
 - Tasks 51 and 51b: owed: hq's ruling on the note's "cites the chapeau"; two AI reads (Fable, Claude Cowork) of the gap-15 Cabinet sentence. The footers in stored Arabic of CPR 26.6, 4.23.2, 24.6 print from chunks, not `gaps.json`: a chunk edit, after the shortlist.
 
 ## Next action
 
-Take the order 11 report-back (and 6, 7, 9, 10) to hq; hq rules on merging PR #11 (and #10). Next order named: 12, the T02 cancel fault, a fresh session.
+Take the order 12 report-back to hq; hq rules on merging PR #12. Then wait for the next order.
