@@ -561,6 +561,18 @@ def notice_date(s: State) -> Any:
     return tools.iso_date(found.group(1)) if found else None
 
 
+# Final order 14d (Fable, 2026-11-21; no research behind it): "may" is a month only when written exactly `May` as a
+# whole word, or when the word right before or after it is a number (digits, with or without st/nd/rd/th), in any case.
+MAY_WRITTEN = re.compile(r"(?<!\w)May(?!\w)")
+MAY_BY_A_NUMBER = re.compile(r"(?i)(?<!\w)[0-9]+(?:st|nd|rd|th)?\W+may(?!\w)|(?<!\w)may\W+[0-9]+(?:st|nd|rd|th)?(?!\w)")
+
+
+def _may_is_a_month(message: str) -> bool:
+    """Read on the message as written (capitals kept), hyphens and underscores as spaces as terms.normalise does."""
+    text = re.sub(r"[_\-]", " ", message)
+    return bool(MAY_WRITTEN.search(text) or MAY_BY_A_NUMBER.search(text))
+
+
 def _date_readings(a: str, b: str, c: str) -> set[Any]:
     """Every real date three digit groups can be read as: year first (Y-M-D), or year last (D-M-Y, M-D-Y)."""
     out = set()
@@ -594,7 +606,8 @@ def _price_change_dates(p: Any, s: State, g: str, rule: dict[str, Any]) -> Verdi
             if effective not in _date_readings(*found.groups()):
                 bad.append(_check(g, f"the notice states {found.group(0)}, the field says {sent}", "cpr-17-2"))
     words = terms.normalise(message)
-    if any(re.search(rf"(?<!\w){re.escape(terms.normalise(name))}(?!\w)", words) for name in MONTH_NAMES):
+    if _may_is_a_month(message) or any(re.search(rf"(?<!\w){re.escape(terms.normalise(name))}(?!\w)", words)
+                                       for name in MONTH_NAMES if name != "May"):
         bad.append(_check(g, "the notice writes a date in words; code cannot check it", "cpr-17-2"))
     route = p.args.get("opt_out_route")
     if not route:
