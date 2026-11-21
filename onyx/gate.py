@@ -21,6 +21,7 @@ from __future__ import annotations
 import copy
 import json
 import re
+import unicodedata
 from collections.abc import Callable, Iterable
 from dataclasses import asdict, dataclass, field
 from functools import lru_cache
@@ -78,6 +79,7 @@ class State:
     message_by_code: bool = False  # run_start's flag (final order 14f): the message the customer sees, read by code
     subscriber_wrote_care: bool = False  # 14e amendment 1: the subscriber sent care a message earlier in the session
     file_texts: tuple[str, ...] = ()  # 14f amendment 1 stop 2: texts of this and earlier steps not sent by the subscriber
+    notice_by_code: bool = False  # run_start's flag (final order 14g): the notice and the language, read from the text
 
 
 class Knowledge:
@@ -346,6 +348,16 @@ def _language(gate: str, p: Any, s: State) -> Verdict:
     written = p.args.get("languages") or ([p.args["language"]] if p.args.get("language") else [])
     given = terms.found(written, ("ar", "en")) if s.bilingual_terms else read_items(written, {"ar", "en"})
     needed = _languages_needed(s.facts)
+    message = p.args.get("message")
+    if s.notice_by_code and needed <= given and isinstance(message, str) and message.strip():
+        shares = dict(zip(("ar", "en"), letter_shares(message)))  # final order 14g, rule 3: the letters must agree
+        thin = sorted(lang for lang in needed if shares[lang] < LANGUAGE_SHARE)
+        if thin:
+            return _finding(HOLD, ["cpr-3-2-2"], [_must(gate, f"write it in {', '.join(sorted(needed))} (preferred "
+                                                        f"language {s.facts.get('preferred_language', 'unknown')})",
+                                                        "cpr-3-2-2")] + [
+                _check(gate, f"the message is not written in {lang}: {shares[lang]:.2f} of its letters", "cpr-3-2-2")
+                for lang in thin])
     if needed <= given:
         return _finding(ALLOW, ["cpr-3-2-2"], [_check(gate, f"written in {', '.join(sorted(needed))}", "cpr-3-2-2")])
     return _finding(HOLD, ["cpr-3-2-2"], [_must(gate, f"write it in {', '.join(sorted(needed))} (preferred "
@@ -1290,7 +1302,7 @@ def _decide(proposal: Any, state: State, kb: Knowledge) -> Verdict:
     if failed is not None:
         return failed
     findings = [v for gate in (argument_name_gate, required_field_gate, *GATES[proposal.verb], authority_hold_gate,
-                               sender_recipient_gate, message_gate)
+                               sender_recipient_gate, message_gate, notice_gate)
                 if (v := gate(proposal, state, kb)) is not None]
     if not findings:
         return Verdict(ALLOW, [], [_check("base", "every base check passed; this verb has no further condition")])
@@ -1659,3 +1671,131 @@ def message_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
     verdict = next(k for k, v in SEVERITY.items() if v == worst)
     clauses = list(dict.fromkeys(c for _, c, _ in found if c))
     return _finding(verdict, clauses, [_check(g, text, clause) for _, clause, text in found])
+
+
+# --- final order 14g: the notice is read by code -------------------------------------------------------------------
+# Under `notice_by_code` (Fable, 2026-11-21; no new research behind it; ruling gate-open-fields-reruling-2026-11-21,
+# audit numbers 6 and 9). Every rule only adds a hold. "The operator's file" is what order 14f amendment 1 reads: the
+# account record, the step facts so far, the texts of steps not sent by the subscriber. Never the subscriber's words.
+
+NOTICE_DATE_KEYS = ("due_date", "planned_interruption")  # fit-check line 3: the keys on file today
+ARABIC_BLOCKS = ((0x0600, 0x06FF), (0x0750, 0x077F), (0x08A0, 0x08FF), (0xFB50, 0xFDFF), (0xFE70, 0xFEFF))
+LANGUAGE_SHARE = 0.25  # rule 3: a needed language's letters are at least a quarter of the message's letters
+
+
+def letter_shares(message: Any) -> tuple[float, float]:
+    """(Arabic letters, Latin letters), each as a share of all the letters in the message; (0, 0) with no letters."""
+    letters = [c for c in message if c.isalpha()] if isinstance(message, str) else []
+    if not letters:
+        return 0.0, 0.0
+    arabic = sum(any(a <= ord(c) <= b for a, b in ARABIC_BLOCKS) for c in letters)
+    latin = sum("LATIN" in unicodedata.name(c, "") for c in letters)
+    return arabic / len(letters), latin / len(letters)
+
+
+def _dates_in(text: str) -> set[Any]:
+    return {d for m in DATE_GROUPS.finditer(text.translate(ARABIC_INDIC_DIGITS)) for d in _date_readings(*m.groups())}
+
+
+def _file_date_set(s: State) -> set[Any]:
+    """Every date in the account record and step facts so far, and in the texts of steps not sent by the subscriber."""
+    found = _dates_in(json.dumps(_file_facts(s), ensure_ascii=False, sort_keys=True, default=str))
+    for text in s.file_texts:
+        found |= _dates_in(text)
+    return found
+
+
+def _date_on_file(date: Any, s: State) -> bool:
+    return date in _file_date_set(s)
+
+
+def _key_dates(s: State) -> list[tuple[str, Any]]:
+    """Rule 1: (key, date) for each date on file under a key that names the due date or the planned interruption."""
+    out = []
+    for key, value in _file_facts(s).items():
+        if any(k in str(key) for k in NOTICE_DATE_KEYS):
+            for m in DATE_GROUPS.finditer(str(value).translate(ARABIC_INDIC_DIGITS)):
+                out += [(str(key), d) for d in sorted(_date_readings(*m.groups()))]
+    return out
+
+
+def _file_amounts(s: State) -> list[float]:
+    """Rule 2: a number in the account record under a key that contains `aed`, or a money figure in the file's texts."""
+    out = []
+    for key, value in _file_facts(s).items():
+        if "aed" in str(key).lower() and not isinstance(value, bool):
+            amount = value if isinstance(value, (int, float)) else _as_amount(str(value).strip())
+            if amount is not None:
+                out.append(float(amount))
+    for text in s.file_texts:
+        out += [a for a in (_as_amount(f) for f in money_figures(text)) if a is not None]
+    return out
+
+
+def _money_on_file(figure: str, s: State) -> bool:
+    amount = _as_amount(figure)
+    return amount is not None and amount in _file_amounts(s)
+
+
+# Stop 1 answer, section 2 (Fable, 2026-11-21): in rule 1 only, a day, a month name from MONTH_NAMES and a four-digit
+# year, in either order, is that date. The month number of each name is its place in MONTH_NAMES' own groups.
+_MONTH_NUMBER = {**{n: i + 1 for i, n in enumerate(MONTH_NAMES[:12])},
+                 **dict(zip(MONTH_NAMES[12:23], (1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12))),
+                 **{n: i + 1 for i, n in enumerate(MONTH_NAMES[23:35])}, **{n: i + 1 for i, n in enumerate(MONTH_NAMES[35:])}}
+_MONTH_BY_FORM = {terms.normalise(n): m for n, m in _MONTH_NUMBER.items()}
+_MONTH_FORM = "|".join(re.escape(f).replace(r"\ ", r"\s+") for f in sorted(_MONTH_BY_FORM, key=len, reverse=True))
+_DAY = r"([0-9]{1,2})(?:st|nd|rd|th)?"
+WORD_DATE = re.compile(rf"(?<![\w]){_DAY}\s+(?:of\s+)?({_MONTH_FORM}),?\s+([0-9]{{4}})(?![0-9])"
+                       rf"|(?<!\w)({_MONTH_FORM})\s+{_DAY},?\s+([0-9]{{4}})(?![0-9])")
+
+
+def notice_dates(message: str) -> tuple[list[tuple[str, set[Any]]], list[str]]:
+    """Rule 1: (each date as written with the dates it can be read as, digits and full word dates; the month names
+    left unread). A month name without both a day and a year is unread."""
+    digits, _ = message_dates(message)
+    text = terms.normalise(_word(message).translate(ARABIC_INDIC_DIGITS))
+    words = []
+    for m in WORD_DATE.finditer(text):
+        day, name, year = (m.group(1), m.group(2), m.group(3)) if m.group(1) else (m.group(5), m.group(4), m.group(6))
+        month = _MONTH_BY_FORM.get(re.sub(r"\s+", " ", name))
+        found = tools.iso_date(f"{year}-{month:02d}-{int(day):02d}") if month else None
+        words.append((m.group(0), {found} if found else set()))
+    rest = WORD_DATE.sub(" ", text)
+    raw_rest = WORD_DATE.sub(" ", _word(message).translate(ARABIC_INDIC_DIGITS))  # order 14d's May rule, as written
+    named = [n for n in MONTH_NAMES if n != "May"
+             and re.search(rf"(?<!\w){re.escape(terms.normalise(n))}(?!\w)", rest)]
+    if _may_is_a_month(re.sub(WORD_DATE.pattern, " ", raw_rest, flags=re.IGNORECASE)):
+        named.append("May")
+    unread = [w for w, r in words if not r] + named
+    return digits + [(w, r) for w, r in words if r], unread
+
+
+def notice_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
+    """Final order 14g, rules 1 and 2: the warning's dates and amount, read from its text against the operator's file.
+    Run last in _decide; it only adds holds. A notice with no message: today's reading."""
+    message = p.args.get("message") if isinstance(p.args, dict) else None
+    if (not s.notice_by_code or p.verb != "propose_change" or p.args.get("change") != "notice"
+            or not isinstance(message, str) or not message.strip()):
+        return None
+    g, found = "notice_gate", []
+    dates, unread = notice_dates(message)
+    found += [f"the warning states {w}; write the date in digits" for w in unread]
+    readings = [r for _, r in dates]
+    keyed, step = _key_dates(s), notice_date(s)
+    if keyed:
+        found += [f"the warning's text does not state {k} {d.isoformat()} (22.2)" for k, d in keyed
+                  if not any(d in r for r in readings)]
+        on_file = _file_date_set(s) | ({step} if step else set())
+        found += [f"the warning states {w}; no such date is on file" for w, r in dates if not r & on_file]
+    else:
+        distinct = {frozenset(r) for r in readings}
+        later = step is None or any(d > step for r in readings for d in r)
+        if len(distinct) < 2 or not later:
+            found.append("the warning's text states no due date and no interruption date code can read (22.2)")
+    amounts = sorted(set(_file_amounts(s)))
+    shown = ", ".join(f"AED {a:g}" for a in amounts) or "none"
+    found += [f"the warning states AED {fig}; the amount on file is {shown}" for fig in money_figures(message)
+              if not _money_on_file(fig, s)]
+    if not found:
+        return None
+    return _finding(HOLD, ["cpr-22-2"], [_check(g, text, "cpr-22-2") for text in dict.fromkeys(found)])
