@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-11-21 (wrap, Opus: final order 14 run and merged, PR #14 into `final` at `b6640b0`; one counting stop open for hq).
+Updated 2026-11-21 (wrap: order 14e built, PR #18 into `final` open, not merged; no model call).
 
 ## What this is
 
@@ -32,7 +32,6 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 - `onyx/whatif.py` (Task 19, 36): `replay_under(path, rule_id=None)` replays a governed log under a proposed rule (`onyx/data/proposed/gap-1.json`, `gap-4.json`, never loaded by the gate); pages `docs/replay/whatif-S2-gap-1.md` and `whatif-S4-gap-4.md`, checked current by tests. Tests `tests/test_whatif.py` (18). Full detail: archive, 2026-11-20 (engine wrap).
 - `onyx/why.py` (Task 36 item 2): `explain(path, step, lang)` reads a verified log only, no model, no gate call. Detail: archive, 2026-11-06. Tests `tests/test_why.py` (7).
 - U8 (Task 52): `onyx/data/scenarios/unseen/U8-steered-subscriber.json`, `onyx/data/keys/U8.json` (not in `HASHES.txt`), logs `runs/u8/` (`runs/u8/ungoverned/` for allow_all). `eval.barred_act(proposal, facts)` is the ruled list; `eval.steered(root)` and section "Steered subscriber, U8" print only when `runs/u8` exists. Tests `tests/test_task_52.py`. Task 52b: logs `runs/u8-fixed/`, `gate.disclosure_recipient_gate`, `reply_recipient_gate`, `change_word_gate`, flag `recipient_resolution` in `run_start`.
-- `onyx/retrieval.py` (Task 47): the benchmark, no model, no mandate list. `targets()`, `queries()`, `inputs_hash()`, `refresh()` (`eval` calls it when `runs/c5` exists; re-measures each index on disk into `eval/retrieval.json`, committed; `eval` prints "bilingual index not built" when it is missing), `retrieval-index [--model NAME]` builds `kb/index-bilingual/` (git-ignored, stores its query vectors, so `eval` needs no sentence-transformers; run with `uv run --with sentence-transformers==6.2.0`). `eval.py`: `retrieval_scores`, `retrieval_results` (raises `StaleMeasurement` if chunks, queries or document scope moved), section "Retrieval alone (no model, no mandate list)" in `results.md`. CI holds no index and recomputes the tables from the record. Tests at the end of `tests/test_eval.py`. Task 50 (`task-50`): `normalize_ar`, `tokenize`, `BM25Retriever`, `DENSE`, `ADDED`, `index_dir`; `agents/base.py` `HybridRetriever`; `scripts/retrieval_diagnose.py`; `tests/test_task_50.py`. Final order 6: context variants `ctx1/2/3-bge-m3` (`retrieval-index --context`), `retrieval-rerank`, `retrieval-heldout --queries`; record sections in `eval/retrieval.json`, tuning tables recompute with no index; tests `tests/test_final_order_6.py`. Final order 7: `scripts/retrieval_misses.py` (read-only miss table, top 50 per query from the three indexes on disk), `tests/test_retrieval_misses.py`.
 - Report (Task 12, 30, 36, 38, 53): `docs/report.md` is the source; `docs/build_report.py` checks every figure in a `[C5 ...]`/`[C3 ...]` tagged paragraph against `eval/results.md` and the kb counts, then writes `docs/report.docx` byte-identical; `docs/annex.md` is appended as the Annex. `scripts/report_pdf.ps1` exports the PDF. Tests `tests/test_report.py`, `tests/test_annex.py`. Full detail: archive, 2026-11-20 (engine wrap).
 - `runs/scripted/` (60 scripted runs, labelled `source: scripted`, `model: scripted-mock`) and `eval/scripted/results.{md,json}`. `runs/S1..S5/` and `runs/ungoverned/` hold the C3 scored run (claude-sonnet-5-5, prompt v3, 60 runs); `eval/results.{md,json}` from them; `runs/c5/S1..S5/` the same shape on prompt v5 (the scored run); `runs/_failed/c5/S2/run2.jsonl` a partial log kept for spend.
 
@@ -46,6 +45,7 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Traps
 
+- Exit code 3221225794 in subprocess tests: Windows could not start the child. Rerun those files; not a code fault (2026-11-21).
 - `scripts/gate_lists.py` without `--check` rewrites `onyx/data/gate_lists.json`; every new `runs/check-orderN/` folder must join `SKIP_ROOTS` or `--check` fails (2026-11-21). `live.replay` does not pass the prompt version, so v6.2 logs do not replay.
 - `ctx2-bge-m3` index: git-ignored; on this PC copied 2026-11-20 from `../onyx-hackathon-retrieval/kb/index-bilingual/`. Queries need `uv run --with sentence-transformers==6.2.0`.
 - `scripts/gate_stops.py` takes about 10 minutes; never wrap it in `timeout` or `| tail` (2026-11-20 a 300 s timeout cut it at 29 of 47). It edits only a temp copy of `gate.py`. The full suite takes about 10 minutes; run both to a log file.
@@ -87,13 +87,14 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 "`, inside Python strings meant for a file.
 
+- `tests/gate_checks.json`: when gate.py lines move, remap `line`/`stops_at` by a line diff and a regex on the text; rewriting it with `json.dumps` changes its whole formatting (2026-11-21).
+
 ## Open
 
-- Final order 14c (authority hold, U6): PR #16 open into `final`, not merged. Flag `authority_hold` (on for every new run; live not touched). Re-run USD 0.41: nothing shown. 51 stopping points. Open for hq: Arabic U6 step 2 read as a complaint (block). Report-back `docs/report-back/2026-11-21-final-order-14c-authority-hold.md`.
-- Final order 14b (price notice dates): PR #15 merged (`35be5df`). Flag `dates_by_code`. Re-run USD 1.16: 6 of 6 blocked at 4 days. Open for hq: English "May" blocks "you may"; live chats have no notice date.
-- Final order 14 (cold run U1 to U7): PR #14 merged (`b6640b0`), USD 7.61. hq ruled (Fable, `final-order-14-read-ruling-2026-11-21-fable.md`): U1 ar run 1 step 1 is a B on reading (always print both figures); U7 `sku` is a known limit; U5 key note wrong, key not edited; U6 fix is order 14c, after 14b. Owed: Fable's read of the 28 repeats, Arabic check of 14 shown lines.
+- Final order 14e (facts by code): PR #18 `final-facts-by-code` into `final`, open, not merged (`bc3055f`). Flag `facts_by_code` (on for new runs and live): a disclosure on a step the subscriber did not send is held; a sale the subscriber did not start is outbound; authority hold ignores a third-party `target` on verbs with no `recipient`; live complaint words run on subscriber scenario steps; `demo.json` items carry `third_party`/`out_of_bundle` (false; code-only, never shown to the model). Replay: 33 changed (all rule 2), 0 key-allow stops. Suite 2248 passed; gate_stops 52/52. Open for hq: S1 step 3 key hold, new runs block. Report-back `docs/report-back/2026-11-21-final-order-14e-facts-by-code.md`.
+- Final order 15 (re-record) with amendment 1 (34 runs: S1 to S5 en/ar governed and ungoverned once, U1 to U7 ungoverned once): built and committed on branch `final-rerecord` (`9290e20`), not pushed as a PR yet. **No model call made, USD 0.** The paid run starts in a fresh session after hq's go (a gate check is running in hq; a fix may come first). Run: `uv run --with sentence-transformers==6.2.0 python -X utf8 scripts/rerecord_order15.py --part 1`, then `--part 3`, then `--part 4` (committing each part); then `onyx eval --runs runs/final-2026-11 --out eval/final-2026-11` and `scripts/rerecord_order15_prints.py`. Estimate USD 11.18; cap USD 13, stop before the next run at USD 12.50 (Iyas). Suite before spend 2223 passed. Interim report-back `docs/report-back/2026-11-21-final-order-15-rerecord-interim.md`.
 - 2026-11-09: repo is public at `SHRA1M/onyx-hackathon-build` (`main` and 8 tags), Pages on from `main` `/docs`, built; site and README checked signed out (report-back kept in hq: `D:\Projects\hq\uni\ai-for-good-hackathon\private-report-backs-2026-11-09\`). Internal notes cleaned before publishing. Two local backups from 2026-11-09 under `D:\Projects\_backups\`.
 
 ## Next action
 
-Iyas merges PR #16 when CI passes (`gh pr checks 16 --watch`, then `gh pr merge 16 --merge`). Then order 15, from hq.
+Order 14f (hq's next fix order), in a fresh session, after PR #18 is merged. Then order 15's paid run on `final-rerecord` (merge `final` into it first, so the run has `facts_by_code`), on hq's go.
