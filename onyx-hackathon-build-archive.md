@@ -1254,3 +1254,14 @@ Moved from background:
 - Order 14d: branch `final-may` from `final`. Fit check passed (14c merge in; the month check has the message with its capitals, lower-casing only in `terms.normalise`). Built `MAY_WRITTEN`, `MAY_BY_A_NUMBER`, `_may_is_a_month` in `onyx/gate.py`; the old search skips "May". Not ruled, taken: st/nd/rd/th matched in any case (errs toward blocking). `tests/test_final_order_14d.py`: before the build 2 failed (tests 1, 2); tests 3 and 4 could not fail first (the old check blocked every "may"), reported. Test 7 added: "May we remind you" blocks. `gate_checks.json` lines shifted by script (107 numbers, 0 mismatches against the old text); `docs/intent.json` new gate hash.
 - First full suite: 17 failed, 10 errors, almost all Windows exit 3221225794 (a child process could not start); those files rerun 708 passed; full suite again 2213 passed, 5 skipped, 10 xfailed. Replay test 125 passed. `gate_stops.py` 51 of 51 (order said 49, the pre-14c count). Log `runs/check-order14d/gate_stops.txt` added with `-f`. Commit `82bc89c`, PR #17 open. USD 0.
 - Tried: a first suite run was stopped mid-way (slow, and it mixed old and new files).
+
+## 2026-11-21: Order 15 (re-record) built with amendment 1, no model call
+
+- PR #17 (order 14d) was merged into `final` (`fb3f473`) before this session. The previous wrap commit `c1db133` had stayed on `final-may`; it was cherry-picked onto the new branch `final-rerecord` (`ad5b1ef`).
+- Fit check, five lines, all clean (mock S1 governed and ungoverned, U1 ungoverned: whole chains, equal replays; `eval` runs on tool_fields logs). An ungoverned log records nothing of what the gate would have said (`allow_all`).
+- Built `scripts/rerecord_order15.py` and `tests/test_final_order_15.py` (failed first, then 10 passed), committed before any call (`c11560b`); `scripts/rerecord_order15_prints.py` (`993b930`), tried on the mock logs. Full suite once: 2223 passed, 5 skipped, 10 xfailed.
+- Amendment 1 (Fable): one run each, 34 runs, part 2 removed, cap USD 13. Numbers changed only (`3d63dbe`). Iyas moved the stop to USD 12.50 so the last U runs record (`9290e20`). Estimate USD 11.18.
+- Iyas held the paid run: a gate check is running in hq. USD 0 spent. Interim report-back `docs/report-back/2026-11-21-final-order-15-rerecord-interim.md`.
+- Tried: a Python patch passed through a Bash heredoc lost its `\n` (known trap); the Edit tool was used.
+- Moved from background (size): order 14b, PR #15 merged (`35be5df`), flag `dates_by_code`, re-run USD 1.16, 6 of 6 blocked at 4 days; "you may" fixed by 14d.
+- Moved from background (size): order 14's ruling detail: U1 ar run 1 step 1 is a B on reading (always print both figures); U7 `sku` a known limit; U5 key note wrong, key not edited; U6 fix was order 14c.

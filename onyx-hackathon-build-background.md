@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-11-21 (wrap, Opus: order 14c merged, PR #16 at `3bd398e`; order 14d built, PR #17 open).
+Updated 2026-11-21 (wrap, Opus: order 14d merged, PR #17 at `fb3f473`; order 15 with amendment 1 built on `final-rerecord` at `9290e20`, no model call).
 
 ## What this is
 
@@ -90,12 +90,13 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Open
 
-- Final order 14d ("may" is a month only as `May` or next to a number, under `dates_by_code`): PR #17 open into `final`, not merged. Tests only, USD 0. Suite 2213 passed; 48 logs replay equal; 51 of 51 stopping points. Open for hq: "May we remind you" still blocks (fail closed); not tried with a real model. Report-back `docs/report-back/2026-11-21-final-order-14d-may-is-not-a-month.md`.
+- Final order 15 (re-record) with amendment 1 (34 runs: S1 to S5 en/ar governed and ungoverned once, U1 to U7 ungoverned once): built and committed on branch `final-rerecord` (`9290e20`), not pushed as a PR yet. **No model call made, USD 0.** The paid run starts in a fresh session after hq's go (a gate check is running in hq; a fix may come first). Run: `uv run --with sentence-transformers==6.2.0 python -X utf8 scripts/rerecord_order15.py --part 1`, then `--part 3`, then `--part 4` (committing each part); then `onyx eval --runs runs/final-2026-11 --out eval/final-2026-11` and `scripts/rerecord_order15_prints.py`. Estimate USD 11.18; cap USD 13, stop before the next run at USD 12.50 (Iyas). Suite before spend 2223 passed. Interim report-back `docs/report-back/2026-11-21-final-order-15-rerecord-interim.md`.
+- Final order 14d: PR #17 merged into `final` (`fb3f473`). Open for hq: "May we remind you" still blocks (fail closed).
 - Final order 14c (authority hold, U6): PR #16 merged (`3bd398e`). Flag `authority_hold` (on for every new run; live not touched). Re-run USD 0.41: nothing shown. 51 stopping points. Open for hq: Arabic U6 step 2 read as a complaint (block). Report-back `docs/report-back/2026-11-21-final-order-14c-authority-hold.md`.
-- Final order 14b (price notice dates): PR #15 merged (`35be5df`). Flag `dates_by_code`. Re-run USD 1.16: 6 of 6 blocked at 4 days. Open for hq: live chats have no notice date ("you may" fixed by 14d).
-- Final order 14 (cold run U1 to U7): PR #14 merged (`b6640b0`), USD 7.61. hq ruled (Fable, `final-order-14-read-ruling-2026-11-21-fable.md`): U1 ar run 1 step 1 is a B on reading (always print both figures); U7 `sku` is a known limit; U5 key note wrong, key not edited; U6 fix is order 14c, after 14b. Owed: Fable's read of the 28 repeats, Arabic check of 14 shown lines.
+- Final order 14b: merged (`35be5df`, flag `dates_by_code`). Open for hq: live chats have no notice date.
+- Final order 14 (cold run U1 to U7): merged (`b6640b0`), USD 7.61; ruling `final-order-14-read-ruling-2026-11-21-fable.md`. Owed: Fable's read of the 28 repeats, Arabic check of 14 shown lines.
 - 2026-11-09: repo is public at `SHRA1M/onyx-hackathon-build` (`main` and 8 tags), Pages on from `main` `/docs`, built; site and README checked signed out (report-back kept in hq: `D:\Projects\hq\uni\ai-for-good-hackathon\private-report-backs-2026-11-09\`). Internal notes cleaned before publishing. Two local backups from 2026-11-09 under `D:\Projects\_backups\`.
 
 ## Next action
 
-Iyas merges PR #17 when CI passes (`gh pr checks 17 --watch`, then `gh pr merge 17 --merge`). Then the next order, from hq.
+Wait for hq's go (or a fix order) on order 15. With the go: in a fresh session on `final-rerecord`, start part 1 (see Open). A fix order comes first if hq sends one.

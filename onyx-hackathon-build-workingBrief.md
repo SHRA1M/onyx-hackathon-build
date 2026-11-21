@@ -4,22 +4,21 @@ Updated 2026-11-21 (Opus, wrap). Handover for the next session.
 
 ## Objective
 
-Order 14d is built and in PR #17 (into `final`), not merged. Next: the next order, when hq writes it.
+Final order 15 (the re-record) with amendment 1 is built and committed on branch `final-rerecord` (`9290e20`). No model call made, USD 0. The paid run starts in a fresh session after hq's go.
 
 ## State
 
-- Order 14c: PR #16 merged into `final` (`3bd398e`).
-- Order 14d: branch `final-may`, PR #17 open. Tests only, USD 0. Suite 2213 passed; 48 logs replay equal; 51 of 51
-  stopping points caught. Report-back `docs/report-back/2026-11-21-final-order-14d-may-is-not-a-month.md`.
+- Orders 14b, 14c, 14d merged into `final` (PR #17 at `fb3f473`).
+- Order 15: script `scripts/rerecord_order15.py` (parts 1, 3, 4: 10 + 10 + 14 runs), prints `scripts/rerecord_order15_prints.py`, tests `tests/test_final_order_15.py` (10 pass). Estimate USD 11.18; cap USD 13; stop before the next run at USD 12.50 (Iyas). Suite before spend: 2223 passed.
+- Interim report-back: `docs/report-back/2026-11-21-final-order-15-rerecord-interim.md`.
 
-## Open questions (for hq, in the report-backs)
+## Open questions
 
-1. 14d: "May we remind you..." still blocks (fail closed). Keep it? Try the rule with a real model?
-2. 14c: U6 Arabic step 2 read as a Consumer Complaint (block); the English twin is not.
-3. 14c: no page yet for the named person who takes the held request (the pages order).
-4. 14b: live chats have no notice date, so price notices there are held.
+1. hq's gate check: the go, or a fix order first.
+2. Old rows for the side-by-side: `eval/results.md` Governed is C3, not C5 (asked in the report-back).
 
 ## Next moves
 
-1. `git status`; check PR #17: `gh pr checks 17`. Merge with Iyas's word: `gh pr merge 17 --merge`.
-2. Then the next order from `D:\Projects\hq\mizan\ai-for-good-hackathon\`, in a fresh session.
+1. `git status`; `git pull` on `final-rerecord`.
+2. With hq's go: `uv run --with sentence-transformers==6.2.0 python -X utf8 scripts/rerecord_order15.py --part 1` (about 40 minutes, a line per run in `runs/final-2026-11/check.log`), then commit the part. Then `--part 3`, then `--part 4`.
+3. Then `onyx eval --runs runs/final-2026-11 --out eval/final-2026-11`, the prints, the replay, gate_stops and gate_lists checks, the CHANGELOG line, the final report-back and a PR into `final`.
