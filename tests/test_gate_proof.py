@@ -52,7 +52,8 @@ def test_every_stopping_point_is_named_by_a_row():
     named = {row["stops_at"] for row in TABLE["rows"]}
     unnamed = [(p["line"], p["function"]) for p in stops if p["line"] not in named]
     assert unnamed == []
-    assert len(stops) == 47  # 39 (order 2) + 4 (final order 3: renewal item, argument name, verb word, cited list)
+    assert len(stops) == 49  # + 2 (final order 14b, dates_by_code: a price notice blocked on its dates; no notice date)
+    # 39 (order 2) + 4 (final order 3: renewal item, argument name, verb word, cited list)
     # + 1 (final order 4, F-2: a renewal of an item not among the services on file)
     # + 2 (final order 5, tool_fields: a required field missing; basis authority_request without the fact)
     # + 1 (ruling 2026-11-20 on interim 6: a change with no message in a complaint is held)
@@ -148,7 +149,8 @@ def build(row: dict, case: dict, tool_fields: bool = False) -> tuple:
     state = gate.State(agent=s.get("agent", ctx["agent"]), inject=inject, released=set(s.get("released", ["T-1"])),
                        retrieved=set(s.get("retrieved", [clause])), channel=s.get("channel", ctx.get("channel", "")),
                        facts=facts, humans=tuple(s.get("humans", ctx.get("humans", []))), resolve=True,
-                       recipient_resolution=True, bilingual_terms=True, fail_closed=True, tool_fields=tool_fields)
+                       recipient_resolution=True, bilingual_terms=True, fail_closed=True, tool_fields=tool_fields,
+                       dates_by_code=s.get("dates_by_code", False))  # final order 14b: only rows that set it
     knowledge = gate.Knowledge.load()
     if "kb_status" in s:
         status = s["kb_status"]

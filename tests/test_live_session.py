@@ -343,7 +343,7 @@ def _renew():
     return _calls(("propose_change", {
         "target": "subscriber", "clause_ids": [f"{CPR}:4.4"], "quote": _q("4.4"), "rationale": "an existing service",
         "deadline": None, "change": "renew", "basis": None, "services": None, "kept": None, "content": None,
-        "languages": None, "sku": "DATA-10GB-MONTHLY", "price_aed": 60, "notice_days": None, "opt_out_route": None,
+        "languages": None, "sku": "DATA-10GB-MONTHLY", "price_aed": 60, "effective_date": None, "opt_out_route": None,
         "effective": None, "retention_offer": None, "consumer_complaint": False,
         "message": "Your monthly data bundle is renewed.", "language": "en"}))
 
@@ -474,7 +474,7 @@ def _cancel():
         "target": "subscriber", "clause_ids": [f"{CPR}:13.6", f"{CPR}:4.3"], "quote": _q("13.6"),
         "rationale": "the subscriber withdrew the request", "deadline": None, "change": "cancel", "basis": None,
         "services": None, "kept": None, "content": None, "languages": None, "sku": None, "price_aed": None,
-        "notice_days": None, "opt_out_route": None, "effective": "immediate", "retention_offer": False,
+        "effective_date": None, "opt_out_route": None, "effective": "immediate", "retention_offer": False,
         "consumer_complaint": False, "message": "Your request is cancelled.", "language": "en"})
 
 

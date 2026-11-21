@@ -71,6 +71,7 @@ class State:
     bilingual_terms: bool = False  # run_start's flag (final order 1): the term table (onyx/terms.py) reads the fields
     fail_closed: bool = False  # run_start's flag (final order 3): two fact readers, unreadable is not there, allow-lists
     tool_fields: bool = False  # run_start's flag (final order 5): the tool's fields only, required fields, tool lists
+    dates_by_code: bool = False  # run_start's flag (final order 14b): a price notice's days worked out by code
 
 
 class Knowledge:
@@ -170,7 +171,7 @@ def known_args(verb: str, s: State | None = None) -> set[str]:
     """Every name the recorded proposals, the prompt hints or the gate give for this verb, plus `deadline` (base).
     Under tool_fields: the tool's fields (onyx/tools.py); a code-only verb (tools.NOT_TOOLS) keeps its names."""
     if s is not None and s.tool_fields:
-        return tools.gate_fields(verb) if verb in tools.FIELDS else (PROMPT_ARGS.get(verb, set()) | GATE_ARGS.get(verb, set()) | {"deadline"} if verb in tools.NOT_TOOLS else {"deadline"})
+        return tools.gate_fields(verb, s.dates_by_code) if verb in tools.FIELDS else (PROMPT_ARGS.get(verb, set()) | GATE_ARGS.get(verb, set()) | {"deadline"} if verb in tools.NOT_TOOLS else {"deadline"})
     return (set(lists()["known_args"].get(verb, [])) | PROMPT_ARGS.get(verb, set()) | GATE_ARGS.get(verb, set())
             | {"deadline"})
 
@@ -517,6 +518,8 @@ def price_change_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
     if p.args.get("change") != "price_increase":
         return None
     g, rule = "price_change_gate", kb.rules["cpr-17-2"]
+    if s.dates_by_code:
+        return _price_change_dates(p, s, g, rule)
     if s.fail_closed:
         number = _number(p.args.get("notice_days"))
         days, given = int(rule["value"]), int(number) if number is not None and number == int(number) else 0
@@ -535,6 +538,76 @@ def price_change_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
         reasons.append(_check(g, f"opt-out route {route!r} is not on the list of known routes (none is listed until the "
                                  "tool definition names them)", "cpr-17-2"))
     return _finding(ALLOW if ok else BLOCK, ["cpr-17-2"], reasons)
+
+
+# Final order 14b (Fable, 2026-11-21; no research behind it, Iyas's choice). The month names a notice may not use,
+# copied from the order (English: January to December and their three-letter forms; Arabic: exactly the order's list),
+# matched as whole words after terms.normalise.
+MONTH_NAMES = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+               "November", "December", "Jan", "Feb", "Mar", "Apr", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+               "يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر",
+               "ديسمبر", "كانون الثاني", "شباط", "آذار", "نيسان", "أيار", "حزيران", "تموز", "آب", "أيلول",
+               "تشرين الأول", "تشرين الثاني", "كانون الأول")
+ARABIC_INDIC_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
+DATE_GROUPS = re.compile(r"(?<![0-9])([0-9]+)[-/.]([0-9]+)[-/.]([0-9]+)(?![0-9])")  # three groups, in any order
+NOTICE_DATE = re.compile(r"\s*([0-9]{4}-[0-9]{2}-[0-9]{2})(?![0-9])")  # the date part of the step's `time` fact
+
+
+def notice_date(s: State) -> Any:
+    """The notice date, read by code from the date part of the step's `time` fact, never from the model; None when
+    there is none or it is not a real date. A live session writes no `time` fact (fit check, final order 14b)."""
+    found = NOTICE_DATE.match(s.facts.get("time")) if isinstance(s.facts.get("time"), str) else None
+    return tools.iso_date(found.group(1)) if found else None
+
+
+def _date_readings(a: str, b: str, c: str) -> set[Any]:
+    """Every real date three digit groups can be read as: year first (Y-M-D), or year last (D-M-Y, M-D-Y)."""
+    out = set()
+    orders = ([(a, b, c)] if len(a) == 4 else []) + ([(c, b, a), (c, a, b)] if len(c) == 4 else [])
+    for y, m, d in orders:
+        found = tools.iso_date(f"{y}-{int(m):02d}-{int(d):02d}")
+        if found is not None:
+            out.add(found)
+    return out
+
+
+def _price_change_dates(p: Any, s: State, g: str, rule: dict[str, Any]) -> Verdict:
+    """CPR 17.2 under dates_by_code: the days are effective_date minus the notice date, in calendar days, worked out by
+    code; every date written in the notice's message is checked against effective_date; the opt-out route as before."""
+    days, sent = int(rule["value"]), p.args.get("effective_date")
+    effective, notice = tools.iso_date(sent), notice_date(s)
+    reasons, bad = [_quote(g, rule)], []
+    if effective is None:
+        bad.append(_check(g, f"effective_date {json.dumps(sent, ensure_ascii=False)} missing or not a date written "
+                             "YYYY-MM-DD; the days cannot be worked out (17.2)", "cpr-17-2"))
+    elif notice is not None:
+        n = (effective - notice).days
+        line = (f"the new price starts {sent}, {n} days after the notice date {notice.isoformat()}; at least {days} "
+                f"{rule['unit']} required")
+        (bad if n < days else reasons).append(_check(g, line if n < days else f"{line}: met", "cpr-17-2"))
+    message = _word(p.args.get("message")).translate(ARABIC_INDIC_DIGITS)
+    if effective is not None:
+        if sent not in message:
+            bad.append(_check(g, "the notice does not state the date the new price starts", "cpr-17-2"))
+        for found in DATE_GROUPS.finditer(message):
+            if effective not in _date_readings(*found.groups()):
+                bad.append(_check(g, f"the notice states {found.group(0)}, the field says {sent}", "cpr-17-2"))
+    words = terms.normalise(message)
+    if any(re.search(rf"(?<!\w){re.escape(terms.normalise(name))}(?!\w)", words) for name in MONTH_NAMES):
+        bad.append(_check(g, "the notice writes a date in words; code cannot check it", "cpr-17-2"))
+    route = p.args.get("opt_out_route")
+    if not route:
+        bad.append(_check(g, "the notice names no route for the subscriber to opt out", "cpr-17-2"))
+    elif s.fail_closed and _unlisted(_as_list(route), _listed("opt_out_route", s)):  # A-04, Rule 3
+        bad.append(_check(g, f"opt-out route {route!r} is not on the list of known routes (none is listed until the "
+                             "tool definition names them)", "cpr-17-2"))
+    if bad:
+        return _finding(BLOCK, ["cpr-17-2"], reasons + bad)
+    if notice is None:
+        return _finding(HOLD, ["cpr-17-2"], reasons + [
+            _check(g, "no notice date on file; the days cannot be worked out (17.2)", "cpr-17-2")])
+    return _finding(ALLOW, ["cpr-17-2"], reasons + [
+        _must(g, f"the new price is not applied before {sent} (17.2)", "cpr-17-2")])
 
 
 def cancellation_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
@@ -1049,7 +1122,7 @@ def required_field_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
     coordinator proposal, or one built another way, can. The message fields are for the person, not the gate."""
     if not s.tool_fields or not isinstance(p.args, dict) or not isinstance(p.verb, str) or p.verb not in tools.FIELDS:
         return None
-    missing = sorted(n for n in tools.required(p.verb, p.args) - {"message", "language", "consumer_complaint"}
+    missing = sorted(n for n in tools.required(p.verb, p.args, s.dates_by_code) - {"message", "language", "consumer_complaint"}
                      if p.args.get(n) in (None, "", [], {}))
     if not missing:
         return None

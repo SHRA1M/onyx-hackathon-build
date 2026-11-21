@@ -171,8 +171,10 @@ class Agent:
 
     def __init__(self, model: Model, retriever: Retriever, log: audit.AuditLog | None = None,
                  mandate_clauses: bool = True, recorded_mandate: list[str] | None = None,
-                 tool_calls: bool = False, prompt: str = PROMPT_V6, reads_all: bool = False) -> None:
+                 tool_calls: bool = False, prompt: str = PROMPT_V6, reads_all: bool = False,
+                 dates: bool = False) -> None:
         self.model, self.retriever, self.log = model, retriever, log
+        self.dates = dates  # final order 14b (dates_by_code): effective_date in place of notice_days on the tools
         self.reads_all = reads_all  # final order 9 (adviser_reads_all): also the lists `reads_lists_of` names
         self.tool_calls = tool_calls  # final order 5: prompt v6, the model answers through tool calls
         self.prompt = prompt  # under tool_calls: v6, or v6.1 (the revision lines, care only)
@@ -350,13 +352,13 @@ class Agent:
             if read_as:  # ruling on interim 9, question 2: logged by _run_tools with both values
                 self._reads.append({"field": "deadline.rule", "sent": arguments["deadline"]["rule"], "read_as": read_as})
                 arguments = {**arguments, "deadline": {**arguments["deadline"], "rule": read_as}}
-            found = tools.check(name, arguments, context, self.prompt)
+            found = tools.check(name, arguments, context, self.prompt, dates=self.dates)
             if found:
                 errors += [f"call {n} ({name}): {e}" for e in found]
                 continue
             self._person = self._person or arguments.get(tools.PERSON) is True
             proposals.append(Proposal(verb=name, target=arguments["target"],
-                                      args=tools.proposal_args(name, arguments, self.name),
+                                      args=tools.proposal_args(name, arguments, self.name, dates=self.dates),
                                       clause_ids=list(arguments["clause_ids"]), quote=arguments["quote"],
                                       rationale=arguments["rationale"]))
         return proposals, errors
@@ -367,7 +369,7 @@ class Agent:
         """A.5: every tool call is checked in code. A failed reply is logged with its reasons and never reaches the
         gate; the model is asked once more with the errors (request id `<id>-retry`, as replay is keyed by id). A
         second failure, or no tool call, leaves the output failed: the coordinator hands the step over in plain code."""
-        definitions = tools.definitions(self.verbs, context, prompt=self.prompt)
+        definitions = tools.definitions(self.verbs, context, prompt=self.prompt, dates=self.dates)
         messages = self.messages_v6(step, text, given, lang)
         out = AgentOutput(self.name, sources_used=[chunk_id(h) for h in hits],
                           sources_mandate=[chunk_id(m) for m in mandate])

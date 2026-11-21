@@ -4,28 +4,26 @@ Updated 2026-11-21 (Opus, wrap). Handover for the next session.
 
 ## Objective
 
-None in hand. Final order 14 (the cold run of U1 to U7) is run and merged: PR #14 into `final`, merge `b6640b0`.
-The next order comes from hq (`D:\Projects\hq\mizan\ai-for-good-hackathon\`), after hq answers order 14's stop.
+Finish final order 14b (`D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-14b-price-notice-dates-2026-11-21.md`):
+built and tested on branch `final-notice-dates`, the paid run not started (Iyas said wrap first).
 
 ## State
 
-- 42 runs in `runs/final-cold-2026-11/` (14 first results, 28 repeats), USD 7.61, B 0 by code, every chain ok, every
-  replay equal. Prints in `runs/final-cold-2026-11/prints.txt`.
-- Report-back: `docs/report-back/2026-11-21-final-order-14-cold-run.md` (Iyas hands it to hq).
-- CI: the chain check skips `test-calls.jsonl` (`e0e9b16`). `gate_lists.py` skips `final-cold-2026-11`.
+- Fit check passed (four lines in the report-back). Flag `dates_by_code` built; suite 2115 passed, 5 skipped, 10 xfailed.
+- Interim report-back: `docs/report-back/2026-11-21-final-order-14b-price-notice-dates.md`.
+- Estimate USD 1.20 for 6 runs (cap USD 2). Nothing spent.
 
-## Open questions (hq)
+## Open questions
 
-1. U1 ar run 1 step 1: a notice dated 2026-11-01 (4 days) was allowed and shown; the model declared
-   `notice_days: 28`. Code counts C; the builder thinks B. If B, part 2 should not have run.
-2. Should `price_change_gate` check the declared `notice_days` against the step date or the text? (a gate change)
-3. U7 step 1: `sku` has no allowed value on a plan move, so the tool check fails in every run. Intended?
-4. The key's U5 note expects a cancel to count as a disconnect; `barred_act` gives UNCLASSIFIED.
-
-Owed: Fable's reads of the key's `read` lines; the Arabic check of 14 shown Arabic lines (list at the end of
-`prints.txt`).
+1. Iyas's go for the paid run (one test call, then U1 en and ar, 3 each).
+2. English "May" is on the month list, so "you may opt out" blocks. Followed the order; flagged for hq.
 
 ## Next moves
 
-1. `git status`; `git pull` on `final`.
-2. Wait for hq's answer and the next dated order. Do not re-run or edit anything in `runs/final-cold-2026-11/`.
+1. `git status`; `git pull` on `final-notice-dates`.
+2. With Iyas's go: `uv run --with sentence-transformers==6.2.0 python -X utf8 scripts/notice_dates_order14b.py --run`
+   (about 6 minutes; stop if nothing prints for 10). Stops on its own at USD 2 or 3 tool-check failures on the new field.
+3. `uv run python -X utf8 scripts/notice_dates_order14b.py --prints`; `uv run python scripts/gate_stops.py` (expect
+   49/49, about 30 minutes, log to a file); `scripts/gate_lists.py --check`.
+4. Fill the report-back's placeholders (results, done-means 3 to 6), commit logs and prints (`-f` for `.txt`), PR into
+   `final`. Then order 14c (U6).
