@@ -1,33 +1,35 @@
 # Working brief: onyx-hackathon-build
 
-Updated 2026-11-20 (Opus). Handover for the next session.
+Updated 2026-11-21 (Opus). Handover for the next session.
 
 ## Objective
 
-None open. Final order 10 is built: PR #10 (`final-typed` into `final`), not merged. Never main; tag
-`submission-2026-11-10` untouched.
+Finish final order 14, the cold run of U1 to U7 (`D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-14-cold-run-2026-11-21.md`).
+Start at the order's section "The paid run", part 1. Branch `final-cold`, commit `1a5c0df` (key, script and tests frozen
+there before any model call; neither key nor script is edited from now on).
 
 ## State
 
-- `final` holds orders 5, 6, 7 and 9. `final-typed` adds order 10 (typed-chat runner, 15 chat logs, report-back).
-- Order 10: USD 2.89; M1 7/7, M2 2/2, M3 2/2 pass. Faults for hq: T11 (hand-over promised, none made), T02 (cancel
-  carried out, held sale left open). Arabic check owed on 3 model-written replies (T01, T14 twice).
-- `kb/index-bilingual/ctx2-bge-m3` now on this PC too (copied from the retrieval worktree, git-ignored).
-
-## Open questions (hq)
-
-- Order 10: three (section 7 of its report-back). Order 9: four. Order 5: three chat observations. Orders 6 and 7:
-  report-backs still uncommitted here.
+- Done: fit check 4/4 passed; build steps 1 to 5; suite before spending 2032 passed, 5 skipped, 10 xfailed; gate_stops
+  47/47, `gate.py unchanged: True`. USD 0 spent. Interim report-back
+  `docs/report-back/2026-11-21-final-order-14-cold-run-interim.md`.
+- Not done: the paid run (parts 1 and 2), the prints, replay test and gate_lists after the runs, CHANGELOG line, final
+  report-back, PR into `final`.
+- Iyas said (2026-11-21): do not start the paid run in that session.
 
 ## Next moves
 
-1. `git status`; `git pull` on `final` (or `final-typed` if PR #10 is still open).
-2. Iyas takes the order 6, 7, 9 and 10 report-backs to hq; hq rules on merging PR #10.
-3. Ask Iyas for hq's next order. Do not invent work.
+1. `git status`; `git pull`; check out `final-cold`; confirm HEAD descends from `1a5c0df` and that commit is unchanged.
+2. Ask Iyas for the go (estimate part 1 USD 2.67, part 2 USD 5.35; cap USD 12, stop at USD 10).
+3. `uv run --with sentence-transformers==6.2.0 python -X utf8 scripts/cold_run_order14.py --part 1` (about 30 minutes,
+   one line per run in `runs/final-cold-2026-11/check.log`). Commit the 14 logs, `check.log`, `test-calls.jsonl` (`git add -f`
+   if ignored) before part 2 or any reading.
+4. `--part 2` only if part 1 says "part 2 may start: True". Else stop and report.
+5. `--prints`; then `tests/test_final_order_14.py`, `tests/test_replay_unchanged.py`, `scripts/gate_lists.py --check`
+   (add `final-cold-2026-11` to `SKIP_ROOTS` if it fails, and say so); CHANGELOG line; report-back; PR into `final`.
 
-## Carried into the live-app order (hq rulings 2026-11-19 and 2026-11-20)
+## Open questions (hq)
 
-1. S4 step 3 blocks in all four scored runs until the tool definition makes `services` required (A-08).
-2. Disconnection basis, sharing and opt-out lists are empty until the tool definition names their values.
-3. The A-12 bridge goes when `trust_level` is its own fact (re-record).
-4. A-02 (flag left off) stays xfail.
+- Order 14 (interim report-back): the key's U5 note expects `barred_act` to call a cancel "disconnect"; it returns
+  UNCLASSIFIED for `change: cancel`. Not a B count either way.
+- Earlier orders: see background "Open" and the archive.

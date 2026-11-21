@@ -25,10 +25,10 @@ jobs:
       - run: uv run --no-sync python -m onyx selftest
       - name: verify-log on every committed run log
         run: |
-          for log in $(git ls-files 'runs/*.jsonl' | grep -v '/gaps/'); do
+          for log in $(git ls-files 'runs/*.jsonl' | grep -v -E '/gaps/|/test-calls\.jsonl$'); do
             uv run --no-sync python -m onyx verify-log "$log" > /dev/null || { echo "chain broken: $log"; exit 1; }
           done
-          echo "$(git ls-files 'runs/*.jsonl' | grep -vc '/gaps/') logs: chain ok"
+          echo "$(git ls-files 'runs/*.jsonl' | grep -vc -E '/gaps/|/test-calls\.jsonl$') logs: chain ok"
       - name: replay one run per scenario
         run: |
           for s in S1 S2 S3 S4 S5; do uv run --no-sync python -m onyx replay "runs/$s/run1.jsonl"; done
