@@ -155,7 +155,8 @@ def build(row: dict, case: dict, tool_fields: bool = False) -> tuple:
                        dates_by_code=s.get("dates_by_code", False),  # final order 14b: only rows that set it
                        authority_hold=s.get("authority_hold", False),  # final order 14c: only rows that set it
                        facts_by_code=s.get("facts_by_code", False),  # final order 14e: only rows that set it
-                       sender=s.get("sender", ""))
+                       sender=s.get("sender", ""),
+                       subscriber_wrote_care=s.get("subscriber_wrote_care", False))  # 14e amendment 1
     knowledge = gate.Knowledge.load()
     if "kb_status" in s:
         status = s["kb_status"]

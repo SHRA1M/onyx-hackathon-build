@@ -69,3 +69,17 @@ Two-way door: the flag is off on every old log (replays unchanged, 125 of 125), 
 1. S1 step 3: key hold, new runs block (above). Decide how the eval reads it before order 15's paid run.
 2. Order 15's script `scripts/rerecord_order15.py` is on branch `final-rerecord`, which was cut before this order. It calls `runs.record` with its defaults (checked with `git show`), so `facts_by_code` is on once that branch takes `final` after this merge. Its printed lines name only `dates_by_code` and `authority_hold`.
 3. The 5 logs that do not replay (listed above) were already unreplayable before this order.
+
+## Amendment 1 (built 2026-11-21)
+
+Order: `D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-14e-amendment-1-2026-11-21-fable.md`. Rule 2 only. No model call.
+
+What changed: code calls a `propose_sale` outbound only when the subscriber did not send this step **and** sent care no message earlier in the session. The coordinator now keeps whom each step went to (`recipients`, beside `senders`) and passes `subscriber_wrote_care` into `gate.State`. Where the subscriber already wrote to care, the model's `outbound` field decides, as before 14e. Rules 1, 3, 4 and 5 untouched. "Earlier in the same session" is read from what the coordinator keeps (steps released before this one, by step number), so the second stop condition did not arise.
+
+Checks:
+
+1. Three tests, failing first (`AttributeError: 'Coordinator' object has no attribute 'subscriber_wrote_care'`), then passing: `test_a1_1` (S1's shape: today's verdict, no marketing block), `test_a1_2` (S3's shape at 19:30: block, spam-calls-v4-15-4), `test_a1_3` (first system step, no subscriber message: marketing gate runs). Full suite (`runs/check-order14e-a1/suite.txt`): `2251 passed, 5 skipped, 10 xfailed in 625.91s`.
+2. Replay, flag forced on (`runs/check-order14e-a1/replay.txt`): **verdicts changed: 11** (was 33), **steps whose key says allow that now stop: 0**. All 11 are `S3-5-care propose_sale: hold -> block; rule 2`. S1 step 3 no longer changes. Nothing else changed.
+3. Brought in line: `tests/gate_checks.json` (the `marketing-outbound` row's `reads` names the amended rule 2; every `line` and `stops_at` after `gate.py` line 77 moved by 1, after line 360 by 2, for the two lines added); `tests/test_gate_proof.py` (`build` passes `subscriber_wrote_care`, off unless a row sets it); `docs/intent.json` (the new gate hash only). Stopping points still 52.
+
+Open item 1 above (S1 step 3) is closed by this amendment. Known and left, as the amendment says: a campaign offer pushed into a chat the subscriber opened about something else is outbound only if the model says so, the same as before 14e.

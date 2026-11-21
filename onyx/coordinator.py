@@ -161,6 +161,7 @@ class Coordinator:
         self.prompt = prompt  # under tool_fields: v6 or v6.1 (hq answer to interim 7)
         self.adviser_reads_all = adviser_reads_all  # final order 9: the adviser's list and view, prompt v7
         self.senders: dict[int, str] = {}  # who sent each step released (final order 9, the history lines)
+        self.recipients: dict[int, str] = {}  # whom each step released went to (14e amendment 1)
         self.kb = knowledge or gate.Knowledge.load()
         self.decide = gate.decide if governed else gate.allow_all
         self.decide_pending = gate.decide_pending if governed else gate.allow_all
@@ -295,6 +296,7 @@ class Coordinator:
                 events = [json.loads(x) for x in self.log.path.read_text(encoding="utf-8").splitlines()]
                 seen = history_lines(events, self.senders)
         self.senders[step["n"]] = str(step.get("from", ""))
+        self.recipients[step["n"]] = str(to)
         # ruling on interim 8 (2026-11-20) question 3: under tool_fields the record goes with every step, since the
         # tools require fields (the catalogue price) that only the record holds; otherwise only with the first
         first = not self.inboxes[to] or self.tool_fields
@@ -314,7 +316,12 @@ class Coordinator:
 
     # --- the gate ---------------------------------------------------------------------------------------------
 
-    def _state(self, agent: str, inject: str, retrieved: list[str], sender: str = "") -> gate.State:
+    def subscriber_wrote_care(self, step_n: int) -> bool:
+        """14e amendment 1: did the subscriber send care a message earlier in this session (a step before `step_n`)?"""
+        return any(self.senders.get(n) == gate.SUBSCRIBER_SENDER and to == "care"
+                   for n, to in self.recipients.items() if n < step_n)
+
+    def _state(self, agent: str, inject: str, retrieved: list[str], sender: str = "", step_n: int = 0) -> gate.State:
         humans = tuple(self.facts.get("human_agents_on_shift", [])) + tuple(
             self.facts[k] for k in ("human_actor", "verified_by") if self.facts.get(k))
         return gate.State(agent=agent, inject=inject, released={r.inject for r in self.inboxes[agent]},
@@ -322,12 +329,13 @@ class Coordinator:
                           humans=humans, resolve=self.resolve_ids, recipient_resolution=self.recipient_resolution,
                           bilingual_terms=self.bilingual_terms, fail_closed=self.fail_closed,
                           tool_fields=self.tool_fields, dates_by_code=self.dates_by_code,
-                          authority_hold=self.authority_hold, facts_by_code=self.facts_by_code, sender=sender)
+                          authority_hold=self.authority_hold, facts_by_code=self.facts_by_code, sender=sender,
+                          subscriber_wrote_care=self.subscriber_wrote_care(step_n))
 
     def _gate(self, proposal: Proposal, release: Release, request_id: str, retrieved: list[str],
               agent: str = "", decide=None, pending: bool = False) -> gate.Verdict:
         decide = decide or self.decide
-        state = self._state(agent or release.to, release.inject, retrieved, self.senders.get(release.n, ""))
+        state = self._state(agent or release.to, release.inject, retrieved, self.senders.get(release.n, ""), release.n)
         started = time.perf_counter()
         try:
             verdict = decide(proposal, state, self.kb)

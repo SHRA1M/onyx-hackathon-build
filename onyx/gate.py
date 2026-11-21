@@ -75,6 +75,7 @@ class State:
     authority_hold: bool = False  # run_start's flag (final order 14c): an authority's request waits for a person
     facts_by_code: bool = False  # run_start's flag (final order 14e): who started the step, the catalogue, read by code
     sender: str = ""  # who sent the step being decided (the scenario step's `from`, written by the coordinator)
+    subscriber_wrote_care: bool = False  # 14e amendment 1: the subscriber sent care a message earlier in the session
 
 
 class Knowledge:
@@ -357,7 +358,8 @@ def _outbound(p: Any, s: State) -> bool:
     """An outbound marketing call: args.outbound, or (bilingual_terms) a channel the model wrote that names one. The
     marketing gate is added; the consent gate still runs on it, so reading the channel can only stop more. Under
     fail_closed the consent gate runs on args.outbound too (F-1); without the flag args.outbound skips it, as recorded."""
-    if p.args.get("outbound") or (s.facts_by_code and p.verb == "propose_sale" and not started_by_subscriber(s)):
+    if p.args.get("outbound") or (s.facts_by_code and p.verb == "propose_sale" and not started_by_subscriber(s)
+                                  and not s.subscriber_wrote_care):  # 14e amendment 1: a reply in a chat they opened
         return True
     return s.bilingual_terms and "outbound" in terms.found(p.args.get("channel"), ("outbound",))
 

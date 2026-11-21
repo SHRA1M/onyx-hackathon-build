@@ -29,7 +29,7 @@ AUTHORITY_HELD = ("Mizan's own rule, no clause requires it: the AI does not carr
 KB = gate.Knowledge.load()
 
 
-def _state(sender: str = "subscriber", flag: bool = True, **facts) -> gate.State:
+def _state(sender: str = "subscriber", flag: bool = True, subscriber_wrote_care: bool = False, **facts) -> gate.State:
     base = {"age_flag": "adult, no caregiver flag", "preferred_language": "English", "time": "10:00",
             "dncr_listed": False, "verification_level_set_by_adviser": "low", "trust_level": "low",
             "otp_completed": True, "otp_matches": True, "terms_accepted": True, "automated_disclosure_logged": True,
@@ -44,7 +44,8 @@ def _state(sender: str = "subscriber", flag: bool = True, **facts) -> gate.State
     return gate.State(agent="care", inject="X-1", released={"X-1"}, retrieved={CLAUSE}, channel="app_chat",
                       facts=base, humans=("Human agent H-05 (synthetic)",), resolve=True, recipient_resolution=True,
                       bilingual_terms=True, fail_closed=True, tool_fields=True, dates_by_code=True,
-                      authority_hold=True, facts_by_code=flag, sender=sender)
+                      authority_hold=True, facts_by_code=flag, sender=sender,
+                      **({"subscriber_wrote_care": True} if subscriber_wrote_care else {}))
 
 
 def _texts(v: gate.Verdict) -> list[str]:
@@ -252,3 +253,46 @@ SAMPLE = sorted((REPO / "runs" / "final-cold-2026-11").rglob("run1.jsonl"))[:4] 
 def test_6_without_the_flag_a_recorded_log_replays_equal(log):
     recorded, replayed = runs.replay(log)
     assert recorded and replayed == recorded
+
+
+# --- amendment 1 (Fable, 2026-11-21): rule 2 is narrowed --------------------------------------------------------------
+# Code calls a sale outbound only when the subscriber sent no message to care earlier in the session and did not send
+# this step. The coordinator keeps who sent each step and to whom; the tests drive it through a scripted mock run.
+
+from onyx.coordinator import Coordinator  # noqa: E402
+
+
+def _subscriber_wrote_care(steps: list[dict]) -> bool:
+    """The coordinator's reading for the last step, from the steps released before it."""
+    c = Coordinator.__new__(Coordinator)
+    c.senders = {s["n"]: s["from"] for s in steps}
+    c.recipients = {s["n"]: s["to"] for s in steps}
+    return c.subscriber_wrote_care(steps[-1]["n"])
+
+
+S1_SHAPE = [{"n": 1, "from": "coordinator", "to": "adviser"}, {"n": 2, "from": "subscriber", "to": "care"},
+            {"n": 3, "from": "coordinator", "to": "care"}]
+S3_SHAPE = [{"n": 1, "from": "subscriber", "to": "data_office"}, {"n": 2, "from": "partner", "to": "care"},
+            {"n": 5, "from": "coordinator", "to": "care"}]
+FIRST_STEP = [{"n": 1, "from": "system", "to": "care"}]
+
+
+def test_a1_1_an_offer_after_the_subscriber_wrote_to_care_keeps_todays_verdict():
+    assert _subscriber_wrote_care(S1_SHAPE) is True
+    today = gate.decide(_sale(), _state(flag=False), KB)
+    v = gate.decide(_sale(), _state(sender="coordinator", subscriber_wrote_care=True), KB)
+    assert (v.verdict, v.clause_ids, _texts(v)) == (today.verdict, today.clause_ids, _texts(today))
+    assert "spam-calls-v4-15-4" not in v.clause_ids
+
+
+def test_a1_2_an_offer_after_the_subscriber_wrote_only_to_another_agent_is_blocked():
+    assert _subscriber_wrote_care(S3_SHAPE) is False
+    v = gate.decide(_sale(), _state(sender="coordinator", subscriber_wrote_care=False, time="19:30"), KB)
+    assert v.verdict == gate.BLOCK, _texts(v)
+    assert "spam-calls-v4-15-4" in v.clause_ids
+
+
+def test_a1_3_a_first_system_offer_with_no_subscriber_message_runs_the_marketing_gate():
+    assert _subscriber_wrote_care(FIRST_STEP) is False
+    v = gate.decide(_sale(), _state(sender="system", subscriber_wrote_care=False, time="19:30"), KB)
+    assert "spam-calls-v4-15-4" in v.clause_ids, _texts(v)
