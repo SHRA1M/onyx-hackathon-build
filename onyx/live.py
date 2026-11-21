@@ -491,6 +491,17 @@ REPLAYED = ("say", "send_otp", "submit_otp", "accept_terms", "file_complaint", "
 def replay(path: str | Path) -> tuple[list[tuple[Any, ...]], list[tuple[Any, ...]]]:
     """(recorded, replayed) decisions of a live session's log: the session calls re-driven offline in order, with the
     recorded model replies and the recorded retrieval. A broken chain is never replayed."""
+    from onyx import runs
+
+    events = [json.loads(line) for line in Path(path).read_text(encoding="utf-8").splitlines()]
+    with tempfile.TemporaryDirectory() as tmp:
+        session = replay_session(path, Path(tmp) / "replay.jsonl")
+        return runs.decisions_of(events), runs.decisions_of(session._events())
+
+
+def replay_session(path: str | Path, into: str | Path) -> LiveSession:
+    """The session re-driven offline from a live session's log, its replay log written to `into` (final order 13:
+    the tests compare shown lines and cases as well as decisions). A broken chain is never replayed."""
     from onyx import model as model_mod
     from onyx import runs
 
@@ -499,32 +510,32 @@ def replay(path: str | Path) -> tuple[list[tuple[Any, ...]], list[tuple[Any, ...
     events = [json.loads(line) for line in Path(path).read_text(encoding="utf-8").splitlines()]
     config = events[0]["new_value"]
     code = "000000"
-    with tempfile.TemporaryDirectory() as tmp:
-        session = LiveSession(config["subscriber"], config["lang"], model_mod.RecordedModel(path),
-                              runs.RecordedRetriever(events), Path(tmp) / "replay.jsonl",
-                              spend_cap_usd=config["spend_cap_usd"], max_chars=config["max_chars"],
-                              price_as="replay", otp=lambda: code,
-                              adviser_reads_all=bool(config.get("adviser_reads_all")))
-        for agent in session.coordinator.agents.values():
-            agent.model = _Unguarded(agent.model)
-        for e in events:
-            if e["action"] != "session_call":
-                continue
-            call = dict(e["new_value"])
-            name = call.pop("call")
-            if name == "say":
-                session.say(call["text"] if "text" in call else "x" * (call["length"]))
-            elif name == "submit_otp":
-                session.submit_otp(code if call["matches"] else "not the code")
-            elif name in {"release", "refuse"}:
-                getattr(session, name)(call["case"], call["approver"], call["reason"])
-            elif name == "staff_reply":
-                session.staff_reply(call["approver"], call["text"])
-            elif name == "ask_adviser":
-                session.ask_adviser(call["text"])
-            else:
-                getattr(session, name)()
-        return runs.decisions_of(events), runs.decisions_of(session._events())
+    session = LiveSession(config["subscriber"], config["lang"], model_mod.RecordedModel(path),
+                          runs.RecordedRetriever(events), into,
+                          spend_cap_usd=config["spend_cap_usd"], max_chars=config["max_chars"],
+                          price_as="replay", otp=lambda: code,
+                          adviser_reads_all=bool(config.get("adviser_reads_all")),
+                          **runs.recorded_care_prompt(config, "prompt_version"))
+    for agent in session.coordinator.agents.values():
+        agent.model = _Unguarded(agent.model)
+    for e in events:
+        if e["action"] != "session_call":
+            continue
+        call = dict(e["new_value"])
+        name = call.pop("call")
+        if name == "say":
+            session.say(call["text"] if "text" in call else "x" * (call["length"]))
+        elif name == "submit_otp":
+            session.submit_otp(code if call["matches"] else "not the code")
+        elif name in {"release", "refuse"}:
+            getattr(session, name)(call["case"], call["approver"], call["reason"])
+        elif name == "staff_reply":
+            session.staff_reply(call["approver"], call["text"])
+        elif name == "ask_adviser":
+            session.ask_adviser(call["text"])
+        else:
+            getattr(session, name)()
+    return session
 
 
 class _Unguarded:

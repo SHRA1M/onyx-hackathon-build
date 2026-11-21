@@ -21,7 +21,7 @@ from collections.abc import Callable
 
 from onyx import audit, cost, data, kb
 from onyx import model as model_mod
-from onyx.agents.base import PROMPT_V6, PROMPT_VERSION
+from onyx.agents.base import PROMPT_V6, PROMPT_V6_1, PROMPT_V6_2, PROMPT_VERSION
 
 SCENARIOS = ("S1", "S2", "S3", "S4", "S5")  # the demo set; the unseen bank is never recorded or scored
 LANGS = ("en", "ar")
@@ -140,6 +140,22 @@ class RecordedRetriever:
         return [kb.get_chunk(*chunk.split(":", 1)) for chunk in self.by_text.get(query, [])]
 
 
+CARE_PROMPTS = (PROMPT_V6, PROMPT_V6_1, PROMPT_V6_2)  # the care prompt versions a tool_fields log can be replayed on
+
+
+def recorded_care_prompt(config: dict[str, Any], key: str) -> dict[str, str]:
+    """Final order 13: the care prompt a tool_fields log is replayed on, read from the log's own run_start (`prompt` on a
+    scored run, `prompt_version` on a live session), never from a default. A version the code does not know, or none
+    recorded, is refused. A log without tool_fields never used the v6 prompts: nothing is passed, as before."""
+    if not config.get("tool_fields"):
+        return {}
+    version = config.get(key)
+    if version not in CARE_PROMPTS:
+        raise ValueError(f"care prompt {version!r} recorded on this log ({key}) is not one the code knows "
+                         f"({', '.join(CARE_PROMPTS)}); not replayed")
+    return {"prompt": version}
+
+
 REPLAY_SET_KEYS = {"answer_keys", "lang", "mode", "clause_resolution", "recipient_resolution", "bilingual_terms",
                    "fail_closed", "tool_fields", "adviser_reads_all", "adviser_prompt",
                    "adviser_conversation_cap"}  # start() writes these
@@ -196,7 +212,8 @@ def _replayed(path: str | Path, recipient_resolution: bool | None,
                                       recorded_mandates=recorded_mandates, resolve_ids=resolve,
                                       recipient_resolution=recipients, bilingual_terms=bilingual,
                                       fail_closed=closed, tool_fields=bool(config.get("tool_fields")),
-                                      adviser_reads_all=bool(config.get("adviser_reads_all")))
+                                      adviser_reads_all=bool(config.get("adviser_reads_all")),
+                                      **recorded_care_prompt(config, "prompt"))
         run.start(**{k: v for k, v in config.items() if k not in REPLAY_SET_KEYS})
         run.run()
         for e in events:

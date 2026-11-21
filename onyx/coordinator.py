@@ -187,6 +187,10 @@ class Coordinator:
                                                 **({"adviser_reads_all": True, "adviser_prompt": PROMPT_V7,
                                                     "adviser_conversation_cap": ADVISER_CONVERSATION_CAP}
                                                    if self.adviser_reads_all else {}),
+                                                # final order 13: a new tool_fields log always names its care prompt,
+                                                # so its replay reads it (runs.record and a live session name it too)
+                                                **({"prompt": self.prompt} if self.tool_fields and not
+                                                   {"prompt", "prompt_version"} & config.keys() else {}),
                                                 **config})
         if self.tool_fields:
             self._sign_in()
