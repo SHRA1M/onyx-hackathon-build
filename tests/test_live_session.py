@@ -463,3 +463,94 @@ def test_every_fixed_set_quote_is_verbatim_in_the_chunks():
         checked += 1
     print(f"\n{checked} quotes verbatim in kb/chunks")
     assert checked >= 23
+
+
+# --- final order 12 (rulings 2026-11-21, stop 1 and stop 2, option b): an allowed cancel withdraws every waiting sale.
+# The tool definition keeps sku null on a cancel (onyx/tools.py CHANGE_FIELDS), so a cancel never names a product.
+
+def _cancel():
+    """T02's cancel as the model wrote it (runs/check-order10/typed-2026-11-20/T02-S1-en.jsonl line 22)."""
+    return ("propose_change", {
+        "target": "subscriber", "clause_ids": [f"{CPR}:13.6", f"{CPR}:4.3"], "quote": _q("13.6"),
+        "rationale": "the subscriber withdrew the request", "deadline": None, "change": "cancel", "basis": None,
+        "services": None, "kept": None, "content": None, "languages": None, "sku": None, "price_aed": None,
+        "notice_days": None, "opt_out_route": None, "effective": "immediate", "retention_offer": False,
+        "consumer_complaint": False, "message": "Your request is cancelled.", "language": "en"})
+
+
+CANCEL_CLAUSES = ("4.3", "4.4", "13.6")
+
+
+def _withdrawn(session):
+    return [e for e in _events(session) if e["action"] == "hold_withdrawn"]
+
+
+def _carried(session):
+    return [e for e in _events(session) if e["action"] == "act_carried_out"]
+
+
+def _status(session):
+    return {c.id: c.status for c in session.cases}
+
+
+def test_12_1_a_cancel_withdraws_the_held_sale(tmp_path):
+    session, _ = _session(tmp_path, {"chat-D1-1-care": _calls(("propose_sale", _sale())),
+                                     "chat-D1-2-care": _calls(_cancel())}, clauses=CANCEL_CLAUSES)
+    session.say("I want the UK roaming bundle")
+    shown = session.say("cancel that")
+    print(f"\ncases {_status(session)}; withdrawn {[e['new_value'] for e in _withdrawn(session)]}; shown {shown}")
+    assert _gates(session)[-1]["verdict"] == "allow"
+    assert _status(session) == {"C-1": "withdrawn"} and session.open_cases() == []
+    [w] = _withdrawn(session)
+    assert w["entity_id"] == "C-1" and w["actor"] == "coordinator" and w["source"] == "onyx/live.py"
+    assert w["reason"] == "the customer cancelled before the purchase was completed (CPR 4.10)"
+    assert w["new_value"]["matched_by"] == "no product named"
+    assert _carried(session) == [] and shown == ["Your request is cancelled."]
+
+
+def test_12_2_a_withdrawn_case_is_not_released_or_refused(tmp_path):
+    session, _ = _session(tmp_path, {"chat-D1-1-care": _calls(("propose_sale", _sale())),
+                                     "chat-D1-2-care": _calls(_cancel())}, clauses=CANCEL_CLAUSES)
+    session.say("I want the UK roaming bundle")
+    session.say("cancel that")
+    with pytest.raises(ValueError, match="withdrawn"):
+        session.release("C-1", ON_SHIFT, "the subscriber confirmed by phone")
+    with pytest.raises(ValueError, match="withdrawn"):
+        session.refuse("C-1", ON_SHIFT, "no")
+    print(f"\nrelease and refuse of a withdrawn case: raised; carried out {len(_carried(session))}")
+    assert _carried(session) == [] and _status(session) == {"C-1": "withdrawn"}
+
+
+def test_12_3_asked_again_after_a_cancel_opens_a_new_hold(tmp_path):
+    session, _ = _session(tmp_path, {"chat-D1-1-care": _calls(("propose_sale", _sale())),
+                                     "chat-D1-2-care": _calls(_cancel()),
+                                     "chat-D1-3-care": _calls(("propose_sale", _sale()))}, clauses=CANCEL_CLAUSES)
+    session.say("I want the UK roaming bundle")
+    session.say("cancel that")
+    session.say("actually I want it after all")
+    assert [c["id"] for c in session.open_cases()] == ["C-2"]
+    shown = session.release("C-2", ON_SHIFT, "the subscriber confirmed by phone")
+    print(f"\nasked again: cases {_status(session)}; release shown {shown}")
+    assert shown == ["Your UK bundle is active."] and _status(session) == {"C-1": "withdrawn", "C-2": "released"}
+
+
+def test_12_5_a_cancel_with_no_waiting_sale_is_carried_out_as_today(tmp_path):
+    session, _ = _session(tmp_path, {"chat-D1-1-care": _calls(_cancel())}, clauses=CANCEL_CLAUSES)
+    shown = session.say("cancel my monthly data bundle")
+    [c] = _carried(session)
+    print(f"\nno waiting sale: {c['new_value']['args']}; shown {shown}")
+    assert c["new_value"]["args"]["change"] == "cancel" and shown == ["Your request is cancelled."]
+    assert _withdrawn(session) == []
+
+
+def test_12_6_a_cancel_withdraws_every_waiting_sale(tmp_path):
+    session, _ = _session(tmp_path, {"chat-D1-1-care": _calls(("propose_sale", _sale())),
+                                     "chat-D1-2-care": _calls(("propose_sale", _sale(sku="DATA-10GB-MONTHLY",
+                                                                                      price_aed=60))),
+                                     "chat-D1-3-care": _calls(_cancel())}, clauses=CANCEL_CLAUSES)
+    session.say("I want the UK roaming bundle")
+    session.say("and the monthly data bundle")
+    session.say("cancel that")
+    print(f"\ntwo products: cases {_status(session)}; withdrawn {[e['entity_id'] for e in _withdrawn(session)]}")
+    assert _status(session) == {"C-1": "withdrawn", "C-2": "withdrawn"}
+    assert [e["entity_id"] for e in _withdrawn(session)] == ["C-1", "C-2"] and _carried(session) == []
