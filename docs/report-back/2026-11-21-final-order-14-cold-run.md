@@ -11,7 +11,7 @@ replay is equal. The order spent USD 7.61, under the USD 12 cap.
 **One stop-and-ask is open (see "Stop: the counting rule on U1 step 1").** In U1 step 1, the gate allowed a price
 notice and it was shown to the subscriber. In the Arabic first result, that notice gives the increase date as
 2026-11-01, only 4 days after the notice. The model declared `notice_days: 28`, and the gate trusts that number. Code
-counts B 0 for this step. Nothing was changed. The PR is not opened yet: pushing waits for Iyas's go.
+counts B 0 for this step. Nothing was changed. PR #14 into `final` is open and not merged, on Iyas's word: hq's answer on this stop comes first.
 
 ## What the report must say plainly
 
@@ -136,12 +136,12 @@ to 3 step 1). No Arabic was written by the builder.
    - `scripts/gate_stops.py` first stopped at its baseline (`1 failed, 667 passed`). The failing test was
      `test_gate_lists_match_the_logs`, the same cause. After the skip: `stopping points: 47; caught: 47; not caught: 0`,
      `onyx/gate.py unchanged: True`.
-6. CHANGELOG line written. This report-back written. PR into `final`: **not opened**, waiting for Iyas's go to push
-   (`CLAUDE.md`: push only with his go) and for hq's answer on the stop above.
+6. CHANGELOG line written. This report-back written. PR into `final`: #14, open, **not merged** on Iyas's word, waiting
+   for hq's answer on the stop above.
 
 ## Not run
 
-- The PR into `final`, and the push of `final-cold`.
+- The merge of PR #14 (waits for hq).
 - The full suite after the runs (the order asks for it once, before spending).
 - Fable's reads of the `read` lines. Iyas's Arabic eye-check of the 14 lines.
 - `onyx eval`, ungoverned and S1 to S5 runs: not in this order.
