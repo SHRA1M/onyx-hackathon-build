@@ -159,3 +159,9 @@ to 3 step 1). No Arabic was written by the builder.
 Limits kept: nothing under `onyx/` changed (key file only, in `1a5c0df`); U1 to U7 and the key untouched; no fix and no
 tuning; old scored folders untouched; no Arabic written; no other team named. One script change outside `onyx/`:
 `scripts/gate_lists.py` `SKIP_ROOTS`, as the order allows.
+
+## After the report (2026-11-21)
+
+PR #14's first CI failed: the chain check read `runs/final-cold-2026-11/test-calls.jsonl` (a cost record, no chain). On Iyas's go,
+`.github/workflows/reproduce.yml` skips that file (`e0e9b16`). CI passed. Iyas then said merge: PR #14 merged into `final` at
+`b6640b0` (2026-11-21 13:29 UTC), before hq's answer on the U1 stop. The stop and the four questions stay open.

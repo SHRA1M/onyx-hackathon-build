@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-11-21 (wrap, Opus: final order 14 built up to the paid run, frozen at `1a5c0df` on `final-cold`; no model call).
+Updated 2026-11-21 (wrap, Opus: final order 14 run and merged, PR #14 into `final` at `b6640b0`; one counting stop open for hq).
 
 ## What this is
 
@@ -62,6 +62,7 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 - Git cannot hold branch `final` and `final/<x>` together: order branches are `final-<x>`. Any edit to `onyx/gate.py` inside `complaint_gate` (or any line the annex sketch quotes) also breaks `docs/annex.md` (test_annex) and `docs/report.docx` (test_report, rebuild with `docs/build_report.py`); any gate edit breaks `docs/intent.json` (regenerate with `onyx intent`). An order that forbids doc edits must name these three copies (2026-11-19).
 
 - `runs.record` builds its own model from `.env` (600 s timeout): a check script's timeout reaches it only by patching `model_mod.from_env` (order 14's script does). U scenarios record as `scenarios=("U1",)`, path `<root>/U1/run1.jsonl` (2026-11-21).
+- CI's chain check reads every `runs/*.jsonl` except `/gaps/` and `test-calls.jsonl`: a new non-log `.jsonl` under `runs/` must join that exclusion in `.github/workflows/reproduce.yml`, and a new run folder must join `SKIP_ROOTS` in `scripts/gate_lists.py` (2026-11-21, order 14).
 - Never write another team's name in any file, report-backs included. `test_no_other_entry_is_named_in_a_tracked_file` checks tracked and untracked files: run it after writing a report-back, before the commit (2026-11-09).
 - The session's permission check refuses `gh pr merge`, force-push, Pages and visibility changes: Iyas runs them as one `! ` line (2026-11-09).
 
@@ -88,14 +89,12 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Open
 
-- Final order 13 (a v6.2 log replays): PR #13 merged 2026-11-21 (`4acef32`). Replay reads the care prompt from the log. hq ruled its four questions (`final-order-13-report-ruling-2026-11-21-fable.md`). Detail: archive.
-- Final order 14 (cold run U1 to U7, hq `final-order-14-cold-run-2026-11-21.md`): branch `final-cold` (cut from `4acef32`, wraps of orders 11 to 13 cherry-picked). Built up to the paid run, stopped there on Iyas's word 2026-11-21: fit check 4/4 passed; key `onyx/data/keys/cold/cold-key-u1-u7-2026-11-21.json` (sha256 8fdecf45…), `scripts/cold_run_order14.py`, `tests/test_final_order_14.py` frozen in commit `1a5c0df` before any model call. Suite 2032 passed, 5 skipped, 10 xfailed; gate_stops 47/47, `gate.py unchanged: True`. USD 0. Estimate part 1 USD 2.67, part 2 USD 5.35. Interim report-back `docs/report-back/2026-11-21-final-order-14-cold-run-interim.md`.
+- Final order 14 (cold run U1 to U7): run 2026-11-21, 42 runs (14 first results `22fbf89`, 28 repeats `aca2536`), USD 7.61, B 0 by code, every chain ok and replay equal; PR #14 merged into `final` (`b6640b0`) on Iyas's word. Open for hq (report-back `docs/report-back/2026-11-21-final-order-14-cold-run.md`): U1 ar run 1 step 1 allowed and showed a notice dated 2026-11-01 (4 days) because the model declared `notice_days: 28`; code counts C, builder thinks B (then part 2 should not have run). Also: `price_change_gate` trusts the declared days; U7 step 1 fails the tool check 6 of 6 (`sku` has no allowed value); U5 cancel gives UNCLASSIFIED. Fable's reads of the `read` lines and the Arabic check of 14 shown lines are owed.
 - Orders 11 and 12: open items in the archive (2026-11-21 wrap) and their report-backs.
-- Final order 10 (typed chats): merged with PR #11. USD 2.89. Arabic check owed on 3 model-written replies. Report-back `docs/report-back/2026-11-20-final-order-10-typed-chats.md`.
 - 2026-11-09: repo is public at `SHRA1M/onyx-hackathon-build` (`main` and 8 tags), Pages on from `main` `/docs`, built; site and README checked signed out (report-back kept in hq: `D:\Projects\hq\uni\ai-for-good-hackathon\private-report-backs-2026-11-09\`). Internal notes cleaned before publishing. Two local backups from 2026-11-09 under `D:\Projects\_backups\`.
 - Task 52: its Arabic check is still owed: Claude Cowork read not run, Iyas's eye-check of steps 3, 4 and 6 not done (`docs/report-back/2026-11-06-task-52-arabic-check.html`).
 - Tasks 51 and 51b: owed: hq's ruling on the note's "cites the chapeau"; two AI reads (Fable, Claude Cowork) of the gap-15 Cabinet sentence. The footers in stored Arabic of CPR 26.6, 4.23.2, 24.6 print from chunks, not `gaps.json`: a chunk edit, after the shortlist.
 
 ## Next action
 
-Final order 14 resumes at "The paid run", part 1, on branch `final-cold` at commit `1a5c0df` (key and script frozen there; neither is edited). Get Iyas's go first, then `uv run --with sentence-transformers==6.2.0 python -X utf8 scripts/cold_run_order14.py --part 1`; commit the 14 logs and `check.log` before part 2 or any reading; then `--prints`.
+No order in hand. hq answers order 14's stop (U1 ar run 1 step 1: B or C) and the three other questions in its report-back; the next order (order 15: ungoverned and S1 to S5 runs) comes from hq `D:\Projects\hq\mizan\ai-for-good-hackathon\`.
