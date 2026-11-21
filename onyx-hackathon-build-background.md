@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-11-21 (wrap, Opus: order 14d merged, PR #17 at `fb3f473`; order 15 with amendment 1 built on `final-rerecord` at `9290e20`, no model call).
+Updated 2026-11-21 (wrap, Opus: order 15 with amendment 1 built, `9290e20`, no model call).
 
 ## What this is
 
