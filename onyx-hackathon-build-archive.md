@@ -1293,3 +1293,11 @@ Moved from background:
 - Tests 27 (13 failed on `f91637a`, 27 pass). Replay 6 changed, all expected. gate_checks.json: 144 lines remapped, rows `notice-language-letters` and `notice-by-code`; proof builder passes `notice_by_code`; stop count 54. intent.json: gate sha only.
 - Found: on a hold the model gets no second try (scenario run: step ends; live: a case with the fixed held sentence). The tool-fields prompt line "Write every message in the language of this run" explains the English-only notices.
 - Push and `gh pr create` were refused by the auto-mode permission check; Iyas pushed and opened PR #20 himself, and it was merged into `final` the same night.
+
+## 2026-11-21: Order 14h fit check, stopped
+
+- Branch `final-data-by-code` cut from `final` (`8ff02aa`); the unpushed 14g wrap commits of `final-notice-by-code` merged into it, so they reach `final` with this PR.
+- Order filed at `docs/work-orders/2026-11-21-final-order-14h-account-data-and-renewals-by-code.md`. Fit check `scripts/data_fit_check_14h.py` (wraps `gate.decide` in replay, as 14g's), output `runs/check-order14h/fit-check.txt`: 368 logs, 5 not replayed (same five as 14g).
+- Stopped: line 2 count 8 not 0 (all `runs/u8/` pre-52b logs, no `fail_closed`, no `recipient_resolution`; under `fail_closed` both sharing lists are empty, so none can be allowed). Line 3: no recorded reply on a tdra step (tdra steps go to the tdra agent); a reply with recipient "TDRA" resolves to third_party. Senders also include coordinator, system, human, staff, and `judge` (inject, code only). Lines 4 and 6: 0.
+- Design noted for the build: State needs the flag `data_by_code` and the session's `records` (subscriber, account) from `Coordinator.record`, since `State.facts` mixes in step facts; `data_gate` last in `_decide` (same line, no shift); a State field shifts gate lines, so remap `tests/gate_checks.json` and add rows for the new stopping points.
+- Tests drafted in `tests/test_final_order_14h.py` (uncommitted; test 3 written as option (a) of question 2). Interim report-back `docs/report-back/2026-11-21-final-order-14h-fit-check-stop.md`. No model call.
