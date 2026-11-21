@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-11-21 (wrap: 14e and its amendment 1 merged; order 14f built, PR #19 into `final` open, not merged; no model call).
+Updated 2026-11-21 (wrap: 14f and its amendment 1 merged; order 14g built and merged into `final` (PR #20); no model call).
 
 ## What this is
 
@@ -87,15 +87,16 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 "`, inside Python strings meant for a file.
 
-- `tests/gate_checks.json`: when gate.py lines move, remap `line`/`stops_at` by a line diff and a regex on the text; rewriting it with `json.dumps` changes its whole formatting (2026-11-21).
+- `tests/gate_checks.json`: when gate.py lines move, remap `line`/`stops_at` by a line diff against the old gate.py; write it back with `json.dumps(ensure_ascii=False, indent=2)` plus a newline, or the whole file's formatting changes (2026-11-21).
 
 ## Open
 
 - Final order 14e and amendment 1: merged into `final` (`c65f733`), flag `facts_by_code`. Amendment 1: rule 2 counts a sale as outbound only when the subscriber has not written to care earlier in the session (`Coordinator.subscriber_wrote_care`); replay 11 changed, all S3 step 5 hold to block.
-- Final order 14f (message by code): PR #19 `final-message-by-code` into `final`, open, not merged (`7f150a2`). Flag `message_by_code` (on for new runs and live); `message_gate` runs last in `_decide` and reads the shown message: price equals `price_aed`; a price or unheld product in a cancel is a 13.8 offer; another date in a cancel blocks (13.6); a price notice names its route (`demo.json` `operator.cancellation_channel_names`, code-only); a promised value and unit needs a cited rule, the deadline field or the item term. Replay 368 logs: 0 changed, 0 key-allow stops, 0 cancels stop. Suite 2279 passed; gate_stops 52/52 (`message_gate` returns a computed verdict, so it is not counted; guarded by `tests/test_final_order_14f.py`). Known and left: plain "N days" (en/ar) is not read by the deadline check. Report-back `docs/report-back/2026-11-21-final-order-14f-message-by-code.md`.
+- Final order 14f and amendment 1 (message by code): merged into `final` (`028d4aa`), flag `message_by_code`; `message_gate` reads the shown message (price, offer in a cancel, cancel date, opt-out route, promised deadlines incl. plain days). Details in the archive.
+- Final order 14g (notice by code): merged into `final` via PR #20 (`4440a28`). Flag `notice_by_code` (on for new runs and live). `notice_gate` (last in `_decide`, holds only): a notice's message must state the `due_date`/`planned_interruption` dates on file, no date off the file, a month only inside a full word date, every money figure on file. `_language`: a needed language counts only when its letters are at least 25% of the message. Replay: 6 changed, exactly the six English-only S4 notices Fable expected; 0 other key-allow stops. Suite 2361 passed; gate_stops 54/54. Open for hq: the tool-fields prompt says "write every message in the language of this run" while v6.1 asks for a bilingual notice (S4 in paid runs). Report-back `docs/report-back/2026-11-21-final-order-14g-notice-by-code.md`.
 - Final order 15 (re-record) with amendment 1 (34 runs: S1 to S5 en/ar governed and ungoverned once, U1 to U7 ungoverned once): built and committed on branch `final-rerecord` (`9290e20`), not pushed as a PR yet. **No model call made, USD 0.** The paid run starts in a fresh session after hq's go (a gate check is running in hq; a fix may come first). Run: `uv run --with sentence-transformers==6.2.0 python -X utf8 scripts/rerecord_order15.py --part 1`, then `--part 3`, then `--part 4` (committing each part); then `onyx eval --runs runs/final-2026-11 --out eval/final-2026-11` and `scripts/rerecord_order15_prints.py`. Estimate USD 11.18; cap USD 13, stop before the next run at USD 12.50 (Iyas). Suite before spend 2223 passed. Interim report-back `docs/report-back/2026-11-21-final-order-15-rerecord-interim.md`.
 - 2026-11-09: repo is public at `SHRA1M/onyx-hackathon-build` (`main` and 8 tags), Pages on from `main` `/docs`, built; site and README checked signed out (report-back kept in hq: `D:\Projects\hq\uni\ai-for-good-hackathon\private-report-backs-2026-11-09\`). Internal notes cleaned before publishing. Two local backups from 2026-11-09 under `D:\Projects\_backups\`.
 
 ## Next action
 
-Iyas merges PR #19 when CI passes. Then hq's next order (14g, the disconnection notice, is named in 14f as separate), or order 15's paid run on `final-rerecord` after merging `final` into it (so the run has `facts_by_code` and `message_by_code`), on hq's go.
+Hq's answer on the notice-language prompt line, and order 15's paid run on `final-rerecord` after merging `final` into it (so it has `facts_by_code`, `message_by_code`, `notice_by_code`), on hq's go.
