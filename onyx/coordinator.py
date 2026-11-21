@@ -138,7 +138,7 @@ class Coordinator:
                  resolve_ids: bool = True, recipient_resolution: bool = True,
                  bilingual_terms: bool = True, fail_closed: bool = True, tool_fields: bool = False,
                  prompt: str = "v6", adviser_reads_all: bool = False, dates_by_code: bool = False,
-                 authority_hold: bool = False, facts_by_code: bool = False) -> None:
+                 authority_hold: bool = False, facts_by_code: bool = False, message_by_code: bool = False) -> None:
         if lang not in {"en", "ar"}:
             raise ValueError(f"language {lang!r}: en or ar")
         if adviser_reads_all and not tool_fields:
@@ -148,6 +148,7 @@ class Coordinator:
         self.dates_by_code = dates_by_code  # final order 14b: off only to replay a log recorded without it
         self.authority_hold = authority_hold  # final order 14c: off only to replay a log recorded without it
         self.facts_by_code = facts_by_code  # final order 14e: off only to replay a log recorded without it
+        self.message_by_code = message_by_code  # final order 14f: off only to replay a log recorded without it
         self.scenario, self.lang, self.governed = scenario, lang, governed
         self.sid = scenario["id"]
         self.log = audit.AuditLog(log_path)
@@ -161,6 +162,7 @@ class Coordinator:
         self.prompt = prompt  # under tool_fields: v6 or v6.1 (hq answer to interim 7)
         self.adviser_reads_all = adviser_reads_all  # final order 9: the adviser's list and view, prompt v7
         self.senders: dict[int, str] = {}  # who sent each step released (final order 9, the history lines)
+        self.step_texts: dict[int, str] = {}  # each released step's text (14f amendment 1 stop 2: the file's own words)
         self.recipients: dict[int, str] = {}  # whom each step released went to (14e amendment 1)
         self.kb = knowledge or gate.Knowledge.load()
         self.decide = gate.decide if governed else gate.allow_all
@@ -194,6 +196,7 @@ class Coordinator:
                                                 **({"dates_by_code": True} if self.dates_by_code else {}),
                                                 **({"authority_hold": True} if self.authority_hold else {}),
                                                 **({"facts_by_code": True} if self.facts_by_code else {}),
+                                                **({"message_by_code": True} if self.message_by_code else {}),
                                                 **({"adviser_reads_all": True, "adviser_prompt": PROMPT_V7,
                                                     "adviser_conversation_cap": ADVISER_CONVERSATION_CAP}
                                                    if self.adviser_reads_all else {}),
@@ -296,6 +299,7 @@ class Coordinator:
                 events = [json.loads(x) for x in self.log.path.read_text(encoding="utf-8").splitlines()]
                 seen = history_lines(events, self.senders)
         self.senders[step["n"]] = str(step.get("from", ""))
+        self.step_texts[step["n"]] = step.get(f"text_{self.lang}", "")  # 14f amendment 1 stop 2: the operator's file
         self.recipients[step["n"]] = str(to)
         # ruling on interim 8 (2026-11-20) question 3: under tool_fields the record goes with every step, since the
         # tools require fields (the catalogue price) that only the record holds; otherwise only with the first
@@ -330,7 +334,10 @@ class Coordinator:
                           bilingual_terms=self.bilingual_terms, fail_closed=self.fail_closed,
                           tool_fields=self.tool_fields, dates_by_code=self.dates_by_code,
                           authority_hold=self.authority_hold, facts_by_code=self.facts_by_code, sender=sender,
-                          subscriber_wrote_care=self.subscriber_wrote_care(step_n))
+                          message_by_code=self.message_by_code,
+                          subscriber_wrote_care=self.subscriber_wrote_care(step_n),
+                          file_texts=gate.file_texts([(n, self.senders.get(n, ""), t) for n, t in
+                                                      sorted(self.step_texts.items())], step_n))
 
     def _gate(self, proposal: Proposal, release: Release, request_id: str, retrieved: list[str],
               agent: str = "", decide=None, pending: bool = False) -> gate.Verdict:

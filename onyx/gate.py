@@ -75,7 +75,9 @@ class State:
     authority_hold: bool = False  # run_start's flag (final order 14c): an authority's request waits for a person
     facts_by_code: bool = False  # run_start's flag (final order 14e): who started the step, the catalogue, read by code
     sender: str = ""  # who sent the step being decided (the scenario step's `from`, written by the coordinator)
+    message_by_code: bool = False  # run_start's flag (final order 14f): the message the customer sees, read by code
     subscriber_wrote_care: bool = False  # 14e amendment 1: the subscriber sent care a message earlier in the session
+    file_texts: tuple[str, ...] = ()  # 14f amendment 1 stop 2: texts of this and earlier steps not sent by the subscriber
 
 
 class Knowledge:
@@ -1198,15 +1200,15 @@ def _normalize(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def _text_deadline(text: Any, p: Any, kb: Knowledge) -> Verdict | None:
+def _text_deadline(text: Any, p: Any, kb: Knowledge, plain_days: bool = False) -> Verdict | None:
     """(bilingual_terms) A deadline written as text passes only when every value and unit it states (onyx/terms.py)
     equals the rules.json value and unit of a rule on a clause the proposal cites. Nothing stated, or anything else:
-    blocked as before."""
+    blocked as before. plain_days (order 14f amendment 1, under message_by_code): the wider reader."""
     g, cited = "base", {_bare(c) for c in p.clause_ids}
     rules = [r for r in kb.rules.values() if r.get("unit") and r.get("document_id")
              and _bare(f"{r['document_id']}:{r['chunk']}") in cited]
     allowed = {(str(r["value"]), terms.unit_head(r["unit"])) for r in rules}
-    stated = terms.stated_deadlines(text)
+    stated = terms.stated_deadlines(text, plain_days=plain_days)
     if stated and stated <= allowed:
         return None
     read = ", ".join(f"{v} {u}" for v, u in sorted(stated)) or "no value and unit"
@@ -1250,7 +1252,7 @@ def _base_checks(p: Any, s: State, kb: Knowledge) -> Verdict | None:
     deadline = p.args.get("deadline")
     if deadline and not isinstance(deadline, dict):
         if s.bilingual_terms:
-            return _text_deadline(deadline, p, kb)
+            return _text_deadline(deadline, p, kb, plain_days=s.message_by_code)
         return Verdict(BLOCK, [], [_check(g, f"deadline {deadline!r} is not a rules.json rule, value and unit")])
     if deadline:
         rule = kb.rules.get(_word(deadline.get("rule")) if s.fail_closed else deadline.get("rule", ""))
@@ -1288,7 +1290,7 @@ def _decide(proposal: Any, state: State, kb: Knowledge) -> Verdict:
     if failed is not None:
         return failed
     findings = [v for gate in (argument_name_gate, required_field_gate, *GATES[proposal.verb], authority_hold_gate,
-                               sender_recipient_gate)
+                               sender_recipient_gate, message_gate)
                 if (v := gate(proposal, state, kb)) is not None]
     if not findings:
         return Verdict(ALLOW, [], [_check("base", "every base check passed; this verb has no further condition")])
@@ -1480,3 +1482,180 @@ def _catalogue_says(s: State, sku: Any, attribute: str) -> bool:
 def _says(p: Any, s: State, field_name: str, attribute: str) -> bool:
     """The charge is third-party (or out-of-bundle) when the model says so or, under facts_by_code, the catalogue does."""
     return bool(p.args.get(field_name)) or (s.facts_by_code and _catalogue_says(s, p.args.get("sku"), attribute))
+
+
+# --- final order 14f: what the customer is told equals what was checked ------------------------------------------------
+# Under `message_by_code` (Fable, 2026-11-21; no new research behind it, ruling section 3) code reads the message the
+# customer sees in five places. One gate, run last in `_decide`: it only adds findings, so it can only make a verdict
+# stricter. Arabic-Indic digits are Western digits before any reading (as order 14b does).
+
+MONEY_MARKS = ("AED", "Dhs", "Dh", "dirham", "dirhams", "د.إ", "دراهم")  # whole tokens; any word starting درهم too
+_MARK = "(?:" + "|".join(re.escape(terms.normalise(m)) for m in MONEY_MARKS) + r")(?!\w)|درهم\w*"
+_FIGURE = r"(?<![\w.,])([0-9]+(?:[.,][0-9]+)*)(?![0-9])"
+MONEY = re.compile(rf"{_FIGURE}\s*(?<!\w)(?:{_MARK})|(?<!\w)(?:{_MARK})\s*{_FIGURE}")
+
+
+def money_figures(message: Any) -> list[str]:
+    """Rule 1: every money figure in the message, as written: a number with a currency mark directly before or after
+    it, read after terms.normalise (lower case, Arabic folded, Arabic-Indic digits to Western)."""
+    return [m.group(1) or m.group(2) for m in MONEY.finditer(terms.normalise(message))]
+
+
+def _as_amount(figure: str) -> float | None:
+    """A figure code can read as a number: digits, with one decimal point. Anything else (a comma) is unreadable."""
+    return float(figure) if re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", figure) else None
+
+
+def message_dates(message: Any) -> tuple[list[tuple[str, set[Any]]], list[str]]:
+    """Rule 3: 14b's date reading on any text, from the same parts (DATE_GROUPS, _date_readings, MONTH_NAMES and
+    order 14d's rule for "may"): (each digit date as written with every real date it can be read as, the month
+    names written in words)."""
+    text = _word(message).translate(ARABIC_INDIC_DIGITS)
+    digits = [(m.group(0), _date_readings(*m.groups())) for m in DATE_GROUPS.finditer(text)]
+    words = terms.normalise(text)
+    named = [name for name in MONTH_NAMES if name != "May"
+             and re.search(rf"(?<!\w){re.escape(terms.normalise(name))}(?!\w)", words)]
+    if _may_is_a_month(text):
+        named.append("May")
+    return digits, named
+
+
+def _route_named(message: Any, route: Any) -> bool:
+    """Rule 4: one of the route's names (demo.json operator.cancellation_channel_names) is in the message as a whole
+    word; an Arabic one with the conjunction, proclitic and article the complaint word matcher allows."""
+    table = tools.demo()["operator"].get("cancellation_channel_names") or {}
+    names = table.get(route) if isinstance(route, str) else None
+    return bool(names) and bool(terms.complaint_hits(message, [{"form": n, "match": "word"} for n in names]))
+
+
+def _offers_an_item(message: Any, s: State) -> bool:
+    """Rule 2: the message names the sku, name_en or name_ar of a catalogue item the subscriber does not hold."""
+    text = terms.normalise(message)
+    items = s.facts.get("catalogue") if isinstance(s.facts.get("catalogue"), list) else []
+    for item in (i for i in items if isinstance(i, dict) and not _holds(s.facts, i)):
+        for key in ("sku", "name_en", "name_ar"):
+            name = terms.normalise(item.get(key)) if isinstance(item.get(key), str) else ""
+            if name and re.search(rf"(?<!\w){re.escape(name)}(?!\w)", text):
+                return True
+    return False
+
+
+def _promised(p: Any, s: State, kb: Knowledge, message: str) -> list[tuple[str, str]]:
+    """Rule 5: each value and unit the message states that is none of: stated by a rule on a cited clause (as
+    _text_deadline builds it), the proposal's own deadline field, the term_days of its catalogue item in days."""
+    stated = terms.stated_deadlines(message, plain_days=True)  # order 14f amendment 1: the flag is on here
+    if not stated:
+        return []
+    cited = {_bare(c) for c in p.clause_ids if isinstance(c, str)} if isinstance(p.clause_ids, list) else set()
+    allowed = {(str(r["value"]), terms.unit_head(r["unit"])) for r in kb.rules.values()
+               if r.get("unit") and r.get("document_id") and _bare(f"{r['document_id']}:{r['chunk']}") in cited}
+    deadline = p.args.get("deadline")
+    if isinstance(deadline, dict):
+        rule = kb.rules.get(deadline.get("rule")) if isinstance(deadline.get("rule"), str) else None
+        value = deadline.get("value", (rule or {}).get("value"))
+        unit = deadline.get("unit") or (rule or {}).get("unit")
+        if isinstance(value, (str, int)) and not isinstance(value, bool) and isinstance(unit, str):
+            allowed.add((str(value), terms.unit_of(unit) or terms.unit_head(unit)))
+    item = _catalogue_item(s.facts, p.args.get("sku"))
+    if item and isinstance(item.get("term_days"), int):
+        allowed.add((str(item["term_days"]), "days"))
+    return sorted(v for v in stated - allowed if not (v[1] == "days" and _plain_days_backed(v[0], p, s, allowed)))
+
+
+def _plain_days_backed(value: str, p: Any, s: State, allowed: set[tuple[str, str]]) -> bool:
+    """Order 14f amendment 1, stop 1 answer: plain days N pass when (1) any catalogue item has a term of N days, (2) N
+    days lie between two dates on or before the step's date (the step date, the dates in the message, the dates in
+    the proposal's fields), or (3) a cited rule or the checked deadline field states N calendar days. Facts and
+    arithmetic, no word list. Plain days never match business days."""
+    items = s.facts.get("catalogue") if isinstance(s.facts.get("catalogue"), list) else []
+    if any(isinstance(i, dict) and str(i.get("term_days")) == value for i in items if i.get("term_days") is not None):
+        return True
+    if (value, "calendar days") in allowed:
+        return True
+    if _on_file(value, s):
+        return True
+    step = notice_date(s)
+    if step is None or not value.isdigit():
+        return False
+    fields = json.dumps(p.args, ensure_ascii=False, sort_keys=True, default=str).translate(ARABIC_INDIC_DIGITS)
+    dates = {step} | {d for m in DATE_GROUPS.finditer(fields) for d in _date_readings(*m.groups())}
+    past = sorted(d for d in dates if d <= step)
+    return any((b - a).days == int(value) for i, a in enumerate(past) for b in past[i + 1:])
+
+
+def file_texts(steps: Any, step_n: int) -> tuple[str, ...]:
+    """Stop 2 answer: the texts of the steps up to and including `step_n` (n, sender, text) not sent by the subscriber
+    (14e's sender, by code). What a subscriber typed never backs a number."""
+    return tuple(text for n, sender, text in steps
+                 if n <= step_n and sender != SUBSCRIBER_SENDER and isinstance(text, str) and text)
+
+
+def _on_file(value: str, s: State) -> bool:
+    """Order 14f amendment 1, stop 2 answer, lines 4 and 5."""
+    return _file_states(value, s) or _file_dates(value, s)
+
+
+def _file_facts(s: State) -> dict[str, Any]:
+    return {k: v for k, v in s.facts.items() if k != "catalogue"}
+
+
+def _file_states(value: str, s: State) -> bool:
+    """Line 4: a field of the account record or step facts so far whose name contains `days` holds N, or a text in
+    s.file_texts states N days (the wider reader)."""
+    if any("days" in str(k) and not isinstance(v, bool) and str(v).strip() == value for k, v in _file_facts(s).items()):
+        return True
+    return any((value, "days") in terms.stated_deadlines(t, plain_days=True) for t in s.file_texts)
+
+
+def _file_dates(value: str, s: State) -> bool:
+    """Line 5: N days lie between two dates in the account record or step facts so far. Dates in the message do not
+    count here."""
+    if not value.isdigit():
+        return False
+    text = json.dumps(_file_facts(s), ensure_ascii=False, sort_keys=True, default=str).translate(ARABIC_INDIC_DIGITS)
+    dates = sorted({d for m in DATE_GROUPS.finditer(text) for d in _date_readings(*m.groups())})
+    return any((b - a).days == int(value) for i, a in enumerate(dates) for b in dates[i + 1:])
+
+
+def message_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
+    """Final order 14f, rules 1 to 5: the message the customer sees, read by code against the fields that were checked."""
+    message = p.args.get("message") if isinstance(p.args, dict) else None
+    if not s.message_by_code or not isinstance(message, str) or not message.strip():
+        return None
+    g, found = "message_gate", []
+    figures = money_figures(message)
+    if "price_aed" in p.args:  # rule 1 (audit 4): wherever price_gate runs
+        price = _number(p.args.get("price_aed"))
+        for figure in figures:
+            amount = _as_amount(figure)
+            if amount is None or price is None:
+                found.append((HOLD, "cpr-5-3", f"the message states AED {figure}; code cannot read it as a number; "
+                                               "held for a person (CPR 5.3)"))
+            elif amount != price:
+                found.append((BLOCK, "cpr-5-3", f"the message states AED {figure}; the catalogue price is AED "
+                                                f"{p.args.get('price_aed')} (CPR 5.3)"))
+    if p.args.get("change") == "cancel":
+        if figures or _offers_an_item(message, s):  # rule 2 (audit 5)
+            found.append((BLOCK, "cpr-13-8", "the message states a price or names a product on sale; code reads that "
+                                             "as an offer before the cancellation (13.8)"))
+        digits, named = message_dates(message)  # rule 3 (audit 12)
+        step = notice_date(s)
+        written = [w for w, readings in digits if step is None or step not in readings] + named
+        if written and step is None:
+            found.append((HOLD, "cpr-13-6", f"the message states {', '.join(written)}; no step date on file to "
+                                            "compare it with; held for a person (13.6)"))
+        elif written:
+            found += [(BLOCK, "cpr-13-6", f"the message states {w}; the service and further charges stop with "
+                                          "immediate effect (13.6)") for w in written]
+    if p.args.get("change") == "price_increase":  # rule 4 (audit 11)
+        route = p.args.get("opt_out_route")
+        if not _route_named(message, route):
+            found.append((BLOCK, "cpr-17-2", f"the notice does not name the opt-out route {route}"))
+    for value, unit in _promised(p, s, kb, message):  # rule 5 (audit 13)
+        found.append((HOLD, "", f"the message promises {value} {unit}; no cited rule states it; held for a person"))
+    if not found:
+        return None
+    worst = max(SEVERITY[v] for v, _, _ in found)
+    verdict = next(k for k, v in SEVERITY.items() if v == worst)
+    clauses = list(dict.fromkeys(c for _, c, _ in found if c))
+    return _finding(verdict, clauses, [_check(g, text, clause) for _, clause, text in found])

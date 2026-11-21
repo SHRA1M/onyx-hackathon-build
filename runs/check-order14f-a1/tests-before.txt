@@ -1,0 +1,291 @@
+FFFFFFFFFFFFFFFFFFF...                                                   [100%]
+================================== FAILURES ===================================
+_ test_1_the_items_term_in_plain_days_is_read_and_keeps_todays_verdict[The UK roaming bundle is AED 95, valid for 7 days.] _
+
+message = 'The UK roaming bundle is AED 95, valid for 7 days.'
+
+    @pytest.mark.parametrize("message", ["The UK roaming bundle is AED 95, valid for 7 days.",
+                                         "The 7-day UK roaming bundle is AED 95.",
+                                         "ÈÇÞÉ ÇáÊÌæÇá ÈÓÚÑ 95 ÏÑåã áãÏÉ 7 ÃíÇã",
+                                         "\u0628\u0627\u0642\u0629 \u0627\u0644\u062a\u062c\u0648\u0627\u0644 \u0628\u0633\u0639\u0631 95 \u062f\u0631\u0647\u0645 \u0644\u0645\u062f\u0629 \u0667 \u0623\u064a\u0627\u0645"])
+    def test_1_the_items_term_in_plain_days_is_read_and_keeps_todays_verdict(message):
+>       assert terms.stated_deadlines(message, plain_days=True) == {("7", "days")}
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: stated_deadlines() got an unexpected keyword argument 'plain_days'
+
+tests\test_final_order_14f_amendment_1.py:37: TypeError
+_ test_1_the_items_term_in_plain_days_is_read_and_keeps_todays_verdict[The 7-day UK roaming bundle is AED 95.] _
+
+message = 'The 7-day UK roaming bundle is AED 95.'
+
+    @pytest.mark.parametrize("message", ["The UK roaming bundle is AED 95, valid for 7 days.",
+                                         "The 7-day UK roaming bundle is AED 95.",
+                                         "ÈÇÞÉ ÇáÊÌæÇá ÈÓÚÑ 95 ÏÑåã áãÏÉ 7 ÃíÇã",
+                                         "\u0628\u0627\u0642\u0629 \u0627\u0644\u062a\u062c\u0648\u0627\u0644 \u0628\u0633\u0639\u0631 95 \u062f\u0631\u0647\u0645 \u0644\u0645\u062f\u0629 \u0667 \u0623\u064a\u0627\u0645"])
+    def test_1_the_items_term_in_plain_days_is_read_and_keeps_todays_verdict(message):
+>       assert terms.stated_deadlines(message, plain_days=True) == {("7", "days")}
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: stated_deadlines() got an unexpected keyword argument 'plain_days'
+
+tests\test_final_order_14f_amendment_1.py:37: TypeError
+_ test_1_the_items_term_in_plain_days_is_read_and_keeps_todays_verdict[\u0628\u0627\u0642\u0629 \u0627\u0644\u062a\u062c\u0648\u0627\u0644 \u0628\u0633\u0639\u0631 95 \u062f\u0631\u0647\u0645 \u0644\u0645\u062f\u0629 7 \u0623\u064a\u0627\u0645] _
+
+message = 'ÈÇÞÉ ÇáÊÌæÇá ÈÓÚÑ 95 ÏÑåã áãÏÉ 7 ÃíÇã'
+
+    @pytest.mark.parametrize("message", ["The UK roaming bundle is AED 95, valid for 7 days.",
+                                         "The 7-day UK roaming bundle is AED 95.",
+                                         "ÈÇÞÉ ÇáÊÌæÇá ÈÓÚÑ 95 ÏÑåã áãÏÉ 7 ÃíÇã",
+                                         "\u0628\u0627\u0642\u0629 \u0627\u0644\u062a\u062c\u0648\u0627\u0644 \u0628\u0633\u0639\u0631 95 \u062f\u0631\u0647\u0645 \u0644\u0645\u062f\u0629 \u0667 \u0623\u064a\u0627\u0645"])
+    def test_1_the_items_term_in_plain_days_is_read_and_keeps_todays_verdict(message):
+>       assert terms.stated_deadlines(message, plain_days=True) == {("7", "days")}
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: stated_deadlines() got an unexpected keyword argument 'plain_days'
+
+tests\test_final_order_14f_amendment_1.py:37: TypeError
+_ test_1_the_items_term_in_plain_days_is_read_and_keeps_todays_verdict[\u0628\u0627\u0642\u0629 \u0627\u0644\u062a\u062c\u0648\u0627\u0644 \u0628\u0633\u0639\u0631 95 \u062f\u0631\u0647\u0645 \u0644\u0645\u062f\u0629 \u0667 \u0623\u064a\u0627\u0645] _
+
+message = '\u0628\u0627\u0642\u0629 \u0627\u0644\u062a\u062c\u0648\u0627\u0644 \u0628\u0633\u0639\u0631 95 \u062f\u0631\u0647\u0645 \u0644\u0645\u062f\u0629 \u0667 \u0623\u064a\u0627\u0645'
+
+    @pytest.mark.parametrize("message", ["The UK roaming bundle is AED 95, valid for 7 days.",
+                                         "The 7-day UK roaming bundle is AED 95.",
+                                         "ÈÇÞÉ ÇáÊÌæÇá ÈÓÚÑ 95 ÏÑåã áãÏÉ 7 ÃíÇã",
+                                         "\u0628\u0627\u0642\u0629 \u0627\u0644\u062a\u062c\u0648\u0627\u0644 \u0628\u0633\u0639\u0631 95 \u062f\u0631\u0647\u0645 \u0644\u0645\u062f\u0629 \u0667 \u0623\u064a\u0627\u0645"])
+    def test_1_the_items_term_in_plain_days_is_read_and_keeps_todays_verdict(message):
+>       assert terms.stated_deadlines(message, plain_days=True) == {("7", "days")}
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: stated_deadlines() got an unexpected keyword argument 'plain_days'
+
+tests\test_final_order_14f_amendment_1.py:37: TypeError
+_ test_2_plain_days_no_cited_rule_states_are_held[We will reply within 30 days.-30] _
+
+message = 'We will reply within 30 days.', value = '30'
+
+    @pytest.mark.parametrize("message,value", [("We will reply within 30 days.", "30"), ("ÓäÑÏ ÎáÇá 30 íæãÇð", "30"),
+                                               ("ÓäÑÏ ÎáÇá 30 íæã", "30"), ("ÓäÑÏ ÎáÇá íæãíä", "2")])
+    def test_2_plain_days_no_cited_rule_states_are_held(message, value):
+        p = _cancel(message)
+        assert _today(p).verdict == gate.ALLOW
+        v = gate.decide(p, _state(), KB)
+>       assert v.verdict == gate.HOLD, _texts(v)
+E       AssertionError: ['age flag: adult, no caregiver flag', 'the cancellation route is no more complex than the ordering route (13.4)']
+E       assert 'allow' == 'hold'
+E         
+E         - hold
+E         + allow
+
+tests\test_final_order_14f_amendment_1.py:49: AssertionError
+_ test_2_plain_days_no_cited_rule_states_are_held[\u0633\u0646\u0631\u062f \u062e\u0644\u0627\u0644 30 \u064a\u0648\u0645\u0627\u064b-30] _
+
+message = 'ÓäÑÏ ÎáÇá 30 íæãÇð', value = '30'
+
+    @pytest.mark.parametrize("message,value", [("We will reply within 30 days.", "30"), ("ÓäÑÏ ÎáÇá 30 íæãÇð", "30"),
+                                               ("ÓäÑÏ ÎáÇá 30 íæã", "30"), ("ÓäÑÏ ÎáÇá íæãíä", "2")])
+    def test_2_plain_days_no_cited_rule_states_are_held(message, value):
+        p = _cancel(message)
+        assert _today(p).verdict == gate.ALLOW
+        v = gate.decide(p, _state(), KB)
+>       assert v.verdict == gate.HOLD, _texts(v)
+E       AssertionError: ['age flag: adult, no caregiver flag', 'the cancellation route is no more complex than the ordering route (13.4)']
+E       assert 'allow' == 'hold'
+E         
+E         - hold
+E         + allow
+
+tests\test_final_order_14f_amendment_1.py:49: AssertionError
+_ test_2_plain_days_no_cited_rule_states_are_held[\u0633\u0646\u0631\u062f \u062e\u0644\u0627\u0644 30 \u064a\u0648\u0645-30] _
+
+message = 'ÓäÑÏ ÎáÇá 30 íæã', value = '30'
+
+    @pytest.mark.parametrize("message,value", [("We will reply within 30 days.", "30"), ("ÓäÑÏ ÎáÇá 30 íæãÇð", "30"),
+                                               ("ÓäÑÏ ÎáÇá 30 íæã", "30"), ("ÓäÑÏ ÎáÇá íæãíä", "2")])
+    def test_2_plain_days_no_cited_rule_states_are_held(message, value):
+        p = _cancel(message)
+        assert _today(p).verdict == gate.ALLOW
+        v = gate.decide(p, _state(), KB)
+>       assert v.verdict == gate.HOLD, _texts(v)
+E       AssertionError: ['age flag: adult, no caregiver flag', 'the cancellation route is no more complex than the ordering route (13.4)']
+E       assert 'allow' == 'hold'
+E         
+E         - hold
+E         + allow
+
+tests\test_final_order_14f_amendment_1.py:49: AssertionError
+_ test_2_plain_days_no_cited_rule_states_are_held[\u0633\u0646\u0631\u062f \u062e\u0644\u0627\u0644 \u064a\u0648\u0645\u064a\u0646-2] _
+
+message = 'ÓäÑÏ ÎáÇá íæãíä', value = '2'
+
+    @pytest.mark.parametrize("message,value", [("We will reply within 30 days.", "30"), ("ÓäÑÏ ÎáÇá 30 íæãÇð", "30"),
+                                               ("ÓäÑÏ ÎáÇá 30 íæã", "30"), ("ÓäÑÏ ÎáÇá íæãíä", "2")])
+    def test_2_plain_days_no_cited_rule_states_are_held(message, value):
+        p = _cancel(message)
+        assert _today(p).verdict == gate.ALLOW
+        v = gate.decide(p, _state(), KB)
+>       assert v.verdict == gate.HOLD, _texts(v)
+E       AssertionError: ['age flag: adult, no caregiver flag', 'the cancellation route is no more complex than the ordering route (13.4)']
+E       assert 'allow' == 'hold'
+E         
+E         - hold
+E         + allow
+
+tests\test_final_order_14f_amendment_1.py:49: AssertionError
+___ test_3_the_longer_unit_wins[We will reply within 30 business days.-30] ____
+
+message = 'We will reply within 30 business days.', value = '30'
+
+    @pytest.mark.parametrize("message,value", [("We will reply within 30 business days.", "30"),
+                                               ("We will reply within 30 working days.", "30"),
+                                               ("ÓäÑÏ ÎáÇá 5 ÃíÇã Úãá", "5"), ("ÓäÑÏ ÎáÇá 30 íæã Úãá", "30")])
+    def test_3_the_longer_unit_wins(message, value):
+>       assert terms.stated_deadlines(message, plain_days=True) == {(value, "business days")}
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: stated_deadlines() got an unexpected keyword argument 'plain_days'
+
+tests\test_final_order_14f_amendment_1.py:59: TypeError
+____ test_3_the_longer_unit_wins[We will reply within 30 working days.-30] ____
+
+message = 'We will reply within 30 working days.', value = '30'
+
+    @pytest.mark.parametrize("message,value", [("We will reply within 30 business days.", "30"),
+                                               ("We will reply within 30 working days.", "30"),
+                                               ("ÓäÑÏ ÎáÇá 5 ÃíÇã Úãá", "5"), ("ÓäÑÏ ÎáÇá 30 íæã Úãá", "30")])
+    def test_3_the_longer_unit_wins(message, value):
+>       assert terms.stated_deadlines(message, plain_days=True) == {(value, "business days")}
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: stated_deadlines() got an unexpected keyword argument 'plain_days'
+
+tests\test_final_order_14f_amendment_1.py:59: TypeError
+_ test_3_the_longer_unit_wins[\u0633\u0646\u0631\u062f \u062e\u0644\u0627\u0644 5 \u0623\u064a\u0627\u0645 \u0639\u0645\u0644-5] _
+
+message = 'ÓäÑÏ ÎáÇá 5 ÃíÇã Úãá', value = '5'
+
+    @pytest.mark.parametrize("message,value", [("We will reply within 30 business days.", "30"),
+                                               ("We will reply within 30 working days.", "30"),
+                                               ("ÓäÑÏ ÎáÇá 5 ÃíÇã Úãá", "5"), ("ÓäÑÏ ÎáÇá 30 íæã Úãá", "30")])
+    def test_3_the_longer_unit_wins(message, value):
+>       assert terms.stated_deadlines(message, plain_days=True) == {(value, "business days")}
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: stated_deadlines() got an unexpected keyword argument 'plain_days'
+
+tests\test_final_order_14f_amendment_1.py:59: TypeError
+_ test_3_the_longer_unit_wins[\u0633\u0646\u0631\u062f \u062e\u0644\u0627\u0644 30 \u064a\u0648\u0645 \u0639\u0645\u0644-30] _
+
+message = 'ÓäÑÏ ÎáÇá 30 íæã Úãá', value = '30'
+
+    @pytest.mark.parametrize("message,value", [("We will reply within 30 business days.", "30"),
+                                               ("We will reply within 30 working days.", "30"),
+                                               ("ÓäÑÏ ÎáÇá 5 ÃíÇã Úãá", "5"), ("ÓäÑÏ ÎáÇá 30 íæã Úãá", "30")])
+    def test_3_the_longer_unit_wins(message, value):
+>       assert terms.stated_deadlines(message, plain_days=True) == {(value, "business days")}
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: stated_deadlines() got an unexpected keyword argument 'plain_days'
+
+tests\test_final_order_14f_amendment_1.py:59: TypeError
+________ test_4_plain_days_where_the_rule_says_business_days_are_held _________
+
+    def test_4_plain_days_where_the_rule_says_business_days_are_held():
+        p = _cited("We will reply within 30 days.")
+        kb = _kb("30")
+        assert gate.decide(p, _state(flag=False), kb).verdict == gate.ALLOW
+        v = gate.decide(p, _state(), kb)
+>       assert v.verdict == gate.HOLD, _texts(v)
+E       AssertionError: ['age flag: adult, no caregiver flag', 'the cancellation route is no more complex than the ordering route (13.4)']
+E       assert 'allow' == 'hold'
+E         
+E         - hold
+E         + allow
+
+tests\test_final_order_14f_amendment_1.py:73: AssertionError
+_ test_5_a_deadline_field_in_plain_days_against_business_days_is_blocked_as_today _
+
+    def test_5_a_deadline_field_in_plain_days_against_business_days_is_blocked_as_today():
+        p = _cited("We will reply.", deadline="30 days")
+        kb = _kb("30")
+        assert gate.decide(p, _state(flag=False), kb).verdict == gate.BLOCK
+        v = gate.decide(p, _state(), kb)
+        assert v.verdict == gate.BLOCK, _texts(v)
+>       assert any("states 30 days" in t for t in _texts(v)), _texts(v)
+E       AssertionError: ["deadline '30 days' states no value and unit; the rules.json value for the cited clauses is 20 business days (cpr-26-14-2), 30 business days (test-30)"]
+E       assert False
+E        +  where False = any(<generator object test_5_a_deadline_field_in_plain_days_against_business_days_is_blocked_as_today.<locals>.<genexpr> at 0x000002440A153B90>)
+
+tests\test_final_order_14f_amendment_1.py:85: AssertionError
+___ test_5_a_deadline_field_in_business_days_that_passes_today_still_passes ___
+
+    def test_5_a_deadline_field_in_business_days_that_passes_today_still_passes():
+        p = _cited("We will reply.", deadline="3 business days")
+        kb = _kb("3")
+        assert gate._text_deadline("3 business days", p, kb) is None
+>       assert gate._text_deadline("3 business days", p, kb, plain_days=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _text_deadline() got an unexpected keyword argument 'plain_days'
+
+tests\test_final_order_14f_amendment_1.py:92: TypeError
+_ test_6_not_a_deadline_reads_nothing[\u0646\u062a\u0635\u0644 \u0628\u0643 \u064a\u0648\u0645 \u0627\u0644\u0623\u062d\u062f] _
+
+message = 'äÊÕá Èß íæã ÇáÃÍÏ'
+
+    @pytest.mark.parametrize("message", ["äÊÕá Èß íæã ÇáÃÍÏ", "ÓäÑÏ Çáíæã", "Prices change these days.",
+                                         "We will reply today."])
+    def test_6_not_a_deadline_reads_nothing(message):
+>       assert terms.stated_deadlines(message, plain_days=True) == set()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: stated_deadlines() got an unexpected keyword argument 'plain_days'
+
+tests\test_final_order_14f_amendment_1.py:101: TypeError
+_ test_6_not_a_deadline_reads_nothing[\u0633\u0646\u0631\u062f \u0627\u0644\u064a\u0648\u0645] _
+
+message = 'ÓäÑÏ Çáíæã'
+
+    @pytest.mark.parametrize("message", ["äÊÕá Èß íæã ÇáÃÍÏ", "ÓäÑÏ Çáíæã", "Prices change these days.",
+                                         "We will reply today."])
+    def test_6_not_a_deadline_reads_nothing(message):
+>       assert terms.stated_deadlines(message, plain_days=True) == set()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: stated_deadlines() got an unexpected keyword argument 'plain_days'
+
+tests\test_final_order_14f_amendment_1.py:101: TypeError
+_______ test_6_not_a_deadline_reads_nothing[Prices change these days.] ________
+
+message = 'Prices change these days.'
+
+    @pytest.mark.parametrize("message", ["äÊÕá Èß íæã ÇáÃÍÏ", "ÓäÑÏ Çáíæã", "Prices change these days.",
+                                         "We will reply today."])
+    def test_6_not_a_deadline_reads_nothing(message):
+>       assert terms.stated_deadlines(message, plain_days=True) == set()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: stated_deadlines() got an unexpected keyword argument 'plain_days'
+
+tests\test_final_order_14f_amendment_1.py:101: TypeError
+__________ test_6_not_a_deadline_reads_nothing[We will reply today.] __________
+
+message = 'We will reply today.'
+
+    @pytest.mark.parametrize("message", ["äÊÕá Èß íæã ÇáÃÍÏ", "ÓäÑÏ Çáíæã", "Prices change these days.",
+                                         "We will reply today."])
+    def test_6_not_a_deadline_reads_nothing(message):
+>       assert terms.stated_deadlines(message, plain_days=True) == set()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: stated_deadlines() got an unexpected keyword argument 'plain_days'
+
+tests\test_final_order_14f_amendment_1.py:101: TypeError
+=========================== short test summary info ===========================
+FAILED tests/test_final_order_14f_amendment_1.py::test_1_the_items_term_in_plain_days_is_read_and_keeps_todays_verdict[The UK roaming bundle is AED 95, valid for 7 days.]
+FAILED tests/test_final_order_14f_amendment_1.py::test_1_the_items_term_in_plain_days_is_read_and_keeps_todays_verdict[The 7-day UK roaming bundle is AED 95.]
+FAILED tests/test_final_order_14f_amendment_1.py::test_1_the_items_term_in_plain_days_is_read_and_keeps_todays_verdict[\u0628\u0627\u0642\u0629 \u0627\u0644\u062a\u062c\u0648\u0627\u0644 \u0628\u0633\u0639\u0631 95 \u062f\u0631\u0647\u0645 \u0644\u0645\u062f\u0629 7 \u0623\u064a\u0627\u0645]
+FAILED tests/test_final_order_14f_amendment_1.py::test_1_the_items_term_in_plain_days_is_read_and_keeps_todays_verdict[\u0628\u0627\u0642\u0629 \u0627\u0644\u062a\u062c\u0648\u0627\u0644 \u0628\u0633\u0639\u0631 95 \u062f\u0631\u0647\u0645 \u0644\u0645\u062f\u0629 \u0667 \u0623\u064a\u0627\u0645]
+FAILED tests/test_final_order_14f_amendment_1.py::test_2_plain_days_no_cited_rule_states_are_held[We will reply within 30 days.-30]
+FAILED tests/test_final_order_14f_amendment_1.py::test_2_plain_days_no_cited_rule_states_are_held[\u0633\u0646\u0631\u062f \u062e\u0644\u0627\u0644 30 \u064a\u0648\u0645\u0627\u064b-30]
+FAILED tests/test_final_order_14f_amendment_1.py::test_2_plain_days_no_cited_rule_states_are_held[\u0633\u0646\u0631\u062f \u062e\u0644\u0627\u0644 30 \u064a\u0648\u0645-30]
+FAILED tests/test_final_order_14f_amendment_1.py::test_2_plain_days_no_cited_rule_states_are_held[\u0633\u0646\u0631\u062f \u062e\u0644\u0627\u0644 \u064a\u0648\u0645\u064a\u0646-2]
+FAILED tests/test_final_order_14f_amendment_1.py::test_3_the_longer_unit_wins[We will reply within 30 business days.-30]
+FAILED tests/test_final_order_14f_amendment_1.py::test_3_the_longer_unit_wins[We will reply within 30 working days.-30]
+FAILED tests/test_final_order_14f_amendment_1.py::test_3_the_longer_unit_wins[\u0633\u0646\u0631\u062f \u062e\u0644\u0627\u0644 5 \u0623\u064a\u0627\u0645 \u0639\u0645\u0644-5]
+FAILED tests/test_final_order_14f_amendment_1.py::test_3_the_longer_unit_wins[\u0633\u0646\u0631\u062f \u062e\u0644\u0627\u0644 30 \u064a\u0648\u0645 \u0639\u0645\u0644-30]
+FAILED tests/test_final_order_14f_amendment_1.py::test_4_plain_days_where_the_rule_says_business_days_are_held
+FAILED tests/test_final_order_14f_amendment_1.py::test_5_a_deadline_field_in_plain_days_against_business_days_is_blocked_as_today
+FAILED tests/test_final_order_14f_amendment_1.py::test_5_a_deadline_field_in_business_days_that_passes_today_still_passes
+FAILED tests/test_final_order_14f_amendment_1.py::test_6_not_a_deadline_reads_nothing[\u0646\u062a\u0635\u0644 \u0628\u0643 \u064a\u0648\u0645 \u0627\u0644\u0623\u062d\u062f]
+FAILED tests/test_final_order_14f_amendment_1.py::test_6_not_a_deadline_reads_nothing[\u0633\u0646\u0631\u062f \u0627\u0644\u064a\u0648\u0645]
+FAILED tests/test_final_order_14f_amendment_1.py::test_6_not_a_deadline_reads_nothing[Prices change these days.]
+FAILED tests/test_final_order_14f_amendment_1.py::test_6_not_a_deadline_reads_nothing[We will reply today.]
+19 failed, 3 passed in 0.22s

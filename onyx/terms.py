@@ -60,6 +60,24 @@ NUMBERS: dict[str, dict[str, Any]] = {
 DUALS: dict[str, dict[str, Any]] = {
     "ساعتين": {"value": "2", "unit": "hours", "source": "kb:decision-16-2026-ar:4.18"},
 }
+# Read only with plain_days=True, which the gate passes under `message_by_code`. Source: order 14f amendment 1.
+A1 = "order 14f amendment 1"
+PLAIN_UNITS: dict[str, dict[str, Any]] = {
+    "days": {"en": ("days", "day"), "ar": {"أيام": A1, "يوم": A1, "يوماً": A1}},  # order 14f amendment 1
+    "business days": {"en": ("working days", "working day"), "ar": {"يوم عمل": A1}},  # order 14f amendment 1
+}
+# Number words read only with plain_days. Source: order 14f amendment 1, stop 1 answer. "one" left out on purpose.
+A1S1 = "order 14f amendment 1, stop 1 answer"
+PLAIN_NUMBERS: dict[str, dict[str, Any]] = {
+    **{w: {"value": v, "source": A1S1} for w, v in (("two", "2"), ("four", "4"), ("five", "5"), ("six", "6"),
+                                                    ("seven", "7"), ("eight", "8"), ("nine", "9"), ("ten", "10"))},
+    **{w: {"value": v, "source": A1S1} for w, v in (("أربعة", "4"), ("خمسة", "5"), ("ستة", "6"), ("سبعة", "7"),
+                                                    ("ثمانية", "8"), ("تسعة", "9"), ("عشرة", "10"))},
+}
+PLAIN_DUALS: dict[str, dict[str, Any]] = {  # order 14f amendment 1
+    "يومين": {"value": "2", "unit": "days", "source": A1},
+    "يومان": {"value": "2", "unit": "days", "source": A1},
+}
 
 _DIACRITICS = re.compile("[ؐ-ًؚ-ٰٟۖ-ۭـ]")
 _FOLD = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ى": "ي", "ة": "ه",
@@ -111,18 +129,27 @@ def found(values: Any, canonical: Iterable[str]) -> set[str]:
     return hits
 
 
-def stated_deadlines(text: Any) -> set[tuple[str, str]]:
+def stated_deadlines(text: Any, plain_days: bool = False) -> set[tuple[str, str]]:
     """Every (value, unit) the text states: a number (digits or a listed word) followed by a listed unit form, or an
-    Arabic dual. Units are the heads of the rules.json units."""
+    Arabic dual. Units are the heads of the rules.json units. With plain_days (order 14f amendment 1) the forms in
+    PLAIN_UNITS and PLAIN_DUALS are read too, and one number takes one unit: the longest form read after it."""
     t = normalise(text)
-    numbers = {normalise(w): n["value"] for w, n in NUMBERS.items()}
-    number = "|".join([r"\d+(?:\.\d+)?", *map(re.escape, numbers)])
-    stated = set()
-    for unit, entry in UNITS.items():
-        for form in _forms(entry):
-            for m in re.finditer(rf"(?<!\w)({number})\s*(?:\(\s*\d+\s*\.?\s*\)\s*)?{_body(form)}", t):
-                stated.add((numbers.get(m.group(1), m.group(1)), unit))
-    for word, dual in DUALS.items():
+    numbers = {normalise(w): n["value"] for w, n in {**NUMBERS, **(PLAIN_NUMBERS if plain_days else {})}.items()}
+    number = "|".join([r"\d+(?:\.\d+)?", *map(re.escape, sorted(numbers, key=len, reverse=True))])
+    units = [(u, f) for u, e in UNITS.items() for f in _forms(e)]
+    if plain_days:
+        units += [(u, f) for u, e in PLAIN_UNITS.items() for f in _forms(e)]
+    readings: list[tuple[int, int, str, str]] = []
+    for unit, form in units:
+        for m in re.finditer(rf"(?<!\w)({number})\s*(?:\(\s*\d+\s*\.?\s*\)\s*)?{_body(form)}", t):
+            readings.append((m.start(1), m.end(), numbers.get(m.group(1), m.group(1)), unit))
+    if plain_days:
+        longest: dict[int, int] = {}
+        for start, end, _, _ in readings:
+            longest[start] = max(end, longest.get(start, end))
+        readings = [r for r in readings if r[1] == longest[r[0]]]
+    stated = {(value, unit) for _, _, value, unit in readings}
+    for word, dual in [*DUALS.items(), *(PLAIN_DUALS.items() if plain_days else [])]:
         if re.search(_pattern(word), t):
             stated.add((dual["value"], dual["unit"]))
     return stated

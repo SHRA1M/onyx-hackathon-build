@@ -71,7 +71,7 @@ def record(source: str, root: str | Path, scenarios: tuple[str, ...] = SCENARIOS
            out: Callable[[str], Any] = print, skip_existing: bool = False,
            retriever_name: str = "shipped", tool_fields: bool = False, prompt: str = PROMPT_V6,
            adviser_reads_all: bool = False, dates_by_code: bool | None = None,
-           authority_hold: bool = True, facts_by_code: bool = True) -> list[Path]:
+           authority_hold: bool = True, facts_by_code: bool = True, message_by_code: bool = True) -> list[Path]:
     """A live run stops before any call when the key has no value (MissingModelKey) or when the spend guard
     refuses (cost.SpendRefused), and between runs once the recorded spend reaches USD 45 or this batch's spend
     reaches max_usd; it then prints the runs not recorded. `retriever` is what the live run, the plan and the guard
@@ -80,7 +80,7 @@ def record(source: str, root: str | Path, scenarios: tuple[str, ...] = SCENARIOS
     other retriever, so that pair is refused before anything is written. tool_fields (final order 5): prompt v6 and the
     tool_fields gate version, live only (the scripted model writes no tool calls). dates_by_code (final order 14b): on
     for every new tool_fields run unless set False. authority_hold (final order 14c): on for every new run unless set
-    False. facts_by_code (final order 14e): the same.
+    False. facts_by_code (final order 14e): the same. message_by_code (final order 14f): the same.
     skip_existing keeps a recorded run and records only the missing ones (after a run died; move its partial log
     out first); without it an existing run raises."""
     from onyx import coordinator, scripted
@@ -115,7 +115,8 @@ def record(source: str, root: str | Path, scenarios: tuple[str, ...] = SCENARIOS
                                       gaps_dir=Path(root) / "gaps", lang=lang, governed=governed, tool_fields=tool_fields,
                                       prompt=prompt, adviser_reads_all=adviser_reads_all,
                                       dates_by_code=tool_fields if dates_by_code is None else dates_by_code,
-                                      authority_hold=authority_hold, facts_by_code=facts_by_code)
+                                      authority_hold=authority_hold, facts_by_code=facts_by_code,
+                                      message_by_code=message_by_code)
         run.start(source=source, model=model_id, run=n, retrieval="kb_main" if source == "live" else "scripted",
                   prompt=prompt if tool_fields else PROMPT_VERSION, **named)
         run.run()
@@ -162,7 +163,8 @@ def recorded_care_prompt(config: dict[str, Any], key: str) -> dict[str, str]:
 
 
 REPLAY_SET_KEYS = {"answer_keys", "lang", "mode", "clause_resolution", "recipient_resolution", "bilingual_terms",
-                   "fail_closed", "tool_fields", "dates_by_code", "authority_hold", "facts_by_code", "adviser_reads_all",
+                   "fail_closed", "tool_fields", "dates_by_code", "authority_hold", "facts_by_code", "message_by_code",
+                   "adviser_reads_all",
                    "adviser_prompt",
                    "adviser_conversation_cap"}  # start() writes these
 
@@ -170,26 +172,30 @@ REPLAY_SET_KEYS = {"answer_keys", "lang", "mode", "clause_resolution", "recipien
 def replay(path: str | Path, recipient_resolution: bool | None = None,
            bilingual_terms: bool | None = None,
            fail_closed: bool | None = None,
-           facts_by_code: bool | None = None) -> tuple[list[tuple[Any, ...]], list[tuple[Any, ...]]]:
+           facts_by_code: bool | None = None,
+           message_by_code: bool | None = None) -> tuple[list[tuple[Any, ...]], list[tuple[Any, ...]]]:
     """(recorded, replayed) decisions of a run log. A broken chain is never replayed. recipient_resolution: None reads
     the log's own start config (the only reading `onyx replay` uses); True forces the fixed gate on an old log, to
     print what it would decide (Task 52b report-back), never to write a run. bilingual_terms: the same, for the term
-    table of final order 1. fail_closed: the same, for final order 3. facts_by_code: the same, for final order 14e."""
-    recorded, replayed_log = _replayed(path, recipient_resolution, bilingual_terms, fail_closed, facts_by_code)
+    table of final order 1. fail_closed: the same, for final order 3. facts_by_code: the same, for final order 14e.
+    message_by_code: the same, for final order 14f."""
+    recorded, replayed_log = _replayed(path, recipient_resolution, bilingual_terms, fail_closed, facts_by_code,
+                                       message_by_code)
     return recorded, decisions_of(replayed_log)
 
 
 def replayed_events(path: str | Path, recipient_resolution: bool | None = None,
                     bilingual_terms: bool | None = None, fail_closed: bool | None = None,
-                    facts_by_code: bool | None = None) -> list[dict[str, Any]]:
+                    facts_by_code: bool | None = None, message_by_code: bool | None = None) -> list[dict[str, Any]]:
     """The events of a log's replay, under its own gate version unless a flag is forced (final order 1)."""
-    return _replayed(path, recipient_resolution, bilingual_terms, fail_closed, facts_by_code)[1]
+    return _replayed(path, recipient_resolution, bilingual_terms, fail_closed, facts_by_code, message_by_code)[1]
 
 
 def _replayed(path: str | Path, recipient_resolution: bool | None,
               bilingual_terms: bool | None,
               fail_closed: bool | None = None,
-              facts_by_code: bool | None = None) -> tuple[list[tuple[Any, ...]], list[dict[str, Any]]]:
+              facts_by_code: bool | None = None,
+              message_by_code: bool | None = None) -> tuple[list[tuple[Any, ...]], list[dict[str, Any]]]:
     from onyx import coordinator
 
     if not audit.verify(path):
@@ -215,6 +221,8 @@ def _replayed(path: str | Path, recipient_resolution: bool | None,
     closed = bool(config.get("fail_closed")) if fail_closed is None else fail_closed
     # a log recorded before final order 14e decided on the model's fields alone; its replay does too
     by_code = bool(config.get("facts_by_code")) if facts_by_code is None else facts_by_code
+    # a log recorded before final order 14f decided without reading the message; its replay does too
+    by_message = bool(config.get("message_by_code")) if message_by_code is None else message_by_code
     with tempfile.TemporaryDirectory() as tmp:
         run = coordinator.Coordinator(scenario, model_mod.RecordedModel(path), RecordedRetriever(events),
                                       log_path=Path(tmp) / "replay.jsonl", gaps_dir=Path(tmp) / "gaps",
@@ -226,7 +234,7 @@ def _replayed(path: str | Path, recipient_resolution: bool | None,
                                       adviser_reads_all=bool(config.get("adviser_reads_all")),
                                       dates_by_code=bool(config.get("dates_by_code")),
                                       authority_hold=bool(config.get("authority_hold")),
-                                      facts_by_code=by_code,
+                                      facts_by_code=by_code, message_by_code=by_message,
                                       **recorded_care_prompt(config, "prompt"))
         run.start(**{k: v for k, v in config.items() if k not in REPLAY_SET_KEYS})
         run.run()
