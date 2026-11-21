@@ -97,7 +97,7 @@ class Case:
     request_id: str
     release: Any = None  # the coordinator's Release the act answered (to send it to the gate again)
     given: list[str] = field(default_factory=list)  # the clauses the agent was given (what the gate counts)
-    status: str = "open"  # open, released, refused, carried_out, superseded
+    status: str = "open"  # open, released, refused, carried_out, superseded, withdrawn
 
 
 class LiveSession:
@@ -263,7 +263,10 @@ class LiveSession:
         given = (out.sources_mandate + out.sources_used) if out else []
         for proposal, verdict in result.verdicts:
             request_id = f"{result.inject}-care"
-            if verdict.verdict == gate.ALLOW:
+            if verdict.verdict == gate.ALLOW and proposal.verb == "propose_change" and                     proposal.args.get("change") == "cancel" and self._withdraw(request_id):
+                shown.append(self._say(str(proposal.args.get("message", "")), actor="care",
+                                       source="the allowed act's message field"))
+            elif verdict.verdict == gate.ALLOW:
                 shown.append(self._carry_out(proposal, request_id, "care"))
             elif verdict.verdict == gate.HOLD:
                 self._case("hold", proposal, verdict, request_id, release, given)
@@ -272,6 +275,23 @@ class LiveSession:
                 self._case("block", proposal, verdict, request_id, release, given)
                 shown.append(self._say(self._sentence("blocked", why=self._why(verdict))))
         return shown or [self._say(self._sentence("no_reply"))]
+
+    def _withdraw(self, request_id: str) -> int:
+        """Final order 12 (rulings 2026-11-21, stop 1 and stop 2, option b): an allowed cancel withdraws every open
+        hold of a propose_sale in this session. The tool definition keeps sku null on a cancel, so no product is named
+        and none is matched; free text is never read. Returns how many were withdrawn: when any were, the cancel only
+        undid waiting purchases and no act_carried_out is logged."""
+        waiting = [c for c in self.cases if c.status == "open" and c.kind == "hold" and c.proposal.verb == "propose_sale"]
+        for case in waiting:
+            case.status = "withdrawn"
+            self.log.append({"actor": "coordinator", "action": "hold_withdrawn", "entity_type": "case",
+                             "entity_id": case.id, "new_value": {"matched_by": "no product named",
+                                                                 "sku": case.proposal.args.get("sku"),
+                                                                 "request_id": case.request_id,
+                                                                 "cancel_request_id": request_id},
+                             "source": "onyx/live.py",
+                             "reason": "the customer cancelled before the purchase was completed (CPR 4.10)"})
+        return len(waiting)
 
     def _carry_out(self, proposal: Proposal, request_id: str, actor: str) -> str:
         self.log.append({"actor": actor, "action": "act_carried_out", "entity_type": "proposal",
@@ -420,6 +440,8 @@ class LiveSession:
     def refuse(self, case_id: str, approver: str, reason: str) -> list[str]:
         self._call("refuse", case=case_id, approver=approver, reason=reason)
         case = self._find(case_id)
+        if case.status == "withdrawn":  # final order 12: a withdrawn sale is closed, as release treats it
+            raise ValueError(f"{case_id} is {case.status}, not open")
         event = {"actor": approver, "entity_type": "verdict", "entity_id": case.request_id,
                  "old_value": case.verdict.to_dict(), "verdict": case.verdict.verdict,
                  "clause_ids": case.verdict.clause_ids, "source": "onyx/live.py refuse"}
