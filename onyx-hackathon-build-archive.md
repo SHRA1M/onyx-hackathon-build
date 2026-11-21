@@ -1292,4 +1292,4 @@ Moved from background:
 - Built: `notice_gate`, `notice_dates`, rule 3 in `_language`, flag through coordinator, runs, live. Rule 1 bullets 1-2 apply only when a due/interruption key is on file, bullet 3 only when none (test 2 requires it); rules 1-2 skip a notice with no message.
 - Tests 27 (13 failed on `f91637a`, 27 pass). Replay 6 changed, all expected. gate_checks.json: 144 lines remapped, rows `notice-language-letters` and `notice-by-code`; proof builder passes `notice_by_code`; stop count 54. intent.json: gate sha only.
 - Found: on a hold the model gets no second try (scenario run: step ends; live: a case with the fixed held sentence). The tool-fields prompt line "Write every message in the language of this run" explains the English-only notices.
-- Push and `gh pr create` were refused by the auto-mode permission check; commit `4440a28` is local only.
+- Push and `gh pr create` were refused by the auto-mode permission check; Iyas pushed and opened PR #20 himself, and it was merged into `final` the same night.

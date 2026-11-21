@@ -4,7 +4,7 @@ Updated 2026-11-21 (Opus, wrap). Handover for the next session.
 
 ## Objective
 
-Final order 14g (the notice is read by code) is built on `final-notice-by-code` (`4440a28` plus this wrap), committed, not pushed, no PR. No model call, USD 0.
+Final order 14g (the notice is read by code) is built and merged into `final` (PR #20, `4440a28`); this wrap commit sits on `final-notice-by-code`, one ahead. No model call, USD 0.
 
 ## State
 
@@ -19,6 +19,6 @@ Final order 14g (the notice is read by code) is built on `final-notice-by-code` 
 
 ## Next moves
 
-1. Iyas pushes `final-notice-by-code`, opens the PR into `final`, merges when CI passes.
+1. Push this wrap commit (`final-notice-by-code`, one ahead) and bring it into `final`.
 2. Hq's answer on question 1, in a fresh session.
 3. Before order 15's paid run: merge `final` into `final-rerecord`.
