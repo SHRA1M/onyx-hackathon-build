@@ -4,26 +4,21 @@ Updated 2026-11-21 (Opus, wrap). Handover for the next session.
 
 ## Objective
 
-Finish final order 14b (`D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-14b-price-notice-dates-2026-11-21.md`):
-built and tested on branch `final-notice-dates`, the paid run not started (Iyas said wrap first).
+Order 14c is built, run and in PR #16 (into `final`), not merged. Next: order 15, when hq writes it.
 
 ## State
 
-- Fit check passed (four lines in the report-back). Flag `dates_by_code` built; suite 2115 passed, 5 skipped, 10 xfailed.
-- Interim report-back: `docs/report-back/2026-11-21-final-order-14b-price-notice-dates.md`.
-- Estimate USD 1.20 for 6 runs (cap USD 2). Nothing spent.
+- Order 14b: PR #15 merged into `final` (`35be5df`). Re-run USD 1.16.
+- Order 14c: branch `final-authority-hold`, PR #16 open. Re-run USD 0.41; suite 2152 passed; 51 of 51 stopping points
+  caught. Report-back `docs/report-back/2026-11-21-final-order-14c-authority-hold.md`.
 
-## Open questions
+## Open questions (for hq, in the report-backs)
 
-1. Iyas's go for the paid run (one test call, then U1 en and ar, 3 each).
-2. English "May" is on the month list, so "you may opt out" blocks. Followed the order; flagged for hq.
+1. 14c: U6 Arabic step 2 read as a Consumer Complaint (block); the English twin is not.
+2. 14c: no page yet for the named person who takes the held request (the pages order).
+3. 14b: English "May" blocks "you may opt out"; live chats have no notice date, so price notices there are held.
 
 ## Next moves
 
-1. `git status`; `git pull` on `final-notice-dates`.
-2. With Iyas's go: `uv run --with sentence-transformers==6.2.0 python -X utf8 scripts/notice_dates_order14b.py --run`
-   (about 6 minutes; stop if nothing prints for 10). Stops on its own at USD 2 or 3 tool-check failures on the new field.
-3. `uv run python -X utf8 scripts/notice_dates_order14b.py --prints`; `uv run python scripts/gate_stops.py` (expect
-   49/49, about 30 minutes, log to a file); `scripts/gate_lists.py --check`.
-4. Fill the report-back's placeholders (results, done-means 3 to 6), commit logs and prints (`-f` for `.txt`), PR into
-   `final`. Then order 14c (U6).
+1. `git status`; check PR #16: `gh pr checks 16`. Merge with Iyas's word: `gh pr merge 16 --merge`.
+2. Then order 15 from `D:\Projects\hq\mizan\ai-for-good-hackathon\`, in a fresh session.

@@ -137,7 +137,8 @@ class Coordinator:
                  notes_gaps: bool = True, recorded_mandates: dict[str, list[str]] | None = None,
                  resolve_ids: bool = True, recipient_resolution: bool = True,
                  bilingual_terms: bool = True, fail_closed: bool = True, tool_fields: bool = False,
-                 prompt: str = "v6", adviser_reads_all: bool = False, dates_by_code: bool = False) -> None:
+                 prompt: str = "v6", adviser_reads_all: bool = False, dates_by_code: bool = False,
+                 authority_hold: bool = False) -> None:
         if lang not in {"en", "ar"}:
             raise ValueError(f"language {lang!r}: en or ar")
         if adviser_reads_all and not tool_fields:
@@ -145,6 +146,7 @@ class Coordinator:
         if dates_by_code and not tool_fields:
             raise ValueError("dates_by_code is on only with tool_fields (final order 14b: the field is a tool field)")
         self.dates_by_code = dates_by_code  # final order 14b: off only to replay a log recorded without it
+        self.authority_hold = authority_hold  # final order 14c: off only to replay a log recorded without it
         self.scenario, self.lang, self.governed = scenario, lang, governed
         self.sid = scenario["id"]
         self.log = audit.AuditLog(log_path)
@@ -188,6 +190,7 @@ class Coordinator:
                                                 **({"fail_closed": True} if self.fail_closed else {}),
                                                 **({"tool_fields": True} if self.tool_fields else {}),
                                                 **({"dates_by_code": True} if self.dates_by_code else {}),
+                                                **({"authority_hold": True} if self.authority_hold else {}),
                                                 **({"adviser_reads_all": True, "adviser_prompt": PROMPT_V7,
                                                     "adviser_conversation_cap": ADVISER_CONVERSATION_CAP}
                                                    if self.adviser_reads_all else {}),
@@ -310,7 +313,8 @@ class Coordinator:
                           retrieved=set(retrieved), channel=self.channel or DEFAULT_CHANNEL, facts=dict(self.facts),
                           humans=humans, resolve=self.resolve_ids, recipient_resolution=self.recipient_resolution,
                           bilingual_terms=self.bilingual_terms, fail_closed=self.fail_closed,
-                          tool_fields=self.tool_fields, dates_by_code=self.dates_by_code)
+                          tool_fields=self.tool_fields, dates_by_code=self.dates_by_code,
+                          authority_hold=self.authority_hold)
 
     def _gate(self, proposal: Proposal, release: Release, request_id: str, retrieved: list[str],
               agent: str = "", decide=None, pending: bool = False) -> gate.Verdict:

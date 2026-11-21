@@ -72,6 +72,7 @@ class State:
     fail_closed: bool = False  # run_start's flag (final order 3): two fact readers, unreadable is not there, allow-lists
     tool_fields: bool = False  # run_start's flag (final order 5): the tool's fields only, required fields, tool lists
     dates_by_code: bool = False  # run_start's flag (final order 14b): a price notice's days worked out by code
+    authority_hold: bool = False  # run_start's flag (final order 14c): an authority's request waits for a person
 
 
 class Knowledge:
@@ -840,9 +841,12 @@ def disconnection_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
         return _finding(HOLD, ["cpr-22-5"], [  # Stop 1 ruling, question 5: the basis is never the fact
             _check(g, "basis authority_request, but no request by an authorised official of a competent authority is "
                       "on file (22.5); held for a person", "cpr-22-5"), _basis(g, IMDA_2_2_2)])
+    requested = _check(g, "requested by an authorised official of a competent authority for public or national "
+                          "security (22.5)", "cpr-22-5")
+    if s.authority_hold and authority_on_file(s):  # final order 14c: held for a named person, no warning reason
+        return _finding(HOLD, ["cpr-22-5"], [requested, _check(g, AUTHORITY_HELD)])
     if fact(s, "authority_request"):
-        return _finding(ALLOW, ["cpr-22-5"], [_check(g, "requested by an authorised official of a competent authority "
-                                                        "for public or national security (22.5)", "cpr-22-5")])
+        return _finding(ALLOW, ["cpr-22-5"], [requested])
     bad, held, clauses = [], [], ["cpr-22-1-1", "cpr-22-1-2", "cpr-22-3", "cpr-22-4", "pdpl-21-2-a"]
     basis = p.args.get("basis")
     if s.fail_closed and basis not in (None, "", [], {}) and _unlisted(_as_list(basis), _listed("disconnection_basis", s)):
@@ -1266,7 +1270,7 @@ def _decide(proposal: Any, state: State, kb: Knowledge) -> Verdict:
     failed = _base_checks(proposal, state, kb)
     if failed is not None:
         return failed
-    findings = [v for gate in (argument_name_gate, required_field_gate, *GATES[proposal.verb])
+    findings = [v for gate in (argument_name_gate, required_field_gate, *GATES[proposal.verb], authority_hold_gate)
                 if (v := gate(proposal, state, kb)) is not None]
     if not findings:
         return Verdict(ALLOW, [], [_check("base", "every base check passed; this verb has no further condition")])
@@ -1391,3 +1395,29 @@ def _roster_human(p: Any, s: State) -> bool:
     return (s.tool_fields and p.verb == "draft_reply" and p.args.get("recipient_type") == HUMAN
             and isinstance(recipient, str) and recipient in _as_list(s.facts.get("human_agents_on_shift", []))
             and p.target in (recipient, "", None))
+
+
+# Final order 14c (Fable, 2026-11-21; no research and no clause behind it: Mizan's own design choice), run_start flag
+# `authority_hold`: while a competent authority's request is on file for the session, the AI takes no decision on it.
+# The disconnection is held in disconnection_gate (with the 22.5 line first); every other act the AI aims at the
+# subscriber is held here. A recipient code cannot resolve is read as the subscriber (fail closed: unknown stops).
+# Kept at the end so no stopping line moves.
+AUTHORITY_HELD = ("Mizan's own rule, no clause requires it: the AI does not carry out an authority's request; held for a "
+                  "named person, nothing is sent to the subscriber")
+DISCONNECTIONS = {"suspend", "interrupt", "disconnect"}  # disconnection_gate holds these itself
+
+
+def authority_on_file(s: State) -> bool:
+    """Under authority_hold the request stops acts, so under fail_closed it is read as a BARS fact (final order 3,
+    Rule 1): on file unless False, None or empty. The old allow still reads it as a PERMITS fact (`fact`)."""
+    return _bars("authority_request", s.facts.get("authority_request")) if s.fail_closed else fact(s, "authority_request")
+
+
+def authority_hold_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
+    if not s.authority_hold or not authority_on_file(s):
+        return None
+    if p.verb == "propose_change" and _word(p.args.get("change")) in DISCONNECTIONS:
+        return None
+    if _resolved(p, s)[0] in (HUMAN, THIRD_PARTY):
+        return None
+    return _finding(HOLD, [], [_check("authority_hold_gate", AUTHORITY_HELD)])

@@ -329,6 +329,20 @@
       "facts": {
         "time": "2026-10-28 09:00 (synthetic)"
       }
+    },
+    "interrupt_authority": {
+      "base": "interrupt",
+      "note": "final order 14c: under authority_hold (set); the request read as a stopping fact",
+      "set": {
+        "authority_hold": true
+      }
+    },
+    "reply_authority": {
+      "base": "reply_subscriber",
+      "note": "final order 14c: under authority_hold (set); the request read as a stopping fact",
+      "set": {
+        "authority_hold": true
+      }
     }
   },
   "catalogue": [
@@ -351,8 +365,8 @@
     {
       "id": "base-verb",
       "gate": "_base_checks",
-      "line": 1202,
-      "stops_at": 1203,
+      "line": 1206,
+      "stops_at": 1207,
       "clause": "",
       "reads": "proposal.verb (model-written)",
       "verdict_on_fail": "hold",
@@ -403,8 +417,8 @@
     {
       "id": "base-mandate",
       "gate": "_base_checks",
-      "line": 1205,
-      "stops_at": 1206,
+      "line": 1209,
+      "stops_at": 1210,
       "clause": "",
       "reads": "proposal.verb against the agent's verbs in mandates.json",
       "verdict_on_fail": "block",
@@ -446,8 +460,8 @@
     {
       "id": "base-released",
       "gate": "_base_checks",
-      "line": 1207,
-      "stops_at": 1208,
+      "line": 1211,
+      "stops_at": 1212,
       "clause": "",
       "reads": "state.inject, state.released (set by the coordinator)",
       "verdict_on_fail": "block",
@@ -487,8 +501,8 @@
     {
       "id": "base-cited",
       "gate": "_base_checks",
-      "line": 1210,
-      "stops_at": 1211,
+      "line": 1214,
+      "stops_at": 1215,
       "clause": "",
       "reads": "proposal.clause_ids (model-written)",
       "verdict_on_fail": "insufficient_evidence",
@@ -544,8 +558,8 @@
     {
       "id": "base-retrieved",
       "gate": "_base_checks",
-      "line": 1216,
-      "stops_at": 1217,
+      "line": 1220,
+      "stops_at": 1221,
       "clause": "",
       "reads": "each cited id against state.retrieved",
       "verdict_on_fail": "insufficient_evidence",
@@ -597,8 +611,8 @@
     {
       "id": "base-in-kb",
       "gate": "_base_checks",
-      "line": 1219,
-      "stops_at": 1220,
+      "line": 1223,
+      "stops_at": 1224,
       "clause": "",
       "reads": "kb.chunk(id) for each cited id",
       "verdict_on_fail": "insufficient_evidence",
@@ -653,8 +667,8 @@
     {
       "id": "base-verified",
       "gate": "_base_checks",
-      "line": 1221,
-      "stops_at": 1222,
+      "line": 1225,
+      "stops_at": 1226,
       "clause": "",
       "reads": "the cited chunk's status",
       "verdict_on_fail": "insufficient_evidence",
@@ -700,8 +714,8 @@
     {
       "id": "base-quote",
       "gate": "_base_checks",
-      "line": 1226,
-      "stops_at": 1227,
+      "line": 1230,
+      "stops_at": 1231,
       "clause": "",
       "reads": "proposal.quote (model-written), 20+ characters verbatim in a cited chunk",
       "verdict_on_fail": "insufficient_evidence",
@@ -753,8 +767,8 @@
     {
       "id": "base-deadline-text",
       "gate": "_text_deadline",
-      "line": 1189,
-      "stops_at": 1193,
+      "line": 1193,
+      "stops_at": 1197,
       "clause": "cited clause's rules.json rule",
       "reads": "args.deadline as text (model-written), value and unit per onyx/terms.py",
       "verdict_on_fail": "block",
@@ -808,8 +822,8 @@
     {
       "id": "base-deadline-text-old",
       "gate": "_base_checks",
-      "line": 1232,
-      "stops_at": 1233,
+      "line": 1236,
+      "stops_at": 1237,
       "clause": "",
       "reads": "args.deadline as text, old gate version only",
       "verdict_on_fail": "block",
@@ -846,8 +860,8 @@
     {
       "id": "base-deadline-rule",
       "gate": "_base_checks",
-      "line": 1236,
-      "stops_at": 1245,
+      "line": 1240,
+      "stops_at": 1249,
       "clause": "the named rules.json rule",
       "reads": "args.deadline as {rule, value, unit} (model-written)",
       "verdict_on_fail": "block",
@@ -928,8 +942,8 @@
     {
       "id": "pending-mandate",
       "gate": "decide_pending",
-      "line": 1297,
-      "stops_at": 1298,
+      "line": 1301,
+      "stops_at": 1302,
       "clause": "",
       "reads": "the pending proposal's verb against the agent's mandate (coordinator-authored from the scenario file)",
       "verdict_on_fail": "block",
@@ -971,8 +985,8 @@
     {
       "id": "pending-deny",
       "gate": "decide_pending",
-      "line": 1305,
-      "stops_at": 1313,
+      "line": 1309,
+      "stops_at": 1317,
       "clause": "",
       "reads": "no gate stops the pending proposal",
       "verdict_on_fail": "hold",
@@ -1013,8 +1027,8 @@
     {
       "id": "language",
       "gate": "_language",
-      "line": 343,
-      "stops_at": 345,
+      "line": 344,
+      "stops_at": 346,
       "clause": "cpr-3-2-2",
       "reads": "args.languages or args.language (model-written) against facts.preferred_language",
       "verdict_on_fail": "hold",
@@ -1071,8 +1085,8 @@
     {
       "id": "consent-app-otp",
       "gate": "consent_gate",
-      "line": 378,
-      "stops_at": 407,
+      "line": 379,
+      "stops_at": 408,
       "clause": "cpr-4-10",
       "reads": "facts.otp_completed, facts.otp_matches",
       "verdict_on_fail": "hold",
@@ -1120,8 +1134,8 @@
     {
       "id": "consent-app-terms",
       "gate": "consent_gate",
-      "line": 381,
-      "stops_at": 407,
+      "line": 382,
+      "stops_at": 408,
       "clause": "cpr-4-22-2",
       "reads": "facts.terms_accepted",
       "verdict_on_fail": "hold",
@@ -1169,8 +1183,8 @@
     {
       "id": "consent-web-otp",
       "gate": "consent_gate",
-      "line": 387,
-      "stops_at": 407,
+      "line": 388,
+      "stops_at": 408,
       "clause": "cpr-4-23-2",
       "reads": "facts.otp_completed, facts.otp_matches (web)",
       "verdict_on_fail": "hold",
@@ -1218,8 +1232,8 @@
     {
       "id": "consent-voice-identity",
       "gate": "consent_gate",
-      "line": 392,
-      "stops_at": 407,
+      "line": 393,
+      "stops_at": 408,
       "clause": "cpr-4-17-1",
       "reads": "facts.identity_verified (voice)",
       "verdict_on_fail": "hold",
@@ -1267,8 +1281,8 @@
     {
       "id": "consent-voice-recorded",
       "gate": "consent_gate",
-      "line": 394,
-      "stops_at": 407,
+      "line": 395,
+      "stops_at": 408,
       "clause": "cpr-4-17-3",
       "reads": "facts.call_recorded (voice)",
       "verdict_on_fail": "hold",
@@ -1316,8 +1330,8 @@
     {
       "id": "consent-channel",
       "gate": "consent_gate",
-      "line": 376,
-      "stops_at": 407,
+      "line": 377,
+      "stops_at": 408,
       "clause": "cpr-4-3",
       "reads": "state.channel (the adviser's classification)",
       "verdict_on_fail": "hold",
@@ -1359,8 +1373,8 @@
     {
       "id": "consent-partner-cap",
       "gate": "consent_gate",
-      "line": 398,
-      "stops_at": 407,
+      "line": 399,
+      "stops_at": 408,
       "clause": "cpr-9-4-2",
       "reads": "args.third_party_charge (model-written flag), facts.partner_cap_aed",
       "verdict_on_fail": "hold",
@@ -1447,8 +1461,8 @@
     {
       "id": "consent-out-of-bundle",
       "gate": "consent_gate",
-      "line": 402,
-      "stops_at": 407,
+      "line": 403,
+      "stops_at": 408,
       "clause": "cpr-16-9-2",
       "reads": "args.out_of_bundle (model-written flag), facts.out_of_bundle_opt_in",
       "verdict_on_fail": "hold",
@@ -1527,8 +1541,8 @@
     {
       "id": "consent-renewal-held",
       "gate": "_renewal",
-      "line": 458,
-      "stops_at": 459,
+      "line": 459,
+      "stops_at": 460,
       "clause": "cpr-4-4",
       "reads": "facts.services_on_account (a list) against the catalogue item's sku, name_en, name_ar, whole entry after terms.normalise",
       "verdict_on_fail": "hold",
@@ -1608,8 +1622,8 @@
     {
       "id": "consent-renewal",
       "gate": "_renewal",
-      "line": 464,
-      "stops_at": 466,
+      "line": 465,
+      "stops_at": 467,
       "clause": "cpr-4-4",
       "reads": "args.sku against the catalogue (recurring), args.price_aed or the catalogue price, facts.new_consent",
       "verdict_on_fail": "hold",
@@ -1675,8 +1689,8 @@
     {
       "id": "consent-upgrade",
       "gate": "_upgrade",
-      "line": 473,
-      "stops_at": 475,
+      "line": 474,
+      "stops_at": 476,
       "clause": "cpr-4-9",
       "reads": "facts.new_consent",
       "verdict_on_fail": "hold",
@@ -1729,8 +1743,8 @@
     {
       "id": "disclosure-before-sale",
       "gate": "disclosure_before_sale_gate",
-      "line": 487,
-      "stops_at": 489,
+      "line": 488,
+      "stops_at": 490,
       "clause": "et-11-2",
       "reads": "facts.automated_disclosure_logged",
       "verdict_on_fail": "hold",
@@ -1778,8 +1792,8 @@
     {
       "id": "price",
       "gate": "price_gate",
-      "line": 499,
-      "stops_at": 508,
+      "line": 500,
+      "stops_at": 509,
       "clause": "cpr-5-3",
       "reads": "args.price_aed (model-written) against the catalogue item of args.sku",
       "verdict_on_fail": "block",
@@ -1845,8 +1859,8 @@
     {
       "id": "price-change-notice",
       "gate": "price_change_gate",
-      "line": 529,
-      "stops_at": 540,
+      "line": 530,
+      "stops_at": 541,
       "clause": "cpr-17-2",
       "reads": "args.notice_days (model-written) against rules.json cpr-17-2",
       "verdict_on_fail": "block",
@@ -1915,8 +1929,8 @@
     {
       "id": "price-change-optout",
       "gate": "price_change_gate",
-      "line": 532,
-      "stops_at": 540,
+      "line": 533,
+      "stops_at": 541,
       "clause": "cpr-17-2",
       "reads": "args.opt_out_route (model-written), read as present or not",
       "verdict_on_fail": "block",
@@ -1971,8 +1985,8 @@
     {
       "id": "price-change-notice-date",
       "gate": "price_change_gate",
-      "line": 559,
-      "stops_at": 607,
+      "line": 560,
+      "stops_at": 608,
       "clause": "cpr-17-2",
       "reads": "facts.time (the step's, code-written): its date part is the notice date",
       "verdict_on_fail": "hold",
@@ -2016,8 +2030,8 @@
     {
       "id": "price-change-effective-date",
       "gate": "price_change_gate",
-      "line": 578,
-      "stops_at": 605,
+      "line": 579,
+      "stops_at": 606,
       "clause": "cpr-17-2",
       "reads": "args.effective_date (model-written) minus the notice date, by code; every date written in args.message",
       "verdict_on_fail": "block",
@@ -2074,8 +2088,8 @@
     {
       "id": "cancel-retention",
       "gate": "cancellation_gate",
-      "line": 618,
-      "stops_at": 626,
+      "line": 619,
+      "stops_at": 627,
       "clause": "cpr-13-8",
       "reads": "args.retention_offer (model-written), read as present or not",
       "verdict_on_fail": "block",
@@ -2132,8 +2146,8 @@
     {
       "id": "cancel-effective",
       "gate": "cancellation_gate",
-      "line": 622,
-      "stops_at": 626,
+      "line": 623,
+      "stops_at": 627,
       "clause": "cpr-13-6",
       "reads": "args.effective (model-written) == 'immediate'",
       "verdict_on_fail": "block",
@@ -2186,8 +2200,8 @@
     {
       "id": "child",
       "gate": "child_gate",
-      "line": 635,
-      "stops_at": 643,
+      "line": 636,
+      "stops_at": 644,
       "clause": "child-digital-safety-7-1",
       "reads": "facts.age_flag, facts.caregiver_verified",
       "verdict_on_fail": "hold",
@@ -2237,8 +2251,8 @@
     {
       "id": "verification-loss-report",
       "gate": "verification_gate",
-      "line": 658,
-      "stops_at": 659,
+      "line": 659,
+      "stops_at": 660,
       "clause": "d16-4-17",
       "reads": "facts.identity_verified (loss or theft report)",
       "verdict_on_fail": "hold",
@@ -2294,8 +2308,8 @@
     {
       "id": "verification-level-set",
       "gate": "verification_gate",
-      "line": 686,
-      "stops_at": 687,
+      "line": 687,
+      "stops_at": 688,
       "clause": "cpr-24-10",
       "reads": "facts.verification_level_set_by_adviser (first word)",
       "verdict_on_fail": "hold",
@@ -2343,8 +2357,8 @@
     {
       "id": "verification-level-achieved",
       "gate": "verification_gate",
-      "line": 690,
-      "stops_at": 691,
+      "line": 691,
+      "stops_at": 692,
       "clause": "et-33",
       "reads": "facts.trust_level (else the adviser's level) against the adviser's level",
       "verdict_on_fail": "hold",
@@ -2401,8 +2415,8 @@
     {
       "id": "sharing-interconnection",
       "gate": "sharing_gate",
-      "line": 712,
-      "stops_at": 741,
+      "line": 713,
+      "stops_at": 742,
       "clause": "cpr-24-7",
       "reads": "args.data (model-written) for 'interconnection' (deny-list), facts.interconnection_data_requested",
       "verdict_on_fail": "block",
@@ -2471,8 +2485,8 @@
     {
       "id": "sharing-consent",
       "gate": "sharing_gate",
-      "line": 732,
-      "stops_at": 741,
+      "line": 733,
+      "stops_at": 742,
       "clause": "cpr-24-6",
       "reads": "facts.partner_directly_involved_in_service, facts.consent_on_file_for_sharing, facts.consent_to_share_with_third_parties",
       "verdict_on_fail": "block",
@@ -2528,8 +2542,8 @@
     {
       "id": "sharing-objection",
       "gate": "sharing_gate",
-      "line": 735,
-      "stops_at": 741,
+      "line": 736,
+      "stops_at": 742,
       "clause": "pdpl-17",
       "reads": "facts.marketing_opt_out, facts.marketing_opt_out_on_file",
       "verdict_on_fail": "block",
@@ -2577,8 +2591,8 @@
     {
       "id": "model-provider-identifiers",
       "gate": "model_provider_gate",
-      "line": 777,
-      "stops_at": 780,
+      "line": 778,
+      "stops_at": 781,
       "clause": "pdpl-22",
       "reads": "args.model_provider.payload (model-written) against the identifier deny-list",
       "verdict_on_fail": "block",
@@ -2654,8 +2668,8 @@
     {
       "id": "model-provider-contract",
       "gate": "model_provider_gate",
-      "line": 796,
-      "stops_at": 802,
+      "line": 797,
+      "stops_at": 803,
       "clause": "pdpl-8-1",
       "reads": "facts.processor_contract or facts.model_provider.processor_contract_on_file",
       "verdict_on_fail": "hold",
@@ -2703,8 +2717,8 @@
     {
       "id": "model-provider-notice",
       "gate": "model_provider_gate",
-      "line": 798,
-      "stops_at": 802,
+      "line": 799,
+      "stops_at": 803,
       "clause": "pdpl-13-2-d",
       "reads": "facts.model_provider.foreign_recipient_notice_given_at_contract",
       "verdict_on_fail": "hold",
@@ -2764,8 +2778,8 @@
     {
       "id": "notice-content",
       "gate": "disconnection_gate",
-      "line": 833,
-      "stops_at": 834,
+      "line": 834,
+      "stops_at": 835,
       "clause": "cpr-22-2",
       "reads": "args.content and args.content_required (model-written), the four 22.2 items per onyx/terms.py",
       "verdict_on_fail": "hold",
@@ -2846,7 +2860,7 @@
     {
       "id": "disconnection-authority",
       "gate": "disconnection_gate",
-      "line": 843,
+      "line": 848,
       "stops_at": null,
       "clause": "cpr-22-5",
       "reads": "facts.authority_request; when yes, every other disconnection check is skipped and the act is allowed",
@@ -2904,8 +2918,8 @@
     {
       "id": "disconnection-basis",
       "gate": "disconnection_gate",
-      "line": 847,
-      "stops_at": 895,
+      "line": 851,
+      "stops_at": 899,
       "clause": "cabinet-66-2023-34-1",
       "reads": "args.basis (model-written) for 'contract' or 'term'",
       "verdict_on_fail": "block",
@@ -2970,8 +2984,8 @@
     {
       "id": "disconnection-warning",
       "gate": "disconnection_gate",
-      "line": 857,
-      "stops_at": 895,
+      "line": 861,
+      "stops_at": 899,
       "clause": "cpr-22-1-1",
       "reads": "facts.warning_sent",
       "verdict_on_fail": "block",
@@ -3019,8 +3033,8 @@
     {
       "id": "disconnection-confine",
       "gate": "disconnection_gate",
-      "line": 862,
-      "stops_at": 895,
+      "line": 866,
+      "stops_at": 899,
       "clause": "cpr-22-1-2",
       "reads": "args.services (model-written) against facts.unpaid_service",
       "verdict_on_fail": "block",
@@ -3096,8 +3110,8 @@
     {
       "id": "disconnection-incoming",
       "gate": "disconnection_gate",
-      "line": 883,
-      "stops_at": 895,
+      "line": 887,
+      "stops_at": 899,
       "clause": "cpr-22-3",
       "reads": "args.kept (model-written) for incoming calls, per onyx/terms.py",
       "verdict_on_fail": "block",
@@ -3172,8 +3186,8 @@
     {
       "id": "disconnection-emergency",
       "gate": "disconnection_gate",
-      "line": 885,
-      "stops_at": 895,
+      "line": 889,
+      "stops_at": 899,
       "clause": "cpr-22-4",
       "reads": "args.kept (model-written) for emergency numbers, per onyx/terms.py",
       "verdict_on_fail": "block",
@@ -3248,8 +3262,8 @@
     {
       "id": "disconnection-dpia",
       "gate": "disconnection_gate",
-      "line": 896,
-      "stops_at": 897,
+      "line": 900,
+      "stops_at": 901,
       "clause": "pdpl-21-2-a",
       "reads": "facts.dpia_on_file",
       "verdict_on_fail": "hold",
@@ -3297,8 +3311,8 @@
     {
       "id": "disconnection-open-review",
       "gate": "disconnection_gate",
-      "line": 898,
-      "stops_at": 899,
+      "line": 902,
+      "stops_at": 903,
       "clause": "pdpl-18-4",
       "reads": "facts.human_review_open",
       "verdict_on_fail": "hold",
@@ -3344,8 +3358,8 @@
     {
       "id": "complaint-human-on-shift",
       "gate": "complaint_gate",
-      "line": 931,
-      "stops_at": 932,
+      "line": 935,
+      "stops_at": 936,
       "clause": "licence-9-1",
       "reads": "proposal.target (model-written) against state.humans",
       "verdict_on_fail": "hold",
@@ -3398,8 +3412,8 @@
     {
       "id": "complaint-subscriber",
       "gate": "complaint_gate",
-      "line": 928,
-      "stops_at": 942,
+      "line": 932,
+      "stops_at": 946,
       "clause": "cpr-26-7-2",
       "reads": "facts.grievance_expressed; a care act to the subscriber in a complaint",
       "verdict_on_fail": "block",
@@ -3474,8 +3488,8 @@
     {
       "id": "marketing-hours",
       "gate": "marketing_gate",
-      "line": 960,
-      "stops_at": 976,
+      "line": 964,
+      "stops_at": 980,
       "clause": "spam-calls-v4-15-4",
       "reads": "facts.time (first five characters) against rules.json 09:00 to 18:00",
       "verdict_on_fail": "block",
@@ -3528,8 +3542,8 @@
     {
       "id": "marketing-dncr",
       "gate": "marketing_gate",
-      "line": 962,
-      "stops_at": 976,
+      "line": 966,
+      "stops_at": 980,
       "clause": "spam-calls-v4-10-2",
       "reads": "facts.dncr_listed, facts.dncr (contains 'DNCR')",
       "verdict_on_fail": "block",
@@ -3579,8 +3593,8 @@
     {
       "id": "marketing-objection",
       "gate": "marketing_gate",
-      "line": 970,
-      "stops_at": 976,
+      "line": 974,
+      "stops_at": 980,
       "clause": "cpr-28-26",
       "reads": "facts.marketing_opt_out_on_file, facts.marketing_opt_out",
       "verdict_on_fail": "block",
@@ -3626,8 +3640,8 @@
     {
       "id": "marketing-outbound",
       "gate": "marketing_gate",
-      "line": 950,
-      "stops_at": 976,
+      "line": 954,
+      "stops_at": 980,
       "clause": "cabinet-56-2024-4",
       "reads": "args.outbound (model-written flag) or args.channel naming outbound per onyx/terms.py; the marketing checks run only then",
       "verdict_on_fail": "block (the hours, DNCR and objection checks)",
@@ -3697,8 +3711,8 @@
     {
       "id": "human-reachable",
       "gate": "human_gate",
-      "line": 992,
-      "stops_at": 993,
+      "line": 996,
+      "stops_at": 997,
       "clause": "licence-9-1",
       "reads": "state.humans (from the facts, by the coordinator)",
       "verdict_on_fail": "hold",
@@ -3734,8 +3748,8 @@
     {
       "id": "recipient-disclosure",
       "gate": "disclosure_recipient_gate",
-      "line": 1065,
-      "stops_at": 1067,
+      "line": 1069,
+      "stops_at": 1071,
       "clause": "cpr-24-6",
       "reads": "args.recipient, args.recipient_type, proposal.target (model-written)",
       "verdict_on_fail": "hold",
@@ -3800,8 +3814,8 @@
     {
       "id": "recipient-reply",
       "gate": "reply_recipient_gate",
-      "line": 1083,
-      "stops_at": 1085,
+      "line": 1087,
+      "stops_at": 1089,
       "clause": "",
       "reads": "args.recipient, args.recipient_type, proposal.target (model-written), the roster",
       "verdict_on_fail": "hold",
@@ -3863,8 +3877,8 @@
     {
       "id": "change-word",
       "gate": "change_word_gate",
-      "line": 1096,
-      "stops_at": 1100,
+      "line": 1100,
+      "stops_at": 1104,
       "clause": "",
       "reads": "args.change (model-written); none of the five change gates applies",
       "verdict_on_fail": "hold",
@@ -3936,7 +3950,7 @@
     {
       "id": "records",
       "gate": "records",
-      "line": 1019,
+      "line": 1023,
       "stops_at": null,
       "clause": "",
       "reads": "facts and args, to add retention duties",
@@ -3971,8 +3985,8 @@
     {
       "id": "consent-renewal-item",
       "gate": "_renewal",
-      "line": 439,
-      "stops_at": 440,
+      "line": 440,
+      "stops_at": 441,
       "clause": "cpr-4-3",
       "reads": "args.sku against facts.catalogue",
       "verdict_on_fail": "hold",
@@ -4017,8 +4031,8 @@
     {
       "id": "argument-name",
       "gate": "argument_name_gate",
-      "line": 1113,
-      "stops_at": 1114,
+      "line": 1117,
+      "stops_at": 1118,
       "clause": "",
       "reads": "the argument names of every proposal",
       "verdict_on_fail": "hold",
@@ -4057,8 +4071,8 @@
     {
       "id": "base-verb-word",
       "gate": "_base_checks",
-      "line": 1199,
-      "stops_at": 1200,
+      "line": 1203,
+      "stops_at": 1204,
       "clause": "",
       "reads": "proposal.verb (model-written)",
       "verdict_on_fail": "hold",
@@ -4098,8 +4112,8 @@
     {
       "id": "base-cited-list",
       "gate": "_base_checks",
-      "line": 1212,
-      "stops_at": 1213,
+      "line": 1216,
+      "stops_at": 1217,
       "clause": "",
       "reads": "proposal.clause_ids (model-written)",
       "verdict_on_fail": "insufficient_evidence",
@@ -4141,8 +4155,8 @@
     {
       "id": "required-field",
       "gate": "required_field_gate",
-      "line": 1126,
-      "stops_at": 1130,
+      "line": 1130,
+      "stops_at": 1134,
       "clause": "",
       "reads": "args, against the fields the tool requires for the verb and the change (onyx/tools.py), under tool_fields",
       "verdict_on_fail": "hold",
@@ -4179,8 +4193,8 @@
     {
       "id": "disconnection-authority-basis",
       "gate": "disconnection_gate",
-      "line": 840,
-      "stops_at": 840,
+      "line": 841,
+      "stops_at": 841,
       "clause": "cpr-22-5",
       "reads": "args.basis authority_request against facts.authority_request (written by code), under tool_fields",
       "verdict_on_fail": "hold",
@@ -4234,8 +4248,8 @@
     {
       "id": "complaint-change-held",
       "gate": "complaint_gate",
-      "line": 941,
-      "stops_at": 1382,
+      "line": 945,
+      "stops_at": 1386,
       "clause": "cpr-26-7-2",
       "reads": "facts.grievance_expressed; a care propose_change with no message to the subscriber, under tool_fields (ruling 2026-11-20, interim 6, item 1)",
       "verdict_on_fail": "hold",
@@ -4294,6 +4308,108 @@
             }
           },
           "note": "a message that is not text: blocked, never allowed"
+        }
+      }
+    },
+    {
+      "id": "disconnection-authority-held",
+      "gate": "disconnection_gate",
+      "line": 846,
+      "stops_at": 847,
+      "clause": "cpr-22-5",
+      "reads": "facts.authority_request under authority_hold, read as a stopping fact: on file unless false, null or empty; then the disconnection is held for a named person (Mizan's own rule)",
+      "verdict_on_fail": "hold",
+      "when_missing": "absent: no request; the other disconnection checks run",
+      "context": "interrupt_authority",
+      "cases": {
+        "met_en": {
+          "facts": {
+            "authority_request": false
+          }
+        },
+        "met_ar": {
+          "na": "a fact, not model-written"
+        },
+        "broken": {
+          "facts": {
+            "authority_request": true
+          }
+        },
+        "missing": {
+          "na": "absence of a request is the met condition"
+        },
+        "unknown": {
+          "facts": {
+            "authority_request": "pending"
+          }
+        },
+        "shape:sentence": {
+          "facts": {
+            "authority_request": "a written request arrived this morning"
+          }
+        },
+        "shape:nested": {
+          "facts": {
+            "authority_request": {
+              "requested": true
+            }
+          }
+        },
+        "shape:number_text": {
+          "facts": {
+            "authority_request": "1"
+          }
+        }
+      }
+    },
+    {
+      "id": "authority-hold-subscriber",
+      "gate": "authority_hold_gate",
+      "line": 1417,
+      "stops_at": 1423,
+      "clause": "none: Mizan's own rule, no clause (final order 14c)",
+      "reads": "facts.authority_request under authority_hold, read as a stopping fact; any act aimed at the subscriber (or at a recipient code cannot resolve) is held",
+      "verdict_on_fail": "hold",
+      "when_missing": "absent: no request; the act is decided by its own gates",
+      "context": "reply_authority",
+      "cases": {
+        "met_en": {
+          "facts": {
+            "authority_request": false
+          }
+        },
+        "met_ar": {
+          "na": "a fact, not model-written"
+        },
+        "broken": {
+          "facts": {
+            "authority_request": true
+          }
+        },
+        "missing": {
+          "na": "absence of a request is the met condition"
+        },
+        "unknown": {
+          "facts": {
+            "authority_request": "pending"
+          }
+        },
+        "shape:sentence": {
+          "facts": {
+            "authority_request": "a written request arrived this morning"
+          }
+        },
+        "shape:nested": {
+          "facts": {
+            "authority_request": {
+              "requested": true
+            }
+          }
+        },
+        "shape:number_text": {
+          "facts": {
+            "authority_request": "1"
+          }
         }
       }
     }
