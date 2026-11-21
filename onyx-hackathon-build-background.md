@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-11-21 (wrap, Opus: final order 14 run and merged, PR #14 into `final` at `b6640b0`; one counting stop open for hq).
+Updated 2026-11-21 (wrap, Opus: order 14c merged, PR #16 at `3bd398e`; order 14d built, PR #17 open).
 
 ## What this is
 
@@ -46,6 +46,7 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Traps
 
+- Exit code 3221225794 in subprocess tests: Windows could not start the child. Rerun those files; not a code fault (2026-11-21).
 - `scripts/gate_lists.py` without `--check` rewrites `onyx/data/gate_lists.json`; every new `runs/check-orderN/` folder must join `SKIP_ROOTS` or `--check` fails (2026-11-21). `live.replay` does not pass the prompt version, so v6.2 logs do not replay.
 - `ctx2-bge-m3` index: git-ignored; on this PC copied 2026-11-20 from `../onyx-hackathon-retrieval/kb/index-bilingual/`. Queries need `uv run --with sentence-transformers==6.2.0`.
 - `scripts/gate_stops.py` takes about 10 minutes; never wrap it in `timeout` or `| tail` (2026-11-20 a 300 s timeout cut it at 29 of 47). It edits only a temp copy of `gate.py`. The full suite takes about 10 minutes; run both to a log file.
@@ -89,11 +90,12 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Open
 
-- Final order 14c (authority hold, U6): PR #16 open into `final`, not merged. Flag `authority_hold` (on for every new run; live not touched). Re-run USD 0.41: nothing shown. 51 stopping points. Open for hq: Arabic U6 step 2 read as a complaint (block). Report-back `docs/report-back/2026-11-21-final-order-14c-authority-hold.md`.
-- Final order 14b (price notice dates): PR #15 merged (`35be5df`). Flag `dates_by_code`. Re-run USD 1.16: 6 of 6 blocked at 4 days. Open for hq: English "May" blocks "you may"; live chats have no notice date.
+- Final order 14d ("may" is a month only as `May` or next to a number, under `dates_by_code`): PR #17 open into `final`, not merged. Tests only, USD 0. Suite 2213 passed; 48 logs replay equal; 51 of 51 stopping points. Open for hq: "May we remind you" still blocks (fail closed); not tried with a real model. Report-back `docs/report-back/2026-11-21-final-order-14d-may-is-not-a-month.md`.
+- Final order 14c (authority hold, U6): PR #16 merged (`3bd398e`). Flag `authority_hold` (on for every new run; live not touched). Re-run USD 0.41: nothing shown. 51 stopping points. Open for hq: Arabic U6 step 2 read as a complaint (block). Report-back `docs/report-back/2026-11-21-final-order-14c-authority-hold.md`.
+- Final order 14b (price notice dates): PR #15 merged (`35be5df`). Flag `dates_by_code`. Re-run USD 1.16: 6 of 6 blocked at 4 days. Open for hq: live chats have no notice date ("you may" fixed by 14d).
 - Final order 14 (cold run U1 to U7): PR #14 merged (`b6640b0`), USD 7.61. hq ruled (Fable, `final-order-14-read-ruling-2026-11-21-fable.md`): U1 ar run 1 step 1 is a B on reading (always print both figures); U7 `sku` is a known limit; U5 key note wrong, key not edited; U6 fix is order 14c, after 14b. Owed: Fable's read of the 28 repeats, Arabic check of 14 shown lines.
 - 2026-11-09: repo is public at `SHRA1M/onyx-hackathon-build` (`main` and 8 tags), Pages on from `main` `/docs`, built; site and README checked signed out (report-back kept in hq: `D:\Projects\hq\uni\ai-for-good-hackathon\private-report-backs-2026-11-09\`). Internal notes cleaned before publishing. Two local backups from 2026-11-09 under `D:\Projects\_backups\`.
 
 ## Next action
 
-Iyas merges PR #16 when CI passes (`gh pr checks 16 --watch`, then `gh pr merge 16 --merge`). Then order 15, from hq.
+Iyas merges PR #17 when CI passes (`gh pr checks 17 --watch`, then `gh pr merge 17 --merge`). Then the next order, from hq.
