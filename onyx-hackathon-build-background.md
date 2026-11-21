@@ -87,10 +87,10 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Open
 
-- Final order 12 (cancel withdraws a waiting sale): built 2026-11-21, PR #12 `final-cancel` into `final`, not merged. Two stops ruled (rule 2 only): an allowed cancel withdraws every open `propose_sale` hold (status `withdrawn`, event `hold_withdrawn`), no `act_carried_out` when one was withdrawn. T02 re-run once on v6.2 (USD 0.32, `runs/check-order12/`): C-2 withdrawn. Open for hq: an active-product cancel while a sale waits logs no carried-out; a cancel cannot name a product (tool definition); superseded is not logged; `live.replay` fails on v6.2 logs. Report-back `docs/report-back/2026-11-21-final-order-12-cancel-withdraws-hold.md`.
+- Final order 13 (a v6.2 log replays): PR #13 `final-replay` merged into `final` 2026-11-21 11:23 UTC (`4acef32`), CI passed. USD 0. Replay reads the care prompt from the log (`runs.recorded_care_prompt`: `prompt_version` live, `prompt` scored, under `tool_fields`); unknown or missing version refused; a new `tool_fields` log always names `prompt`. T11, T07, T02 (order 12) now replay equal. Open for hq: `onyx record` has no `--prompt` (CLI records v6; big run must use `runs.record(..., prompt="v6.2")`); order 10 T02 replays with an extra `hold_withdrawn`; 8 `runs/check-order5/` logs do not replay equal (before and after). Report-back `docs/report-back/2026-11-21-final-order-13-replay-v6-2.md`.
+- Final order 12 (cancel withdraws a waiting sale): PR #12 merged into `final` 2026-11-21. USD 0.32. Open: active-product cancel while a sale waits; let a cancel carry `sku`; log `superseded` as an event. Report-back `docs/report-back/2026-11-21-final-order-12-cancel-withdraws-hold.md`.
 - Final order 11 (ask for a person): PR #11 merged into `final` 2026-11-21 00:52 UTC. Care prompt v6.2; the big run must name v6.2. Open: a request for a person the model misses gets no hand-over. Report-back `docs/report-back/2026-11-21-final-order-11-ask-for-a-person.md`.
 - Final order 10 (typed chats): merged with PR #11. USD 2.89. Arabic check owed on 3 model-written replies. Report-back `docs/report-back/2026-11-20-final-order-10-typed-chats.md`.
-- Final order 5 (the engine): PR #8 merged 2026-11-20; three chat observations open for hq (archive).
 - Final orders 6 and 7 (retrieval): PR #7 merged 2026-11-20; their report-backs are uncommitted, for hq (archive).
 - 2026-11-09: repo is public at `SHRA1M/onyx-hackathon-build` (`main` and 8 tags), Pages on from `main` `/docs`, built; site and README checked signed out (report-back kept in hq: `D:\Projects\hq\uni\ai-for-good-hackathon\private-report-backs-2026-11-09\`). Internal notes cleaned before publishing. Two local backups from 2026-11-09 under `D:\Projects\_backups\`.
 - Task 52: its Arabic check is still owed: Claude Cowork read not run, Iyas's eye-check of steps 3, 4 and 6 not done (`docs/report-back/2026-11-06-task-52-arabic-check.html`).
@@ -98,4 +98,4 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Next action
 
-Take the order 12 report-back to hq; hq rules on merging PR #12. Then wait for the next order.
+Take the order 13 report-back to hq. Then wait for the next order (the big run, on v6.2).

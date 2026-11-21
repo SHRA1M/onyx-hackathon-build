@@ -4,26 +4,30 @@ Updated 2026-11-21 (Opus). Handover for the next session.
 
 ## Objective
 
-None open. Final order 12 is built: PR #12 (`final-cancel` into `final`), not merged. Never main; tag
+None open. Final order 13 is built and merged: PR #13 (`final-replay` into `final`, `4acef32`). Never main; tag
 `submission-2026-11-10` untouched.
 
 ## State
 
-- `final` holds orders 5, 6, 7, 9, 10 and 11. `final-cancel` adds order 12 and order 11's wrap commit (it had missed
-  `final`).
-- Order 12: an allowed cancel withdraws every waiting sale; T02 re-run USD 0.32. Care prompt v6.2 is the big run's.
+- `final` holds orders 5 to 7 and 9 to 13. A v6.2 log now replays (live and scored); the replay reads the care prompt
+  from the log.
+- This wrap commit (with the order 11 and 12 wraps, cherry-picked) is on `final-replay` after the merge: it is **not in
+  `final`** until a PR carries it.
+- The big run must record on v6.2 through Python: `runs.record("live", ROOT, tool_fields=True, prompt="v6.2",
+  adviser_reads_all=True, ...)`. `onyx record` has no `--prompt`. Retriever is hq's choice.
 
 ## Open questions (hq)
 
-- Order 12: three (section 9): active-product cancel while a sale waits; let a cancel carry `sku`; log superseded and
-  fix `live.replay` for v6.2. Order 11: three. Order 10: three. Order 9: four. Order 5: three chat observations.
-  Orders 6 and 7: report-backs still uncommitted here.
+- Order 13: four (section 7): `--prompt` on `onyx record`; order 10 T02's extra `hold_withdrawn` on replay; log
+  `superseded`; 8 order 5 logs that do not replay equal. Order 12: three. Order 11: three. Order 10: three. Order 9:
+  four. Order 5: three chat observations. Orders 6 and 7: report-backs still uncommitted here.
 
 ## Next moves
 
-1. `git status`; `git pull` on the branch hq names (`final-cancel` if PR #12 is still open).
-2. Iyas takes the order 12 report-back to hq; hq rules on merging PR #12.
-3. The next order in a fresh session. Do not invent work.
+1. `git status`; `git pull`. Cut the next branch from `final`; bring the wrap commits from `final-replay` into it (or a
+   small PR), so `final` gets them.
+2. Iyas takes the order 13 report-back to hq.
+3. The next order (the big run) in a fresh session. Do not invent work.
 
 ## Carried into the live-app order (hq rulings 2026-11-19 and 2026-11-20)
 
