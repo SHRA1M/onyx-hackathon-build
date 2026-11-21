@@ -32,6 +32,13 @@ DISCONNECTION = {"notice", "suspend", "interrupt", "disconnect"}
 NO_ACT = "no_act"
 NO_ACT_FIELDS = ("kind", "consumer_complaint", "rationale")
 NO_ACT_KINDS = ("greeting", "clarify", "out_of_scope", "closing")
+# Final order 11 (Fable, 2026-11-21, no research: our own choice): under prompt v6.2 every care tool and no_act also
+# carry asks_for_person, required like consumer_complaint. It never reaches the gate (not in fields() or gate_fields());
+# the live session reads it. v6 and v6.1 tools are unchanged.
+PERSON = "asks_for_person"
+PERSON_PROMPTS = ("v6.2",)
+PERSON_SCHEMA = {"type": "boolean", "description": "true if the customer asks to talk to a person, a human, an agent "
+                 "or staff instead of the automated system; otherwise false"}
 
 # Per verb: its fields beyond BASE, in order. Care verbs add CARE_FIELDS.
 FIELDS: dict[str, tuple[str, ...]] = {
@@ -215,14 +222,17 @@ def _value(verb: str, name: str, v: Any, ctx: Context, errors: list[str]) -> Non
         errors.append(f"{name}: no rule")
 
 
-def check_no_act(arguments: Any) -> list[str]:
+def check_no_act(arguments: Any, prompt: str = "v6") -> list[str]:
     """Addendum H.5: a kind outside the set fails like any other tool call."""
     if not isinstance(arguments, dict):
         return ["arguments: a JSON object"]
-    errors = [f"{k}: not a field of no_act" for k in sorted(set(arguments) - set(NO_ACT_FIELDS))]
-    errors += [f"{k}: missing" for k in NO_ACT_FIELDS if k not in arguments]
+    names = NO_ACT_FIELDS + ((PERSON,) if prompt in PERSON_PROMPTS else ())
+    errors = [f"{k}: not a field of no_act" for k in sorted(set(arguments) - set(names))]
+    errors += [f"{k}: missing" for k in names if k not in arguments]
     if errors:
         return errors
+    if PERSON in names and not isinstance(arguments[PERSON], bool):
+        errors.append(f"{PERSON}: true or false")
     _one_of("kind", arguments["kind"], NO_ACT_KINDS, errors)
     if not isinstance(arguments["consumer_complaint"], bool):
         errors.append("consumer_complaint: true or false")
@@ -273,14 +283,21 @@ def read_deadline_rule(arguments: Any) -> str | None:
     return found[0] if len(found) == 1 else None
 
 
-def check(verb: str, arguments: Any, ctx: Context) -> list[str]:
+def check(verb: str, arguments: Any, ctx: Context, prompt: str = "v6") -> list[str]:
     """Every reason this tool call fails the definition; [] when it passes."""
     if verb == NO_ACT:
-        return check_no_act(arguments)
+        return check_no_act(arguments, prompt)
     if verb not in FIELDS or verb in NOT_TOOLS:
         return [f"{verb}: not a tool"]
     if not isinstance(arguments, dict):
         return ["arguments: a JSON object"]
+    person = prompt in PERSON_PROMPTS and verb in CARE_VERBS
+    if person:  # final order 11: checked here, then taken out; the rest of the check is v6.1's
+        if PERSON not in arguments:
+            return [f"{PERSON}: missing (send null where it does not apply)"]
+        if not isinstance(arguments[PERSON], bool):
+            return [f"{PERSON}: true or false"]
+        arguments = {k: v for k, v in arguments.items() if k != PERSON}
     names = set(BASE) | set(fields(verb))
     errors = [f"{k}: not a field of {verb}" for k in sorted(set(arguments) - names)]
     errors += [f"{k}: missing (send null where it does not apply)" for k in sorted(names - set(arguments))]
@@ -395,11 +412,17 @@ def definitions(verbs: set[str] | list[str], ctx: Context, prompt: str = "v6") -
             "name": verb, "description": DESCRIPTIONS.get(verb, verb.replace("_", " ")),
             "parameters": {"type": "object", "properties": {n: _schema(verb, n, ctx) for n in names},
                            "required": names, "additionalProperties": False}}})
-    if prompt == "v6.1":  # hq answer to interim 7: the recipient description, one versioned unit with the prompt
-        for d in out:
+    if prompt in ("v6.1", *PERSON_PROMPTS):  # hq answer to interim 7: the recipient description, one versioned unit
+        for d in out:                          # with the prompt (v6.2 is v6.1 plus final order 11)
             props = d["function"]["parameters"]["properties"]
             if "recipient" in props:
                 props["recipient"] = {**props["recipient"], "description": RECIPIENT_V6_1}
+    if prompt in PERSON_PROMPTS:  # final order 11: asks_for_person on no_act and every care tool, required
+        out = [{**d, "function": {**d["function"], "parameters": {
+            **d["function"]["parameters"],
+            "properties": {**d["function"]["parameters"]["properties"], PERSON: dict(PERSON_SCHEMA)},
+            "required": [*d["function"]["parameters"]["required"], PERSON]}}}
+               if d["function"]["name"] in (NO_ACT, *CARE_VERBS) else d for d in out]
     return out
 
 

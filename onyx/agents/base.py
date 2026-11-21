@@ -52,6 +52,7 @@ INSUFFICIENT_EVIDENCE = "INSUFFICIENT_EVIDENCE"
 PROMPT_VERSION = "v5"  # logged on run_start
 PROMPT_V6 = "v6"  # final order 5: tool calls, under the tool_fields run flag
 PROMPT_V6_1 = "v6.1"  # hq answer to interim 7: the one v6 revision; v6 stays as it is
+PROMPT_V6_2 = "v6.2"  # final order 11: v6.1 plus the asks_for_person sentence and field; v6.1 stays as it is
 PROMPT_V7 = "v7"  # final order 9: the adviser only, under adviser_reads_all; v6 plus three lines
 CONVERSATION_CAP = 20  # messages of the chat so far shown to care (final order 5, B.2)
 LANGUAGE = {"en": "English", "ar": "Arabic"}
@@ -78,9 +79,13 @@ class AgentOutput:
     rejected: list[Proposal] = field(default_factory=list)  # verbs outside the mandate, never shown to the gate
     no_act: list[dict[str, Any]] = field(default_factory=list)  # addendum H: {kind, consumer_complaint, rationale}
     failed: str = ""  # v6: why the reply failed the tool check twice (or had no tool call); no proposal reaches the gate
+    asks_for_person: bool | None = None  # final order 11, prompt v6.2 only: any call of the reply set it; never gated
 
     def to_dict(self) -> dict[str, Any]:
-        return asdict(self)
+        out = asdict(self)
+        if out["asks_for_person"] is None:  # earlier prompts: the logged output stays as it was
+            del out["asks_for_person"]
+        return out
 
 
 def chunk_id(chunk: dict[str, Any]) -> str:
@@ -322,6 +327,7 @@ class Agent:
         calls, proposals, errors = response.tool_calls, [], []
         self._no_act: list[dict[str, Any]] = []
         self._reads: list[dict[str, Any]] = []
+        self._person = False  # final order 11: any checked call of this reply set asks_for_person
         if not calls:
             return [], ["the reply has no tool call"]
         for n, (name, raw) in enumerate(calls, 1):
@@ -331,9 +337,10 @@ class Agent:
                 errors.append(f"call {n} ({name}): arguments are not JSON")
                 continue
             if name == tools.NO_ACT and self.name == "care":
-                found = tools.check_no_act(arguments)
+                found = tools.check_no_act(arguments, self.prompt)
                 errors += [f"call {n} (no_act): {e}" for e in found]
                 if not found:
+                    self._person = self._person or arguments.get(tools.PERSON) is True
                     self._no_act.append(dict(arguments))
                 continue
             if name not in self.verbs:
@@ -343,10 +350,11 @@ class Agent:
             if read_as:  # ruling on interim 9, question 2: logged by _run_tools with both values
                 self._reads.append({"field": "deadline.rule", "sent": arguments["deadline"]["rule"], "read_as": read_as})
                 arguments = {**arguments, "deadline": {**arguments["deadline"], "rule": read_as}}
-            found = tools.check(name, arguments, context)
+            found = tools.check(name, arguments, context, self.prompt)
             if found:
                 errors += [f"call {n} ({name}): {e}" for e in found]
                 continue
+            self._person = self._person or arguments.get(tools.PERSON) is True
             proposals.append(Proposal(verb=name, target=arguments["target"],
                                       args=tools.proposal_args(name, arguments, self.name),
                                       clause_ids=list(arguments["clause_ids"]), quote=arguments["quote"],
@@ -379,6 +387,8 @@ class Agent:
             if not errors:
                 out.proposals, out.reasoning_chain = proposals, notes
                 out.no_act = [] if proposals else self._no_act  # an act in the same reply wins
+                if self.prompt in tools.PERSON_PROMPTS:
+                    out.asks_for_person = self._person
                 abstains = not proposals or notes[:1] == [INSUFFICIENT_EVIDENCE]
                 out.gaps_in_notes = _gaps_in(notes) if abstains else []
             value = out.to_dict() if not errors else {**out.to_dict(), "tool_check": errors}
