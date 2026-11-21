@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-11-21 (wrap, Opus: order 15 with amendment 1 built, `9290e20`, no model call).
+Updated 2026-11-21 (wrap: order 15 with amendment 1 built, `9290e20`, no model call).
 
 ## What this is
 
