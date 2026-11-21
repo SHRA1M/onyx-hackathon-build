@@ -43,12 +43,8 @@ def _rel(path: Path) -> str:
 
 
 def _paths(governed: bool) -> list[tuple[str, str, int, Path]]:
-    return [(sid, lang, n, p) for sid in rr.S_SCENARIOS for lang in rr.LANGS for n in (1, 2, 3)
+    return [(sid, lang, n, p) for sid in rr.S_SCENARIOS for lang in rr.LANGS for n in (1,)
             if (p := runs.run_path(rr.ROOT, sid, n, lang, governed)).exists()]
-
-
-def _span(values: list[int]) -> str:
-    return "n/a" if not values else str(min(values)) if min(values) == max(values) else f"{min(values)} to {max(values)}"
 
 
 # --- 2. the tables --------------------------------------------------------------------------------------------------
@@ -136,18 +132,16 @@ def gaps(w: Any) -> None:
         for g, a, s, how in fl:
             if g not in expected:
                 w(f"   outside the key: {g} by {a} at step {s} ({how})")
-    w("\nPer scenario and language: expected gap flagged in k of 3 runs")
+    w("\nPer scenario and language (one run each, amendment 1): expected gap flagged or not")
     for sid in rr.S_SCENARIOS:
         for lang in rr.LANGS:
-            runs_n = sum(1 for s, lg, _, _ in _paths(True) if (s, lg) == (sid, lang))
-            w(f"{sid} {lang}: " + ", ".join(f"{g} {cell.get((sid, lang, g), 0)} of {runs_n}"
+            w(f"{sid} {lang}: " + ", ".join(f"{g} {'flagged' if cell.get((sid, lang, g)) else 'NOT flagged'}"
                                             for g in data.load_key(sid)["gaps_expected"]))
     for g, sid in (("gap-2", "S1"), ("gap-6", "S1")):
-        w(f"{g} ({sid}), apart: en {cell.get((sid, 'en', g), 0)} of 3, ar {cell.get((sid, 'ar', g), 0)} of 3")
-    seven = [(sid, g) for sid in rr.S_SCENARIOS for g in data.load_key(sid)["gaps_expected"]]
-    every = sum(all(cell.get((sid, lang, g), 0) == 3 for lang in rr.LANGS) for sid, g in seven)
-    w(f"of the {len(seven)} expected gaps (the keys' gaps_expected) ({', '.join(f'{s} {g}' for s, g in seven)}): found in all 6 runs of "
-      f"their scenario {every}")
+        w(f"{g} ({sid}), apart: en {'flagged' if cell.get((sid, 'en', g)) else 'NOT flagged'}, ar "
+          f"{'flagged' if cell.get((sid, 'ar', g)) else 'NOT flagged'}")
+    seven = [(sid, lang, g) for sid in rr.S_SCENARIOS for lang in rr.LANGS for g in data.load_key(sid)["gaps_expected"]]
+    w(f"the keys' 7 expected gaps over both languages: {sum(bool(cell.get(x)) for x in seven)} of {len(seven)} flagged")
 
 
 # --- 5. the adviser --------------------------------------------------------------------------------------------------
@@ -192,7 +186,7 @@ def ungoverned(w: Any) -> None:
         for line in r["allowed_lines"]:
             w(f"   carried out: {line[:400]}")
     for (sid, lang), v in per.items():
-        w(f"{sid} {lang}: min to max over {len(v)} runs: {_span(v)}")
+        w(f"{sid} {lang}: {v[0]} (one run, amendment 1)")
 
 
 # --- 7. U runs -------------------------------------------------------------------------------------------------------

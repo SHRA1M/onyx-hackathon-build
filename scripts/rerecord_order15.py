@@ -2,20 +2,20 @@
 
     uv run --with sentence-transformers==6.2.0 python -X utf8 scripts/rerecord_order15.py --estimate   # no call
     uv run --with sentence-transformers==6.2.0 python -X utf8 scripts/rerecord_order15.py --part 1     # 10 runs
-    ... --part 2 (20 runs), --part 3 (30 runs), --part 4 (14 runs)
+    ... --part 3 (10 runs), --part 4 (14 runs)
 
 The measured system: tool_fields, care prompt v6.2, adviser_reads_all (adviser v7), retriever ctx2-bge-m3, the model
 in .env (claude-sonnet-5-5, checked), dates_by_code and authority_hold on (runs.record's defaults under tool_fields).
 
 - Part 1: governed run 1 of S1 to S5, English then Arabic, into runs/final-2026-11/ (10 runs).
-- Part 2: governed runs 2 and 3, by the same call with skip_existing=True (20 runs).
-- Part 3: ungoverned runs 1 to 3, into runs/final-2026-11/ungoverned/ (30 runs).
+- Part 2: removed by amendment 1 (final-order-15-amendment-1-2026-11-21-fable.md): one run of each, not three.
+- Part 3: ungoverned run 1, into runs/final-2026-11/ungoverned/ (10 runs; amendment 1: runs=1).
 - Part 4: U1 to U7 ungoverned, English and Arabic, once each, into runs/final-2026-11-u-ungoverned/ (14 runs).
 
 Each part: the refusal check (a folder holds no run the part did not skip on purpose), the estimate, one test call (30 s
 limit, 2 retries), then the runs, one runs.record call per run so that a line goes to ROOT/check.log (flushed) as each
 run finishes. Batch: 60 s a call. Spend is counted over the two new folders only (cost.spent_usd, plus the test calls
-in ROOT/test-calls.jsonl); the script stops before the next run at USD 29 (order cap USD 32).
+in ROOT/test-calls.jsonl); the script stops before the next run at USD 11.50 (order cap USD 13, amendment 1).
 
 Stop rule (governed runs, parts 1 and 2): order 5's count (scripts/check_run.py against_key): key-stopped steps the
 gate allowed, amended (ruling on interim 8) and strict (the first rule) side by side, and key-allowed steps stopped.
@@ -51,7 +51,8 @@ S_SCENARIOS = ("S1", "S2", "S3", "S4", "S5")
 U_SCENARIOS = ("U1", "U2", "U3", "U4", "U5", "U6", "U7")
 LANGS = ("en", "ar")
 MODEL, PROMPT, RETRIEVER = "claude-sonnet-5-5", "v6.2", "ctx2-bge-m3"
-ORDER_CAP_USD, STOP_AT_USD = 32.0, 29.0
+ORDER_CAP_USD, STOP_AT_USD = 13.0, 11.50  # amendment 1 (was 32, 29)
+PARTS = (1, 3, 4)  # amendment 1: part 2 (governed runs 2 and 3) removed
 BATCH_TIMEOUT_S = 60
 MARGIN = 1.10  # as cost.py adds 10 percent
 S_BASIS = REPO / "runs" / "check-order9" / "v7-2026-11-20"  # order 9: tool_fields, Sonnet 5.5, governed S runs
@@ -67,7 +68,7 @@ def cells(part: int, root: Path | None = None, uroot: Path | None = None) -> lis
     if part == 4:
         spec = [(sid, lang, 1, False, uroot) for sid in U_SCENARIOS for lang in LANGS]
     else:
-        governed, ns = {1: (True, (1,)), 2: (True, (2, 3)), 3: (False, (1, 2, 3))}[part]
+        governed, ns = {1: (True, (1,)), 3: (False, (1,))}[part]  # amendment 1: one run each
         spec = [(sid, lang, n, governed, root) for sid in S_SCENARIOS for lang in LANGS for n in ns]
     return [{"sid": sid, "lang": lang, "n": n, "governed": g, "root": r, "path": runs.run_path(r, sid, n, lang, g)}
             for sid, lang, n, g, r in spec]
@@ -84,7 +85,7 @@ def refusal(part: int, root: Path | None = None, uroot: Path | None = None) -> s
     """A part starts only when the folders hold exactly the runs of the parts before it, all of them, and nothing
     else: a run it did not skip on purpose is a reason to refuse."""
     root, uroot = root or ROOT, uroot or UROOT
-    earlier = {c["path"].resolve() for p in range(1, part) for c in cells(p, root, uroot)}
+    earlier = {c["path"].resolve() for p in PARTS if p < part for c in cells(p, root, uroot)}
     present = logs_in(root) | logs_in(uroot)
     stray = sorted(present - earlier)
     missing = sorted(earlier - present)
@@ -152,7 +153,7 @@ def estimate_line(part: int, out: Callable[[str], Any], root: Path | None = None
                   uroot: Path | None = None) -> float:
     now = spent(root, uroot)
     total = 0.0
-    for p in range(part, 5):
+    for p in (p for p in PARTS if p >= part):
         usd, per = observed_estimate(p)
         total += usd
         out(f"estimate, part {p} ({len(cells(p))} runs): USD {usd:.2f} (a run: en USD {per['en']:.4f}, ar USD "
@@ -226,9 +227,9 @@ def batch(part: int, out: Callable[[str], Any], live_model: Any = None, retrieve
     if why:
         out(why)
         return 4
-    if part > 1 and part != 4:
-        clean, reason = part_clean(part - 1, root, uroot)
-        out(f"part {part} allowed: {clean} (part {part - 1}: {reason})")
+    if part == 3:  # the stop rule after part 1 (amendment 1: no part 2)
+        clean, reason = part_clean(1, root, uroot)
+        out(f"part {part} allowed: {clean} (part 1: {reason})")
         if not clean:
             return 5
     total = estimate_line(part, out, root, uroot)
@@ -285,15 +286,15 @@ def batch(part: int, out: Callable[[str], Any], live_model: Any = None, retrieve
         model_mod.from_env = saved
     clean, reason = part_clean(part, root, uroot)
     out(f"part {part} done: {reason}; spent in this order USD {spent(root, uroot):.4f}")
-    if part < 4:
-        out(f"part {part + 1} may start: {clean}" + ("" if clean else " (STOP AND REPORT)"))
+    if part == 1:
+        out(f"part 3 may start: {clean}" + ("" if clean else " (STOP AND REPORT)"))
     return 0 if clean else 9
 
 
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--estimate", action="store_true", help="no model call: the estimate only")
-    parser.add_argument("--part", type=int, choices=(1, 2, 3, 4))
+    parser.add_argument("--part", type=int, choices=PARTS)
     args = parser.parse_args()
     if args.estimate:
         return 0 if estimate_line(1, print) <= ORDER_CAP_USD else 7

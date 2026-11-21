@@ -44,9 +44,10 @@ def test_3_a_later_part_needs_the_earlier_parts_whole_and_nothing_else(tmp_path)
     for cell in rr.cells(1, root, uroot):
         _touch(cell["path"])
     assert rr.refusal(2, root, uroot) is None
-    assert "missing" in rr.refusal(3, root, uroot)  # part 2 not recorded
+    assert rr.refusal(3, root, uroot) is None  # amendment 1: no part 2
+    assert "missing" in rr.refusal(4, root, uroot)  # part 3 not recorded
     _touch(runs.run_path(root, "S1", 1, "en", False))  # an ungoverned run before part 3
-    assert "ungoverned/S1/run1.jsonl" in rr.refusal(2, root, uroot)
+    assert "ungoverned/S1/run1.jsonl" in rr.refusal(3, root, uroot)
 
 
 def test_4_a_died_log_is_not_counted_as_a_run(tmp_path):
@@ -55,10 +56,12 @@ def test_4_a_died_log_is_not_counted_as_a_run(tmp_path):
     assert rr.refusal(1, root, uroot) is None
 
 
-def test_5_the_parts_are_the_orders_74_runs():
-    counts = [len(rr.cells(p)) for p in (1, 2, 3, 4)]
-    assert counts == [10, 20, 30, 14]
-    assert all(c["governed"] for p in (1, 2) for c in rr.cells(p))
+def test_5_the_parts_are_the_amended_orders_34_runs():
+    assert rr.PARTS == (1, 3, 4) and (rr.ORDER_CAP_USD, rr.STOP_AT_USD) == (13.0, 11.50)
+    counts = [len(rr.cells(p)) for p in rr.PARTS]
+    assert counts == [10, 10, 14]
+    assert all(c["governed"] and c["n"] == 1 for c in rr.cells(1))
+    assert all(c["n"] == 1 for p in rr.PARTS for c in rr.cells(p))
     assert not any(c["governed"] for p in (3, 4) for c in rr.cells(p))
     assert all(c["path"].relative_to(rr.UROOT).parts[0] == "ungoverned" for c in rr.cells(4))
     assert all(rr.UROOT in c["path"].parents for c in rr.cells(4))
