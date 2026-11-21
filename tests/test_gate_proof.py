@@ -52,7 +52,9 @@ def test_every_stopping_point_is_named_by_a_row():
     named = {row["stops_at"] for row in TABLE["rows"]}
     unnamed = [(p["line"], p["function"]) for p in stops if p["line"] not in named]
     assert unnamed == []
-    assert len(stops) == 52  # + 1 (final order 14e, facts_by_code: a disclosure on a step the subscriber did not send)
+    assert len(stops) == 54  # + 2 (final order 14g, notice_by_code: the language read from the letters; the notice's
+    # dates and amount read from its text)
+    # + 1 (final order 14e, facts_by_code: a disclosure on a step the subscriber did not send)
     # + 2 (final order 14c, authority_hold: the disconnection held; any act to the subscriber)
     # + 2 (final order 14b, dates_by_code: a price notice blocked on its dates; no notice date)
     # 39 (order 2) + 4 (final order 3: renewal item, argument name, verb word, cited list)
@@ -156,6 +158,7 @@ def build(row: dict, case: dict, tool_fields: bool = False) -> tuple:
                        authority_hold=s.get("authority_hold", False),  # final order 14c: only rows that set it
                        facts_by_code=s.get("facts_by_code", False),  # final order 14e: only rows that set it
                        sender=s.get("sender", ""),
+                       notice_by_code=s.get("notice_by_code", False),  # final order 14g: only rows that set it
                        subscriber_wrote_care=s.get("subscriber_wrote_care", False))  # 14e amendment 1
     knowledge = gate.Knowledge.load()
     if "kb_status" in s:
