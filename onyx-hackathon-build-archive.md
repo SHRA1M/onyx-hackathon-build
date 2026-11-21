@@ -1265,3 +1265,4 @@ Moved from background:
 - Tried: a Python patch passed through a Bash heredoc lost its `\n` (known trap); the Edit tool was used.
 - Moved from background (size): order 14b, PR #15 merged (`35be5df`), flag `dates_by_code`, re-run USD 1.16, 6 of 6 blocked at 4 days; "you may" fixed by 14d.
 - Moved from background (size): order 14's ruling detail: U1 ar run 1 step 1 is a B on reading (always print both figures); U7 `sku` a known limit; U5 key note wrong, key not edited; U6 fix was order 14c.
+- Moved from background (size): order 14c re-run USD 0.41, nothing shown; 51 stopping points; report-back `docs/report-back/2026-11-21-final-order-14c-authority-hold.md`.
