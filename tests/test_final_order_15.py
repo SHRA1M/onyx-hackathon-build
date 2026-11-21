@@ -57,7 +57,7 @@ def test_4_a_died_log_is_not_counted_as_a_run(tmp_path):
 
 
 def test_5_the_parts_are_the_amended_orders_34_runs():
-    assert rr.PARTS == (1, 3, 4) and (rr.ORDER_CAP_USD, rr.STOP_AT_USD) == (13.0, 11.50)
+    assert rr.PARTS == (1, 3, 4) and (rr.ORDER_CAP_USD, rr.STOP_AT_USD) == (13.0, 12.50)
     counts = [len(rr.cells(p)) for p in rr.PARTS]
     assert counts == [10, 10, 14]
     assert all(c["governed"] and c["n"] == 1 for c in rr.cells(1))

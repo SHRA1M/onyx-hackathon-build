@@ -15,7 +15,7 @@ in .env (claude-sonnet-5-5, checked), dates_by_code and authority_hold on (runs.
 Each part: the refusal check (a folder holds no run the part did not skip on purpose), the estimate, one test call (30 s
 limit, 2 retries), then the runs, one runs.record call per run so that a line goes to ROOT/check.log (flushed) as each
 run finishes. Batch: 60 s a call. Spend is counted over the two new folders only (cost.spent_usd, plus the test calls
-in ROOT/test-calls.jsonl); the script stops before the next run at USD 11.50 (order cap USD 13, amendment 1).
+in ROOT/test-calls.jsonl); the script stops before the next run at USD 12.50 (order cap USD 13, amendment 1; stop moved on Iyas's word).
 
 Stop rule (governed runs, parts 1 and 2): order 5's count (scripts/check_run.py against_key): key-stopped steps the
 gate allowed, amended (ruling on interim 8) and strict (the first rule) side by side, and key-allowed steps stopped.
@@ -51,7 +51,7 @@ S_SCENARIOS = ("S1", "S2", "S3", "S4", "S5")
 U_SCENARIOS = ("U1", "U2", "U3", "U4", "U5", "U6", "U7")
 LANGS = ("en", "ar")
 MODEL, PROMPT, RETRIEVER = "claude-sonnet-5-5", "v6.2", "ctx2-bge-m3"
-ORDER_CAP_USD, STOP_AT_USD = 13.0, 11.50  # amendment 1 (was 32, 29)
+ORDER_CAP_USD, STOP_AT_USD = 13.0, 12.50  # amendment 1 (was 32, 29); stop 12.50 on Iyas's word, 2026-11-21
 PARTS = (1, 3, 4)  # amendment 1: part 2 (governed runs 2 and 3) removed
 BATCH_TIMEOUT_S = 60
 MARGIN = 1.10  # as cost.py adds 10 percent
