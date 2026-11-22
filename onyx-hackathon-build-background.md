@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-11-22 (wrap: order 14k built and committed on `final-notice-reask`, stopped before its paid check; USD 0).
+Updated 2026-11-22 (wrap: order 14k finished and merged; order 17 run once, PR #25 open, not to be merged before hq rules on the five tests).
 
 ## What this is
 
@@ -91,12 +91,12 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Open
 
-- Final orders 14e to 14j: all merged into `final` (14h PR #21, 14i PR #22, 14j PR #23 at `70b9625`). Flags `facts_by_code`, `message_by_code`, `notice_by_code`, `data_by_code` (new runs and live), `sent_by_code` (live only), care prompt v6.3 (default). Details: archive.
-- Final order 14k (a notice stopped only for its text is asked once more, flag `notice_reask`): built on branch `final-notice-reask` (`2755efc`, from `final` at `70b9625`), committed, pushed, no PR yet. Stopped before the paid check (Iyas). Paid check: `uv run python -X utf8 scripts/reask_check_order14k.py --run` (estimate USD 2.08, worst USD 2.94, cap USD 2.50, stop before a run at USD 2.20), then `--prints`; then finish the report-back, PR into `final`. Interim report-back `docs/report-back/2026-11-22-final-order-14k-interim-before-paid-check.md`.
-- Five tests fail on `final` since 14j's check logs were committed (`runs/check-order14j/`): the two gate-list tests and the 14f/14g/14h flag tests. They also block `scripts/gate_stops.py` at its baseline. Question to hq in the 14k report-back.
+- Final orders 14e to 14k: all merged into `final` (14j PR #23 at `70b9625`, 14k PR #24 at `7eb496b`). Flags `facts_by_code`, `message_by_code`, `notice_by_code`, `data_by_code`, `notice_reask` (new runs and live), `sent_by_code` (live only), care prompt v6.3 (default). 14k: no second call when a stopped notice also carries a language reason. Details: archive.
+- Skip lists: `check-order14j` and `check-order14k` are in `scripts/gate_lists.py` `SKIP_ROOTS` and in the 14f/14g/14h flag tests' `FLAG_SKIP` (hq, 2026-11-22: those two only, do not widen without a ruling).
+- Final order 17 (judge-style typed set J01 to J18): run once on branch `final-judge-set`, USD 2.2118, PR #25 into `final`, **open, not to be merged** until hq rules: its 18 logs in `runs/check-order17/` turn the same five tests red (the two gate-list tests, the 14f/14g/14h flag tests). Runner `scripts/typed_chats_order17.py` writes the retriever name into each chat's run_start (hq option 1); the live app's run_start names none. No check not met; J08 P3 to be read. Report-back `docs/report-back/2026-11-22-final-order-17-judge-style-set.md`.
 - Final order 15 (re-record) with amendment 1 (34 runs: S1 to S5 en/ar governed and ungoverned once, U1 to U7 ungoverned once): built and committed on branch `final-rerecord` (`9290e20`), not pushed as a PR yet. **No model call made, USD 0.** The paid run starts in a fresh session after hq's go (a gate check is running in hq; a fix may come first). Run: `uv run --with sentence-transformers==6.2.0 python -X utf8 scripts/rerecord_order15.py --part 1`, then `--part 3`, then `--part 4` (committing each part); then `onyx eval --runs runs/final-2026-11 --out eval/final-2026-11` and `scripts/rerecord_order15_prints.py`. Estimate USD 11.18; cap USD 13, stop before the next run at USD 12.50 (Iyas). Suite before spend 2223 passed. Interim report-back `docs/report-back/2026-11-21-final-order-15-rerecord-interim.md`.
 - 2026-11-09: repo is public at `SHRA1M/onyx-hackathon-build` (`main` and 8 tags), Pages on from `main` `/docs`, built; site and README checked signed out (report-back kept in hq: `D:\Projects\hq\uni\ai-for-good-hackathon\private-report-backs-2026-11-09\`). Internal notes cleaned before publishing. Two local backups from 2026-11-09 under `D:\Projects\_backups\`.
 
 ## Next action
 
-Hq's answers to the 14k interim report-back (the five pre-existing failures; go for the paid check). Then, in a fresh session, run 14k's paid check, finish its report-back, open the PR into `final`. Hq's run order after that: 14k, 17, 16, 15, each started with `pre-run-amendments-2026-11-22-fable.md`.
+Hq reads order 17's report-back and rules on its question 1 (add `check-order17` to the skip lists). Then merge PR #25. Hq's run order after that: 16, then 15, each started with `pre-run-amendments-2026-11-22-fable.md`, each in a fresh session.

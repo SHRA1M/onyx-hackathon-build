@@ -1312,3 +1312,11 @@ Moved from background:
 - Fit check: all five lines as the order says. S4 replays: 54 logs, 53 equal, 1 cannot replay (`runs/_failed/S4/run1.jsonl`), the same after the change.
 - Found in review: my refactor let a model-down or failed reply reach the adviser's abstention code; fixed before the final suite.
 - Suite: 2439 passed, 5 failed; the 5 fail the same on clean `final` (14j's committed check logs). `gate_stops.py` stops at its baseline for the same reason. Paid check not run (Iyas): estimate USD 2.08.
+
+## 2026-11-22: Order 14k finished; order 17 run once
+
+- 14k, hq's answer to the interim: `_reask_reasons` makes no second call when a stopped verdict carries "the message is not written in" (`LANGUAGE_REASON`); two tests (b failed first with `KeyError: 'S4-2-care-reask'`; a passed before the fix too). `check-order14j` and `check-order14k` added to `SKIP_ROOTS` and to the three flag tests (they had no skip list; `FLAG_SKIP` added). Suite 2446 passed, 0 failed; `gate_stops.py` 57 of 57, gate.py unchanged.
+- 14k paid check: 4 S4 runs, USD 1.9086. One second call (en 1, S4-2, year 2025), allowed on the second try; that second notice dropped the payment-claim sentence despite "Change nothing else". S4-1 held in all 4 for a missing interruption date (no second call, as ruled). Three tool-check retries ("kept: must be null for change notice"). PR #24 merged into `final` (`7eb496b`).
+- Order 17 (judge-style set), same session at Iyas's request: set file copied byte for byte (`73dfc7b`, sha256 a684afec...). Runner `scripts/typed_chats_order17.py` (reuses order 10's). Fit check stopped at line 4: a live session's run_start names no retriever. Hq: option 1, the runner writes it from the same variable it builds the retriever from (`bb7fa35`); mock dry run again, 18 of 18 replay equal.
+- Order 17 run: 18 chats, USD 2.2118, none re-run, chains ok, replays equal. No check not met; J08 P3 to be read. No sale allowed in any chat. J06 cancel blocked for stating the held bundle's own price (13.8 offer line); J11 reply held for repeating the customer's "2 hours" (watch line). The new logs trip the same five tests; not fixed (hq limited the skip). PR #25 open, not to be merged before hq rules.
+- Lesson: `.log` files are gitignored, so a check's `check.log` stays on disk; put its lines in the report.

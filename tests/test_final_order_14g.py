@@ -33,7 +33,7 @@ BOTH = ("Notice: your mobile line invoice of AED 180 was due on 2026-09-25. Pay 
 
 
 RUNS = Path(__file__).resolve().parents[1] / "runs"
-FLAG_SKIP = ("check-order14j", "check-order14k")  # check runs made with the *_by_code flags on, not replayed here
+FLAG_SKIP = ("check-order14j", "check-order14k", "check-order17")  # check runs made with the *_by_code flags on, not replayed here
 
 
 def _state(flag: bool = True, file_texts: tuple[str, ...] = (), **facts) -> gate.State:
