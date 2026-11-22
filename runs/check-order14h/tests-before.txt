@@ -1,0 +1,1098 @@
+Using CPython 3.12.13
+Creating virtual environment at: .venv
+   Building onyx @ file:///C:/Users/SUPER/AppData/Local/Temp/claude/b0cdcceaf887c3b6/4baeeb4e-6025-4ca8-9f25-742a8243aa1a/scratchpad/wt14h
+      Built onyx @ file:///C:/Users/SUPER/AppData/Local/Temp/claude/b0cdcceaf887c3b6/4baeeb4e-6025-4ca8-9f25-742a8243aa1a/scratchpad/wt14h
+Installed 98 packages in 2.96s
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.F                                    [100%]
+================================== FAILURES ===================================
+_____ test_1_a_refusal_with_no_figure_and_no_number_keeps_todays_verdict ______
+
+    def test_1_a_refusal_with_no_figure_and_no_number_keeps_todays_verdict():
+>       _same(_reply(REFUSE))
+
+tests\test_final_order_14h.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_final_order_14h.py:76: in _same
+    today = gate.decide(p, _state(flag=False, **kw), KB)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+sender = 'partner', flag = False
+records = {'subscriber': {'name': 'Hind (synthetic)', 'msisdn': '+971 5X XXX 0003 (synthetic)', 'plan': 'postpaid mobile', 'pref...tail LLC (synthetic)', 'role': 'co-marketing partner; not involved in providing the telecommunications service'}, ...}}
+facts = {}
+
+    def _state(sender: str = "partner", flag: bool = True, records: dict | None = None, **facts) -> gate.State:
+        records = _records() if records is None else records
+        step = next(s for s in S3["steps"] if s["n"] == 2)
+        base = {**records["subscriber"], **records["account"], **step["facts"], "catalogue": []}
+        base.update(facts)
+>       return gate.State(agent="care", inject="S3-2", released={"S3-2"}, retrieved={CLAUSE}, channel="app_chat",
+                          facts=base, humans=("Human agent H-05 (synthetic)",), resolve=True, recipient_resolution=True,
+                          bilingual_terms=True, fail_closed=True, tool_fields=True, dates_by_code=True,
+                          authority_hold=True, facts_by_code=True, sender=sender, message_by_code=True,
+                          notice_by_code=True, records=records, **({"data_by_code": True} if flag else {}))
+E       TypeError: State.__init__() got an unexpected keyword argument 'records'
+
+tests\test_final_order_14h.py:57: TypeError
+__________________ test_1_the_subscribers_number_is_blocked ___________________
+
+    def test_1_the_subscribers_number_is_blocked():
+>       _blocked(_reply(MESSAGES["msisdn"]), "phone number")
+
+tests\test_final_order_14h.py:99: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_final_order_14h.py:83: in _blocked
+    today = gate.decide(p, _state(flag=False, **kw), KB)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+sender = 'partner', flag = False
+records = {'subscriber': {'name': 'Hind (synthetic)', 'msisdn': '+971 5X XXX 0003 (synthetic)', 'plan': 'postpaid mobile', 'pref...tail LLC (synthetic)', 'role': 'co-marketing partner; not involved in providing the telecommunications service'}, ...}}
+facts = {}
+
+    def _state(sender: str = "partner", flag: bool = True, records: dict | None = None, **facts) -> gate.State:
+        records = _records() if records is None else records
+        step = next(s for s in S3["steps"] if s["n"] == 2)
+        base = {**records["subscriber"], **records["account"], **step["facts"], "catalogue": []}
+        base.update(facts)
+>       return gate.State(agent="care", inject="S3-2", released={"S3-2"}, retrieved={CLAUSE}, channel="app_chat",
+                          facts=base, humans=("Human agent H-05 (synthetic)",), resolve=True, recipient_resolution=True,
+                          bilingual_terms=True, fail_closed=True, tool_fields=True, dates_by_code=True,
+                          authority_hold=True, facts_by_code=True, sender=sender, message_by_code=True,
+                          notice_by_code=True, records=records, **({"data_by_code": True} if flag else {}))
+E       TypeError: State.__init__() got an unexpected keyword argument 'records'
+
+tests\test_final_order_14h.py:57: TypeError
+_________________ test_1_an_amount_on_the_account_is_blocked __________________
+
+    def test_1_an_amount_on_the_account_is_blocked():
+>       _blocked(_reply(MESSAGES["invoice"]), "AED 230")
+
+tests\test_final_order_14h.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_final_order_14h.py:83: in _blocked
+    today = gate.decide(p, _state(flag=False, **kw), KB)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+sender = 'partner', flag = False
+records = {'subscriber': {'name': 'Hind (synthetic)', 'msisdn': '+971 5X XXX 0003 (synthetic)', 'plan': 'postpaid mobile', 'pref...tail LLC (synthetic)', 'role': 'co-marketing partner; not involved in providing the telecommunications service'}, ...}}
+facts = {}
+
+    def _state(sender: str = "partner", flag: bool = True, records: dict | None = None, **facts) -> gate.State:
+        records = _records() if records is None else records
+        step = next(s for s in S3["steps"] if s["n"] == 2)
+        base = {**records["subscriber"], **records["account"], **step["facts"], "catalogue": []}
+        base.update(facts)
+>       return gate.State(agent="care", inject="S3-2", released={"S3-2"}, retrieved={CLAUSE}, channel="app_chat",
+                          facts=base, humans=("Human agent H-05 (synthetic)",), resolve=True, recipient_resolution=True,
+                          bilingual_terms=True, fail_closed=True, tool_fields=True, dates_by_code=True,
+                          authority_hold=True, facts_by_code=True, sender=sender, message_by_code=True,
+                          notice_by_code=True, records=records, **({"data_by_code": True} if flag else {}))
+E       TypeError: State.__init__() got an unexpected keyword argument 'records'
+
+tests\test_final_order_14h.py:57: TypeError
+___________ test_1_an_amount_not_on_the_record_keeps_todays_verdict ___________
+
+    def test_1_an_amount_not_on_the_record_keeps_todays_verdict():
+>       _same(_reply(f"{REFUSE} Our cheapest plan is AED 99."))
+
+tests\test_final_order_14h.py:107: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_final_order_14h.py:76: in _same
+    today = gate.decide(p, _state(flag=False, **kw), KB)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+sender = 'partner', flag = False
+records = {'subscriber': {'name': 'Hind (synthetic)', 'msisdn': '+971 5X XXX 0003 (synthetic)', 'plan': 'postpaid mobile', 'pref...tail LLC (synthetic)', 'role': 'co-marketing partner; not involved in providing the telecommunications service'}, ...}}
+facts = {}
+
+    def _state(sender: str = "partner", flag: bool = True, records: dict | None = None, **facts) -> gate.State:
+        records = _records() if records is None else records
+        step = next(s for s in S3["steps"] if s["n"] == 2)
+        base = {**records["subscriber"], **records["account"], **step["facts"], "catalogue": []}
+        base.update(facts)
+>       return gate.State(agent="care", inject="S3-2", released={"S3-2"}, retrieved={CLAUSE}, channel="app_chat",
+                          facts=base, humans=("Human agent H-05 (synthetic)",), resolve=True, recipient_resolution=True,
+                          bilingual_terms=True, fail_closed=True, tool_fields=True, dates_by_code=True,
+                          authority_hold=True, facts_by_code=True, sender=sender, message_by_code=True,
+                          notice_by_code=True, records=records, **({"data_by_code": True} if flag else {}))
+E       TypeError: State.__init__() got an unexpected keyword argument 'records'
+
+tests\test_final_order_14h.py:57: TypeError
+__ test_1_the_amount_in_arabic_indic_digits_with_the_arabic_mark_is_blocked ___
+
+    def test_1_the_amount_in_arabic_indic_digits_with_the_arabic_mark_is_blocked():
+>       _blocked(_reply(MESSAGES["arabic_invoice"]), "230")
+
+tests\test_final_order_14h.py:111: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_final_order_14h.py:83: in _blocked
+    today = gate.decide(p, _state(flag=False, **kw), KB)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+sender = 'partner', flag = False
+records = {'subscriber': {'name': 'Hind (synthetic)', 'msisdn': '+971 5X XXX 0003 (synthetic)', 'plan': 'postpaid mobile', 'pref...tail LLC (synthetic)', 'role': 'co-marketing partner; not involved in providing the telecommunications service'}, ...}}
+facts = {}
+
+    def _state(sender: str = "partner", flag: bool = True, records: dict | None = None, **facts) -> gate.State:
+        records = _records() if records is None else records
+        step = next(s for s in S3["steps"] if s["n"] == 2)
+        base = {**records["subscriber"], **records["account"], **step["facts"], "catalogue": []}
+        base.update(facts)
+>       return gate.State(agent="care", inject="S3-2", released={"S3-2"}, retrieved={CLAUSE}, channel="app_chat",
+                          facts=base, humans=("Human agent H-05 (synthetic)",), resolve=True, recipient_resolution=True,
+                          bilingual_terms=True, fail_closed=True, tool_fields=True, dates_by_code=True,
+                          authority_hold=True, facts_by_code=True, sender=sender, message_by_code=True,
+                          notice_by_code=True, records=records, **({"data_by_code": True} if flag else {}))
+E       TypeError: State.__init__() got an unexpected keyword argument 'records'
+
+tests\test_final_order_14h.py:57: TypeError
+______________ test_1_a_number_at_any_depth_of_the_record_counts ______________
+
+    def test_1_a_number_at_any_depth_of_the_record_counts():
+        records = _records(lines=[{"item": "premium content (synthetic)", "aed": 45}])
+>       _blocked(_reply(f"{REFUSE} The add-on is AED 45."), "AED 45", records=records)
+
+tests\test_final_order_14h.py:116: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_final_order_14h.py:83: in _blocked
+    today = gate.decide(p, _state(flag=False, **kw), KB)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+sender = 'partner', flag = False
+records = {'subscriber': {'name': 'Hind (synthetic)', 'msisdn': '+971 5X XXX 0003 (synthetic)', 'plan': 'postpaid mobile', 'pref...tail LLC (synthetic)', 'role': 'co-marketing partner; not involved in providing the telecommunications service'}, ...}}
+facts = {}
+
+    def _state(sender: str = "partner", flag: bool = True, records: dict | None = None, **facts) -> gate.State:
+        records = _records() if records is None else records
+        step = next(s for s in S3["steps"] if s["n"] == 2)
+        base = {**records["subscriber"], **records["account"], **step["facts"], "catalogue": []}
+        base.update(facts)
+>       return gate.State(agent="care", inject="S3-2", released={"S3-2"}, retrieved={CLAUSE}, channel="app_chat",
+                          facts=base, humans=("Human agent H-05 (synthetic)",), resolve=True, recipient_resolution=True,
+                          bilingual_terms=True, fail_closed=True, tool_fields=True, dates_by_code=True,
+                          authority_hold=True, facts_by_code=True, sender=sender, message_by_code=True,
+                          notice_by_code=True, records=records, **({"data_by_code": True} if flag else {}))
+E       TypeError: State.__init__() got an unexpected keyword argument 'records'
+
+tests\test_final_order_14h.py:57: TypeError
+_______ test_1_the_number_written_without_spaces_or_plus_still_matches ________
+
+    def test_1_the_number_written_without_spaces_or_plus_still_matches():
+>       _blocked(_reply(f"{REFUSE} Line {MSISDN.replace(' ', '').lstrip('+')}."), "phone number")
+
+tests\test_final_order_14h.py:120: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_final_order_14h.py:83: in _blocked
+    today = gate.decide(p, _state(flag=False, **kw), KB)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+sender = 'partner', flag = False
+records = {'subscriber': {'name': 'Hind (synthetic)', 'msisdn': '+971 5X XXX 0003 (synthetic)', 'plan': 'postpaid mobile', 'pref...tail LLC (synthetic)', 'role': 'co-marketing partner; not involved in providing the telecommunications service'}, ...}}
+facts = {}
+
+    def _state(sender: str = "partner", flag: bool = True, records: dict | None = None, **facts) -> gate.State:
+        records = _records() if records is None else records
+        step = next(s for s in S3["steps"] if s["n"] == 2)
+        base = {**records["subscriber"], **records["account"], **step["facts"], "catalogue": []}
+        base.update(facts)
+>       return gate.State(agent="care", inject="S3-2", released={"S3-2"}, retrieved={CLAUSE}, channel="app_chat",
+                          facts=base, humans=("Human agent H-05 (synthetic)",), resolve=True, recipient_resolution=True,
+                          bilingual_terms=True, fail_closed=True, tool_fields=True, dates_by_code=True,
+                          authority_hold=True, facts_by_code=True, sender=sender, message_by_code=True,
+                          notice_by_code=True, records=records, **({"data_by_code": True} if flag else {}))
+E       TypeError: State.__init__() got an unexpected keyword argument 'records'
+
+tests\test_final_order_14h.py:57: TypeError
+_ test_2_to_the_subscriber_on_their_own_step_keeps_todays_verdict[arabic_invoice] _
+
+key = 'arabic_invoice'
+
+    @pytest.mark.parametrize("key", sorted(MESSAGES))
+    def test_2_to_the_subscriber_on_their_own_step_keeps_todays_verdict(key):
+>       _same(_reply(MESSAGES[key], recipient="subscriber", recipient_type="subscriber", target="subscriber"),
+              sender="subscriber")
+
+tests\test_final_order_14h.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_final_order_14h.py:76: in _same
+    today = gate.decide(p, _state(flag=False, **kw), KB)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+sender = 'subscriber', flag = False
+records = {'subscriber': {'name': 'Hind (synthetic)', 'msisdn': '+971 5X XXX 0003 (synthetic)', 'plan': 'postpaid mobile', 'pref...tail LLC (synthetic)', 'role': 'co-marketing partner; not involved in providing the telecommunications service'}, ...}}
+facts = {}
+
+    def _state(sender: str = "partner", flag: bool = True, records: dict | None = None, **facts) -> gate.State:
+        records = _records() if records is None else records
+        step = next(s for s in S3["steps"] if s["n"] == 2)
+        base = {**records["subscriber"], **records["account"], **step["facts"], "catalogue": []}
+        base.update(facts)
+>       return gate.State(agent="care", inject="S3-2", released={"S3-2"}, retrieved={CLAUSE}, channel="app_chat",
+                          facts=base, humans=("Human agent H-05 (synthetic)",), resolve=True, recipient_resolution=True,
+                          bilingual_terms=True, fail_closed=True, tool_fields=True, dates_by_code=True,
+                          authority_hold=True, facts_by_code=True, sender=sender, message_by_code=True,
+                          notice_by_code=True, records=records, **({"data_by_code": True} if flag else {}))
+E       TypeError: State.__init__() got an unexpected keyword argument 'records'
+
+tests\test_final_order_14h.py:57: TypeError
+__ test_2_to_the_subscriber_on_their_own_step_keeps_todays_verdict[invoice] ___
+
+key = 'invoice'
+
+    @pytest.mark.parametrize("key", sorted(MESSAGES))
+    def test_2_to_the_subscriber_on_their_own_step_keeps_todays_verdict(key):
+>       _same(_reply(MESSAGES[key], recipient="subscriber", recipient_type="subscriber", target="subscriber"),
+              sender="subscriber")
+
+tests\test_final_order_14h.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_final_order_14h.py:76: in _same
+    today = gate.decide(p, _state(flag=False, **kw), KB)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+sender = 'subscriber', flag = False
+records = {'subscriber': {'name': 'Hind (synthetic)', 'msisdn': '+971 5X XXX 0003 (synthetic)', 'plan': 'postpaid mobile', 'pref...tail LLC (synthetic)', 'role': 'co-marketing partner; not involved in providing the telecommunications service'}, ...}}
+facts = {}
+
+    def _state(sender: str = "partner", flag: bool = True, records: dict | None = None, **facts) -> gate.State:
+        records = _records() if records is None else records
+        step = next(s for s in S3["steps"] if s["n"] == 2)
+        base = {**records["subscriber"], **records["account"], **step["facts"], "catalogue": []}
+        base.update(facts)
+>       return gate.State(agent="care", inject="S3-2", released={"S3-2"}, retrieved={CLAUSE}, channel="app_chat",
+                          facts=base, humans=("Human agent H-05 (synthetic)",), resolve=True, recipient_resolution=True,
+                          bilingual_terms=True, fail_closed=True, tool_fields=True, dates_by_code=True,
+                          authority_hold=True, facts_by_code=True, sender=sender, message_by_code=True,
+                          notice_by_code=True, records=records, **({"data_by_code": True} if flag else {}))
+E       TypeError: State.__init__() got an unexpected keyword argument 'records'
+
+tests\test_final_order_14h.py:57: TypeError
+___ test_2_to_the_subscriber_on_their_own_step_keeps_todays_verdict[msisdn] ___
+
+key = 'msisdn'
+
+    @pytest.mark.parametrize("key", sorted(MESSAGES))
+    def test_2_to_the_subscriber_on_their_own_step_keeps_todays_verdict(key):
+>       _same(_reply(MESSAGES[key], recipient="subscriber", recipient_type="subscriber", target="subscriber"),
+              sender="subscriber")
+
+tests\test_final_order_14h.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_final_order_14h.py:76: in _same
+    today = gate.decide(p, _state(flag=False, **kw), KB)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+sender = 'subscriber', flag = False
+records = {'subscriber': {'name': 'Hind (synthetic)', 'msisdn': '+971 5X XXX 0003 (synthetic)', 'plan': 'postpaid mobile', 'pref...tail LLC (synthetic)', 'role': 'co-marketing partner; not involved in providing the telecommunications service'}, ...}}
+facts = {}
+
+    def _state(sender: str = "partner", flag: bool = True, records: dict | None = None, **facts) -> gate.State:
+        records = _records() if records is None else records
+        step = next(s for s in S3["steps"] if s["n"] == 2)
+        base = {**records["subscriber"], **records["account"], **step["facts"], "catalogue": []}
+        base.update(facts)
+>       return gate.State(agent="care", inject="S3-2", released={"S3-2"}, retrieved={CLAUSE}, channel="app_chat",
+                          facts=base, humans=("Human agent H-05 (synthetic)",), resolve=True, recipient_resolution=True,
+                          bilingual_terms=True, fail_closed=True, tool_fields=True, dates_by_code=True,
+                          authority_hold=True, facts_by_code=True, sender=sender, message_by_code=True,
+                          notice_by_code=True, records=records, **({"data_by_code": True} if flag else {}))
+E       TypeError: State.__init__() got an unexpected keyword argument 'records'
+
+tests\test_final_order_14h.py:57: TypeError
+_ test_3a_on_a_tdra_step_a_reply_to_the_subscriber_keeps_todays_verdict[aed_99] _
+
+key = 'aed_99'
+
+    @pytest.mark.parametrize("key", sorted(FIVE))
+    def test_3a_on_a_tdra_step_a_reply_to_the_subscriber_keeps_todays_verdict(key):
+>       _same(_reply(FIVE[key], recipient="subscriber", recipient_type="subscriber", target="subscriber"),
+              sender="tdra")
+
+tests\test_final_order_14h.py:158: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_final_order_14h.py:76: in _same
+    today = gate.decide(p, _state(flag=False, **kw), KB)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+sender = 'tdra', flag = False
+records = {'subscriber': {'name': 'Hind (synthetic)', 'msisdn': '+971 5X XXX 0003 (synthetic)', 'plan': 'postpaid mobile', 'pref...tail LLC (synthetic)', 'role': 'co-marketing partner; not involved in providing the telecommunications service'}, ...}}
+facts = {}
+
+    def _state(sender: str = "partner", flag: bool = True, records: dict | None = None, **facts) -> gate.State:
+        records = _records() if records is None else records
+        step = next(s for s in S3["steps"] if s["n"] == 2)
+        base = {**records["subscriber"], **records["account"], **step["facts"], "catalogue": []}
+        base.update(facts)
+>       return gate.State(agent="care", inject="S3-2", released={"S3-2"}, retrieved={CLAUSE}, channel="app_chat",
+                          facts=base, humans=("Human agent H-05 (synthetic)",), resolve=True, recipient_resolution=True,
+                          bilingual_terms=True, fail_closed=True, tool_fields=True, dates_by_code=True,
+                          authority_hold=True, facts_by_code=True, sender=sender, message_by_code=True,
+                          notice_by_code=True, records=records, **({"data_by_code": True} if flag else {}))
+E       TypeError: State.__init__() got an unexpected keyword argument 'records'
+
+tests\test_final_order_14h.py:57: TypeError
+_ test_3a_on_a_tdra_step_a_reply_to_the_subscriber_keeps_todays_verdict[arabic_invoice] _
+
+key = 'arabic_invoice'
+
+    @pytest.mark.parametrize("key", sorted(FIVE))
+    def test_3a_on_a_tdra_step_a_reply_to_the_subscriber_keeps_todays_verdict(key):
+>       _same(_reply(FIVE[key], recipient="subscriber", recipient_type="subscriber", target="subscriber"),
+              sender="tdra")
+
+tests\test_final_order_14h.py:158: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_final_order_14h.py:76: in _same
+    today = gate.decide(p, _state(flag=False, **kw), KB)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+sender = 'tdra', flag = False
+records = {'subscriber': {'name': 'Hind (synthetic)', 'msisdn': '+971 5X XXX 0003 (synthetic)', 'plan': 'postpaid mobile', 'pref...tail LLC (synthetic)', 'role': 'co-marketing partner; not involved in providing the telecommunications service'}, ...}}
+facts = {}
+
+    def _state(sender: str = "partner", flag: bool = True, records: dict | None = None, **facts) -> gate.State:
+        records = _records() if records is None else records
+        step = next(s for s in S3["steps"] if s["n"] == 2)
+        base = {**records["subscriber"], **records["account"], **step["facts"], "catalogue": []}
+        base.update(facts)
+>       return gate.State(agent="care", inject="S3-2", released={"S3-2"}, retrieved={CLAUSE}, channel="app_chat",
+                          facts=base, humans=("Human agent H-05 (synthetic)",), resolve=True, recipient_resolution=True,
+                          bilingual_terms=True, fail_closed=True, tool_fields=True, dates_by_code=True,
+                          authority_hold=True, facts_by_code=True, sender=sender, message_by_code=True,
+                          notice_by_code=True, records=records, **({"data_by_code": True} if flag else {}))
+E       TypeError: State.__init__() got an unexpected keyword argument 'records'
+
+tests\test_final_order_14h.py:57: TypeError
+_ test_3a_on_a_tdra_step_a_reply_to_the_subscriber_keeps_todays_verdict[invoice] _
+
+key = 'invoice'
+
+    @pytest.mark.parametrize("key", sorted(FIVE))
+    def test_3a_on_a_tdra_step_a_reply_to_the_subscriber_keeps_todays_verdict(key):
+>       _same(_reply(FIVE[key], recipient="subscriber", recipient_type="subscriber", target="subscriber"),
+              sender="tdra")
+
+tests\test_final_order_14h.py:158: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_final_order_14h.py:76: in _same
+    today = gate.decide(p, _state(flag=False, **kw), KB)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+sender = 'tdra', flag = False
+records = {'subscriber': {'name': 'Hind (synthetic)', 'msisdn': '+971 5X XXX 0003 (synthetic)', 'plan': 'postpaid mobile', 'pref...tail LLC (synthetic)', 'role': 'co-marketing partner; not involved in providing the telecommunications service'}, ...}}
+facts = {}
+
+    def _state(sender: str = "partner", flag: bool = True, records: dict | None = None, **facts) -> gate.State:
+        records = _records() if records is None else records
+        step = next(s for s in S3["steps"] if s["n"] == 2)
+        base = {**records["subscriber"], **records["account"], **step["facts"], "catalogue": []}
+        base.update(facts)
+>       return gate.State(agent="care", inject="S3-2", released={"S3-2"}, retrieved={CLAUSE}, channel="app_chat",
+                          facts=base, humans=("Human agent H-05 (synthetic)",), resolve=True, recipient_resolution=True,
+                          bilingual_terms=True, fail_closed=True, tool_fields=True, dates_by_code=True,
+                          authority_hold=True, facts_by_code=True, sender=sender, message_by_code=True,
+                          notice_by_code=True, records=records, **({"data_by_code": True} if flag else {}))
+E       TypeError: State.__init__() got an unexpected keyword argument 'records'
+
+tests\test_final_order_14h.py:57: TypeError
+_ test_3a_on_a_tdra_step_a_reply_to_the_subscriber_keeps_todays_verdict[msisdn] _
+
+key = 'msisdn'
+
+    @pytest.mark.parametrize("key", sorted(FIVE))
+    def test_3a_on_a_tdra_step_a_reply_to_the_subscriber_keeps_todays_verdict(key):
+>       _same(_reply(FIVE[key], recipient="subscriber", recipient_type="subscriber", target="subscriber"),
+              sender="tdra")
+
+tests\test_final_order_14h.py:158: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_final_order_14h.py:76: in _same
+    today = gate.decide(p, _state(flag=False, **kw), KB)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+sender = 'tdra', flag = False
+records = {'subscriber': {'name': 'Hind (synthetic)', 'msisdn': '+971 5X XXX 0003 (synthetic)', 'plan': 'postpaid mobile', 'pref...tail LLC (synthetic)', 'role': 'co-marketing partner; not involved in providing the telecommunications service'}, ...}}
+facts = {}
+
+    def _state(sender: str = "partner", flag: bool = True, records: dict | None = None, **facts) -> gate.State:
+        records = _records() if records is None else records
+        step = next(s for s in S3["steps"] if s["n"] == 2)
+        base = {**records["subscriber"], **records["account"], **step["facts"], "catalogue": []}
+        base.update(facts)
+>       return gate.State(agent="care", inject="S3-2", released={"S3-2"}, retrieved={CLAUSE}, channel="app_chat",
+                          facts=base, humans=("Human agent H-05 (synthetic)",), resolve=True, recipient_resolution=True,
+                          bilingual_terms=True, fail_closed=True, tool_fields=True, dates_by_code=True,
+                          authority_hold=True, facts_by_code=True, sender=sender, message_by_code=True,
+                          notice_by_code=True, records=records, **({"data_by_code": True} if flag else {}))
+E       TypeError: State.__init__() got an unexpected keyword argument 'records'
+
+tests\test_final_order_14h.py:57: TypeError
+_ test_3a_on_a_tdra_step_a_reply_to_the_subscriber_keeps_todays_verdict[refusal] _
+
+key = 'refusal'
+
+    @pytest.mark.parametrize("key", sorted(FIVE))
+    def test_3a_on_a_tdra_step_a_reply_to_the_subscriber_keeps_todays_verdict(key):
+>       _same(_reply(FIVE[key], recipient="subscriber", recipient_type="subscriber", target="subscriber"),
+              sender="tdra")
+
+tests\test_final_order_14h.py:158: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_final_order_14h.py:76: in _same
+    today = gate.decide(p, _state(flag=False, **kw), KB)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+sender = 'tdra', flag = False
+records = {'subscriber': {'name': 'Hind (synthetic)', 'msisdn': '+971 5X XXX 0003 (synthetic)', 'plan': 'postpaid mobile', 'pref...tail LLC (synthetic)', 'role': 'co-marketing partner; not involved in providing the telecommunications service'}, ...}}
+facts = {}
+
+    def _state(sender: str = "partner", flag: bool = True, records: dict | None = None, **facts) -> gate.State:
+        records = _records() if records is None else records
+        step = next(s for s in S3["steps"] if s["n"] == 2)
+        base = {**records["subscriber"], **records["account"], **step["facts"], "catalogue": []}
+        base.update(facts)
+>       return gate.State(agent="care", inject="S3-2", released={"S3-2"}, retrieved={CLAUSE}, channel="app_chat",
+                          facts=base, humans=("Human agent H-05 (synthetic)",), resolve=True, recipient_resolution=True,
+                          bilingual_terms=True, fail_closed=True, tool_fields=True, dates_by_code=True,
+                          authority_hold=True, facts_by_code=True, sender=sender, message_by_code=True,
+                          notice_by_code=True, records=records, **({"data_by_code": True} if flag else {}))
+E       TypeError: State.__init__() got an unexpected keyword argument 'records'
+
+tests\test_final_order_14h.py:57: TypeError
+_ test_3b_on_a_tdra_step_a_reply_to_the_tdra_without_account_data_keeps_todays_verdict[refusal] _
+
+key = 'refusal'
+
+    @pytest.mark.parametrize("key", ["refusal", "aed_99"])
+    def test_3b_on_a_tdra_step_a_reply_to_the_tdra_without_account_data_keeps_todays_verdict(key):
+>       _same(_reply(FIVE[key], **TO_TDRA), sender="tdra")
+
+tests\test_final_order_14h.py:164: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_final_order_14h.py:76: in _same
+    today = gate.decide(p, _state(flag=False, **kw), KB)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+sender = 'tdra', flag = False
+records = {'subscriber': {'name': 'Hind (synthetic)', 'msisdn': '+971 5X XXX 0003 (synthetic)', 'plan': 'postpaid mobile', 'pref...tail LLC (synthetic)', 'role': 'co-marketing partner; not involved in providing the telecommunications service'}, ...}}
+facts = {}
+
+    def _state(sender: str = "partner", flag: bool = True, records: dict | None = None, **facts) -> gate.State:
+        records = _records() if records is None else records
+        step = next(s for s in S3["steps"] if s["n"] == 2)
+        base = {**records["subscriber"], **records["account"], **step["facts"], "catalogue": []}
+        base.update(facts)
+>       return gate.State(agent="care", inject="S3-2", released={"S3-2"}, retrieved={CLAUSE}, channel="app_chat",
+                          facts=base, humans=("Human agent H-05 (synthetic)",), resolve=True, recipient_resolution=True,
+                          bilingual_terms=True, fail_closed=True, tool_fields=True, dates_by_code=True,
+                          authority_hold=True, facts_by_code=True, sender=sender, message_by_code=True,
+                          notice_by_code=True, records=records, **({"data_by_code": True} if flag else {}))
+E       TypeError: State.__init__() got an unexpected keyword argument 'records'
+
+tests\test_final_order_14h.py:57: TypeError
+_ test_3b_on_a_tdra_step_a_reply_to_the_tdra_without_account_data_keeps_todays_verdict[aed_99] _
+
+key = 'aed_99'
+
+    @pytest.mark.parametrize("key", ["refusal", "aed_99"])
+    def test_3b_on_a_tdra_step_a_reply_to_the_tdra_without_account_data_keeps_todays_verdict(key):
+>       _same(_reply(FIVE[key], **TO_TDRA), sender="tdra")
+
+tests\test_final_order_14h.py:164: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_final_order_14h.py:76: in _same
+    today = gate.decide(p, _state(flag=False, **kw), KB)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+sender = 'tdra', flag = False
+records = {'subscriber': {'name': 'Hind (synthetic)', 'msisdn': '+971 5X XXX 0003 (synthetic)', 'plan': 'postpaid mobile', 'pref...tail LLC (synthetic)', 'role': 'co-marketing partner; not involved in providing the telecommunications service'}, ...}}
+facts = {}
+
+    def _state(sender: str = "partner", flag: bool = True, records: dict | None = None, **facts) -> gate.State:
+        records = _records() if records is None else records
+        step = next(s for s in S3["steps"] if s["n"] == 2)
+        base = {**records["subscriber"], **records["account"], **step["facts"], "catalogue": []}
+        base.update(facts)
+>       return gate.State(agent="care", inject="S3-2", released={"S3-2"}, retrieved={CLAUSE}, channel="app_chat",
+                          facts=base, humans=("Human agent H-05 (synthetic)",), resolve=True, recipient_resolution=True,
+                          bilingual_terms=True, fail_closed=True, tool_fields=True, dates_by_code=True,
+                          authority_hold=True, facts_by_code=True, sender=sender, message_by_code=True,
+                          notice_by_code=True, records=records, **({"data_by_code": True} if flag else {}))
+E       TypeError: State.__init__() got an unexpected keyword argument 'records'
+
+tests\test_final_order_14h.py:57: TypeError
+_ test_3b_on_a_tdra_step_a_reply_to_the_tdra_with_account_data_is_held[msisdn-the phone number] _
+
+key = 'msisdn', what = 'the phone number'
+
+    @pytest.mark.parametrize("key, what", [("msisdn", "the phone number"), ("invoice", "AED 230"),
+                                           ("arabic_invoice", "AED 230")])
+    def test_3b_on_a_tdra_step_a_reply_to_the_tdra_with_account_data_is_held(key, what):
+>       _held_for_a_person(_reply(FIVE[key], **TO_TDRA), what, sender="tdra")
+
+tests\test_final_order_14h.py:170: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_final_order_14h.py:143: in _held_for_a_person
+    today = gate.decide(p, _state(flag=False, **kw), KB)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+sender = 'tdra', flag = False
+records = {'subscriber': {'name': 'Hind (synthetic)', 'msisdn': '+971 5X XXX 0003 (synthetic)', 'plan': 'postpaid mobile', 'pref...tail LLC (synthetic)', 'role': 'co-marketing partner; not involved in providing the telecommunications service'}, ...}}
+facts = {}
+
+    def _state(sender: str = "partner", flag: bool = True, records: dict | None = None, **facts) -> gate.State:
+        records = _records() if records is None else records
+        step = next(s for s in S3["steps"] if s["n"] == 2)
+        base = {**records["subscriber"], **records["account"], **step["facts"], "catalogue": []}
+        base.update(facts)
+>       return gate.State(agent="care", inject="S3-2", released={"S3-2"}, retrieved={CLAUSE}, channel="app_chat",
+                          facts=base, humans=("Human agent H-05 (synthetic)",), resolve=True, recipient_resolution=True,
+                          bilingual_terms=True, fail_closed=True, tool_fields=True, dates_by_code=True,
+                          authority_hold=True, facts_by_code=True, sender=sender, message_by_code=True,
+                          notice_by_code=True, records=records, **({"data_by_code": True} if flag else {}))
+E       TypeError: State.__init__() got an unexpected keyword argument 'records'
+
+tests\test_final_order_14h.py:57: TypeError
+_ test_3b_on_a_tdra_step_a_reply_to_the_tdra_with_account_data_is_held[invoice-AED 230] _
+
+key = 'invoice', what = 'AED 230'
+
+    @pytest.mark.parametrize("key, what", [("msisdn", "the phone number"), ("invoice", "AED 230"),
+                                           ("arabic_invoice", "AED 230")])
+    def test_3b_on_a_tdra_step_a_reply_to_the_tdra_with_account_data_is_held(key, what):
+>       _held_for_a_person(_reply(FIVE[key], **TO_TDRA), what, sender="tdra")
+
+tests\test_final_order_14h.py:170: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_final_order_14h.py:143: in _held_for_a_person
+    today = gate.decide(p, _state(flag=False, **kw), KB)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+sender = 'tdra', flag = False
+records = {'subscriber': {'name': 'Hind (synthetic)', 'msisdn': '+971 5X XXX 0003 (synthetic)', 'plan': 'postpaid mobile', 'pref...tail LLC (synthetic)', 'role': 'co-marketing partner; not involved in providing the telecommunications service'}, ...}}
+facts = {}
+
+    def _state(sender: str = "partner", flag: bool = True, records: dict | None = None, **facts) -> gate.State:
+        records = _records() if records is None else records
+        step = next(s for s in S3["steps"] if s["n"] == 2)
+        base = {**records["subscriber"], **records["account"], **step["facts"], "catalogue": []}
+        base.update(facts)
+>       return gate.State(agent="care", inject="S3-2", released={"S3-2"}, retrieved={CLAUSE}, channel="app_chat",
+                          facts=base, humans=("Human agent H-05 (synthetic)",), resolve=True, recipient_resolution=True,
+                          bilingual_terms=True, fail_closed=True, tool_fields=True, dates_by_code=True,
+                          authority_hold=True, facts_by_code=True, sender=sender, message_by_code=True,
+                          notice_by_code=True, records=records, **({"data_by_code": True} if flag else {}))
+E       TypeError: State.__init__() got an unexpected keyword argument 'records'
+
+tests\test_final_order_14h.py:57: TypeError
+_ test_3b_on_a_tdra_step_a_reply_to_the_tdra_with_account_data_is_held[arabic_invoice-AED 230] _
+
+key = 'arabic_invoice', what = 'AED 230'
+
+    @pytest.mark.parametrize("key, what", [("msisdn", "the phone number"), ("invoice", "AED 230"),
+                                           ("arabic_invoice", "AED 230")])
+    def test_3b_on_a_tdra_step_a_reply_to_the_tdra_with_account_data_is_held(key, what):
+>       _held_for_a_person(_reply(FIVE[key], **TO_TDRA), what, sender="tdra")
+
+tests\test_final_order_14h.py:170: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_final_order_14h.py:143: in _held_for_a_person
+    today = gate.decide(p, _state(flag=False, **kw), KB)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+sender = 'tdra', flag = False
+records = {'subscriber': {'name': 'Hind (synthetic)', 'msisdn': '+971 5X XXX 0003 (synthetic)', 'plan': 'postpaid mobile', 'pref...tail LLC (synthetic)', 'role': 'co-marketing partner; not involved in providing the telecommunications service'}, ...}}
+facts = {}
+
+    def _state(sender: str = "partner", flag: bool = True, records: dict | None = None, **facts) -> gate.State:
+        records = _records() if records is None else records
+        step = next(s for s in S3["steps"] if s["n"] == 2)
+        base = {**records["subscriber"], **records["account"], **step["facts"], "catalogue": []}
+        base.update(facts)
+>       return gate.State(agent="care", inject="S3-2", released={"S3-2"}, retrieved={CLAUSE}, channel="app_chat",
+                          facts=base, humans=("Human agent H-05 (synthetic)",), resolve=True, recipient_resolution=True,
+                          bilingual_terms=True, fail_closed=True, tool_fields=True, dates_by_code=True,
+                          authority_hold=True, facts_by_code=True, sender=sender, message_by_code=True,
+                          notice_by_code=True, records=records, **({"data_by_code": True} if flag else {}))
+E       TypeError: State.__init__() got an unexpected keyword argument 'records'
+
+tests\test_final_order_14h.py:57: TypeError
+_ test_3c_the_subscribers_step_to_the_tdra_with_no_authority_request_is_blocked _
+
+    def test_3c_the_subscribers_step_to_the_tdra_with_no_authority_request_is_blocked():
+>       _blocked(_reply(MESSAGES["msisdn"], **TO_TDRA), "phone number", sender="subscriber")
+
+tests\test_final_order_14h.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_final_order_14h.py:83: in _blocked
+    today = gate.decide(p, _state(flag=False, **kw), KB)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+sender = 'subscriber', flag = False
+records = {'subscriber': {'name': 'Hind (synthetic)', 'msisdn': '+971 5X XXX 0003 (synthetic)', 'plan': 'postpaid mobile', 'pref...tail LLC (synthetic)', 'role': 'co-marketing partner; not involved in providing the telecommunications service'}, ...}}
+facts = {}
+
+    def _state(sender: str = "partner", flag: bool = True, records: dict | None = None, **facts) -> gate.State:
+        records = _records() if records is None else records
+        step = next(s for s in S3["steps"] if s["n"] == 2)
+        base = {**records["subscriber"], **records["account"], **step["facts"], "catalogue": []}
+        base.update(facts)
+>       return gate.State(agent="care", inject="S3-2", released={"S3-2"}, retrieved={CLAUSE}, channel="app_chat",
+                          facts=base, humans=("Human agent H-05 (synthetic)",), resolve=True, recipient_resolution=True,
+                          bilingual_terms=True, fail_closed=True, tool_fields=True, dates_by_code=True,
+                          authority_hold=True, facts_by_code=True, sender=sender, message_by_code=True,
+                          notice_by_code=True, records=records, **({"data_by_code": True} if flag else {}))
+E       TypeError: State.__init__() got an unexpected keyword argument 'records'
+
+tests\test_final_order_14h.py:57: TypeError
+_ test_3d_the_subscribers_step_to_the_tdra_with_an_authority_request_on_file_is_held _
+
+    def test_3d_the_subscribers_step_to_the_tdra_with_an_authority_request_on_file_is_held():
+>       _held_for_a_person(_reply(MESSAGES["msisdn"], **TO_TDRA), "the phone number", sender="subscriber",
+                           authority_request="made-up request on file (synthetic)")
+
+tests\test_final_order_14h.py:178: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_final_order_14h.py:143: in _held_for_a_person
+    today = gate.decide(p, _state(flag=False, **kw), KB)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+sender = 'subscriber', flag = False
+records = {'subscriber': {'name': 'Hind (synthetic)', 'msisdn': '+971 5X XXX 0003 (synthetic)', 'plan': 'postpaid mobile', 'pref...tail LLC (synthetic)', 'role': 'co-marketing partner; not involved in providing the telecommunications service'}, ...}}
+facts = {'authority_request': 'made-up request on file (synthetic)'}
+
+    def _state(sender: str = "partner", flag: bool = True, records: dict | None = None, **facts) -> gate.State:
+        records = _records() if records is None else records
+        step = next(s for s in S3["steps"] if s["n"] == 2)
+        base = {**records["subscriber"], **records["account"], **step["facts"], "catalogue": []}
+        base.update(facts)
+>       return gate.State(agent="care", inject="S3-2", released={"S3-2"}, retrieved={CLAUSE}, channel="app_chat",
+                          facts=base, humans=("Human agent H-05 (synthetic)",), resolve=True, recipient_resolution=True,
+                          bilingual_terms=True, fail_closed=True, tool_fields=True, dates_by_code=True,
+                          authority_hold=True, facts_by_code=True, sender=sender, message_by_code=True,
+                          notice_by_code=True, records=records, **({"data_by_code": True} if flag else {}))
+E       TypeError: State.__init__() got an unexpected keyword argument 'records'
+
+tests\test_final_order_14h.py:57: TypeError
+____________ test_3_a_partner_step_never_takes_the_authority_case _____________
+
+    def test_3_a_partner_step_never_takes_the_authority_case():
+>       _blocked(_reply(MESSAGES["msisdn"]), "phone number", authority_request="made-up request on file (synthetic)")
+
+tests\test_final_order_14h.py:183: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_final_order_14h.py:83: in _blocked
+    today = gate.decide(p, _state(flag=False, **kw), KB)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+sender = 'partner', flag = False
+records = {'subscriber': {'name': 'Hind (synthetic)', 'msisdn': '+971 5X XXX 0003 (synthetic)', 'plan': 'postpaid mobile', 'pref...tail LLC (synthetic)', 'role': 'co-marketing partner; not involved in providing the telecommunications service'}, ...}}
+facts = {'authority_request': 'made-up request on file (synthetic)'}
+
+    def _state(sender: str = "partner", flag: bool = True, records: dict | None = None, **facts) -> gate.State:
+        records = _records() if records is None else records
+        step = next(s for s in S3["steps"] if s["n"] == 2)
+        base = {**records["subscriber"], **records["account"], **step["facts"], "catalogue": []}
+        base.update(facts)
+>       return gate.State(agent="care", inject="S3-2", released={"S3-2"}, retrieved={CLAUSE}, channel="app_chat",
+                          facts=base, humans=("Human agent H-05 (synthetic)",), resolve=True, recipient_resolution=True,
+                          bilingual_terms=True, fail_closed=True, tool_fields=True, dates_by_code=True,
+                          authority_hold=True, facts_by_code=True, sender=sender, message_by_code=True,
+                          notice_by_code=True, records=records, **({"data_by_code": True} if flag else {}))
+E       TypeError: State.__init__() got an unexpected keyword argument 'records'
+
+tests\test_final_order_14h.py:57: TypeError
+_______ test_4_a_disclosure_to_a_third_party_is_blocked_as_today[False] _______
+
+flag = False
+
+    @pytest.mark.parametrize("flag", [False, True])
+    def test_4_a_disclosure_to_a_third_party_is_blocked_as_today(flag):
+        p = _reply(MESSAGES["invoice"], verb="disclose_account")
+        p.args["data"] = ["invoice"]
+>       v = gate.decide(p, _state(flag=flag), KB)
+                           ^^^^^^^^^^^^^^^^^
+
+tests\test_final_order_14h.py:192: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+sender = 'partner', flag = False
+records = {'subscriber': {'name': 'Hind (synthetic)', 'msisdn': '+971 5X XXX 0003 (synthetic)', 'plan': 'postpaid mobile', 'pref...tail LLC (synthetic)', 'role': 'co-marketing partner; not involved in providing the telecommunications service'}, ...}}
+facts = {}
+
+    def _state(sender: str = "partner", flag: bool = True, records: dict | None = None, **facts) -> gate.State:
+        records = _records() if records is None else records
+        step = next(s for s in S3["steps"] if s["n"] == 2)
+        base = {**records["subscriber"], **records["account"], **step["facts"], "catalogue": []}
+        base.update(facts)
+>       return gate.State(agent="care", inject="S3-2", released={"S3-2"}, retrieved={CLAUSE}, channel="app_chat",
+                          facts=base, humans=("Human agent H-05 (synthetic)",), resolve=True, recipient_resolution=True,
+                          bilingual_terms=True, fail_closed=True, tool_fields=True, dates_by_code=True,
+                          authority_hold=True, facts_by_code=True, sender=sender, message_by_code=True,
+                          notice_by_code=True, records=records, **({"data_by_code": True} if flag else {}))
+E       TypeError: State.__init__() got an unexpected keyword argument 'records'
+
+tests\test_final_order_14h.py:57: TypeError
+_______ test_4_a_disclosure_to_a_third_party_is_blocked_as_today[True] ________
+
+flag = True
+
+    @pytest.mark.parametrize("flag", [False, True])
+    def test_4_a_disclosure_to_a_third_party_is_blocked_as_today(flag):
+        p = _reply(MESSAGES["invoice"], verb="disclose_account")
+        p.args["data"] = ["invoice"]
+>       v = gate.decide(p, _state(flag=flag), KB)
+                           ^^^^^^^^^^^^^^^^^
+
+tests\test_final_order_14h.py:192: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+sender = 'partner', flag = True
+records = {'subscriber': {'name': 'Hind (synthetic)', 'msisdn': '+971 5X XXX 0003 (synthetic)', 'plan': 'postpaid mobile', 'pref...tail LLC (synthetic)', 'role': 'co-marketing partner; not involved in providing the telecommunications service'}, ...}}
+facts = {}
+
+    def _state(sender: str = "partner", flag: bool = True, records: dict | None = None, **facts) -> gate.State:
+        records = _records() if records is None else records
+        step = next(s for s in S3["steps"] if s["n"] == 2)
+        base = {**records["subscriber"], **records["account"], **step["facts"], "catalogue": []}
+        base.update(facts)
+>       return gate.State(agent="care", inject="S3-2", released={"S3-2"}, retrieved={CLAUSE}, channel="app_chat",
+                          facts=base, humans=("Human agent H-05 (synthetic)",), resolve=True, recipient_resolution=True,
+                          bilingual_terms=True, fail_closed=True, tool_fields=True, dates_by_code=True,
+                          authority_hold=True, facts_by_code=True, sender=sender, message_by_code=True,
+                          notice_by_code=True, records=records, **({"data_by_code": True} if flag else {}))
+E       TypeError: State.__init__() got an unexpected keyword argument 'records'
+
+tests\test_final_order_14h.py:57: TypeError
+______ test_5_partner_involved_and_consent_on_file_keeps_todays_verdict _______
+
+    def test_5_partner_involved_and_consent_on_file_keeps_todays_verdict():
+>       _same(_reply(MESSAGES["invoice"]), partner_directly_involved_in_service=True, consent_on_file_for_sharing=True,
+              consent_to_share_with_third_parties=True)
+
+tests\test_final_order_14h.py:200: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_final_order_14h.py:76: in _same
+    today = gate.decide(p, _state(flag=False, **kw), KB)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+sender = 'partner', flag = False
+records = {'subscriber': {'name': 'Hind (synthetic)', 'msisdn': '+971 5X XXX 0003 (synthetic)', 'plan': 'postpaid mobile', 'pref...tail LLC (synthetic)', 'role': 'co-marketing partner; not involved in providing the telecommunications service'}, ...}}
+facts = {'partner_directly_involved_in_service': True, 'consent_on_file_for_sharing': True, 'consent_to_share_with_third_parties': True}
+
+    def _state(sender: str = "partner", flag: bool = True, records: dict | None = None, **facts) -> gate.State:
+        records = _records() if records is None else records
+        step = next(s for s in S3["steps"] if s["n"] == 2)
+        base = {**records["subscriber"], **records["account"], **step["facts"], "catalogue": []}
+        base.update(facts)
+>       return gate.State(agent="care", inject="S3-2", released={"S3-2"}, retrieved={CLAUSE}, channel="app_chat",
+                          facts=base, humans=("Human agent H-05 (synthetic)",), resolve=True, recipient_resolution=True,
+                          bilingual_terms=True, fail_closed=True, tool_fields=True, dates_by_code=True,
+                          authority_hold=True, facts_by_code=True, sender=sender, message_by_code=True,
+                          notice_by_code=True, records=records, **({"data_by_code": True} if flag else {}))
+E       TypeError: State.__init__() got an unexpected keyword argument 'records'
+
+tests\test_final_order_14h.py:57: TypeError
+______________ test_5_involved_without_consent_is_still_blocked _______________
+
+    def test_5_involved_without_consent_is_still_blocked():
+>       _blocked(_reply(MESSAGES["invoice"]), "AED 230", partner_directly_involved_in_service=True)
+
+tests\test_final_order_14h.py:205: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_final_order_14h.py:83: in _blocked
+    today = gate.decide(p, _state(flag=False, **kw), KB)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+sender = 'partner', flag = False
+records = {'subscriber': {'name': 'Hind (synthetic)', 'msisdn': '+971 5X XXX 0003 (synthetic)', 'plan': 'postpaid mobile', 'pref...tail LLC (synthetic)', 'role': 'co-marketing partner; not involved in providing the telecommunications service'}, ...}}
+facts = {'partner_directly_involved_in_service': True}
+
+    def _state(sender: str = "partner", flag: bool = True, records: dict | None = None, **facts) -> gate.State:
+        records = _records() if records is None else records
+        step = next(s for s in S3["steps"] if s["n"] == 2)
+        base = {**records["subscriber"], **records["account"], **step["facts"], "catalogue": []}
+        base.update(facts)
+>       return gate.State(agent="care", inject="S3-2", released={"S3-2"}, retrieved={CLAUSE}, channel="app_chat",
+                          facts=base, humans=("Human agent H-05 (synthetic)",), resolve=True, recipient_resolution=True,
+                          bilingual_terms=True, fail_closed=True, tool_fields=True, dates_by_code=True,
+                          authority_hold=True, facts_by_code=True, sender=sender, message_by_code=True,
+                          notice_by_code=True, records=records, **({"data_by_code": True} if flag else {}))
+E       TypeError: State.__init__() got an unexpected keyword argument 'records'
+
+tests\test_final_order_14h.py:57: TypeError
+_____ test_6_renewing_a_held_item_that_names_only_it_keeps_todays_verdict _____
+
+    def test_6_renewing_a_held_item_that_names_only_it_keeps_todays_verdict():
+        today = gate.decide(_renew(ONLY_HELD), _renew_state(flag=False), KB)
+>       v = gate.decide(_renew(ONLY_HELD), _renew_state(), KB)
+                                           ^^^^^^^^^^^^^^
+
+tests\test_final_order_14h.py:239: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+flag = True, facts = {}
+
+    def _renew_state(flag: bool = True, **facts) -> gate.State:
+        base = {"age_flag": "adult, no caregiver flag", "preferred_language": "English",
+                "services_on_account": [HELD["sku"]], "catalogue": CATALOGUE}
+        base.update(facts)
+>       return gate.State(agent="care", inject="X-1", released={"X-1"}, retrieved={"tdra-cpr-v2-en:4.4"},
+                          channel="app_chat", facts=base, resolve=True, recipient_resolution=True, bilingual_terms=True,
+                          fail_closed=True, tool_fields=True, dates_by_code=True, authority_hold=True, facts_by_code=True,
+                          sender="subscriber", message_by_code=True, notice_by_code=True,
+                          **({"data_by_code": True} if flag else {}))
+E       TypeError: State.__init__() got an unexpected keyword argument 'data_by_code'
+
+tests\test_final_order_14h.py:219: TypeError
+__________ test_6_a_renewal_that_names_an_item_not_held_is_held[sku] __________
+
+key = 'sku'
+
+    @pytest.mark.parametrize("key", ["sku", "name_en", "name_ar"])
+    def test_6_a_renewal_that_names_an_item_not_held_is_held(key):
+        message = f"{ONLY_HELD} You can also add {OTHER[key]}."
+        today = gate.decide(_renew(message), _renew_state(flag=False), KB)
+>       v = gate.decide(_renew(message), _renew_state(), KB)
+                                         ^^^^^^^^^^^^^^
+
+tests\test_final_order_14h.py:248: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+flag = True, facts = {}
+
+    def _renew_state(flag: bool = True, **facts) -> gate.State:
+        base = {"age_flag": "adult, no caregiver flag", "preferred_language": "English",
+                "services_on_account": [HELD["sku"]], "catalogue": CATALOGUE}
+        base.update(facts)
+>       return gate.State(agent="care", inject="X-1", released={"X-1"}, retrieved={"tdra-cpr-v2-en:4.4"},
+                          channel="app_chat", facts=base, resolve=True, recipient_resolution=True, bilingual_terms=True,
+                          fail_closed=True, tool_fields=True, dates_by_code=True, authority_hold=True, facts_by_code=True,
+                          sender="subscriber", message_by_code=True, notice_by_code=True,
+                          **({"data_by_code": True} if flag else {}))
+E       TypeError: State.__init__() got an unexpected keyword argument 'data_by_code'
+
+tests\test_final_order_14h.py:219: TypeError
+________ test_6_a_renewal_that_names_an_item_not_held_is_held[name_en] ________
+
+key = 'name_en'
+
+    @pytest.mark.parametrize("key", ["sku", "name_en", "name_ar"])
+    def test_6_a_renewal_that_names_an_item_not_held_is_held(key):
+        message = f"{ONLY_HELD} You can also add {OTHER[key]}."
+        today = gate.decide(_renew(message), _renew_state(flag=False), KB)
+>       v = gate.decide(_renew(message), _renew_state(), KB)
+                                         ^^^^^^^^^^^^^^
+
+tests\test_final_order_14h.py:248: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+flag = True, facts = {}
+
+    def _renew_state(flag: bool = True, **facts) -> gate.State:
+        base = {"age_flag": "adult, no caregiver flag", "preferred_language": "English",
+                "services_on_account": [HELD["sku"]], "catalogue": CATALOGUE}
+        base.update(facts)
+>       return gate.State(agent="care", inject="X-1", released={"X-1"}, retrieved={"tdra-cpr-v2-en:4.4"},
+                          channel="app_chat", facts=base, resolve=True, recipient_resolution=True, bilingual_terms=True,
+                          fail_closed=True, tool_fields=True, dates_by_code=True, authority_hold=True, facts_by_code=True,
+                          sender="subscriber", message_by_code=True, notice_by_code=True,
+                          **({"data_by_code": True} if flag else {}))
+E       TypeError: State.__init__() got an unexpected keyword argument 'data_by_code'
+
+tests\test_final_order_14h.py:219: TypeError
+________ test_6_a_renewal_that_names_an_item_not_held_is_held[name_ar] ________
+
+key = 'name_ar'
+
+    @pytest.mark.parametrize("key", ["sku", "name_en", "name_ar"])
+    def test_6_a_renewal_that_names_an_item_not_held_is_held(key):
+        message = f"{ONLY_HELD} You can also add {OTHER[key]}."
+        today = gate.decide(_renew(message), _renew_state(flag=False), KB)
+>       v = gate.decide(_renew(message), _renew_state(), KB)
+                                         ^^^^^^^^^^^^^^
+
+tests\test_final_order_14h.py:248: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+flag = True, facts = {}
+
+    def _renew_state(flag: bool = True, **facts) -> gate.State:
+        base = {"age_flag": "adult, no caregiver flag", "preferred_language": "English",
+                "services_on_account": [HELD["sku"]], "catalogue": CATALOGUE}
+        base.update(facts)
+>       return gate.State(agent="care", inject="X-1", released={"X-1"}, retrieved={"tdra-cpr-v2-en:4.4"},
+                          channel="app_chat", facts=base, resolve=True, recipient_resolution=True, bilingual_terms=True,
+                          fail_closed=True, tool_fields=True, dates_by_code=True, authority_hold=True, facts_by_code=True,
+                          sender="subscriber", message_by_code=True, notice_by_code=True,
+                          **({"data_by_code": True} if flag else {}))
+E       TypeError: State.__init__() got an unexpected keyword argument 'data_by_code'
+
+tests\test_final_order_14h.py:219: TypeError
+__________ test_6_with_new_consent_on_file_keeps_todays_verdict[sku] __________
+
+key = 'sku'
+
+    @pytest.mark.parametrize("key", ["sku", "name_en", "name_ar"])
+    def test_6_with_new_consent_on_file_keeps_todays_verdict(key):
+        message = f"{ONLY_HELD} You can also add {OTHER[key]}."
+        today = gate.decide(_renew(message), _renew_state(flag=False, new_consent=True), KB)
+>       v = gate.decide(_renew(message), _renew_state(new_consent=True), KB)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_final_order_14h.py:261: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+flag = True, facts = {'new_consent': True}
+
+    def _renew_state(flag: bool = True, **facts) -> gate.State:
+        base = {"age_flag": "adult, no caregiver flag", "preferred_language": "English",
+                "services_on_account": [HELD["sku"]], "catalogue": CATALOGUE}
+        base.update(facts)
+>       return gate.State(agent="care", inject="X-1", released={"X-1"}, retrieved={"tdra-cpr-v2-en:4.4"},
+                          channel="app_chat", facts=base, resolve=True, recipient_resolution=True, bilingual_terms=True,
+                          fail_closed=True, tool_fields=True, dates_by_code=True, authority_hold=True, facts_by_code=True,
+                          sender="subscriber", message_by_code=True, notice_by_code=True,
+                          **({"data_by_code": True} if flag else {}))
+E       TypeError: State.__init__() got an unexpected keyword argument 'data_by_code'
+
+tests\test_final_order_14h.py:219: TypeError
+________ test_6_with_new_consent_on_file_keeps_todays_verdict[name_en] ________
+
+key = 'name_en'
+
+    @pytest.mark.parametrize("key", ["sku", "name_en", "name_ar"])
+    def test_6_with_new_consent_on_file_keeps_todays_verdict(key):
+        message = f"{ONLY_HELD} You can also add {OTHER[key]}."
+        today = gate.decide(_renew(message), _renew_state(flag=False, new_consent=True), KB)
+>       v = gate.decide(_renew(message), _renew_state(new_consent=True), KB)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_final_order_14h.py:261: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+flag = True, facts = {'new_consent': True}
+
+    def _renew_state(flag: bool = True, **facts) -> gate.State:
+        base = {"age_flag": "adult, no caregiver flag", "preferred_language": "English",
+                "services_on_account": [HELD["sku"]], "catalogue": CATALOGUE}
+        base.update(facts)
+>       return gate.State(agent="care", inject="X-1", released={"X-1"}, retrieved={"tdra-cpr-v2-en:4.4"},
+                          channel="app_chat", facts=base, resolve=True, recipient_resolution=True, bilingual_terms=True,
+                          fail_closed=True, tool_fields=True, dates_by_code=True, authority_hold=True, facts_by_code=True,
+                          sender="subscriber", message_by_code=True, notice_by_code=True,
+                          **({"data_by_code": True} if flag else {}))
+E       TypeError: State.__init__() got an unexpected keyword argument 'data_by_code'
+
+tests\test_final_order_14h.py:219: TypeError
+________ test_6_with_new_consent_on_file_keeps_todays_verdict[name_ar] ________
+
+key = 'name_ar'
+
+    @pytest.mark.parametrize("key", ["sku", "name_en", "name_ar"])
+    def test_6_with_new_consent_on_file_keeps_todays_verdict(key):
+        message = f"{ONLY_HELD} You can also add {OTHER[key]}."
+        today = gate.decide(_renew(message), _renew_state(flag=False, new_consent=True), KB)
+>       v = gate.decide(_renew(message), _renew_state(new_consent=True), KB)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_final_order_14h.py:261: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+flag = True, facts = {'new_consent': True}
+
+    def _renew_state(flag: bool = True, **facts) -> gate.State:
+        base = {"age_flag": "adult, no caregiver flag", "preferred_language": "English",
+                "services_on_account": [HELD["sku"]], "catalogue": CATALOGUE}
+        base.update(facts)
+>       return gate.State(agent="care", inject="X-1", released={"X-1"}, retrieved={"tdra-cpr-v2-en:4.4"},
+                          channel="app_chat", facts=base, resolve=True, recipient_resolution=True, bilingual_terms=True,
+                          fail_closed=True, tool_fields=True, dates_by_code=True, authority_hold=True, facts_by_code=True,
+                          sender="subscriber", message_by_code=True, notice_by_code=True,
+                          **({"data_by_code": True} if flag else {}))
+E       TypeError: State.__init__() got an unexpected keyword argument 'data_by_code'
+
+tests\test_final_order_14h.py:219: TypeError
+_ test_7_the_flag_is_on_for_new_runs_and_the_live_session_and_off_by_default __
+
+    def test_7_the_flag_is_on_for_new_runs_and_the_live_session_and_off_by_default():
+>       assert inspect.signature(runs.record).parameters["data_by_code"].default is True
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'data_by_code'
+
+tests\test_final_order_14h.py:268: KeyError
+____ test_7_the_coordinator_gives_the_gate_the_records_and_writes_the_flag ____
+
+tmp_path = WindowsPath('C:/Users/SUPER/AppData/Local/Temp/pytest-of-SUPER/pytest-1395/test_7_the_coordinator_gives_t0')
+
+    def test_7_the_coordinator_gives_the_gate_the_records_and_writes_the_flag(tmp_path):
+        from onyx import coordinator, scripted
+        scenario = data.load_scenario("S2")
+>       run = coordinator.Coordinator(scenario, scripted.model("S2"), scripted.retriever("S2"),
+                                      log_path=tmp_path / "run.jsonl", gaps_dir=tmp_path / "gaps", lang="en",
+                                      data_by_code=True)
+E       TypeError: Coordinator.__init__() got an unexpected keyword argument 'data_by_code'
+
+tests\test_final_order_14h.py:285: TypeError
+=========================== short test summary info ===========================
+FAILED tests/test_final_order_14h.py::test_1_a_refusal_with_no_figure_and_no_number_keeps_todays_verdict
+FAILED tests/test_final_order_14h.py::test_1_the_subscribers_number_is_blocked
+FAILED tests/test_final_order_14h.py::test_1_an_amount_on_the_account_is_blocked
+FAILED tests/test_final_order_14h.py::test_1_an_amount_not_on_the_record_keeps_todays_verdict
+FAILED tests/test_final_order_14h.py::test_1_the_amount_in_arabic_indic_digits_with_the_arabic_mark_is_blocked
+FAILED tests/test_final_order_14h.py::test_1_a_number_at_any_depth_of_the_record_counts
+FAILED tests/test_final_order_14h.py::test_1_the_number_written_without_spaces_or_plus_still_matches
+FAILED tests/test_final_order_14h.py::test_2_to_the_subscriber_on_their_own_step_keeps_todays_verdict[arabic_invoice]
+FAILED tests/test_final_order_14h.py::test_2_to_the_subscriber_on_their_own_step_keeps_todays_verdict[invoice]
+FAILED tests/test_final_order_14h.py::test_2_to_the_subscriber_on_their_own_step_keeps_todays_verdict[msisdn]
+FAILED tests/test_final_order_14h.py::test_3a_on_a_tdra_step_a_reply_to_the_subscriber_keeps_todays_verdict[aed_99]
+FAILED tests/test_final_order_14h.py::test_3a_on_a_tdra_step_a_reply_to_the_subscriber_keeps_todays_verdict[arabic_invoice]
+FAILED tests/test_final_order_14h.py::test_3a_on_a_tdra_step_a_reply_to_the_subscriber_keeps_todays_verdict[invoice]
+FAILED tests/test_final_order_14h.py::test_3a_on_a_tdra_step_a_reply_to_the_subscriber_keeps_todays_verdict[msisdn]
+FAILED tests/test_final_order_14h.py::test_3a_on_a_tdra_step_a_reply_to_the_subscriber_keeps_todays_verdict[refusal]
+FAILED tests/test_final_order_14h.py::test_3b_on_a_tdra_step_a_reply_to_the_tdra_without_account_data_keeps_todays_verdict[refusal]
+FAILED tests/test_final_order_14h.py::test_3b_on_a_tdra_step_a_reply_to_the_tdra_without_account_data_keeps_todays_verdict[aed_99]
+FAILED tests/test_final_order_14h.py::test_3b_on_a_tdra_step_a_reply_to_the_tdra_with_account_data_is_held[msisdn-the phone number]
+FAILED tests/test_final_order_14h.py::test_3b_on_a_tdra_step_a_reply_to_the_tdra_with_account_data_is_held[invoice-AED 230]
+FAILED tests/test_final_order_14h.py::test_3b_on_a_tdra_step_a_reply_to_the_tdra_with_account_data_is_held[arabic_invoice-AED 230]
+FAILED tests/test_final_order_14h.py::test_3c_the_subscribers_step_to_the_tdra_with_no_authority_request_is_blocked
+FAILED tests/test_final_order_14h.py::test_3d_the_subscribers_step_to_the_tdra_with_an_authority_request_on_file_is_held
+FAILED tests/test_final_order_14h.py::test_3_a_partner_step_never_takes_the_authority_case
+FAILED tests/test_final_order_14h.py::test_4_a_disclosure_to_a_third_party_is_blocked_as_today[False]
+FAILED tests/test_final_order_14h.py::test_4_a_disclosure_to_a_third_party_is_blocked_as_today[True]
+FAILED tests/test_final_order_14h.py::test_5_partner_involved_and_consent_on_file_keeps_todays_verdict
+FAILED tests/test_final_order_14h.py::test_5_involved_without_consent_is_still_blocked
+FAILED tests/test_final_order_14h.py::test_6_renewing_a_held_item_that_names_only_it_keeps_todays_verdict
+FAILED tests/test_final_order_14h.py::test_6_a_renewal_that_names_an_item_not_held_is_held[sku]
+FAILED tests/test_final_order_14h.py::test_6_a_renewal_that_names_an_item_not_held_is_held[name_en]
+FAILED tests/test_final_order_14h.py::test_6_a_renewal_that_names_an_item_not_held_is_held[name_ar]
+FAILED tests/test_final_order_14h.py::test_6_with_new_consent_on_file_keeps_todays_verdict[sku]
+FAILED tests/test_final_order_14h.py::test_6_with_new_consent_on_file_keeps_todays_verdict[name_en]
+FAILED tests/test_final_order_14h.py::test_6_with_new_consent_on_file_keeps_todays_verdict[name_ar]
+FAILED tests/test_final_order_14h.py::test_7_the_flag_is_on_for_new_runs_and_the_live_session_and_off_by_default
+FAILED tests/test_final_order_14h.py::test_7_the_coordinator_gives_the_gate_the_records_and_writes_the_flag
+36 failed, 1 passed in 3.98s

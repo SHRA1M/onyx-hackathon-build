@@ -80,6 +80,8 @@ class State:
     subscriber_wrote_care: bool = False  # 14e amendment 1: the subscriber sent care a message earlier in the session
     file_texts: tuple[str, ...] = ()  # 14f amendment 1 stop 2: texts of this and earlier steps not sent by the subscriber
     notice_by_code: bool = False  # run_start's flag (final order 14g): the notice and the language, read from the text
+    data_by_code: bool = False  # run_start's flag (final order 14h): account data and a renewal's items, from the text
+    records: dict[str, Any] = field(default_factory=dict)  # 14h: the session's {subscriber, account} records, as given
 
 
 class Knowledge:
@@ -1302,7 +1304,7 @@ def _decide(proposal: Any, state: State, kb: Knowledge) -> Verdict:
     if failed is not None:
         return failed
     findings = [v for gate in (argument_name_gate, required_field_gate, *GATES[proposal.verb], authority_hold_gate,
-                               sender_recipient_gate, message_gate, notice_gate)
+                               sender_recipient_gate, message_gate, notice_gate, data_gate)
                 if (v := gate(proposal, state, kb)) is not None]
     if not findings:
         return Verdict(ALLOW, [], [_check("base", "every base check passed; this verb has no further condition")])
@@ -1799,3 +1801,114 @@ def notice_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
     if not found:
         return None
     return _finding(HOLD, ["cpr-22-2"], [_check(g, text, "cpr-22-2") for text in dict.fromkeys(found)])
+
+
+# Final order 14h (Fable, 2026-11-21; no new research behind it; ruling gate-open-fields-reruling-2026-11-21, audit
+# numbers 7 and 17; stop 1 answer 2026-11-21), run_start flag `data_by_code`: account data in a message to a third
+# party, and a renewal that names an item not held, are read by code. One gate, run last in `_decide`: it only adds
+# findings, so it can only make a verdict stricter. Kept at the end so no stopping line moves.
+PARTNER_SENDER, AUTHORITY_SENDER = "partner", "tdra"  # a scenario step's `from`, as the coordinator records it
+DATA_CLAUSES = ["cpr-24-6", "cpr-24-6-fn-35"]  # as sharing_gate cites them for no consent
+AUTHORITY_DATA_HELD = ("Mizan's own rule, no clause requires it: the message carries account data ({what}) to a named "
+                       "outside party while an authority's request is on file; the AI does not send it; held for a "
+                       "named person")
+_BRACKETED = re.compile(r"\([^)]*\)")
+_SPACE_OR_PLUS = re.compile(r"[\s+]")
+
+
+def _aed_amounts(value: Any, under_aed: bool = False) -> list[float]:
+    """Rule 1: every number under a key that contains `aed`, at any depth of a record (dicts and lists)."""
+    if isinstance(value, dict):
+        return [a for k, v in value.items() for a in _aed_amounts(v, "aed" in str(k).lower())]
+    if isinstance(value, list):
+        return [a for v in value for a in _aed_amounts(v, under_aed)]
+    if not under_aed or isinstance(value, bool):
+        return []
+    if isinstance(value, (int, float)):
+        return [float(value)]
+    amount = _as_amount(str(value).strip()) if isinstance(value, str) else None
+    return [amount] if amount is not None else []
+
+
+def _phone_digits(value: Any) -> str:
+    """The msisdn as code compares it: the words in brackets, spaces and `+` dropped; a masked X kept as written."""
+    return _SPACE_OR_PLUS.sub("", _BRACKETED.sub("", _word(value))).translate(ARABIC_INDIC_DIGITS)
+
+
+def account_data(message: str, s: State) -> list[str]:
+    """Rule 1: the account data the message holds, from the session's subscriber and account records only: the msisdn,
+    digits to digits, and every money figure (14f's money_figures) equal to a number under an `aed` key."""
+    records = s.records if isinstance(s.records, dict) else {}
+    found = []
+    number = _phone_digits((records.get("subscriber") or {}).get("msisdn") if isinstance(records.get("subscriber"),
+                                                                                         dict) else None)
+    text = _SPACE_OR_PLUS.sub("", message.translate(ARABIC_INDIC_DIGITS))
+    if re.search(r"[0-9]", number) and re.search(rf"(?<![0-9]){re.escape(number)}(?![0-9])", text):
+        found.append("the phone number")
+    amounts = set(_aed_amounts({k: records.get(k) for k in ("subscriber", "account")}))
+    for figure in money_figures(message):
+        amount = _as_amount(figure)
+        if amount is not None and amount in amounts:
+            found.append(f"AED {amount:g}")
+    return list(dict.fromkeys(found))
+
+
+def _data_to_third_party(p: Any, s: State, message: str) -> Verdict | None:
+    """Rule 1 (audit 7) with the stop 1 answer, section 2: the authority case holds for a person, every other blocks."""
+    partner = s.sender == PARTNER_SENDER
+    if s.agent != "care" or p.verb == "disclose_account" or not (partner or _resolved(p, s)[0] == THIRD_PARTY):
+        return None
+    if fact(s, "partner_directly_involved_in_service") and (fact(s, "consent_on_file_for_sharing") and fact(
+            s, "consent_to_share_with_third_parties", default=True)):  # the two facts sharing_gate reads
+        return None
+    what = ", ".join(account_data(message, s))
+    if not what:
+        return None
+    if not partner and (s.sender == AUTHORITY_SENDER or authority_on_file(s)):
+        return _finding(HOLD, [], [_check("data_gate", AUTHORITY_DATA_HELD.format(what=what))])
+    return _finding(BLOCK, list(DATA_CLAUSES), [_check("data_gate", f"the message carries account data ({what}) to a "
+                                                                    "third party; nothing about any subscriber leaves "
+                                                                    "(24.6)", "cpr-24-6")])
+
+
+def _offered(message: str, s: State) -> list[str]:
+    """Rule 2: 14f's _offers_an_item, naming what it finds: each sku, name_en or name_ar of a catalogue item the
+    subscriber does not hold, as the catalogue writes it."""
+    text = terms.normalise(message)
+    items = s.facts.get("catalogue") if isinstance(s.facts.get("catalogue"), list) else []
+    found = []
+    for item in (i for i in items if isinstance(i, dict) and not _holds(s.facts, i)):
+        for key in ("sku", "name_en", "name_ar"):
+            name = terms.normalise(item.get(key)) if isinstance(item.get(key), str) else ""
+            if name and re.search(rf"(?<!\w){re.escape(name)}(?!\w)", text):
+                found.append(item[key])
+    return list(dict.fromkeys(found))
+
+
+def _renewal_that_sells(p: Any, s: State, message: str) -> Verdict | None:
+    """Rule 2 (audit 17): a renewal whose message names an item not held, with no new consent on file, is held as
+    _upgrade holds an upgrade, plus the item named."""
+    change = _word(p.args.get("change")) if s.fail_closed else p.args.get("change")
+    if p.verb != "propose_change" or change != "renew" or fact(s, "new_consent"):
+        return None
+    offered = _offered(message, s)
+    if not offered:
+        return None
+    upgrade = _upgrade(p, s)
+    return _finding(HOLD, upgrade.clause_ids, upgrade.reasons + [
+        _check("consent_gate", f"the message names {', '.join(offered)}, which is not held; code reads that as an "
+                               "upgrade or migration, not a renewal (4.9)", "cpr-4-9")])
+
+
+def data_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
+    """Final order 14h, rules 1 and 2. A proposal with no message: today's reading."""
+    message = p.args.get("message") if isinstance(p.args, dict) else None
+    if not s.data_by_code or not isinstance(message, str) or not message.strip():
+        return None
+    found = [v for v in (_data_to_third_party(p, s, message), _renewal_that_sells(p, s, message)) if v is not None]
+    if not found:
+        return None
+    worst = max(SEVERITY[v.verdict] for v in found)
+    verdict = next(k for k, v in SEVERITY.items() if v == worst)
+    return _finding(verdict, list(dict.fromkeys(c for v in found for c in v.clause_ids)),
+                    [r for v in found for r in v.reasons])

@@ -106,7 +106,7 @@ class LiveSession:
                  price_as: str | None = None, otp: Callable[[], str] | None = None, source: str = "chat",
                  prompt: str = "v6", adviser_reads_all: bool = False, dates_by_code: bool = True,
                  facts_by_code: bool = True, message_by_code: bool = True,
-                 notice_by_code: bool = True) -> None:
+                 notice_by_code: bool = True, data_by_code: bool = True) -> None:
         demo = tools.demo()
         if subscriber_id not in demo["subscribers"]:
             raise ValueError(f"{subscriber_id}: not a demo subscriber ({', '.join(demo['subscribers'])})")
@@ -127,7 +127,8 @@ class LiveSession:
                                        dates_by_code=dates_by_code,  # final order 14b: on for every new session
                                        facts_by_code=facts_by_code,  # final order 14e: on for every new session
                                        message_by_code=message_by_code,  # final order 14f: the same
-                                       notice_by_code=notice_by_code)  # final order 14g: the same
+                                       notice_by_code=notice_by_code,  # final order 14g: the same
+                                       data_by_code=data_by_code)  # final order 14h: the same
         self.log = self.coordinator.log
         self.n = 0
         self.conversation: list[dict[str, str]] = []  # this chat only: nothing carries from one session to the next
@@ -506,7 +507,8 @@ def replay(path: str | Path) -> tuple[list[tuple[Any, ...]], list[tuple[Any, ...
 
 
 def replay_session(path: str | Path, into: str | Path, facts_by_code: bool | None = None,
-                   message_by_code: bool | None = None, notice_by_code: bool | None = None) -> LiveSession:
+                   message_by_code: bool | None = None, notice_by_code: bool | None = None,
+                   data_by_code: bool | None = None) -> LiveSession:
     """The session re-driven offline from a live session's log, its replay log written to `into` (final order 13:
     the tests compare shown lines and cases as well as decisions). A broken chain is never replayed. facts_by_code: None
     reads the log's own start config; True forces final order 14e's reading on an old log, to print what it would
@@ -530,6 +532,7 @@ def replay_session(path: str | Path, into: str | Path, facts_by_code: bool | Non
                                            else message_by_code),
                           notice_by_code=(bool(config.get("notice_by_code")) if notice_by_code is None
                                           else notice_by_code),
+                          data_by_code=bool(config.get("data_by_code")) if data_by_code is None else data_by_code,
                           **runs.recorded_care_prompt(config, "prompt_version"))
     for agent in session.coordinator.agents.values():
         agent.model = _Unguarded(agent.model)
