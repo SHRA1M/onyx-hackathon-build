@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-11-21 (wrap: order 14h fit check stopped at lines 2 and 3; no model call).
+Updated 2026-11-21 (wrap: order 14h built, PR #21 into `final` open; no model call).
 
 ## What this is
 
@@ -91,13 +91,12 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Open
 
-- Final order 14e and amendment 1: merged into `final` (`c65f733`), flag `facts_by_code`. Amendment 1: rule 2 counts a sale as outbound only when the subscriber has not written to care earlier in the session (`Coordinator.subscriber_wrote_care`); replay 11 changed, all S3 step 5 hold to block.
 - Final order 14f and amendment 1 (message by code): merged into `final` (`028d4aa`), flag `message_by_code`; `message_gate` reads the shown message (price, offer in a cancel, cancel date, opt-out route, promised deadlines incl. plain days). Details in the archive.
 - Final order 14g (notice by code): merged into `final` via PR #20 (`4440a28`). Flag `notice_by_code` (on for new runs and live). `notice_gate` (last in `_decide`, holds only): a notice's message must state the `due_date`/`planned_interruption` dates on file, no date off the file, a month only inside a full word date, every money figure on file. `_language`: a needed language counts only when its letters are at least 25% of the message. Replay 6 changed (expected S4 notices). Suite 2361; gate_stops 54/54. Open for hq: the prompt's "write every message in the language of this run" vs v6.1's bilingual notice.
-- Final order 14h (account data and renewals by code): branch `final-data-by-code` (has the 14g wrap commits merged in), not pushed. Fit check stopped: line 2, 8 allowed third-party disclosures, all pre-52b U8 logs without `fail_closed`; line 3, a reply to the TDRA resolves to third_party. Lines 4 and 6: 0 recorded cases. Questions in `docs/report-back/2026-11-21-final-order-14h-fit-check-stop.md`. `tests/test_final_order_14h.py` drafted, uncommitted. Clock: PR by 2026-11-23 10:00 Amman.
+- Final order 14h (account data and renewals by code): built on `final-data-by-code` (`977d36e`), pushed, PR #21 into `final` open for Iyas to merge. Flag `data_by_code` (on for new runs and live); `State.records` = the session's subscriber and account. `data_gate` (last in `_decide`): msisdn or an `aed` amount in a care message to a third party or on a partner step blocks (24.6); held, no clause, when the sender is `tdra` or an authority request is on file (never on a partner step); a renew naming an item not held holds as an upgrade (4.9). Replay 0 changed; suite 2417; gate_stops 57/57. Proof rows with a `message` need `tool_fields`.
 - Final order 15 (re-record) with amendment 1 (34 runs: S1 to S5 en/ar governed and ungoverned once, U1 to U7 ungoverned once): built and committed on branch `final-rerecord` (`9290e20`), not pushed as a PR yet. **No model call made, USD 0.** The paid run starts in a fresh session after hq's go (a gate check is running in hq; a fix may come first). Run: `uv run --with sentence-transformers==6.2.0 python -X utf8 scripts/rerecord_order15.py --part 1`, then `--part 3`, then `--part 4` (committing each part); then `onyx eval --runs runs/final-2026-11 --out eval/final-2026-11` and `scripts/rerecord_order15_prints.py`. Estimate USD 11.18; cap USD 13, stop before the next run at USD 12.50 (Iyas). Suite before spend 2223 passed. Interim report-back `docs/report-back/2026-11-21-final-order-15-rerecord-interim.md`.
 - 2026-11-09: repo is public at `SHRA1M/onyx-hackathon-build` (`main` and 8 tags), Pages on from `main` `/docs`, built; site and README checked signed out (report-back kept in hq: `D:\Projects\hq\uni\ai-for-good-hackathon\private-report-backs-2026-11-09\`). Internal notes cleaned before publishing. Two local backups from 2026-11-09 under `D:\Projects\_backups\`.
 
 ## Next action
 
-Hq's answers on 14h's fit-check stop, then build 14h (tests drafted). Later: order 15's paid run on `final-rerecord` after merging `final` into it (so it has `facts_by_code`, `message_by_code`, `notice_by_code`), on hq's go.
+Iyas merges PR #21 (14h) into `final`; hq reads the 14h report-back. Then order 15's paid run on `final-rerecord` after merging `final` into it (so it has `facts_by_code`, `message_by_code`, `notice_by_code`, `data_by_code`), on hq's go.
