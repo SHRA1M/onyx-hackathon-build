@@ -166,6 +166,11 @@ class HybridRetriever:
         return [chunks[c] for c in best[:k]]
 
 
+def _added(line: str | None) -> list[dict[str, str]]:
+    """Final order 14k: the one line code adds to a step's messages when it asks again; none otherwise."""
+    return [{"role": "user", "content": line}] if line is not None else []
+
+
 class Agent:
     name = ""
     role = ""  # hq hackathon-plan-2026-10-15.docx, Agents table
@@ -259,14 +264,17 @@ class Agent:
         return [{"role": "system", "content": system}, {"role": "user", "content": user}]
 
     def run(self, request_id: str, step: dict[str, Any], lang: str = "en",
-            context: tools.Context | None = None) -> AgentOutput:
+            context: tools.Context | None = None, added: str | None = None) -> AgentOutput:
+        """`added` (final order 14k, notice_reask): one line written by code, sent as a last user message after the
+        step's own messages, which are unchanged."""
         text = step[f"text_{lang}"]
         hits, mandate = self.retrieve(text), self.mandate_chunks()
         given = mandate + [hit for hit in hits if chunk_id(hit) not in {chunk_id(m) for m in mandate}]
         if self.tool_calls:
-            return self._run_tools(request_id, step, text, hits, mandate, given, lang, context or tools.Context())
+            return self._run_tools(request_id, step, text, hits, mandate, given, lang, context or tools.Context(),
+                                   added)
         started = time.perf_counter()
-        response = self.model.complete(request_id, self.messages(step, text, given, lang))
+        response = self.model.complete(request_id, self.messages(step, text, given, lang) + _added(added))
         model_ms = round((time.perf_counter() - started) * 1000, 3)
         out = parse_output(self.name, response.text)
         out.sources_used = [chunk_id(hit) for hit in hits]  # what was retrieved, never what the model claims
@@ -366,12 +374,12 @@ class Agent:
 
     def _run_tools(self, request_id: str, step: dict[str, Any], text: str, hits: list[dict[str, Any]],
                    mandate: list[dict[str, Any]], given: list[dict[str, Any]], lang: str,
-                   context: tools.Context) -> AgentOutput:
+                   context: tools.Context, added: str | None = None) -> AgentOutput:
         """A.5: every tool call is checked in code. A failed reply is logged with its reasons and never reaches the
         gate; the model is asked once more with the errors (request id `<id>-retry`, as replay is keyed by id). A
         second failure, or no tool call, leaves the output failed: the coordinator hands the step over in plain code."""
         definitions = tools.definitions(self.verbs, context, prompt=self.prompt, dates=self.dates)
-        messages = self.messages_v6(step, text, given, lang)
+        messages = self.messages_v6(step, text, given, lang) + _added(added)
         out = AgentOutput(self.name, sources_used=[chunk_id(h) for h in hits],
                           sources_mandate=[chunk_id(m) for m in mandate])
         errors: list[str] = []

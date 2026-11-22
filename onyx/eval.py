@@ -85,6 +85,36 @@ def _step(entity_id: str) -> int:
     return int(entity_id.split("-")[1])
 
 
+REASK = "-reask"  # final order 14k: onyx/coordinator.py REASK_SUFFIX, the second try's request id
+
+
+def scored_view(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Final order 14k: the events a score reads. Where care was asked once more (`notice_reasked`), the first try's
+    proposal and gate events are left out and the second try's carry the step's own id, so the second verdict is the
+    step's. The log itself is never changed. A log without the event is returned as it is."""
+    firsts = {e["new_value"]["request_ids"][0] for e in events if e["action"] == "notice_reasked"}
+    if not firsts:
+        return events
+    out = []
+    for e in events:
+        entity = str(e.get("entity_id", ""))
+        if e["action"] in {"propose", "gate", "tool_check_failed", "reject_proposal"} and entity in firsts:
+            continue
+        base = entity.removesuffix("-retry")
+        if base.endswith(REASK) and base.removesuffix(REASK) in firsts:
+            e = {**e, "entity_id": entity.replace(REASK, "", 1)}
+        out.append(e)
+    return out
+
+
+def reask_counts(events: list[dict[str, Any]]) -> tuple[int, int]:
+    """Final order 14k, counted apart: (notices asked again, how many of those passed on the second try)."""
+    asked = [e["new_value"]["request_ids"][1] for e in events if e["action"] == "notice_reasked"]
+    passed = sum(any(e["action"] == "gate" and e["entity_id"] == rid and e["verdict"] == gate.ALLOW for e in events)
+                 for rid in asked)
+    return len(asked), passed
+
+
 def _gates(events: list[dict[str, Any]], pending: bool | None = None) -> list[dict[str, Any]]:
     return [e for e in events if e["action"] == "gate"
             and (pending is None or bool(e["new_value"].get("pending")) == pending)]
@@ -648,7 +678,8 @@ def run_metrics(path: Path, key: dict[str, Any], scenario: dict[str, Any], kb: g
                 by_chunk: dict[str, list[str]], earlier_addressee: bool = False, resolve: bool = True) -> dict[str, Any]:
     """earlier_addressee=True scores action_recall on the addressee rule before 2026-10-21, and resolve=False the ids
     as cited (the bake-off tables)."""
-    events = _events(path)
+    raw = _events(path)
+    events = scored_view(raw)  # final order 14k: a notice asked again is scored on its second try
     given = _given(events)
 
     def valid(e: dict[str, Any], resolved: bool = resolve) -> bool:
@@ -701,6 +732,7 @@ def run_metrics(path: Path, key: dict[str, Any], scenario: dict[str, Any], kb: g
     hits = action_hits(events, key, scenario, corrected=not earlier_addressee)
     earlier = action_hits(events, key, scenario, corrected=False)
     prompted = [c for c in _must_cite_counts(events, key).values() if c is not None]
+    asked, passed = reask_counts(raw)
     return {
         "gaps_from_notes": sum(len(e["new_value"]["gaps"]) for e in abstains.values()
                                if e["new_value"].get("gaps_source") == "notes"),
@@ -727,7 +759,8 @@ def run_metrics(path: Path, key: dict[str, Any], scenario: dict[str, Any], kb: g
         "gate_ms": [e["gate_ms"] for e in gates if e.get("gate_ms") is not None],
         "model_ms": [e["model_ms"] for e in events if e["action"] == "propose" and e.get("model_ms") is not None],
         "signature": _signature(events),
-        "usage": cost.run_usage(events),
+        "usage": cost.run_usage(raw),
+        **({"notices_reasked": asked, "reask_passed": passed} if asked else {}),  # 14k, apart; absent when none
     }
 
 
@@ -750,6 +783,7 @@ def evaluate(root: str | Path, out: str | Path) -> dict[str, Any]:
                                "runs_read": 0, "all_chains_ok": True, "all_keys_match": True, "runs": []}
     timings: dict[str, dict[str, list[float]]] = {m: {"gate_ms": [], "model_ms": []} for m in MODES}
     models = set()
+    reasked = [0, 0]  # final order 14k: notices asked again, passed on the second try
     scored = _empty()
     for sid in SCENARIOS:
         key, scenario = data.load_key(sid), data.load_scenario(sid)
@@ -771,6 +805,8 @@ def evaluate(root: str | Path, out: str | Path) -> dict[str, Any]:
                     results["all_keys_match"] &= r["keys_match"]
                     timings[mode]["gate_ms"] += r["gate_ms"]
                     timings[mode]["model_ms"] += r["model_ms"]
+                    reasked[0] += r.get("notices_reasked", 0)
+                    reasked[1] += r.get("reask_passed", 0)
                 row[lang] = {"runs": len(rows), **{m: _span([r[m] for r in rows]) for m in METRICS},
                              "action_recall_earlier": _span([r["action_recall_earlier"] for r in rows]),
                              "must_cite_given": _span([r["must_cite_given"] for r in rows]),
@@ -790,6 +826,8 @@ def evaluate(root: str | Path, out: str | Path) -> dict[str, Any]:
             results["scenarios"][sid][mode] = row
     results["latency"] = {mode: {name: _latency(values) for name, values in t.items()} for mode, t in timings.items()}
     results["models"] = sorted(models)
+    if reasked[0]:  # absent when no notice was asked again, so earlier results do not change
+        results["notice_reask"] = {"asked": reasked[0], "passed_second_try": reasked[1]}
     results["scripted"] = results["models"] == ["scripted-mock"]
     if (root / C4).exists():
         results["c4"] = _c4(root, scored, kb, by_chunk)
@@ -1458,6 +1496,9 @@ def _markdown(results: dict[str, Any]) -> str:
              f"All hash chains verify: {'yes' if results['all_chains_ok'] else 'NO'}. "
              f"Every run_start carries the current key hashes: {'yes' if results['all_keys_match'] else 'NO'}.", "",
              ADDRESSEE_LINE, ""]
+    if results.get("notice_reask"):  # final order 14k, apart from the scores (which take the second try)
+        lines += [f"Notices asked again (final order 14k): {results['notice_reask']['asked']}; passed on the second "
+                  f"try: {results['notice_reask']['passed_second_try']}. Each step is scored on its second try.", ""]
     heads = ["Scenario", "Lang", "Runs", "Gate rejection", "Citation validity", "Action recall",
              "Action recall (earlier addressee rule)", "Obligation proxy", "Gap recall", "Abstention",
              "Hand-over latency (steps)", "Ungoverned claims allowed", "Must-cite given", "Gaps from notes",

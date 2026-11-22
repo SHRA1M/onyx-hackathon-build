@@ -38,7 +38,7 @@ import hashlib
 import json
 import re
 import time
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
 from typing import Any
 
@@ -58,6 +58,36 @@ ADVISER_CONVERSATION_CAP = 200  # final order 9, B.2: chat messages shown to the
 READS_ALL_REASON = ("released to adviser only (staged release); under adviser_reads_all the adviser is also shown "
                     "everything before this step in this session (final order 9): the one named exception to staged "
                     "release")
+# Final order 14k (flag notice_reask): the one line code adds when it asks care again for a notice the notice check
+# stopped only for its text against the record. Word for word from the order; the reasons are the check's own words.
+REASK_LINE = ("The notice you wrote was stopped by the check for these reasons: {reasons}. Write the notice again. "
+              "Copy every date and every amount digit for digit from the facts. Change nothing else.")
+REASK_SUFFIX = "-reask"  # the second try's request id: <inject>-<agent>-reask (its tool-check retry adds -retry)
+# The notice check's (gate.notice_gate) reasons that are "text against the record", as gate.py writes them. Each value
+# slot holds only what code wrote or read as digits (a file key, an ISO date, digits and - / . or , between them), so a
+# reason holding any other word, the model's or the subscriber's, never matches and is never sent.
+TEXT_REASONS = (
+    re.compile(r"the warning states [0-9]+[-/.][0-9]+[-/.][0-9]+; no such date is on file"),
+    re.compile(r"the warning's text does not state [A-Za-z0-9_.]+ [0-9]{4}-[0-9]{2}-[0-9]{2} \(22\.2\)"),
+    re.compile(r"the warning states AED [0-9]+(?:[.,][0-9]+)*; the amount on file is "
+               r"(?:none|AED [0-9.]+(?:, AED [0-9.]+)*)"),
+)
+
+
+def reask_line(reasons: list[str]) -> str:
+    """REASK_LINE with the stopping reasons, word for word, joined by "; "."""
+    return REASK_LINE.format(reasons="; ".join(reasons))
+
+
+def is_text_reason(text: str) -> bool:
+    """A "text against the record" reason of the notice check: a stated date or amount not on file, or a date on file
+    not stated."""
+    return any(pattern.fullmatch(text) for pattern in TEXT_REASONS)
+
+
+# Answer to the 14k interim (2026-11-22): the language check (14g) goes off with notice_by_code in _reask_reasons, so a
+# verdict carrying its reason never brings a second call (gate.py writes it as "the message is not written in <lang>").
+LANGUAGE_REASON = "the message is not written in"
 
 
 def live_text() -> dict[str, Any]:
@@ -96,6 +126,7 @@ class StepResult:
     searched: list[dict[str, str]] = field(default_factory=list)
     gaps: list[str] = field(default_factory=list)
     pending: tuple[Proposal, gate.Verdict] | None = None  # addendum 29: the abstention step's pending proposal
+    first_try: StepResult | None = None  # final order 14k: the first try, when care was asked once more
 
     @property
     def searched_ids(self) -> list[str]:
@@ -140,7 +171,8 @@ class Coordinator:
                  bilingual_terms: bool = True, fail_closed: bool = True, tool_fields: bool = False,
                  prompt: str = "v6", adviser_reads_all: bool = False, dates_by_code: bool = False,
                  authority_hold: bool = False, facts_by_code: bool = False, message_by_code: bool = False,
-                 notice_by_code: bool = False, data_by_code: bool = False, sent_by_code: bool = False) -> None:
+                 notice_by_code: bool = False, data_by_code: bool = False, sent_by_code: bool = False,
+                 notice_reask: bool = False) -> None:
         if lang not in {"en", "ar"}:
             raise ValueError(f"language {lang!r}: en or ar")
         if adviser_reads_all and not tool_fields:
@@ -154,6 +186,7 @@ class Coordinator:
         self.notice_by_code = notice_by_code  # final order 14g: off only to replay a log recorded without it
         self.data_by_code = data_by_code  # final order 14h: off only to replay a log recorded without it
         self.sent_by_code = sent_by_code  # final order 14i: on in the live session only; scenario runs keep it off
+        self.notice_reask = notice_reask  # final order 14k: off only to replay a log recorded without it
         self.masked: list[str] = []  # 14i: the kinds the live session's mask found in this step's typed text
         self.sent: dict[str, dict[str, Any]] = {}  # 14i: each step's last sent_to_provider event, by inject
         self._sending: tuple[str, list[str], list[str]] = ("", [], [])  # 14i: inject, record keys sent, removed
@@ -208,6 +241,7 @@ class Coordinator:
                                                 **({"notice_by_code": True} if self.notice_by_code else {}),
                                                 **({"data_by_code": True} if self.data_by_code else {}),
                                                 **({"sent_by_code": True} if self.sent_by_code else {}),
+                                                **({"notice_reask": True} if self.notice_reask else {}),
                                                 **({"adviser_reads_all": True, "adviser_prompt": PROMPT_V7,
                                                     "adviser_conversation_cap": ADVISER_CONVERSATION_CAP}
                                                    if self.adviser_reads_all else {}),
@@ -259,6 +293,32 @@ class Coordinator:
                 self.complaint(f"complaint words: {', '.join(hits)}", request_id)
         if release.kind == "classification":
             return self._classify(release, request_id)
+        result = self._ask(agent, release, request_id)
+        reasons = self._reask_reasons(result, release)
+        if reasons:  # final order 14k: once, for a notice stopped only for its text against the record
+            line = reask_line(reasons)
+            second_id = f"{request_id}{REASK_SUFFIX}"
+            self.log.append({"actor": "coordinator", "action": "notice_reasked", "entity_type": "step",
+                             "entity_id": release.inject,
+                             "new_value": {"added_line": line, "request_ids": [request_id, second_id],
+                                           "stopping_reasons": reasons},
+                             "source": "onyx/coordinator.py REASK_LINE",
+                             "reason": "the notice check stopped the notice only because its text and the record "
+                                       "disagree: care is asked once more with the check's reasons (final order 14k)"})
+            second = self._ask(agent, release, second_id, added=line)
+            second.first_try = result
+            result = second
+        if result.pending is not None:  # a plain-code hand-over (model down, a failed reply) ends the step, as before
+            return result
+        if release.to == "adviser" and release.kind in QUESTION_KINDS and self._abstains(result):
+            self._abstain(result, release)
+            if step.get("pending_proposal"):
+                self._pending(step["pending_proposal"], release, result)
+        return result
+
+    def _ask(self, agent: Any, release: Release, request_id: str, added: str | None = None) -> StepResult:
+        """One model call for the step and everything after it up to the gate's verdicts. `added`: final order 14k's
+        line, on the second try only."""
         started = time.perf_counter()
         record = release.record
         if self.sent_by_code:  # final order 14i, rule 1: the identifiers' values do not go into the model's facts
@@ -266,13 +326,14 @@ class Coordinator:
             self._sending = (release.inject, keys, removed)
         given = {"n": release.n, "kind": release.kind, f"text_{self.lang}": release.text,
                  "facts": {**record, **release.facts}}
+        extra = {} if added is None else {"added": added}  # a first call is made exactly as before
         try:
             if self.tool_fields:
                 seen = {} if release.seen is None else {"history": release.seen, "history_hidden": release.seen_hidden}
                 output = agent.run(request_id, {**given, "conversation": release.conversation, **seen}, self.lang,
-                                   context=tools.Context.of(self.facts))
+                                   context=tools.Context.of(self.facts), **extra)
             else:
-                output = agent.run(request_id, given, self.lang)
+                output = agent.run(request_id, given, self.lang, **extra)
         except UNAVAILABLE as error:
             return self._model_down(error, release, request_id, round((time.perf_counter() - started) * 1000, 3))
         if output.failed:
@@ -295,11 +356,40 @@ class Coordinator:
         for proposal in output.proposals:
             given = output.sources_mandate + output.sources_used  # what the prompt gave (prompt v2)
             result.verdicts.append((proposal, self._gate(proposal, release, request_id, given)))
-        if release.to == "adviser" and release.kind in QUESTION_KINDS and self._abstains(result):
-            self._abstain(result, release)
-            if step.get("pending_proposal"):
-                self._pending(step["pending_proposal"], release, result)
         return result
+
+    # --- final order 14k: a notice stopped for its text is asked once more ---------------------------------------
+
+    def _reask_reasons(self, result: StepResult, release: Release) -> list[str]:
+        """The notice check's reasons, word for word, when care's notice is stopped by them alone and every one is a
+        "text against the record" reason; else [] (no second call). Never on a second try, never ungoverned. "Stopped
+        by them alone": the same gate, on the same state with notice_by_code off, allows every proposal of the reply.
+        gate.py is not changed; it is only called once more, and that call is not logged."""
+        if not (self.notice_reask and self.governed and self.notice_by_code and release.to == "care"
+                and result.output is not None and result.pending is None and result.first_try is None):
+            return []
+        if not any(p.verb == "propose_change" and isinstance(p.args, dict) and p.args.get("change") == "notice"
+                   and v.verdict != gate.ALLOW for p, v in result.verdicts):
+            return []
+        reasons: list[str] = []
+        given = result.output.sources_mandate + result.output.sources_used
+        state = self._state(release.to, release.inject, given, self.senders.get(release.n, ""), release.n)
+        without = replace(state, notice_by_code=False)
+        for proposal, verdict in result.verdicts:
+            if verdict.verdict == gate.ALLOW:
+                continue
+            if any(str(r.get("text", "")).startswith(LANGUAGE_REASON) for r in verdict.reasons):
+                return []  # stopped for language too: no second call
+            try:
+                if gate.decide(proposal, without, self.kb).verdict != gate.ALLOW:
+                    return []  # another gate stops it too
+            except Exception:  # noqa: BLE001 - a gate exception is never a reason to ask again
+                return []
+            found = [r.get("text", "") for r in verdict.reasons if r.get("gate") == "notice_gate"]
+            if not found or not all(is_text_reason(t) for t in found):
+                return []
+            reasons += [t for t in found if t not in reasons]
+        return reasons
 
     # --- staged release ---------------------------------------------------------------------------------------
 
@@ -371,7 +461,8 @@ class Coordinator:
                     scrubbed[kind] = scrubbed.get(kind, 0) + n
                 message = {**message, "content": content}
             out.append(message)
-        inject = request_id.rsplit("-", 2 if request_id.endswith("-retry") else 1)[0]
+        base = request_id.removesuffix("-retry").removesuffix(REASK_SUFFIX)  # 14k: a second try is the same step
+        inject = base.rsplit("-", 1)[0]
         _, keys, removed = self._sending if self._sending[0] == inject else ("", [], [])
         body = json.dumps(out, ensure_ascii=False).encode("utf-8")
         value = {"request_id": request_id, "record_keys_sent": keys, "removed": removed,
