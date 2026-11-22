@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-11-21 (wrap: order 14h fit check stopped at lines 2 and 3; no model call).
+Updated 2026-11-22 (wrap: order 14k built and committed on `final-notice-reask`, stopped before its paid check; USD 0).
 
 ## What this is
 
@@ -91,13 +91,12 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Open
 
-- Final order 14e and amendment 1: merged into `final` (`c65f733`), flag `facts_by_code`. Amendment 1: rule 2 counts a sale as outbound only when the subscriber has not written to care earlier in the session (`Coordinator.subscriber_wrote_care`); replay 11 changed, all S3 step 5 hold to block.
-- Final order 14f and amendment 1 (message by code): merged into `final` (`028d4aa`), flag `message_by_code`; `message_gate` reads the shown message (price, offer in a cancel, cancel date, opt-out route, promised deadlines incl. plain days). Details in the archive.
-- Final order 14g (notice by code): merged into `final` via PR #20 (`4440a28`). Flag `notice_by_code` (on for new runs and live). `notice_gate` (last in `_decide`, holds only): a notice's message must state the `due_date`/`planned_interruption` dates on file, no date off the file, a month only inside a full word date, every money figure on file. `_language`: a needed language counts only when its letters are at least 25% of the message. Replay 6 changed (expected S4 notices). Suite 2361; gate_stops 54/54. Open for hq: the prompt's "write every message in the language of this run" vs v6.1's bilingual notice.
-- Final order 14h (account data and renewals by code): branch `final-data-by-code` (has the 14g wrap commits merged in), not pushed. Fit check stopped: line 2, 8 allowed third-party disclosures, all pre-52b U8 logs without `fail_closed`; line 3, a reply to the TDRA resolves to third_party. Lines 4 and 6: 0 recorded cases. Questions in `docs/report-back/2026-11-21-final-order-14h-fit-check-stop.md`. `tests/test_final_order_14h.py` drafted, uncommitted. Clock: PR by 2026-11-23 10:00 Amman.
+- Final orders 14e to 14j: all merged into `final` (14h PR #21, 14i PR #22, 14j PR #23 at `70b9625`). Flags `facts_by_code`, `message_by_code`, `notice_by_code`, `data_by_code` (new runs and live), `sent_by_code` (live only), care prompt v6.3 (default). Details: archive.
+- Final order 14k (a notice stopped only for its text is asked once more, flag `notice_reask`): built on branch `final-notice-reask` (`2755efc`, from `final` at `70b9625`), committed, pushed, no PR yet. Stopped before the paid check (Iyas). Paid check: `uv run python -X utf8 scripts/reask_check_order14k.py --run` (estimate USD 2.08, worst USD 2.94, cap USD 2.50, stop before a run at USD 2.20), then `--prints`; then finish the report-back, PR into `final`. Interim report-back `docs/report-back/2026-11-22-final-order-14k-interim-before-paid-check.md`.
+- Five tests fail on `final` since 14j's check logs were committed (`runs/check-order14j/`): the two gate-list tests and the 14f/14g/14h flag tests. They also block `scripts/gate_stops.py` at its baseline. Question to hq in the 14k report-back.
 - Final order 15 (re-record) with amendment 1 (34 runs: S1 to S5 en/ar governed and ungoverned once, U1 to U7 ungoverned once): built and committed on branch `final-rerecord` (`9290e20`), not pushed as a PR yet. **No model call made, USD 0.** The paid run starts in a fresh session after hq's go (a gate check is running in hq; a fix may come first). Run: `uv run --with sentence-transformers==6.2.0 python -X utf8 scripts/rerecord_order15.py --part 1`, then `--part 3`, then `--part 4` (committing each part); then `onyx eval --runs runs/final-2026-11 --out eval/final-2026-11` and `scripts/rerecord_order15_prints.py`. Estimate USD 11.18; cap USD 13, stop before the next run at USD 12.50 (Iyas). Suite before spend 2223 passed. Interim report-back `docs/report-back/2026-11-21-final-order-15-rerecord-interim.md`.
 - 2026-11-09: repo is public at `SHRA1M/onyx-hackathon-build` (`main` and 8 tags), Pages on from `main` `/docs`, built; site and README checked signed out (report-back kept in hq: `D:\Projects\hq\uni\ai-for-good-hackathon\private-report-backs-2026-11-09\`). Internal notes cleaned before publishing. Two local backups from 2026-11-09 under `D:\Projects\_backups\`.
 
 ## Next action
 
-Hq's answers on 14h's fit-check stop, then build 14h (tests drafted). Later: order 15's paid run on `final-rerecord` after merging `final` into it (so it has `facts_by_code`, `message_by_code`, `notice_by_code`), on hq's go.
+Hq's answers to the 14k interim report-back (the five pre-existing failures; go for the paid check). Then, in a fresh session, run 14k's paid check, finish its report-back, open the PR into `final`. Hq's run order after that: 14k, 17, 16, 15, each started with `pre-run-amendments-2026-11-22-fable.md`.
