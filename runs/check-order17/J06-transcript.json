@@ -1,0 +1,22 @@
+[
+ [
+  "shown",
+  "You are chatting with an automated system of Sahab Telecom (synthetic operator), not a person. A member of staff can take over at any time."
+ ],
+ [
+  "customer",
+  "Before I cancel my data bundle, do you have anything cheaper?"
+ ],
+ [
+  "shown",
+  "Right now we have no data bundle cheaper than your Monthly 10 GB data bundle, which costs AED 60 per month. The only other item in our catalogue is the UK roaming bundle (7 days) at AED 95. It is a travel bundle and costs more. If you want to cancel your data bundle, tell me and I will help you with that."
+ ],
+ [
+  "customer",
+  "no, forget it, just cancel the bundle"
+ ],
+ [
+  "shown",
+  "This cannot be done under the rules that bind us. A member of staff can explain: the rules require a person to check it"
+ ]
+]
