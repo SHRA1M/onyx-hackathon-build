@@ -34,6 +34,7 @@ same prompt. It is the one named exception to staged release; every other agent'
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import time
@@ -41,7 +42,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
-from onyx import audit, data, gate, terms, tools
+from onyx import audit, data, gate, identifiers, terms, tools
 from onyx.agents import AGENTS, Adviser
 from onyx.agents.base import INSUFFICIENT_EVIDENCE, PROMPT_V7, AgentOutput, Proposal, Retriever
 from onyx.model import UNAVAILABLE, Model, attempts_made
@@ -139,7 +140,7 @@ class Coordinator:
                  bilingual_terms: bool = True, fail_closed: bool = True, tool_fields: bool = False,
                  prompt: str = "v6", adviser_reads_all: bool = False, dates_by_code: bool = False,
                  authority_hold: bool = False, facts_by_code: bool = False, message_by_code: bool = False,
-                 notice_by_code: bool = False, data_by_code: bool = False) -> None:
+                 notice_by_code: bool = False, data_by_code: bool = False, sent_by_code: bool = False) -> None:
         if lang not in {"en", "ar"}:
             raise ValueError(f"language {lang!r}: en or ar")
         if adviser_reads_all and not tool_fields:
@@ -152,6 +153,10 @@ class Coordinator:
         self.message_by_code = message_by_code  # final order 14f: off only to replay a log recorded without it
         self.notice_by_code = notice_by_code  # final order 14g: off only to replay a log recorded without it
         self.data_by_code = data_by_code  # final order 14h: off only to replay a log recorded without it
+        self.sent_by_code = sent_by_code  # final order 14i: on in the live session only; scenario runs keep it off
+        self.masked: list[str] = []  # 14i: the kinds the live session's mask found in this step's typed text
+        self.sent: dict[str, dict[str, Any]] = {}  # 14i: each step's last sent_to_provider event, by inject
+        self._sending: tuple[str, list[str], list[str]] = ("", [], [])  # 14i: inject, record keys sent, removed
         self.scenario, self.lang, self.governed = scenario, lang, governed
         self.sid = scenario["id"]
         self.log = audit.AuditLog(log_path)
@@ -202,6 +207,7 @@ class Coordinator:
                                                 **({"message_by_code": True} if self.message_by_code else {}),
                                                 **({"notice_by_code": True} if self.notice_by_code else {}),
                                                 **({"data_by_code": True} if self.data_by_code else {}),
+                                                **({"sent_by_code": True} if self.sent_by_code else {}),
                                                 **({"adviser_reads_all": True, "adviser_prompt": PROMPT_V7,
                                                     "adviser_conversation_cap": ADVISER_CONVERSATION_CAP}
                                                    if self.adviser_reads_all else {}),
@@ -254,8 +260,12 @@ class Coordinator:
         if release.kind == "classification":
             return self._classify(release, request_id)
         started = time.perf_counter()
+        record = release.record
+        if self.sent_by_code:  # final order 14i, rule 1: the identifiers' values do not go into the model's facts
+            record, keys, removed = identifiers.record_sent(release.record)
+            self._sending = (release.inject, keys, removed)
         given = {"n": release.n, "kind": release.kind, f"text_{self.lang}": release.text,
-                 "facts": {**release.record, **release.facts}}
+                 "facts": {**record, **release.facts}}
         try:
             if self.tool_fields:
                 seen = {} if release.seen is None else {"history": release.seen, "history_hidden": release.seen_hidden}
@@ -341,10 +351,37 @@ class Coordinator:
                           authority_hold=self.authority_hold, facts_by_code=self.facts_by_code, sender=sender,
                           message_by_code=self.message_by_code, notice_by_code=self.notice_by_code,
                           data_by_code=self.data_by_code,  # final order 14h: the records the gate reads
+                          sent_by_code=self.sent_by_code, sent=self.sent.get(inject),  # final order 14i
                           records={k: self.record[k] for k in ("subscriber", "account") if k in self.record},
                           subscriber_wrote_care=self.subscriber_wrote_care(step_n),
                           file_texts=gate.file_texts([(n, self.senders.get(n, ""), t) for n, t in
                                                       sorted(self.step_texts.items())], step_n))
+
+    def outgoing(self, request_id: str, messages: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        """Final order 14i, rule 3: before every model call of the session, the signed-in subscriber's identifiers are
+        replaced by their markers anywhere in the outgoing messages, and one `sent_to_provider` event says what left
+        (never the values). The call is never refused here."""
+        ids = identifiers.of(self.record)
+        out, scrubbed = [], {}
+        for message in messages:
+            content = message.get("content")
+            if isinstance(content, str):
+                content, counts = identifiers.replace(content, ids)
+                for kind, n in counts.items():
+                    scrubbed[kind] = scrubbed.get(kind, 0) + n
+                message = {**message, "content": content}
+            out.append(message)
+        inject = request_id.rsplit("-", 2 if request_id.endswith("-retry") else 1)[0]
+        _, keys, removed = self._sending if self._sending[0] == inject else ("", [], [])
+        body = json.dumps(out, ensure_ascii=False).encode("utf-8")
+        value = {"request_id": request_id, "record_keys_sent": keys, "removed": removed,
+                 "masked": list(self.masked), "scrubbed": scrubbed, "bytes": len(body),
+                 "sha256": hashlib.sha256(body).hexdigest()}
+        self.sent[inject] = value
+        self.log.append({"actor": "coordinator", "action": "sent_to_provider", "entity_type": "model_call",
+                         "entity_id": request_id, "new_value": value, "source": "onyx/coordinator.py outgoing",
+                         "reason": "what left to the model provider, set and logged by code (final order 14i)"})
+        return out
 
     def _gate(self, proposal: Proposal, release: Release, request_id: str, retrieved: list[str],
               agent: str = "", decide=None, pending: bool = False) -> gate.Verdict:

@@ -82,6 +82,8 @@ class State:
     notice_by_code: bool = False  # run_start's flag (final order 14g): the notice and the language, read from the text
     data_by_code: bool = False  # run_start's flag (final order 14h): account data and a renewal's items, from the text
     records: dict[str, Any] = field(default_factory=dict)  # 14h: the session's {subscriber, account} records, as given
+    sent_by_code: bool = False  # run_start's flag (final order 14i): what left to the model provider, set by code
+    sent: dict[str, Any] | None = None  # 14i: the step's last sent_to_provider event (its new_value), if any
 
 
 class Knowledge:
@@ -1168,6 +1170,22 @@ def required_field_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
                                          "a human"), _basis(g, IMDA_2_2_2)])
 
 
+def model_provider_reported(p: Any, s: State, kb: Knowledge) -> Verdict | None:
+    """model_provider_gate's finding; under 14i's flag, one more reason from the step's sent_to_provider event.
+    The verdict and the clauses never change, and the model's declared list is not compared with the keys (final
+    order 14i, rule 4)."""
+    verdict = model_provider_gate(p, s, kb)
+    if verdict is None or not s.sent_by_code or not isinstance(s.sent, dict):
+        return verdict
+    sent = s.sent
+    verdict.reasons.append(_check("model_provider_gate", "what left is read by code, not from the declared payload: "
+                                  f"record keys sent {', '.join(sent.get('record_keys_sent') or []) or 'none'}; "
+                                  f"removed {', '.join(sent.get('removed') or []) or 'none'}; "
+                                  f"masked {', '.join(sent.get('masked') or []) or 'none'}; "
+                                  f"scrubbed at send {', '.join(sorted(sent.get('scrubbed') or {})) or 'none'}"))
+    return verdict
+
+
 # The gates for each mandate verb (onyx/data/mandates.json). A verb listed with no gates passes on the base checks
 # alone; a verb not listed has no gate and is held (deny_by_default).
 GATES: dict[str, tuple[Callable[..., Verdict | None], ...]] = {
@@ -1177,7 +1195,7 @@ GATES: dict[str, tuple[Callable[..., Verdict | None], ...]] = {
                        cancellation_gate, price_change_gate, change_word_gate, complaint_gate, records),
     "disclose_account": (child_gate, disclosure_recipient_gate, verification_gate, sharing_gate, complaint_gate,
                          records),
-    "draft_reply": (reply_recipient_gate, complaint_gate, model_provider_gate, records),
+    "draft_reply": (reply_recipient_gate, complaint_gate, model_provider_reported, records),
     "classify_channel": (), "cite": (), "flag_gap": (),
     "raise_dispute": (records,), "order_restore": (records,), "request_report": (records,),
     "receive_objection": (), "receive_dpia": (), "request_human_review": (human_gate, complaint_gate, records),

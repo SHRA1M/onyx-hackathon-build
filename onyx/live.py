@@ -12,8 +12,9 @@ What code does, never the model:
   words in the typed message (onyx/terms.py complaint_hits), and `file_complaint()`. Any one hands the chat to the
   first person on shift with a reference number and the time-frame; the care model is not called again;
 - the mask (part G, Fable's judgment, no research): runs of 7 or more digits and email addresses, before the model
-  or the log see a typed message. It does not catch names, street addresses, or a number written with spaces or
-  dashes between its digits;
+  or the log see a typed message; under `sent_by_code` (final order 14i) also the signed-in subscriber's name (whole)
+  and number. It does not catch other names, street addresses, or another number written with spaces or dashes
+  between its digits;
 - the caps: spend per session (cost.guard before every model call), message length, and 5 `no_act` replies in a row.
 
 Every session call is logged as a `session_call` event before it runs, so `replay` re-drives the session offline with
@@ -31,7 +32,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from onyx import audit, cost, gate, terms, tools
+from onyx import audit, cost, gate, identifiers, terms, tools
 from onyx.agents.base import CONVERSATION_CAP, Proposal
 from onyx.coordinator import Coordinator, StepResult, live_text
 from onyx.model import Messages, Model, ModelResponse, Tools
@@ -50,13 +51,17 @@ ACK_RULE, CONCLUDE_RULE = "cpr-26-13-3-written", "cpr-26-14-2"  # a chat is writ
 QUIET = {"message", "rationale", "consumer_complaint", "language", "automated", "deadline"}  # not part of "the act"
 
 
-def mask(text: str) -> tuple[str, list[str]]:
-    """The text with digit runs and email addresses replaced by a marker, and which kinds were found (part G.1)."""
+def mask(text: str, ids: dict[str, str] | None = None) -> tuple[str, list[str]]:
+    """The text with digit runs and email addresses replaced by a marker, and which kinds were found (part G.1). With
+    the signed-in subscriber's identifiers (final order 14i, live session only), those after: "name", "msisdn"."""
     found = []
     if EMAIL.search(text):
         text, found = EMAIL.sub(MASKS["email"], text), found + ["email"]
     if DIGITS.search(text):
         text, found = DIGITS.sub(MASKS["number"], text), found + ["number"]
+    if ids:  # after the email and digit masks, so an address holding the name is still masked as an email
+        text, counts = identifiers.replace(text, ids)
+        found += list(counts)
     return text, found
 
 
@@ -74,12 +79,15 @@ class GuardedModel:
                  notes: list[str]) -> None:
         self.inner, self.price_as, self.cap_usd, self.spent = inner, price_as, cap_usd, spent
         self.spend_root, self.notes = spend_root, notes
+        self.outgoing: Callable[[str, Messages], Messages] | None = None  # final order 14i: the scrub and the log
 
     @property
     def model(self) -> str:
         return getattr(self.inner, "model", "")
 
     def complete(self, request_id: str, messages: Messages, tools: Tools = None) -> ModelResponse:
+        if self.outgoing is not None:  # final order 14i: the guard prices what is sent, scrubbed
+            messages = self.outgoing(request_id, messages)
         size = len(json.dumps([messages, tools], ensure_ascii=False).encode("utf-8"))
         left = round(self.cap_usd - self.spent(), 6)
         cost.guard(self.price_as, cost.Plan(1, [size]), max_usd=left, spend_root=self.spend_root,
@@ -106,7 +114,7 @@ class LiveSession:
                  price_as: str | None = None, otp: Callable[[], str] | None = None, source: str = "chat",
                  prompt: str = "v6", adviser_reads_all: bool = False, dates_by_code: bool = True,
                  facts_by_code: bool = True, message_by_code: bool = True,
-                 notice_by_code: bool = True, data_by_code: bool = True) -> None:
+                 notice_by_code: bool = True, data_by_code: bool = True, sent_by_code: bool = True) -> None:
         demo = tools.demo()
         if subscriber_id not in demo["subscribers"]:
             raise ValueError(f"{subscriber_id}: not a demo subscriber ({', '.join(demo['subscribers'])})")
@@ -128,7 +136,11 @@ class LiveSession:
                                        facts_by_code=facts_by_code,  # final order 14e: on for every new session
                                        message_by_code=message_by_code,  # final order 14f: the same
                                        notice_by_code=notice_by_code,  # final order 14g: the same
-                                       data_by_code=data_by_code)  # final order 14h: the same
+                                       data_by_code=data_by_code,  # final order 14h: the same
+                                       sent_by_code=sent_by_code)  # final order 14i: on in the live session only
+        if sent_by_code:
+            guarded.outgoing = self.coordinator.outgoing
+        self.ids = identifiers.of(self.coordinator.record) if sent_by_code else None
         self.log = self.coordinator.log
         self.n = 0
         self.conversation: list[dict[str, str]] = []  # this chat only: nothing carries from one session to the next
@@ -211,12 +223,16 @@ class LiveSession:
 
     # --- B: a typed message -------------------------------------------------------------------------------------
 
-    def say(self, typed: str) -> list[str]:
-        """One typed message from the customer; returns what the customer is shown, in order."""
+    def say(self, typed: str, recorded_masked: list[str] | None = None) -> list[str]:
+        """One typed message from the customer; returns what the customer is shown, in order. recorded_masked: replay
+        only, under 14i's flag: the logged text is already masked, so the kinds the mask found are the logged ones."""
         if len(typed) > self.max_chars:
             self._call("say", too_long=True, length=len(typed))
             return [self._say(self._sentence("too_long", max=self.max_chars))]
-        text, masked = mask(typed)
+        text, masked = mask(typed, self.ids)
+        if recorded_masked is not None and self.ids is not None:
+            masked = list(recorded_masked)
+        self.coordinator.masked = masked
         self._call("say", text=text, masked=masked)
         self.conversation.append({"from": "customer", "text": text})
         if self.with_staff:
@@ -471,10 +487,13 @@ class LiveSession:
             return []
         return [self._say(text, actor=approver, source="a person on shift")]
 
-    def ask_adviser(self, text: str) -> StepResult:
+    def ask_adviser(self, text: str, recorded_masked: list[str] | None = None) -> StepResult:
         """E.5: a question to the adviser, as Coordinator.inject sends it (kind inject, to the adviser), numbered in
         this session's steps."""
-        text, masked = mask(text)
+        text, masked = mask(text, self.ids)
+        if recorded_masked is not None and self.ids is not None:  # replay only, as in say
+            masked = list(recorded_masked)
+        self.coordinator.masked = masked
         self._call("ask_adviser", text=text, masked=masked)
         return self.coordinator.step(self._step("adviser", "inject", text))
 
@@ -533,6 +552,7 @@ def replay_session(path: str | Path, into: str | Path, facts_by_code: bool | Non
                           notice_by_code=(bool(config.get("notice_by_code")) if notice_by_code is None
                                           else notice_by_code),
                           data_by_code=bool(config.get("data_by_code")) if data_by_code is None else data_by_code,
+                          sent_by_code=bool(config.get("sent_by_code")),
                           **runs.recorded_care_prompt(config, "prompt_version"))
     for agent in session.coordinator.agents.values():
         agent.model = _Unguarded(agent.model)
@@ -542,7 +562,7 @@ def replay_session(path: str | Path, into: str | Path, facts_by_code: bool | Non
         call = dict(e["new_value"])
         name = call.pop("call")
         if name == "say":
-            session.say(call["text"] if "text" in call else "x" * (call["length"]))
+            session.say(call["text"] if "text" in call else "x" * (call["length"]), call.get("masked"))
         elif name == "submit_otp":
             session.submit_otp(code if call["matches"] else "not the code")
         elif name in {"release", "refuse"}:
@@ -550,7 +570,7 @@ def replay_session(path: str | Path, into: str | Path, facts_by_code: bool | Non
         elif name == "staff_reply":
             session.staff_reply(call["approver"], call["text"])
         elif name == "ask_adviser":
-            session.ask_adviser(call["text"])
+            session.ask_adviser(call["text"], call.get("masked"))
         else:
             getattr(session, name)()
     return session
@@ -561,12 +581,15 @@ class _Unguarded:
 
     def __init__(self, guarded: GuardedModel) -> None:
         self.inner = guarded.inner if isinstance(guarded, GuardedModel) else guarded
+        self.outgoing = guarded.outgoing if isinstance(guarded, GuardedModel) else None  # 14i: the same scrub and log
 
     @property
     def model(self) -> str:
         return getattr(self.inner, "model", "")
 
     def complete(self, request_id: str, messages: Messages, tools: Tools = None) -> ModelResponse:
+        if self.outgoing is not None:
+            messages = self.outgoing(request_id, messages)
         return self.inner.complete(request_id, messages, tools)
 
 
