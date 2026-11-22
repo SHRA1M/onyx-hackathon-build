@@ -100,9 +100,46 @@ MESSAGE_REASONS = (
 )
 
 
-def message_reask_line(reasons: list[str]) -> str:
-    """MESSAGE_REASK_LINE with the stopping reasons, word for word, joined by "; "."""
-    return MESSAGE_REASK_LINE.format(reasons="; ".join(reasons))
+# Final order 17a, amendment 1 (sub-flag reask_same_act): the line that replaces MESSAGE_REASK_LINE, word for word.
+# MESSAGE_REASK_LINE stays only so the two 17a logs (runs/check-order17a/), which do not record the sub-flag, replay.
+MESSAGE_REASK_LINE_SAME_ACT = ("The message you wrote was stopped by the check for these reasons: {reasons}. Call the "
+                               "same tool again with the same fields. Change only the message text: leave out what the "
+                               "reasons name and put no other figure in its place.")
+
+
+def message_reask_line(reasons: list[str], same_act: bool = False) -> str:
+    """MESSAGE_REASK_LINE (or, amendment 1, MESSAGE_REASK_LINE_SAME_ACT) with the stopping reasons, word for word,
+    joined by "; "."""
+    return (MESSAGE_REASK_LINE_SAME_ACT if same_act else MESSAGE_REASK_LINE).format(reasons="; ".join(reasons))
+
+
+def acts(proposals: list[Any]) -> list[dict[str, Any]]:
+    """Final order 17a, amendment 1: what makes an act the same act. The verb; for propose_change the change; the sku
+    where the proposal has one."""
+    out = []
+    for p in proposals:
+        act: dict[str, Any] = {"verb": p.verb}
+        if p.verb == "propose_change":
+            act["change"] = p.args.get("change")
+        if p.args.get("sku") is not None:
+            act["sku"] = p.args.get("sku")
+        out.append(act)
+    return out
+
+
+def same_acts(first: list[Any], second: list[Any]) -> bool:
+    """Final order 17a, amendment 1: the second try's proposals are the first try's acts, in the same order: the same
+    verb; for propose_change the same change; the same sku where the first has one."""
+    if len(first) != len(second):
+        return False
+    for a, b in zip(first, second):
+        if a.verb != b.verb:
+            return False
+        if a.verb == "propose_change" and a.args.get("change") != b.args.get("change"):
+            return False
+        if a.args.get("sku") is not None and a.args.get("sku") != b.args.get("sku"):
+            return False
+    return True
 
 
 def is_message_reason(text: str) -> bool:
@@ -197,7 +234,7 @@ class Coordinator:
                  prompt: str = "v6", adviser_reads_all: bool = False, dates_by_code: bool = False,
                  authority_hold: bool = False, facts_by_code: bool = False, message_by_code: bool = False,
                  notice_by_code: bool = False, data_by_code: bool = False, sent_by_code: bool = False,
-                 notice_reask: bool = False, message_reask: bool = False) -> None:
+                 notice_reask: bool = False, message_reask: bool = False, reask_same_act: bool = False) -> None:
         if lang not in {"en", "ar"}:
             raise ValueError(f"language {lang!r}: en or ar")
         if adviser_reads_all and not tool_fields:
@@ -213,6 +250,7 @@ class Coordinator:
         self.sent_by_code = sent_by_code  # final order 14i: on in the live session only; scenario runs keep it off
         self.notice_reask = notice_reask  # final order 14k: off only to replay a log recorded without it
         self.message_reask = message_reask  # final order 17a: off only to replay a log recorded without it
+        self.reask_same_act = reask_same_act  # final order 17a, amendment 1: the same
         self.masked: list[str] = []  # 14i: the kinds the live session's mask found in this step's typed text
         self.sent: dict[str, dict[str, Any]] = {}  # 14i: each step's last sent_to_provider event, by inject
         self._sending: tuple[str, list[str], list[str]] = ("", [], [])  # 14i: inject, record keys sent, removed
@@ -269,6 +307,7 @@ class Coordinator:
                                                 **({"sent_by_code": True} if self.sent_by_code else {}),
                                                 **({"notice_reask": True} if self.notice_reask else {}),
                                                 **({"message_reask": True} if self.message_reask else {}),
+                                                **({"reask_same_act": True} if self.reask_same_act else {}),
                                                 **({"adviser_reads_all": True, "adviser_prompt": PROMPT_V7,
                                                     "adviser_conversation_cap": ADVISER_CONVERSATION_CAP}
                                                    if self.adviser_reads_all else {}),
@@ -336,18 +375,38 @@ class Coordinator:
                                            "disagree: care is asked once more with the check's reasons (final order "
                                            "14k)"})
             else:  # final order 17a: once, for a message stopped only for its wording (rule 2 or rule 5)
-                line = message_reask_line(message_reasons)
+                line = message_reask_line(message_reasons, same_act=self.reask_same_act)
                 self.log.append({"actor": "coordinator", "action": "message_reasked", "entity_type": "step",
                                  "entity_id": release.inject,
                                  "new_value": {"added_line": line, "request_ids": [request_id, second_id],
                                                "stopping_reasons": message_reasons},
-                                 "source": "onyx/coordinator.py MESSAGE_REASK_LINE",
+                                 "source": "onyx/coordinator.py MESSAGE_REASK_LINE"
+                                           + ("_SAME_ACT" if self.reask_same_act else ""),
                                  "reason": "the message check stopped the message only for its wording (rule 2 or "
                                            "rule 5): care is asked once more with the check's reasons (final order "
                                            "17a)"})
+            kept = (dict(self.facts), getattr(self, "no_act_sentence", None))  # amendment 1: a discarded try changes nothing
             second = self._ask(agent, release, second_id, added=line)
-            second.first_try = result
-            result = second
+            firsts = result.output.proposals if result.output is not None else []
+            seconds = second.output.proposals if second.output is not None and second.pending is None else []
+            if message_reasons and self.reask_same_act and (second.pending is not None
+                                                            or not same_acts(firsts, seconds)):
+                # final order 17a, amendment 1: the second try was another act. It stays in the log, is never shown,
+                # opens no case; the first try stands exactly as if no second call had been made.
+                self.facts.clear()
+                self.facts.update(kept[0])
+                self.no_act_sentence = kept[1]
+                self.log.append({"actor": "coordinator", "action": "message_reask_discarded", "entity_type": "step",
+                                 "entity_id": release.inject,
+                                 "new_value": {"request_ids": [request_id, second_id], "first_acts": acts(firsts),
+                                               "second_acts": acts(seconds),
+                                               **({"second_pending": True} if second.pending is not None else {})},
+                                 "source": "onyx/coordinator.py same_acts",
+                                 "reason": "the second try was not the same act as the first (verb, change, sku): it "
+                                           "is discarded and the first try stands (final order 17a, amendment 1)"})
+            else:
+                second.first_try = result
+                result = second
         if result.pending is not None:  # a plain-code hand-over (model down, a failed reply) ends the step, as before
             return result
         if release.to == "adviser" and release.kind in QUESTION_KINDS and self._abstains(result):

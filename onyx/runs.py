@@ -73,7 +73,7 @@ def record(source: str, root: str | Path, scenarios: tuple[str, ...] = SCENARIOS
            adviser_reads_all: bool = False, dates_by_code: bool | None = None,
            authority_hold: bool = True, facts_by_code: bool = True, message_by_code: bool = True,
            notice_by_code: bool = True, data_by_code: bool = True, notice_reask: bool = True,
-           message_reask: bool = True) -> list[Path]:
+           message_reask: bool = True, reask_same_act: bool = True) -> list[Path]:
     """A live run stops before any call when the key has no value (MissingModelKey) or when the spend guard
     refuses (cost.SpendRefused), and between runs once the recorded spend reaches USD 45 or this batch's spend
     reaches max_usd; it then prints the runs not recorded. `retriever` is what the live run, the plan and the guard
@@ -84,7 +84,7 @@ def record(source: str, root: str | Path, scenarios: tuple[str, ...] = SCENARIOS
     for every new tool_fields run unless set False. authority_hold (final order 14c): on for every new run unless set
     False. facts_by_code (final order 14e): the same. message_by_code (final order 14f): the same. notice_by_code (final order 14g): the same.
     data_by_code (final order 14h): the same. notice_reask (final order 14k): the same; never a second call ungoverned.
-    message_reask (final order 17a): the same.
+    message_reask (final order 17a): the same. reask_same_act (final order 17a, amendment 1): the same.
     skip_existing keeps a recorded run and records only the missing ones (after a run died; move its partial log
     out first); without it an existing run raises."""
     from onyx import coordinator, scripted
@@ -122,7 +122,7 @@ def record(source: str, root: str | Path, scenarios: tuple[str, ...] = SCENARIOS
                                       authority_hold=authority_hold, facts_by_code=facts_by_code,
                                       message_by_code=message_by_code, notice_by_code=notice_by_code,
                                       data_by_code=data_by_code, notice_reask=notice_reask,
-                                      message_reask=message_reask)
+                                      message_reask=message_reask, reask_same_act=reask_same_act)
         run.start(source=source, model=model_id, run=n, retrieval="kb_main" if source == "live" else "scripted",
                   prompt=prompt if tool_fields else PROMPT_VERSION, **named)
         run.run()
@@ -173,6 +173,7 @@ REPLAY_SET_KEYS = {"answer_keys", "lang", "mode", "clause_resolution", "recipien
                    "data_by_code",
                    "notice_reask",
                    "message_reask",
+                   "reask_same_act",
                    "adviser_reads_all",
                    "adviser_prompt",
                    "adviser_conversation_cap"}  # start() writes these
@@ -259,6 +260,7 @@ def _replayed(path: str | Path, recipient_resolution: bool | None,
                                       # final order 14k: a log that does not record it never asks again
                                       notice_reask=bool(config.get("notice_reask")),
                                       message_reask=bool(config.get("message_reask")),  # final order 17a: the same
+                                      reask_same_act=bool(config.get("reask_same_act")),  # 17a amendment 1: the same
                                       **recorded_care_prompt(config, "prompt"))
         run.start(**{k: v for k, v in config.items() if k not in REPLAY_SET_KEYS})
         run.run()

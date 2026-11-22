@@ -115,7 +115,7 @@ class LiveSession:
                  prompt: str = "v6.3", adviser_reads_all: bool = False, dates_by_code: bool = True,
                  facts_by_code: bool = True, message_by_code: bool = True,
                  notice_by_code: bool = True, data_by_code: bool = True, sent_by_code: bool = True,
-                 notice_reask: bool = True, message_reask: bool = True) -> None:
+                 notice_reask: bool = True, message_reask: bool = True, reask_same_act: bool = True) -> None:
         demo = tools.demo()
         if subscriber_id not in demo["subscribers"]:
             raise ValueError(f"{subscriber_id}: not a demo subscriber ({', '.join(demo['subscribers'])})")
@@ -140,7 +140,8 @@ class LiveSession:
                                        data_by_code=data_by_code,  # final order 14h: the same
                                        sent_by_code=sent_by_code,  # final order 14i: on in the live session only
                                        notice_reask=notice_reask,  # final order 14k: on for every new session
-                                       message_reask=message_reask)  # final order 17a: on for every new session
+                                       message_reask=message_reask,  # final order 17a: on for every new session
+                                       reask_same_act=reask_same_act)  # final order 17a, amendment 1: the same
         if sent_by_code:
             guarded.outgoing = self.coordinator.outgoing
         self.ids = identifiers.of(self.coordinator.record) if sent_by_code else None
@@ -561,6 +562,7 @@ def replay_session(path: str | Path, into: str | Path, facts_by_code: bool | Non
                           sent_by_code=bool(config.get("sent_by_code")),
                           notice_reask=bool(config.get("notice_reask")),  # final order 14k
                           message_reask=bool(config.get("message_reask")),  # final order 17a
+                          reask_same_act=bool(config.get("reask_same_act")),  # final order 17a, amendment 1
                           **runs.recorded_care_prompt(config, "prompt_version"))
     for agent in session.coordinator.agents.values():
         agent.model = _Unguarded(agent.model)

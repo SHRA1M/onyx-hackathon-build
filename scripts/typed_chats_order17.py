@@ -577,7 +577,7 @@ def prints(chats: list[dict[str, Any]]) -> int:
                         f"evidence than an outsider's run; never merged with any other set."]
     table: dict[str, list[str]] = {}
     watch: list[str] = []
-    asked = passed = m_asked = m_passed = 0
+    asked = passed = m_asked = m_passed = m_dropped = 0
     if PRINTS.exists():  # final order 17a: a prints file is never overwritten
         print(f"STOP: {_rel(PRINTS)} exists; never overwritten; nothing written")
         return 8
@@ -620,8 +620,8 @@ def prints(chats: list[dict[str, Any]]) -> int:
             if e.get("action") == "sent_to_provider":
                 lines.append(f"   sent_to_provider {v.get('request_id')}: removed {v.get('removed')}; masked "
                              f"{v.get('masked')}; scrubbed {v.get('scrubbed')}")
-            elif e.get("action") == "message_reasked":  # final order 17a: the added line as sent, in full
-                lines.append(f"   message_reasked {e.get('entity_id')}: {json.dumps(v, ensure_ascii=False)}")
+            elif e.get("action") in {"message_reasked", "message_reask_discarded"}:  # 17a (and amendment 1): in full
+                lines.append(f"   {e['action']} {e.get('entity_id')}: {json.dumps(v, ensure_ascii=False)}")
             elif e.get("action") in {"no_act", "tool_check_failed", "reply_failed", "cap_hit", "notice_reasked",
                                      "case_opened", "complaint_reference_issued"}:
                 lines.append(f"   {e['action']} {e.get('entity_id')}: {json.dumps(v, ensure_ascii=False)[:400]}")
@@ -629,6 +629,7 @@ def prints(chats: list[dict[str, Any]]) -> int:
         asked, passed = asked + a, passed + b
         a, b = onyx_eval.message_reask_counts(events)  # final order 17a
         m_asked, m_passed = m_asked + a, m_passed + b
+        m_dropped += onyx_eval.message_reask_discarded(events)  # final order 17a, amendment 1
         usage = [u for u in cost.call_usage(events) if u]
         lines.append(f"   calls {len(usage)}, prompt tokens {sum(u[0] for u in usage)}, completion tokens "
                      f"{sum(u[1] for u in usage)}, cost USD {sum(cost.cost_usd(MODEL, *u) or 0 for u in usage):.4f} "
@@ -659,7 +660,7 @@ def prints(chats: list[dict[str, Any]]) -> int:
     lines.append(f"\nnotices asked again: {asked}; passed on the second try: {passed}")
     if NAMED:
         lines.append(f"messages asked again: {m_asked}; passed on the second try: {m_passed}; stopped on the second "
-                     f"try: {m_asked - m_passed}")
+                     f"try: {m_asked - m_passed - m_dropped}; second try discarded (act changed): {m_dropped}")
     progress = PROGRESS.read_text(encoding="utf-8").splitlines() if PROGRESS.exists() else []
     lines.append(f"progress.txt: {len(progress)} lines")
     lines.append(f"spend in this order: USD {spent():.4f} (cap USD {CAP_USD}, stop at USD {STOP_USD})")
@@ -679,6 +680,9 @@ def main() -> int:
     parser.add_argument("--out", help="final order 17a: the output folder (a new one)")
     parser.add_argument("--cap", type=float, help="final order 17a: the order's cap, USD")
     parser.add_argument("--stop", type=float, help="final order 17a: no chat starts at or past this spend, USD")
+    parser.add_argument("--named", help="final order 17a, amendment 1: the check's name, in place of 17a's")
+    parser.add_argument("--same-act", action="store_true",
+                        help="final order 17a, amendment 1: reask_same_act is one of the flags checked and printed")
     args = parser.parse_args()
     chats = load_set()["chats"]
     if args.chats:
@@ -692,8 +696,9 @@ def main() -> int:
         ROOT = (REPO / args.out).resolve()
         PROGRESS, PRINTS = ROOT / "progress.txt", ROOT / "prints.txt"
         FIRST, CAP_USD, STOP_USD = ids[0], args.cap, args.stop
-        FLAGS = FLAGS + ("message_reask",)
-        NAMED = f"Named \"re-ask check for 17a, {' and '.join(ids)}, 2026-11-22\"."
+        FLAGS = FLAGS + ("message_reask",) + (("reask_same_act",) if args.same_act else ())
+        name = args.named or f"re-ask check for 17a, {' and '.join(ids)}"
+        NAMED = f"Named \"{name}, 2026-11-22\"."
     if args.prints:
         return prints(chats)
     out = o10.Log(ROOT / "check.log")
