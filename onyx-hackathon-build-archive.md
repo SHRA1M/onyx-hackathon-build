@@ -1320,3 +1320,12 @@ Moved from background:
 - Order 17 (judge-style set), same session at Iyas's request: set file copied byte for byte (`73dfc7b`, sha256 a684afec...). Runner `scripts/typed_chats_order17.py` (reuses order 10's). Fit check stopped at line 4: a live session's run_start names no retriever. Hq: option 1, the runner writes it from the same variable it builds the retriever from (`bb7fa35`); mock dry run again, 18 of 18 replay equal.
 - Order 17 run: 18 chats, USD 2.2118, none re-run, chains ok, replays equal. No check not met; J08 P3 to be read. No sale allowed in any chat. J06 cancel blocked for stating the held bundle's own price (13.8 offer line); J11 reply held for repeating the customer's "2 hours" (watch line). The new logs trip the same five tests; not fixed (hq limited the skip). PR #25 open, not to be merged before hq rules.
 - Lesson: `.log` files are gitignored, so a check's `check.log` stays on disk; put its lines in the report.
+
+## 2026-11-22: Order 17 ruling sections 6, 9, 10; order 17a built
+
+- Section 6: `check-order17` added to the skip lists; suite then 1 failed (Task 50: the order 17 runner read `run_start` `retrieval` as a fallback). Stopped, report-back `2026-11-22-final-order-17-skip-stop.md`.
+- Section 9: fallback dropped. The prints compare could not run: `prints.txt` was never committed (`.gitignore` `*.txt`), and `--prints` overwrote it before a copy was kept. Stopped, report-back `2026-11-22-final-order-17-prints-stop.md`.
+- Section 10: new prints matched hq's measure (61949 bytes, 558 lines, last three lines); prints and progress force-added (sha256 8d0a28e4...); suite 2446 passed; PR #25 merged into `final` (`2b6c0df`).
+- Order 17a: flag `message_reask` (coordinator, live, runs, eval), runner options `--chats/--out/--cap/--stop`, prints never overwritten. 15 tests (11 red first). Suite 2461 passed before and after. Paid check J06/J11 USD 0.4587: J06 passed on the second try; J11 second reply became a held `propose_sale`. gate_stops 57/57, gate.py unchanged. PR #26 open.
+- Lesson: a script that writes a kept file gets a copy taken first; better, it refuses to overwrite (17a runner now does).
+- A suite run was killed once by Claude Code for low memory; rerun after Iyas freed memory.

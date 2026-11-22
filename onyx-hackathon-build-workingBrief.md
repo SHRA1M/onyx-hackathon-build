@@ -4,20 +4,19 @@ Updated 2026-11-22 (Opus, wrap). Handover for the next session.
 
 ## Objective
 
-Order 17 ran once (USD 2.2118). PR #25 into `final` is open and must not be merged until hq rules on the five tests.
+Order 17a built and checked once (USD 0.4587). PR #26 into `final` is open until hq reads the report-back.
 
 ## State
 
-- Branch `final-judge-set`, committed and pushed.
-- Report-back: `docs/report-back/2026-11-22-final-order-17-judge-style-set.md`.
-- `final` has 14j and 14k merged (`7eb496b`).
+- `final` at `2b6c0df` (order 17 merged). Branch `final-message-reask` committed and pushed.
+- Report-back: `docs/report-back/2026-11-22-final-order-17a-message-reask.md`.
 
 ## Open questions (hq)
 
-1. Add `check-order17` to `SKIP_ROOTS` and the flag tests' `FLAG_SKIP`?
-2. J06 cancel blocked for the held bundle's own price; J11 reply held for "2 hours"; J08 P3 to be read.
+1. J11: the re-ask fired and the second reply became a `propose_sale` (held for the code) though the customer had not asked to buy.
+2. Merge PR #26?
 
 ## Next moves
 
-1. Hq answers; if yes, a small session adds the skip, runs the five tests, merges PR #25.
+1. Hq answers; merge PR #26 if ruled.
 2. Then order 16, then order 15, each in a fresh session with the pre-run amendments.
