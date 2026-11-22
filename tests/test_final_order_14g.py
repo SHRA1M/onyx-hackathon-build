@@ -9,6 +9,7 @@ Arabic: every Arabic word here is taken from the repo (MONTH_NAMES, money marks,
 from __future__ import annotations
 
 import inspect
+from pathlib import Path
 
 import pytest
 
@@ -29,6 +30,10 @@ HUMAN = "Human agent H-05 (synthetic)"
 
 BOTH = ("Notice: your mobile line invoice of AED 180 was due on 2026-09-25. Pay it before 2026-10-24 09:00, or "
         "outgoing mobile service will be interrupted on 2026-10-24.")
+
+
+RUNS = Path(__file__).resolve().parents[1] / "runs"
+FLAG_SKIP = ("check-order14j", "check-order14k")  # check runs made with the *_by_code flags on, not replayed here
 
 
 def _state(flag: bool = True, file_texts: tuple[str, ...] = (), **facts) -> gate.State:
@@ -236,6 +241,8 @@ def test_7_no_recorded_log_carries_the_flag():
     import json
     from pathlib import Path
     for f in sorted(Path(runs.__file__).resolve().parent.parent.joinpath("runs").rglob("*.jsonl")):
+        if f.relative_to(RUNS).parts[0] in FLAG_SKIP:
+            continue  # check runs made with the flag on (answer to the 14k interim, 2026-11-22)
         first = f.read_text(encoding="utf-8").split("\n", 1)[0]
         if '"run_start"' in first:
             assert not json.loads(first).get("new_value", {}).get("notice_by_code"), f

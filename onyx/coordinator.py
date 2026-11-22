@@ -85,6 +85,11 @@ def is_text_reason(text: str) -> bool:
     return any(pattern.fullmatch(text) for pattern in TEXT_REASONS)
 
 
+# Answer to the 14k interim (2026-11-22): the language check (14g) goes off with notice_by_code in _reask_reasons, so a
+# verdict carrying its reason never brings a second call (gate.py writes it as "the message is not written in <lang>").
+LANGUAGE_REASON = "the message is not written in"
+
+
 def live_text() -> dict[str, Any]:
     """onyx/data/live_text.json: the fixed sentences, English and Arabic (final order 5)."""
     return json.loads((data.DATA_DIR / "live_text.json").read_text(encoding="utf-8"))
@@ -373,6 +378,8 @@ class Coordinator:
         for proposal, verdict in result.verdicts:
             if verdict.verdict == gate.ALLOW:
                 continue
+            if any(str(r.get("text", "")).startswith(LANGUAGE_REASON) for r in verdict.reasons):
+                return []  # stopped for language too: no second call
             try:
                 if gate.decide(proposal, without, self.kb).verdict != gate.ALLOW:
                     return []  # another gate stops it too

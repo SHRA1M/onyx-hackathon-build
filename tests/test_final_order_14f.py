@@ -11,6 +11,7 @@ Mock and made-up proposals only, no spend. Operator, subscribers and numbers are
 from __future__ import annotations
 
 import copy
+from pathlib import Path
 
 import pytest
 
@@ -29,6 +30,10 @@ ROAM = {"sku": "ROAM-UK-7D", "name_en": "UK roaming bundle, 7 days", "name_ar": 
         "price_aed": 95, "recurring": False, "term_days": 7}
 DATA = {"sku": "DATA-10GB-MONTHLY", "name_en": "Monthly 10 GB data bundle (synthetic)",
         "name_ar": "باقة بيانات شهرية 10 غيغابايت (اصطناعية)", "price_aed": 60, "recurring": True}
+
+
+RUNS = Path(__file__).resolve().parents[1] / "runs"
+FLAG_SKIP = ("check-order14j", "check-order14k")  # check runs made with the *_by_code flags on, not replayed here
 
 
 def _state(flag: bool = True, **facts) -> gate.State:
@@ -213,6 +218,8 @@ def test_6_without_the_flag_recorded_logs_replay_equal():
     from pathlib import Path
     import json
     for f in sorted(Path(runs.__file__).resolve().parent.parent.joinpath("runs").rglob("*.jsonl")):
+        if f.relative_to(RUNS).parts[0] in FLAG_SKIP:
+            continue  # check runs made with the flag on (answer to the 14k interim, 2026-11-22)
         first = f.read_text(encoding="utf-8").split("\n", 1)[0]
         if '"run_start"' in first:
             assert not json.loads(first).get("new_value", {}).get("message_by_code"), f

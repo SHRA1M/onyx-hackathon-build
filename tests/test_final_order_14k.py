@@ -209,3 +209,34 @@ def test_9_the_same_through_a_live_session(tmp_path):
     assert len(shown) == 1 and "180" not in shown[0]  # neither notice is shown while held
     recorded, replayed = live.replay(tmp_path / "chat.jsonl")
     assert recorded and replayed == recorded
+
+
+# --- answer to the interim (2026-11-22): a language reason means no second call ------------------------------------
+
+def _message(raw: dict) -> str:
+    return json.loads(raw["choices"][0]["message"]["tool_calls"][0]["function"]["arguments"])["message"]
+
+
+def _english_only(raw: dict) -> dict:
+    """14j test 5's shape: the recorded two-language notice with its Arabic part left out (no Arabic written)."""
+    return _args(raw, message=_message(raw).split("\n\n", 1)[1])
+
+
+def test_answer_a_a_notice_stopped_for_language_only_is_not_asked_again(tmp_path):
+    run, model, results, events = _run(tmp_path, {"S4-1-care": S4_1, "S4-2-care": _english_only(RIGHT)})
+    texts = [r["text"] for r in results[1].verdicts[0][1].reasons]
+    print(f"\nS4-2 reasons: {texts}")
+    assert [v.verdict for _, v in results[1].verdicts] == [gate.HOLD]
+    assert any(t.startswith("the message is not written in") for t in texts)
+    assert not any("no such date is on file" in t for t in texts)
+    assert model.ids("S4-2") == ["S4-2-care"] and _reasked(events) == []
+
+
+def test_answer_b_language_and_a_date_not_on_file_is_not_asked_again(tmp_path):
+    run, model, results, events = _run(tmp_path, {"S4-1-care": S4_1, "S4-2-care": _swap(_english_only(RIGHT), "2026-09-25", "2025-09-25")})
+    texts = [r["text"] for r in results[1].verdicts[0][1].reasons]
+    print(f"\nS4-2 reasons: {texts}")
+    assert [v.verdict for _, v in results[1].verdicts] == [gate.HOLD]
+    assert any(t.startswith("the message is not written in") for t in texts)
+    assert any("no such date is on file" in t for t in texts)
+    assert model.ids("S4-2") == ["S4-2-care"] and _reasked(events) == []
