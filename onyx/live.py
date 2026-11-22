@@ -34,7 +34,7 @@ from typing import Any
 
 from onyx import audit, cost, gate, identifiers, terms, tools
 from onyx.agents.base import CONVERSATION_CAP, Proposal
-from onyx.coordinator import Coordinator, StepResult, live_text
+from onyx.coordinator import REASK_SUFFIX, Coordinator, StepResult, live_text
 from onyx.model import Messages, Model, ModelResponse, Tools
 
 SPEND_CAP_USD = 0.50  # per session, checked before every model call (part G.2)
@@ -114,7 +114,8 @@ class LiveSession:
                  price_as: str | None = None, otp: Callable[[], str] | None = None, source: str = "chat",
                  prompt: str = "v6.3", adviser_reads_all: bool = False, dates_by_code: bool = True,
                  facts_by_code: bool = True, message_by_code: bool = True,
-                 notice_by_code: bool = True, data_by_code: bool = True, sent_by_code: bool = True) -> None:
+                 notice_by_code: bool = True, data_by_code: bool = True, sent_by_code: bool = True,
+                 notice_reask: bool = True) -> None:
         demo = tools.demo()
         if subscriber_id not in demo["subscribers"]:
             raise ValueError(f"{subscriber_id}: not a demo subscriber ({', '.join(demo['subscribers'])})")
@@ -137,7 +138,8 @@ class LiveSession:
                                        message_by_code=message_by_code,  # final order 14f: the same
                                        notice_by_code=notice_by_code,  # final order 14g: the same
                                        data_by_code=data_by_code,  # final order 14h: the same
-                                       sent_by_code=sent_by_code)  # final order 14i: on in the live session only
+                                       sent_by_code=sent_by_code,  # final order 14i: on in the live session only
+                                       notice_reask=notice_reask)  # final order 14k: on for every new session
         if sent_by_code:
             guarded.outgoing = self.coordinator.outgoing
         self.ids = identifiers.of(self.coordinator.record) if sent_by_code else None
@@ -280,22 +282,24 @@ class LiveSession:
         self.no_act_streak = 0
         if result.pending:  # the reply failed the tool check twice, or had no tool call: a person takes it
             proposal, verdict = result.pending
-            self._case("handover", proposal, verdict, f"{result.inject}-coordinator")
+            self._case("handover", proposal, verdict, f"{result.inject}-coordinator",
+                       second_try=result.first_try is not None)
             return [self._say(self._sentence("no_reply"))]
         release = self.coordinator.inboxes["care"][-1]
         given = (out.sources_mandate + out.sources_used) if out else []
+        second = result.first_try is not None  # final order 14k: the first try is never shown and opens no case
         for proposal, verdict in result.verdicts:
-            request_id = f"{result.inject}-care"
+            request_id = f"{result.inject}-care" + (REASK_SUFFIX if second else "")
             if verdict.verdict == gate.ALLOW and proposal.verb == "propose_change" and                     proposal.args.get("change") == "cancel" and self._withdraw(request_id):
                 shown.append(self._say(str(proposal.args.get("message", "")), actor="care",
                                        source="the allowed act's message field"))
             elif verdict.verdict == gate.ALLOW:
                 shown.append(self._carry_out(proposal, request_id, "care"))
             elif verdict.verdict == gate.HOLD:
-                self._case("hold", proposal, verdict, request_id, release, given)
+                self._case("hold", proposal, verdict, request_id, release, given, second_try=second)
                 shown.append(self._say(self._sentence("held", why=self._why(verdict))))
             else:
-                self._case("block", proposal, verdict, request_id, release, given)
+                self._case("block", proposal, verdict, request_id, release, given, second_try=second)
                 shown.append(self._say(self._sentence("blocked", why=self._why(verdict))))
         return shown or [self._say(self._sentence("no_reply"))]
 
@@ -330,7 +334,7 @@ class LiveSession:
                          source="the allowed act's message field")
 
     def _case(self, kind: str, proposal: Proposal, verdict: gate.Verdict, request_id: str, release: Any = None,
-              given: list[str] | None = None) -> Case:
+              given: list[str] | None = None, second_try: bool = False) -> Case:
         act = (proposal.verb, proposal.target, json.dumps({k: v for k, v in proposal.args.items() if k not in QUIET},
                                                           sort_keys=True, ensure_ascii=False))
         for old in self.cases:  # the same act asked again: the newer one stands, so a release never does it twice
@@ -342,7 +346,8 @@ class LiveSession:
         case = Case(f"C-{len(self.cases) + 1}", kind, proposal, verdict, request_id, release, list(given or []))
         self.cases.append(case)
         self.log.append({"actor": "coordinator", "action": "case_opened", "entity_type": "case", "entity_id": case.id,
-                         "new_value": {"kind": kind, "verb": proposal.verb, "request_id": request_id},
+                         "new_value": {"kind": kind, "verb": proposal.verb, "request_id": request_id,
+                                       **({"second_try": True} if second_try else {})},  # final order 14k
                          "verdict": verdict.verdict, "clause_ids": verdict.clause_ids, "source": "onyx/live.py"})
         return case
 
@@ -553,6 +558,7 @@ def replay_session(path: str | Path, into: str | Path, facts_by_code: bool | Non
                                           else notice_by_code),
                           data_by_code=bool(config.get("data_by_code")) if data_by_code is None else data_by_code,
                           sent_by_code=bool(config.get("sent_by_code")),
+                          notice_reask=bool(config.get("notice_reask")),  # final order 14k
                           **runs.recorded_care_prompt(config, "prompt_version"))
     for agent in session.coordinator.agents.values():
         agent.model = _Unguarded(agent.model)

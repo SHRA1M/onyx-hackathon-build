@@ -2,6 +2,10 @@
 
 One entry per fix: date, what broke, what changed.
 
+## 2026-11-22
+
+- Final order 14k (Fable, 2026-11-22; no research behind it, Iyas's choice): on care prompt v6.3 the model wrote the wrong year in an S4 warning, the notice check stopped it, and the key-allowed step could never be sent. Under the run_start flag `notice_reask` (on for new governed runs and new live sessions; recorded logs without it never ask again; never ungoverned) a notice stopped only by the notice check's "text against the record" reasons is asked once more, with the same step and prompt plus one code-written line holding those reasons word for word; the second notice meets the whole gate and its verdict is the step's; no third call. The log keeps both tries and one `notice_reasked` event; the live session shows and opens a case for the second try only, marked `second_try`; scoring takes the second try and counts re-asks apart. `onyx/gate.py` unchanged. `onyx/coordinator.py`, `onyx/agents/base.py`, `onyx/live.py`, `onyx/runs.py`, `onyx/eval.py`; tests `tests/test_final_order_14k.py`; paid check script `scripts/reask_check_order14k.py` (not run).
+
 ## 2026-11-21
 
 - Final order 14j (Fable, 2026-11-21; no new research behind it): care's prompt told the model to write every message in the run's language and, in v6.1, to issue a notice in both languages where the preferred language is unknown; the model wrote English-only notices marked as both, and since 14g the gate holds them. Care prompt v6.3 is v6.2 plus one sentence (a notice follows the subscriber's preferred language; unknown: Arabic then English in one message, the same dates and amounts in digits, languages both). v6.3 is the default for new live sessions and new scenario runs; recorded logs replay on their own version. `onyx/agents/base.py`, `onyx/agents/care.py`, `onyx/tools.py`, `onyx/runs.py`, `onyx/live.py`; tests `tests/test_prompt_v6_3.py`.
