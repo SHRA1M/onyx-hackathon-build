@@ -1,22 +1,23 @@
 # Working brief: onyx-hackathon-build
 
-Updated 2026-11-22 (Opus). Handover for the next session.
+Updated 2026-11-22 (Opus, wrap). Handover for the next session.
 
 ## Objective
 
-Final order 14k is finished on `final-notice-reask`, PR open into `final`. Spend USD 1.9086 of USD 2.50.
+Order 17 ran once (USD 2.2118). PR #25 into `final` is open and must not be merged until hq rules on the five tests.
 
 ## State
 
-- Final report-back: `docs/report-back/2026-11-22-final-order-14k-notice-asked-once-more.md`.
-- Check logs: `runs/check-order14k/` (4 S4 runs, prints.txt). One second call in four runs, allowed.
+- Branch `final-judge-set`, committed and pushed.
+- Report-back: `docs/report-back/2026-11-22-final-order-17-judge-style-set.md`.
+- `final` has 14j and 14k merged (`7eb496b`).
 
-## Open questions
+## Open questions (hq)
 
-1. S4-1 is held in every run for a missing interruption date; never asked again by the order. Stay so?
-2. The second notice in en 1 dropped a sentence despite "Change nothing else".
+1. Add `check-order17` to `SKIP_ROOTS` and the flag tests' `FLAG_SKIP`?
+2. J06 cancel blocked for the held bundle's own price; J11 reply held for "2 hours"; J08 P3 to be read.
 
 ## Next moves
 
-1. Fable reads the result in hq.
-2. No build here until a new order.
+1. Hq answers; if yes, a small session adds the skip, runs the five tests, merges PR #25.
+2. Then order 16, then order 15, each in a fresh session with the pre-run amendments.
