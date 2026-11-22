@@ -38,7 +38,7 @@ NO_ACT_KINDS = ("greeting", "clarify", "out_of_scope", "closing")
 # carry asks_for_person, required like consumer_complaint. It never reaches the gate (not in fields() or gate_fields());
 # the live session reads it. v6 and v6.1 tools are unchanged.
 PERSON = "asks_for_person"
-PERSON_PROMPTS = ("v6.2", "v6.3")  # final order 14j: v6.3 is v6.2 plus one sentence
+PERSON_PROMPTS = ("v6.2", "v6.3", "v6.4")  # final order 14j: v6.3 is v6.2 plus one sentence; 17b: v6.4 is v6.3 plus one
 PERSON_SCHEMA = {"type": "boolean", "description": "true if the customer asks to talk to a person, a human, an agent "
                  "or staff instead of the automated system; otherwise false"}
 

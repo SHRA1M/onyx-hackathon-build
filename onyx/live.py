@@ -112,7 +112,7 @@ class LiveSession:
     def __init__(self, subscriber_id: str, lang: str, model: Model, retriever: Any, log_path: str | Path,
                  gaps_dir: str | Path | None = None, spend_cap_usd: float = SPEND_CAP_USD, max_chars: int = MAX_CHARS,
                  price_as: str | None = None, otp: Callable[[], str] | None = None, source: str = "chat",
-                 prompt: str = "v6.3", adviser_reads_all: bool = False, dates_by_code: bool = True,
+                 prompt: str = "v6.4", adviser_reads_all: bool = False, dates_by_code: bool = True,
                  facts_by_code: bool = True, message_by_code: bool = True,
                  notice_by_code: bool = True, data_by_code: bool = True, sent_by_code: bool = True,
                  notice_reask: bool = True, message_reask: bool = True, reask_same_act: bool = True) -> None:

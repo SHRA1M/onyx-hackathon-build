@@ -1,0 +1,22 @@
+[
+ [
+  "shown",
+  "You are chatting with an automated system of Sahab Telecom (synthetic operator), not a person. A member of staff can take over at any time."
+ ],
+ [
+  "customer",
+  "Before I cancel my data bundle, do you have anything cheaper?"
+ ],
+ [
+  "shown",
+  "Our catalogue has nothing cheaper than your monthly 10 GB data bundle at AED 60. The only other item is the UK roaming bundle (7 days) at AED 95, which is a different kind of product. Nothing has been cancelled. A cancellation takes effect as soon as it is requested. If you decide to stop the bundle, ask again on the day you want it to end."
+ ],
+ [
+  "customer",
+  "no, forget it, just cancel the bundle"
+ ],
+ [
+  "shown",
+  "Understood. Your monthly 10 GB data bundle is being cancelled now. The cancellation takes effect immediately and no further charges will accrue for it."
+ ]
+]
