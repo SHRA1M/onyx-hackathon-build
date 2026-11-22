@@ -40,6 +40,7 @@ def _no_act(kind, complaint=False):
 
 def _session(tmp_path, script, subscriber="D1", lang="en", clauses=("4.3", "4.4"), **kw):
     model = MockModel(script)
+    kw.setdefault("prompt", "v6")  # written for the v6 live session; final order 14j moved the default to v6.3
     session = live.LiveSession(subscriber, lang, model, _retriever(*clauses), tmp_path / "chat.jsonl",
                                price_as=PRICE_AS, otp=lambda: "123456", **kw)
     return session, model

@@ -127,7 +127,8 @@ def _disclose(**over):
 def _live(tmp_path, subscriber, reply):
     model = MockModel(lambda rid, msgs: {"tool_calls": [("disclose_account", reply)]} if "care" in rid else {})
     session = live.LiveSession(subscriber, "en", model, lambda q, d, k: [kb.get_chunk(CPR, "24.10")],
-                               tmp_path / "chat.jsonl", price_as=PRICE_AS, otp=lambda: "123456")
+                               tmp_path / "chat.jsonl", price_as=PRICE_AS, otp=lambda: "123456",
+                               prompt="v6")  # written for the v6 live session; final order 14j moved the default to v6.3
     session.say("What plan am I on?")
     events = session._events()
     return events, [e for e in events if e["action"] == "gate" and e["old_value"]["verb"] == "disclose_account"]

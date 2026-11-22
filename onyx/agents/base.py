@@ -53,6 +53,7 @@ PROMPT_VERSION = "v5"  # logged on run_start
 PROMPT_V6 = "v6"  # final order 5: tool calls, under the tool_fields run flag
 PROMPT_V6_1 = "v6.1"  # hq answer to interim 7: the one v6 revision; v6 stays as it is
 PROMPT_V6_2 = "v6.2"  # final order 11: v6.1 plus the asks_for_person sentence and field; v6.1 stays as it is
+PROMPT_V6_3 = "v6.3"  # final order 14j: v6.2 plus the notice-language sentence; v6.2 stays as it is
 PROMPT_V7 = "v7"  # final order 9: the adviser only, under adviser_reads_all; v6 plus three lines
 CONVERSATION_CAP = 20  # messages of the chat so far shown to care (final order 5, B.2)
 LANGUAGE = {"en": "English", "ar": "Arabic"}
@@ -79,7 +80,7 @@ class AgentOutput:
     rejected: list[Proposal] = field(default_factory=list)  # verbs outside the mandate, never shown to the gate
     no_act: list[dict[str, Any]] = field(default_factory=list)  # addendum H: {kind, consumer_complaint, rationale}
     failed: str = ""  # v6: why the reply failed the tool check twice (or had no tool call); no proposal reaches the gate
-    asks_for_person: bool | None = None  # final order 11, prompt v6.2 only: any call of the reply set it; never gated
+    asks_for_person: bool | None = None  # final order 11, prompts v6.2 and v6.3 only: any call of the reply set it; never gated
 
     def to_dict(self) -> dict[str, Any]:
         out = asdict(self)

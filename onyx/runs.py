@@ -21,7 +21,7 @@ from collections.abc import Callable
 
 from onyx import audit, cost, data, kb
 from onyx import model as model_mod
-from onyx.agents.base import PROMPT_V6, PROMPT_V6_1, PROMPT_V6_2, PROMPT_VERSION
+from onyx.agents.base import PROMPT_V6, PROMPT_V6_1, PROMPT_V6_2, PROMPT_V6_3, PROMPT_VERSION
 
 SCENARIOS = ("S1", "S2", "S3", "S4", "S5")  # the demo set; the unseen bank is never recorded or scored
 LANGS = ("en", "ar")
@@ -69,7 +69,7 @@ def record(source: str, root: str | Path, scenarios: tuple[str, ...] = SCENARIOS
            langs: tuple[str, ...] = LANGS, env: str | Path = ".env", modes: tuple[str, ...] = MODES,
            retriever: Any = None, max_usd: float = cost.DEFAULT_MAX_USD, spend_root: str | Path = cost.RUNS_DIR,
            out: Callable[[str], Any] = print, skip_existing: bool = False,
-           retriever_name: str = "shipped", tool_fields: bool = False, prompt: str = PROMPT_V6,
+           retriever_name: str = "shipped", tool_fields: bool = False, prompt: str = PROMPT_V6_3,
            adviser_reads_all: bool = False, dates_by_code: bool | None = None,
            authority_hold: bool = True, facts_by_code: bool = True, message_by_code: bool = True,
            notice_by_code: bool = True, data_by_code: bool = True) -> list[Path]:
@@ -149,7 +149,7 @@ class RecordedRetriever:
         return [kb.get_chunk(*chunk.split(":", 1)) for chunk in self.by_text.get(query, [])]
 
 
-CARE_PROMPTS = (PROMPT_V6, PROMPT_V6_1, PROMPT_V6_2)  # the care prompt versions a tool_fields log can be replayed on
+CARE_PROMPTS = (PROMPT_V6, PROMPT_V6_1, PROMPT_V6_2, PROMPT_V6_3)  # the care prompt versions a tool_fields log can be replayed on
 
 
 def recorded_care_prompt(config: dict[str, Any], key: str) -> dict[str, str]:
