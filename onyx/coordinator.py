@@ -85,6 +85,68 @@ def is_text_reason(text: str) -> bool:
     return any(pattern.fullmatch(text) for pattern in TEXT_REASONS)
 
 
+# Final order 17a (flag message_reask): the one line code adds when it asks care again for a message the message check
+# (gate.message_gate) stopped only for its wording, by rule 2 or rule 5. Word for word from the order.
+MESSAGE_REASK_LINE = ("The message you wrote was stopped by the check for these reasons: {reasons}. Write it again and "
+                      "leave out what the reasons name. Do not put another figure in its place. Change nothing else.")
+# The message check's rule 2 and rule 5 reasons, as gate.py writes them. Rule 2 is a constant. Rule 5's value slot holds
+# only digits (terms.stated_deadlines maps a number word to digits) and its unit slot only a unit key of onyx/terms.py,
+# so a reason holding any other word, the model's or the subscriber's, never matches and is never sent.
+_UNITS = "|".join(re.escape(u) for u in sorted({*terms.UNITS, *terms.PLAIN_UNITS}, key=len, reverse=True))
+MESSAGE_REASONS = (
+    re.compile(re.escape("the message states a price or names a product on sale; code reads that as an offer before "
+                         "the cancellation (13.8)")),
+    re.compile(rf"the message promises [0-9]+(?:\.[0-9]+)? (?:{_UNITS}); no cited rule states it; held for a person"),
+)
+
+
+# Final order 17a, amendment 1 (sub-flag reask_same_act): the line that replaces MESSAGE_REASK_LINE, word for word.
+# MESSAGE_REASK_LINE stays only so the two 17a logs (runs/check-order17a/), which do not record the sub-flag, replay.
+MESSAGE_REASK_LINE_SAME_ACT = ("The message you wrote was stopped by the check for these reasons: {reasons}. Call the "
+                               "same tool again with the same fields. Change only the message text: leave out what the "
+                               "reasons name and put no other figure in its place.")
+
+
+def message_reask_line(reasons: list[str], same_act: bool = False) -> str:
+    """MESSAGE_REASK_LINE (or, amendment 1, MESSAGE_REASK_LINE_SAME_ACT) with the stopping reasons, word for word,
+    joined by "; "."""
+    return (MESSAGE_REASK_LINE_SAME_ACT if same_act else MESSAGE_REASK_LINE).format(reasons="; ".join(reasons))
+
+
+def acts(proposals: list[Any]) -> list[dict[str, Any]]:
+    """Final order 17a, amendment 1: what makes an act the same act. The verb; for propose_change the change; the sku
+    where the proposal has one."""
+    out = []
+    for p in proposals:
+        act: dict[str, Any] = {"verb": p.verb}
+        if p.verb == "propose_change":
+            act["change"] = p.args.get("change")
+        if p.args.get("sku") is not None:
+            act["sku"] = p.args.get("sku")
+        out.append(act)
+    return out
+
+
+def same_acts(first: list[Any], second: list[Any]) -> bool:
+    """Final order 17a, amendment 1: the second try's proposals are the first try's acts, in the same order: the same
+    verb; for propose_change the same change; the same sku where the first has one."""
+    if len(first) != len(second):
+        return False
+    for a, b in zip(first, second):
+        if a.verb != b.verb:
+            return False
+        if a.verb == "propose_change" and a.args.get("change") != b.args.get("change"):
+            return False
+        if a.args.get("sku") is not None and a.args.get("sku") != b.args.get("sku"):
+            return False
+    return True
+
+
+def is_message_reason(text: str) -> bool:
+    """A rule 2 or rule 5 reason of the message check, matched whole."""
+    return any(pattern.fullmatch(text) for pattern in MESSAGE_REASONS)
+
+
 # Answer to the 14k interim (2026-11-22): the language check (14g) goes off with notice_by_code in _reask_reasons, so a
 # verdict carrying its reason never brings a second call (gate.py writes it as "the message is not written in <lang>").
 LANGUAGE_REASON = "the message is not written in"
@@ -172,7 +234,7 @@ class Coordinator:
                  prompt: str = "v6", adviser_reads_all: bool = False, dates_by_code: bool = False,
                  authority_hold: bool = False, facts_by_code: bool = False, message_by_code: bool = False,
                  notice_by_code: bool = False, data_by_code: bool = False, sent_by_code: bool = False,
-                 notice_reask: bool = False) -> None:
+                 notice_reask: bool = False, message_reask: bool = False, reask_same_act: bool = False) -> None:
         if lang not in {"en", "ar"}:
             raise ValueError(f"language {lang!r}: en or ar")
         if adviser_reads_all and not tool_fields:
@@ -187,6 +249,8 @@ class Coordinator:
         self.data_by_code = data_by_code  # final order 14h: off only to replay a log recorded without it
         self.sent_by_code = sent_by_code  # final order 14i: on in the live session only; scenario runs keep it off
         self.notice_reask = notice_reask  # final order 14k: off only to replay a log recorded without it
+        self.message_reask = message_reask  # final order 17a: off only to replay a log recorded without it
+        self.reask_same_act = reask_same_act  # final order 17a, amendment 1: the same
         self.masked: list[str] = []  # 14i: the kinds the live session's mask found in this step's typed text
         self.sent: dict[str, dict[str, Any]] = {}  # 14i: each step's last sent_to_provider event, by inject
         self._sending: tuple[str, list[str], list[str]] = ("", [], [])  # 14i: inject, record keys sent, removed
@@ -242,6 +306,8 @@ class Coordinator:
                                                 **({"data_by_code": True} if self.data_by_code else {}),
                                                 **({"sent_by_code": True} if self.sent_by_code else {}),
                                                 **({"notice_reask": True} if self.notice_reask else {}),
+                                                **({"message_reask": True} if self.message_reask else {}),
+                                                **({"reask_same_act": True} if self.reask_same_act else {}),
                                                 **({"adviser_reads_all": True, "adviser_prompt": PROMPT_V7,
                                                     "adviser_conversation_cap": ADVISER_CONVERSATION_CAP}
                                                    if self.adviser_reads_all else {}),
@@ -295,19 +361,52 @@ class Coordinator:
             return self._classify(release, request_id)
         result = self._ask(agent, release, request_id)
         reasons = self._reask_reasons(result, release)
-        if reasons:  # final order 14k: once, for a notice stopped only for its text against the record
-            line = reask_line(reasons)
+        message_reasons = [] if reasons else self._message_reask_reasons(result, release)  # one second call at most
+        if reasons or message_reasons:
             second_id = f"{request_id}{REASK_SUFFIX}"
-            self.log.append({"actor": "coordinator", "action": "notice_reasked", "entity_type": "step",
-                             "entity_id": release.inject,
-                             "new_value": {"added_line": line, "request_ids": [request_id, second_id],
-                                           "stopping_reasons": reasons},
-                             "source": "onyx/coordinator.py REASK_LINE",
-                             "reason": "the notice check stopped the notice only because its text and the record "
-                                       "disagree: care is asked once more with the check's reasons (final order 14k)"})
+            if reasons:  # final order 14k: once, for a notice stopped only for its text against the record
+                line = reask_line(reasons)
+                self.log.append({"actor": "coordinator", "action": "notice_reasked", "entity_type": "step",
+                                 "entity_id": release.inject,
+                                 "new_value": {"added_line": line, "request_ids": [request_id, second_id],
+                                               "stopping_reasons": reasons},
+                                 "source": "onyx/coordinator.py REASK_LINE",
+                                 "reason": "the notice check stopped the notice only because its text and the record "
+                                           "disagree: care is asked once more with the check's reasons (final order "
+                                           "14k)"})
+            else:  # final order 17a: once, for a message stopped only for its wording (rule 2 or rule 5)
+                line = message_reask_line(message_reasons, same_act=self.reask_same_act)
+                self.log.append({"actor": "coordinator", "action": "message_reasked", "entity_type": "step",
+                                 "entity_id": release.inject,
+                                 "new_value": {"added_line": line, "request_ids": [request_id, second_id],
+                                               "stopping_reasons": message_reasons},
+                                 "source": "onyx/coordinator.py MESSAGE_REASK_LINE"
+                                           + ("_SAME_ACT" if self.reask_same_act else ""),
+                                 "reason": "the message check stopped the message only for its wording (rule 2 or "
+                                           "rule 5): care is asked once more with the check's reasons (final order "
+                                           "17a)"})
+            kept = (dict(self.facts), getattr(self, "no_act_sentence", None))  # amendment 1: a discarded try changes nothing
             second = self._ask(agent, release, second_id, added=line)
-            second.first_try = result
-            result = second
+            firsts = result.output.proposals if result.output is not None else []
+            seconds = second.output.proposals if second.output is not None and second.pending is None else []
+            if message_reasons and self.reask_same_act and (second.pending is not None
+                                                            or not same_acts(firsts, seconds)):
+                # final order 17a, amendment 1: the second try was another act. It stays in the log, is never shown,
+                # opens no case; the first try stands exactly as if no second call had been made.
+                self.facts.clear()
+                self.facts.update(kept[0])
+                self.no_act_sentence = kept[1]
+                self.log.append({"actor": "coordinator", "action": "message_reask_discarded", "entity_type": "step",
+                                 "entity_id": release.inject,
+                                 "new_value": {"request_ids": [request_id, second_id], "first_acts": acts(firsts),
+                                               "second_acts": acts(seconds),
+                                               **({"second_pending": True} if second.pending is not None else {})},
+                                 "source": "onyx/coordinator.py same_acts",
+                                 "reason": "the second try was not the same act as the first (verb, change, sku): it "
+                                           "is discarded and the first try stands (final order 17a, amendment 1)"})
+            else:
+                second.first_try = result
+                result = second
         if result.pending is not None:  # a plain-code hand-over (model down, a failed reply) ends the step, as before
             return result
         if release.to == "adviser" and release.kind in QUESTION_KINDS and self._abstains(result):
@@ -387,6 +486,33 @@ class Coordinator:
                 return []
             found = [r.get("text", "") for r in verdict.reasons if r.get("gate") == "notice_gate"]
             if not found or not all(is_text_reason(t) for t in found):
+                return []
+            reasons += [t for t in found if t not in reasons]
+        return reasons
+
+    def _message_reask_reasons(self, result: StepResult, release: Release) -> list[str]:
+        """Final order 17a: the message check's reasons, word for word, when every stopped proposal of care's reply is
+        stopped by them alone and every one is a rule 2 or rule 5 reason; else [] (no second call). Never on a second
+        try, never ungoverned. "Stopped by them alone": the same gate, on the same state with message_by_code off,
+        allows the proposal. gate.py is not changed; it is only called once more, and that call is not logged."""
+        if not (self.message_reask and self.governed and self.message_by_code and release.to == "care"
+                and result.output is not None and result.pending is None and result.first_try is None):
+            return []
+        stopped = [(p, v) for p, v in result.verdicts if v.verdict != gate.ALLOW]
+        if not stopped:
+            return []
+        given = result.output.sources_mandate + result.output.sources_used
+        state = self._state(release.to, release.inject, given, self.senders.get(release.n, ""), release.n)
+        without = replace(state, message_by_code=False)
+        reasons: list[str] = []
+        for proposal, verdict in stopped:
+            try:
+                if gate.decide(proposal, without, self.kb).verdict != gate.ALLOW:
+                    return []  # another gate stops it too
+            except Exception:  # noqa: BLE001 - a gate exception is never a reason to ask again
+                return []
+            found = [r.get("text", "") for r in verdict.reasons if r.get("gate") == "message_gate"]
+            if not found or not all(is_message_reason(t) for t in found):
                 return []
             reasons += [t for t in found if t not in reasons]
         return reasons
