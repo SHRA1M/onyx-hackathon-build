@@ -373,11 +373,34 @@ def watch_quotes(line: str) -> list[str]:
 
 # --- the run -------------------------------------------------------------------------------------------------------
 
-def run_chat(chat: dict[str, Any], model: Any, retriever: Any, path: Path) -> dict[str, Any]:
-    from onyx import live
+def build_retriever(name: str = RETRIEVER) -> tuple[str, Any]:
+    """(the name, the retriever built from that same name): the name written into run_start is the one built."""
+    from onyx import retrieval
+    return name, retrieval.named_retriever(name)
 
-    session = live.LiveSession(chat["subscriber"], chat["lang"], model, retriever, path, price_as=MODEL,
-                               source="check", prompt=PROMPT, adviser_reads_all=True)
+
+def open_session(sid: str, lang: str, model: Any, built: tuple[str, Any], path: Path) -> Any:
+    """A LiveSession as the live app opens it, except that this runner (not the live app; hq's answer to the
+    order 17 stop, option 1) adds the retriever's name to the run_start config. onyx/ is not changed: the
+    Coordinator's own start is called with one more config key, for this session only."""
+    from onyx import coordinator, live
+
+    name, retriever = built
+    original = coordinator.Coordinator.start
+
+    def start(self: Any, **config: Any) -> str:
+        return original(self, **config, retriever=name)
+
+    coordinator.Coordinator.start = start  # type: ignore[method-assign]
+    try:
+        return live.LiveSession(sid, lang, model, retriever, path, price_as=MODEL, source="check", prompt=PROMPT,
+                                adviser_reads_all=True)
+    finally:
+        coordinator.Coordinator.start = original  # type: ignore[method-assign]
+
+
+def run_chat(chat: dict[str, Any], model: Any, built: tuple[str, Any], path: Path) -> dict[str, Any]:
+    session = open_session(chat["subscriber"], chat["lang"], model, built, path)
     transcript = [("shown", session.opening)]
     for i, typed in enumerate(chat["say"]):
         transcript.append(("customer", typed))
@@ -403,20 +426,19 @@ def _provider_failure(died: str) -> bool:
 
 def fit_check(out: o10.Log, chats: list[dict[str, Any]]) -> int:
     """Line 4 (with the amendment): a session per subscriber and language the set uses, on the mock model."""
-    from onyx import live
-    from onyx.model import MockModel
-    from onyx import retrieval
     import tempfile
 
-    retriever = retrieval.named_retriever(RETRIEVER)
+    from onyx.model import MockModel
+
+    built = build_retriever()
+    retriever = built[1]
     pairs = sorted({(c["subscriber"], c["lang"]) for c in chats})
     bad = []
     with tempfile.TemporaryDirectory() as tmp:
         for sid, lang in pairs:
             path = Path(tmp) / f"{sid}-{lang}.jsonl"
             try:
-                live.LiveSession(sid, lang, MockModel(), retriever, path, price_as=MODEL, source="check",
-                                 prompt=PROMPT, adviser_reads_all=True)
+                open_session(sid, lang, MockModel(), built, path)
             except Exception as e:  # noqa: BLE001
                 out(f"fit 4: {sid} {lang}: did NOT open: {type(e).__name__}: {e}")
                 bad.append(f"{sid} {lang}")
@@ -463,7 +485,6 @@ def _rel(path: Path) -> str:
 
 def run(out: o10.Log, chats: list[dict[str, Any]]) -> int:
     from onyx import model as model_mod
-    from onyx import retrieval
 
     usd, worst, basis = estimate(chats)
     out(f"{_rel(SET_PATH)} sha256 {FROZEN_SHA256}; care prompt {PROMPT}; adviser_reads_all; retriever {RETRIEVER}; "
@@ -476,7 +497,7 @@ def run(out: o10.Log, chats: list[dict[str, Any]]) -> int:
     if live_model.model != MODEL:
         out(f"STOP: .env names model {live_model.model!r}, the live app's is {MODEL!r}; nothing run")
         return 6
-    retriever = retrieval.named_retriever(RETRIEVER)
+    built = build_retriever()
     reran: list[str] = []
     for chat in ordered(chats):
         now = spent()
@@ -495,7 +516,7 @@ def run(out: o10.Log, chats: list[dict[str, Any]]) -> int:
         if first:
             model_mod.ATTEMPTS = FIRST_ATTEMPTS
         try:
-            res = _in_thread(chat, live_model, retriever, path)
+            res = _in_thread(chat, live_model, built, path)
             if res is None:
                 out(f"STOP: {chat['id']} printed nothing for {SILENT_S // 60} minutes; stopped")
                 _progress(f"{chat['id']}: silent {SILENT_S // 60} minutes, stopped; spent USD {spent():.4f}")
@@ -510,7 +531,7 @@ def run(out: o10.Log, chats: list[dict[str, Any]]) -> int:
                 out(f"{chat['id']}: a call to the provider failed at line {res['died_at'] + 1} ({res['died']}); log "
                     f"kept as {_rel(dead)}; the chat is run once more")
                 reran.append(chat["id"])
-                res = _in_thread(chat, live_model, retriever, path)
+                res = _in_thread(chat, live_model, built, path)
                 if res is None:
                     out(f"STOP: {chat['id']} printed nothing for {SILENT_S // 60} minutes; stopped")
                     return 7
@@ -529,9 +550,9 @@ def run(out: o10.Log, chats: list[dict[str, Any]]) -> int:
     return 0
 
 
-def _in_thread(chat: dict[str, Any], model: Any, retriever: Any, path: Path) -> dict[str, Any] | None:
+def _in_thread(chat: dict[str, Any], model: Any, built: tuple[str, Any], path: Path) -> dict[str, Any] | None:
     box: dict[str, Any] = {}
-    worker = threading.Thread(target=lambda: box.update(run_chat(chat, model, retriever, path)), daemon=True)
+    worker = threading.Thread(target=lambda: box.update(run_chat(chat, model, built, path)), daemon=True)
     worker.start()
     worker.join(SILENT_S)
     return None if worker.is_alive() else box
@@ -559,7 +580,8 @@ def prints(chats: list[dict[str, Any]]) -> int:
         events = _events(path)
         start = events[0]["new_value"]
         lines.append(f"   log {_rel(path)}; chain {'ok' if audit.verify(path) else 'BROKEN'}; prompt "
-                     f"{start.get('prompt_version')}; " + ", ".join(f"{f} {start.get(f, False)}" for f in FLAGS))
+                     f"{start.get('prompt_version')}; retriever {start.get('retriever')!r} (written into run_start by this runner, "
+                     f"not by the live app); " + ", ".join(f"{f} {start.get(f, False)}" for f in FLAGS))
         recorded, replayed = live.replay(path)
         lines.append(f"   replay {'equal' if recorded == replayed else 'DIFFERS'} ({len(recorded)} decisions)")
         transcript = ROOT / f"{chat['id']}-transcript.json"
