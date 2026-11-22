@@ -62,7 +62,7 @@ def test_2_asks_for_person_works_on_v6_3_as_on_v6_2(tmp_path, monkeypatch):
 
 def test_3_a_new_live_session_writes_v6_3(tmp_path):
     session = live.LiveSession("S1", "en", MockModel({}), lambda q, d, k: [], tmp_path / "chat.jsonl",
-                               price_as=o11.PRICE_AS)
+                               price_as=o11.PRICE_AS, prompt=PROMPT_V6_3)  # final order 17b moved the default to v6.4
     start = _read(tmp_path / "chat.jsonl")[0]
     assert start["action"] == "run_start" and start["new_value"]["prompt_version"] == "v6.3"
     assert session.coordinator.agents["care"].prompt == PROMPT_V6_3
@@ -77,7 +77,7 @@ def test_3_a_new_scenario_run_writes_v6_3(tmp_path, monkeypatch):
     monkeypatch.setattr(cost, "spent_usd", lambda root: 0.0)
     written = runs.record("live", tmp_path, scenarios=("S4",), runs=1, langs=("en",), modes=("governed",),
                           retriever=lambda q, d, k: [], spend_root=tmp_path, out=lambda s: None, tool_fields=True,
-                          adviser_reads_all=True)
+                          adviser_reads_all=True, prompt=PROMPT_V6_3)  # final order 17b moved the default to v6.4
     start = _read(written[0])[0]
     assert start["action"] == "run_start" and start["new_value"]["prompt"] == "v6.3"
 

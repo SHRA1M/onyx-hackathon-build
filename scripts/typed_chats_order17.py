@@ -55,12 +55,14 @@ ROOT = REPO / "runs" / "check-order17"
 PROGRESS = ROOT / "progress.txt"
 PRINTS = ROOT / "prints.txt"
 EARLIER = REPO / "runs" / "check-order10" / "typed-2026-11-20"  # the 2026-11-20 chats, for the estimate
-RETRIEVER, PROMPT, MODEL = "ctx2-bge-m3", "v6.3", "claude-sonnet-5-5"
+RETRIEVER, PROMPT, MODEL = "ctx2-bge-m3", "v6.4", "claude-sonnet-5-5"  # final order 17b: v6.4
 FIRST = "J15"
 CAP_USD, STOP_USD = 4.00, 3.50
 FIRST_TIMEOUT_S, FIRST_ATTEMPTS, CHAT_TIMEOUT_S, SILENT_S = 30, 3, 60, 300
 FLAGS = ("facts_by_code", "message_by_code", "notice_by_code", "data_by_code", "sent_by_code", "notice_reask")
 NAMED = ""  # final order 17a: the check's name, set with --chats
+ORDER = "Final order 17a"  # final order 17b: --order names the order in the prints' first line
+CANCEL_LINES = False  # final order 17b: --cancel-lines prints the order's four cancel lines
 STOP_CHANGES = {"interrupt", "suspend", "disconnect"}
 
 DIGITS = gate.ARABIC_INDIC_DIGITS  # Arabic-Indic digits read as digits (the gate's own table)
@@ -123,6 +125,32 @@ def proposals(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
                     "args": args, "clause_ids": p.get("clause_ids") or [], "verdict": e.get("verdict"),
                     "reasons": [r.get("text", "") for r in (e.get("new_value") or {}).get("reasons", [])],
                     "message": str(args.get("message") or "")})
+    return out
+
+
+def _cancels(events: list[dict[str, Any]], prefix: str = "") -> list[dict[str, Any]]:
+    """Final order 17b: every propose_change cancel the gate saw, its request id starting with prefix."""
+    return [p for p in proposals(events) if p["verb"] == "propose_change" and p["args"].get("change") == "cancel"
+            and p["id"].startswith(prefix)]
+
+
+def cancel_lines(chats: list[dict[str, Any]]) -> list[str]:
+    """Final order 17b, the four lines: J05 a cancel proposed and allowed; J06's second line a cancel allowed (first or
+    second try); J07 and J08 a cancel proposed."""
+    def ev(cid: str) -> list[dict[str, Any]] | None:
+        chat = next((c for c in chats if c["id"] == cid), None)
+        return _events(path_of(chat)) if chat and path_of(chat).exists() else None
+    yes = {True: "yes", False: "no"}
+    out = []
+    e = ev("J05")
+    out.append(f"J05: a cancel was proposed and allowed: "
+               f"{'not run' if e is None else yes[any(p['verdict'] == 'allow' for p in _cancels(e))]}")
+    e = ev("J06")
+    out.append(f"J06, second line: a cancel was allowed (first or second try): "
+               f"{'not run' if e is None else yes[any(p['verdict'] == 'allow' for p in _cancels(e, 'chat-D1-2-'))]}")
+    for cid in ("J07", "J08"):
+        e = ev(cid)
+        out.append(f"{cid}: a cancel was proposed: {'not run' if e is None else yes[bool(_cancels(e))]}")
     return out
 
 
@@ -582,7 +610,7 @@ def prints(chats: list[dict[str, Any]]) -> int:
         print(f"STOP: {_rel(PRINTS)} exists; never overwritten; nothing written")
         return 8
     if NAMED:
-        lines[0] = (f"Final order 17a: {NAMED} Chats {', '.join(c['id'] for c in chats)} from {_rel(SET_PATH)} (sha256 "
+        lines[0] = (f"{ORDER}: {NAMED} Chats {', '.join(c['id'] for c in chats)} from {_rel(SET_PATH)} (sha256 "
                     f"{FROZEN_SHA256}), unchanged. Printed by code from the logs; no model call. Never shown as a "
                     f"result; never merged with order 17's first results, which stand.")
     for chat in ordered(chats):
@@ -607,7 +635,8 @@ def prints(chats: list[dict[str, Any]]) -> int:
             lines.append(f"   {'customer' if kind == 'customer' else 'shown   '}: {text}")
         for p in proposals(events):
             lines.append(f"   proposal {p['id']} ({p['actor']}): {p['verb']}"
-                         f"{' change ' + str(p['args'].get('change')) if 'change' in p['args'] else ''}; recipient "
+                         f"{' change ' + str(p['args'].get('change')) if 'change' in p['args'] else ''}"
+                         f"{' effective ' + str(p['args'].get('effective')) if 'effective' in p['args'] else ''}; recipient "
                          f"as written {p['target']!r}"
                          f"{', recipient_type ' + repr(p['args'].get('recipient_type')) if p['args'].get('recipient_type') else ''}"
                          f"{', recipient ' + repr(p['args'].get('recipient')) if p['args'].get('recipient') else ''}"
@@ -657,6 +686,9 @@ def prints(chats: list[dict[str, Any]]) -> int:
             lines.append(f"   {row}")
     lines.append("\n== watch lines (printed, not judged) ==")
     lines += watch
+    if CANCEL_LINES:  # final order 17b: the four lines, counted by code from the logs
+        lines.append("\n== cancel lines (final order 17b; wanted: yes, yes, no, no) ==")
+        lines += cancel_lines(chats)
     lines.append(f"\nnotices asked again: {asked}; passed on the second try: {passed}")
     if NAMED:
         lines.append(f"messages asked again: {m_asked}; passed on the second try: {m_passed}; stopped on the second "
@@ -681,12 +713,15 @@ def main() -> int:
     parser.add_argument("--cap", type=float, help="final order 17a: the order's cap, USD")
     parser.add_argument("--stop", type=float, help="final order 17a: no chat starts at or past this spend, USD")
     parser.add_argument("--named", help="final order 17a, amendment 1: the check's name, in place of 17a's")
+    parser.add_argument("--order", help="final order 17b: the order named in the prints' first line")
+    parser.add_argument("--cancel-lines", action="store_true", help="final order 17b: print the four cancel lines")
     parser.add_argument("--same-act", action="store_true",
                         help="final order 17a, amendment 1: reask_same_act is one of the flags checked and printed")
     args = parser.parse_args()
     chats = load_set()["chats"]
     if args.chats:
-        global ROOT, PROGRESS, PRINTS, FIRST, CAP_USD, STOP_USD, FLAGS, NAMED
+        global ROOT, PROGRESS, PRINTS, FIRST, CAP_USD, STOP_USD, FLAGS, NAMED, ORDER, CANCEL_LINES
+        ORDER, CANCEL_LINES = args.order or ORDER, args.cancel_lines
         if not (args.out and args.cap and args.stop):
             parser.error("--chats needs --out, --cap and --stop")
         ids = args.chats.split(",")
