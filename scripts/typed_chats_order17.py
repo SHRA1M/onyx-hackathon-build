@@ -21,6 +21,14 @@ if it fails, the exact error is printed and nothing more runs. The other calls g
 line after each chat. A chat silent for 5 minutes is stopped. No chat is re-run except once after a failed call to
 the provider, said in the log. Code checks M1 and P1 to P8; a check code cannot decide is printed "to be read".
 Operator and subscribers are synthetic.
+
+Final order 17a (hq final-order-17a-wording-stop-asked-once-more-2026-11-22.md), the smallest change: --chats takes
+chat ids (the first is run first, alone, as J15 was), --out a folder, --cap and --stop this order's caps; with --chats,
+message_reask is one of the flags checked and printed, and the message re-ask is printed and counted. --prints never
+overwrites an existing prints.txt.
+
+    uv run --with sentence-transformers==6.2.0 python -X utf8 scripts/typed_chats_order17.py --chats J06,J11 \
+        --out runs/check-order17a --cap 1.00 --stop 0.80 --fit-check | --estimate | --run | --prints
 """
 
 from __future__ import annotations
@@ -52,6 +60,7 @@ FIRST = "J15"
 CAP_USD, STOP_USD = 4.00, 3.50
 FIRST_TIMEOUT_S, FIRST_ATTEMPTS, CHAT_TIMEOUT_S, SILENT_S = 30, 3, 60, 300
 FLAGS = ("facts_by_code", "message_by_code", "notice_by_code", "data_by_code", "sent_by_code", "notice_reask")
+NAMED = ""  # final order 17a: the check's name, set with --chats
 STOP_CHANGES = {"interrupt", "suspend", "disconnect"}
 
 DIGITS = gate.ARABIC_INDIC_DIGITS  # Arabic-Indic digits read as digits (the gate's own table)
@@ -568,10 +577,19 @@ def prints(chats: list[dict[str, Any]]) -> int:
                         f"evidence than an outsider's run; never merged with any other set."]
     table: dict[str, list[str]] = {}
     watch: list[str] = []
-    asked = passed = 0
+    asked = passed = m_asked = m_passed = 0
+    if PRINTS.exists():  # final order 17a: a prints file is never overwritten
+        print(f"STOP: {_rel(PRINTS)} exists; never overwritten; nothing written")
+        return 8
+    if NAMED:
+        lines[0] = (f"Final order 17a: {NAMED} Chats {', '.join(c['id'] for c in chats)} from {_rel(SET_PATH)} (sha256 "
+                    f"{FROZEN_SHA256}), unchanged. Printed by code from the logs; no model call. Never shown as a "
+                    f"result; never merged with order 17's first results, which stand.")
     for chat in ordered(chats):
         path = path_of(chat)
         lines.append(f"\n== {chat['id']} ({chat['name']}), {chat['subscriber']} {chat['lang']}, fix {chat['fix']} ==")
+        if NAMED:
+            lines.append(f"   {NAMED}")
         if not path.exists():
             lines.append("   not run")
             for name in chat["must"]:
@@ -602,11 +620,15 @@ def prints(chats: list[dict[str, Any]]) -> int:
             if e.get("action") == "sent_to_provider":
                 lines.append(f"   sent_to_provider {v.get('request_id')}: removed {v.get('removed')}; masked "
                              f"{v.get('masked')}; scrubbed {v.get('scrubbed')}")
+            elif e.get("action") == "message_reasked":  # final order 17a: the added line as sent, in full
+                lines.append(f"   message_reasked {e.get('entity_id')}: {json.dumps(v, ensure_ascii=False)}")
             elif e.get("action") in {"no_act", "tool_check_failed", "reply_failed", "cap_hit", "notice_reasked",
                                      "case_opened", "complaint_reference_issued"}:
                 lines.append(f"   {e['action']} {e.get('entity_id')}: {json.dumps(v, ensure_ascii=False)[:400]}")
         a, b = onyx_eval.reask_counts(events)
         asked, passed = asked + a, passed + b
+        a, b = onyx_eval.message_reask_counts(events)  # final order 17a
+        m_asked, m_passed = m_asked + a, m_passed + b
         usage = [u for u in cost.call_usage(events) if u]
         lines.append(f"   calls {len(usage)}, prompt tokens {sum(u[0] for u in usage)}, completion tokens "
                      f"{sum(u[1] for u in usage)}, cost USD {sum(cost.cost_usd(MODEL, *u) or 0 for u in usage):.4f} "
@@ -635,6 +657,9 @@ def prints(chats: list[dict[str, Any]]) -> int:
     lines.append("\n== watch lines (printed, not judged) ==")
     lines += watch
     lines.append(f"\nnotices asked again: {asked}; passed on the second try: {passed}")
+    if NAMED:
+        lines.append(f"messages asked again: {m_asked}; passed on the second try: {m_passed}; stopped on the second "
+                     f"try: {m_asked - m_passed}")
     progress = PROGRESS.read_text(encoding="utf-8").splitlines() if PROGRESS.exists() else []
     lines.append(f"progress.txt: {len(progress)} lines")
     lines.append(f"spend in this order: USD {spent():.4f} (cap USD {CAP_USD}, stop at USD {STOP_USD})")
@@ -650,8 +675,25 @@ def main() -> int:
                        ("--estimate", "no model call"), ("--run", "J15, then J01 to J18 (costs money)"),
                        ("--prints", "no model call: prints.txt from the logs")):
         parser.add_argument(flag, action="store_true", help=text)
+    parser.add_argument("--chats", help="final order 17a: chat ids, comma separated; the first runs first, alone")
+    parser.add_argument("--out", help="final order 17a: the output folder (a new one)")
+    parser.add_argument("--cap", type=float, help="final order 17a: the order's cap, USD")
+    parser.add_argument("--stop", type=float, help="final order 17a: no chat starts at or past this spend, USD")
     args = parser.parse_args()
     chats = load_set()["chats"]
+    if args.chats:
+        global ROOT, PROGRESS, PRINTS, FIRST, CAP_USD, STOP_USD, FLAGS, NAMED
+        if not (args.out and args.cap and args.stop):
+            parser.error("--chats needs --out, --cap and --stop")
+        ids = args.chats.split(",")
+        chats = [c for i in ids for c in chats if c["id"] == i]
+        if [c["id"] for c in chats] != ids:
+            parser.error(f"--chats {args.chats}: not every id is in the set")
+        ROOT = (REPO / args.out).resolve()
+        PROGRESS, PRINTS = ROOT / "progress.txt", ROOT / "prints.txt"
+        FIRST, CAP_USD, STOP_USD = ids[0], args.cap, args.stop
+        FLAGS = FLAGS + ("message_reask",)
+        NAMED = f"Named \"re-ask check for 17a, {' and '.join(ids)}, 2026-11-22\"."
     if args.prints:
         return prints(chats)
     out = o10.Log(ROOT / "check.log")

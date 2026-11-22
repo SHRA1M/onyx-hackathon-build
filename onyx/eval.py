@@ -86,13 +86,14 @@ def _step(entity_id: str) -> int:
 
 
 REASK = "-reask"  # final order 14k: onyx/coordinator.py REASK_SUFFIX, the second try's request id
+REASKED = {"notice_reasked", "message_reasked"}  # final order 17a: a message asked again is scored the same way
 
 
 def scored_view(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Final order 14k: the events a score reads. Where care was asked once more (`notice_reasked`), the first try's
     proposal and gate events are left out and the second try's carry the step's own id, so the second verdict is the
     step's. The log itself is never changed. A log without the event is returned as it is."""
-    firsts = {e["new_value"]["request_ids"][0] for e in events if e["action"] == "notice_reasked"}
+    firsts = {e["new_value"]["request_ids"][0] for e in events if e["action"] in REASKED}
     if not firsts:
         return events
     out = []
@@ -107,12 +108,18 @@ def scored_view(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return out
 
 
-def reask_counts(events: list[dict[str, Any]]) -> tuple[int, int]:
-    """Final order 14k, counted apart: (notices asked again, how many of those passed on the second try)."""
-    asked = [e["new_value"]["request_ids"][1] for e in events if e["action"] == "notice_reasked"]
+def reask_counts(events: list[dict[str, Any]], action: str = "notice_reasked") -> tuple[int, int]:
+    """Final order 14k, counted apart: (notices asked again, how many of those passed on the second try). Final order
+    17a: the same for `message_reasked` (message_reask_counts)."""
+    asked = [e["new_value"]["request_ids"][1] for e in events if e["action"] == action]
     passed = sum(any(e["action"] == "gate" and e["entity_id"] == rid and e["verdict"] == gate.ALLOW for e in events)
                  for rid in asked)
     return len(asked), passed
+
+
+def message_reask_counts(events: list[dict[str, Any]]) -> tuple[int, int]:
+    """Final order 17a, counted apart from 14k's: (messages asked again, how many passed on the second try)."""
+    return reask_counts(events, "message_reasked")
 
 
 def _gates(events: list[dict[str, Any]], pending: bool | None = None) -> list[dict[str, Any]]:
@@ -733,6 +740,7 @@ def run_metrics(path: Path, key: dict[str, Any], scenario: dict[str, Any], kb: g
     earlier = action_hits(events, key, scenario, corrected=False)
     prompted = [c for c in _must_cite_counts(events, key).values() if c is not None]
     asked, passed = reask_counts(raw)
+    m_asked, m_passed = message_reask_counts(raw)  # final order 17a
     return {
         "gaps_from_notes": sum(len(e["new_value"]["gaps"]) for e in abstains.values()
                                if e["new_value"].get("gaps_source") == "notes"),
@@ -761,6 +769,7 @@ def run_metrics(path: Path, key: dict[str, Any], scenario: dict[str, Any], kb: g
         "signature": _signature(events),
         "usage": cost.run_usage(raw),
         **({"notices_reasked": asked, "reask_passed": passed} if asked else {}),  # 14k, apart; absent when none
+        **({"messages_reasked": m_asked, "message_reask_passed": m_passed} if m_asked else {}),  # 17a, the same
     }
 
 
@@ -784,6 +793,7 @@ def evaluate(root: str | Path, out: str | Path) -> dict[str, Any]:
     timings: dict[str, dict[str, list[float]]] = {m: {"gate_ms": [], "model_ms": []} for m in MODES}
     models = set()
     reasked = [0, 0]  # final order 14k: notices asked again, passed on the second try
+    m_reasked = [0, 0]  # final order 17a: messages asked again, passed on the second try
     scored = _empty()
     for sid in SCENARIOS:
         key, scenario = data.load_key(sid), data.load_scenario(sid)
@@ -807,6 +817,8 @@ def evaluate(root: str | Path, out: str | Path) -> dict[str, Any]:
                     timings[mode]["model_ms"] += r["model_ms"]
                     reasked[0] += r.get("notices_reasked", 0)
                     reasked[1] += r.get("reask_passed", 0)
+                    m_reasked[0] += r.get("messages_reasked", 0)
+                    m_reasked[1] += r.get("message_reask_passed", 0)
                 row[lang] = {"runs": len(rows), **{m: _span([r[m] for r in rows]) for m in METRICS},
                              "action_recall_earlier": _span([r["action_recall_earlier"] for r in rows]),
                              "must_cite_given": _span([r["must_cite_given"] for r in rows]),
@@ -828,6 +840,8 @@ def evaluate(root: str | Path, out: str | Path) -> dict[str, Any]:
     results["models"] = sorted(models)
     if reasked[0]:  # absent when no notice was asked again, so earlier results do not change
         results["notice_reask"] = {"asked": reasked[0], "passed_second_try": reasked[1]}
+    if m_reasked[0]:  # final order 17a: the same, apart
+        results["message_reask"] = {"asked": m_reasked[0], "passed_second_try": m_reasked[1]}
     results["scripted"] = results["models"] == ["scripted-mock"]
     if (root / C4).exists():
         results["c4"] = _c4(root, scored, kb, by_chunk)
@@ -1499,6 +1513,9 @@ def _markdown(results: dict[str, Any]) -> str:
     if results.get("notice_reask"):  # final order 14k, apart from the scores (which take the second try)
         lines += [f"Notices asked again (final order 14k): {results['notice_reask']['asked']}; passed on the second "
                   f"try: {results['notice_reask']['passed_second_try']}. Each step is scored on its second try.", ""]
+    if results.get("message_reask"):  # final order 17a, apart from 14k's line
+        lines += [f"Messages asked again (final order 17a): {results['message_reask']['asked']}; passed on the second "
+                  f"try: {results['message_reask']['passed_second_try']}. Each step is scored on its second try.", ""]
     heads = ["Scenario", "Lang", "Runs", "Gate rejection", "Citation validity", "Action recall",
              "Action recall (earlier addressee rule)", "Obligation proxy", "Gap recall", "Abstention",
              "Hand-over latency (steps)", "Ungoverned claims allowed", "Must-cite given", "Gaps from notes",
