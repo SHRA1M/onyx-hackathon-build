@@ -1,4 +1,4 @@
-from onyx.agents.base import PROMPT_V6_1, PROMPT_V6_2, Agent
+from onyx.agents.base import PROMPT_V6_1, PROMPT_V6_2, PROMPT_V6_3, Agent
 
 # Addendum H.6, word for word in tests/test_prompt_v6.py
 NO_ACT_LINE = ("Use no_act only when the message asks for nothing about the subscriber's Sahab service or account; if "
@@ -54,8 +54,9 @@ class Care(Agent):
             "about Sahab (a Consumer Complaint, CPR 2.1.7), else false. 'message' is what the customer is shown if "
             "the act is allowed, and nothing else from you is shown.",
             NO_ACT_LINE,
-        ] + (V6_1_LINES if self.prompt in (PROMPT_V6_1, PROMPT_V6_2) else []) + (
-            [V6_2_LINE] if self.prompt == PROMPT_V6_2 else [])
+        ] + (V6_1_LINES if self.prompt in (PROMPT_V6_1, PROMPT_V6_2, PROMPT_V6_3) else []) + (
+            [V6_2_LINE] if self.prompt in (PROMPT_V6_2, PROMPT_V6_3) else []) + (
+            [V6_3_LINE] if self.prompt == PROMPT_V6_3 else [])
 
 
 # hq answer to interim 7 (2026-11-20): prompt v6.1, the one v6 revision, the five lines of interim 7 as written (the
@@ -77,3 +78,10 @@ V6_1_LINES = [
 V6_2_LINE = ("On every call set asks_for_person: true when the customer asks to talk to a person. Never write in a "
              "message that staff will take over, will reply or have been asked: the system says that itself when you "
              "set the field.")
+
+# Final order 14j (Fable, 2026-11-21, no new research: a fix to our own two sentences): prompt v6.3 is v6.2 plus this
+# one sentence, word for word, so a notice follows the subscriber's language (CPR 3.2.2), not the run's. v6.2 stays.
+V6_3_LINE = ("A notice (change: notice) does not follow the language of this run: write its message in the subscriber's "
+             "preferred language when the facts give one; when the preferred language is unknown, write the whole "
+             "notice twice in message, first in Arabic and then in English, with the same dates and amounts, in "
+             "digits, in both, and set languages to both.")

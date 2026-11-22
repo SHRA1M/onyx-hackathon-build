@@ -21,6 +21,7 @@ def _retriever(*clauses):
 def _session(tmp_path, script=None, subscriber="S1", name="chat.jsonl", clauses=("4.3", "24.10", "3.3", "16.9.2"),
              **kw):
     model = MockModel(script or {})
+    kw.setdefault("prompt", "v6")  # written for the v6 live session; final order 14j moved the default to v6.3
     session = live.LiveSession(subscriber, "en", model, _retriever(*clauses), tmp_path / name, price_as=PRICE_AS,
                                otp=lambda: "123456", **kw)
     return session, model
