@@ -446,7 +446,7 @@ def fit_check(out: o10.Log, chats: list[dict[str, Any]]) -> int:
             start = _events(path)[0]["new_value"]
             flags = {f: start.get(f, False) for f in FLAGS}
             prompt = start.get("prompt_version") or start.get("prompt")
-            name = start.get("retriever") or start.get("retrieval")
+            name = start.get("retriever")
             out(f"fit 4: {sid} {lang}: opened; {', '.join(f'{k} {v}' for k, v in flags.items())}; prompt {prompt}; "
                 f"retriever in run_start {name!r}; session retriever {type(retriever).__name__}; model "
                 f"{start.get('model')}")

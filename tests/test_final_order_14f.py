@@ -33,7 +33,7 @@ DATA = {"sku": "DATA-10GB-MONTHLY", "name_en": "Monthly 10 GB data bundle (synth
 
 
 RUNS = Path(__file__).resolve().parents[1] / "runs"
-FLAG_SKIP = ("check-order14j", "check-order14k")  # check runs made with the *_by_code flags on, not replayed here
+FLAG_SKIP = ("check-order14j", "check-order14k", "check-order17")  # check runs made with the *_by_code flags on, not replayed here
 
 
 def _state(flag: bool = True, **facts) -> gate.State:
