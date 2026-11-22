@@ -139,7 +139,7 @@ class Coordinator:
                  bilingual_terms: bool = True, fail_closed: bool = True, tool_fields: bool = False,
                  prompt: str = "v6", adviser_reads_all: bool = False, dates_by_code: bool = False,
                  authority_hold: bool = False, facts_by_code: bool = False, message_by_code: bool = False,
-                 notice_by_code: bool = False) -> None:
+                 notice_by_code: bool = False, data_by_code: bool = False) -> None:
         if lang not in {"en", "ar"}:
             raise ValueError(f"language {lang!r}: en or ar")
         if adviser_reads_all and not tool_fields:
@@ -151,6 +151,7 @@ class Coordinator:
         self.facts_by_code = facts_by_code  # final order 14e: off only to replay a log recorded without it
         self.message_by_code = message_by_code  # final order 14f: off only to replay a log recorded without it
         self.notice_by_code = notice_by_code  # final order 14g: off only to replay a log recorded without it
+        self.data_by_code = data_by_code  # final order 14h: off only to replay a log recorded without it
         self.scenario, self.lang, self.governed = scenario, lang, governed
         self.sid = scenario["id"]
         self.log = audit.AuditLog(log_path)
@@ -200,6 +201,7 @@ class Coordinator:
                                                 **({"facts_by_code": True} if self.facts_by_code else {}),
                                                 **({"message_by_code": True} if self.message_by_code else {}),
                                                 **({"notice_by_code": True} if self.notice_by_code else {}),
+                                                **({"data_by_code": True} if self.data_by_code else {}),
                                                 **({"adviser_reads_all": True, "adviser_prompt": PROMPT_V7,
                                                     "adviser_conversation_cap": ADVISER_CONVERSATION_CAP}
                                                    if self.adviser_reads_all else {}),
@@ -338,6 +340,8 @@ class Coordinator:
                           tool_fields=self.tool_fields, dates_by_code=self.dates_by_code,
                           authority_hold=self.authority_hold, facts_by_code=self.facts_by_code, sender=sender,
                           message_by_code=self.message_by_code, notice_by_code=self.notice_by_code,
+                          data_by_code=self.data_by_code,  # final order 14h: the records the gate reads
+                          records={k: self.record[k] for k in ("subscriber", "account") if k in self.record},
                           subscriber_wrote_care=self.subscriber_wrote_care(step_n),
                           file_texts=gate.file_texts([(n, self.senders.get(n, ""), t) for n, t in
                                                       sorted(self.step_texts.items())], step_n))
