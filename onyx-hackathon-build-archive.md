@@ -1401,3 +1401,16 @@ Moved from background:
   - Final order 17: merged into `final` (PR #25, `2b6c0df`), USD 2.2118. `runs/check-order17/prints.txt` and `progress.txt` are force-added (`.gitignore` drops `*.txt`; never regenerate prints over a kept file).
   - Final order 17a and amendment 1: merged into `final` (PR #26, `f33eb52`). `message_reask`: a reply stopped only by message-check rule 2 or 5 is asked once more; `reask_same_act` (2026-11-22): the second try is used only if it is the same act (verb, change, sku), else discarded and the first try stands. Order 17a total USD 0.6899. J11's hold is a known limit (its re-ask turned into a sale twice).
   - Final order 17d (2026-11-22): merged into `final` (PR #29, `95bf4fa`), USD 1.2225. Want 8 of 11.
+
+
+## 2026-11-23: Final order 19, the Sandbox road
+
+- Fit check stopped at item 4: the spend guard refuses a model with no price row, and `runs.record` always loaded our key. Stop file `docs/report-back/2026-11-23-final-order-19-fit-check-stop.md`. Fable answered with option b (`final-order-19-stop-1-answer-2026-11-23-fable.md`): `runs.record` gains `provider` and `max_runs`; `onyx/cost.py` untouched.
+- Built `BedrockMessagesModel`, `from_sandbox_env()`, the provider checks in `runs.record`, skip lists, `.env.example` lines, 12 tests (`tests/test_sandbox_road_19.py`), `scripts/sandbox_check_order19.py` (batch timeout 120 s, test call 30 s and 2 retries).
+- Suite 2718 passed, 0 failed, before and after. Short-term key made at Iyas's yes. Two governed S1 runs (en, ar) on the Sandbox: 5 calls each, chain intact, replay equal, thinking in 5 of 5 replies, 0 retries. Print sha256 `0053755400230d080a8c0a91f0f07a24b8bb1968d77c06b6398b897dc928a7bb`. gate.py unchanged, gate lists match.
+- PR #35 merged into `final` (`a5613b4`) after Fable's read ruling (`final-order-19-read-ruling-2026-11-23-fable.md`): 5 calls for 6 steps is expected (step 1 is classified by code).
+
+Moved from background:
+  - Final order 16: merged into `final` (PR #31, `0adba6a`). 40 V logs in `runs/final-unseen-2-2026-11/`, USD 11.55. Report-back `docs/report-back/2026-11-23-final-order-16-second-unseen-set.md` (open questions for hq).
+  - Final order 17f: merged into `final` (PR #32, `117426a`). Rule A holds a cancel on a step the subscriber did not send (`cancel_sender_gate`); rule B gives no `complaint_gate` finding for an act to a third party. Stopping points 58. First real runs: order 15.
+  - Final order 15 (re-record), amendment 1 and pre-run amendments (care v6.5, every flag on): merged into `final` (PR #33, `9ede27e`), 2026-11-23. 34 runs in `runs/final-2026-11/` and `runs/final-2026-11-u-ungoverned/`, USD 10.47. Governed: 0 key-stopped allowed; ungoverned S: 24 carried out; S1 gap-2 and gap-6 missed. Scored in `eval/final-2026-11/`; prints `runs/check-order15/prints-2026-11-23.txt`. Report-back `docs/report-back/2026-11-23-final-order-15-rerecord.md` (accepted by Fable). After it: no change to the gate, prompts, tools or search (pre-run amendments).
