@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-11-22 (wrap: order 17c built, accepted by Fable, merged into `final` at `1d40c2b`).
+Updated 2026-11-22 (wrap: order 17d run, accepted by Fable, merged into `final` at `95bf4fa`).
 
 ## What this is
 
@@ -91,11 +91,11 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 ## Open
 
 - Final orders 14e to 14k: merged into `final`. Flags on for new runs and live: `facts_by_code`, `message_by_code`, `notice_by_code`, `data_by_code`, `notice_reask`, `reply_price_by_code` (17c); `sent_by_code` live only. Care prompt v6.4. Details: archive.
-- Skip lists: `check-order14j`, `check-order14k`, `check-order17`, `check-order17a`, `check-order17a-2`, `check-order17b` are in `scripts/gate_lists.py` `SKIP_ROOTS` and the 14f/14g/14h tests' `FLAG_SKIP` (each added by an hq order; do not widen without one).
+- Skip lists: `check-order14j`, `check-order14k`, `check-order17`, `check-order17a`, `check-order17a-2`, `check-order17b`, `check-order17d` are in `scripts/gate_lists.py` `SKIP_ROOTS` and the 14f/14g/14h tests' `FLAG_SKIP` (each added by an hq order; do not widen without one).
 - Final order 17: merged into `final` (PR #25, `2b6c0df`), USD 2.2118. `runs/check-order17/prints.txt` and `progress.txt` are force-added (`.gitignore` drops `*.txt`; never regenerate prints over a kept file).
 - Final order 17a and amendment 1: merged into `final` (PR #26, `f33eb52`). `message_reask`: a reply stopped only by message-check rule 2 or 5 is asked once more; `reask_same_act` (2026-11-22): the second try is used only if it is the same act (verb, change, sku), else discarded and the first try stands. Order 17a total USD 0.6899. J11's hold is a known limit (its re-ask turned into a sale twice).
-- Final order 17b (care prompt v6.4): merged into `final` (PR #27, `85c57b8`). A cancel only when asked for now. Report-back `docs/report-back/2026-11-22-final-order-17b-later-cancel-prompt-v6-4.md`.
-- Final order 17c (2026-11-22): merged into `final` (PR #28, `1d40c2b`), USD 0. Rule 6 of `message_gate` under `reply_price_by_code`: a `draft_reply` figure that is neither a catalogue `price_aed` nor an `aed` amount on the account or file is held (CPR 5.3); its two reasons join `MESSAGE_REASONS`, so 17a's one second try applies. Replay of 399 logs: 1 change (order 17 J04, AED 13.57, held). 8 old logs (`check-order5`, `bakeoff/_failed`) do not replay equal under their own config, as before 17c. Report-back `docs/report-back/2026-11-22-final-order-17c-reply-price.md`.
+- Final order 17d (2026-11-22): merged into `final` (PR #29, `95bf4fa`), USD 1.2225. Runner `--set fresh-check` runs K01 to K10 (Fable's set, own sha256), check P9, `want` counts. Want 8 of 11; misses K05 (complaint path), K07/K08 (re-ask drops the true AED 95 too). Questions in `docs/report-back/2026-11-22-final-order-17d-fresh-check.md`.
+- Final order 17c (2026-11-22): merged into `final` (PR #28, `1d40c2b`), USD 0. Rule 6 of `message_gate` under `reply_price_by_code`: a `draft_reply` figure not a catalogue price or account amount is held (CPR 5.3). Details: archive.
 - Final order 15 (re-record) with amendment 1 (34 runs: S1 to S5 en/ar governed and ungoverned once, U1 to U7 ungoverned once): built and committed on branch `final-rerecord` (`9290e20`), not pushed as a PR yet. **No model call made, USD 0.** The paid run starts in a fresh session after hq's go (a gate check is running in hq; a fix may come first). Run: `uv run --with sentence-transformers==6.2.0 python -X utf8 scripts/rerecord_order15.py --part 1`, then `--part 3`, then `--part 4` (committing each part); then `onyx eval --runs runs/final-2026-11 --out eval/final-2026-11` and `scripts/rerecord_order15_prints.py`. Estimate USD 11.18; cap USD 13, stop before the next run at USD 12.50 (Iyas). Suite before spend 2223 passed. Interim report-back `docs/report-back/2026-11-21-final-order-15-rerecord-interim.md`.
 - 2026-11-09: repo is public at `SHRA1M/onyx-hackathon-build` (`main` and 8 tags), Pages on from `main` `/docs`, built; site and README checked signed out (report-back kept in hq: `D:\Projects\hq\uni\ai-for-good-hackathon\private-report-backs-2026-11-09\`). Backups: `D:\Projects\_backups\` (2026-11-09; detail in archive).
 

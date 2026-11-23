@@ -4,17 +4,19 @@ Updated 2026-11-22 (Opus, wrap). Handover for the next session.
 
 ## Objective
 
-Order 17c (a price in a plain reply read by code) is built, accepted by Fable and merged into `final` at `1d40c2b`. Nothing is open from it.
+Order 17d (fresh check set K01 to K10, run once, USD 1.2225) is accepted by Fable and merged into `final` at `95bf4fa`.
 
 ## State
 
-- `final` at `1d40c2b` (17b PR #27 and 17c PR #28 merged).
-- Report-back: `docs/report-back/2026-11-22-final-order-17c-reply-price.md`.
+- `final` at `95bf4fa` (PR #29 merged) plus this wrap.
+- Report-back: `docs/report-back/2026-11-22-final-order-17d-fresh-check.md`.
 
 ## Open questions (hq)
 
-None from 17c.
+1. K07/K08: the re-ask line makes the second try drop the true catalogue price with the wrong one.
+2. K05: a price complaint while cancelling goes to the complaint path; was the `want` wrong?
+3. K09/K10: a discarded second try leaves the customer only the staff line.
 
 ## Next moves
 
-1. Order 16, then order 15, each in a fresh session with the pre-run amendments (v6.4). Their scripts take `reply_price_by_code` in their own sessions.
+1. Hq's answer on the three questions, or order 16, then order 15, each in a fresh session with the pre-run amendments (v6.4).

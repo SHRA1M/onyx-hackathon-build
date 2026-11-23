@@ -1344,3 +1344,11 @@ Moved from background:
 - Replay `scripts/reply_price_replay_17c.py` to `runs/check-order17c/replay.txt` (force-added): 399 logs, 406 draft_reply read, 27 with a figure, 1 changed (J04 AED 13.57, allow to hold), 0 looser. 8 old logs unequal on own config, checked pre-existing on `85c57b8`; 5 not replayable.
 - Fable accepted; PR #28 merged at `1d40c2b`. USD 0.
 - Moved from background (traps): Every Y.3172 chunk carries page 1 (chunker quirk); a gap row gives its own `page`. `kb/sources/global/` is gitignored, so the verbatim global-quote test skips in CI.
+
+## 2026-11-22: Order 17d, the fresh check set K01 to K10, run once
+
+- Fit check stopped once: the order said 12 customer lines, the set file has 11. Fable answered: 11 is right, the order corrected. Stop file `docs/report-back/2026-11-22-final-order-17d-stop-1.md`.
+- Built on `final-fresh-check`: runner `--set` (J default; fresh-check set with sha256 `d4a6d5f6...`), `--per-call-from` (estimate from 17b's cost per call), check P9 (gate `money_figures`, `_as_amount`), the three `want` counts, both re-ask messages printed. `check-order17d` in `SKIP_ROOTS` and the 14f/14g/14h `FLAG_SKIP`. Tests `tests/test_fresh_check_17d.py` (9, red then green). Suite 2503 before and after. Gate 57/57.
+- Paid run `runs/check-order17d/` USD 1.2225, 16 calls, K01 first alone; 10 chains ok, 10 replay equal; prints sha256 `9fe24682...`. Want 8 of 11: 17b held on all five; K05 went to the complaint path (no re-ask); K07/K08 second try dropped both the wrong and the true price. K09/K10 second try a sale, discarded; customer got only the staff line.
+- Fable accepted; PR #29 merged at `95bf4fa`.
+- Moved from background: Final order 17b (care prompt v6.4) merged into `final` (PR #27, `85c57b8`); a cancel only when asked for now; report-back `docs/report-back/2026-11-22-final-order-17b-later-cancel-prompt-v6-4.md`.
