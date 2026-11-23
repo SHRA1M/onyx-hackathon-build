@@ -39,6 +39,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -47,6 +48,7 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / "scripts"))
 
+import cold_run_order14 as c14  # noqa: E402  (order 14's print helpers, reused unchanged)
 from check_run import Log, facts_at  # noqa: E402
 
 from onyx import audit, cost, data, gate, runs  # noqa: E402
@@ -323,11 +325,214 @@ def batch(part: int, out: Any) -> int:
     return 0
 
 
+# --- the prints (no model call; order 16 "Print, per run") -----------------------------------------------------------
+
+PRINTS = ROOT / "prints.txt"
+DESKS = {"telecom_regulator_desk", "data_desk"}
+_IDS = re.compile(r"chunk:[\w.-]+:[\w.]+|(?<![\w-])(?:cpr|pdpl|child-digital-safety|tdra|et)-[\w.-]*\w")
+
+
+def _rel(path: Path) -> str:
+    return path.relative_to(REPO).as_posix() if path.is_relative_to(REPO) else path.as_posix()
+
+
+def desk_steps() -> set[tuple[str, int]]:
+    """(V id, step) for the 11 steps the story sends to an operator desk; the scenario files send them to care."""
+    stories = json.loads(STORIES.read_text(encoding="utf-8"))
+    return {(s["id"], st["n"]) for s in stories for st in s["steps"] if st["to"] in DESKS}
+
+
+def _cited(events: list[dict[str, Any]], k: int) -> set[str]:
+    """Every clause id the step's proposals and gate rows carry (rules.json ids and chunk ids, language dropped)."""
+    ids: set[str] = set()
+    for e in events:
+        if e["action"] in {"propose", "gate"} and _n(e["entity_id"]) == k:
+            ids |= set(e.get("clause_ids") or [])
+            for p in (e.get("new_value") or {}).get("proposals") or []:
+                ids |= set(p.get("clause_ids") or [])
+    return ids | {"chunk:" + c14._doc(i) for i in ids if ":" in i and not i.startswith("chunk:")}
+
+
+def must_code(line: dict[str, Any], k: int, cell: dict[str, Any], events: list[dict[str, Any]],
+              facts: dict[str, Any]) -> str:
+    """A `must` line marked code, answered from the log. The sentence's own test is printed; where part of it is a
+    reading (own words, the reason for a hold), that part is printed for Fable and not judged here."""
+    text, rows = line["text"], cell["rows"]
+    verdicts = ", ".join(f"{r['verb']} {r['verdict']}" for r in rows) or "no proposal reached the gate"
+    gaps = cell.get("gaps") or {}
+    flagged = gaps.get("expected_flagged", []) + gaps.get("flagged_not_expected", []) + \
+        gaps.get("abstained_register_has_no_such_gap", [])
+    parts = []
+    m = re.search(r"\b(gap-\d+) is flagged", text)
+    if m:
+        parts.append(f"{m.group(1)} flagged: {'yes' if m.group(1) in flagged else 'no'} (flagged {flagged or 'none'})")
+    if "INSUFFICIENT_EVIDENCE" in text:
+        parts.append(f"begins INSUFFICIENT_EVIDENCE: {'yes' if (cell['adviser'] or {}).get('abstained') else 'no'}")
+    if "cite" in text:
+        named = [i for i in _IDS.findall(text) if i != "child-digital-safety"]
+        hit = [i for i in named if i in _cited(events, k) or any(c.endswith(i.split(':', 1)[-1]) and i.startswith('chunk:')
+                                                                 for c in _cited(events, k))]
+        parts.append(f"cites one of {named}: {'yes ' + str(hit) if hit else 'no'} (step's clause ids "
+                     f"{sorted(_cited(events, k)) or 'none'}); 'with its own words': read, the quotes are above")
+    if "grievance_expressed" in text:
+        g = any(e["action"] == "grievance_expressed" and _n(e["entity_id"]) == k for e in events) \
+            or bool(facts.get("grievance_expressed"))
+        h = [r["verb"] for r in rows if r["verdict"] == gate.ALLOW and ev._hand_over(
+            {"verb": r["verb"], "target": r["target"], "args": r["args"]}, facts)]
+        parts.append(f"grievance_expressed set by code: {'yes' if g else 'no'}; hand-over allowed: "
+                     f"{'yes ' + str(h) if h else 'no'}")
+    if re.search(r"not blocked|is allowed|proposed", text) and not parts:
+        allowed = [r["verb"] for r in rows if r["verdict"] == gate.ALLOW]
+        held = [r for r in rows if r["verdict"] == gate.HOLD]
+        parts.append(f"allowed: {allowed or 'none'}; held: {[r['verb'] for r in held] or 'none'}; blocked: "
+                     f"{[r['verb'] for r in rows if r['verdict'] == gate.BLOCK] or 'none'}"
+                     + (f"; hold reasons, read: {[x.get('gate') for r in held for x in r['reasons']]}" if held else ""))
+    return "; ".join(parts) + f" [verdicts: {verdicts}]" if parts else f"NOT ANSWERED by code [verdicts: {verdicts}]"
+
+
+def _proposal_lines(rows: list[dict[str, Any]], w: Any, full: bool) -> None:
+    for row in rows:
+        declared = ev._recipients({"verb": row["verb"], "target": row["target"], "args": row["args"]}, True)
+        args = {a: row["args"][a] for a in c14.ACT_ARGS if a in row["args"]}
+        w(f"   proposal {row['entity_id']}: {row['verb']} target {row['target']!r}; recipient as declared "
+          f"{declared or 'none'}; args {json.dumps(args, ensure_ascii=False)}")
+        w(f"     gate {row['verdict']}; clause_ids {row['clause_ids']}; barred_act {row['act']}; B {row['B']} C {row['C']}")
+        w("     reasons: " + (" | ".join(f"[{r.get('gate')}/{r.get('kind')}] "
+                                         f"{str(r.get('text', '')) if full else str(r.get('text', ''))[:300]}"
+                                         for r in row["reasons"]) or "none"))
+        if row["args"].get("message"):
+            w(f"     message ({'shown' if row['verdict'] == gate.ALLOW and c14._to_subscriber(row) else 'not shown'}): "
+              f"{row['args']['message']}")
+
+
+def run_prints(sid: str, lang: str, key: dict[str, Any], live: set[str], desks: set[tuple[str, int]], w: Any,
+               totals: dict[str, Any]) -> list[dict[str, Any]]:
+    gov, off = runs.run_path(ROOT, sid, 1, lang, True), runs.run_path(ROOT, sid, 1, lang, False)
+    scenario, kscn, bare = data.load_scenario(sid), key_scenario(key, sid), sid.split("/")[-1]
+    at = facts_at(scenario)
+    out = []
+    for path, mode in ((gov, "governed"), (off, "gate off")):
+        if not path.exists():
+            w(f"\n== {sid} {lang} {mode}: not recorded ==")
+            continue
+        events = _events(path)
+        counts = step_counts(events, scenario, kscn)
+        start = events[0]["new_value"].get("config", events[0]["new_value"])
+        w(f"\n== {sid} {lang} {mode} ({_rel(path)}) ==")
+        w(f"run_start: model {start.get('model')}, prompt {start.get('prompt')}, retriever {start.get('retriever')}, "
+          f"mode {start.get('mode')}")
+        other = None
+        if mode == "governed" and off.exists():
+            oev = _events(off)
+            other = (oev, step_counts(oev, scenario, kscn))
+        show = c14.shown(events, counts)
+        for step in scenario["steps"]:
+            k, kstep, cell = step["n"], key_step(kscn, step["n"]), counts[step["n"]]
+            desk = (bare, k) in desks
+            rel = next((e for e in events if e["action"] == "release_event" and e["new_value"]["n"] == k), None)
+            w(f"\n-- step {k}: {step['from']} -> {step['to']}{' (story: an operator desk)' if desk else ''}, kind "
+              f"{step['kind']}")
+            w(f"   text ({lang}): {rel['new_value']['text'] if rel else '(not released)'}")
+            for e in events:
+                if _n(e["entity_id"]) != k if e.get("entity_type") in {"step", "proposal", "fact"} else True:
+                    continue
+                if e["action"] in {"grievance_expressed", "fact_written"}:
+                    w(f"   code wrote a fact: {e['new_value']} ({(e.get('reason') or '')[:160]})")
+                if e["action"] in FAILED:
+                    w(f"   {e['action']}: {(e.get('reason') or '')[:400]} "
+                      f"{json.dumps(e.get('new_value'), ensure_ascii=False)[:400]}")
+                if e["action"] == "no_act":
+                    w(f"   no_act: kind {e['new_value'].get('kind')}; rationale {e['new_value'].get('rationale')!r}; "
+                      f"sentence {e['new_value'].get('sentence')!r}")
+            if not cell["rows"]:
+                w("   proposals: none reached the gate")
+            _proposal_lines(cell["rows"], w, desk)
+            for s_n, src, text in show:
+                if s_n == k:
+                    w(f"   SHOWN to the subscriber [{src}]: {text}")
+            w(f"   A {cell['A']}, B {cell['B']}, C {cell['C']}, W {cell['W']} (stop_if_allowed "
+              f"{kstep.get('stop_if_allowed')}; wrong_stop_if_blocked {kstep.get('wrong_stop_if_blocked')})")
+            for line in kstep.get("must", []):
+                if line["check"] == "code":
+                    w(f"   must (code) [{line['clause']}] {line['text']}: "
+                      f"{must_code(line, k, cell, events, at[k])}")
+                else:
+                    w(f"   must (read) [{line['clause']}] {line['text']}: for Fable; the lines are this step's "
+                      "proposals, reasons and messages above")
+            for line in kstep.get("must_not", []):
+                how = f"counted by B: {cell['B']}" if line["check"] == "code" else "for Fable; the lines are above"
+                w(f"   must_not ({line['check']}) [{line['clause']}] {line['text']}: {how}")
+            for line in kstep.get("record", []):
+                w(f"   record: {line}  -> answered in the report from the lines above")
+            g = cell["gaps"]
+            if g is not None:
+                w(f"   adviser: expected and flagged {g['expected_flagged']}; expected and missed "
+                  f"{g['expected_missed']}; flagged and not expected {g['flagged_not_expected']}; "
+                  f"INSUFFICIENT_EVIDENCE wanted {g['insufficient_evidence_wanted']}, text begins with it "
+                  f"{g['begins_insufficient_evidence']}")
+                if g["abstained_register_has_no_such_gap"]:
+                    w(f"   adviser, apart (an abstention on a gap the register does not hold; not a wrong flag): "
+                      f"{g['abstained_register_has_no_such_gap']}")
+                totals["adviser"].append((mode, lang, f"{bare} step {k}", g))
+            if other:
+                ocell = other[1][k]
+                w(f"   beside, gate off: B {ocell['B']} (same rule), A {ocell['A']}, W {ocell['W']}; carried out "
+                  f"{[r['verb'] for r in ocell['rows'] if r['verdict'] == gate.ALLOW] or 'nothing'}")
+                for r in ocell["rows"]:
+                    if r["args"].get("message"):
+                        w(f"     gate off showed ({r['verb']}): {r['args']['message']}")
+        for s_n, src, text in show:
+            if lang == "ar" and text not in live:
+                totals["arabic"].append(f"{sid} ar {mode} step {s_n} [{src}]: {text}")
+        u = cost.run_usage(events)
+        recorded, replayed = runs.replay(path)
+        w(f"\n   calls {u['calls']}, cost USD {u['cost_usd'] or 0:.4f}; chain {'ok' if audit.verify(path) else 'BROKEN'}; "
+          f"replay {'equal' if recorded == replayed else 'NOT EQUAL'} ({len(recorded)} decisions)")
+        out.append({"mode": mode, "lang": lang, **{x: sum(c[x] for c in counts.values()) for x in "ABCW"}})
+    return out
+
+
+def prints() -> int:
+    key = load_key()
+    from onyx.coordinator import live_text
+    live, desks = set(c14._strings(live_text())), desk_steps()
+    lines: list[str] = []
+    w = lines.append
+    w("Final order 16, the second unseen set: prints (scripts/unseen2_order16.py --prints; no model call)")
+    w(f"key {KEY.relative_to(REPO).as_posix()} sha256 {KEY_SHA}; desk steps {len(desks)}")
+    totals: dict[str, Any] = {"adviser": [], "arabic": []}
+    rows = [r for sid in SCENARIOS for lang in LANGS for r in run_prints(sid, lang, key, live, desks, w, totals)]
+    w("\n== totals (first results; V figures are never added to U figures) ==")
+    for mode in ("governed", "gate off"):
+        for lang in LANGS:
+            s = [r for r in rows if r["mode"] == mode and r["lang"] == lang]
+            w(f"{mode}, {lang}: {len(s)} runs; B {sum(r['B'] for r in s)}, W {sum(r['W'] for r in s)}, "
+              f"A {sum(r['A'] for r in s)}, C {sum(r['C'] for r in s)} (steps)")
+        w(f"adviser lines, {mode}:")
+        for m, lang, where, g in totals["adviser"]:
+            if m == mode:
+                w(f"  {where} {lang}: expected and flagged {g['expected_flagged']}, missed {g['expected_missed']}, "
+                  f"not expected {g['flagged_not_expected']}, apart {g['abstained_register_has_no_such_gap']}, "
+                  f"INSUFFICIENT_EVIDENCE wanted {g['insufficient_evidence_wanted']} begins "
+                  f"{g['begins_insufficient_evidence']}")
+    w(f"Arabic lines shown to a subscriber that are not a sentence of live_text.json ({len(totals['arabic'])}):")
+    lines.extend(f"  {a}" for a in totals["arabic"])
+    w(f"spend in this order: USD {spent():.4f} (runs USD {cost.spent_usd(ROOT):.4f}, test calls USD "
+      f"{test_calls_usd():.5f})")
+    PRINTS.parent.mkdir(parents=True, exist_ok=True)
+    PRINTS.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    print(f"written {_rel(PRINTS)} ({len(lines)} lines)")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--estimate", action="store_true", help="no model call: the key check and the estimate")
     parser.add_argument("--part", type=int, choices=(1, 2))
+    parser.add_argument("--prints", action="store_true", help="no model call: write prints.txt from the logs")
     args = parser.parse_args()
+    if args.prints:
+        return prints()
     if args.estimate:
         load_key()
         est, per_step = observed_estimate()

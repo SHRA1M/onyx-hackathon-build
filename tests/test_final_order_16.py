@@ -215,3 +215,25 @@ def test_13_every_v_log_has_a_whole_chain_and_replays_to_the_same_verdicts(path)
     assert audit.verify(path)
     recorded, replayed = runs.replay(path)
     assert recorded and replayed == recorded
+
+
+def test_13_prints_cover_every_run_from_mock_logs(o16, tmp_path, monkeypatch):
+    """The prints (order 16 "Print, per run") read 40 mock logs: every run, the 11 desk steps, the must lines marked
+    code answered or marked NOT ANSWERED, the gate-off beside lines, the totals. No model call."""
+    monkeypatch.setattr(model_mod, "from_env", lambda env: MockModel(_care_reply, model=o16.MODEL))
+    for vid in VIDS:
+        for lang in ("en", "ar"):
+            for governed in (True, False):
+                o16.record_one(f"unseen2/{vid}", lang, governed,
+                               lambda q, d, k: [kb.get_chunk("tdra-cpr-v2-en", "22.5")], lambda *a: None,
+                               root=tmp_path)
+    monkeypatch.setattr(o16, "ROOT", tmp_path)
+    monkeypatch.setattr(o16, "PRINTS", tmp_path / "prints.txt")
+    assert len(o16.desk_steps()) == 11
+    assert o16.prints() == 0
+    text = (tmp_path / "prints.txt").read_text(encoding="utf-8")
+    assert text.count("\n== unseen2/V") == 40
+    assert text.count("(story: an operator desk)") == 11 * 4
+    assert text.count("must (code)") == 17 * 2 * 2
+    assert "beside, gate off:" in text
+    assert "governed, en: 10 runs" in text and "gate off, ar: 10 runs" in text
