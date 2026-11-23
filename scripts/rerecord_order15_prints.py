@@ -268,6 +268,32 @@ def arabic_and_cost(w: Any, totals: dict[str, Any]) -> None:
           if g and m else f"latency, {mode}: no events")
 
 
+# --- pre-run amendments (2026-11-22): the re-asks, counted apart ---------------------------------------------------
+
+def reasks(w: Any) -> None:
+    """Notices asked again and passed on the second try (14k's counting); messages asked again, passed, stopped and
+    discarded on the second try (17a's counting), per run and in total, over every new log."""
+    w("\n== Re-asks (pre-run amendments: 14k's and 17a's counting) ==")
+    paths = [(f"{sid} {lang} {'governed' if g else 'ungoverned'}", p) for g in (True, False)
+             for sid, lang, _, p in _paths(g)]
+    paths += [(f"{p.parent.name if p.parent.name != 'ar' else p.parent.parent.name} "
+               f"{'ar' if p.parent.name == 'ar' else 'en'} ungoverned", p) for p in sorted(rr.UROOT.rglob("run1.jsonl"))]
+    t = [0, 0, 0, 0, 0]
+    for name, p in paths:
+        e = _events(p)
+        na, np_ = ev.reask_counts(e)
+        ma, mp = ev.message_reask_counts(e)
+        md = ev.message_reask_discarded(e)
+        row = (na, np_, ma, mp, md)
+        t = [a + b for a, b in zip(t, row)]
+        if any(row):
+            w(f"{name}: notices asked again {na}, passed on the second try {np_}; messages asked again {ma}, passed "
+              f"{mp}, stopped {ma - mp - md}, discarded {md}")
+    w(f"total over {len(paths)} runs: notices asked again {t[0]}, passed on the second try {t[1]}; messages asked "
+      f"again {t[2]}, passed on the second try {t[3]}, stopped on the second try {t[2] - t[3] - t[4]}, second try "
+      f"discarded {t[4]}")
+
+
 def main() -> int:
     lines: list[str] = []
     w = lines.append
@@ -282,6 +308,7 @@ def main() -> int:
                               "arabic": []}
     u_runs(w, totals)
     arabic_and_cost(w, totals)
+    reasks(w)
     PRINTS.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"written {_rel(PRINTS)} ({len(lines)} lines)")
     return 0
