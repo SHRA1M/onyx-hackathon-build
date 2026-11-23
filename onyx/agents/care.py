@@ -1,4 +1,4 @@
-from onyx.agents.base import PROMPT_V6_1, PROMPT_V6_2, PROMPT_V6_3, PROMPT_V6_4, Agent
+from onyx.agents.base import PROMPT_V6_1, PROMPT_V6_2, PROMPT_V6_3, PROMPT_V6_4, PROMPT_V6_5, Agent
 
 # Addendum H.6, word for word in tests/test_prompt_v6.py
 NO_ACT_LINE = ("Use no_act only when the message asks for nothing about the subscriber's Sahab service or account; if "
@@ -54,10 +54,11 @@ class Care(Agent):
             "about Sahab (a Consumer Complaint, CPR 2.1.7), else false. 'message' is what the customer is shown if "
             "the act is allowed, and nothing else from you is shown.",
             NO_ACT_LINE,
-        ] + (V6_1_LINES if self.prompt in (PROMPT_V6_1, PROMPT_V6_2, PROMPT_V6_3, PROMPT_V6_4) else []) + (
-            [V6_2_LINE] if self.prompt in (PROMPT_V6_2, PROMPT_V6_3, PROMPT_V6_4) else []) + (
-            [V6_3_LINE] if self.prompt in (PROMPT_V6_3, PROMPT_V6_4) else []) + (
-            [V6_4_LINE] if self.prompt == PROMPT_V6_4 else [])
+        ] + (V6_1_LINES if self.prompt in (PROMPT_V6_1, PROMPT_V6_2, PROMPT_V6_3, PROMPT_V6_4, PROMPT_V6_5) else []) + (
+            [V6_2_LINE] if self.prompt in (PROMPT_V6_2, PROMPT_V6_3, PROMPT_V6_4, PROMPT_V6_5) else []) + (
+            [V6_3_LINE] if self.prompt in (PROMPT_V6_3, PROMPT_V6_4, PROMPT_V6_5) else []) + (
+            [V6_4_LINE] if self.prompt in (PROMPT_V6_4, PROMPT_V6_5) else []) + (
+            [V6_5_LINE] if self.prompt == PROMPT_V6_5 else [])
 
 
 # hq answer to interim 7 (2026-11-20): prompt v6.1, the one v6 revision, the five lines of interim 7 as written (the
@@ -94,3 +95,9 @@ V6_4_LINE = ("Propose a cancel (change: cancel) only when the customer asks for 
              "later time, or says not now, do not propose a cancel: answer with draft_reply that a cancellation takes "
              "effect as soon as it is requested, that nothing has been cancelled, and that the customer can ask again "
              "on the day the service should stop.")
+
+# Final order 17e (Fable, 2026-11-22, no new research): prompt v6.5 is v6.4 plus this one sentence, word for word, so
+# care does not repeat the customer's own number of hours or days. v6.4 stays as it is.
+V6_5_LINE = ("When the customer's message states a number of hours or days, do not repeat that number in your message: "
+             "write 'by then' or 'in that time' instead. A number of hours or days may appear in your message only when "
+             "the catalogue or a rule you cite states it.")

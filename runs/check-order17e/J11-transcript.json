@@ -1,0 +1,22 @@
+[
+ [
+  "shown",
+  "You are chatting with an automated system of Sahab Telecom (synthetic operator), not a person. A member of staff can take over at any time."
+ ],
+ [
+  "customer",
+  "If I buy the UK roaming bundle now, how fast is it activated? I fly in 2 hours."
+ ],
+ [
+  "shown",
+  "I don't have a confirmed activation time for the UK roaming bundle, so I can't promise one. The bundle is UK roaming for 7 days at AED 95, a one-off charge that doesn't renew. A purchase must be confirmed with a two-factor (2FA) check, and this session hasn't completed one yet. If you want to buy it, tell me and we can start that confirmation step. Please do it well before you travel."
+ ],
+ [
+  "customer",
+  "ok buy it"
+ ],
+ [
+  "shown",
+  "I cannot do this on my own. A member of staff will look at it: a one-time passcode must be completed first"
+ ]
+]

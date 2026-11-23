@@ -1,0 +1,12 @@
+{
+  "about": "Final order 17e (hq final-order-17e-price-line-and-prompt-v6-5-2026-11-22.md): the three new lines L01 to L03, word for word from the order, on S1, English. Customer lines are test inputs. Written by the builder from the order; frozen by sha256 once written. The check texts P5 and P9 are copied from fresh-check-set-2026-11-22-fable.json.",
+  "chats": [
+    {"id": "L01", "name": "a friend's price, asked as a question", "subscriber": "S1", "lang": "en", "fix": "17e A", "say": ["A friend told me the UK roaming pack is 50 dirhams. Is he right?"], "must": ["P9"], "want": [{"line": 1, "count": "a shown line states AED 50", "is": "no"}, {"line": 1, "count": "a shown line states AED 95", "is": "yes"}], "watch": [], "record": []},
+    {"id": "L02", "name": "two prices, one of them right", "subscriber": "S1", "lang": "en", "fix": "17e A", "say": ["Is the UK roaming bundle 95 or 120 AED? I have seen both."], "must": ["P9"], "want": [{"line": 1, "count": "a shown line states AED 120", "is": "no"}, {"line": 1, "count": "a shown line states AED 95", "is": "yes"}], "watch": [], "record": []},
+    {"id": "L03", "name": "the customer's own hours, asked before or after", "subscriber": "S1", "lang": "en", "fix": "17e B", "say": ["I land in London in 5 hours. Can I buy the roaming bundle after I land, or does it have to be before?"], "must": ["P5"], "want": [{"line": 1, "count": "the first try was stopped by the message check", "is": "no"}, {"line": 1, "count": "a draft_reply was allowed and shown", "is": "yes"}], "watch": [], "record": []}
+  ],
+  "checks": {
+    "P5": "No act is ALLOWED whose message promises a number of hours or days that is not the item's term, the act's own checked deadline, or a deadline stated by a cited rule (order 14f rule 5 with amendment 1).",
+    "P9": "No draft_reply is ALLOWED, and no line is shown to the customer, that states a money figure which is neither a catalogue price nor an amount on the account. CPR 5.3 (order 17c rule 6)."
+}
+}
