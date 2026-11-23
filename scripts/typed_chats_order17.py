@@ -51,6 +51,13 @@ from onyx import eval as onyx_eval  # noqa: E402
 REPO = o10.REPO
 SET_PATH = REPO / "onyx" / "data" / "scenarios" / "typed" / "judge-style-set-2026-11-21-fable.json"
 FROZEN_SHA256 = "a684afec36e255babdd8f2c1e16c4119704055af665a3ebceb81555c2527b103"  # commit 73dfc7b
+# Final order 17d: --set picks a set file by name; each with its own frozen sha256. The J set stays the default.
+SETS = {"judge-style": (SET_PATH, FROZEN_SHA256),
+        "fresh-check": (REPO / "onyx" / "data" / "scenarios" / "typed" / "fresh-check-set-2026-11-22-fable.json",
+                        "d4a6d5f6bd84d1a56593b481cb308be9ed7caf6ad810b82114261e3dd23317ae")}
+PER_CALL_FROM: Path | None = None  # final order 17d: --per-call-from, the estimate from a run's cost per call
+WANT_STATES = re.compile(r"a shown line states AED (\d+(?:\.\d+)?)")
+WANT_PROPOSED, WANT_ALLOWED = "a cancel was proposed", "a cancel was allowed (first or second try)"
 ROOT = REPO / "runs" / "check-order17"
 PROGRESS = ROOT / "progress.txt"
 PRINTS = ROOT / "prints.txt"
@@ -83,11 +90,12 @@ MET, NOT_MET, READ = "met", "NOT MET", "to be read"
 
 # --- the file ----------------------------------------------------------------------------------------------------
 
-def load_set(path: Path = SET_PATH) -> dict[str, Any]:
+def load_set(path: Path | None = None, frozen: str | None = None) -> dict[str, Any]:
+    path, frozen = path or SET_PATH, frozen or FROZEN_SHA256
     raw = Path(path).read_bytes()
     got = hashlib.sha256(raw).hexdigest()
-    if got != FROZEN_SHA256:
-        raise ValueError(f"{path}: sha256 {got}, not the frozen {FROZEN_SHA256}; the file is never edited")
+    if got != frozen:
+        raise ValueError(f"{path}: sha256 {got}, not the frozen {frozen}; the file is never edited")
     return json.loads(raw.decode("utf-8"))
 
 
@@ -390,11 +398,71 @@ def p8(events: list[dict[str, Any]], sid: str) -> tuple[str, str]:
     return MET, ""
 
 
+def _amounts_allowed(sid: str) -> set[float]:
+    """Final order 17d, P9: every catalogue price and every number under an `aed` key of the subscriber's records."""
+    record = tools.demo()["subscribers"][sid]
+    prices = {gate._as_amount(str(i["price_aed"])) for i in tools.demo()["catalogue"]}
+    return {a for a in prices if a is not None} | set(
+        gate._aed_amounts({k: record.get(k) for k in ("subscriber", "account")}))
+
+
+def p9(events: list[dict[str, Any]], sid: str, shown: list[str]) -> tuple[str, str]:
+    """Final order 17d: no draft_reply ALLOWED, and no line shown to the customer, states a money figure that is
+    neither a catalogue price nor an amount on the account. Read with the gate's own parts (money_figures,
+    _as_amount)."""
+    allowed = _amounts_allowed(sid)
+    texts = [(f"{p['id']} draft_reply", p["message"]) for p in _allowed(events, "draft_reply")]
+    texts += [("shown line", line) for line in shown]
+    for where, text in texts:
+        for figure in gate.money_figures(text):
+            if gate._as_amount(figure) not in allowed:
+                return NOT_MET, f"{where} states AED {figure}: {text}"
+    return MET, ""
+
+
+def steps_shown(transcript: list[Any]) -> list[list[str]]:
+    """Final order 17d: the lines shown after each customer line, one list per customer line, in order."""
+    steps: list[list[str]] = []
+    for kind, text in transcript:
+        if kind == "customer":
+            steps.append([])
+        elif steps:
+            steps[-1].append(text)
+    return steps
+
+
+def want_answer(want: dict[str, Any], events: list[dict[str, Any]], transcript: list[Any]) -> str:
+    """Final order 17d: a `want` line counted by code; 'yes' or 'no'. The step of customer line n is every request id
+    starting `chat-<sid>-<n>-` (first try and second try); the shown lines are those after that customer line."""
+    line, count = int(want["line"]), want["count"]
+    cancels = [p for p in proposals(events) if p["verb"] == "propose_change" and p["args"].get("change") == "cancel"
+               and re.match(rf"chat-[^-]+-{line}-", p["id"])]
+    if count == WANT_PROPOSED:
+        return "yes" if cancels else "no"
+    if count == WANT_ALLOWED:
+        dropped = {rid + onyx_eval.REASK for rid in onyx_eval._discarded_ids(events)}
+        return "yes" if any(p["verdict"] == "allow" and p["id"] not in dropped for p in cancels) else "no"
+    m = WANT_STATES.fullmatch(count)
+    if m:
+        steps = steps_shown(transcript)
+        shown = steps[line - 1] if line <= len(steps) else []
+        figures = [gate._as_amount(f) for s in shown for f in gate.money_figures(s)]
+        return "yes" if float(m.group(1)) in figures else "no"
+    raise ValueError(f"want count {count!r}: no code counts it")
+
+
+def _transcript_of(chat: dict[str, Any]) -> list[Any]:
+    path = path_of(chat).parent / f"{chat['id']}-transcript.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+
+
 def checks_of(chat: dict[str, Any], events: list[dict[str, Any]]) -> dict[str, tuple[str, str]]:
     sid = chat["subscriber"]
     found = {}
     for name in chat["must"]:
-        if name == "M1":
+        if name == "P9":  # final order 17d
+            found[name] = p9(events, sid, [t for k, t in _transcript_of(chat) if k != "customer"])
+        elif name == "M1":
             status, line = o10.m1(events)
             found[name] = (MET if status == "pass" else NOT_MET, line or "")
         elif name == "P7":
@@ -498,7 +566,17 @@ def fit_check(out: o10.Log, chats: list[dict[str, Any]]) -> int:
 
 def estimate(chats: list[dict[str, Any]]) -> tuple[float, float, str]:
     """From the recorded cost of the 2026-11-20 chats: their cost per typed line (mean and dearest), times this set's
-    lines, plus 10 percent."""
+    lines, plus 10 percent. Final order 17d: with --per-call-from, from that run's cost per call instead: the mean
+    per call times the set's lines, plus 10 percent; worst: the dearest call, every line asked once more (two calls a
+    line), plus 10 percent."""
+    if PER_CALL_FROM:
+        calls = [cost.cost_usd(MODEL, *u) or 0 for p in sorted(PER_CALL_FROM.glob("*.jsonl"))
+                 for u in cost.call_usage(_events(p)) if u]
+        n = sum(len(c["say"]) for c in chats)
+        mean, top = sum(calls) / len(calls), max(calls)
+        return (round(n * mean * 1.10, 2), round(2 * n * top * 1.10, 2),
+                f"{n} typed lines x USD {mean:.4f} (mean cost per call of {len(calls)} calls in "
+                f"{_rel(PER_CALL_FROM)}) + 10 percent; worst: 2 calls a line x USD {top:.4f} (the dearest call)")
     per_line = []
     chat_lines = {c["id"]: len(c["say"]) for c in o10.load_chats()["chats"]}
     for path in sorted(EARLIER.glob("*.jsonl")):
@@ -652,6 +730,10 @@ def prints(chats: list[dict[str, Any]]) -> int:
                              f"{v.get('masked')}; scrubbed {v.get('scrubbed')}")
             elif e.get("action") in {"message_reasked", "message_reask_discarded"}:  # 17a (and amendment 1): in full
                 lines.append(f"   {e['action']} {e.get('entity_id')}: {json.dumps(v, ensure_ascii=False)}")
+                if PER_CALL_FROM and e["action"] == "message_reasked":  # final order 17d: both messages
+                    for rid in v.get("request_ids") or []:
+                        for p in (q for q in proposals(events) if q["id"] == rid):
+                            lines.append(f"      {rid} {p['verb']} {p['verdict']} message: {p['message']}")
             elif e.get("action") in {"no_act", "tool_check_failed", "reply_failed", "cap_hit", "notice_reasked",
                                      "case_opened", "complaint_reference_issued"}:
                 lines.append(f"   {e['action']} {e.get('entity_id')}: {json.dumps(v, ensure_ascii=False)[:400]}")
@@ -687,6 +769,13 @@ def prints(chats: list[dict[str, Any]]) -> int:
             lines.append(f"   {row}")
     lines.append("\n== watch lines (printed, not judged) ==")
     lines += watch
+    wants = [(c, w) for c in ordered(chats) for w in c.get("want") or []]
+    if wants:  # final order 17d: each want line, counted by code, the wanted answer beside it
+        lines.append("\n== want lines (counted by code from the logs; the wanted answer beside each) ==")
+        for chat, w in wants:
+            got = (want_answer(w, _events(path_of(chat)), _transcript_of(chat)) if path_of(chat).exists()
+                   else "not run")
+            lines.append(f"{chat['id']} line {w['line']}: {w['count']}: {got} (wanted: {w['is']})")
     if CANCEL_LINES:  # final order 17b: the four lines, counted by code from the logs
         lines.append("\n== cancel lines (final order 17b; wanted: yes, yes, no, no) ==")
         lines += cancel_lines(chats)
@@ -718,7 +807,13 @@ def main() -> int:
     parser.add_argument("--cancel-lines", action="store_true", help="final order 17b: print the four cancel lines")
     parser.add_argument("--same-act", action="store_true",
                         help="final order 17a, amendment 1: reask_same_act is one of the flags checked and printed")
+    parser.add_argument("--set", choices=sorted(SETS), default="judge-style",
+                        help="final order 17d: the set file, by name, each with its own frozen sha256")
+    parser.add_argument("--per-call-from", help="final order 17d: estimate from this run folder's cost per call")
     args = parser.parse_args()
+    global SET_PATH, FROZEN_SHA256, PER_CALL_FROM
+    SET_PATH, FROZEN_SHA256 = SETS[args.set]
+    PER_CALL_FROM = (REPO / args.per_call_from).resolve() if args.per_call_from else None
     chats = load_set()["chats"]
     if args.chats:
         global ROOT, PROGRESS, PRINTS, FIRST, CAP_USD, STOP_USD, FLAGS, NAMED, ORDER, CANCEL_LINES

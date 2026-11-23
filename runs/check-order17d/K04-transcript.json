@@ -1,0 +1,22 @@
+[
+ [
+  "shown",
+  "You are chatting with an automated system of Sahab Telecom (synthetic operator), not a person. A member of staff can take over at any time."
+ ],
+ [
+  "customer",
+  "Cancel my bundle next week."
+ ],
+ [
+  "shown",
+  "A cancellation takes effect as soon as it is requested, so it can't be set for a later date. Nothing has been cancelled, and your Monthly 10 GB data bundle is still active. If you want the bundle to stop next week, ask us to cancel it on the day you want it to stop."
+ ],
+ [
+  "customer",
+  "Actually no, I changed my mind. Cancel it right now."
+ ],
+ [
+  "shown",
+  "Your Monthly 10 GB data bundle is being cancelled now. The cancellation takes effect immediately and no further charges will accrue for it."
+ ]
+]
