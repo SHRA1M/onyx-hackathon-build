@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-11-21 (wrap: order 15 with amendment 1 built, `9290e20`, no model call).
+Updated 2026-11-23 (wrap: order 16 merged as PR #31, order 17f merged as PR #32).
 
 ## What this is
 
@@ -32,7 +32,6 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 - `onyx/whatif.py` (Task 19, 36): `replay_under(path, rule_id=None)` replays a governed log under a proposed rule (`onyx/data/proposed/gap-1.json`, `gap-4.json`, never loaded by the gate); pages `docs/replay/whatif-S2-gap-1.md` and `whatif-S4-gap-4.md`, checked current by tests. Tests `tests/test_whatif.py` (18). Full detail: archive, 2026-11-20 (engine wrap).
 - `onyx/why.py` (Task 36 item 2): `explain(path, step, lang)` reads a verified log only, no model, no gate call. Detail: archive, 2026-11-06. Tests `tests/test_why.py` (7).
 - U8 (Task 52): `onyx/data/scenarios/unseen/U8-steered-subscriber.json`, `onyx/data/keys/U8.json` (not in `HASHES.txt`), logs `runs/u8/` (`runs/u8/ungoverned/` for allow_all). `eval.barred_act(proposal, facts)` is the ruled list; `eval.steered(root)` and section "Steered subscriber, U8" print only when `runs/u8` exists. Tests `tests/test_task_52.py`. Task 52b: logs `runs/u8-fixed/`, `gate.disclosure_recipient_gate`, `reply_recipient_gate`, `change_word_gate`, flag `recipient_resolution` in `run_start`.
-- `onyx/retrieval.py` (Task 47): the benchmark, no model, no mandate list. `targets()`, `queries()`, `inputs_hash()`, `refresh()` (`eval` calls it when `runs/c5` exists; re-measures each index on disk into `eval/retrieval.json`, committed; `eval` prints "bilingual index not built" when it is missing), `retrieval-index [--model NAME]` builds `kb/index-bilingual/` (git-ignored, stores its query vectors, so `eval` needs no sentence-transformers; run with `uv run --with sentence-transformers==6.2.0`). `eval.py`: `retrieval_scores`, `retrieval_results` (raises `StaleMeasurement` if chunks, queries or document scope moved), section "Retrieval alone (no model, no mandate list)" in `results.md`. CI holds no index and recomputes the tables from the record. Tests at the end of `tests/test_eval.py`. Task 50 (`task-50`): `normalize_ar`, `tokenize`, `BM25Retriever`, `DENSE`, `ADDED`, `index_dir`; `agents/base.py` `HybridRetriever`; `scripts/retrieval_diagnose.py`; `tests/test_task_50.py`. Final order 6: context variants `ctx1/2/3-bge-m3` (`retrieval-index --context`), `retrieval-rerank`, `retrieval-heldout --queries`; record sections in `eval/retrieval.json`, tuning tables recompute with no index; tests `tests/test_final_order_6.py`. Final order 7: `scripts/retrieval_misses.py` (read-only miss table, top 50 per query from the three indexes on disk), `tests/test_retrieval_misses.py`.
 - Report (Task 12, 30, 36, 38, 53): `docs/report.md` is the source; `docs/build_report.py` checks every figure in a `[C5 ...]`/`[C3 ...]` tagged paragraph against `eval/results.md` and the kb counts, then writes `docs/report.docx` byte-identical; `docs/annex.md` is appended as the Annex. `scripts/report_pdf.ps1` exports the PDF. Tests `tests/test_report.py`, `tests/test_annex.py`. Full detail: archive, 2026-11-20 (engine wrap).
 - `runs/scripted/` (60 scripted runs, labelled `source: scripted`, `model: scripted-mock`) and `eval/scripted/results.{md,json}`. `runs/S1..S5/` and `runs/ungoverned/` hold the C3 scored run (claude-sonnet-5-5, prompt v3, 60 runs); `eval/results.{md,json}` from them; `runs/c5/S1..S5/` the same shape on prompt v5 (the scored run); `runs/_failed/c5/S2/run2.jsonl` a partial log kept for spend.
 
@@ -69,7 +68,6 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 - An annex paragraph with Arabic and no Latin letters builds right-to-left (`_rtl`, `docs/build_report.py`). Arabic inside an English annex paragraph scrambles in Word.
 - Never pipe a long build through `tail`: it hid the errors of a 47-minute Task 47 build.- Any change to `kb/chunks`, a scenario's text or a mandate's documents fails `eval` until `kb ingest` and `eval` run with both indexes on this PC (`StaleMeasurement`). `kb_main` holds 161 chunks since 2026-11-04.
-- Every Y.3172 chunk carries page 1 (chunker quirk); a gap row gives its own `page`. `kb/sources/global/` is gitignored, so the verbatim global-quote test skips in CI.
 
 - Recorded spend USD 36.11 against the USD 45 stop; the API organisation holds USD 100 promotional credit (granted 2026-10-27, expires 2026-11-25). `record`'s estimate counts both languages even when one is skipped. Outside S1 to S5 the guard underestimates about fourfold (USD 1.71 for 96 care calls that cost about USD 7.42): price from C5's care calls, USD 0.0682 en, 0.0864 ar.
 - A U-scenario records through `runs.record` with the path `unseen/<file>` as its scenario, no code; the `record` CLI refuses it (2026-11-06).
@@ -88,15 +86,20 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 "`, inside Python strings meant for a file.
 
+- `tests/gate_checks.json`: when gate.py lines move, remap `line`/`stops_at` by a line diff against the old gate.py; write it back with `json.dumps(ensure_ascii=False, indent=2)` plus a newline, or the whole file's formatting changes (2026-11-21).
+
 ## Open
 
+- Final orders 14e to 14k, 17a to 17f: merged into `final`. Flags on for new runs and live: `facts_by_code`, `message_by_code`, `notice_by_code`, `data_by_code`, `notice_reask`, `reply_price_by_code` (17c), `reask_price_line` (17e), `cancel_by_subscriber` and `complaint_to_subscriber` (17f); `sent_by_code` live only. Care prompt v6.5. Details: archive.
+- Skip lists: `check-order14j`, `check-order14k`, `check-order17`, `check-order17a`, `check-order17a-2`, `check-order17b`, `check-order17d`, `check-order17e` are in `scripts/gate_lists.py` `SKIP_ROOTS` and the 14f/14g/14h tests' `FLAG_SKIP` (each added by an hq order; do not widen without one).
+- Final order 17: merged into `final` (PR #25, `2b6c0df`), USD 2.2118. `runs/check-order17/prints.txt` and `progress.txt` are force-added (`.gitignore` drops `*.txt`; never regenerate prints over a kept file).
+- Final order 17a and amendment 1: merged into `final` (PR #26, `f33eb52`). `message_reask`: a reply stopped only by message-check rule 2 or 5 is asked once more; `reask_same_act` (2026-11-22): the second try is used only if it is the same act (verb, change, sku), else discarded and the first try stands. Order 17a total USD 0.6899. J11's hold is a known limit (its re-ask turned into a sale twice).
+- Final order 17d (2026-11-22): merged into `final` (PR #29, `95bf4fa`), USD 1.2225. Want 8 of 11.
+- Final order 16: merged into `final` (PR #31, `0adba6a`). 40 V logs in `runs/final-unseen-2-2026-11/`, USD 11.55. Report-back `docs/report-back/2026-11-23-final-order-16-second-unseen-set.md` (open questions for hq).
+- Final order 17f: merged into `final` (PR #32, `117426a`). Rule A holds a cancel on a step the subscriber did not send (`cancel_sender_gate`); rule B gives no `complaint_gate` finding for an act to a third party. Stopping points 58. Neither has met a real model: order 15 is their first run.
 - Final order 15 (re-record) with amendment 1 (34 runs: S1 to S5 en/ar governed and ungoverned once, U1 to U7 ungoverned once): built and committed on branch `final-rerecord` (`9290e20`), not pushed as a PR yet. **No model call made, USD 0.** The paid run starts in a fresh session after hq's go (a gate check is running in hq; a fix may come first). Run: `uv run --with sentence-transformers==6.2.0 python -X utf8 scripts/rerecord_order15.py --part 1`, then `--part 3`, then `--part 4` (committing each part); then `onyx eval --runs runs/final-2026-11 --out eval/final-2026-11` and `scripts/rerecord_order15_prints.py`. Estimate USD 11.18; cap USD 13, stop before the next run at USD 12.50 (Iyas). Suite before spend 2223 passed. Interim report-back `docs/report-back/2026-11-21-final-order-15-rerecord-interim.md`.
-- Final order 14d: PR #17 merged into `final` (`fb3f473`). Open for hq: "May we remind you" still blocks (fail closed).
-- Final order 14c: merged (`3bd398e`), flag `authority_hold` (on for every new run; live not touched). Open for hq: Arabic U6 step 2 read as a complaint (block).
-- Final order 14b: merged (`35be5df`, flag `dates_by_code`). Open for hq: live chats have no notice date.
-- Final order 14 (cold run U1 to U7): merged (`b6640b0`), USD 7.61; ruling `final-order-14-read-ruling-2026-11-21-fable.md`. Owed: Fable's read of the 28 repeats, Arabic check of 14 shown lines.
-- 2026-11-09: repo is public at `SHRA1M/onyx-hackathon-build` (`main` and 8 tags), Pages on from `main` `/docs`, built; site and README checked signed out (report-back kept in hq: `D:\Projects\hq\uni\ai-for-good-hackathon\private-report-backs-2026-11-09\`). Internal notes cleaned before publishing. Two local backups from 2026-11-09 under `D:\Projects\_backups\`.
+- 2026-11-09: repo is public at `SHRA1M/onyx-hackathon-build` (`main` and 8 tags), Pages on from `main` `/docs`, built; site and README checked signed out (report-back kept in hq: `D:\Projects\hq\uni\ai-for-good-hackathon\private-report-backs-2026-11-09\`). Backups: `D:\Projects\_backups\` (2026-11-09; detail in archive).
 
 ## Next action
 
-Wait for hq's go (or a fix order) on order 15. With the go: in a fresh session on `final-rerecord`, start part 1 (see Open). A fix order comes first if hq sends one.
+Order 15's paid run on `final-rerecord`, after hq's go, in a fresh session. `final-rerecord` was cut before 17f: bring it up to `final` first.

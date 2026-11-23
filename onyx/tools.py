@@ -38,7 +38,7 @@ NO_ACT_KINDS = ("greeting", "clarify", "out_of_scope", "closing")
 # carry asks_for_person, required like consumer_complaint. It never reaches the gate (not in fields() or gate_fields());
 # the live session reads it. v6 and v6.1 tools are unchanged.
 PERSON = "asks_for_person"
-PERSON_PROMPTS = ("v6.2",)
+PERSON_PROMPTS = ("v6.2", "v6.3", "v6.4", "v6.5")  # 14j: v6.3 is v6.2 plus one sentence; 17b: v6.4 is v6.3 plus one; 17e: v6.5
 PERSON_SCHEMA = {"type": "boolean", "description": "true if the customer asks to talk to a person, a human, an agent "
                  "or staff instead of the automated system; otherwise false"}
 
@@ -104,6 +104,16 @@ DESCRIPTIONS = {
 @lru_cache(maxsize=1)
 def tool_sets() -> dict[str, Any]:
     return json.loads((data.DATA_DIR / "tool_sets.json").read_text(encoding="utf-8"))["sets"]
+
+
+# Final order 14e (rule 5): two yes/no attributes on each demo.json catalogue item, read by the gate only. They are
+# never shown to the model: the live session leaves them out of the catalogue it releases (no model input changes).
+CODE_ONLY_ATTRIBUTES = ("third_party", "out_of_bundle")
+
+
+def shown_catalogue() -> list[dict[str, Any]]:
+    """demo.json's catalogue as the model is shown it: without the code-only attributes."""
+    return [{k: v for k, v in item.items() if k not in CODE_ONLY_ATTRIBUTES} for item in demo()["catalogue"]]
 
 
 @lru_cache(maxsize=1)

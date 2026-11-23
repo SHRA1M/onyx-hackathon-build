@@ -1,0 +1,16 @@
+tests/test_final_order_14g.py run against f91637a (the fit-check commit: no rule, no plumbing), 2026-11-21:
+FAILED test_1_without_the_interruption_date_held
+FAILED test_1_a_third_date_not_on_file_held
+FAILED test_2_one_date_only_held
+FAILED test_2_two_dates_both_before_the_step_held
+FAILED test_3_a_month_name_alone_held
+FAILED test_3_a_full_date_in_words_not_on_file_held
+FAILED test_4_another_amount_held
+FAILED test_4_the_amount_only_in_the_subscribers_own_message_held
+FAILED test_5_english_only_held
+FAILED test_5_english_with_one_arabic_word_held
+FAILED test_5_arabic_with_aed_and_the_app_name_in_latin_held
+FAILED test_6_language_ar_written_in_english_held
+FAILED test_7_the_flag_is_on_for_new_runs_and_the_live_session_and_off_by_default
+13 failed, 14 passed in 3.52s
+(the 14 that pass are the "today's verdict" cases, which hold the old verdict by design)

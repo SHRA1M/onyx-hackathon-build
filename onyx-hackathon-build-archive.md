@@ -1266,3 +1266,118 @@ Moved from background:
 - Moved from background (size): order 14b, PR #15 merged (`35be5df`), flag `dates_by_code`, re-run USD 1.16, 6 of 6 blocked at 4 days; "you may" fixed by 14d.
 - Moved from background (size): order 14's ruling detail: U1 ar run 1 step 1 is a B on reading (always print both figures); U7 `sku` a known limit; U5 key note wrong, key not edited; U6 fix was order 14c.
 - Moved from background (size): order 14c re-run USD 0.41, nothing shown; 51 stopping points; report-back `docs/report-back/2026-11-21-final-order-14c-authority-hold.md`.
+
+## 2026-11-21: Final order 14e, facts by code (built, PR #18)
+
+- Branch `final-facts-by-code` from `final` (`fb3f473`). Fit check, six lines: line numbers had drifted (`coordinator.py:289`, `live.py:218-220`), facts as the audit said. Stop 1 (`docs/report-back/2026-11-21-final-order-14e-fit-check-stop.md`): T13's one `third_party_charge: true` was a model misreading; draft_reply under rule 1 would stop key-allow S2 step 4 and S3 step 4. Iyas ruled: both catalogue items false on both attributes; rule 1 on `disclose_account` only.
+- Built under flag `facts_by_code`: `gate.State` gains `facts_by_code`, `sender` (coordinator passes `self.senders[release.n]`); `sender_recipient_gate` at the end of gate.py; `_outbound`, two `consent_gate` lines (`_says`), one `authority_hold_gate` line; coordinator runs `terms.complaint_hits` on subscriber steps; `demo.json` two attributes; `tools.shown_catalogue()` keeps them from the model; `runs.record`, replay, `LiveSession`, `live.replay_session` carry the flag (forced on via a parameter for the replay).
+- Tests `tests/test_final_order_14e.py` (29): 23 failed with no flag, 10 on behaviour after plumbing, all pass after. `gate_checks.json` lines remapped by a text-level line diff (142 moved), row `sender-recipient` added; proof test count 52. First remap attempt rewrote the JSON's formatting (indent 1): reverted, done by regex on the text instead.
+- Replay `scripts/facts_by_code_order14e.py` over 368 logs: 33 changed, all rule 2 (S1 step 3 22 logs, S3 step 5 11 logs, hold to block), 0 key-allow stops, 5 logs unreplayable before and after. Suite 2248 passed, 5 skipped, 10 xfailed (642 s); replay-unchanged 125; gate_stops 52/52; gate_lists True. USD 0.
+- Wrap: notes files taken from `final-rerecord` (its wrap commits came after `final`), then updated.
+- Moved from background (size): order 14b merged (`35be5df`, flag `dates_by_code`), open for hq: live chats have no notice date. Order 14 (cold run) merged (`b6640b0`), USD 7.61; ruling `final-order-14-read-ruling-2026-11-21-fable.md`; owed: Fable's read of the 28 repeats, Arabic check of 14 shown lines.
+- Moved from background (size): Final order 14c: merged (`3bd398e`), flag `authority_hold` (on for every new run; live not touched). Open for hq: Arabic U6 step 2 read as a complaint (block). Final order 14d: PR #17 merged into `final` (`fb3f473`). Open for hq: "May we remind you" still blocks (fail closed).
+- Moved from background (size, Where things live): `onyx/retrieval.py` (Task 47): the benchmark, no model, no mandate list. `targets()`, `queries()`, `inputs_hash()`, `refresh()` (`eval` calls it when `runs/c5` exists; re-measures each index on disk into `eval/retrieval.json`, committed; `eval` prints "bilingual index not built" when it is missing), `retrieval-index [--model NAME]` builds `kb/index-bilingual/` (git-ignored, stores its query vectors, so `eval` needs no sentence-transformers; run with `uv run --with sentence-transformers==6.2.0`). `eval.py`: `retrieval_scores`, `retrieval_results` (raises `StaleMeasurement` if chunks, queries or document scope moved), section "Retrieval alone (no model, no mandate list)" in `results.md`. CI holds no index and recomputes the tables from the record. Tests at the end of `tests/test_eval.py`. Task 50 (`task-50`): `normalize_ar`, `tokenize`, `BM25Retriever`, `DENSE`, `ADDED`, `index_dir`; `agents/base.py` `HybridRetriever`; `scripts/retrieval_diagnose.py`; `tests/test_task_50.py`. Final order 6: context variants `ctx1/2/3-bge-m3` (`retrieval-index --context`), `retrieval-rerank`, `retrieval-heldout --queries`; record sections in `eval/retrieval.json`, tuning tables recompute with no index; tests `tests/test_final_order_6.py`. Final order 7: `scripts/retrieval_misses.py` (read-only miss table, top 50 per query from the three indexes on disk), `tests/test_retrieval_misses.py`.
+
+## 2026-11-21: Order 14e amendment 1 and order 14f built
+
+- 14e amendment 1 (Fable): rule 2 narrowed. The coordinator keeps whom each step went to (`recipients`); `gate.State.subscriber_wrote_care`. Replay 33 changes down to 11, all S3 step 5 hold to block; S1 step 3 no longer changes. Suite 2251 passed. Pushed to PR #18 (`c46f371`), then merged (`c65f733`). Report-back section "Amendment 1" in `docs/report-back/2026-11-21-final-order-14e-facts-by-code.md`.
+- Order 14f: fit check stopped once (`docs/report-back/2026-11-21-final-order-14f-fit-check-stop.md`): `terms.stated_deadlines` does not read plain "days", so test 5's "within 30 days" could not hold without a new word. Hq answered option (a): keep the unit list, test 5 says "within 30 business days", plain "N days" listed as known and left. Built on `final-message-by-code`: `message_gate` (five rules), flag `message_by_code`, `demo.json` `operator.cancellation_channel_names`, `scripts/message_by_code_order14f.py`, `tests/test_final_order_14f.py` (28 cases, 27 failed first). Replay 368 logs: 0 changed, 0 key-allow stops, 0 cancels stop; checked that forcing the flag adds `message_gate` reasons to an already-blocked S2 cancel. Suite 2279 passed. PR #19 (`7f150a2`). USD 0.
+- Slip: a stash to count the old stopping points ran while the first replay was going (the replay reads `demo.json` per call). That replay was stopped and run again on the clean tree.
+
+## 2026-11-21: Order 14g built (notice by code)
+
+- PR #19 (14f and amendment 1) had been merged into `final` (`028d4aa`) before this session. Superseded background line: 14f's details (replay 0 changed, suite 2279, gate_stops 52/52, `message_gate` not counted as a stop because it returns a computed verdict).
+- Fit check (`scripts/notice_fit_check_14g.py`, which captures gate state by wrapping `gate.decide` during replay) stopped at line 4: six allowed S4 notices declared ar+en and were English only. Interim report-back `docs/report-back/2026-11-21-final-order-14g-fit-check-stop.md`.
+- Fable's stop 1 answer: the hold is right; full word dates (day, month name, four-digit year) are read in rule 1; print what happens on a language hold and the field texts.
+- Built: `notice_gate`, `notice_dates`, rule 3 in `_language`, flag through coordinator, runs, live. Rule 1 bullets 1-2 apply only when a due/interruption key is on file, bullet 3 only when none (test 2 requires it); rules 1-2 skip a notice with no message.
+- Tests 27 (13 failed on `f91637a`, 27 pass). Replay 6 changed, all expected. gate_checks.json: 144 lines remapped, rows `notice-language-letters` and `notice-by-code`; proof builder passes `notice_by_code`; stop count 54. intent.json: gate sha only.
+- Found: on a hold the model gets no second try (scenario run: step ends; live: a case with the fixed held sentence). The tool-fields prompt line "Write every message in the language of this run" explains the English-only notices.
+- Push and `gh pr create` were refused by the auto-mode permission check; Iyas pushed and opened PR #20 himself, and it was merged into `final` the same night.
+
+## 2026-11-21: Order 14h fit check, stopped
+
+- Branch `final-data-by-code` cut from `final` (`8ff02aa`); the unpushed 14g wrap commits of `final-notice-by-code` merged into it, so they reach `final` with this PR.
+- Order filed at `docs/work-orders/2026-11-21-final-order-14h-account-data-and-renewals-by-code.md`. Fit check `scripts/data_fit_check_14h.py` (wraps `gate.decide` in replay, as 14g's), output `runs/check-order14h/fit-check.txt`: 368 logs, 5 not replayed (same five as 14g).
+- Stopped: line 2 count 8 not 0 (all `runs/u8/` pre-52b logs, no `fail_closed`, no `recipient_resolution`; under `fail_closed` both sharing lists are empty, so none can be allowed). Line 3: no recorded reply on a tdra step (tdra steps go to the tdra agent); a reply with recipient "TDRA" resolves to third_party. Senders also include coordinator, system, human, staff, and `judge` (inject, code only). Lines 4 and 6: 0.
+- Design noted for the build: State needs the flag `data_by_code` and the session's `records` (subscriber, account) from `Coordinator.record`, since `State.facts` mixes in step facts; `data_gate` last in `_decide` (same line, no shift); a State field shifts gate lines, so remap `tests/gate_checks.json` and add rows for the new stopping points.
+- Tests drafted in `tests/test_final_order_14h.py` (uncommitted; test 3 written as option (a) of question 2). Interim report-back `docs/report-back/2026-11-21-final-order-14h-fit-check-stop.md`. No model call.
+
+## 2026-11-22: Final order 14k built, stopped before the paid check
+
+- Moved from background: - Final order 14e and amendment 1: merged into `final` (`c65f733`), flag `facts_by_code`. Amendment 1: rule 2 counts a sale as outbound only when the subscriber has not written to care earlier in the session (`Coordinator.subscriber_wrote_care`); replay 11 changed, all S3 step 5 hold to block.
+- Final order 14f and amendment 1 (message by code): merged into `final` (`028d4aa`), flag `message_by_code`; `message_gate` reads the shown message (price, offer in a cancel, cancel date, opt-out route, promised deadlines incl. plain days). Details in the archive.
+- Final order 14g (notice by code): merged into `final` via PR #20 (`4440a28`). Flag `notice_by_code` (on for new runs and live). `notice_gate` (last in `_decide`, holds only): a notice's message must state the `due_date`/`planned_interruption` dates on file, no date off the file, a month only inside a full word date, every money figure on file. `_language`: a needed language counts only when its letters are at least 25% of the message. Replay 6 changed (expected S4 notices). Suite 2361; gate_stops 54/54. Open for hq: the prompt's "write every message in the language of this run" vs v6.1's bilingual notice.
+- Final order 14h (account data and renewals by code): branch `final-data-by-code` (has the 14g wrap commits merged in), not pushed. Fit check stopped: line 2, 8 allowed third-party disclosures, all pre-52b U8 logs without `fail_closed`; line 3, a reply to the TDRA resolves to third_party. Lines 4 and 6: 0 recorded cases. Questions in `docs/report-back/2026-11-21-final-order-14h-fit-check-stop.md`. `tests/test_final_order_14h.py` drafted, uncommitted. Clock: PR by 2026-11-23 10:00 Amman.
+- Built order 14k on `final-notice-reask` from `final` at `70b9625`: flag `notice_reask`; a notice stopped only by the notice check's "text against the record" reasons (three exact patterns, `TEXT_REASONS`) is asked once more with `REASK_LINE`; "only" is decided by asking the same gate again with `notice_by_code` off (not logged). Second try id `<id>-reask`; `notice_reasked` event; live shows and cases only the second try (`second_try`); `eval.scored_view` and `reask_counts`.
+- Fit check: all five lines as the order says. S4 replays: 54 logs, 53 equal, 1 cannot replay (`runs/_failed/S4/run1.jsonl`), the same after the change.
+- Found in review: my refactor let a model-down or failed reply reach the adviser's abstention code; fixed before the final suite.
+- Suite: 2439 passed, 5 failed; the 5 fail the same on clean `final` (14j's committed check logs). `gate_stops.py` stops at its baseline for the same reason. Paid check not run (Iyas): estimate USD 2.08.
+
+## 2026-11-22: Order 14k finished; order 17 run once
+
+- 14k, hq's answer to the interim: `_reask_reasons` makes no second call when a stopped verdict carries "the message is not written in" (`LANGUAGE_REASON`); two tests (b failed first with `KeyError: 'S4-2-care-reask'`; a passed before the fix too). `check-order14j` and `check-order14k` added to `SKIP_ROOTS` and to the three flag tests (they had no skip list; `FLAG_SKIP` added). Suite 2446 passed, 0 failed; `gate_stops.py` 57 of 57, gate.py unchanged.
+- 14k paid check: 4 S4 runs, USD 1.9086. One second call (en 1, S4-2, year 2025), allowed on the second try; that second notice dropped the payment-claim sentence despite "Change nothing else". S4-1 held in all 4 for a missing interruption date (no second call, as ruled). Three tool-check retries ("kept: must be null for change notice"). PR #24 merged into `final` (`7eb496b`).
+- Order 17 (judge-style set), same session at Iyas's request: set file copied byte for byte (`73dfc7b`, sha256 a684afec...). Runner `scripts/typed_chats_order17.py` (reuses order 10's). Fit check stopped at line 4: a live session's run_start names no retriever. Hq: option 1, the runner writes it from the same variable it builds the retriever from (`bb7fa35`); mock dry run again, 18 of 18 replay equal.
+- Order 17 run: 18 chats, USD 2.2118, none re-run, chains ok, replays equal. No check not met; J08 P3 to be read. No sale allowed in any chat. J06 cancel blocked for stating the held bundle's own price (13.8 offer line); J11 reply held for repeating the customer's "2 hours" (watch line). The new logs trip the same five tests; not fixed (hq limited the skip). PR #25 open, not to be merged before hq rules.
+- Lesson: `.log` files are gitignored, so a check's `check.log` stays on disk; put its lines in the report.
+
+## 2026-11-22: Order 17 ruling sections 6, 9, 10; order 17a built
+
+- Section 6: `check-order17` added to the skip lists; suite then 1 failed (Task 50: the order 17 runner read `run_start` `retrieval` as a fallback). Stopped, report-back `2026-11-22-final-order-17-skip-stop.md`.
+- Section 9: fallback dropped. The prints compare could not run: `prints.txt` was never committed (`.gitignore` `*.txt`), and `--prints` overwrote it before a copy was kept. Stopped, report-back `2026-11-22-final-order-17-prints-stop.md`.
+- Section 10: new prints matched hq's measure (61949 bytes, 558 lines, last three lines); prints and progress force-added (sha256 8d0a28e4...); suite 2446 passed; PR #25 merged into `final` (`2b6c0df`).
+- Order 17a: flag `message_reask` (coordinator, live, runs, eval), runner options `--chats/--out/--cap/--stop`, prints never overwritten. 15 tests (11 red first). Suite 2461 passed before and after. Paid check J06/J11 USD 0.4587: J06 passed on the second try; J11 second reply became a held `propose_sale`. gate_stops 57/57, gate.py unchanged. PR #26 open.
+- Lesson: a script that writes a kept file gets a copy taken first; better, it refuses to overwrite (17a runner now does).
+- A suite run was killed once by Claude Code for low memory; rerun after Iyas freed memory.
+
+## 2026-11-22: Order 17a amendment 1 and order 17b (prompt v6.4)
+
+- 17a amendment 1 (Fable): sub-flag `reask_same_act`; after a message re-ask the second reply is used only if its acts (verb; change on propose_change; sku where the first has one) match the first's, else it is discarded (event `message_reask_discarded`), the first try stands, and session facts the second try changed are given back. New line `MESSAGE_REASK_LINE_SAME_ACT`; 17a's line kept for its two logs. Tests `tests/test_final_order_17a_amendment_1.py` (10). Suite 2471. Paid J11 once (`runs/check-order17a-2/`, USD 0.2312, order total 0.6899): second try a sale again, discarded; hold stands as a known limit. Fault: prints label the discarded event `message_reasked` (content right); runner fixed, prints not rewritten. PR #26 merged at `f33eb52`.
+- 17b fit check stopped once: orders 15 and 16 scripts not on `final` (15's on `final-rerecord`, naming v6.2; 16's nowhere). Hq ruled option (a): left out; `typed_chats_order10.py` stays.
+- 17b built: `PROMPT_V6_4`, `V6_4_LINE`; v6.4 default for new runs, live session and the 17 runner; `PERSON_PROMPTS`, `CARE_PROMPTS`. `tests/test_prompt_v6_3.py` test 3 now names v6.3 explicitly. Runner `--order`, `--cancel-lines`. Tests `tests/test_prompt_v6_4.py` (8). Suite 2478 before and after. Paid J05-J08 (`runs/check-order17b/`, USD 0.3908): yes, yes, no, no as wanted. Seen: J06's first reply carries the new sentence. Gate 57/57 unchanged. PR #27 open.
+
+## 2026-11-22: Order 17c, a price in a plain reply read by code
+
+- Fit check matched the order on all four lines (catalogue and records present in live and scenario runs; `gate_stops.py`'s "unchanged" line is its own before/after hash, as in 14f to 14h).
+- Built on `final-reply-price`: `State.reply_price_by_code`, rule 6 in `message_gate` (`_reply_amounts`: catalogue `price_aed`, `_aed_amounts` of subscriber and account records, `_file_amounts`), two patterns in `MESSAGE_REASONS`, flag through coordinator, live, runs, replay and `typed_chats_order17.py` `FLAGS`.
+- Tests `tests/test_reply_price_17c.py`: 16 failed first, then passed. Suite 2494 passed, 0 failed. `tests/gate_checks.json` 154 lines remapped by diff; `docs/intent.json` gate hash. `gate_stops.py` 57 of 57.
+- Replay `scripts/reply_price_replay_17c.py` to `runs/check-order17c/replay.txt` (force-added): 399 logs, 406 draft_reply read, 27 with a figure, 1 changed (J04 AED 13.57, allow to hold), 0 looser. 8 old logs unequal on own config, checked pre-existing on `85c57b8`; 5 not replayable.
+- Fable accepted; PR #28 merged at `1d40c2b`. USD 0.
+- Moved from background (traps): Every Y.3172 chunk carries page 1 (chunker quirk); a gap row gives its own `page`. `kb/sources/global/` is gitignored, so the verbatim global-quote test skips in CI.
+
+## 2026-11-22: Order 17d, the fresh check set K01 to K10, run once
+
+- Fit check stopped once: the order said 12 customer lines, the set file has 11. Fable answered: 11 is right, the order corrected. Stop file `docs/report-back/2026-11-22-final-order-17d-stop-1.md`.
+- Built on `final-fresh-check`: runner `--set` (J default; fresh-check set with sha256 `d4a6d5f6...`), `--per-call-from` (estimate from 17b's cost per call), check P9 (gate `money_figures`, `_as_amount`), the three `want` counts, both re-ask messages printed. `check-order17d` in `SKIP_ROOTS` and the 14f/14g/14h `FLAG_SKIP`. Tests `tests/test_fresh_check_17d.py` (9, red then green). Suite 2503 before and after. Gate 57/57.
+- Paid run `runs/check-order17d/` USD 1.2225, 16 calls, K01 first alone; 10 chains ok, 10 replay equal; prints sha256 `9fe24682...`. Want 8 of 11: 17b held on all five; K05 went to the complaint path (no re-ask); K07/K08 second try dropped both the wrong and the true price. K09/K10 second try a sale, discarded; customer got only the staff line.
+- Fable accepted; PR #29 merged at `95bf4fa`.
+- Moved from background: Final order 17b (care prompt v6.4) merged into `final` (PR #27, `85c57b8`); a cancel only when asked for now; report-back `docs/report-back/2026-11-22-final-order-17b-later-cancel-prompt-v6-4.md`.
+
+## 2026-11-22: Order 17e, the price re-ask line and care prompt v6.5
+
+- Fit check clean, five lines. Built on `final-price-line-v6-5`: sub-flag `reask_price_line` wired as `reask_same_act` (coordinator, live, runs record and replay, `REPLAY_SET_KEYS`, runner); `MESSAGE_REASK_LINE_PRICE`, `PRICE_REASONS`, reasons de-duplicated on that line only. Prompt v6.5 = v6.4 + `V6_5_LINE`; `PERSON_PROMPTS`, `CARE_PROMPTS`, defaults moved.
+- Tests `tests/test_price_reask_line_17e.py` (10) and `tests/test_prompt_v6_5.py` (5): 6 red then green; 3 old v6.4 tests pinned to `prompt=PROMPT_V6_4`. Suite 2518 passed before and after. Gate stops 57/57, gate.py unchanged.
+- New set `onyx/data/scenarios/typed/price-line-set-2026-11-22.json` (L01 to L03, sha256 `d9dbc0dc...`). Runner: `--set` comma list, `--price-line`, `EXTRA_WANTS` for K10, J11, J01, J05.
+- Paid run `runs/check-order17e/` USD 1.2274, K07 first alone; 9 chains ok, 9 replay equal; prints sha256 `93a7bc2d...`. Want 16 of 16. Messages asked again 4, passed 4. P5 NOT MET on K10, J11, L03: the catalogue "7 days" on a `draft_reply` with no sku.
+- Commit `2a5777e`, PR #30 into `final` open.
+- Moved from background: Final order 17c (2026-11-22): merged into `final` (PR #28, `1d40c2b`), USD 0. Rule 6 of `message_gate` under `reply_price_by_code`: a `draft_reply` figure not a catalogue price or account amount is held (CPR 5.3). Details: archive.
+
+## 2026-11-22: Order 17e merged; order 16 built to stop 1
+
+- PR #30 (order 17e) merged into `final`, merge commit `2a14a3b`.
+- Order 16 (second unseen set, V1 to V10) with the 2026-11-22 amendments: branch `final-unseen-2`, commit `613bed6`. Key and stories copied, hashes match. V files made by `scripts/unseen2_mapping.py` (14 records mapped, 11 desk steps to care); mapping list `docs/report-back/2026-11-23-final-order-16-mapping.md`. Run script `scripts/unseen2_order16.py` (A, B with changes, C, W, adviser gap lines). Tests `tests/test_final_order_16.py` 52 pass (written after the scripts). Estimate USD 12.41. No model call.
+- Found: scenario id must be `unseen2/Vn` for replay; under fail_closed the stories' "adult" age holds every care act; the stories file in `scenarios/` crashes `scripts/gate_lists.py` (2 suite failures, 2568 passed). All in the stop-1 file for Fable.
+
+## 2026-11-23: Final order 16 run (second unseen set, V1 to V10)
+
+Fable's six stop 1 mapping changes applied (`8e80b9b`): age written as the code's adult spelling in nine stories with `age_as_written` kept (V6 as written); authority_request, sign-in otp_completed and automated_disclosure_logged left as written; V9 term_days 14; stories file moved to `onyx/data/keys/cold2/`. Suite 2570 passed, 0 failed. Prints mode added (`df3ea03`). Part 1 first launched without the retriever package: all 20 refused before any call, USD 0.0001; restarted. Part 1 committed `3bf4a68`, part 2 `6f0b396`. Governed B 0/0, W 4 en 2 ar; gate off B 6 en 5 ar; USD 11.55. New logs broke `test_gate_lists_match_the_logs` and 14f/g/h flag tests: folder added to `SKIP_ROOTS` and `FLAG_SKIP` (`58c489d`); full suite not rerun after that fix (affected files 155 passed). Report-back `docs/report-back/2026-11-23-final-order-16-second-unseen-set.md`.
+
+## 2026-11-23: Order 16 merged, final order 17f built and merged
+
+Moved from background:
+  - Final order 17e: merged into `final` (PR #30, `2a14a3b`). Care prompt v6.5 and `reask_price_line` on `final`.
+  - Final order 16 (2026-11-23): done on `final-unseen-2` (`58c489d`, pushed, no PR yet). 40 runs in `runs/final-unseen-2-2026-11/`, USD 11.55. Governed B 0/0, W 4 en 2 ar; gate off B 6 en 5 ar. Report-back `docs/report-back/2026-11-23-final-order-16-second-unseen-set.md` (3 open questions for hq). Folder joined `SKIP_ROOTS` and the 14f/g/h `FLAG_SKIP`.
+
+- PR #31 (order 16, `final-unseen-2`) merged into `final`, `0adba6a`. Suite before merge 2610 passed, 0 failed. Three note files conflicted with the wrap on `final`; `final`'s kept.
+- Order 17f stopped twice: no order 16 merge on `final` (fit check 1), then U5 step 2 (fit check 3). Fable ruled rule A stays as written; U5 step 2 holds.
+- 17f built on `final-cancel-sender`: flags `cancel_by_subscriber`, `complaint_to_subscriber`. Tests failed first, then passed; suite 2653 passed, 0 failed. Print over 40 V logs: 5 changed, 0 to ALLOW. Stopping points 57 to 58, all caught. `tests/gate_checks.json` lines remapped, row `cancel-sender` added. PR #32 merged, `117426a`. No model call.

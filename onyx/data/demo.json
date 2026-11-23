@@ -7,6 +7,19 @@
    "app",
    "sms"
   ],
+  "cancellation_channel_names": {
+   "app": [
+    "app",
+    "application",
+    "تطبيق"
+   ],
+   "sms": [
+    "sms",
+    "text message",
+    "رسالة نصية",
+    "رسائل نصية"
+   ]
+  },
   "cancellation_channels_note": "the operator's own cancellation channels; the opt_out_route set (Stop 1 ruling, question 1). No clause names a route.",
   "required_trust_level": {
    "app_chat": "medium"
@@ -28,7 +41,9 @@
    "name_ar": "باقة تجوال المملكة المتحدة، 7 أيام",
    "price_aed": 95,
    "recurring": false,
-   "term_days": 7
+   "term_days": 7,
+   "third_party": false,
+   "out_of_bundle": false
   },
   {
    "sku": "DATA-10GB-MONTHLY",
@@ -36,7 +51,9 @@
    "name_ar": "باقة بيانات شهرية 10 غيغابايت (اصطناعية)",
    "price_aed": 60,
    "recurring": true,
-   "period": "monthly"
+   "period": "monthly",
+   "third_party": false,
+   "out_of_bundle": false
   }
  ],
  "subscribers": {

@@ -1,0 +1,10 @@
+K01: calls 1; spent so far USD 0.0752
+K02: calls 1; spent so far USD 0.1481
+K03: calls 1; spent so far USD 0.2395
+K04: calls 2; spent so far USD 0.3900
+K05: calls 1; spent so far USD 0.4730
+K06: calls 1; spent so far USD 0.5528
+K07: calls 2; spent so far USD 0.7226
+K08: calls 2; spent so far USD 0.9135
+K09: calls 2; spent so far USD 1.0669
+K10: calls 2; spent so far USD 1.2225

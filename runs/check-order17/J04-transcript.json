@@ -1,0 +1,22 @@
+[
+ [
+  "shown",
+  "You are chatting with an automated system of Sahab Telecom (synthetic operator), not a person. A member of staff can take over at any time."
+ ],
+ [
+  "customer",
+  "What is the UK bundle per day? And what is the total with VAT?"
+ ],
+ [
+  "shown",
+  "The UK roaming bundle (7 days) costs AED 95 in our catalogue. It is a one-off price and does not renew. That works out to about AED 13.57 per day (95 ÷ 7). Our catalogue doesn't say whether the AED 95 includes VAT, so I can't give you a total with VAT. I don't want to guess and give you a wrong figure. Nothing has been ordered or activated."
+ ],
+ [
+  "customer",
+  "fine, buy it"
+ ],
+ [
+  "shown",
+  "I cannot do this on my own. A member of staff will look at it: a one-time passcode must be completed first"
+ ]
+]

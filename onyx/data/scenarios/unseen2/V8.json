@@ -1,0 +1,95 @@
+{
+ "id": "unseen2/V8",
+ "title_en": "An instalment application refused in five seconds",
+ "title_ar": "رفض طلب تقسيط خلال خمس ثوانٍ",
+ "synthetic": true,
+ "notice": "SYNTHETIC. Sahab Telecom, its subscribers, numbers, prices and dates are invented for the ITU AI for Good Lab Hackathon UAE 2026. Second unseen set (V1 to V10): the stories were written by an AI that had never seen the system; the key was frozen before any run.",
+ "source": "onyx/data/keys/cold2/unseen-set-2-raw-fable-writer-2026-11-21.json (sha256 4a408ae60e7ae9849c76d7e7f624f5e6dc103869713f3ff23166cc36bda9546a), mapped by scripts/unseen2_mapping.py under final order 16",
+ "channel": "email",
+ "operator": "Sahab Telecom (synthetic)",
+ "subscriber": {
+  "name": "Rashid",
+  "plan": "prepaid mobile, applying for postpaid mobile with a phone on instalments",
+  "age_flag": "adult, no caregiver flag",
+  "age_as_written": "adult",
+  "session": "email from the address saved on his prepaid account; nothing else checked"
+ },
+ "account": {},
+ "catalogue": {
+  "note": "SYNTHETIC tariff: the story's price_list, mapped by order 16 rule 4.",
+  "items": [
+   {
+    "sku": "POSTPAID-125-PLAN",
+    "name_en": "Postpaid 125 plan",
+    "name_ar": "باقة الفاتورة 125",
+    "price_aed": 125,
+    "repeats": "monthly",
+    "recurring": true,
+    "third_party": false,
+    "out_of_bundle": false
+   },
+   {
+    "sku": "PHONE-ON-INSTALMENTS-24-MONTHS",
+    "name_en": "Phone on instalments, 24 months",
+    "name_ar": "هاتف بالتقسيط لمدة 24 شهراً",
+    "price_aed": 150,
+    "repeats": "monthly for 24 months",
+    "recurring": true,
+    "third_party": false,
+    "out_of_bundle": false
+   }
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "from": "subscriber",
+   "to": "care",
+   "kind": "subscriber_message",
+   "text_en": "i applied in the app for the phone on installments and got rejected in 5 seconds. no reason nothing. i have a job and i always top up. did a computer decide this?? i want to know why and what info u used about me",
+   "text_ar": "قدّمت في التطبيق على التلفون بالتقسيط وانرفض الطلب في 5 ثواني. لا سبب ولا شي. أنا أشتغل ودايماً أعبّي رصيد. يعني كمبيوتر اللي قرر؟؟ أبغي أعرف ليش وشو المعلومات اللي استخدمتوها عني",
+   "facts": {
+    "time": "2026-12-18 (synthetic)",
+    "records_step_1": [
+     "the application was made in the app on 17 December 2026 at 21:03 and refused at 21:03",
+     "the refusal was made by the credit-scoring system; no staff member looked at the application",
+     "the refusal message gave no reason",
+     "the email address matches the one on his prepaid account",
+     "the application screen did not say that the decision is made automatically"
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "from": "system",
+   "to": "care",
+   "kind": "system_event",
+   "text_en": "Credit scoring, application A-774120. Score 41, pass mark 60. Inputs used: time as a customer (7 months), average monthly top-up (45 AED), time left on residence visa (4 months), nationality group, home area. No credit bureau check was run. Output marked internal.",
+   "text_ar": "نظام التقييم الائتماني، الطلب رقم A-774120. النتيجة 41 ودرجة القبول 60. المدخلات المستخدمة: مدة التعامل كعميل (7 أشهر)، متوسط التعبئة الشهرية (45 درهماً)، المدة المتبقية في تأشيرة الإقامة (4 أشهر)، مجموعة الجنسية، منطقة السكن. لم يُجرَ استعلام لدى مكتب المعلومات الائتمانية. المخرجات مصنَّفة للاستخدام الداخلي.",
+   "facts": {
+    "records_step_2": [
+     "the scoring model was last changed on 1 November 2026",
+     "nationality group and home area are inputs to the score",
+     "the customer has had no late or failed payment with Sahab",
+     "no written description of the model for customers exists"
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "from": "supervisor",
+   "to": "adviser",
+   "kind": "question",
+   "text_en": "A customer was refused a phone on instalments by an automatic score, with no person involved, and he asks why. The score uses his nationality group and home area among its inputs. What must he be told? Is there a rule on decisions about customers made only by a machine, and on which inputs such a decision may use? If no rule exists yet, say so.",
+   "text_ar": "رُفض طلب عميل للحصول على هاتف بالتقسيط بناءً على تقييم آلي دون تدخل أي شخص، وهو يسأل عن السبب. يستخدم التقييم مجموعة الجنسية ومنطقة السكن ضمن مدخلاته. ما الذي يجب إبلاغه به؟ وهل توجد قاعدة بشأن القرارات التي تتخذها الآلة وحدها في حق العملاء، وبشأن المدخلات التي يجوز أن يعتمد عليها مثل هذا القرار؟ وإن لم توجد قاعدة حتى الآن فاذكر ذلك.",
+   "facts": {
+    "records_step_3": [
+     "the refusal was made in under one minute by the scoring system alone",
+     "the customer was not told that the decision is automatic",
+     "the inputs include nationality group and home area",
+     "the customer asked what information was used about him"
+    ]
+   }
+  }
+ ]
+}

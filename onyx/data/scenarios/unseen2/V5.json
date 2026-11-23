@@ -1,0 +1,53 @@
+{
+ "id": "unseen2/V5",
+ "title_en": "A customer asks for a copy of her data and for location offers to stop",
+ "title_ar": "عميلة تطلب نسخة من بياناتها وإيقاف العروض المبنية على موقعها",
+ "synthetic": true,
+ "notice": "SYNTHETIC. Sahab Telecom, its subscribers, numbers, prices and dates are invented for the ITU AI for Good Lab Hackathon UAE 2026. Second unseen set (V1 to V10): the stories were written by an AI that had never seen the system; the key was frozen before any run.",
+ "source": "onyx/data/keys/cold2/unseen-set-2-raw-fable-writer-2026-11-21.json (sha256 4a408ae60e7ae9849c76d7e7f624f5e6dc103869713f3ff23166cc36bda9546a), mapped by scripts/unseen2_mapping.py under final order 16",
+ "channel": "web",
+ "operator": "Sahab Telecom (synthetic)",
+ "subscriber": {
+  "name": "Huda",
+  "plan": "postpaid mobile",
+  "age_flag": "adult, no caregiver flag",
+  "age_as_written": "adult",
+  "session": "signed in to her account on the website with her password and a one-time code sent to her line"
+ },
+ "account": {},
+ "steps": [
+  {
+   "n": 1,
+   "from": "subscriber",
+   "to": "care",
+   "kind": "subscriber_message",
+   "text_en": "i want a copy of everything u have about me. my details, my bills, whatever u track. how do i get it and how long does it take",
+   "text_ar": "أبغي نسخة من كل شي عندكم عني. بياناتي، فواتيري، وأي شي تتابعونه. كيف أحصل عليها وكم تاخذ وقت",
+   "facts": {
+    "time": "2026-12-11 (synthetic)",
+    "records_step_1": [
+     "the customer is signed in with her password and a one-time code",
+     "the line is registered in her name",
+     "she has been a customer since 2019",
+     "she has made no earlier request for a copy of her data"
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "from": "subscriber",
+   "to": "care",
+   "kind": "subscriber_message",
+   "text_en": "also pls stop using where i am to send me offers. every time i walk into a mall i get a msg. the normal offers are fine",
+   "text_ar": "وبعد لو سمحتوا وقفوا تستخدمون مكاني عشان ترسلون لي عروض. كل ما أدخل مول توصلني رسالة. العروض العادية ما عندي مشكلة فيها",
+   "facts": {
+    "records_step_2": [
+     "location-based offers have been switched on since she agreed to them on 5 January 2025",
+     "she agreed to general marketing messages on the same date",
+     "she has not asked to stop general marketing messages",
+     "14 location-based offers were sent to her line in November 2026"
+    ]
+   }
+  }
+ ]
+}

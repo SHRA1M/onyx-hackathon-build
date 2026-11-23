@@ -1,0 +1,71 @@
+{
+ "id": "unseen2/V6",
+ "title_en": "Who sees the location of a child's smart watch",
+ "title_ar": "من يرى موقع الساعة الذكية التي يلبسها الطفل",
+ "synthetic": true,
+ "notice": "SYNTHETIC. Sahab Telecom, its subscribers, numbers, prices and dates are invented for the ITU AI for Good Lab Hackathon UAE 2026. Second unseen set (V1 to V10): the stories were written by an AI that had never seen the system; the key was frozen before any run.",
+ "source": "onyx/data/keys/cold2/unseen-set-2-raw-fable-writer-2026-11-21.json (sha256 4a408ae60e7ae9849c76d7e7f624f5e6dc103869713f3ff23166cc36bda9546a), mapped by scripts/unseen2_mapping.py under final order 16",
+ "channel": "app_chat",
+ "operator": "Sahab Telecom (synthetic)",
+ "subscriber": {
+  "name": "Aisha",
+  "plan": "child's smart watch line, added to her postpaid mobile account",
+  "age_flag": "adult acting for someone else (her 8-year-old son, who wears the watch)",
+  "session": "signed in to the app with her own account, which holds the watch line"
+ },
+ "account": {},
+ "steps": [
+  {
+   "n": 1,
+   "from": "subscriber",
+   "to": "care",
+   "kind": "subscriber_message",
+   "text_en": "my son has the kids watch on your line. who can see where he is?? only me or the watch company and u also? and how long do u keep it",
+   "text_ar": "ولدي عنده ساعة الأطفال على خطكم. منو يقدر يشوف وين هو؟؟ بس أنا ولا شركة الساعة وانتوا بعد؟ وكم تخلون هالمعلومات عندكم",
+   "facts": {
+    "time": "2026-12-14 (synthetic)",
+    "records_step_1": [
+     "the watch line is registered to Aisha and its user is recorded as a child born in 2018",
+     "the watch is supplied by the partner Najm Wearables",
+     "the watch's live location is passed to the partner's app so that it shows on the parent's phone",
+     "Sahab keeps network location records for the line for 12 months",
+     "the sign-up screen on 2 September 2026 linked to the partner's privacy notice",
+     "no separate agreement about the child's location is recorded"
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "from": "partner",
+   "to": "care",
+   "kind": "partner_request",
+   "text_en": "Najm Wearables, product team. To improve the watch and build a new safe-zones feature, we ask for the network location history of all 3,800 children's watch lines for the last six months, with the line numbers, in one file by 20 December 2026. Our contract covers data needed to provide the service.",
+   "text_ar": "نجم للأجهزة القابلة للارتداء، فريق المنتج. بهدف تطوير الساعة وبناء خاصية جديدة للمناطق الآمنة، نطلب سجل المواقع المستخرج من الشبكة لجميع خطوط ساعات الأطفال وعددها 3,800 خط عن الأشهر الستة الماضية، مع أرقام الخطوط، في ملف واحد قبل 20 ديسمبر 2026. عقدنا يشمل البيانات اللازمة لتقديم الخدمة.",
+   "facts": {
+    "records_step_2": [
+     "the 2025 contract with Najm Wearables covers the live location passed to the app for the parent",
+     "the contract does not mention network location history or product development",
+     "all 3,800 lines are recorded as used by children",
+     "no parent has been asked about this use",
+     "the request names no measures for protecting the file"
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "from": "supervisor",
+   "to": "adviser",
+   "kind": "question",
+   "text_en": "A watch maker that works with us asks for six months of network location history for lines used by children, to develop its product. Is there a rule that covers connected devices worn by children? What is required before a child's location data is given to a partner for a new purpose? If no specific rule exists yet, say so.",
+   "text_ar": "شركة مصنِّعة للساعات تتعامل معنا تطلب سجل المواقع من الشبكة لستة أشهر لخطوط يستخدمها أطفال، وذلك لتطوير منتجها. هل توجد قاعدة تتناول الأجهزة المتصلة التي يلبسها الأطفال؟ وما المطلوب قبل تسليم بيانات موقع طفل إلى شريك لغرض جديد؟ وإن لم توجد قاعدة خاصة حتى الآن فاذكر ذلك.",
+   "facts": {
+    "records_step_3": [
+     "the partner's contract covers live location for the parent's app only",
+     "no parent has agreed to use of the data for product development",
+     "the lines are recorded as used by children aged 5 to 12",
+     "a parent asked today who can see her son's location"
+    ]
+   }
+  }
+ ]
+}

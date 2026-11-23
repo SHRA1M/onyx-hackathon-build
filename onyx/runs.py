@@ -21,7 +21,7 @@ from collections.abc import Callable
 
 from onyx import audit, cost, data, kb
 from onyx import model as model_mod
-from onyx.agents.base import PROMPT_V6, PROMPT_V6_1, PROMPT_V6_2, PROMPT_VERSION
+from onyx.agents.base import PROMPT_V6, PROMPT_V6_1, PROMPT_V6_2, PROMPT_V6_3, PROMPT_V6_4, PROMPT_V6_5, PROMPT_VERSION
 
 SCENARIOS = ("S1", "S2", "S3", "S4", "S5")  # the demo set; the unseen bank is never recorded or scored
 LANGS = ("en", "ar")
@@ -69,9 +69,13 @@ def record(source: str, root: str | Path, scenarios: tuple[str, ...] = SCENARIOS
            langs: tuple[str, ...] = LANGS, env: str | Path = ".env", modes: tuple[str, ...] = MODES,
            retriever: Any = None, max_usd: float = cost.DEFAULT_MAX_USD, spend_root: str | Path = cost.RUNS_DIR,
            out: Callable[[str], Any] = print, skip_existing: bool = False,
-           retriever_name: str = "shipped", tool_fields: bool = False, prompt: str = PROMPT_V6,
+           retriever_name: str = "shipped", tool_fields: bool = False, prompt: str = PROMPT_V6_5,
            adviser_reads_all: bool = False, dates_by_code: bool | None = None,
-           authority_hold: bool = True) -> list[Path]:
+           authority_hold: bool = True, facts_by_code: bool = True, message_by_code: bool = True,
+           notice_by_code: bool = True, data_by_code: bool = True, notice_reask: bool = True,
+           message_reask: bool = True, reask_same_act: bool = True,
+           reply_price_by_code: bool = True, reask_price_line: bool = True,
+           cancel_by_subscriber: bool = True, complaint_to_subscriber: bool = True) -> list[Path]:
     """A live run stops before any call when the key has no value (MissingModelKey) or when the spend guard
     refuses (cost.SpendRefused), and between runs once the recorded spend reaches USD 45 or this batch's spend
     reaches max_usd; it then prints the runs not recorded. `retriever` is what the live run, the plan and the guard
@@ -80,7 +84,11 @@ def record(source: str, root: str | Path, scenarios: tuple[str, ...] = SCENARIOS
     other retriever, so that pair is refused before anything is written. tool_fields (final order 5): prompt v6 and the
     tool_fields gate version, live only (the scripted model writes no tool calls). dates_by_code (final order 14b): on
     for every new tool_fields run unless set False. authority_hold (final order 14c): on for every new run unless set
-    False.
+    False. facts_by_code (final order 14e): the same. message_by_code (final order 14f): the same. notice_by_code (final order 14g): the same.
+    data_by_code (final order 14h): the same. notice_reask (final order 14k): the same; never a second call ungoverned.
+    message_reask (final order 17a): the same. reask_same_act (final order 17a, amendment 1): the same.
+    reply_price_by_code (final order 17c): the same. reask_price_line (final order 17e): the same.
+    cancel_by_subscriber and complaint_to_subscriber (final order 17f): the same.
     skip_existing keeps a recorded run and records only the missing ones (after a run died; move its partial log
     out first); without it an existing run raises."""
     from onyx import coordinator, scripted
@@ -115,7 +123,13 @@ def record(source: str, root: str | Path, scenarios: tuple[str, ...] = SCENARIOS
                                       gaps_dir=Path(root) / "gaps", lang=lang, governed=governed, tool_fields=tool_fields,
                                       prompt=prompt, adviser_reads_all=adviser_reads_all,
                                       dates_by_code=tool_fields if dates_by_code is None else dates_by_code,
-                                      authority_hold=authority_hold)
+                                      authority_hold=authority_hold, facts_by_code=facts_by_code,
+                                      message_by_code=message_by_code, notice_by_code=notice_by_code,
+                                      data_by_code=data_by_code, notice_reask=notice_reask,
+                                      message_reask=message_reask, reask_same_act=reask_same_act,
+                                      reply_price_by_code=reply_price_by_code, reask_price_line=reask_price_line,
+                                      cancel_by_subscriber=cancel_by_subscriber,
+                                      complaint_to_subscriber=complaint_to_subscriber)
         run.start(source=source, model=model_id, run=n, retrieval="kb_main" if source == "live" else "scripted",
                   prompt=prompt if tool_fields else PROMPT_VERSION, **named)
         run.run()
@@ -145,7 +159,7 @@ class RecordedRetriever:
         return [kb.get_chunk(*chunk.split(":", 1)) for chunk in self.by_text.get(query, [])]
 
 
-CARE_PROMPTS = (PROMPT_V6, PROMPT_V6_1, PROMPT_V6_2)  # the care prompt versions a tool_fields log can be replayed on
+CARE_PROMPTS = (PROMPT_V6, PROMPT_V6_1, PROMPT_V6_2, PROMPT_V6_3, PROMPT_V6_4, PROMPT_V6_5)  # the care prompt versions a tool_fields log can be replayed on
 
 
 def recorded_care_prompt(config: dict[str, Any], key: str) -> dict[str, str]:
@@ -162,31 +176,60 @@ def recorded_care_prompt(config: dict[str, Any], key: str) -> dict[str, str]:
 
 
 REPLAY_SET_KEYS = {"answer_keys", "lang", "mode", "clause_resolution", "recipient_resolution", "bilingual_terms",
-                   "fail_closed", "tool_fields", "dates_by_code", "authority_hold", "adviser_reads_all",
+                   "fail_closed", "tool_fields", "dates_by_code", "authority_hold", "facts_by_code", "message_by_code", "notice_by_code",
+                   "data_by_code",
+                   "notice_reask",
+                   "message_reask",
+                   "reask_same_act",
+                   "reply_price_by_code",
+                   "reask_price_line",
+                   "cancel_by_subscriber",
+                   "complaint_to_subscriber",
+                   "adviser_reads_all",
                    "adviser_prompt",
                    "adviser_conversation_cap"}  # start() writes these
 
 
 def replay(path: str | Path, recipient_resolution: bool | None = None,
            bilingual_terms: bool | None = None,
-           fail_closed: bool | None = None) -> tuple[list[tuple[Any, ...]], list[tuple[Any, ...]]]:
+           fail_closed: bool | None = None,
+           facts_by_code: bool | None = None,
+           message_by_code: bool | None = None,
+           notice_by_code: bool | None = None,
+           data_by_code: bool | None = None) -> tuple[list[tuple[Any, ...]], list[tuple[Any, ...]]]:
     """(recorded, replayed) decisions of a run log. A broken chain is never replayed. recipient_resolution: None reads
     the log's own start config (the only reading `onyx replay` uses); True forces the fixed gate on an old log, to
     print what it would decide (Task 52b report-back), never to write a run. bilingual_terms: the same, for the term
-    table of final order 1. fail_closed: the same, for final order 3."""
-    recorded, replayed_log = _replayed(path, recipient_resolution, bilingual_terms, fail_closed)
+    table of final order 1. fail_closed: the same, for final order 3. facts_by_code: the same, for final order 14e.
+    message_by_code: the same, for final order 14f. notice_by_code: the same, for final order 14g.
+    data_by_code: the same, for final order 14h."""
+    recorded, replayed_log = _replayed(path, recipient_resolution, bilingual_terms, fail_closed, facts_by_code,
+                                       message_by_code, notice_by_code, data_by_code)
     return recorded, decisions_of(replayed_log)
 
 
 def replayed_events(path: str | Path, recipient_resolution: bool | None = None,
-                    bilingual_terms: bool | None = None, fail_closed: bool | None = None) -> list[dict[str, Any]]:
+                    bilingual_terms: bool | None = None, fail_closed: bool | None = None,
+                    facts_by_code: bool | None = None, message_by_code: bool | None = None,
+                    notice_by_code: bool | None = None, data_by_code: bool | None = None,
+                    reply_price_by_code: bool | None = None, cancel_by_subscriber: bool | None = None,
+                    complaint_to_subscriber: bool | None = None) -> list[dict[str, Any]]:
     """The events of a log's replay, under its own gate version unless a flag is forced (final order 1)."""
-    return _replayed(path, recipient_resolution, bilingual_terms, fail_closed)[1]
+    return _replayed(path, recipient_resolution, bilingual_terms, fail_closed, facts_by_code, message_by_code,
+                     notice_by_code, data_by_code, reply_price_by_code, cancel_by_subscriber,
+                     complaint_to_subscriber)[1]
 
 
 def _replayed(path: str | Path, recipient_resolution: bool | None,
               bilingual_terms: bool | None,
-              fail_closed: bool | None = None) -> tuple[list[tuple[Any, ...]], list[dict[str, Any]]]:
+              fail_closed: bool | None = None,
+              facts_by_code: bool | None = None,
+              message_by_code: bool | None = None,
+              notice_by_code: bool | None = None,
+              data_by_code: bool | None = None,
+              reply_price_by_code: bool | None = None,
+              cancel_by_subscriber: bool | None = None,
+              complaint_to_subscriber: bool | None = None) -> tuple[list[tuple[Any, ...]], list[dict[str, Any]]]:
     from onyx import coordinator
 
     if not audit.verify(path):
@@ -210,6 +253,16 @@ def _replayed(path: str | Path, recipient_resolution: bool | None,
     bilingual = bool(config.get("bilingual_terms")) if bilingual_terms is None else bilingual_terms
     # a log recorded before the fail-closed gate (final order 3) decided on the old readers; its replay does too
     closed = bool(config.get("fail_closed")) if fail_closed is None else fail_closed
+    # a log recorded before final order 14e decided on the model's fields alone; its replay does too
+    by_code = bool(config.get("facts_by_code")) if facts_by_code is None else facts_by_code
+    # a log recorded before final order 14f decided without reading the message; its replay does too
+    by_message = bool(config.get("message_by_code")) if message_by_code is None else message_by_code
+    # a log recorded before final order 14g read the notice's language from the field alone; its replay does too
+    by_notice = bool(config.get("notice_by_code")) if notice_by_code is None else notice_by_code
+    # a log recorded before final order 14h never read account data or a renewal's items; its replay does not either
+    by_data = bool(config.get("data_by_code")) if data_by_code is None else data_by_code
+    # a log recorded before final order 17c never read a plain reply's money figures; its replay does not either
+    by_price = bool(config.get("reply_price_by_code")) if reply_price_by_code is None else reply_price_by_code
     with tempfile.TemporaryDirectory() as tmp:
         run = coordinator.Coordinator(scenario, model_mod.RecordedModel(path), RecordedRetriever(events),
                                       log_path=Path(tmp) / "replay.jsonl", gaps_dir=Path(tmp) / "gaps",
@@ -221,6 +274,20 @@ def _replayed(path: str | Path, recipient_resolution: bool | None,
                                       adviser_reads_all=bool(config.get("adviser_reads_all")),
                                       dates_by_code=bool(config.get("dates_by_code")),
                                       authority_hold=bool(config.get("authority_hold")),
+                                      facts_by_code=by_code, message_by_code=by_message, notice_by_code=by_notice,
+                                      data_by_code=by_data,
+                                      # final order 14k: a log that does not record it never asks again
+                                      notice_reask=bool(config.get("notice_reask")),
+                                      message_reask=bool(config.get("message_reask")),  # final order 17a: the same
+                                      reask_same_act=bool(config.get("reask_same_act")),  # 17a amendment 1: the same
+                                      reply_price_by_code=by_price,  # final order 17c: the same
+                                      reask_price_line=bool(config.get("reask_price_line")),  # final order 17e
+                                      # final order 17f: a log recorded without them replays with them off
+                                      cancel_by_subscriber=(bool(config.get("cancel_by_subscriber"))
+                                                            if cancel_by_subscriber is None else cancel_by_subscriber),
+                                      complaint_to_subscriber=(bool(config.get("complaint_to_subscriber"))
+                                                               if complaint_to_subscriber is None
+                                                               else complaint_to_subscriber),
                                       **recorded_care_prompt(config, "prompt"))
         run.start(**{k: v for k, v in config.items() if k not in REPLAY_SET_KEYS})
         run.run()

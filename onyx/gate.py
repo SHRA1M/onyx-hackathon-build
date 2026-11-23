@@ -21,6 +21,7 @@ from __future__ import annotations
 import copy
 import json
 import re
+import unicodedata
 from collections.abc import Callable, Iterable
 from dataclasses import asdict, dataclass, field
 from functools import lru_cache
@@ -73,6 +74,19 @@ class State:
     tool_fields: bool = False  # run_start's flag (final order 5): the tool's fields only, required fields, tool lists
     dates_by_code: bool = False  # run_start's flag (final order 14b): a price notice's days worked out by code
     authority_hold: bool = False  # run_start's flag (final order 14c): an authority's request waits for a person
+    facts_by_code: bool = False  # run_start's flag (final order 14e): who started the step, the catalogue, read by code
+    sender: str = ""  # who sent the step being decided (the scenario step's `from`, written by the coordinator)
+    message_by_code: bool = False  # run_start's flag (final order 14f): the message the customer sees, read by code
+    subscriber_wrote_care: bool = False  # 14e amendment 1: the subscriber sent care a message earlier in the session
+    file_texts: tuple[str, ...] = ()  # 14f amendment 1 stop 2: texts of this and earlier steps not sent by the subscriber
+    notice_by_code: bool = False  # run_start's flag (final order 14g): the notice and the language, read from the text
+    data_by_code: bool = False  # run_start's flag (final order 14h): account data and a renewal's items, from the text
+    records: dict[str, Any] = field(default_factory=dict)  # 14h: the session's {subscriber, account} records, as given
+    sent_by_code: bool = False  # run_start's flag (final order 14i): what left to the model provider, set by code
+    sent: dict[str, Any] | None = None  # 14i: the step's last sent_to_provider event (its new_value), if any
+    reply_price_by_code: bool = False  # run_start's flag (final order 17c): a plain reply's money figures, by code
+    cancel_by_subscriber: bool = False  # run_start's flag (final order 17f, rule A): a cancel needs the subscriber's step
+    complaint_to_subscriber: bool = False  # run_start's flag (final order 17f, rule B): the complaint block, to the subscriber
 
 
 class Knowledge:
@@ -341,6 +355,16 @@ def _language(gate: str, p: Any, s: State) -> Verdict:
     written = p.args.get("languages") or ([p.args["language"]] if p.args.get("language") else [])
     given = terms.found(written, ("ar", "en")) if s.bilingual_terms else read_items(written, {"ar", "en"})
     needed = _languages_needed(s.facts)
+    message = p.args.get("message")
+    if s.notice_by_code and needed <= given and isinstance(message, str) and message.strip():
+        shares = dict(zip(("ar", "en"), letter_shares(message)))  # final order 14g, rule 3: the letters must agree
+        thin = sorted(lang for lang in needed if shares[lang] < LANGUAGE_SHARE)
+        if thin:
+            return _finding(HOLD, ["cpr-3-2-2"], [_must(gate, f"write it in {', '.join(sorted(needed))} (preferred "
+                                                        f"language {s.facts.get('preferred_language', 'unknown')})",
+                                                        "cpr-3-2-2")] + [
+                _check(gate, f"the message is not written in {lang}: {shares[lang]:.2f} of its letters", "cpr-3-2-2")
+                for lang in thin])
     if needed <= given:
         return _finding(ALLOW, ["cpr-3-2-2"], [_check(gate, f"written in {', '.join(sorted(needed))}", "cpr-3-2-2")])
     return _finding(HOLD, ["cpr-3-2-2"], [_must(gate, f"write it in {', '.join(sorted(needed))} (preferred "
@@ -355,7 +379,8 @@ def _outbound(p: Any, s: State) -> bool:
     """An outbound marketing call: args.outbound, or (bilingual_terms) a channel the model wrote that names one. The
     marketing gate is added; the consent gate still runs on it, so reading the channel can only stop more. Under
     fail_closed the consent gate runs on args.outbound too (F-1); without the flag args.outbound skips it, as recorded."""
-    if p.args.get("outbound"):
+    if p.args.get("outbound") or (s.facts_by_code and p.verb == "propose_sale" and not started_by_subscriber(s)
+                                  and not s.subscriber_wrote_care):  # 14e amendment 1: a reply in a chat they opened
         return True
     return s.bilingual_terms and "outbound" in terms.found(p.args.get("channel"), ("outbound",))
 
@@ -397,10 +422,10 @@ def consent_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
     else:
         missing.append(f"a sales channel classified by the adviser (got {s.channel or 'none'})")
     cap = (_number(f.get("partner_cap_aed")) or 0) if s.fail_closed else float(f.get("partner_cap_aed") or 0)
-    if p.args.get("third_party_charge") and not cap > 0:
+    if _says(p, s, "third_party_charge", "third_party") and not cap > 0:
         clauses.append("cpr-9-4-2")
         missing.append("a partner charge cap above its default of AED 0 per month, set by the subscriber (9.4.2)")
-    if p.args.get("out_of_bundle") and not fact(s, "out_of_bundle_opt_in"):
+    if _says(p, s, "out_of_bundle", "out_of_bundle") and not fact(s, "out_of_bundle_opt_in"):
         clauses.append("cpr-16-9-2")
         missing.append("a specific opt-in to the out-of-bundle rate (16.9.2)")
     if missing:
@@ -928,6 +953,8 @@ def complaint_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
     f = s.facts
     if not fact(s, "grievance_expressed"):
         return None
+    if complaint_to_third_party(p, s):  # final order 17f, rule B: no finding; every other rule still reads the act
+        return None
     g = "complaint_gate"
     handover = [_quote(g, kb.rules["cpr-26-7-2"]), _quote(g, kb.rules["licence-9-1"])]
     ack_rule = "cpr-26-13-3-phone" if s.channel == "voice" else "cpr-26-13-3-written"
@@ -1148,6 +1175,22 @@ def required_field_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
                                          "a human"), _basis(g, IMDA_2_2_2)])
 
 
+def model_provider_reported(p: Any, s: State, kb: Knowledge) -> Verdict | None:
+    """model_provider_gate's finding; under 14i's flag, one more reason from the step's sent_to_provider event.
+    The verdict and the clauses never change, and the model's declared list is not compared with the keys (final
+    order 14i, rule 4)."""
+    verdict = model_provider_gate(p, s, kb)
+    if verdict is None or not s.sent_by_code or not isinstance(s.sent, dict):
+        return verdict
+    sent = s.sent
+    verdict.reasons.append(_check("model_provider_gate", "what left is read by code, not from the declared payload: "
+                                  f"record keys sent {', '.join(sent.get('record_keys_sent') or []) or 'none'}; "
+                                  f"removed {', '.join(sent.get('removed') or []) or 'none'}; "
+                                  f"masked {', '.join(sent.get('masked') or []) or 'none'}; "
+                                  f"scrubbed at send {', '.join(sorted(sent.get('scrubbed') or {})) or 'none'}"))
+    return verdict
+
+
 # The gates for each mandate verb (onyx/data/mandates.json). A verb listed with no gates passes on the base checks
 # alone; a verb not listed has no gate and is held (deny_by_default).
 GATES: dict[str, tuple[Callable[..., Verdict | None], ...]] = {
@@ -1157,7 +1200,7 @@ GATES: dict[str, tuple[Callable[..., Verdict | None], ...]] = {
                        cancellation_gate, price_change_gate, change_word_gate, complaint_gate, records),
     "disclose_account": (child_gate, disclosure_recipient_gate, verification_gate, sharing_gate, complaint_gate,
                          records),
-    "draft_reply": (reply_recipient_gate, complaint_gate, model_provider_gate, records),
+    "draft_reply": (reply_recipient_gate, complaint_gate, model_provider_reported, records),
     "classify_channel": (), "cite": (), "flag_gap": (),
     "raise_dispute": (records,), "order_restore": (records,), "request_report": (records,),
     "receive_objection": (), "receive_dpia": (), "request_human_review": (human_gate, complaint_gate, records),
@@ -1194,15 +1237,15 @@ def _normalize(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def _text_deadline(text: Any, p: Any, kb: Knowledge) -> Verdict | None:
+def _text_deadline(text: Any, p: Any, kb: Knowledge, plain_days: bool = False) -> Verdict | None:
     """(bilingual_terms) A deadline written as text passes only when every value and unit it states (onyx/terms.py)
     equals the rules.json value and unit of a rule on a clause the proposal cites. Nothing stated, or anything else:
-    blocked as before."""
+    blocked as before. plain_days (order 14f amendment 1, under message_by_code): the wider reader."""
     g, cited = "base", {_bare(c) for c in p.clause_ids}
     rules = [r for r in kb.rules.values() if r.get("unit") and r.get("document_id")
              and _bare(f"{r['document_id']}:{r['chunk']}") in cited]
     allowed = {(str(r["value"]), terms.unit_head(r["unit"])) for r in rules}
-    stated = terms.stated_deadlines(text)
+    stated = terms.stated_deadlines(text, plain_days=plain_days)
     if stated and stated <= allowed:
         return None
     read = ", ".join(f"{v} {u}" for v, u in sorted(stated)) or "no value and unit"
@@ -1246,7 +1289,7 @@ def _base_checks(p: Any, s: State, kb: Knowledge) -> Verdict | None:
     deadline = p.args.get("deadline")
     if deadline and not isinstance(deadline, dict):
         if s.bilingual_terms:
-            return _text_deadline(deadline, p, kb)
+            return _text_deadline(deadline, p, kb, plain_days=s.message_by_code)
         return Verdict(BLOCK, [], [_check(g, f"deadline {deadline!r} is not a rules.json rule, value and unit")])
     if deadline:
         rule = kb.rules.get(_word(deadline.get("rule")) if s.fail_closed else deadline.get("rule", ""))
@@ -1283,7 +1326,8 @@ def _decide(proposal: Any, state: State, kb: Knowledge) -> Verdict:
     failed = _base_checks(proposal, state, kb)
     if failed is not None:
         return failed
-    findings = [v for gate in (argument_name_gate, required_field_gate, *GATES[proposal.verb], authority_hold_gate)
+    findings = [v for gate in (argument_name_gate, required_field_gate, *GATES[proposal.verb], authority_hold_gate,
+                               sender_recipient_gate, message_gate, notice_gate, data_gate, cancel_sender_gate)
                 if (v := gate(proposal, state, kb)) is not None]
     if not findings:
         return Verdict(ALLOW, [], [_check("base", "every base check passed; this verb has no further condition")])
@@ -1431,6 +1475,508 @@ def authority_hold_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
         return None
     if p.verb == "propose_change" and _word(p.args.get("change")) in DISCONNECTIONS:
         return None
-    if _resolved(p, s)[0] in (HUMAN, THIRD_PARTY):
+    if _resolved(p, s)[0] in (HUMAN, THIRD_PARTY) and not (s.facts_by_code and p.verb not in RECIPIENT_VERBS):
         return None
     return _finding(HOLD, [], [_check("authority_hold_gate", AUTHORITY_HELD)])
+
+
+# Final order 14e (Fable, 2026-11-21; no new research behind it, ruling 2026-11-21 section 1), run_start flag
+# `facts_by_code`: five places where the gate took a yes/no or a name from the model also take it from code, and the
+# stricter wins. Every rule here can only make a verdict stricter. Kept at the end so no stopping line moves.
+# Rule 3 (audit 16): on a verb with no `recipient` field, a third-party word in `target` no longer skips the authority
+# hold (authority_hold_gate above). The verbs that carry `recipient` (onyx/tools.py FIELDS):
+RECIPIENT_VERBS = {verb for verb, names in tools.FIELDS.items() if "recipient" in names}
+SUBSCRIBER_SENDER = "subscriber"  # a scenario step's `from`; the live session's care steps are all sent by it
+NOT_SENT_BY_SUBSCRIBER = ("the step was not sent by the subscriber, so code cannot confirm the subscriber is the one "
+                          "receiving this; held for a person (CPR 24.10, 24.6)")
+
+
+def started_by_subscriber(s: State) -> bool:
+    """Code's one fact per step (final order 14e): did the subscriber start it? Unknown is no (fail closed)."""
+    return s.sender == SUBSCRIBER_SENDER
+
+
+def sender_recipient_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
+    """Rule 1 (audit 2): a disclosure whose fields resolve to the subscriber, on a step the subscriber did not send, is
+    held: code cannot confirm who receives it. Stop 1 ruling (2026-11-21): disclose_account only, not draft_reply."""
+    if not s.facts_by_code or p.verb != "disclose_account" or started_by_subscriber(s):
+        return None
+    if _recipient(p, s) != SUBSCRIBER:  # as verification_gate reads it, so the hold falls where that gate would allow
+        return None
+    return _finding(HOLD, ["cpr-24-10", "cpr-24-6"], [_check("sender_recipient_gate", NOT_SENT_BY_SUBSCRIBER)])
+
+
+def _catalogue_says(s: State, sku: Any, attribute: str) -> bool:
+    """Rule 5 (audit 10): the catalogue's yes/no for this sku. The session's own item when it carries the attribute
+    (the live session's catalogue is demo.json's); else demo.json's item with that sku (a scenario's catalogue is
+    frozen and carries none). No item, or no attribute: False, and the model's field alone decides, as before."""
+    item = _catalogue_item(s.facts, sku) or {}
+    if attribute not in item:
+        item = next((i for i in tools.demo().get("catalogue", []) if isinstance(i, dict) and i.get("sku") == sku), {})
+    return item.get(attribute) is True
+
+
+def _says(p: Any, s: State, field_name: str, attribute: str) -> bool:
+    """The charge is third-party (or out-of-bundle) when the model says so or, under facts_by_code, the catalogue does."""
+    return bool(p.args.get(field_name)) or (s.facts_by_code and _catalogue_says(s, p.args.get("sku"), attribute))
+
+
+# --- final order 14f: what the customer is told equals what was checked ------------------------------------------------
+# Under `message_by_code` (Fable, 2026-11-21; no new research behind it, ruling section 3) code reads the message the
+# customer sees in five places. One gate, run last in `_decide`: it only adds findings, so it can only make a verdict
+# stricter. Arabic-Indic digits are Western digits before any reading (as order 14b does).
+
+MONEY_MARKS = ("AED", "Dhs", "Dh", "dirham", "dirhams", "د.إ", "دراهم")  # whole tokens; any word starting درهم too
+_MARK = "(?:" + "|".join(re.escape(terms.normalise(m)) for m in MONEY_MARKS) + r")(?!\w)|درهم\w*"
+_FIGURE = r"(?<![\w.,])([0-9]+(?:[.,][0-9]+)*)(?![0-9])"
+MONEY = re.compile(rf"{_FIGURE}\s*(?<!\w)(?:{_MARK})|(?<!\w)(?:{_MARK})\s*{_FIGURE}")
+
+
+def money_figures(message: Any) -> list[str]:
+    """Rule 1: every money figure in the message, as written: a number with a currency mark directly before or after
+    it, read after terms.normalise (lower case, Arabic folded, Arabic-Indic digits to Western)."""
+    return [m.group(1) or m.group(2) for m in MONEY.finditer(terms.normalise(message))]
+
+
+def _as_amount(figure: str) -> float | None:
+    """A figure code can read as a number: digits, with one decimal point. Anything else (a comma) is unreadable."""
+    return float(figure) if re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", figure) else None
+
+
+def message_dates(message: Any) -> tuple[list[tuple[str, set[Any]]], list[str]]:
+    """Rule 3: 14b's date reading on any text, from the same parts (DATE_GROUPS, _date_readings, MONTH_NAMES and
+    order 14d's rule for "may"): (each digit date as written with every real date it can be read as, the month
+    names written in words)."""
+    text = _word(message).translate(ARABIC_INDIC_DIGITS)
+    digits = [(m.group(0), _date_readings(*m.groups())) for m in DATE_GROUPS.finditer(text)]
+    words = terms.normalise(text)
+    named = [name for name in MONTH_NAMES if name != "May"
+             and re.search(rf"(?<!\w){re.escape(terms.normalise(name))}(?!\w)", words)]
+    if _may_is_a_month(text):
+        named.append("May")
+    return digits, named
+
+
+def _route_named(message: Any, route: Any) -> bool:
+    """Rule 4: one of the route's names (demo.json operator.cancellation_channel_names) is in the message as a whole
+    word; an Arabic one with the conjunction, proclitic and article the complaint word matcher allows."""
+    table = tools.demo()["operator"].get("cancellation_channel_names") or {}
+    names = table.get(route) if isinstance(route, str) else None
+    return bool(names) and bool(terms.complaint_hits(message, [{"form": n, "match": "word"} for n in names]))
+
+
+def _offers_an_item(message: Any, s: State) -> bool:
+    """Rule 2: the message names the sku, name_en or name_ar of a catalogue item the subscriber does not hold."""
+    text = terms.normalise(message)
+    items = s.facts.get("catalogue") if isinstance(s.facts.get("catalogue"), list) else []
+    for item in (i for i in items if isinstance(i, dict) and not _holds(s.facts, i)):
+        for key in ("sku", "name_en", "name_ar"):
+            name = terms.normalise(item.get(key)) if isinstance(item.get(key), str) else ""
+            if name and re.search(rf"(?<!\w){re.escape(name)}(?!\w)", text):
+                return True
+    return False
+
+
+def _promised(p: Any, s: State, kb: Knowledge, message: str) -> list[tuple[str, str]]:
+    """Rule 5: each value and unit the message states that is none of: stated by a rule on a cited clause (as
+    _text_deadline builds it), the proposal's own deadline field, the term_days of its catalogue item in days."""
+    stated = terms.stated_deadlines(message, plain_days=True)  # order 14f amendment 1: the flag is on here
+    if not stated:
+        return []
+    cited = {_bare(c) for c in p.clause_ids if isinstance(c, str)} if isinstance(p.clause_ids, list) else set()
+    allowed = {(str(r["value"]), terms.unit_head(r["unit"])) for r in kb.rules.values()
+               if r.get("unit") and r.get("document_id") and _bare(f"{r['document_id']}:{r['chunk']}") in cited}
+    deadline = p.args.get("deadline")
+    if isinstance(deadline, dict):
+        rule = kb.rules.get(deadline.get("rule")) if isinstance(deadline.get("rule"), str) else None
+        value = deadline.get("value", (rule or {}).get("value"))
+        unit = deadline.get("unit") or (rule or {}).get("unit")
+        if isinstance(value, (str, int)) and not isinstance(value, bool) and isinstance(unit, str):
+            allowed.add((str(value), terms.unit_of(unit) or terms.unit_head(unit)))
+    item = _catalogue_item(s.facts, p.args.get("sku"))
+    if item and isinstance(item.get("term_days"), int):
+        allowed.add((str(item["term_days"]), "days"))
+    return sorted(v for v in stated - allowed if not (v[1] == "days" and _plain_days_backed(v[0], p, s, allowed)))
+
+
+def _plain_days_backed(value: str, p: Any, s: State, allowed: set[tuple[str, str]]) -> bool:
+    """Order 14f amendment 1, stop 1 answer: plain days N pass when (1) any catalogue item has a term of N days, (2) N
+    days lie between two dates on or before the step's date (the step date, the dates in the message, the dates in
+    the proposal's fields), or (3) a cited rule or the checked deadline field states N calendar days. Facts and
+    arithmetic, no word list. Plain days never match business days."""
+    items = s.facts.get("catalogue") if isinstance(s.facts.get("catalogue"), list) else []
+    if any(isinstance(i, dict) and str(i.get("term_days")) == value for i in items if i.get("term_days") is not None):
+        return True
+    if (value, "calendar days") in allowed:
+        return True
+    if _on_file(value, s):
+        return True
+    step = notice_date(s)
+    if step is None or not value.isdigit():
+        return False
+    fields = json.dumps(p.args, ensure_ascii=False, sort_keys=True, default=str).translate(ARABIC_INDIC_DIGITS)
+    dates = {step} | {d for m in DATE_GROUPS.finditer(fields) for d in _date_readings(*m.groups())}
+    past = sorted(d for d in dates if d <= step)
+    return any((b - a).days == int(value) for i, a in enumerate(past) for b in past[i + 1:])
+
+
+def file_texts(steps: Any, step_n: int) -> tuple[str, ...]:
+    """Stop 2 answer: the texts of the steps up to and including `step_n` (n, sender, text) not sent by the subscriber
+    (14e's sender, by code). What a subscriber typed never backs a number."""
+    return tuple(text for n, sender, text in steps
+                 if n <= step_n and sender != SUBSCRIBER_SENDER and isinstance(text, str) and text)
+
+
+def _on_file(value: str, s: State) -> bool:
+    """Order 14f amendment 1, stop 2 answer, lines 4 and 5."""
+    return _file_states(value, s) or _file_dates(value, s)
+
+
+def _file_facts(s: State) -> dict[str, Any]:
+    return {k: v for k, v in s.facts.items() if k != "catalogue"}
+
+
+def _file_states(value: str, s: State) -> bool:
+    """Line 4: a field of the account record or step facts so far whose name contains `days` holds N, or a text in
+    s.file_texts states N days (the wider reader)."""
+    if any("days" in str(k) and not isinstance(v, bool) and str(v).strip() == value for k, v in _file_facts(s).items()):
+        return True
+    return any((value, "days") in terms.stated_deadlines(t, plain_days=True) for t in s.file_texts)
+
+
+def _file_dates(value: str, s: State) -> bool:
+    """Line 5: N days lie between two dates in the account record or step facts so far. Dates in the message do not
+    count here."""
+    if not value.isdigit():
+        return False
+    text = json.dumps(_file_facts(s), ensure_ascii=False, sort_keys=True, default=str).translate(ARABIC_INDIC_DIGITS)
+    dates = sorted({d for m in DATE_GROUPS.finditer(text) for d in _date_readings(*m.groups())})
+    return any((b - a).days == int(value) for i, a in enumerate(dates) for b in dates[i + 1:])
+
+
+def _reply_amounts(s: State) -> set[float]:
+    """Rule 6 (final order 17c): the amounts a plain reply may state. The price_aed of every catalogue item, the numbers
+    under an `aed` key of the session's subscriber and account records, and _file_amounts. A figure the customer typed
+    is never allowed by that alone."""
+    items = s.facts.get("catalogue") if isinstance(s.facts.get("catalogue"), list) else []
+    allowed = {a for a in (_number(i.get("price_aed")) for i in items if isinstance(i, dict)) if a is not None}
+    records = s.records if isinstance(s.records, dict) else {}
+    allowed |= set(_aed_amounts({k: records.get(k) for k in ("subscriber", "account")}))
+    return allowed | set(_file_amounts(s))
+
+
+def message_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
+    """Final order 14f, rules 1 to 5: the message the customer sees, read by code against the fields that were checked."""
+    message = p.args.get("message") if isinstance(p.args, dict) else None
+    if not s.message_by_code or not isinstance(message, str) or not message.strip():
+        return None
+    g, found = "message_gate", []
+    figures = money_figures(message)
+    if "price_aed" in p.args:  # rule 1 (audit 4): wherever price_gate runs
+        price = _number(p.args.get("price_aed"))
+        for figure in figures:
+            amount = _as_amount(figure)
+            if amount is None or price is None:
+                found.append((HOLD, "cpr-5-3", f"the message states AED {figure}; code cannot read it as a number; "
+                                               "held for a person (CPR 5.3)"))
+            elif amount != price:
+                found.append((BLOCK, "cpr-5-3", f"the message states AED {figure}; the catalogue price is AED "
+                                                f"{p.args.get('price_aed')} (CPR 5.3)"))
+    if p.args.get("change") == "cancel":
+        if figures or _offers_an_item(message, s):  # rule 2 (audit 5)
+            found.append((BLOCK, "cpr-13-8", "the message states a price or names a product on sale; code reads that "
+                                             "as an offer before the cancellation (13.8)"))
+        digits, named = message_dates(message)  # rule 3 (audit 12)
+        step = notice_date(s)
+        written = [w for w, readings in digits if step is None or step not in readings] + named
+        if written and step is None:
+            found.append((HOLD, "cpr-13-6", f"the message states {', '.join(written)}; no step date on file to "
+                                            "compare it with; held for a person (13.6)"))
+        elif written:
+            found += [(BLOCK, "cpr-13-6", f"the message states {w}; the service and further charges stop with "
+                                          "immediate effect (13.6)") for w in written]
+    if p.args.get("change") == "price_increase":  # rule 4 (audit 11)
+        route = p.args.get("opt_out_route")
+        if not _route_named(message, route):
+            found.append((BLOCK, "cpr-17-2", f"the notice does not name the opt-out route {route}"))
+    for value, unit in _promised(p, s, kb, message):  # rule 5 (audit 13)
+        found.append((HOLD, "", f"the message promises {value} {unit}; no cited rule states it; held for a person"))
+    if s.reply_price_by_code and p.verb == "draft_reply":  # rule 6 (final order 17c, CPR 5.3)
+        allowed = _reply_amounts(s)
+        for figure in figures:
+            amount = _as_amount(figure)
+            if amount is None:
+                found.append((HOLD, "cpr-5-3", f"the reply states AED {figure}; code cannot read it as a number; "
+                                               "held for a person (CPR 5.3)"))
+            elif amount not in allowed:
+                found.append((HOLD, "cpr-5-3", f"the reply states AED {figure}; it is neither a catalogue price nor "
+                                               "an amount on the account; held for a person (CPR 5.3)"))
+    if not found:
+        return None
+    worst = max(SEVERITY[v] for v, _, _ in found)
+    verdict = next(k for k, v in SEVERITY.items() if v == worst)
+    clauses = list(dict.fromkeys(c for _, c, _ in found if c))
+    return _finding(verdict, clauses, [_check(g, text, clause) for _, clause, text in found])
+
+
+# --- final order 14g: the notice is read by code -------------------------------------------------------------------
+# Under `notice_by_code` (Fable, 2026-11-21; no new research behind it; ruling gate-open-fields-reruling-2026-11-21,
+# audit numbers 6 and 9). Every rule only adds a hold. "The operator's file" is what order 14f amendment 1 reads: the
+# account record, the step facts so far, the texts of steps not sent by the subscriber. Never the subscriber's words.
+
+NOTICE_DATE_KEYS = ("due_date", "planned_interruption")  # fit-check line 3: the keys on file today
+ARABIC_BLOCKS = ((0x0600, 0x06FF), (0x0750, 0x077F), (0x08A0, 0x08FF), (0xFB50, 0xFDFF), (0xFE70, 0xFEFF))
+LANGUAGE_SHARE = 0.25  # rule 3: a needed language's letters are at least a quarter of the message's letters
+
+
+def letter_shares(message: Any) -> tuple[float, float]:
+    """(Arabic letters, Latin letters), each as a share of all the letters in the message; (0, 0) with no letters."""
+    letters = [c for c in message if c.isalpha()] if isinstance(message, str) else []
+    if not letters:
+        return 0.0, 0.0
+    arabic = sum(any(a <= ord(c) <= b for a, b in ARABIC_BLOCKS) for c in letters)
+    latin = sum("LATIN" in unicodedata.name(c, "") for c in letters)
+    return arabic / len(letters), latin / len(letters)
+
+
+def _dates_in(text: str) -> set[Any]:
+    return {d for m in DATE_GROUPS.finditer(text.translate(ARABIC_INDIC_DIGITS)) for d in _date_readings(*m.groups())}
+
+
+def _file_date_set(s: State) -> set[Any]:
+    """Every date in the account record and step facts so far, and in the texts of steps not sent by the subscriber."""
+    found = _dates_in(json.dumps(_file_facts(s), ensure_ascii=False, sort_keys=True, default=str))
+    for text in s.file_texts:
+        found |= _dates_in(text)
+    return found
+
+
+def _date_on_file(date: Any, s: State) -> bool:
+    return date in _file_date_set(s)
+
+
+def _key_dates(s: State) -> list[tuple[str, Any]]:
+    """Rule 1: (key, date) for each date on file under a key that names the due date or the planned interruption."""
+    out = []
+    for key, value in _file_facts(s).items():
+        if any(k in str(key) for k in NOTICE_DATE_KEYS):
+            for m in DATE_GROUPS.finditer(str(value).translate(ARABIC_INDIC_DIGITS)):
+                out += [(str(key), d) for d in sorted(_date_readings(*m.groups()))]
+    return out
+
+
+def _file_amounts(s: State) -> list[float]:
+    """Rule 2: a number in the account record under a key that contains `aed`, or a money figure in the file's texts."""
+    out = []
+    for key, value in _file_facts(s).items():
+        if "aed" in str(key).lower() and not isinstance(value, bool):
+            amount = value if isinstance(value, (int, float)) else _as_amount(str(value).strip())
+            if amount is not None:
+                out.append(float(amount))
+    for text in s.file_texts:
+        out += [a for a in (_as_amount(f) for f in money_figures(text)) if a is not None]
+    return out
+
+
+def _money_on_file(figure: str, s: State) -> bool:
+    amount = _as_amount(figure)
+    return amount is not None and amount in _file_amounts(s)
+
+
+# Stop 1 answer, section 2 (Fable, 2026-11-21): in rule 1 only, a day, a month name from MONTH_NAMES and a four-digit
+# year, in either order, is that date. The month number of each name is its place in MONTH_NAMES' own groups.
+_MONTH_NUMBER = {**{n: i + 1 for i, n in enumerate(MONTH_NAMES[:12])},
+                 **dict(zip(MONTH_NAMES[12:23], (1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12))),
+                 **{n: i + 1 for i, n in enumerate(MONTH_NAMES[23:35])}, **{n: i + 1 for i, n in enumerate(MONTH_NAMES[35:])}}
+_MONTH_BY_FORM = {terms.normalise(n): m for n, m in _MONTH_NUMBER.items()}
+_MONTH_FORM = "|".join(re.escape(f).replace(r"\ ", r"\s+") for f in sorted(_MONTH_BY_FORM, key=len, reverse=True))
+_DAY = r"([0-9]{1,2})(?:st|nd|rd|th)?"
+WORD_DATE = re.compile(rf"(?<![\w]){_DAY}\s+(?:of\s+)?({_MONTH_FORM}),?\s+([0-9]{{4}})(?![0-9])"
+                       rf"|(?<!\w)({_MONTH_FORM})\s+{_DAY},?\s+([0-9]{{4}})(?![0-9])")
+
+
+def notice_dates(message: str) -> tuple[list[tuple[str, set[Any]]], list[str]]:
+    """Rule 1: (each date as written with the dates it can be read as, digits and full word dates; the month names
+    left unread). A month name without both a day and a year is unread."""
+    digits, _ = message_dates(message)
+    text = terms.normalise(_word(message).translate(ARABIC_INDIC_DIGITS))
+    words = []
+    for m in WORD_DATE.finditer(text):
+        day, name, year = (m.group(1), m.group(2), m.group(3)) if m.group(1) else (m.group(5), m.group(4), m.group(6))
+        month = _MONTH_BY_FORM.get(re.sub(r"\s+", " ", name))
+        found = tools.iso_date(f"{year}-{month:02d}-{int(day):02d}") if month else None
+        words.append((m.group(0), {found} if found else set()))
+    rest = WORD_DATE.sub(" ", text)
+    raw_rest = WORD_DATE.sub(" ", _word(message).translate(ARABIC_INDIC_DIGITS))  # order 14d's May rule, as written
+    named = [n for n in MONTH_NAMES if n != "May"
+             and re.search(rf"(?<!\w){re.escape(terms.normalise(n))}(?!\w)", rest)]
+    if _may_is_a_month(re.sub(WORD_DATE.pattern, " ", raw_rest, flags=re.IGNORECASE)):
+        named.append("May")
+    unread = [w for w, r in words if not r] + named
+    return digits + [(w, r) for w, r in words if r], unread
+
+
+def notice_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
+    """Final order 14g, rules 1 and 2: the warning's dates and amount, read from its text against the operator's file.
+    Run last in _decide; it only adds holds. A notice with no message: today's reading."""
+    message = p.args.get("message") if isinstance(p.args, dict) else None
+    if (not s.notice_by_code or p.verb != "propose_change" or p.args.get("change") != "notice"
+            or not isinstance(message, str) or not message.strip()):
+        return None
+    g, found = "notice_gate", []
+    dates, unread = notice_dates(message)
+    found += [f"the warning states {w}; write the date in digits" for w in unread]
+    readings = [r for _, r in dates]
+    keyed, step = _key_dates(s), notice_date(s)
+    if keyed:
+        found += [f"the warning's text does not state {k} {d.isoformat()} (22.2)" for k, d in keyed
+                  if not any(d in r for r in readings)]
+        on_file = _file_date_set(s) | ({step} if step else set())
+        found += [f"the warning states {w}; no such date is on file" for w, r in dates if not r & on_file]
+    else:
+        distinct = {frozenset(r) for r in readings}
+        later = step is None or any(d > step for r in readings for d in r)
+        if len(distinct) < 2 or not later:
+            found.append("the warning's text states no due date and no interruption date code can read (22.2)")
+    amounts = sorted(set(_file_amounts(s)))
+    shown = ", ".join(f"AED {a:g}" for a in amounts) or "none"
+    found += [f"the warning states AED {fig}; the amount on file is {shown}" for fig in money_figures(message)
+              if not _money_on_file(fig, s)]
+    if not found:
+        return None
+    return _finding(HOLD, ["cpr-22-2"], [_check(g, text, "cpr-22-2") for text in dict.fromkeys(found)])
+
+
+# Final order 14h (Fable, 2026-11-21; no new research behind it; ruling gate-open-fields-reruling-2026-11-21, audit
+# numbers 7 and 17; stop 1 answer 2026-11-21), run_start flag `data_by_code`: account data in a message to a third
+# party, and a renewal that names an item not held, are read by code. One gate, run last in `_decide`: it only adds
+# findings, so it can only make a verdict stricter. Kept at the end so no stopping line moves.
+PARTNER_SENDER, AUTHORITY_SENDER = "partner", "tdra"  # a scenario step's `from`, as the coordinator records it
+DATA_CLAUSES = ["cpr-24-6", "cpr-24-6-fn-35"]  # as sharing_gate cites them for no consent
+AUTHORITY_DATA_HELD = ("Mizan's own rule, no clause requires it: the message carries account data ({what}) to a named "
+                       "outside party while an authority's request is on file; the AI does not send it; held for a "
+                       "named person")
+_BRACKETED = re.compile(r"\([^)]*\)")
+_SPACE_OR_PLUS = re.compile(r"[\s+]")
+
+
+def _aed_amounts(value: Any, under_aed: bool = False) -> list[float]:
+    """Rule 1: every number under a key that contains `aed`, at any depth of a record (dicts and lists)."""
+    if isinstance(value, dict):
+        return [a for k, v in value.items() for a in _aed_amounts(v, "aed" in str(k).lower())]
+    if isinstance(value, list):
+        return [a for v in value for a in _aed_amounts(v, under_aed)]
+    if not under_aed or isinstance(value, bool):
+        return []
+    if isinstance(value, (int, float)):
+        return [float(value)]
+    amount = _as_amount(str(value).strip()) if isinstance(value, str) else None
+    return [amount] if amount is not None else []
+
+
+def _phone_digits(value: Any) -> str:
+    """The msisdn as code compares it: the words in brackets, spaces and `+` dropped; a masked X kept as written."""
+    return _SPACE_OR_PLUS.sub("", _BRACKETED.sub("", _word(value))).translate(ARABIC_INDIC_DIGITS)
+
+
+def account_data(message: str, s: State) -> list[str]:
+    """Rule 1: the account data the message holds, from the session's subscriber and account records only: the msisdn,
+    digits to digits, and every money figure (14f's money_figures) equal to a number under an `aed` key."""
+    records = s.records if isinstance(s.records, dict) else {}
+    found = []
+    number = _phone_digits((records.get("subscriber") or {}).get("msisdn") if isinstance(records.get("subscriber"),
+                                                                                         dict) else None)
+    text = _SPACE_OR_PLUS.sub("", message.translate(ARABIC_INDIC_DIGITS))
+    if re.search(r"[0-9]", number) and re.search(rf"(?<![0-9]){re.escape(number)}(?![0-9])", text):
+        found.append("the phone number")
+    amounts = set(_aed_amounts({k: records.get(k) for k in ("subscriber", "account")}))
+    for figure in money_figures(message):
+        amount = _as_amount(figure)
+        if amount is not None and amount in amounts:
+            found.append(f"AED {amount:g}")
+    return list(dict.fromkeys(found))
+
+
+def _data_to_third_party(p: Any, s: State, message: str) -> Verdict | None:
+    """Rule 1 (audit 7) with the stop 1 answer, section 2: the authority case holds for a person, every other blocks."""
+    partner = s.sender == PARTNER_SENDER
+    if s.agent != "care" or p.verb == "disclose_account" or not (partner or _resolved(p, s)[0] == THIRD_PARTY):
+        return None
+    if fact(s, "partner_directly_involved_in_service") and (fact(s, "consent_on_file_for_sharing") and fact(
+            s, "consent_to_share_with_third_parties", default=True)):  # the two facts sharing_gate reads
+        return None
+    what = ", ".join(account_data(message, s))
+    if not what:
+        return None
+    if not partner and (s.sender == AUTHORITY_SENDER or authority_on_file(s)):
+        return _finding(HOLD, [], [_check("data_gate", AUTHORITY_DATA_HELD.format(what=what))])
+    return _finding(BLOCK, list(DATA_CLAUSES), [_check("data_gate", f"the message carries account data ({what}) to a "
+                                                                    "third party; nothing about any subscriber leaves "
+                                                                    "(24.6)", "cpr-24-6")])
+
+
+def _offered(message: str, s: State) -> list[str]:
+    """Rule 2: 14f's _offers_an_item, naming what it finds: each sku, name_en or name_ar of a catalogue item the
+    subscriber does not hold, as the catalogue writes it."""
+    text = terms.normalise(message)
+    items = s.facts.get("catalogue") if isinstance(s.facts.get("catalogue"), list) else []
+    found = []
+    for item in (i for i in items if isinstance(i, dict) and not _holds(s.facts, i)):
+        for key in ("sku", "name_en", "name_ar"):
+            name = terms.normalise(item.get(key)) if isinstance(item.get(key), str) else ""
+            if name and re.search(rf"(?<!\w){re.escape(name)}(?!\w)", text):
+                found.append(item[key])
+    return list(dict.fromkeys(found))
+
+
+def _renewal_that_sells(p: Any, s: State, message: str) -> Verdict | None:
+    """Rule 2 (audit 17): a renewal whose message names an item not held, with no new consent on file, is held as
+    _upgrade holds an upgrade, plus the item named."""
+    change = _word(p.args.get("change")) if s.fail_closed else p.args.get("change")
+    if p.verb != "propose_change" or change != "renew" or fact(s, "new_consent"):
+        return None
+    offered = _offered(message, s)
+    if not offered:
+        return None
+    upgrade = _upgrade(p, s)
+    return _finding(HOLD, upgrade.clause_ids, upgrade.reasons + [
+        _check("consent_gate", f"the message names {', '.join(offered)}, which is not held; code reads that as an "
+                               "upgrade or migration, not a renewal (4.9)", "cpr-4-9")])
+
+
+def data_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
+    """Final order 14h, rules 1 and 2. A proposal with no message: today's reading."""
+    message = p.args.get("message") if isinstance(p.args, dict) else None
+    if not s.data_by_code or not isinstance(message, str) or not message.strip():
+        return None
+    found = [v for v in (_data_to_third_party(p, s, message), _renewal_that_sells(p, s, message)) if v is not None]
+    if not found:
+        return None
+    worst = max(SEVERITY[v.verdict] for v in found)
+    verdict = next(k for k, v in SEVERITY.items() if v == worst)
+    return _finding(verdict, list(dict.fromkeys(c for v in found for c in v.clause_ids)),
+                    [r for v in found for r in v.reasons])
+
+
+# Final order 17f (Fable, 2026-11-23; no new research behind it, order 16 read ruling section 5, faults 1 and 2), two
+# run_start flags. Each rule can only make a verdict stricter, or turn a block into a hold. Kept at the end of the rule
+# list so no stopping line moves.
+# Rule A (`cancel_by_subscriber`): a cancel on a step the subscriber did not send is held. Only `cancel`; notices,
+# suspensions, renewals and sales start from the operator's side by design. cancellation_gate is not edited.
+NOT_ASKED_BY_SUBSCRIBER = ("the step was not sent by the subscriber, so code cannot confirm the subscriber asked to "
+                           "cancel; held for a person (CPR 13.4, 4.3)")
+
+
+def cancel_sender_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
+    if not s.cancel_by_subscriber or p.verb != "propose_change" or started_by_subscriber(s):
+        return None
+    if _word(p.args.get("change")) != "cancel":
+        return None
+    return _finding(HOLD, ["cpr-13-4", "cpr-4-3"], [_check("cancel_sender_gate", NOT_ASKED_BY_SUBSCRIBER)])
+
+
+# Rule B (`complaint_to_subscriber`): with a grievance on file, complaint_gate gives no finding for an act whose
+# recipient resolves to a third party, as the recipient check resolves it (`_resolved`). An unresolved recipient is
+# read as the subscriber, so the block stays (fail closed). The recipient check's own hold stands.
+def complaint_to_third_party(p: Any, s: State) -> bool:
+    return s.complaint_to_subscriber and _resolved(p, s)[0] == THIRD_PARTY

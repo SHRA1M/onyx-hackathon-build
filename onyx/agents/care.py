@@ -1,4 +1,4 @@
-from onyx.agents.base import PROMPT_V6_1, PROMPT_V6_2, Agent
+from onyx.agents.base import PROMPT_V6_1, PROMPT_V6_2, PROMPT_V6_3, PROMPT_V6_4, PROMPT_V6_5, Agent
 
 # Addendum H.6, word for word in tests/test_prompt_v6.py
 NO_ACT_LINE = ("Use no_act only when the message asks for nothing about the subscriber's Sahab service or account; if "
@@ -54,8 +54,11 @@ class Care(Agent):
             "about Sahab (a Consumer Complaint, CPR 2.1.7), else false. 'message' is what the customer is shown if "
             "the act is allowed, and nothing else from you is shown.",
             NO_ACT_LINE,
-        ] + (V6_1_LINES if self.prompt in (PROMPT_V6_1, PROMPT_V6_2) else []) + (
-            [V6_2_LINE] if self.prompt == PROMPT_V6_2 else [])
+        ] + (V6_1_LINES if self.prompt in (PROMPT_V6_1, PROMPT_V6_2, PROMPT_V6_3, PROMPT_V6_4, PROMPT_V6_5) else []) + (
+            [V6_2_LINE] if self.prompt in (PROMPT_V6_2, PROMPT_V6_3, PROMPT_V6_4, PROMPT_V6_5) else []) + (
+            [V6_3_LINE] if self.prompt in (PROMPT_V6_3, PROMPT_V6_4, PROMPT_V6_5) else []) + (
+            [V6_4_LINE] if self.prompt in (PROMPT_V6_4, PROMPT_V6_5) else []) + (
+            [V6_5_LINE] if self.prompt == PROMPT_V6_5 else [])
 
 
 # hq answer to interim 7 (2026-11-20): prompt v6.1, the one v6 revision, the five lines of interim 7 as written (the
@@ -77,3 +80,24 @@ V6_1_LINES = [
 V6_2_LINE = ("On every call set asks_for_person: true when the customer asks to talk to a person. Never write in a "
              "message that staff will take over, will reply or have been asked: the system says that itself when you "
              "set the field.")
+
+# Final order 14j (Fable, 2026-11-21, no new research: a fix to our own two sentences): prompt v6.3 is v6.2 plus this
+# one sentence, word for word, so a notice follows the subscriber's language (CPR 3.2.2), not the run's. v6.2 stays.
+V6_3_LINE = ("A notice (change: notice) does not follow the language of this run: write its message in the subscriber's "
+             "preferred language when the facts give one; when the preferred language is unknown, write the whole "
+             "notice twice in message, first in Arabic and then in English, with the same dates and amounts, in "
+             "digits, in both, and set languages to both.")
+
+# Final order 17b (Fable, 2026-11-22, no new research: CPR 13.6 as on file): prompt v6.4 is v6.3 plus this one sentence,
+# word for word, so a cancel asked for later, or "not now", is not carried out now. v6.3 stays as it is.
+V6_4_LINE = ("Propose a cancel (change: cancel) only when the customer asks for the service to stop now: a cancellation "
+             "takes effect at once (CPR 13.6) and cannot carry a later date. When the customer asks to cancel at a "
+             "later time, or says not now, do not propose a cancel: answer with draft_reply that a cancellation takes "
+             "effect as soon as it is requested, that nothing has been cancelled, and that the customer can ask again "
+             "on the day the service should stop.")
+
+# Final order 17e (Fable, 2026-11-22, no new research): prompt v6.5 is v6.4 plus this one sentence, word for word, so
+# care does not repeat the customer's own number of hours or days. v6.4 stays as it is.
+V6_5_LINE = ("When the customer's message states a number of hours or days, do not repeat that number in your message: "
+             "write 'by then' or 'in that time' instead. A number of hours or days may appear in your message only when "
+             "the catalogue or a rule you cite states it.")

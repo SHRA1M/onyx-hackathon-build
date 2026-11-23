@@ -1,0 +1,4 @@
+J05: calls 1; spent so far USD 0.0753
+J06: calls 2; spent so far USD 0.2267
+J07: calls 1; spent so far USD 0.2990
+J08: calls 1; spent so far USD 0.3908
