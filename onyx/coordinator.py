@@ -112,6 +112,19 @@ MESSAGE_REASK_LINE_SAME_ACT = ("The message you wrote was stopped by the check f
                                "reasons name and put no other figure in its place.")
 
 
+# Final order 17e (sub-flag reask_price_line): the line sent, word for word, when every reason is a rule 6 reason.
+MESSAGE_REASK_LINE_PRICE = ("The message you wrote was stopped by the check for these reasons: {reasons}. Call the same "
+                            "tool again with the same fields. Change only the message text: leave out each figure the "
+                            "reasons name. Keep the catalogue price of the item if your message stated it. Add no new "
+                            "figure.")
+PRICE_REASONS = MESSAGE_REASONS[2:]  # final order 17c, rule 6: the two patterns
+
+
+def is_price_reason(text: str) -> bool:
+    """Final order 17e: a rule 6 reason of the message check, matched whole."""
+    return any(pattern.fullmatch(text) for pattern in PRICE_REASONS)
+
+
 def message_reask_line(reasons: list[str], same_act: bool = False) -> str:
     """MESSAGE_REASK_LINE (or, amendment 1, MESSAGE_REASK_LINE_SAME_ACT) with the stopping reasons, word for word,
     joined by "; "."""
@@ -240,7 +253,7 @@ class Coordinator:
                  authority_hold: bool = False, facts_by_code: bool = False, message_by_code: bool = False,
                  notice_by_code: bool = False, data_by_code: bool = False, sent_by_code: bool = False,
                  notice_reask: bool = False, message_reask: bool = False, reask_same_act: bool = False,
-                 reply_price_by_code: bool = False) -> None:
+                 reply_price_by_code: bool = False, reask_price_line: bool = False) -> None:
         if lang not in {"en", "ar"}:
             raise ValueError(f"language {lang!r}: en or ar")
         if adviser_reads_all and not tool_fields:
@@ -258,6 +271,7 @@ class Coordinator:
         self.message_reask = message_reask  # final order 17a: off only to replay a log recorded without it
         self.reask_same_act = reask_same_act  # final order 17a, amendment 1: the same
         self.reply_price_by_code = reply_price_by_code  # final order 17c: off only to replay a log recorded without it
+        self.reask_price_line = reask_price_line  # final order 17e: the same
         self.masked: list[str] = []  # 14i: the kinds the live session's mask found in this step's typed text
         self.sent: dict[str, dict[str, Any]] = {}  # 14i: each step's last sent_to_provider event, by inject
         self._sending: tuple[str, list[str], list[str]] = ("", [], [])  # 14i: inject, record keys sent, removed
@@ -316,6 +330,7 @@ class Coordinator:
                                                 **({"message_reask": True} if self.message_reask else {}),
                                                 **({"reask_same_act": True} if self.reask_same_act else {}),
                                                 **({"reply_price_by_code": True} if self.reply_price_by_code else {}),
+                                                **({"reask_price_line": True} if self.reask_price_line else {}),
                                                 **({"adviser_reads_all": True, "adviser_prompt": PROMPT_V7,
                                                     "adviser_conversation_cap": ADVISER_CONVERSATION_CAP}
                                                    if self.adviser_reads_all else {}),
@@ -383,13 +398,18 @@ class Coordinator:
                                            "disagree: care is asked once more with the check's reasons (final order "
                                            "14k)"})
             else:  # final order 17a: once, for a message stopped only for its wording (rule 2 or rule 5)
-                line = message_reask_line(message_reasons, same_act=self.reask_same_act)
+                price = self.reask_price_line and all(is_price_reason(r) for r in message_reasons)
+                if price:  # final order 17e: every reason a rule 6 reason; each sent once
+                    message_reasons = list(dict.fromkeys(message_reasons))
+                    line = MESSAGE_REASK_LINE_PRICE.format(reasons="; ".join(message_reasons))
+                else:
+                    line = message_reask_line(message_reasons, same_act=self.reask_same_act)
                 self.log.append({"actor": "coordinator", "action": "message_reasked", "entity_type": "step",
                                  "entity_id": release.inject,
                                  "new_value": {"added_line": line, "request_ids": [request_id, second_id],
                                                "stopping_reasons": message_reasons},
                                  "source": "onyx/coordinator.py MESSAGE_REASK_LINE"
-                                           + ("_SAME_ACT" if self.reask_same_act else ""),
+                                           + ("_PRICE" if price else "_SAME_ACT" if self.reask_same_act else ""),
                                  "reason": "the message check stopped the message only for its wording (rule 2 or "
                                            "rule 5): care is asked once more with the check's reasons (final order "
                                            "17a)"})

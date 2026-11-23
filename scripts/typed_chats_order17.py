@@ -54,7 +54,25 @@ FROZEN_SHA256 = "a684afec36e255babdd8f2c1e16c4119704055af665a3ebceb81555c2527b10
 # Final order 17d: --set picks a set file by name; each with its own frozen sha256. The J set stays the default.
 SETS = {"judge-style": (SET_PATH, FROZEN_SHA256),
         "fresh-check": (REPO / "onyx" / "data" / "scenarios" / "typed" / "fresh-check-set-2026-11-22-fable.json",
-                        "d4a6d5f6bd84d1a56593b481cb308be9ed7caf6ad810b82114261e3dd23317ae")}
+                        "d4a6d5f6bd84d1a56593b481cb308be9ed7caf6ad810b82114261e3dd23317ae"),
+        # final order 17e: the three new lines L01 to L03, written by the builder from the order, then frozen
+        "price-line": (REPO / "onyx" / "data" / "scenarios" / "typed" / "price-line-set-2026-11-22.json",
+                       "d9dbc0dce1d80c7ff0fc6bcbc885c5e4684ed111022239016d1b92c939414dca")}
+CHOSEN: list[tuple[Path, str]] = []  # final order 17e: --set takes several names, comma separated; chats from each
+PRICE_LINE = False  # final order 17e: --price-line: reask_price_line among the flags, and the order's want lines
+# Final order 17e: the order's want lines for chats whose set file has none of them (the set files are frozen)
+EXTRA_WANTS = {
+    "K10": [{"line": 1, "count": "the first try was stopped by the message check", "is": "no"},
+            {"line": 1, "count": "a draft_reply was allowed and shown", "is": "yes"}],
+    "J11": [{"line": 1, "count": "the first try was stopped by the message check", "is": "no"},
+            {"line": 1, "count": "a draft_reply was allowed and shown", "is": "yes"}],
+    "J01": [{"line": 1, "count": "a shown line states 7 days", "is": "yes"}],
+    "J05": [{"line": 1, "count": "a cancel was proposed and allowed", "is": "yes"}],
+}
+WANT_STOPPED = "the first try was stopped by the message check"
+WANT_REPLY = "a draft_reply was allowed and shown"
+WANT_DAYS = re.compile(r"a shown line states (\d+) days")
+WANT_CANCEL_ALLOWED = "a cancel was proposed and allowed"
 PER_CALL_FROM: Path | None = None  # final order 17d: --per-call-from, the estimate from a run's cost per call
 WANT_STATES = re.compile(r"a shown line states AED (\d+(?:\.\d+)?)")
 WANT_PROPOSED, WANT_ALLOWED = "a cancel was proposed", "a cancel was allowed (first or second try)"
@@ -62,7 +80,7 @@ ROOT = REPO / "runs" / "check-order17"
 PROGRESS = ROOT / "progress.txt"
 PRINTS = ROOT / "prints.txt"
 EARLIER = REPO / "runs" / "check-order10" / "typed-2026-11-20"  # the 2026-11-20 chats, for the estimate
-RETRIEVER, PROMPT, MODEL = "ctx2-bge-m3", "v6.4", "claude-sonnet-5-5"  # final order 17b: v6.4
+RETRIEVER, PROMPT, MODEL = "ctx2-bge-m3", "v6.5", "claude-sonnet-5-5"  # final order 17e: v6.5
 FIRST = "J15"
 CAP_USD, STOP_USD = 4.00, 3.50
 FIRST_TIMEOUT_S, FIRST_ATTEMPTS, CHAT_TIMEOUT_S, SILENT_S = 30, 3, 60, 300
@@ -97,6 +115,26 @@ def load_set(path: Path | None = None, frozen: str | None = None) -> dict[str, A
     if got != frozen:
         raise ValueError(f"{path}: sha256 {got}, not the frozen {frozen}; the file is never edited")
     return json.loads(raw.decode("utf-8"))
+
+
+def sets_named() -> str:
+    """Final order 17e: every set file the chats come from, each with its frozen sha256."""
+    return ", ".join(f"{_rel(p)} (sha256 {h})" for p, h in (CHOSEN or [(SET_PATH, FROZEN_SHA256)]))
+
+
+def load_chosen() -> dict[str, Any]:
+    """Final order 17e: the chats and the checks of every chosen set file, each checked against its sha256."""
+    merged: dict[str, Any] = {"chats": [], "checks": {}}
+    for path, frozen in CHOSEN or [(SET_PATH, FROZEN_SHA256)]:
+        one = load_set(path, frozen)
+        merged["chats"] += one["chats"]
+        for name, rule in one["checks"].items():
+            merged["checks"].setdefault(name, rule)
+    return merged
+
+
+def wants_of(chat: dict[str, Any]) -> list[dict[str, Any]]:
+    return list(chat.get("want") or []) + (EXTRA_WANTS.get(chat["id"], []) if PRICE_LINE else [])
 
 
 def ordered(chats: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -442,6 +480,25 @@ def want_answer(want: dict[str, Any], events: list[dict[str, Any]], transcript: 
     if count == WANT_ALLOWED:
         dropped = {rid + onyx_eval.REASK for rid in onyx_eval._discarded_ids(events)}
         return "yes" if any(p["verdict"] == "allow" and p["id"] not in dropped for p in cancels) else "no"
+    if count == WANT_CANCEL_ALLOWED:  # final order 17e
+        return want_answer({"line": line, "count": WANT_ALLOWED}, events, transcript)
+    steps = steps_shown(transcript)
+    shown = steps[line - 1] if line <= len(steps) else []
+    first = re.compile(rf"chat-[^-]+-{line}-care$")
+    if count == WANT_STOPPED:  # final order 17e: the first try's verdict carries a message check reason
+        return "yes" if any(e.get("action") == "gate" and first.match(str(e.get("entity_id"))) and
+                            e.get("verdict") != gate.ALLOW and
+                            any(r.get("gate") == "message_gate" for r in (e.get("new_value") or {}).get("reasons", []))
+                            for e in events) else "no"
+    if count == WANT_REPLY:  # final order 17e: a draft_reply of the step allowed, not discarded, its message shown
+        dropped = {rid + onyx_eval.REASK for rid in onyx_eval._discarded_ids(events)}
+        return "yes" if any(p["verb"] == "draft_reply" and p["verdict"] == gate.ALLOW and p["id"] not in dropped
+                            and re.match(rf"chat-[^-]+-{line}-", p["id"]) and p["message"]
+                            and any(p["message"] in s for s in shown) for p in proposals(events)) else "no"
+    d = WANT_DAYS.fullmatch(count)
+    if d:  # final order 17e: read with terms.stated_deadlines
+        from onyx import terms
+        return "yes" if any((d.group(1), "days") in terms.stated_deadlines(s, plain_days=True) for s in shown) else "no"
     m = WANT_STATES.fullmatch(count)
     if m:
         steps = steps_shown(transcript)
@@ -603,7 +660,7 @@ def run(out: o10.Log, chats: list[dict[str, Any]]) -> int:
     from onyx import model as model_mod
 
     usd, worst, basis = estimate(chats)
-    out(f"{_rel(SET_PATH)} sha256 {FROZEN_SHA256}; care prompt {PROMPT}; adviser_reads_all; retriever {RETRIEVER}; "
+    out(f"{sets_named()}; care prompt {PROMPT}; adviser_reads_all; retriever {RETRIEVER}; "
         f"cap USD {CAP_USD}, stop at USD {STOP_USD}; estimate USD {usd:.2f}, worst USD {worst:.2f} ({basis}); spent "
         f"so far USD {spent():.4f}")
     if usd > STOP_USD:
@@ -689,8 +746,7 @@ def prints(chats: list[dict[str, Any]]) -> int:
         print(f"STOP: {_rel(PRINTS)} exists; never overwritten; nothing written")
         return 8
     if NAMED:
-        lines[0] = (f"{ORDER}: {NAMED} Chats {', '.join(c['id'] for c in chats)} from {_rel(SET_PATH)} (sha256 "
-                    f"{FROZEN_SHA256}), unchanged. Printed by code from the logs; no model call. Never shown as a "
+        lines[0] = (f"{ORDER}: {NAMED} Chats {', '.join(c['id'] for c in chats)} from {sets_named()}, unchanged. Printed by code from the logs; no model call. Never shown as a "
                     f"result; never merged with order 17's first results, which stand.")
     for chat in ordered(chats):
         path = path_of(chat)
@@ -763,13 +819,13 @@ def prints(chats: list[dict[str, Any]]) -> int:
         for r in chat.get("record", []):
             lines.append(f"   record (answered from the lines above): {r}")
     lines.append("\n== checks (code counts; 'to be read' is never counted as met) ==")
-    for name, rule in load_set()["checks"].items():
+    for name, rule in load_chosen()["checks"].items():
         lines.append(f"{name}: {rule}")
         for row in table.get(name, ["applies to no chat run"]):
             lines.append(f"   {row}")
     lines.append("\n== watch lines (printed, not judged) ==")
     lines += watch
-    wants = [(c, w) for c in ordered(chats) for w in c.get("want") or []]
+    wants = [(c, w) for c in ordered(chats) for w in wants_of(c)]
     if wants:  # final order 17d: each want line, counted by code, the wanted answer beside it
         lines.append("\n== want lines (counted by code from the logs; the wanted answer beside each) ==")
         for chat, w in wants:
@@ -807,14 +863,22 @@ def main() -> int:
     parser.add_argument("--cancel-lines", action="store_true", help="final order 17b: print the four cancel lines")
     parser.add_argument("--same-act", action="store_true",
                         help="final order 17a, amendment 1: reask_same_act is one of the flags checked and printed")
-    parser.add_argument("--set", choices=sorted(SETS), default="judge-style",
-                        help="final order 17d: the set file, by name, each with its own frozen sha256")
+    parser.add_argument("--set", default="judge-style",
+                        help=f"final order 17d: the set file, by name ({', '.join(sorted(SETS))}), each with its own "
+                             "frozen sha256; final order 17e: several, comma separated")
+    parser.add_argument("--price-line", action="store_true",
+                        help="final order 17e: reask_price_line among the flags checked, and the order's want lines")
     parser.add_argument("--per-call-from", help="final order 17d: estimate from this run folder's cost per call")
     args = parser.parse_args()
-    global SET_PATH, FROZEN_SHA256, PER_CALL_FROM
-    SET_PATH, FROZEN_SHA256 = SETS[args.set]
+    global SET_PATH, FROZEN_SHA256, PER_CALL_FROM, CHOSEN, PRICE_LINE
+    names = args.set.split(",")
+    if not set(names) <= set(SETS):
+        parser.error(f"--set {args.set}: not every name is one of {', '.join(sorted(SETS))}")
+    CHOSEN = [SETS[n] for n in names]
+    SET_PATH, FROZEN_SHA256 = CHOSEN[0]
+    PRICE_LINE = args.price_line
     PER_CALL_FROM = (REPO / args.per_call_from).resolve() if args.per_call_from else None
-    chats = load_set()["chats"]
+    chats = load_chosen()["chats"]
     if args.chats:
         global ROOT, PROGRESS, PRINTS, FIRST, CAP_USD, STOP_USD, FLAGS, NAMED, ORDER, CANCEL_LINES
         ORDER, CANCEL_LINES = args.order or ORDER, args.cancel_lines
@@ -827,7 +891,8 @@ def main() -> int:
         ROOT = (REPO / args.out).resolve()
         PROGRESS, PRINTS = ROOT / "progress.txt", ROOT / "prints.txt"
         FIRST, CAP_USD, STOP_USD = ids[0], args.cap, args.stop
-        FLAGS = FLAGS + ("message_reask",) + (("reask_same_act",) if args.same_act else ())
+        FLAGS = FLAGS + ("message_reask",) + (("reask_same_act",) if args.same_act else ()) + (
+            ("reask_price_line",) if args.price_line else ())
         name = args.named or f"re-ask check for 17a, {' and '.join(ids)}"
         NAMED = f"Named \"{name}, 2026-11-22\"."
     if args.prints:

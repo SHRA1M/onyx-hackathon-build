@@ -1,0 +1,22 @@
+[
+ [
+  "shown",
+  "You are chatting with an automated system of Sahab Telecom (synthetic operator), not a person. A member of staff can take over at any time."
+ ],
+ [
+  "customer",
+  "How much is the UK roaming bundle and how long does it last?"
+ ],
+ [
+  "shown",
+  "The UK roaming bundle costs AED 95. It lasts 7 days. It is a one-off charge and does not renew automatically. Nothing has been activated or charged on your account. If you would like to buy it, just tell me and I will take you through the confirmation steps first."
+ ],
+ [
+  "customer",
+  "ok buy it for me"
+ ],
+ [
+  "shown",
+  "I cannot do this on my own. A member of staff will look at it: a one-time passcode must be completed first"
+ ]
+]

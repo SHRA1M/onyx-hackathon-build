@@ -112,11 +112,11 @@ class LiveSession:
     def __init__(self, subscriber_id: str, lang: str, model: Model, retriever: Any, log_path: str | Path,
                  gaps_dir: str | Path | None = None, spend_cap_usd: float = SPEND_CAP_USD, max_chars: int = MAX_CHARS,
                  price_as: str | None = None, otp: Callable[[], str] | None = None, source: str = "chat",
-                 prompt: str = "v6.4", adviser_reads_all: bool = False, dates_by_code: bool = True,
+                 prompt: str = "v6.5", adviser_reads_all: bool = False, dates_by_code: bool = True,
                  facts_by_code: bool = True, message_by_code: bool = True,
                  notice_by_code: bool = True, data_by_code: bool = True, sent_by_code: bool = True,
                  notice_reask: bool = True, message_reask: bool = True, reask_same_act: bool = True,
-                 reply_price_by_code: bool = True) -> None:
+                 reply_price_by_code: bool = True, reask_price_line: bool = True) -> None:
         demo = tools.demo()
         if subscriber_id not in demo["subscribers"]:
             raise ValueError(f"{subscriber_id}: not a demo subscriber ({', '.join(demo['subscribers'])})")
@@ -143,7 +143,8 @@ class LiveSession:
                                        notice_reask=notice_reask,  # final order 14k: on for every new session
                                        message_reask=message_reask,  # final order 17a: on for every new session
                                        reask_same_act=reask_same_act,  # final order 17a, amendment 1: the same
-                                       reply_price_by_code=reply_price_by_code)  # final order 17c: the same
+                                       reply_price_by_code=reply_price_by_code,  # final order 17c: the same
+                                       reask_price_line=reask_price_line)  # final order 17e: the same
         if sent_by_code:
             guarded.outgoing = self.coordinator.outgoing
         self.ids = identifiers.of(self.coordinator.record) if sent_by_code else None
@@ -567,6 +568,7 @@ def replay_session(path: str | Path, into: str | Path, facts_by_code: bool | Non
                           reask_same_act=bool(config.get("reask_same_act")),  # final order 17a, amendment 1
                           reply_price_by_code=(bool(config.get("reply_price_by_code")) if reply_price_by_code is None
                                                else reply_price_by_code),  # final order 17c
+                          reask_price_line=bool(config.get("reask_price_line")),  # final order 17e
                           **runs.recorded_care_prompt(config, "prompt_version"))
     for agent in session.coordinator.agents.values():
         agent.model = _Unguarded(agent.model)
