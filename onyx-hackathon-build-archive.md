@@ -1352,3 +1352,12 @@ Moved from background:
 - Paid run `runs/check-order17d/` USD 1.2225, 16 calls, K01 first alone; 10 chains ok, 10 replay equal; prints sha256 `9fe24682...`. Want 8 of 11: 17b held on all five; K05 went to the complaint path (no re-ask); K07/K08 second try dropped both the wrong and the true price. K09/K10 second try a sale, discarded; customer got only the staff line.
 - Fable accepted; PR #29 merged at `95bf4fa`.
 - Moved from background: Final order 17b (care prompt v6.4) merged into `final` (PR #27, `85c57b8`); a cancel only when asked for now; report-back `docs/report-back/2026-11-22-final-order-17b-later-cancel-prompt-v6-4.md`.
+
+## 2026-11-22: Order 17e, the price re-ask line and care prompt v6.5
+
+- Fit check clean, five lines. Built on `final-price-line-v6-5`: sub-flag `reask_price_line` wired as `reask_same_act` (coordinator, live, runs record and replay, `REPLAY_SET_KEYS`, runner); `MESSAGE_REASK_LINE_PRICE`, `PRICE_REASONS`, reasons de-duplicated on that line only. Prompt v6.5 = v6.4 + `V6_5_LINE`; `PERSON_PROMPTS`, `CARE_PROMPTS`, defaults moved.
+- Tests `tests/test_price_reask_line_17e.py` (10) and `tests/test_prompt_v6_5.py` (5): 6 red then green; 3 old v6.4 tests pinned to `prompt=PROMPT_V6_4`. Suite 2518 passed before and after. Gate stops 57/57, gate.py unchanged.
+- New set `onyx/data/scenarios/typed/price-line-set-2026-11-22.json` (L01 to L03, sha256 `d9dbc0dc...`). Runner: `--set` comma list, `--price-line`, `EXTRA_WANTS` for K10, J11, J01, J05.
+- Paid run `runs/check-order17e/` USD 1.2274, K07 first alone; 9 chains ok, 9 replay equal; prints sha256 `93a7bc2d...`. Want 16 of 16. Messages asked again 4, passed 4. P5 NOT MET on K10, J11, L03: the catalogue "7 days" on a `draft_reply` with no sku.
+- Commit `2a5777e`, PR #30 into `final` open.
+- Moved from background: Final order 17c (2026-11-22): merged into `final` (PR #28, `1d40c2b`), USD 0. Rule 6 of `message_gate` under `reply_price_by_code`: a `draft_reply` figure not a catalogue price or account amount is held (CPR 5.3). Details: archive.
