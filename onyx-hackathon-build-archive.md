@@ -1361,3 +1361,9 @@ Moved from background:
 - Paid run `runs/check-order17e/` USD 1.2274, K07 first alone; 9 chains ok, 9 replay equal; prints sha256 `93a7bc2d...`. Want 16 of 16. Messages asked again 4, passed 4. P5 NOT MET on K10, J11, L03: the catalogue "7 days" on a `draft_reply` with no sku.
 - Commit `2a5777e`, PR #30 into `final` open.
 - Moved from background: Final order 17c (2026-11-22): merged into `final` (PR #28, `1d40c2b`), USD 0. Rule 6 of `message_gate` under `reply_price_by_code`: a `draft_reply` figure not a catalogue price or account amount is held (CPR 5.3). Details: archive.
+
+## 2026-11-22: Order 17e merged; order 16 built to stop 1
+
+- PR #30 (order 17e) merged into `final`, merge commit `2a14a3b`.
+- Order 16 (second unseen set, V1 to V10) with the 2026-11-22 amendments: branch `final-unseen-2`, commit `613bed6`. Key and stories copied, hashes match. V files made by `scripts/unseen2_mapping.py` (14 records mapped, 11 desk steps to care); mapping list `docs/report-back/2026-11-23-final-order-16-mapping.md`. Run script `scripts/unseen2_order16.py` (A, B with changes, C, W, adviser gap lines). Tests `tests/test_final_order_16.py` 52 pass (written after the scripts). Estimate USD 12.41. No model call.
+- Found: scenario id must be `unseen2/Vn` for replay; under fail_closed the stories' "adult" age holds every care act; the stories file in `scenarios/` crashes `scripts/gate_lists.py` (2 suite failures, 2568 passed). All in the stop-1 file for Fable.
