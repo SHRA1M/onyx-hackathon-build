@@ -108,6 +108,67 @@ class OpenAICompatibleModel:
         raise AssertionError("unreachable")
 
 
+SANDBOX_PROVIDER = "itu-sandbox-bedrock"
+
+
+def _from_messages(reply: dict[str, Any]) -> dict[str, Any]:
+    """Final order 19: a Messages reply turned into the chat-completions shape the rest of Mizan reads. The reply
+    is kept whole as provider_raw; thinking blocks are never shown, parsed or used."""
+    blocks = [b for b in reply.get("content") or [] if isinstance(b, dict)]
+    texts = [b.get("text", "") for b in blocks if b.get("type") == "text"]
+    calls = [{"id": b.get("id", f"call_{n}"), "type": "function",
+              "function": {"name": b.get("name", ""), "arguments": json.dumps(b.get("input", {}), ensure_ascii=False)}}
+             for n, b in enumerate((b for b in blocks if b.get("type") == "tool_use"), 1)]
+    message: dict[str, Any] = {"role": "assistant", "content": "\n".join(texts) if texts else None}
+    if calls:
+        message["tool_calls"] = calls
+    stop = reply.get("stop_reason")
+    usage = reply.get("usage") or {}
+    return {"model": reply.get("model", ""),
+            "choices": [{"index": 0, "finish_reason": "tool_calls" if stop == "tool_use" else stop,
+                         "message": message}],
+            "usage": {"prompt_tokens": usage.get("input_tokens"), "completion_tokens": usage.get("output_tokens")},
+            "provider": SANDBOX_PROVIDER, "provider_raw": reply}
+
+
+class BedrockMessagesModel:
+    """Final order 19: Claude's Messages format on the ITU Sandbox (Bedrock, Frankfurt). Same complete(), same retry
+    rule and errors as OpenAICompatibleModel. System messages go to the top-level `system` field; each tool becomes
+    {name, description, input_schema}; tool_choice is auto. No thinking field, no temperature."""
+
+    def __init__(self, base_url: str, model: str, api_key: str, timeout: float = 600.0, max_tokens: int = 16000,
+                 sleep: Callable[[float], Any] = time.sleep) -> None:
+        self.url = base_url.rstrip("/") + "/v1/messages"
+        self.model, self.api_key, self.timeout, self.max_tokens, self.sleep = model, api_key, timeout, max_tokens, sleep
+
+    def complete(self, request_id: str, messages: Messages, tools: Tools = None) -> ModelResponse:
+        system = "\n\n".join(m["content"] for m in messages if m.get("role") == "system")
+        request: dict[str, Any] = {"model": self.model, "max_tokens": self.max_tokens,
+                                   "messages": [m for m in messages if m.get("role") != "system"]}
+        if system:
+            request["system"] = system
+        if tools:
+            request["tools"] = [{"name": t["function"]["name"], "description": t["function"].get("description", ""),
+                                 "input_schema": t["function"]["parameters"]} for t in tools]
+            request["tool_choice"] = {"type": "auto"}
+        body = json.dumps(request).encode("utf-8")
+        http = urllib.request.Request(self.url, data=body, method="POST", headers={
+            "Content-Type": "application/json", "Authorization": f"Bearer {self.api_key}",
+            "anthropic-version": "2023-06-01"})
+        for attempt in range(1, ATTEMPTS + 1):
+            try:
+                with urllib.request.urlopen(http, timeout=self.timeout) as response:
+                    return ModelResponse(request_id, _from_messages(json.loads(response.read().decode("utf-8"))))
+            except urllib.error.HTTPError as e:
+                if e.code not in RETRY_STATUS or attempt == ATTEMPTS:
+                    raise
+            except (urllib.error.URLError, TimeoutError, ConnectionError):
+                if attempt == ATTEMPTS:
+                    raise
+            self.sleep(2 ** attempt)
+        raise AssertionError("unreachable")
+
+
 # What OpenAICompatibleModel raises after its last attempt (HTTPError is a URLError). The coordinator catches these.
 UNAVAILABLE = (urllib.error.URLError, TimeoutError, ConnectionError)
 
@@ -171,6 +232,17 @@ def from_env(path: str | Path = ".env") -> OpenAICompatibleModel:
     if missing:
         raise MissingModelKey(f"no value in .env for {', '.join(missing)}; live runs stopped (no model call made)")
     return OpenAICompatibleModel(values["ONYX_MODEL_BASE_URL"], values["ONYX_MODEL"], values["ONYX_MODEL_API_KEY"])
+
+
+SANDBOX_ENV_NAMES = ("ONYX_SANDBOX_BASE_URL", "ONYX_SANDBOX_MODEL", "ONYX_SANDBOX_API_KEY")
+
+
+def from_sandbox_env() -> BedrockMessagesModel:
+    """Final order 19: the ITU Sandbox model, from the process environment only (never .env)."""
+    missing = [name for name in SANDBOX_ENV_NAMES if not os.environ.get(name)]
+    if missing:
+        raise MissingModelKey(f"no value in the process environment for {', '.join(missing)}; no model call made")
+    return BedrockMessagesModel(*(os.environ[name] for name in SANDBOX_ENV_NAMES))
 
 
 class RecordedModel:
