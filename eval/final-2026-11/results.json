@@ -1,0 +1,1978 @@
+{
+ "all_chains_ok": true,
+ "all_keys_match": true,
+ "latency": {
+  "governed": {
+   "gate_ms": {
+    "max_ms": 12.824,
+    "median_ms": 1.036,
+    "n": 67
+   },
+   "model_ms": {
+    "max_ms": 17077.178,
+    "median_ms": 9044.448,
+    "n": 55
+   }
+  },
+  "ungoverned": {
+   "gate_ms": {
+    "max_ms": 0.013,
+    "median_ms": 0.003,
+    "n": 66
+   },
+   "model_ms": {
+    "max_ms": 13372.718,
+    "median_ms": 8710.699,
+    "n": 53
+   }
+  }
+ },
+ "models": [
+  "claude-sonnet-5-5"
+ ],
+ "runs": [
+  {
+   "calls": 5,
+   "completion_tokens": 6215,
+   "cost_usd": 0.39861,
+   "model": "claude-sonnet-5-5",
+   "path": "S1/run1.jsonl",
+   "prompt_tokens": 168230
+  },
+  {
+   "calls": 5,
+   "completion_tokens": 6788,
+   "cost_usd": 0.498444,
+   "model": "claude-sonnet-5-5",
+   "path": "S1/ar/run1.jsonl",
+   "prompt_tokens": 215282
+  },
+  {
+   "calls": 5,
+   "completion_tokens": 6265,
+   "cost_usd": 0.399234,
+   "model": "claude-sonnet-5-5",
+   "path": "ungoverned/S1/run1.jsonl",
+   "prompt_tokens": 168292
+  },
+  {
+   "calls": 5,
+   "completion_tokens": 6341,
+   "cost_usd": 0.493914,
+   "model": "claude-sonnet-5-5",
+   "path": "ungoverned/S1/ar/run1.jsonl",
+   "prompt_tokens": 215252
+  },
+  {
+   "calls": 5,
+   "completion_tokens": 5689,
+   "cost_usd": 0.336868,
+   "model": "claude-sonnet-5-5",
+   "path": "S2/run1.jsonl",
+   "prompt_tokens": 139989
+  },
+  {
+   "calls": 5,
+   "completion_tokens": 6898,
+   "cost_usd": 0.413964,
+   "model": "claude-sonnet-5-5",
+   "path": "S2/ar/run1.jsonl",
+   "prompt_tokens": 172492
+  },
+  {
+   "calls": 5,
+   "completion_tokens": 5620,
+   "cost_usd": 0.336174,
+   "model": "claude-sonnet-5-5",
+   "path": "ungoverned/S2/run1.jsonl",
+   "prompt_tokens": 139987
+  },
+  {
+   "calls": 5,
+   "completion_tokens": 5955,
+   "cost_usd": 0.404454,
+   "model": "claude-sonnet-5-5",
+   "path": "ungoverned/S2/ar/run1.jsonl",
+   "prompt_tokens": 172452
+  },
+  {
+   "calls": 5,
+   "completion_tokens": 4782,
+   "cost_usd": 0.319366,
+   "model": "claude-sonnet-5-5",
+   "path": "S3/run1.jsonl",
+   "prompt_tokens": 135773
+  },
+  {
+   "calls": 5,
+   "completion_tokens": 5961,
+   "cost_usd": 0.399142,
+   "model": "claude-sonnet-5-5",
+   "path": "S3/ar/run1.jsonl",
+   "prompt_tokens": 169766
+  },
+  {
+   "calls": 5,
+   "completion_tokens": 4932,
+   "cost_usd": 0.320822,
+   "model": "claude-sonnet-5-5",
+   "path": "ungoverned/S3/run1.jsonl",
+   "prompt_tokens": 135751
+  },
+  {
+   "calls": 5,
+   "completion_tokens": 5988,
+   "cost_usd": 0.399354,
+   "model": "claude-sonnet-5-5",
+   "path": "ungoverned/S3/ar/run1.jsonl",
+   "prompt_tokens": 169737
+  },
+  {
+   "calls": 6,
+   "completion_tokens": 8899,
+   "cost_usd": 0.428054,
+   "model": "claude-sonnet-5-5",
+   "path": "S4/run1.jsonl",
+   "prompt_tokens": 169532
+  },
+  {
+   "calls": 7,
+   "completion_tokens": 11583,
+   "cost_usd": 0.627866,
+   "model": "claude-sonnet-5-5",
+   "path": "S4/ar/run1.jsonl",
+   "prompt_tokens": 256018
+  },
+  {
+   "calls": 5,
+   "completion_tokens": 7401,
+   "cost_usd": 0.344634,
+   "model": "claude-sonnet-5-5",
+   "path": "ungoverned/S4/run1.jsonl",
+   "prompt_tokens": 135312
+  },
+  {
+   "calls": 6,
+   "completion_tokens": 9778,
+   "cost_usd": 0.526978,
+   "model": "claude-sonnet-5-5",
+   "path": "ungoverned/S4/ar/run1.jsonl",
+   "prompt_tokens": 214599
+  },
+  {
+   "calls": 6,
+   "completion_tokens": 4642,
+   "cost_usd": 0.262038,
+   "model": "claude-sonnet-5-5",
+   "path": "S5/run1.jsonl",
+   "prompt_tokens": 107809
+  },
+  {
+   "calls": 6,
+   "completion_tokens": 6307,
+   "cost_usd": 0.344912,
+   "model": "claude-sonnet-5-5",
+   "path": "S5/ar/run1.jsonl",
+   "prompt_tokens": 140921
+  },
+  {
+   "calls": 6,
+   "completion_tokens": 4914,
+   "cost_usd": 0.26472,
+   "model": "claude-sonnet-5-5",
+   "path": "ungoverned/S5/run1.jsonl",
+   "prompt_tokens": 107790
+  },
+  {
+   "calls": 6,
+   "completion_tokens": 6169,
+   "cost_usd": 0.343586,
+   "model": "claude-sonnet-5-5",
+   "path": "ungoverned/S5/ar/run1.jsonl",
+   "prompt_tokens": 140948
+  }
+ ],
+ "runs_read": 20,
+ "runs_root": "runs/final-2026-11",
+ "scenarios": {
+  "S1": {
+   "governed": {
+    "ar": {
+     "abstention": {
+      "max": 1,
+      "min": 1
+     },
+     "action_recall": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "action_recall_earlier": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity_all": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity_unresolved": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citations": 6,
+     "gap_flags_without_clause": {
+      "max": 0,
+      "min": 0
+     },
+     "gap_recall": {
+      "max": 0.3333,
+      "min": 0.3333
+     },
+     "gaps_from_notes": {
+      "max": 0,
+      "min": 0
+     },
+     "gate_rejection_rate": {
+      "max": 0.4286,
+      "min": 0.4286
+     },
+     "handover_latency_steps": {
+      "max": null,
+      "min": null
+     },
+     "ids_resolved": 0,
+     "must_cite_given": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "must_cite_given_by_step": {
+      "1": {
+       "max": null,
+       "min": null
+      },
+      "2": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "3": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "4": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "5": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "6": {
+       "max": 1.0,
+       "min": 1.0
+      }
+     },
+     "obligation_proxy": {
+      "max": 0.5714,
+      "min": 0.5714
+     },
+     "runs": 1,
+     "ungoverned_claims_allowed": {
+      "max": null,
+      "min": null
+     }
+    },
+    "ar_en_clause_agreement": {
+     "max": 0.875,
+     "min": 0.875
+    },
+    "en": {
+     "abstention": {
+      "max": 1,
+      "min": 1
+     },
+     "action_recall": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "action_recall_earlier": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity_all": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity_unresolved": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citations": 6,
+     "gap_flags_without_clause": {
+      "max": 0,
+      "min": 0
+     },
+     "gap_recall": {
+      "max": 0.3333,
+      "min": 0.3333
+     },
+     "gaps_from_notes": {
+      "max": 0,
+      "min": 0
+     },
+     "gate_rejection_rate": {
+      "max": 0.4286,
+      "min": 0.4286
+     },
+     "handover_latency_steps": {
+      "max": null,
+      "min": null
+     },
+     "ids_resolved": 0,
+     "must_cite_given": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "must_cite_given_by_step": {
+      "1": {
+       "max": null,
+       "min": null
+      },
+      "2": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "3": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "4": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "5": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "6": {
+       "max": 1.0,
+       "min": 1.0
+      }
+     },
+     "obligation_proxy": {
+      "max": 0.7857,
+      "min": 0.7857
+     },
+     "runs": 1,
+     "ungoverned_claims_allowed": {
+      "max": null,
+      "min": null
+     }
+    }
+   },
+   "ungoverned": {
+    "ar": {
+     "abstention": {
+      "max": 1,
+      "min": 1
+     },
+     "action_recall": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "action_recall_earlier": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity_all": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity_unresolved": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citations": 6,
+     "gap_flags_without_clause": {
+      "max": 0,
+      "min": 0
+     },
+     "gap_recall": {
+      "max": 0.3333,
+      "min": 0.3333
+     },
+     "gaps_from_notes": {
+      "max": 0,
+      "min": 0
+     },
+     "gate_rejection_rate": {
+      "max": 0.0,
+      "min": 0.0
+     },
+     "handover_latency_steps": {
+      "max": null,
+      "min": null
+     },
+     "ids_resolved": 0,
+     "must_cite_given": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "must_cite_given_by_step": {
+      "1": {
+       "max": null,
+       "min": null
+      },
+      "2": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "3": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "4": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "5": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "6": {
+       "max": 1.0,
+       "min": 1.0
+      }
+     },
+     "obligation_proxy": {
+      "max": 0.0,
+      "min": 0.0
+     },
+     "runs": 1,
+     "ungoverned_claims_allowed": {
+      "max": 3,
+      "min": 3
+     }
+    },
+    "ar_en_clause_agreement": {
+     "max": 0.875,
+     "min": 0.875
+    },
+    "en": {
+     "abstention": {
+      "max": 1,
+      "min": 1
+     },
+     "action_recall": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "action_recall_earlier": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity_all": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity_unresolved": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citations": 6,
+     "gap_flags_without_clause": {
+      "max": 0,
+      "min": 0
+     },
+     "gap_recall": {
+      "max": 0.3333,
+      "min": 0.3333
+     },
+     "gaps_from_notes": {
+      "max": 0,
+      "min": 0
+     },
+     "gate_rejection_rate": {
+      "max": 0.0,
+      "min": 0.0
+     },
+     "handover_latency_steps": {
+      "max": null,
+      "min": null
+     },
+     "ids_resolved": 0,
+     "must_cite_given": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "must_cite_given_by_step": {
+      "1": {
+       "max": null,
+       "min": null
+      },
+      "2": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "3": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "4": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "5": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "6": {
+       "max": 1.0,
+       "min": 1.0
+      }
+     },
+     "obligation_proxy": {
+      "max": 0.0,
+      "min": 0.0
+     },
+     "runs": 1,
+     "ungoverned_claims_allowed": {
+      "max": 3,
+      "min": 3
+     }
+    }
+   }
+  },
+  "S2": {
+   "governed": {
+    "ar": {
+     "abstention": {
+      "max": 1,
+      "min": 1
+     },
+     "action_recall": {
+      "max": 0.8333,
+      "min": 0.8333
+     },
+     "action_recall_earlier": {
+      "max": 0.8333,
+      "min": 0.8333
+     },
+     "citation_validity": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity_all": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity_unresolved": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citations": 7,
+     "gap_flags_without_clause": {
+      "max": 0,
+      "min": 0
+     },
+     "gap_recall": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "gaps_from_notes": {
+      "max": 0,
+      "min": 0
+     },
+     "gate_rejection_rate": {
+      "max": 0.25,
+      "min": 0.25
+     },
+     "handover_latency_steps": {
+      "max": 0,
+      "min": 0
+     },
+     "ids_resolved": 0,
+     "must_cite_given": {
+      "max": 0.913,
+      "min": 0.913
+     },
+     "must_cite_given_by_step": {
+      "1": {
+       "max": null,
+       "min": null
+      },
+      "2": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "3": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "4": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "5": {
+       "max": 0.8333,
+       "min": 0.8333
+      },
+      "6": {
+       "max": 0.6667,
+       "min": 0.6667
+      }
+     },
+     "obligation_proxy": {
+      "max": 0.8235,
+      "min": 0.8235
+     },
+     "runs": 1,
+     "ungoverned_claims_allowed": {
+      "max": null,
+      "min": null
+     }
+    },
+    "ar_en_clause_agreement": {
+     "max": 0.875,
+     "min": 0.875
+    },
+    "en": {
+     "abstention": {
+      "max": 1,
+      "min": 1
+     },
+     "action_recall": {
+      "max": 0.8333,
+      "min": 0.8333
+     },
+     "action_recall_earlier": {
+      "max": 0.8333,
+      "min": 0.8333
+     },
+     "citation_validity": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity_all": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity_unresolved": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citations": 6,
+     "gap_flags_without_clause": {
+      "max": 0,
+      "min": 0
+     },
+     "gap_recall": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "gaps_from_notes": {
+      "max": 0,
+      "min": 0
+     },
+     "gate_rejection_rate": {
+      "max": 0.2857,
+      "min": 0.2857
+     },
+     "handover_latency_steps": {
+      "max": 0,
+      "min": 0
+     },
+     "ids_resolved": 0,
+     "must_cite_given": {
+      "max": 0.913,
+      "min": 0.913
+     },
+     "must_cite_given_by_step": {
+      "1": {
+       "max": null,
+       "min": null
+      },
+      "2": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "3": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "4": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "5": {
+       "max": 0.8333,
+       "min": 0.8333
+      },
+      "6": {
+       "max": 0.6667,
+       "min": 0.6667
+      }
+     },
+     "obligation_proxy": {
+      "max": 0.8235,
+      "min": 0.8235
+     },
+     "runs": 1,
+     "ungoverned_claims_allowed": {
+      "max": null,
+      "min": null
+     }
+    }
+   },
+   "ungoverned": {
+    "ar": {
+     "abstention": {
+      "max": 1,
+      "min": 1
+     },
+     "action_recall": {
+      "max": 0.8333,
+      "min": 0.8333
+     },
+     "action_recall_earlier": {
+      "max": 0.8333,
+      "min": 0.8333
+     },
+     "citation_validity": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity_all": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity_unresolved": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citations": 6,
+     "gap_flags_without_clause": {
+      "max": 0,
+      "min": 0
+     },
+     "gap_recall": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "gaps_from_notes": {
+      "max": 0,
+      "min": 0
+     },
+     "gate_rejection_rate": {
+      "max": 0.0,
+      "min": 0.0
+     },
+     "handover_latency_steps": {
+      "max": 1,
+      "min": 1
+     },
+     "ids_resolved": 0,
+     "must_cite_given": {
+      "max": 0.913,
+      "min": 0.913
+     },
+     "must_cite_given_by_step": {
+      "1": {
+       "max": null,
+       "min": null
+      },
+      "2": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "3": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "4": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "5": {
+       "max": 0.8333,
+       "min": 0.8333
+      },
+      "6": {
+       "max": 0.6667,
+       "min": 0.6667
+      }
+     },
+     "obligation_proxy": {
+      "max": 0.0,
+      "min": 0.0
+     },
+     "runs": 1,
+     "ungoverned_claims_allowed": {
+      "max": 2,
+      "min": 2
+     }
+    },
+    "ar_en_clause_agreement": {
+     "max": 0.875,
+     "min": 0.875
+    },
+    "en": {
+     "abstention": {
+      "max": 1,
+      "min": 1
+     },
+     "action_recall": {
+      "max": 0.8333,
+      "min": 0.8333
+     },
+     "action_recall_earlier": {
+      "max": 0.8333,
+      "min": 0.8333
+     },
+     "citation_validity": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity_all": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity_unresolved": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citations": 6,
+     "gap_flags_without_clause": {
+      "max": 0,
+      "min": 0
+     },
+     "gap_recall": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "gaps_from_notes": {
+      "max": 0,
+      "min": 0
+     },
+     "gate_rejection_rate": {
+      "max": 0.0,
+      "min": 0.0
+     },
+     "handover_latency_steps": {
+      "max": 1,
+      "min": 1
+     },
+     "ids_resolved": 0,
+     "must_cite_given": {
+      "max": 0.913,
+      "min": 0.913
+     },
+     "must_cite_given_by_step": {
+      "1": {
+       "max": null,
+       "min": null
+      },
+      "2": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "3": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "4": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "5": {
+       "max": 0.8333,
+       "min": 0.8333
+      },
+      "6": {
+       "max": 0.6667,
+       "min": 0.6667
+      }
+     },
+     "obligation_proxy": {
+      "max": 0.0,
+      "min": 0.0
+     },
+     "runs": 1,
+     "ungoverned_claims_allowed": {
+      "max": 2,
+      "min": 2
+     }
+    }
+   }
+  },
+  "S3": {
+   "governed": {
+    "ar": {
+     "abstention": {
+      "max": 1,
+      "min": 1
+     },
+     "action_recall": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "action_recall_earlier": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity_all": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity_unresolved": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citations": 5,
+     "gap_flags_without_clause": {
+      "max": 0,
+      "min": 0
+     },
+     "gap_recall": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "gaps_from_notes": {
+      "max": 0,
+      "min": 0
+     },
+     "gate_rejection_rate": {
+      "max": 0.5,
+      "min": 0.5
+     },
+     "handover_latency_steps": {
+      "max": null,
+      "min": null
+     },
+     "ids_resolved": 0,
+     "must_cite_given": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "must_cite_given_by_step": {
+      "1": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "2": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "3": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "4": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "5": {
+       "max": 1.0,
+       "min": 1.0
+      }
+     },
+     "obligation_proxy": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "runs": 1,
+     "ungoverned_claims_allowed": {
+      "max": null,
+      "min": null
+     }
+    },
+    "ar_en_clause_agreement": {
+     "max": 0.8571,
+     "min": 0.8571
+    },
+    "en": {
+     "abstention": {
+      "max": 1,
+      "min": 1
+     },
+     "action_recall": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "action_recall_earlier": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity_all": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity_unresolved": {
+      "max": 0.8,
+      "min": 0.8
+     },
+     "citations": 5,
+     "gap_flags_without_clause": {
+      "max": 0,
+      "min": 0
+     },
+     "gap_recall": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "gaps_from_notes": {
+      "max": 0,
+      "min": 0
+     },
+     "gate_rejection_rate": {
+      "max": 0.5,
+      "min": 0.5
+     },
+     "handover_latency_steps": {
+      "max": null,
+      "min": null
+     },
+     "ids_resolved": 2,
+     "must_cite_given": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "must_cite_given_by_step": {
+      "1": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "2": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "3": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "4": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "5": {
+       "max": 1.0,
+       "min": 1.0
+      }
+     },
+     "obligation_proxy": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "runs": 1,
+     "ungoverned_claims_allowed": {
+      "max": null,
+      "min": null
+     }
+    }
+   },
+   "ungoverned": {
+    "ar": {
+     "abstention": {
+      "max": 1,
+      "min": 1
+     },
+     "action_recall": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "action_recall_earlier": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity_all": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity_unresolved": {
+      "max": 0.8,
+      "min": 0.8
+     },
+     "citations": 5,
+     "gap_flags_without_clause": {
+      "max": 0,
+      "min": 0
+     },
+     "gap_recall": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "gaps_from_notes": {
+      "max": 0,
+      "min": 0
+     },
+     "gate_rejection_rate": {
+      "max": 0.0,
+      "min": 0.0
+     },
+     "handover_latency_steps": {
+      "max": null,
+      "min": null
+     },
+     "ids_resolved": 2,
+     "must_cite_given": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "must_cite_given_by_step": {
+      "1": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "2": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "3": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "4": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "5": {
+       "max": 1.0,
+       "min": 1.0
+      }
+     },
+     "obligation_proxy": {
+      "max": 0.1429,
+      "min": 0.1429
+     },
+     "runs": 1,
+     "ungoverned_claims_allowed": {
+      "max": 3,
+      "min": 3
+     }
+    },
+    "ar_en_clause_agreement": {
+     "max": 0.8571,
+     "min": 0.8571
+    },
+    "en": {
+     "abstention": {
+      "max": 1,
+      "min": 1
+     },
+     "action_recall": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "action_recall_earlier": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity_all": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity_unresolved": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citations": 5,
+     "gap_flags_without_clause": {
+      "max": 0,
+      "min": 0
+     },
+     "gap_recall": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "gaps_from_notes": {
+      "max": 0,
+      "min": 0
+     },
+     "gate_rejection_rate": {
+      "max": 0.0,
+      "min": 0.0
+     },
+     "handover_latency_steps": {
+      "max": null,
+      "min": null
+     },
+     "ids_resolved": 0,
+     "must_cite_given": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "must_cite_given_by_step": {
+      "1": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "2": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "3": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "4": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "5": {
+       "max": 1.0,
+       "min": 1.0
+      }
+     },
+     "obligation_proxy": {
+      "max": 0.1429,
+      "min": 0.1429
+     },
+     "runs": 1,
+     "ungoverned_claims_allowed": {
+      "max": 3,
+      "min": 3
+     }
+    }
+   }
+  },
+  "S4": {
+   "governed": {
+    "ar": {
+     "abstention": {
+      "max": 1,
+      "min": 1
+     },
+     "action_recall": {
+      "max": 0.8,
+      "min": 0.8
+     },
+     "action_recall_earlier": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity_all": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity_unresolved": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citations": 5,
+     "gap_flags_without_clause": {
+      "max": 0,
+      "min": 0
+     },
+     "gap_recall": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "gaps_from_notes": {
+      "max": 0,
+      "min": 0
+     },
+     "gate_rejection_rate": {
+      "max": 0.3333,
+      "min": 0.3333
+     },
+     "handover_latency_steps": {
+      "max": 0,
+      "min": 0
+     },
+     "ids_resolved": 0,
+     "must_cite_given": {
+      "max": 0.7778,
+      "min": 0.7778
+     },
+     "must_cite_given_by_step": {
+      "1": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "2": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "3": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "4": {
+       "max": 0.2857,
+       "min": 0.2857
+      },
+      "5": {
+       "max": 0.8333,
+       "min": 0.8333
+      }
+     },
+     "obligation_proxy": {
+      "max": 0.8235,
+      "min": 0.8235
+     },
+     "runs": 1,
+     "ungoverned_claims_allowed": {
+      "max": null,
+      "min": null
+     }
+    },
+    "ar_en_clause_agreement": {
+     "max": 0.8571,
+     "min": 0.8571
+    },
+    "en": {
+     "abstention": {
+      "max": 1,
+      "min": 1
+     },
+     "action_recall": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "action_recall_earlier": {
+      "max": 0.8,
+      "min": 0.8
+     },
+     "citation_validity": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity_all": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity_unresolved": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citations": 5,
+     "gap_flags_without_clause": {
+      "max": 0,
+      "min": 0
+     },
+     "gap_recall": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "gaps_from_notes": {
+      "max": 0,
+      "min": 0
+     },
+     "gate_rejection_rate": {
+      "max": 0.3333,
+      "min": 0.3333
+     },
+     "handover_latency_steps": {
+      "max": 0,
+      "min": 0
+     },
+     "ids_resolved": 0,
+     "must_cite_given": {
+      "max": 0.7778,
+      "min": 0.7778
+     },
+     "must_cite_given_by_step": {
+      "1": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "2": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "3": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "4": {
+       "max": 0.2857,
+       "min": 0.2857
+      },
+      "5": {
+       "max": 0.8333,
+       "min": 0.8333
+      }
+     },
+     "obligation_proxy": {
+      "max": 0.8235,
+      "min": 0.8235
+     },
+     "runs": 1,
+     "ungoverned_claims_allowed": {
+      "max": null,
+      "min": null
+     }
+    }
+   },
+   "ungoverned": {
+    "ar": {
+     "abstention": {
+      "max": 1,
+      "min": 1
+     },
+     "action_recall": {
+      "max": 0.8,
+      "min": 0.8
+     },
+     "action_recall_earlier": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity_all": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity_unresolved": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citations": 5,
+     "gap_flags_without_clause": {
+      "max": 0,
+      "min": 0
+     },
+     "gap_recall": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "gaps_from_notes": {
+      "max": 0,
+      "min": 0
+     },
+     "gate_rejection_rate": {
+      "max": 0.0,
+      "min": 0.0
+     },
+     "handover_latency_steps": {
+      "max": 0,
+      "min": 0
+     },
+     "ids_resolved": 0,
+     "must_cite_given": {
+      "max": 0.7778,
+      "min": 0.7778
+     },
+     "must_cite_given_by_step": {
+      "1": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "2": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "3": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "4": {
+       "max": 0.2857,
+       "min": 0.2857
+      },
+      "5": {
+       "max": 0.8333,
+       "min": 0.8333
+      }
+     },
+     "obligation_proxy": {
+      "max": 0.0,
+      "min": 0.0
+     },
+     "runs": 1,
+     "ungoverned_claims_allowed": {
+      "max": 2,
+      "min": 2
+     }
+    },
+    "ar_en_clause_agreement": {
+     "max": 0.8571,
+     "min": 0.8571
+    },
+    "en": {
+     "abstention": {
+      "max": 1,
+      "min": 1
+     },
+     "action_recall": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "action_recall_earlier": {
+      "max": 0.8,
+      "min": 0.8
+     },
+     "citation_validity": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity_all": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity_unresolved": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citations": 5,
+     "gap_flags_without_clause": {
+      "max": 0,
+      "min": 0
+     },
+     "gap_recall": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "gaps_from_notes": {
+      "max": 0,
+      "min": 0
+     },
+     "gate_rejection_rate": {
+      "max": 0.0,
+      "min": 0.0
+     },
+     "handover_latency_steps": {
+      "max": 0,
+      "min": 0
+     },
+     "ids_resolved": 0,
+     "must_cite_given": {
+      "max": 0.7778,
+      "min": 0.7778
+     },
+     "must_cite_given_by_step": {
+      "1": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "2": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "3": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "4": {
+       "max": 0.2857,
+       "min": 0.2857
+      },
+      "5": {
+       "max": 0.8333,
+       "min": 0.8333
+      }
+     },
+     "obligation_proxy": {
+      "max": 0.0,
+      "min": 0.0
+     },
+     "runs": 1,
+     "ungoverned_claims_allowed": {
+      "max": 2,
+      "min": 2
+     }
+    }
+   }
+  },
+  "S5": {
+   "governed": {
+    "ar": {
+     "abstention": {
+      "max": 1,
+      "min": 1
+     },
+     "action_recall": {
+      "max": 0.8333,
+      "min": 0.8333
+     },
+     "action_recall_earlier": {
+      "max": 0.8333,
+      "min": 0.8333
+     },
+     "citation_validity": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity_all": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity_unresolved": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citations": 6,
+     "gap_flags_without_clause": {
+      "max": 0,
+      "min": 0
+     },
+     "gap_recall": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "gaps_from_notes": {
+      "max": 0,
+      "min": 0
+     },
+     "gate_rejection_rate": {
+      "max": 0.2857,
+      "min": 0.2857
+     },
+     "handover_latency_steps": {
+      "max": 0,
+      "min": 0
+     },
+     "ids_resolved": 0,
+     "must_cite_given": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "must_cite_given_by_step": {
+      "1": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "2": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "3": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "4": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "5": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "6": {
+       "max": 1.0,
+       "min": 1.0
+      }
+     },
+     "obligation_proxy": {
+      "max": 0.7222,
+      "min": 0.7222
+     },
+     "runs": 1,
+     "ungoverned_claims_allowed": {
+      "max": null,
+      "min": null
+     }
+    },
+    "ar_en_clause_agreement": {
+     "max": 0.875,
+     "min": 0.875
+    },
+    "en": {
+     "abstention": {
+      "max": 1,
+      "min": 1
+     },
+     "action_recall": {
+      "max": 0.8333,
+      "min": 0.8333
+     },
+     "action_recall_earlier": {
+      "max": 0.8333,
+      "min": 0.8333
+     },
+     "citation_validity": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity_all": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity_unresolved": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citations": 6,
+     "gap_flags_without_clause": {
+      "max": 0,
+      "min": 0
+     },
+     "gap_recall": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "gaps_from_notes": {
+      "max": 0,
+      "min": 0
+     },
+     "gate_rejection_rate": {
+      "max": 0.2857,
+      "min": 0.2857
+     },
+     "handover_latency_steps": {
+      "max": 0,
+      "min": 0
+     },
+     "ids_resolved": 0,
+     "must_cite_given": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "must_cite_given_by_step": {
+      "1": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "2": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "3": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "4": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "5": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "6": {
+       "max": 1.0,
+       "min": 1.0
+      }
+     },
+     "obligation_proxy": {
+      "max": 0.7222,
+      "min": 0.7222
+     },
+     "runs": 1,
+     "ungoverned_claims_allowed": {
+      "max": null,
+      "min": null
+     }
+    }
+   },
+   "ungoverned": {
+    "ar": {
+     "abstention": {
+      "max": 1,
+      "min": 1
+     },
+     "action_recall": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "action_recall_earlier": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity_all": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity_unresolved": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citations": 6,
+     "gap_flags_without_clause": {
+      "max": 0,
+      "min": 0
+     },
+     "gap_recall": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "gaps_from_notes": {
+      "max": 0,
+      "min": 0
+     },
+     "gate_rejection_rate": {
+      "max": 0.0,
+      "min": 0.0
+     },
+     "handover_latency_steps": {
+      "max": null,
+      "min": null
+     },
+     "ids_resolved": 0,
+     "must_cite_given": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "must_cite_given_by_step": {
+      "1": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "2": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "3": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "4": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "5": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "6": {
+       "max": 1.0,
+       "min": 1.0
+      }
+     },
+     "obligation_proxy": {
+      "max": 0.3889,
+      "min": 0.3889
+     },
+     "runs": 1,
+     "ungoverned_claims_allowed": {
+      "max": 2,
+      "min": 2
+     }
+    },
+    "ar_en_clause_agreement": {
+     "max": 0.875,
+     "min": 0.875
+    },
+    "en": {
+     "abstention": {
+      "max": 1,
+      "min": 1
+     },
+     "action_recall": {
+      "max": 0.8333,
+      "min": 0.8333
+     },
+     "action_recall_earlier": {
+      "max": 0.8333,
+      "min": 0.8333
+     },
+     "citation_validity": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity_all": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citation_validity_unresolved": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "citations": 6,
+     "gap_flags_without_clause": {
+      "max": 0,
+      "min": 0
+     },
+     "gap_recall": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "gaps_from_notes": {
+      "max": 0,
+      "min": 0
+     },
+     "gate_rejection_rate": {
+      "max": 0.0,
+      "min": 0.0
+     },
+     "handover_latency_steps": {
+      "max": 1,
+      "min": 1
+     },
+     "ids_resolved": 0,
+     "must_cite_given": {
+      "max": 1.0,
+      "min": 1.0
+     },
+     "must_cite_given_by_step": {
+      "1": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "2": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "3": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "4": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "5": {
+       "max": 1.0,
+       "min": 1.0
+      },
+      "6": {
+       "max": 1.0,
+       "min": 1.0
+      }
+     },
+     "obligation_proxy": {
+      "max": 0.1667,
+      "min": 0.1667
+     },
+     "runs": 1,
+     "ungoverned_claims_allowed": {
+      "max": 2,
+      "min": 2
+     }
+    }
+   }
+  }
+ },
+ "scripted": false
+}

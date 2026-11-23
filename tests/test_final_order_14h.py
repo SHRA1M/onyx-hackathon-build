@@ -34,7 +34,7 @@ RULE_2 = "code reads that as an upgrade or migration, not a renewal (4.9)"
 
 
 RUNS = Path(__file__).resolve().parents[1] / "runs"
-FLAG_SKIP = ("check-order14j", "check-order14k", "check-order17", "check-order17a", "check-order17a-2", "check-order17b", "check-order17d", "check-order17e", "final-unseen-2-2026-11")  # check runs made with the *_by_code flags on, not replayed here
+FLAG_SKIP = ("check-order14j", "check-order14k", "check-order17", "check-order17a", "check-order17a-2", "check-order17b", "check-order17d", "check-order17e", "final-unseen-2-2026-11", "final-2026-11", "final-2026-11-u-ungoverned")  # check runs made with the *_by_code flags on, not replayed here
 
 
 def _arabic_indic(digits: str) -> str:
