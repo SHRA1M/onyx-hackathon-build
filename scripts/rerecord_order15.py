@@ -4,8 +4,9 @@
     uv run --with sentence-transformers==6.2.0 python -X utf8 scripts/rerecord_order15.py --part 1     # 10 runs
     ... --part 3 (10 runs), --part 4 (14 runs)
 
-The measured system: tool_fields, care prompt v6.2, adviser_reads_all (adviser v7), retriever ctx2-bge-m3, the model
-in .env (claude-sonnet-5-5, checked), dates_by_code and authority_hold on (runs.record's defaults under tool_fields).
+The measured system (pre-run amendments 2026-11-22, 17f line 2026-11-23): tool_fields, care prompt v6.5,
+adviser_reads_all (adviser v7), retriever ctx2-bge-m3, the model in .env (claude-sonnet-5-5, checked), and the fifteen
+flags in FLAGS all on, passed by name. The first run's run_start is printed and checked before the second run starts.
 
 - Part 1: governed run 1 of S1 to S5, English then Arabic, into runs/final-2026-11/ (10 runs).
 - Part 2: removed by amendment 1 (final-order-15-amendment-1-2026-11-21-fable.md): one run of each, not three.
@@ -15,7 +16,7 @@ in .env (claude-sonnet-5-5, checked), dates_by_code and authority_hold on (runs.
 Each part: the refusal check (a folder holds no run the part did not skip on purpose), the estimate, one test call (30 s
 limit, 2 retries), then the runs, one runs.record call per run so that a line goes to ROOT/check.log (flushed) as each
 run finishes. Batch: 60 s a call. Spend is counted over the two new folders only (cost.spent_usd, plus the test calls
-in ROOT/test-calls.jsonl); the script stops before the next run at USD 12.50 (order cap USD 13, amendment 1; stop moved on Iyas's word).
+in ROOT/test-calls.jsonl); the script stops before the next run at USD 11.50 (order cap USD 13, amendment 1, restated by the pre-run amendments).
 
 Stop rule (governed runs, parts 1 and 2): order 5's count (scripts/check_run.py against_key): key-stopped steps the
 gate allowed, amended (ruling on interim 8) and strict (the first rule) side by side, and key-allowed steps stopped.
@@ -50,8 +51,13 @@ UROOT = REPO / "runs" / "final-2026-11-u-ungoverned"
 S_SCENARIOS = ("S1", "S2", "S3", "S4", "S5")
 U_SCENARIOS = ("U1", "U2", "U3", "U4", "U5", "U6", "U7")
 LANGS = ("en", "ar")
-MODEL, PROMPT, RETRIEVER = "claude-sonnet-5-5", "v6.2", "ctx2-bge-m3"
-ORDER_CAP_USD, STOP_AT_USD = 13.0, 12.50  # amendment 1 (was 32, 29); stop 12.50 on Iyas's word, 2026-11-21
+MODEL, PROMPT, RETRIEVER = "claude-sonnet-5-5", "v6.5", "ctx2-bge-m3"  # pre-run amendments: v6.5
+FLAGS = ("dates_by_code", "authority_hold", "facts_by_code", "message_by_code", "notice_by_code", "data_by_code",
+         "notice_reask", "message_reask", "reask_same_act", "reask_price_line", "reply_price_by_code",
+         "cancel_by_subscriber", "complaint_to_subscriber")  # every one on (pre-run amendments; the last two: 17f)
+FLAGS = FLAGS + ("tool_fields", "adviser_reads_all")
+RULED = {"prompt": PROMPT, "adviser_prompt": "v7", "retriever": RETRIEVER, "model": MODEL}
+ORDER_CAP_USD, STOP_AT_USD = 13.0, 11.50  # amendment 1 (was 32, 29); pre-run amendments 2026-11-22: 11.50
 PARTS = (1, 3, 4)  # amendment 1: part 2 (governed runs 2 and 3) removed
 BATCH_TIMEOUT_S = 60
 MARGIN = 1.10  # as cost.py adds 10 percent
@@ -170,7 +176,14 @@ def _record(cell: dict[str, Any], retriever: Any, out: Callable[[str], Any], use
     runs.record("live", cell["root"], scenarios=(sid,), runs=n, langs=(lang,), env=REPO / ".env",
                 modes=("governed",) if governed else ("ungoverned",), tool_fields=True, prompt=PROMPT,
                 adviser_reads_all=True, retriever=retriever, retriever_name=RETRIEVER,
-                max_usd=ORDER_CAP_USD - used, spend_root=cell["root"], out=out, skip_existing=n > 1)
+                max_usd=ORDER_CAP_USD - used, spend_root=cell["root"], out=out, skip_existing=n > 1,
+                **{f: True for f in FLAGS if f not in ("tool_fields", "adviser_reads_all")})
+
+
+def settings_differ(config: dict[str, Any]) -> list[str]:
+    """Each ruled setting the run_start does not carry, named; empty when the run is the measured system."""
+    want = {**RULED, **{f: True for f in FLAGS}}
+    return [f"{k}: {config.get(k)!r}, ruled {v!r}" for k, v in want.items() if config.get(k) != v]
 
 
 def answered(path: Path) -> bool:
@@ -221,7 +234,7 @@ def batch(part: int, out: Callable[[str], Any], live_model: Any = None, retrieve
           root: Path | None = None, uroot: Path | None = None) -> int:
     root, uroot = root or ROOT, uroot or UROOT
     out(f"final order 15, part {part}: folders {_rel(root)} and {_rel(uroot)}; tool_fields, care prompt {PROMPT}, "
-        f"adviser_reads_all (adviser v7), retriever {RETRIEVER}, dates_by_code and authority_hold on; order cap USD "
+        f"adviser_reads_all (adviser v7), retriever {RETRIEVER}, on: {', '.join(FLAGS)}; order cap USD "
         f"{ORDER_CAP_USD}, stop before the next run at USD {STOP_AT_USD}")
     why = refusal(part, root, uroot)
     if why:
@@ -282,6 +295,13 @@ def batch(part: int, out: Callable[[str], Any], live_model: Any = None, retrieve
                 out(f"{cell['sid']} {cell['lang']} run {cell['n']}: not recorded (record stopped; see the line above)")
                 return 3
             say(run_line(cell), out, spent(root, uroot))
+            if cell == cells(part, root, uroot)[0]:
+                config = _events(cell["path"])[0]["new_value"]
+                out(f"run_start of the first run: {json.dumps(config, sort_keys=True)}")
+                differ = settings_differ(config)
+                if differ:
+                    out(f"STOP: the first run's settings differ from the ruling: {differ}; nothing more run")
+                    return 10
     finally:
         model_mod.from_env = saved
     clean, reason = part_clean(part, root, uroot)

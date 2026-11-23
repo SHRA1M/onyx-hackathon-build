@@ -57,7 +57,7 @@ def test_4_a_died_log_is_not_counted_as_a_run(tmp_path):
 
 
 def test_5_the_parts_are_the_amended_orders_34_runs():
-    assert rr.PARTS == (1, 3, 4) and (rr.ORDER_CAP_USD, rr.STOP_AT_USD) == (13.0, 12.50)
+    assert rr.PARTS == (1, 3, 4) and (rr.ORDER_CAP_USD, rr.STOP_AT_USD) == (13.0, 11.50)  # pre-run amendments 2026-11-22
     counts = [len(rr.cells(p)) for p in rr.PARTS]
     assert counts == [10, 10, 14]
     assert all(c["governed"] and c["n"] == 1 for c in rr.cells(1))
@@ -135,7 +135,33 @@ def test_10_every_recorded_log_has_a_whole_chain_and_replays_to_the_same_verdict
         return
     assert audit.verify(path)
     start = json.loads(path.read_text(encoding="utf-8").splitlines()[0])["new_value"]
-    assert (start["prompt"], start["tool_fields"], start["adviser_reads_all"], start["retriever"], start["model"]) == (
-        "v6.2", True, True, "ctx2-bge-m3", "claude-sonnet-5-5")
+    assert rr.settings_differ(start) == []  # v6.5 and every flag on (pre-run amendments)
     recorded, replayed = runs.replay(path)
     assert recorded and replayed == recorded
+
+
+# --- pre-run amendments (2026-11-22, 17f line 2026-11-23): one system ------------------------------------------------
+
+def _start(**over):
+    config = {"tool_fields": True, "prompt": "v6.5", "adviser_reads_all": True, "adviser_prompt": "v7",
+              "retriever": "ctx2-bge-m3", "model": "claude-sonnet-5-5", **{f: True for f in rr.FLAGS}}
+    config.update(over)
+    return config
+
+
+def test_11_the_measured_system_is_v6_5_with_every_flag_on():
+    assert rr.PROMPT == "v6.5"
+    assert {"cancel_by_subscriber", "complaint_to_subscriber", "reask_price_line", "dates_by_code",
+            "authority_hold"} <= set(rr.FLAGS) and len(rr.FLAGS) == 15
+
+
+def test_12_a_run_start_with_the_ruled_settings_passes():
+    assert rr.settings_differ(_start()) == []
+
+
+def test_13_a_run_start_that_differs_is_named():
+    assert rr.settings_differ(_start(prompt="v6.2")) == ["prompt: 'v6.2', ruled 'v6.5'"]
+    assert rr.settings_differ(_start(cancel_by_subscriber=False)) == ["cancel_by_subscriber: False, ruled True"]
+    missing = _start()
+    del missing["complaint_to_subscriber"]
+    assert rr.settings_differ(missing) == ["complaint_to_subscriber: None, ruled True"]
