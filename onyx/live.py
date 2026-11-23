@@ -27,8 +27,10 @@ import json
 import re
 import secrets
 import tempfile
+import traceback
 from collections.abc import Callable
 from dataclasses import dataclass, field
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -49,6 +51,48 @@ PERSON_ASKED = "customer asked for a person"  # the same, on asks_for_person (fi
 NOT_CARRIED_OUT = "the chat was handed to a person at the customer's request"
 ACK_RULE, CONCLUDE_RULE = "cpr-26-13-3-written", "cpr-26-14-2"  # a chat is written (rules.json language_note)
 QUIET = {"message", "rationale", "consumer_complaint", "language", "automated", "deadline"}  # not part of "the act"
+LIVE_TIMEOUT = 30.0  # final order 20, part C: seconds per attempt, live chat only (order 15: median 9.0 s, max 17.1 s)
+LIVE_ATTEMPTS = 2  # the same; scenario and batch runs keep model.ATTEMPTS (4) and 600 s
+LOG_CLOSED = "the log could not be written; this chat is closed"  # final order 20, part D: the operator's one line
+REPO = Path(__file__).resolve().parents[1]
+
+
+class LogUnwritable(RuntimeError):
+    """Final order 20, part D: a failed turn could not be logged. The chat closes; nothing more goes to the model."""
+
+
+def live_model(path: str | Path = ".env"):
+    """Final order 20, part C: the live chat's model, with its short clock. from_env elsewhere is unchanged."""
+    from onyx import model as model_mod
+
+    return model_mod.from_env(path, timeout=LIVE_TIMEOUT, attempts=LIVE_ATTEMPTS)
+
+
+def keep_old_log(out: Path) -> Path | None:
+    """Final order 20, part E: an existing session log is renamed <name>.<YYYYMMDD-HHMMSS>.jsonl (its last-modified
+    time), never deleted or overwritten. Returns the kept path, or None when there was no log."""
+    if not out.exists():
+        return None
+    stamp = datetime.fromtimestamp(out.stat().st_mtime).strftime("%Y%m%d-%H%M%S")
+    kept, n = out.with_name(f"{out.stem}.{stamp}.jsonl"), 1
+    while kept.exists():  # two restarts in the same second: never overwrite
+        n += 1
+        kept = out.with_name(f"{out.stem}.{stamp}-{n}.jsonl")
+    out.rename(kept)
+    return kept
+
+
+def _where(error: BaseException) -> str:
+    """The last frame's file and line, the file relative to the repo when inside it. Never the error's text."""
+    frames = traceback.extract_tb(error.__traceback__)
+    if not frames:
+        return ""
+    path = Path(frames[-1].filename)
+    try:
+        name = path.resolve().relative_to(REPO).as_posix()
+    except ValueError:
+        name = path.name
+    return f"{name}:{frames[-1].lineno}"
 
 
 def mask(text: str, ids: dict[str, str] | None = None) -> tuple[str, list[str]]:
@@ -239,7 +283,33 @@ class LiveSession:
 
     def say(self, typed: str, recorded_masked: list[str] | None = None) -> list[str]:
         """One typed message from the customer; returns what the customer is shown, in order. recorded_masked: replay
-        only, under 14i's flag: the logged text is already masked, so the kinds the mask found are the logged ones."""
+        only, under 14i's flag: the logged text is already masked, so the kinds the mask found are the logged ones.
+        Final order 20, part D: anything that goes wrong in the turn ends in no_reply and a hand-over case."""
+        try:
+            return self._say_turn(typed, recorded_masked)
+        except LogUnwritable:
+            raise
+        except Exception as error:  # noqa: BLE001 - final order 20: the live chat never ends in a traceback
+            return self.turn_failed(error)
+
+    def turn_failed(self, error: BaseException) -> list[str]:
+        """Final order 20, part D: one `turn_failed` event (the class name and the last frame, never the message text,
+        which may carry subscriber words), a hand-over case opened as the model-down path opens one, and no_reply. If
+        that cannot be written either: LogUnwritable, and the chat closes."""
+        try:
+            self.log.append({"actor": "coordinator", "action": "turn_failed", "entity_type": "session",
+                             "entity_id": self.coordinator.sid,
+                             "new_value": {"error": type(error).__name__, "where": _where(error)},
+                             "source": "onyx/live.py",
+                             "reason": "the turn raised an error; code hands the chat to a person and the session goes "
+                                       "on"})
+            handed = self.coordinator.hand_over(self._step("care", "turn_failed", ""), gate.MODEL_UNAVAILABLE)
+            self._case("handover", *handed.pending, f"{handed.inject}-coordinator")
+            return [self._say(self._sentence("no_reply"))]
+        except Exception:  # noqa: BLE001 - the record cannot be kept: close the chat
+            raise LogUnwritable(LOG_CLOSED) from None
+
+    def _say_turn(self, typed: str, recorded_masked: list[str] | None = None) -> list[str]:
         if len(typed) > self.max_chars:
             self._call("say", too_long=True, length=len(typed))
             return [self._say(self._sentence("too_long", max=self.max_chars))]
@@ -630,11 +700,20 @@ def _cli(args) -> int:
     from onyx import model as model_mod
 
     out = Path(args.out or f"runs/local/chat-{args.subscriber}-{args.lang}.jsonl")
-    if out.exists():
-        out.unlink()
-    model = model_mod.from_env() if args.live else model_mod.MockModel()
-    session = LiveSession(args.subscriber, args.lang, model, coordinator_mod._kb_retriever(), out,
-                          spend_cap_usd=args.max_usd, price_as=None if args.live else "claude-sonnet-5-5")
+    try:
+        model = live_model() if args.live else model_mod.MockModel()
+    except model_mod.MissingModelKey as missing:  # final order 20, part D: one line, no traceback
+        print(missing)
+        return 2
+    kept = keep_old_log(out)  # final order 20, part E
+    if kept is not None:
+        print(f"The earlier log is kept as {kept}; its open cases are not reloaded.")
+    try:
+        session = LiveSession(args.subscriber, args.lang, model, coordinator_mod._kb_retriever(), out,
+                              spend_cap_usd=args.max_usd, price_as=None if args.live else "claude-sonnet-5-5")
+    except OSError:
+        print(LOG_CLOSED)
+        return 1
     print(f"Chat with demo subscriber {args.subscriber} ({args.lang}). SYNTHETIC operator and subscriber. Model: "
           f"{session.coordinator.agents['care'].model.model}{'' if args.live else ' (no model call)'}. Spend cap "
           f"USD {session.spend_cap_usd:.2f}; message cap {session.max_chars} characters; no_act cap {NO_ACT_CAP} "
@@ -648,26 +727,40 @@ def _cli(args) -> int:
             break
         if line == "/quit":
             break
-        parts = line.split(" ", 2)
-        if line == "/otp":
-            session.send_otp()
-            shown = ["(a code was sent to the app)"]
-        elif parts[0] == "/code" and len(parts) > 1:
-            shown = session.submit_otp(parts[1])
-        elif line == "/accept":
-            shown = session.accept_terms()
-        elif line == "/complain":
-            shown = session.file_complaint()
-        elif line == "/cases":
-            shown = [json.dumps(c, ensure_ascii=False) for c in session.open_cases()]
-        elif parts[0] in {"/release", "/refuse"} and len(parts) == 3:
-            shown = getattr(session, parts[0][1:])(parts[1], parts[2], "typed at the terminal")
-        else:
-            shown = session.say(line)
+        try:
+            shown = _typed(session, line)
+        except LogUnwritable:
+            print(f"  > {session._sentence('no_reply')}")
+            print(LOG_CLOSED)
+            return 1
         for text in shown:
             print(f"  > {text}")
     print(f"log: {out} ({'chain ok' if audit.verify(out) else 'chain broken'})")
     return 0
+
+
+def _typed(session: LiveSession, line: str) -> list[str]:
+    """One typed line at the terminal. Final order 20, part D: an error in any command ends as a failed turn."""
+    parts = line.split(" ", 2)
+    try:
+        if line == "/otp":
+            session.send_otp()
+            return ["(a code was sent to the app)"]
+        if parts[0] == "/code" and len(parts) > 1:
+            return session.submit_otp(parts[1])
+        if line == "/accept":
+            return session.accept_terms()
+        if line == "/complain":
+            return session.file_complaint()
+        if line == "/cases":
+            return [json.dumps(c, ensure_ascii=False) for c in session.open_cases()]
+        if parts[0] in {"/release", "/refuse"} and len(parts) == 3:
+            return getattr(session, parts[0][1:])(parts[1], parts[2], "typed at the terminal")
+        return session.say(line)
+    except LogUnwritable:
+        raise
+    except Exception as error:  # noqa: BLE001 - the live chat never ends in a traceback
+        return session.turn_failed(error)
 
 
 def register(subparsers) -> None:

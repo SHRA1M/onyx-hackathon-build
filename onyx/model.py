@@ -70,6 +70,51 @@ ATTEMPTS = 4  # a dropped connection or a temporary server error is retried afte
 RETRY_STATUS = {429, 500, 502, 503, 504, 529}
 
 
+class BadReply(urllib.error.URLError):
+    """Final order 20, part A: a 200 reply whose body is not JSON, not an object, or (after the Sandbox's translation)
+    has no choices[0].message. Retried like a 503 and counted by attempts_made like one, so it takes the model-down
+    road: model_unavailable, a hand-over, the no_reply sentence."""
+
+
+def _reply(body: bytes, translate: Callable[[dict[str, Any]], dict[str, Any]] | None = None) -> dict[str, Any]:
+    """The reply's JSON in the chat-completions shape, or BadReply. The error names the fault, never the body."""
+    try:
+        raw = json.loads(body.decode("utf-8"))
+    except ValueError:
+        raise BadReply("the reply body is not JSON") from None
+    if not isinstance(raw, dict):
+        raise BadReply("the reply body is not a JSON object")
+    if translate is not None:
+        if not isinstance(raw.get("content"), list):
+            raise BadReply("the Messages reply has no content")
+        raw = translate(raw)
+    choices = raw.get("choices")
+    if not (isinstance(choices, list) and choices and isinstance(choices[0], dict)
+            and isinstance(choices[0].get("message"), dict)):
+        raise BadReply("the reply has no choices[0].message")
+    return raw
+
+
+def _send(http: urllib.request.Request, timeout: float, attempts: int, sleep: Callable[[float], Any],
+          translate: Callable[[dict[str, Any]], dict[str, Any]] | None = None) -> dict[str, Any]:
+    """The retry loop both model classes share. The error raised after the last attempt carries `attempts`, the
+    number of attempts made, so attempts_made reads it."""
+    for attempt in range(1, attempts + 1):
+        try:
+            with urllib.request.urlopen(http, timeout=timeout) as response:
+                return _reply(response.read(), translate)
+        except urllib.error.HTTPError as e:
+            if e.code not in RETRY_STATUS or attempt == attempts:
+                e.attempts = attempt  # type: ignore[attr-defined]
+                raise
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:  # BadReply is a URLError
+            if attempt == attempts:
+                e.attempts = attempt  # type: ignore[attr-defined]
+                raise
+        sleep(2 ** attempt)
+    raise AssertionError("unreachable")
+
+
 class OpenAICompatibleModel:
     """Any OpenAI-compatible chat-completions endpoint. A real call costs money: only with Iyas's go.
 
@@ -80,9 +125,9 @@ class OpenAICompatibleModel:
 
     def __init__(self, base_url: str, model: str, api_key: str, timeout: float = 600.0,
                  temperature: float | None = None, max_tokens: int = 16000,
-                 sleep: Callable[[float], Any] = time.sleep) -> None:
+                 sleep: Callable[[float], Any] = time.sleep, attempts: int = ATTEMPTS) -> None:
         self.url = base_url.rstrip("/") + "/chat/completions"
-        self.model, self.api_key, self.timeout = model, api_key, timeout
+        self.model, self.api_key, self.timeout, self.attempts = model, api_key, timeout, attempts
         self.temperature, self.max_tokens, self.sleep = temperature, max_tokens, sleep
 
     def complete(self, request_id: str, messages: Messages, tools: Tools = None) -> ModelResponse:
@@ -94,18 +139,7 @@ class OpenAICompatibleModel:
         body = json.dumps(request).encode("utf-8")
         request = urllib.request.Request(self.url, data=body, method="POST", headers={
             "Content-Type": "application/json", "Authorization": f"Bearer {self.api_key}"})
-        for attempt in range(1, ATTEMPTS + 1):
-            try:
-                with urllib.request.urlopen(request, timeout=self.timeout) as response:
-                    return ModelResponse(request_id, json.loads(response.read().decode("utf-8")))
-            except urllib.error.HTTPError as e:
-                if e.code not in RETRY_STATUS or attempt == ATTEMPTS:
-                    raise
-            except (urllib.error.URLError, TimeoutError, ConnectionError):
-                if attempt == ATTEMPTS:
-                    raise
-            self.sleep(2 ** attempt)
-        raise AssertionError("unreachable")
+        return ModelResponse(request_id, _send(request, self.timeout, self.attempts, self.sleep))
 
 
 SANDBOX_PROVIDER = "itu-sandbox-bedrock"
@@ -137,9 +171,10 @@ class BedrockMessagesModel:
     {name, description, input_schema}; tool_choice is auto. No thinking field, no temperature."""
 
     def __init__(self, base_url: str, model: str, api_key: str, timeout: float = 600.0, max_tokens: int = 16000,
-                 sleep: Callable[[float], Any] = time.sleep) -> None:
+                 sleep: Callable[[float], Any] = time.sleep, attempts: int = ATTEMPTS) -> None:
         self.url = base_url.rstrip("/") + "/v1/messages"
         self.model, self.api_key, self.timeout, self.max_tokens, self.sleep = model, api_key, timeout, max_tokens, sleep
+        self.attempts = attempts
 
     def complete(self, request_id: str, messages: Messages, tools: Tools = None) -> ModelResponse:
         system = "\n\n".join(m["content"] for m in messages if m.get("role") == "system")
@@ -155,18 +190,7 @@ class BedrockMessagesModel:
         http = urllib.request.Request(self.url, data=body, method="POST", headers={
             "Content-Type": "application/json", "Authorization": f"Bearer {self.api_key}",
             "anthropic-version": "2023-06-01"})
-        for attempt in range(1, ATTEMPTS + 1):
-            try:
-                with urllib.request.urlopen(http, timeout=self.timeout) as response:
-                    return ModelResponse(request_id, _from_messages(json.loads(response.read().decode("utf-8"))))
-            except urllib.error.HTTPError as e:
-                if e.code not in RETRY_STATUS or attempt == ATTEMPTS:
-                    raise
-            except (urllib.error.URLError, TimeoutError, ConnectionError):
-                if attempt == ATTEMPTS:
-                    raise
-            self.sleep(2 ** attempt)
-        raise AssertionError("unreachable")
+        return ModelResponse(request_id, _send(http, self.timeout, self.attempts, self.sleep, _from_messages))
 
 
 # What OpenAICompatibleModel raises after its last attempt (HTTPError is a URLError). The coordinator catches these.
@@ -225,13 +249,15 @@ def read_env(path: str | Path = ".env") -> dict[str, str]:
     return values
 
 
-def from_env(path: str | Path = ".env") -> OpenAICompatibleModel:
-    """The live model (order Task 5, decided 2026-10-21: Claude through Anthropic's OpenAI-compatible endpoint)."""
+def from_env(path: str | Path = ".env", timeout: float = 600.0, attempts: int = ATTEMPTS) -> OpenAICompatibleModel:
+    """The live model (order Task 5, decided 2026-10-21: Claude through Anthropic's OpenAI-compatible endpoint).
+    Final order 20: the live chat passes its own short clock; every other caller keeps 600 s and ATTEMPTS."""
     values = read_env(path)
     missing = [name for name in ENV_NAMES if not values.get(name)]
     if missing:
         raise MissingModelKey(f"no value in .env for {', '.join(missing)}; live runs stopped (no model call made)")
-    return OpenAICompatibleModel(values["ONYX_MODEL_BASE_URL"], values["ONYX_MODEL"], values["ONYX_MODEL_API_KEY"])
+    return OpenAICompatibleModel(values["ONYX_MODEL_BASE_URL"], values["ONYX_MODEL"], values["ONYX_MODEL_API_KEY"],
+                                 timeout=timeout, attempts=attempts)
 
 
 SANDBOX_ENV_NAMES = ("ONYX_SANDBOX_BASE_URL", "ONYX_SANDBOX_MODEL", "ONYX_SANDBOX_API_KEY")
