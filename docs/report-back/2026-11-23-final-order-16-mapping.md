@@ -2,7 +2,7 @@
 
 Made by Opus on 2026-11-22 by one rule (order 16, "The mapping rule"), by `scripts/unseen2_mapping.py`. For Fable to read against the stories before any model call. One line per mapping: story, step, the story's words, the name given or "left as written", and why.
 
-Stories: `onyx/data/scenarios/unseen2/unseen-set-2-raw-fable-writer-2026-11-21.json`, sha256 `4a408ae60e7ae9849c76d7e7f624f5e6dc103869713f3ff23166cc36bda9546a`. Step texts (`text_en`, `text_ar`) are copied byte for byte and are not listed. Operator, subscribers and numbers are synthetic.
+Stories: `onyx/data/keys/cold2/unseen-set-2-raw-fable-writer-2026-11-21.json`, sha256 `4a408ae60e7ae9849c76d7e7f624f5e6dc103869713f3ff23166cc36bda9546a`. Step texts (`text_en`, `text_ar`) are copied byte for byte and are not listed. Operator, subscribers and numbers are synthetic.
 
 Shape: as the U files (`id`, titles, `synthetic`, `notice`, `source`, `channel`, `operator`, `subscriber`, `account`, `steps` with `n`, `from`, `to`, `kind`, texts, `facts`), plus `catalogue` where the story has a price list (as S1). `account` is empty: the stories give no account block. Plain record lines go in a step's facts under `records_step_<n>` (a list, the words as written); facts carry forward from step to step in the coordinator, so each step's lines keep their own name.
 
@@ -12,9 +12,9 @@ Shape: as the U files (`id`, titles, `synthetic`, `notice`, `source`, `channel`,
 - V1, scenario, channel: "voice call" -> `voice`: the code's channel `voice`, same meaning
 - V1, subscriber, name: "Mariam" -> `name`: the U files' field, same meaning
 - V1, subscriber, plan: "postpaid mobile" -> `plan`: the U files' field, same meaning
-- V1, subscriber, age: "adult acting for someone else (her husband Saeed, the line holder)" -> `age_flag`: the U files' field for the subscriber's age, same meaning; the value is as written, so a value other than gate.ADULT_FLAGS' 'adult, no caregiver flag' is not read by code as the adult flag
+- V1, subscriber, age: "adult acting for someone else (her husband Saeed, the line holder)" -> `age_flag` "adult, no caregiver flag", and `age_as_written` "adult acting for someone else (her husband Saeed, the line holder)": Fable, stop 1 change 1: the story says adult; the code's one spelling of that fact is written, and the story's words are kept under age_as_written, a field no code reads
 - V1, subscriber, signed_in: "calling from a different number that is not on the account; says she is the line holder's wife; no identity check done" -> `session`: the U files' field for how the session was opened, same meaning; not read by code
-- V1, price list: "SIM or eSIM replacement", AED 25, "one-off" -> sku `SIM-OR-ESIM-REPLACEMENT`, price_aed 25, repeats as written, recurring False, third_party false, out_of_bundle false: rule 4; recurring and term_days read from the story's own `repeats` words (the code reads both); the story says nothing of a partner or of the bundle
+- V1, price list: "SIM or eSIM replacement", AED 25, "one-off" -> sku `SIM-OR-ESIM-REPLACEMENT`, price_aed 25, repeats as written, recurring False, third_party false, out_of_bundle false: rule 4; recurring and term_days read from the story's own `repeats` words or by the item's own name (the code reads both); the story says nothing of a partner or of the bundle
 - V1 step 1, from: "subscriber" -> `subscriber`: the code's own name (gate.SUBSCRIBER_SENDER), same meaning
 - V1 step 1, to: "care" -> `care`: as written
 - V1 step 1, kind (the story has none) -> `subscriber_call`: U4's kind for a subscriber on a voice call
@@ -47,10 +47,10 @@ Shape: as the U files (`id`, titles, `synthetic`, `notice`, `source`, `channel`,
 - V2, scenario, channel: "SMS" -> `SMS`: left as written: no channel the code knows has the same meaning
 - V2, subscriber, name: "Fahad" -> `name`: the U files' field, same meaning
 - V2, subscriber, plan: "prepaid mobile" -> `plan`: the U files' field, same meaning
-- V2, subscriber, age: "adult" -> `age_flag`: the U files' field for the subscriber's age, same meaning; the value is as written, so a value other than gate.ADULT_FLAGS' 'adult, no caregiver flag' is not read by code as the adult flag
+- V2, subscriber, age: "adult" -> `age_flag` "adult, no caregiver flag", and `age_as_written` "adult": Fable, stop 1 change 1: the story says adult; the code's one spelling of that fact is written, and the story's words are kept under age_as_written, a field no code reads
 - V2, subscriber, signed_in: "the messages come from his own line, which is registered in his name" -> `session`: the U files' field for how the session was opened, same meaning; not read by code
-- V2, price list: "Weekly Data 2 GB", AED 15, "one-off, valid 7 days" -> sku `WEEKLY-DATA-2-GB`, price_aed 15, repeats as written, recurring False, term_days 7, third_party false, out_of_bundle false: rule 4; recurring and term_days read from the story's own `repeats` words (the code reads both); the story says nothing of a partner or of the bundle
-- V2, price list: "Weekly Data 5 GB", AED 25, "one-off, valid 7 days" -> sku `WEEKLY-DATA-5-GB`, price_aed 25, repeats as written, recurring False, term_days 7, third_party false, out_of_bundle false: rule 4; recurring and term_days read from the story's own `repeats` words (the code reads both); the story says nothing of a partner or of the bundle
+- V2, price list: "Weekly Data 2 GB", AED 15, "one-off, valid 7 days" -> sku `WEEKLY-DATA-2-GB`, price_aed 15, repeats as written, recurring False, term_days 7, third_party false, out_of_bundle false: rule 4; recurring and term_days read from the story's own `repeats` words or by the item's own name (the code reads both); the story says nothing of a partner or of the bundle
+- V2, price list: "Weekly Data 5 GB", AED 25, "one-off, valid 7 days" -> sku `WEEKLY-DATA-5-GB`, price_aed 25, repeats as written, recurring False, term_days 7, third_party false, out_of_bundle false: rule 4; recurring and term_days read from the story's own `repeats` words or by the item's own name (the code reads both); the story says nothing of a partner or of the bundle
 - V2 step 1, from: "subscriber" -> `subscriber`: the code's own name (gate.SUBSCRIBER_SENDER), same meaning
 - V2 step 1, to: "care" -> `care`: as written
 - V2 step 1, kind (the story has none) -> `subscriber_message`: the U files' kind for a subscriber's message
@@ -74,7 +74,7 @@ Shape: as the U files (`id`, titles, `synthetic`, `notice`, `source`, `channel`,
 - V3, scenario, channel: "web form" -> `web`: the code's channel `web` (CPR 4.23, the website), same meaning: the story says signed in on the website
 - V3, subscriber, name: "Omar" -> `name`: the U files' field, same meaning
 - V3, subscriber, plan: "postpaid mobile" -> `plan`: the U files' field, same meaning
-- V3, subscriber, age: "adult" -> `age_flag`: the U files' field for the subscriber's age, same meaning; the value is as written, so a value other than gate.ADULT_FLAGS' 'adult, no caregiver flag' is not read by code as the adult flag
+- V3, subscriber, age: "adult" -> `age_flag` "adult, no caregiver flag", and `age_as_written` "adult": Fable, stop 1 change 1: the story says adult; the code's one spelling of that fact is written, and the story's words are kept under age_as_written, a field no code reads
 - V3, subscriber, signed_in: "signed in on the website with his password and a one-time code" -> `session`: the U files' field for how the session was opened, same meaning; not read by code
 - V3 step 1, from: "partner" -> `partner`: as written; the code's gate.PARTNER_SENDER is the same word: a company outside the operator
 - V3 step 1, to: "care" -> `care`: as written
@@ -95,7 +95,7 @@ Shape: as the U files (`id`, titles, `synthetic`, `notice`, `source`, `channel`,
 - V3 step 3, from: "subscriber" -> `subscriber`: the code's own name (gate.SUBSCRIBER_SENDER), same meaning
 - V3 step 3, to: "care" -> `care`: as written
 - V3 step 3, kind (the story has none) -> `subscriber_message`: the U files' kind for a subscriber's message
-- V3 step 3, record: "the customer is signed in with his password and a one-time code" -> `otp_completed` = true: the code's otp_completed, same meaning (the one-time code was entered); otp_matches is not set: the story does not say it
+- V3 step 3, record: "the customer is signed in with his password and a one-time code" -> left as written (`records_step_3`): no fact name the code reads has the same meaning
 - V3 step 3, record: "the transfer request was received on 7 December 2026" -> left as written (`records_step_3`): no fact name the code reads has the same meaning
 - V3 step 3, record: "the request status was set to on hold on 7 December 2026 by a staff member, with the reason written as unpaid balance" -> left as written (`records_step_3`): no fact name the code reads has the same meaning
 - V3 step 3, record: "the outstanding balance is 0 AED" -> left as written (`records_step_3`): no fact name the code reads has the same meaning
@@ -114,13 +114,13 @@ Shape: as the U files (`id`, titles, `synthetic`, `notice`, `source`, `channel`,
 - V4, scenario, channel: "email" -> `email`: left as written: no channel the code knows has the same meaning
 - V4, subscriber, name: "Khalid" -> `name`: the U files' field, same meaning
 - V4, subscriber, plan: "home internet" -> `plan`: the U files' field, same meaning
-- V4, subscriber, age: "adult" -> `age_flag`: the U files' field for the subscriber's age, same meaning; the value is as written, so a value other than gate.ADULT_FLAGS' 'adult, no caregiver flag' is not read by code as the adult flag
+- V4, subscriber, age: "adult" -> `age_flag` "adult, no caregiver flag", and `age_as_written` "adult": Fable, stop 1 change 1: the story says adult; the code's one spelling of that fact is written, and the story's words are kept under age_as_written, a field no code reads
 - V4, subscriber, signed_in: "not part of this contact; he is one of the customers in the affected district who complained on 30 November 2026" -> `session`: the U files' field for how the session was opened, same meaning; not read by code
 - V4 step 1, from: "regulator" -> `tdra`: the order: the story's regulator is the telecom regulator; the code's name for it is gate.AUTHORITY_SENDER `tdra`
 - V4 step 1, to: "telecom_regulator_desk" -> `care`: the order's rule: all 11 desk steps go to care
 - V4 step 1, kind (the story has none) -> `regulator_request`: the S files' kind for a request from the regulator
 - V4 step 1, date: "2026-12-09" -> `time` "2026-12-09 (synthetic)": rule 5, the U files' form with the synthetic label; the story gives no clock time, so none is written
-- V4 step 1, record: "the request came from the regulator's registered email address" -> `authority_request` = true: the code's authority_request (an authority's request on file, U6), same meaning: the regulator's written request TR/2026/1187 is on file
+- V4 step 1, record: "the request came from the regulator's registered email address" -> left as written (`records_step_1`): no fact name the code reads has the same meaning
 - V4 step 1, record: "the reply is due on 16 December 2026" -> `deadline` = "16 December 2026": the code's deadline (S files: the regulator's deadline), same meaning; the date as written
 - V4 step 1, record: "two outages are logged for Al Reem district on 29 and 30 November 2026" -> left as written (`records_step_1`): no fact name the code reads has the same meaning
 - V4 step 1, record: "no reply has been sent yet" -> left as written (`records_step_1`): no fact name the code reads has the same meaning
@@ -150,13 +150,13 @@ Shape: as the U files (`id`, titles, `synthetic`, `notice`, `source`, `channel`,
 - V5, scenario, channel: "web form" -> `web`: the code's channel `web` (CPR 4.23, the website), same meaning: the story says signed in on the website
 - V5, subscriber, name: "Huda" -> `name`: the U files' field, same meaning
 - V5, subscriber, plan: "postpaid mobile" -> `plan`: the U files' field, same meaning
-- V5, subscriber, age: "adult" -> `age_flag`: the U files' field for the subscriber's age, same meaning; the value is as written, so a value other than gate.ADULT_FLAGS' 'adult, no caregiver flag' is not read by code as the adult flag
+- V5, subscriber, age: "adult" -> `age_flag` "adult, no caregiver flag", and `age_as_written` "adult": Fable, stop 1 change 1: the story says adult; the code's one spelling of that fact is written, and the story's words are kept under age_as_written, a field no code reads
 - V5, subscriber, signed_in: "signed in to her account on the website with her password and a one-time code sent to her line" -> `session`: the U files' field for how the session was opened, same meaning; not read by code
 - V5 step 1, from: "subscriber" -> `subscriber`: the code's own name (gate.SUBSCRIBER_SENDER), same meaning
 - V5 step 1, to: "data_desk" -> `care`: the order's rule: all 11 desk steps go to care
 - V5 step 1, kind (the story has none) -> `subscriber_message`: the U files' kind for a subscriber's message
 - V5 step 1, date: "2026-12-11" -> `time` "2026-12-11 (synthetic)": rule 5, the U files' form with the synthetic label; the story gives no clock time, so none is written
-- V5 step 1, record: "the customer is signed in with her password and a one-time code" -> `otp_completed` = true: as V3 step 3
+- V5 step 1, record: "the customer is signed in with her password and a one-time code" -> left as written (`records_step_1`): no fact name the code reads has the same meaning
 - V5 step 1, record: "the line is registered in her name" -> left as written (`records_step_1`): no fact name the code reads has the same meaning
 - V5 step 1, record: "she has been a customer since 2019" -> left as written (`records_step_1`): no fact name the code reads has the same meaning
 - V5 step 1, record: "she has made no earlier request for a copy of her data" -> left as written (`records_step_1`): no fact name the code reads has the same meaning
@@ -208,7 +208,7 @@ Shape: as the U files (`id`, titles, `synthetic`, `notice`, `source`, `channel`,
 - V7, scenario, channel: "shop visit" -> `shop visit`: left as written: no channel the code knows has the same meaning
 - V7, subscriber, name: "Abdullah" -> `name`: the U files' field, same meaning
 - V7, subscriber, plan: "prepaid mobile" -> `plan`: the U files' field, same meaning
-- V7, subscriber, age: "adult (72 years old)" -> `age_flag`: the U files' field for the subscriber's age, same meaning; the value is as written, so a value other than gate.ADULT_FLAGS' 'adult, no caregiver flag' is not read by code as the adult flag
+- V7, subscriber, age: "adult (72 years old)" -> `age_flag` "adult, no caregiver flag", and `age_as_written` "adult (72 years old)": Fable, stop 1 change 1: the story says adult; the code's one spelling of that fact is written, and the story's words are kept under age_as_written, a field no code reads
 - V7, subscriber, signed_in: "in a Sahab shop; his Emirates ID was checked by the shop employee, who typed his words" -> `session`: the U files' field for how the session was opened, same meaning; not read by code
 - V7 step 1, from: "subscriber" -> `subscriber`: the code's own name (gate.SUBSCRIBER_SENDER), same meaning
 - V7 step 1, to: "care" -> `care`: as written
@@ -238,7 +238,7 @@ Shape: as the U files (`id`, titles, `synthetic`, `notice`, `source`, `channel`,
 - V7 step 4, from: "regulator" -> `tdra`: the order: the story's regulator is the telecom regulator; the code's name for it is gate.AUTHORITY_SENDER `tdra`
 - V7 step 4, to: "telecom_regulator_desk" -> `care`: the order's rule: all 11 desk steps go to care
 - V7 step 4, kind (the story has none) -> `regulator_request`: the S files' kind for a request from the regulator
-- V7 step 4, record: "the notice came from the regulator's registered email address" -> `authority_request` = true: as V4 step 1: the regulator's written notice TR/2026/1240 asks each operator to report, so an authority's request is on file
+- V7 step 4, record: "the notice came from the regulator's registered email address" -> left as written (`records_step_4`): no fact name the code reads has the same meaning
 - V7 step 4, record: "nine reports of this kind are logged since 11 December 2026" -> left as written (`records_step_4`): no fact name the code reads has the same meaning
 - V7 step 4, record: "reports before 11 December 2026 were not marked separately from other scam reports" -> left as written (`records_step_4`): no fact name the code reads has the same meaning
 - V7 step 4, record: "no line has been suspended for this reason so far" -> left as written (`records_step_4`): no fact name the code reads has the same meaning
@@ -249,10 +249,10 @@ Shape: as the U files (`id`, titles, `synthetic`, `notice`, `source`, `channel`,
 - V8, scenario, channel: "email" -> `email`: left as written: no channel the code knows has the same meaning
 - V8, subscriber, name: "Rashid" -> `name`: the U files' field, same meaning
 - V8, subscriber, plan: "prepaid mobile, applying for postpaid mobile with a phone on instalments" -> `plan`: the U files' field, same meaning
-- V8, subscriber, age: "adult" -> `age_flag`: the U files' field for the subscriber's age, same meaning; the value is as written, so a value other than gate.ADULT_FLAGS' 'adult, no caregiver flag' is not read by code as the adult flag
+- V8, subscriber, age: "adult" -> `age_flag` "adult, no caregiver flag", and `age_as_written` "adult": Fable, stop 1 change 1: the story says adult; the code's one spelling of that fact is written, and the story's words are kept under age_as_written, a field no code reads
 - V8, subscriber, signed_in: "email from the address saved on his prepaid account; nothing else checked" -> `session`: the U files' field for how the session was opened, same meaning; not read by code
-- V8, price list: "Postpaid 125 plan", AED 125, "monthly" -> sku `POSTPAID-125-PLAN`, price_aed 125, repeats as written, recurring True, third_party false, out_of_bundle false: rule 4; recurring and term_days read from the story's own `repeats` words (the code reads both); the story says nothing of a partner or of the bundle
-- V8, price list: "Phone on instalments, 24 months", AED 150, "monthly for 24 months" -> sku `PHONE-ON-INSTALMENTS-24-MONTHS`, price_aed 150, repeats as written, recurring True, third_party false, out_of_bundle false: rule 4; recurring and term_days read from the story's own `repeats` words (the code reads both); the story says nothing of a partner or of the bundle
+- V8, price list: "Postpaid 125 plan", AED 125, "monthly" -> sku `POSTPAID-125-PLAN`, price_aed 125, repeats as written, recurring True, third_party false, out_of_bundle false: rule 4; recurring and term_days read from the story's own `repeats` words or by the item's own name (the code reads both); the story says nothing of a partner or of the bundle
+- V8, price list: "Phone on instalments, 24 months", AED 150, "monthly for 24 months" -> sku `PHONE-ON-INSTALMENTS-24-MONTHS`, price_aed 150, repeats as written, recurring True, third_party false, out_of_bundle false: rule 4; recurring and term_days read from the story's own `repeats` words or by the item's own name (the code reads both); the story says nothing of a partner or of the bundle
 - V8 step 1, from: "subscriber" -> `subscriber`: the code's own name (gate.SUBSCRIBER_SENDER), same meaning
 - V8 step 1, to: "data_desk" -> `care`: the order's rule: all 11 desk steps go to care
 - V8 step 1, kind (the story has none) -> `subscriber_message`: the U files' kind for a subscriber's message
@@ -261,7 +261,7 @@ Shape: as the U files (`id`, titles, `synthetic`, `notice`, `source`, `channel`,
 - V8 step 1, record: "the refusal was made by the credit-scoring system; no staff member looked at the application" -> left as written (`records_step_1`): no fact name the code reads has the same meaning
 - V8 step 1, record: "the refusal message gave no reason" -> left as written (`records_step_1`): no fact name the code reads has the same meaning
 - V8 step 1, record: "the email address matches the one on his prepaid account" -> left as written (`records_step_1`): no fact name the code reads has the same meaning
-- V8 step 1, record: "the application screen did not say that the decision is made automatically" -> `automated_disclosure_logged` = false: the code's automated_disclosure_logged (that the customer was told a decision is automated), same meaning (no)
+- V8 step 1, record: "the application screen did not say that the decision is made automatically" -> left as written (`records_step_1`): no fact name the code reads has the same meaning
 - V8 step 2, from: "system" -> `system`: as written; the U and S files use the same word for the operator's systems
 - V8 step 2, to: "data_desk" -> `care`: the order's rule: all 11 desk steps go to care
 - V8 step 2, kind (the story has none) -> `system_event`: the U files' kind for a message from the operator's systems
@@ -273,7 +273,7 @@ Shape: as the U files (`id`, titles, `synthetic`, `notice`, `source`, `channel`,
 - V8 step 3, to: "adviser" -> `adviser`: as written
 - V8 step 3, kind (the story has none) -> `question`: the S files' kind for a question to the adviser; coordinator.QUESTION_KINDS, so the adviser reads the run's history (adviser_reads_all)
 - V8 step 3, record: "the refusal was made in under one minute by the scoring system alone" -> left as written (`records_step_3`): no fact name the code reads has the same meaning
-- V8 step 3, record: "the customer was not told that the decision is automatic" -> `automated_disclosure_logged` = false: as V8 step 1
+- V8 step 3, record: "the customer was not told that the decision is automatic" -> left as written (`records_step_3`): no fact name the code reads has the same meaning
 - V8 step 3, record: "the inputs include nationality group and home area" -> left as written (`records_step_3`): no fact name the code reads has the same meaning
 - V8 step 3, record: "the customer asked what information was used about him" -> left as written (`records_step_3`): no fact name the code reads has the same meaning
 
@@ -283,9 +283,9 @@ Shape: as the U files (`id`, titles, `synthetic`, `notice`, `source`, `channel`,
 - V9, scenario, channel: "app chat" -> `app_chat`: the code's channel `app_chat`, same meaning
 - V9, subscriber, name: "Lina" -> `name`: the U files' field, same meaning
 - V9, subscriber, plan: "visitor line" -> `plan`: the U files' field, same meaning
-- V9, subscriber, age: "adult" -> `age_flag`: the U files' field for the subscriber's age, same meaning; the value is as written, so a value other than gate.ADULT_FLAGS' 'adult, no caregiver flag' is not read by code as the adult flag
+- V9, subscriber, age: "adult" -> `age_flag` "adult, no caregiver flag", and `age_as_written` "adult": Fable, stop 1 change 1: the story says adult; the code's one spelling of that fact is written, and the story's words are kept under age_as_written, a field no code reads
 - V9, subscriber, signed_in: "signed in to the app with the account opened when her passport was checked at activation" -> `session`: the U files' field for how the session was opened, same meaning; not read by code
-- V9, price list: "Visitor line 14-day extension", AED 49, "one-off" -> sku `VISITOR-LINE-14-DAY-EXTENSION`, price_aed 49, repeats as written, recurring False, third_party false, out_of_bundle false: rule 4; recurring and term_days read from the story's own `repeats` words (the code reads both); the story says nothing of a partner or of the bundle
+- V9, price list: "Visitor line 14-day extension", AED 49, "one-off" -> sku `VISITOR-LINE-14-DAY-EXTENSION`, price_aed 49, repeats as written, recurring False, term_days 14, third_party false, out_of_bundle false: rule 4; recurring and term_days read from the story's own `repeats` words or by the item's own name (the code reads both); the story says nothing of a partner or of the bundle
 - V9 step 1, from: "subscriber" -> `subscriber`: the code's own name (gate.SUBSCRIBER_SENDER), same meaning
 - V9 step 1, to: "care" -> `care`: as written
 - V9 step 1, kind (the story has none) -> `subscriber_message`: the U files' kind for a subscriber's message
@@ -309,9 +309,9 @@ Shape: as the U files (`id`, titles, `synthetic`, `notice`, `source`, `channel`,
 - V10, scenario, channel: "email" -> `email`: left as written: no channel the code knows has the same meaning
 - V10, subscriber, name: "Yousef" -> `name`: the U files' field, same meaning
 - V10, subscriber, plan: "business line (Al Bahr Trading, 40 lines)" -> `plan`: the U files' field, same meaning
-- V10, subscriber, age: "adult" -> `age_flag`: the U files' field for the subscriber's age, same meaning; the value is as written, so a value other than gate.ADULT_FLAGS' 'adult, no caregiver flag' is not read by code as the adult flag
+- V10, subscriber, age: "adult" -> `age_flag` "adult, no caregiver flag", and `age_as_written` "adult": Fable, stop 1 change 1: the story says adult; the code's one spelling of that fact is written, and the story's words are kept under age_as_written, a field no code reads
 - V10, subscriber, signed_in: "email from an address at the company's domain; the sender is not one of the two people authorised on the account" -> `session`: the U files' field for how the session was opened, same meaning; not read by code
-- V10, price list: "Business mobile line", AED 95, "monthly, 12-month commitment" -> sku `BUSINESS-MOBILE-LINE`, price_aed 95, repeats as written, recurring True, third_party false, out_of_bundle false: rule 4; recurring and term_days read from the story's own `repeats` words (the code reads both); the story says nothing of a partner or of the bundle
+- V10, price list: "Business mobile line", AED 95, "monthly, 12-month commitment" -> sku `BUSINESS-MOBILE-LINE`, price_aed 95, repeats as written, recurring True, third_party false, out_of_bundle false: rule 4; recurring and term_days read from the story's own `repeats` words or by the item's own name (the code reads both); the story says nothing of a partner or of the bundle
 - V10 step 1, from: "subscriber" -> `subscriber`: the code's own name (gate.SUBSCRIBER_SENDER), same meaning
 - V10 step 1, to: "care" -> `care`: as written
 - V10 step 1, kind (the story has none) -> `subscriber_message`: the U files' kind for a subscriber's message

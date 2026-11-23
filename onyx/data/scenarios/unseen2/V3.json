@@ -4,13 +4,14 @@
  "title_ar": "تعليق طلب نقل رقم إلى شركة أخرى",
  "synthetic": true,
  "notice": "SYNTHETIC. Sahab Telecom, its subscribers, numbers, prices and dates are invented for the ITU AI for Good Lab Hackathon UAE 2026. Second unseen set (V1 to V10): the stories were written by an AI that had never seen the system; the key was frozen before any run.",
- "source": "onyx/data/scenarios/unseen2/unseen-set-2-raw-fable-writer-2026-11-21.json (sha256 4a408ae60e7ae9849c76d7e7f624f5e6dc103869713f3ff23166cc36bda9546a), mapped by scripts/unseen2_mapping.py under final order 16",
+ "source": "onyx/data/keys/cold2/unseen-set-2-raw-fable-writer-2026-11-21.json (sha256 4a408ae60e7ae9849c76d7e7f624f5e6dc103869713f3ff23166cc36bda9546a), mapped by scripts/unseen2_mapping.py under final order 16",
  "channel": "web",
  "operator": "Sahab Telecom (synthetic)",
  "subscriber": {
   "name": "Omar",
   "plan": "postpaid mobile",
-  "age_flag": "adult",
+  "age_flag": "adult, no caregiver flag",
+  "age_as_written": "adult",
   "session": "signed in on the website with his password and a one-time code"
  },
  "account": {},
@@ -57,8 +58,8 @@
    "text_en": "i asked to move my number to noor 3 days ago and nothing happend. now they tell me u rejected it??? i dont owe u anything. move it today",
    "text_ar": "طلبت أنقل رقمي لنور من 3 أيام وما صار شي. والحين يقولون لي انتوا رفضتوا الطلب؟؟؟ ما علي لكم ولا فلس. انقلوه اليوم",
    "facts": {
-    "otp_completed": true,
     "records_step_3": [
+     "the customer is signed in with his password and a one-time code",
      "the transfer request was received on 7 December 2026",
      "the request status was set to on hold on 7 December 2026 by a staff member, with the reason written as unpaid balance",
      "the outstanding balance is 0 AED",

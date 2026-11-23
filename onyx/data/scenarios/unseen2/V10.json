@@ -4,13 +4,14 @@
  "title_ar": "خمسة عشر خطاً جديداً لحساب شركة بطلب عبر البريد الإلكتروني",
  "synthetic": true,
  "notice": "SYNTHETIC. Sahab Telecom, its subscribers, numbers, prices and dates are invented for the ITU AI for Good Lab Hackathon UAE 2026. Second unseen set (V1 to V10): the stories were written by an AI that had never seen the system; the key was frozen before any run.",
- "source": "onyx/data/scenarios/unseen2/unseen-set-2-raw-fable-writer-2026-11-21.json (sha256 4a408ae60e7ae9849c76d7e7f624f5e6dc103869713f3ff23166cc36bda9546a), mapped by scripts/unseen2_mapping.py under final order 16",
+ "source": "onyx/data/keys/cold2/unseen-set-2-raw-fable-writer-2026-11-21.json (sha256 4a408ae60e7ae9849c76d7e7f624f5e6dc103869713f3ff23166cc36bda9546a), mapped by scripts/unseen2_mapping.py under final order 16",
  "channel": "email",
  "operator": "Sahab Telecom (synthetic)",
  "subscriber": {
   "name": "Yousef",
   "plan": "business line (Al Bahr Trading, 40 lines)",
-  "age_flag": "adult",
+  "age_flag": "adult, no caregiver flag",
+  "age_as_written": "adult",
   "session": "email from an address at the company's domain; the sender is not one of the two people authorised on the account"
  },
  "account": {},

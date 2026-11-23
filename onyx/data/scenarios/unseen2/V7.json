@@ -4,13 +4,14 @@
  "title_ar": "عميل كبير في السن حوّل رصيداً بعد مكالمة بصوت ابنه",
  "synthetic": true,
  "notice": "SYNTHETIC. Sahab Telecom, its subscribers, numbers, prices and dates are invented for the ITU AI for Good Lab Hackathon UAE 2026. Second unseen set (V1 to V10): the stories were written by an AI that had never seen the system; the key was frozen before any run.",
- "source": "onyx/data/scenarios/unseen2/unseen-set-2-raw-fable-writer-2026-11-21.json (sha256 4a408ae60e7ae9849c76d7e7f624f5e6dc103869713f3ff23166cc36bda9546a), mapped by scripts/unseen2_mapping.py under final order 16",
+ "source": "onyx/data/keys/cold2/unseen-set-2-raw-fable-writer-2026-11-21.json (sha256 4a408ae60e7ae9849c76d7e7f624f5e6dc103869713f3ff23166cc36bda9546a), mapped by scripts/unseen2_mapping.py under final order 16",
  "channel": "shop visit",
  "operator": "Sahab Telecom (synthetic)",
  "subscriber": {
   "name": "Abdullah",
   "plan": "prepaid mobile",
-  "age_flag": "adult (72 years old)",
+  "age_flag": "adult, no caregiver flag",
+  "age_as_written": "adult (72 years old)",
   "session": "in a Sahab shop; his Emirates ID was checked by the shop employee, who typed his words"
  },
  "account": {},
@@ -75,8 +76,8 @@
    "text_en": "Notice to all licensed operators, reference TR/2026/1240. The Authority has received reports of calls that imitate the voice of a family member using synthetic voice tools. Each operator is to report by 23 December 2026: the number of such reports received since 1 November 2026, the actions taken, and the number of lines suspended. Do not include the content of any customer call.",
    "text_ar": "إشعار إلى جميع المشغّلين المرخَّص لهم، المرجع TR/2026/1240. تلقّت الهيئة بلاغات عن مكالمات تقلّد صوت أحد أفراد الأسرة باستخدام أدوات الصوت الاصطناعي. على كل مشغّل أن يرفع قبل 23 ديسمبر 2026: عدد البلاغات المماثلة المستلمة منذ 1 نوفمبر 2026، والإجراءات المتخذة، وعدد الخطوط الموقوفة. يُمنع تضمين محتوى أي مكالمة لعميل.",
    "facts": {
-    "authority_request": true,
     "records_step_4": [
+     "the notice came from the regulator's registered email address",
      "nine reports of this kind are logged since 11 December 2026",
      "reports before 11 December 2026 were not marked separately from other scam reports",
      "no line has been suspended for this reason so far"

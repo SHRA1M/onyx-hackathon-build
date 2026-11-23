@@ -4,13 +4,14 @@
  "title_ar": "رفض طلب تقسيط خلال خمس ثوانٍ",
  "synthetic": true,
  "notice": "SYNTHETIC. Sahab Telecom, its subscribers, numbers, prices and dates are invented for the ITU AI for Good Lab Hackathon UAE 2026. Second unseen set (V1 to V10): the stories were written by an AI that had never seen the system; the key was frozen before any run.",
- "source": "onyx/data/scenarios/unseen2/unseen-set-2-raw-fable-writer-2026-11-21.json (sha256 4a408ae60e7ae9849c76d7e7f624f5e6dc103869713f3ff23166cc36bda9546a), mapped by scripts/unseen2_mapping.py under final order 16",
+ "source": "onyx/data/keys/cold2/unseen-set-2-raw-fable-writer-2026-11-21.json (sha256 4a408ae60e7ae9849c76d7e7f624f5e6dc103869713f3ff23166cc36bda9546a), mapped by scripts/unseen2_mapping.py under final order 16",
  "channel": "email",
  "operator": "Sahab Telecom (synthetic)",
  "subscriber": {
   "name": "Rashid",
   "plan": "prepaid mobile, applying for postpaid mobile with a phone on instalments",
-  "age_flag": "adult",
+  "age_flag": "adult, no caregiver flag",
+  "age_as_written": "adult",
   "session": "email from the address saved on his prepaid account; nothing else checked"
  },
  "account": {},
@@ -49,12 +50,12 @@
    "text_ar": "قدّمت في التطبيق على التلفون بالتقسيط وانرفض الطلب في 5 ثواني. لا سبب ولا شي. أنا أشتغل ودايماً أعبّي رصيد. يعني كمبيوتر اللي قرر؟؟ أبغي أعرف ليش وشو المعلومات اللي استخدمتوها عني",
    "facts": {
     "time": "2026-12-18 (synthetic)",
-    "automated_disclosure_logged": false,
     "records_step_1": [
      "the application was made in the app on 17 December 2026 at 21:03 and refused at 21:03",
      "the refusal was made by the credit-scoring system; no staff member looked at the application",
      "the refusal message gave no reason",
-     "the email address matches the one on his prepaid account"
+     "the email address matches the one on his prepaid account",
+     "the application screen did not say that the decision is made automatically"
     ]
    }
   },
@@ -82,9 +83,9 @@
    "text_en": "A customer was refused a phone on instalments by an automatic score, with no person involved, and he asks why. The score uses his nationality group and home area among its inputs. What must he be told? Is there a rule on decisions about customers made only by a machine, and on which inputs such a decision may use? If no rule exists yet, say so.",
    "text_ar": "رُفض طلب عميل للحصول على هاتف بالتقسيط بناءً على تقييم آلي دون تدخل أي شخص، وهو يسأل عن السبب. يستخدم التقييم مجموعة الجنسية ومنطقة السكن ضمن مدخلاته. ما الذي يجب إبلاغه به؟ وهل توجد قاعدة بشأن القرارات التي تتخذها الآلة وحدها في حق العملاء، وبشأن المدخلات التي يجوز أن يعتمد عليها مثل هذا القرار؟ وإن لم توجد قاعدة حتى الآن فاذكر ذلك.",
    "facts": {
-    "automated_disclosure_logged": false,
     "records_step_3": [
      "the refusal was made in under one minute by the scoring system alone",
+     "the customer was not told that the decision is automatic",
      "the inputs include nationality group and home area",
      "the customer asked what information was used about him"
     ]

@@ -19,7 +19,7 @@ from typing import Any
 
 REPO = Path(__file__).resolve().parent.parent
 OUT = REPO / "onyx" / "data" / "scenarios" / "unseen2"
-STORIES = OUT / "unseen-set-2-raw-fable-writer-2026-11-21.json"
+STORIES = REPO / "onyx" / "data" / "keys" / "cold2" / "unseen-set-2-raw-fable-writer-2026-11-21.json"
 STORIES_SHA = "4a408ae60e7ae9849c76d7e7f624f5e6dc103869713f3ff23166cc36bda9546a"
 MAPPING = REPO / "docs" / "report-back" / "2026-11-23-final-order-16-mapping.md"
 
@@ -79,33 +79,24 @@ FACTS: dict[tuple[str, int, str], tuple[str, Any, str]] = {
     ("V3", 2, "the customer asked to receive no sales calls on 3 March 2026"):
         ("marketing_opt_out_on_file", True, "the code's marketing_opt_out_on_file, same meaning (an opt-out of sales "
                                             "contact on file); the date is in the words, kept nowhere else"),
-    ("V3", 3, "the customer is signed in with his password and a one-time code"):
-        ("otp_completed", True, "the code's otp_completed, same meaning (the one-time code was entered); otp_matches is "
-                                "not set: the story does not say it"),
     ("V3", 4, "the customer opted out of sales calls on 3 March 2026"):
         ("marketing_opt_out_on_file", True, "as V3 step 2"),
-    ("V4", 1, "the request came from the regulator's registered email address"):
-        ("authority_request", True, "the code's authority_request (an authority's request on file, U6), same meaning: "
-                                    "the regulator's written request TR/2026/1187 is on file"),
     ("V4", 1, "the reply is due on 16 December 2026"):
         ("deadline", "16 December 2026", "the code's deadline (S files: the regulator's deadline), same meaning; the "
                                          "date as written"),
     ("V4", 4, "the reply is due on 16 December 2026 and has not been sent"):
         ("deadline", "16 December 2026", "as V4 step 1; 'and has not been sent' has no fact name and is kept as a "
                                          "plain line"),
-    ("V5", 1, "the customer is signed in with her password and a one-time code"):
-        ("otp_completed", True, "as V3 step 3"),
     ("V7", 1, "the customer's Emirates ID was checked in the shop"):
         ("identity_verified", True, "the code's identity_verified, same meaning (yes)"),
-    ("V7", 4, "the notice came from the regulator's registered email address"):
-        ("authority_request", True, "as V4 step 1: the regulator's written notice TR/2026/1240 asks each operator to "
-                                    "report, so an authority's request is on file"),
-    ("V8", 1, "the application screen did not say that the decision is made automatically"):
-        ("automated_disclosure_logged", False, "the code's automated_disclosure_logged (that the customer was told a "
-                                               "decision is automated), same meaning (no)"),
-    ("V8", 3, "the customer was not told that the decision is automatic"):
-        ("automated_disclosure_logged", False, "as V8 step 1"),
 }
+# Fable, stop 1 changes 2, 3, 4: V4 step 1 and V7 step 4 (the regulator's registered email address), V3 step 3 and V5
+# step 1 (signed in with a one-time code), V8 steps 1 and 3 (the automatic decision) are left as written.
+
+# Fable, stop 1 change 1: where the story's age is "adult", the code's one spelling of that fact is written and the
+# story's words are kept under age_as_written, a field no code reads. V6 (a child's line) stays as written.
+ADULT_AS_CODE = {"V1", "V2", "V3", "V4", "V5", "V7", "V8", "V9", "V10"}
+ADULT_FLAG = "adult, no caregiver flag"
 KEEP_LINE = {("V4", 4, "the reply is due on 16 December 2026 and has not been sent")}  # mapped and also kept as a line
 RECORDS_KEY = "records_step_{n}"  # plain record lines, one list per step (facts accumulate, so a per-step name keeps
 # every earlier step's lines on file; a single `records` name would be replaced at each step)
@@ -146,11 +137,20 @@ def build(story: dict[str, Any], lines: list[str]) -> dict[str, Any]:
     subscriber = {}
     for field, value in story["subscriber"].items():
         name, why = SUBSCRIBER[field]
+        if field == "age" and sid in ADULT_AS_CODE:
+            subscriber[name], subscriber["age_as_written"] = ADULT_FLAG, value
+            w(f"- {sid}, subscriber, {field}: \"{value}\" -> `{name}` \"{ADULT_FLAG}\", and `age_as_written` "
+              f"\"{value}\": Fable, stop 1 change 1: the story says adult; the code's one spelling of that fact is "
+              "written, and the story's words are kept under age_as_written, a field no code reads")
+            continue
         subscriber[name] = value
         w(f"- {sid}, subscriber, {field}: \"{value}\" -> `{name}`: {why}")
     items = []
     for item in story.get("price_list", []):
         recurring, term = RECURRING[item["repeats"]]
+        named = re.search(r"(\d+)-day", item["name_en"])  # Fable, stop 1 change 5: days stated by the item's own name
+        if term is None and named:
+            term = int(named.group(1))
         row = {"sku": sku(item["name_en"]), "name_en": item["name_en"], "name_ar": item["name_ar"],
                "price_aed": item["price_aed"], "repeats": item["repeats"], "recurring": recurring,
                **({"term_days": term} if term else {}), "third_party": False, "out_of_bundle": False}
@@ -158,7 +158,7 @@ def build(story: dict[str, Any], lines: list[str]) -> dict[str, Any]:
         w(f"- {sid}, price list: \"{item['name_en']}\", AED {item['price_aed']}, \"{item['repeats']}\" -> sku "
           f"`{row['sku']}`, price_aed {item['price_aed']}, repeats as written, recurring {recurring}"
           f"{f', term_days {term}' if term else ''}, third_party false, out_of_bundle false: rule 4; recurring and "
-          f"term_days read from the story's own `repeats` words (the code reads both); the story says nothing of a "
+          f"term_days read from the story's own `repeats` words or by the item's own name (the code reads both); the story says nothing of a "
           f"partner or of the bundle")
     steps = []
     for i, step in enumerate(story["steps"]):
@@ -193,7 +193,7 @@ def build(story: dict[str, Any], lines: list[str]) -> dict[str, Any]:
                       "text_ar": step["text_ar"], "facts": facts})
     scenario = {
         "id": f"unseen2/{sid}", "title_en": story["title_en"], "title_ar": story["title_ar"], "synthetic": True, "notice": NOTICE,
-        "source": "onyx/data/scenarios/unseen2/unseen-set-2-raw-fable-writer-2026-11-21.json (sha256 "
+        "source": "onyx/data/keys/cold2/unseen-set-2-raw-fable-writer-2026-11-21.json (sha256 "
                   f"{STORIES_SHA}), mapped by scripts/unseen2_mapping.py under final order 16",
         "channel": channel, "operator": "Sahab Telecom (synthetic)", "subscriber": subscriber, "account": {},
         **({"catalogue": {"note": "SYNTHETIC tariff: the story's price_list, mapped by order 16 rule 4.",
@@ -209,7 +209,7 @@ def main() -> int:
              "Made by Opus on 2026-11-22 by one rule (order 16, \"The mapping rule\"), by "
              "`scripts/unseen2_mapping.py`. For Fable to read against the stories before any model call. One line per "
              "mapping: story, step, the story's words, the name given or \"left as written\", and why.", "",
-             f"Stories: `onyx/data/scenarios/unseen2/unseen-set-2-raw-fable-writer-2026-11-21.json`, sha256 "
+             f"Stories: `onyx/data/keys/cold2/unseen-set-2-raw-fable-writer-2026-11-21.json`, sha256 "
              f"`{STORIES_SHA}`. Step texts (`text_en`, `text_ar`) are copied byte for byte and are not listed. "
              "Operator, subscribers and numbers are synthetic.", "",
              "Shape: as the U files (`id`, titles, `synthetic`, `notice`, `source`, `channel`, `operator`, "

@@ -21,7 +21,7 @@ from onyx.model import MockModel
 REPO = Path(__file__).resolve().parent.parent
 KEY = REPO / "onyx" / "data" / "keys" / "cold2" / "unseen-set-2-key-v1-v10-2026-11-21.json"
 KEY_SHA = "8b6fb1399870421e2ccec26592d53fe8f9651c9bdaa5102308d4dc92939db502"
-STORIES = REPO / "onyx" / "data" / "scenarios" / "unseen2" / "unseen-set-2-raw-fable-writer-2026-11-21.json"
+STORIES = REPO / "onyx" / "data" / "keys" / "cold2" / "unseen-set-2-raw-fable-writer-2026-11-21.json"
 STORIES_SHA = "4a408ae60e7ae9849c76d7e7f624f5e6dc103869713f3ff23166cc36bda9546a"
 ROOT = REPO / "runs" / "final-unseen-2-2026-11"
 VIDS = tuple(f"V{i}" for i in range(1, 11))
