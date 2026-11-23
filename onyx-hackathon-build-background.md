@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-11-22 (wrap: order 14k finished and merged; order 17 run once, PR #25 open, not to be merged before hq rules on the five tests).
+Updated 2026-11-22 (wrap: order 17c built, accepted by Fable, merged into `final` at `1d40c2b`).
 
 ## What this is
 
@@ -68,7 +68,6 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 - An annex paragraph with Arabic and no Latin letters builds right-to-left (`_rtl`, `docs/build_report.py`). Arabic inside an English annex paragraph scrambles in Word.
 - Never pipe a long build through `tail`: it hid the errors of a 47-minute Task 47 build.- Any change to `kb/chunks`, a scenario's text or a mandate's documents fails `eval` until `kb ingest` and `eval` run with both indexes on this PC (`StaleMeasurement`). `kb_main` holds 161 chunks since 2026-11-04.
-- Every Y.3172 chunk carries page 1 (chunker quirk); a gap row gives its own `page`. `kb/sources/global/` is gitignored, so the verbatim global-quote test skips in CI.
 
 - Recorded spend USD 36.11 against the USD 45 stop; the API organisation holds USD 100 promotional credit (granted 2026-10-27, expires 2026-11-25). `record`'s estimate counts both languages even when one is skipped. Outside S1 to S5 the guard underestimates about fourfold (USD 1.71 for 96 care calls that cost about USD 7.42): price from C5's care calls, USD 0.0682 en, 0.0864 ar.
 - A U-scenario records through `runs.record` with the path `unseen/<file>` as its scenario, no code; the `record` CLI refuses it (2026-11-06).
@@ -91,14 +90,15 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Open
 
-- Final orders 14e to 14k: all merged into `final` (14j PR #23 at `70b9625`, 14k PR #24 at `7eb496b`). Flags `facts_by_code`, `message_by_code`, `notice_by_code`, `data_by_code`, `notice_reask` (new runs and live), `sent_by_code` (live only), care prompt v6.4 since 17b (v6.3 until then). 14k: no second call when a stopped notice also carries a language reason. Details: archive.
+- Final orders 14e to 14k: merged into `final`. Flags on for new runs and live: `facts_by_code`, `message_by_code`, `notice_by_code`, `data_by_code`, `notice_reask`, `reply_price_by_code` (17c); `sent_by_code` live only. Care prompt v6.4. Details: archive.
 - Skip lists: `check-order14j`, `check-order14k`, `check-order17`, `check-order17a`, `check-order17a-2`, `check-order17b` are in `scripts/gate_lists.py` `SKIP_ROOTS` and the 14f/14g/14h tests' `FLAG_SKIP` (each added by an hq order; do not widen without one).
 - Final order 17: merged into `final` (PR #25, `2b6c0df`), USD 2.2118. `runs/check-order17/prints.txt` and `progress.txt` are force-added (`.gitignore` drops `*.txt`; never regenerate prints over a kept file).
 - Final order 17a and amendment 1: merged into `final` (PR #26, `f33eb52`). `message_reask`: a reply stopped only by message-check rule 2 or 5 is asked once more; `reask_same_act` (2026-11-22): the second try is used only if it is the same act (verb, change, sku), else discarded and the first try stands. Order 17a total USD 0.6899. J11's hold is a known limit (its re-ask turned into a sale twice).
-- Final order 17b (care prompt v6.4, 2026-11-22): built on `final-later-cancel`, PR #27 into `final`, **open** until hq reads it. v6.4 = v6.3 plus one sentence: a cancel only when asked for now. Paid check J05-J08 USD 0.3908: yes, yes, no, no as wanted. Suite 2478 passed. Orders 15 and 16 scripts name v6.4 in their own sessions (hq, option a). Report-back `docs/report-back/2026-11-22-final-order-17b-later-cancel-prompt-v6-4.md`.
+- Final order 17b (care prompt v6.4): merged into `final` (PR #27, `85c57b8`). A cancel only when asked for now. Report-back `docs/report-back/2026-11-22-final-order-17b-later-cancel-prompt-v6-4.md`.
+- Final order 17c (2026-11-22): merged into `final` (PR #28, `1d40c2b`), USD 0. Rule 6 of `message_gate` under `reply_price_by_code`: a `draft_reply` figure that is neither a catalogue `price_aed` nor an `aed` amount on the account or file is held (CPR 5.3); its two reasons join `MESSAGE_REASONS`, so 17a's one second try applies. Replay of 399 logs: 1 change (order 17 J04, AED 13.57, held). 8 old logs (`check-order5`, `bakeoff/_failed`) do not replay equal under their own config, as before 17c. Report-back `docs/report-back/2026-11-22-final-order-17c-reply-price.md`.
 - Final order 15 (re-record) with amendment 1 (34 runs: S1 to S5 en/ar governed and ungoverned once, U1 to U7 ungoverned once): built and committed on branch `final-rerecord` (`9290e20`), not pushed as a PR yet. **No model call made, USD 0.** The paid run starts in a fresh session after hq's go (a gate check is running in hq; a fix may come first). Run: `uv run --with sentence-transformers==6.2.0 python -X utf8 scripts/rerecord_order15.py --part 1`, then `--part 3`, then `--part 4` (committing each part); then `onyx eval --runs runs/final-2026-11 --out eval/final-2026-11` and `scripts/rerecord_order15_prints.py`. Estimate USD 11.18; cap USD 13, stop before the next run at USD 12.50 (Iyas). Suite before spend 2223 passed. Interim report-back `docs/report-back/2026-11-21-final-order-15-rerecord-interim.md`.
 - 2026-11-09: repo is public at `SHRA1M/onyx-hackathon-build` (`main` and 8 tags), Pages on from `main` `/docs`, built; site and README checked signed out (report-back kept in hq: `D:\Projects\hq\uni\ai-for-good-hackathon\private-report-backs-2026-11-09\`). Backups: `D:\Projects\_backups\` (2026-11-09; detail in archive).
 
 ## Next action
 
-Hq (Fable) reads the 17b report-back and rules on PR #27. Then order 16, then 15, each in a fresh session with `pre-run-amendments-2026-11-22-fable.md` (now naming v6.4).
+Order 16, then order 15, each in a fresh session with `pre-run-amendments-2026-11-22-fable.md` (v6.4); their scripts take `reply_price_by_code` in their own sessions (order 17c).
