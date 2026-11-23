@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-11-22 (wrap: order 17e built and run, PR #30 open into `final`, waiting for Fable).
+Updated 2026-11-22 (wrap: order 17e merged; order 16 built to stop 1, waiting for Fable).
 
 ## What this is
 
@@ -90,15 +90,16 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Open
 
-- Final orders 14e to 14k: merged into `final`. Flags on for new runs and live: `facts_by_code`, `message_by_code`, `notice_by_code`, `data_by_code`, `notice_reask`, `reply_price_by_code` (17c), `reask_price_line` (17e); `sent_by_code` live only. Care prompt v6.5 (17e, on its branch). Details: archive.
+- Final orders 14e to 14k, 17a to 17e: merged into `final`. Flags on for new runs and live: `facts_by_code`, `message_by_code`, `notice_by_code`, `data_by_code`, `notice_reask`, `reply_price_by_code` (17c), `reask_price_line` (17e); `sent_by_code` live only. Care prompt v6.5. Details: archive.
 - Skip lists: `check-order14j`, `check-order14k`, `check-order17`, `check-order17a`, `check-order17a-2`, `check-order17b`, `check-order17d`, `check-order17e` are in `scripts/gate_lists.py` `SKIP_ROOTS` and the 14f/14g/14h tests' `FLAG_SKIP` (each added by an hq order; do not widen without one).
 - Final order 17: merged into `final` (PR #25, `2b6c0df`), USD 2.2118. `runs/check-order17/prints.txt` and `progress.txt` are force-added (`.gitignore` drops `*.txt`; never regenerate prints over a kept file).
 - Final order 17a and amendment 1: merged into `final` (PR #26, `f33eb52`). `message_reask`: a reply stopped only by message-check rule 2 or 5 is asked once more; `reask_same_act` (2026-11-22): the second try is used only if it is the same act (verb, change, sku), else discarded and the first try stands. Order 17a total USD 0.6899. J11's hold is a known limit (its re-ask turned into a sale twice).
 - Final order 17d (2026-11-22): merged into `final` (PR #29, `95bf4fa`), USD 1.2225. Want 8 of 11.
-- Final order 17e (2026-11-22): built on `final-price-line-v6-5` (`2a5777e`), PR #30 into `final`, not merged. `reask_price_line`: a second try held only by rule 6 gets `MESSAGE_REASK_LINE_PRICE` (keeps the catalogue price). Care prompt v6.5 (v6.4 plus: do not repeat the customer's hours or days). Paid run `runs/check-order17e/` USD 1.2274, want 16 of 16. Open: P5 misreads the catalogue term on a `draft_reply`. Report-back `docs/report-back/2026-11-22-final-order-17e-price-line-v6-5.md`.
+- Final order 17e: merged into `final` (PR #30, `2a14a3b`). Care prompt v6.5 and `reask_price_line` on `final`.
+- Final order 16 (2026-11-22): built to stop 1 on `final-unseen-2` (`613bed6`, pushed), no model call. V files `onyx/data/scenarios/unseen2/V1..V10.json` (id `unseen2/Vn`), script `scripts/unseen2_order16.py`, estimate USD 12.41. Waiting for Fable on the mapping list and lines A to I in `docs/report-back/2026-11-22-final-order-16-stop-1.md`. Suite 2 failed (stories file breaks `gate_lists.py`, line I).
 - Final order 15 (re-record) with amendment 1 (34 runs: S1 to S5 en/ar governed and ungoverned once, U1 to U7 ungoverned once): built and committed on branch `final-rerecord` (`9290e20`), not pushed as a PR yet. **No model call made, USD 0.** The paid run starts in a fresh session after hq's go (a gate check is running in hq; a fix may come first). Run: `uv run --with sentence-transformers==6.2.0 python -X utf8 scripts/rerecord_order15.py --part 1`, then `--part 3`, then `--part 4` (committing each part); then `onyx eval --runs runs/final-2026-11 --out eval/final-2026-11` and `scripts/rerecord_order15_prints.py`. Estimate USD 11.18; cap USD 13, stop before the next run at USD 12.50 (Iyas). Suite before spend 2223 passed. Interim report-back `docs/report-back/2026-11-21-final-order-15-rerecord-interim.md`.
 - 2026-11-09: repo is public at `SHRA1M/onyx-hackathon-build` (`main` and 8 tags), Pages on from `main` `/docs`, built; site and README checked signed out (report-back kept in hq: `D:\Projects\hq\uni\ai-for-good-hackathon\private-report-backs-2026-11-09\`). Backups: `D:\Projects\_backups\` (2026-11-09; detail in archive).
 
 ## Next action
 
-Hq (Fable) reads the 17e report-back and rules on PR #30 and the P5 question. After the merge: order 16, then order 15, each in a fresh session, on v6.5 with `reask_price_line`; their scripts take `reply_price_by_code` and `reask_price_line` in their own sessions.
+Fable reads the order 16 stop-1 file and mapping list, answers go or names lines to change (line A, the age flag, changes every result). Then order 16's paid run in a fresh session, then order 15.
