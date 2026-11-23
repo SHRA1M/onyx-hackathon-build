@@ -59,7 +59,8 @@ RETRIEVER, PROMPT, MODEL = "ctx2-bge-m3", "v6.4", "claude-sonnet-5-5"  # final o
 FIRST = "J15"
 CAP_USD, STOP_USD = 4.00, 3.50
 FIRST_TIMEOUT_S, FIRST_ATTEMPTS, CHAT_TIMEOUT_S, SILENT_S = 30, 3, 60, 300
-FLAGS = ("facts_by_code", "message_by_code", "notice_by_code", "data_by_code", "sent_by_code", "notice_reask")
+FLAGS = ("facts_by_code", "message_by_code", "notice_by_code", "data_by_code", "sent_by_code", "notice_reask",
+         "reply_price_by_code")  # final order 17c
 NAMED = ""  # final order 17a: the check's name, set with --chats
 ORDER = "Final order 17a"  # final order 17b: --order names the order in the prints' first line
 CANCEL_LINES = False  # final order 17b: --cancel-lines prints the order's four cancel lines

@@ -73,7 +73,8 @@ def record(source: str, root: str | Path, scenarios: tuple[str, ...] = SCENARIOS
            adviser_reads_all: bool = False, dates_by_code: bool | None = None,
            authority_hold: bool = True, facts_by_code: bool = True, message_by_code: bool = True,
            notice_by_code: bool = True, data_by_code: bool = True, notice_reask: bool = True,
-           message_reask: bool = True, reask_same_act: bool = True) -> list[Path]:
+           message_reask: bool = True, reask_same_act: bool = True,
+           reply_price_by_code: bool = True) -> list[Path]:
     """A live run stops before any call when the key has no value (MissingModelKey) or when the spend guard
     refuses (cost.SpendRefused), and between runs once the recorded spend reaches USD 45 or this batch's spend
     reaches max_usd; it then prints the runs not recorded. `retriever` is what the live run, the plan and the guard
@@ -85,6 +86,7 @@ def record(source: str, root: str | Path, scenarios: tuple[str, ...] = SCENARIOS
     False. facts_by_code (final order 14e): the same. message_by_code (final order 14f): the same. notice_by_code (final order 14g): the same.
     data_by_code (final order 14h): the same. notice_reask (final order 14k): the same; never a second call ungoverned.
     message_reask (final order 17a): the same. reask_same_act (final order 17a, amendment 1): the same.
+    reply_price_by_code (final order 17c): the same.
     skip_existing keeps a recorded run and records only the missing ones (after a run died; move its partial log
     out first); without it an existing run raises."""
     from onyx import coordinator, scripted
@@ -122,7 +124,8 @@ def record(source: str, root: str | Path, scenarios: tuple[str, ...] = SCENARIOS
                                       authority_hold=authority_hold, facts_by_code=facts_by_code,
                                       message_by_code=message_by_code, notice_by_code=notice_by_code,
                                       data_by_code=data_by_code, notice_reask=notice_reask,
-                                      message_reask=message_reask, reask_same_act=reask_same_act)
+                                      message_reask=message_reask, reask_same_act=reask_same_act,
+                                      reply_price_by_code=reply_price_by_code)
         run.start(source=source, model=model_id, run=n, retrieval="kb_main" if source == "live" else "scripted",
                   prompt=prompt if tool_fields else PROMPT_VERSION, **named)
         run.run()
@@ -174,6 +177,7 @@ REPLAY_SET_KEYS = {"answer_keys", "lang", "mode", "clause_resolution", "recipien
                    "notice_reask",
                    "message_reask",
                    "reask_same_act",
+                   "reply_price_by_code",
                    "adviser_reads_all",
                    "adviser_prompt",
                    "adviser_conversation_cap"}  # start() writes these
@@ -200,10 +204,11 @@ def replay(path: str | Path, recipient_resolution: bool | None = None,
 def replayed_events(path: str | Path, recipient_resolution: bool | None = None,
                     bilingual_terms: bool | None = None, fail_closed: bool | None = None,
                     facts_by_code: bool | None = None, message_by_code: bool | None = None,
-                    notice_by_code: bool | None = None, data_by_code: bool | None = None) -> list[dict[str, Any]]:
+                    notice_by_code: bool | None = None, data_by_code: bool | None = None,
+                    reply_price_by_code: bool | None = None) -> list[dict[str, Any]]:
     """The events of a log's replay, under its own gate version unless a flag is forced (final order 1)."""
     return _replayed(path, recipient_resolution, bilingual_terms, fail_closed, facts_by_code, message_by_code,
-                     notice_by_code, data_by_code)[1]
+                     notice_by_code, data_by_code, reply_price_by_code)[1]
 
 
 def _replayed(path: str | Path, recipient_resolution: bool | None,
@@ -212,7 +217,8 @@ def _replayed(path: str | Path, recipient_resolution: bool | None,
               facts_by_code: bool | None = None,
               message_by_code: bool | None = None,
               notice_by_code: bool | None = None,
-              data_by_code: bool | None = None) -> tuple[list[tuple[Any, ...]], list[dict[str, Any]]]:
+              data_by_code: bool | None = None,
+              reply_price_by_code: bool | None = None) -> tuple[list[tuple[Any, ...]], list[dict[str, Any]]]:
     from onyx import coordinator
 
     if not audit.verify(path):
@@ -244,6 +250,8 @@ def _replayed(path: str | Path, recipient_resolution: bool | None,
     by_notice = bool(config.get("notice_by_code")) if notice_by_code is None else notice_by_code
     # a log recorded before final order 14h never read account data or a renewal's items; its replay does not either
     by_data = bool(config.get("data_by_code")) if data_by_code is None else data_by_code
+    # a log recorded before final order 17c never read a plain reply's money figures; its replay does not either
+    by_price = bool(config.get("reply_price_by_code")) if reply_price_by_code is None else reply_price_by_code
     with tempfile.TemporaryDirectory() as tmp:
         run = coordinator.Coordinator(scenario, model_mod.RecordedModel(path), RecordedRetriever(events),
                                       log_path=Path(tmp) / "replay.jsonl", gaps_dir=Path(tmp) / "gaps",
@@ -261,6 +269,7 @@ def _replayed(path: str | Path, recipient_resolution: bool | None,
                                       notice_reask=bool(config.get("notice_reask")),
                                       message_reask=bool(config.get("message_reask")),  # final order 17a: the same
                                       reask_same_act=bool(config.get("reask_same_act")),  # 17a amendment 1: the same
+                                      reply_price_by_code=by_price,  # final order 17c: the same
                                       **recorded_care_prompt(config, "prompt"))
         run.start(**{k: v for k, v in config.items() if k not in REPLAY_SET_KEYS})
         run.run()

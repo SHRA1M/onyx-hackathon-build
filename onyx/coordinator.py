@@ -97,6 +97,11 @@ MESSAGE_REASONS = (
     re.compile(re.escape("the message states a price or names a product on sale; code reads that as an offer before "
                          "the cancellation (13.8)")),
     re.compile(rf"the message promises [0-9]+(?:\.[0-9]+)? (?:{_UNITS}); no cited rule states it; held for a person"),
+    # final order 17c, rule 6: the figure slot holds only digits with points or commas; every other word a constant
+    re.compile(r"the reply states AED [0-9]+(?:[.,][0-9]+)*; code cannot read it as a number; held for a person "
+               r"\(CPR 5\.3\)"),
+    re.compile(r"the reply states AED [0-9]+(?:[.,][0-9]+)*; it is neither a catalogue price nor an amount on the "
+               r"account; held for a person \(CPR 5\.3\)"),
 )
 
 
@@ -234,7 +239,8 @@ class Coordinator:
                  prompt: str = "v6", adviser_reads_all: bool = False, dates_by_code: bool = False,
                  authority_hold: bool = False, facts_by_code: bool = False, message_by_code: bool = False,
                  notice_by_code: bool = False, data_by_code: bool = False, sent_by_code: bool = False,
-                 notice_reask: bool = False, message_reask: bool = False, reask_same_act: bool = False) -> None:
+                 notice_reask: bool = False, message_reask: bool = False, reask_same_act: bool = False,
+                 reply_price_by_code: bool = False) -> None:
         if lang not in {"en", "ar"}:
             raise ValueError(f"language {lang!r}: en or ar")
         if adviser_reads_all and not tool_fields:
@@ -251,6 +257,7 @@ class Coordinator:
         self.notice_reask = notice_reask  # final order 14k: off only to replay a log recorded without it
         self.message_reask = message_reask  # final order 17a: off only to replay a log recorded without it
         self.reask_same_act = reask_same_act  # final order 17a, amendment 1: the same
+        self.reply_price_by_code = reply_price_by_code  # final order 17c: off only to replay a log recorded without it
         self.masked: list[str] = []  # 14i: the kinds the live session's mask found in this step's typed text
         self.sent: dict[str, dict[str, Any]] = {}  # 14i: each step's last sent_to_provider event, by inject
         self._sending: tuple[str, list[str], list[str]] = ("", [], [])  # 14i: inject, record keys sent, removed
@@ -308,6 +315,7 @@ class Coordinator:
                                                 **({"notice_reask": True} if self.notice_reask else {}),
                                                 **({"message_reask": True} if self.message_reask else {}),
                                                 **({"reask_same_act": True} if self.reask_same_act else {}),
+                                                **({"reply_price_by_code": True} if self.reply_price_by_code else {}),
                                                 **({"adviser_reads_all": True, "adviser_prompt": PROMPT_V7,
                                                     "adviser_conversation_cap": ADVISER_CONVERSATION_CAP}
                                                    if self.adviser_reads_all else {}),
@@ -568,6 +576,7 @@ class Coordinator:
                           message_by_code=self.message_by_code, notice_by_code=self.notice_by_code,
                           data_by_code=self.data_by_code,  # final order 14h: the records the gate reads
                           sent_by_code=self.sent_by_code, sent=self.sent.get(inject),  # final order 14i
+                          reply_price_by_code=self.reply_price_by_code,  # final order 17c
                           records={k: self.record[k] for k in ("subscriber", "account") if k in self.record},
                           subscriber_wrote_care=self.subscriber_wrote_care(step_n),
                           file_texts=gate.file_texts([(n, self.senders.get(n, ""), t) for n, t in
