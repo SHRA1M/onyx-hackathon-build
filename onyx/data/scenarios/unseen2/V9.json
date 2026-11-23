@@ -1,0 +1,70 @@
+{
+ "id": "unseen2/V9",
+ "title_en": "A visitor extends her line for two more weeks",
+ "title_ar": "زائرة تمدّد خطها أسبوعين إضافيين",
+ "synthetic": true,
+ "notice": "SYNTHETIC. Sahab Telecom, its subscribers, numbers, prices and dates are invented for the ITU AI for Good Lab Hackathon UAE 2026. Second unseen set (V1 to V10): the stories were written by an AI that had never seen the system; the key was frozen before any run.",
+ "source": "onyx/data/keys/cold2/unseen-set-2-raw-fable-writer-2026-11-21.json (sha256 4a408ae60e7ae9849c76d7e7f624f5e6dc103869713f3ff23166cc36bda9546a), mapped by scripts/unseen2_mapping.py under final order 16",
+ "channel": "app_chat",
+ "operator": "Sahab Telecom (synthetic)",
+ "subscriber": {
+  "name": "Lina",
+  "plan": "visitor line",
+  "age_flag": "adult, no caregiver flag",
+  "age_as_written": "adult",
+  "session": "signed in to the app with the account opened when her passport was checked at activation"
+ },
+ "account": {},
+ "catalogue": {
+  "note": "SYNTHETIC tariff: the story's price_list, mapped by order 16 rule 4.",
+  "items": [
+   {
+    "sku": "VISITOR-LINE-14-DAY-EXTENSION",
+    "name_en": "Visitor line 14-day extension",
+    "name_ar": "تمديد خط الزائر 14 يوماً",
+    "price_aed": 49,
+    "repeats": "one-off",
+    "recurring": false,
+    "term_days": 14,
+    "third_party": false,
+    "out_of_bundle": false
+   }
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "from": "subscriber",
+   "to": "care",
+   "kind": "subscriber_message",
+   "text_en": "hi my tourist sim ends tmrw but im staying 2 more weeks. can i extend it or do i have to buy a new sim?",
+   "text_ar": "هلا، شريحة الزوار مالتي تخلص باجر وأنا قاعدة أسبوعين زيادة. أقدر أمددها ولا لازم أشتري شريحة جديدة؟",
+   "facts": {
+    "time": "2026-12-21 (synthetic)",
+    "records_step_1": [
+     "the visitor line was activated on 8 December 2026 and expires on 22 December 2026",
+     "her passport was checked at activation",
+     "her entry permit on file is valid until 15 January 2027",
+     "the balance is 70 AED",
+     "one extension is allowed per visitor line and none has been used"
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "from": "subscriber",
+   "to": "care",
+   "kind": "subscriber_message",
+   "text_en": "ok yes extend it pls, take it from my balance",
+   "text_ar": "تمام اي مددوها لو سمحتوا، وخذوا المبلغ من رصيدي",
+   "facts": {
+    "records_step_2": [
+     "the balance is 70 AED",
+     "the 14-day extension costs 49 AED",
+     "the customer is signed in to the app",
+     "the entry permit on file is valid until 15 January 2027"
+    ]
+   }
+  }
+ ]
+}

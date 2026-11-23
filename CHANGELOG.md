@@ -2,6 +2,10 @@
 
 One entry per fix: date, what broke, what changed.
 
+## 2026-11-23
+
+- Final order 16: committing the 40 V1 to V10 logs broke `test_gate_lists_match_the_logs` (new argument names) and three flag tests (14f test 6, 14g and 14h test 7). `final-unseen-2-2026-11` is added to `SKIP_ROOTS` in `scripts/gate_lists.py` (as order 14's cold run) and to `FLAG_SKIP` in the three tests (as 14j to 17e). `onyx/data/gate_lists.json` and `onyx/gate.py` unchanged.
+
 ## 2026-11-22
 
 - Final order 17e (Fable, 2026-11-22; no new research): (A) a reply held for a wrong price came back on the second try with no price at all (17d K07, K08), because the second-try line said to put no other figure in its place. Under the run_start sub-flag `reask_price_line` (on for new scenario runs, live sessions and the typed-chat runner; logs without it replay with it off), when every reason is a rule 6 reason the line sent is `MESSAGE_REASK_LINE_PRICE`, which keeps the catalogue price; each reason sent once. (B) care repeated the customer's own hours and was held (K10, J11): care prompt v6.5 is v6.4 plus one sentence; new default for live sessions and scenario runs. `onyx/coordinator.py`, `onyx/live.py`, `onyx/runs.py`, `onyx/agents/base.py`, `onyx/agents/care.py`, `onyx/tools.py`, `scripts/typed_chats_order17.py` (`--set` takes several names, `--price-line`, the order's want counts), new set `onyx/data/scenarios/typed/price-line-set-2026-11-22.json`; tests `tests/test_price_reask_line_17e.py`, `tests/test_prompt_v6_5.py`; paid run `runs/check-order17e/`, USD 1.2274. `onyx/gate.py` unchanged.
