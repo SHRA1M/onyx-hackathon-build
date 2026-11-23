@@ -213,10 +213,12 @@ class StepResult:
         return [row["rule"] for row in self.searched]
 
 
-def history_lines(events: list[dict[str, Any]], senders: dict[int, str]) -> list[str]:
+def history_lines(events: list[dict[str, Any]], senders: dict[int, str], reasons: bool = False) -> list[str]:
     """Final order 9, B.1: what happened in a run, from its log, in step order. One line per step released (`senders`
     gives who sent step n, from the step the coordinator released); under it one line per proposal the gate judged,
-    the channel classification as code's, and an abstention with the gaps it flagged. No facts, no clause text."""
+    the channel classification as code's, and an abstention with the gaps it flagged. No facts, no clause text.
+    reasons (final order 18, flag adviser_reads_reasons): under each gate line, one indented line per reason the gate
+    recorded, in the log's order, its own words."""
     lines: list[str] = []
     for e in events:
         action, value = e.get("action"), e.get("new_value") or {}
@@ -232,6 +234,10 @@ def history_lines(events: list[dict[str, Any]], senders: dict[int, str]) -> list
             message = args.get("message")
             lines.append(f"  {agent} proposed {p.get('verb')} ({p.get('target')})" + (f": {message}" if message else "")
                          + f"; gate: {e.get('verdict')}")
+            if reasons:
+                for r in value.get("reasons") or []:
+                    lines.append(f"    reason ({r.get('gate')}, {r.get('kind')}"
+                                 + (f", {r['clause']}" if r.get("clause") else "") + f"): {r.get('text')}")
         elif action == "abstain" and e.get("actor") == "adviser":
             gaps = value.get("gaps") or []
             lines.append(f"  adviser: {INSUFFICIENT_EVIDENCE}" + (f" (gaps flagged: {', '.join(gaps)})" if gaps else ""))
@@ -254,11 +260,15 @@ class Coordinator:
                  notice_by_code: bool = False, data_by_code: bool = False, sent_by_code: bool = False,
                  notice_reask: bool = False, message_reask: bool = False, reask_same_act: bool = False,
                  reply_price_by_code: bool = False, reask_price_line: bool = False,
-                 cancel_by_subscriber: bool = False, complaint_to_subscriber: bool = False) -> None:
+                 cancel_by_subscriber: bool = False, complaint_to_subscriber: bool = False,
+                 adviser_reads_reasons: bool = False) -> None:
         if lang not in {"en", "ar"}:
             raise ValueError(f"language {lang!r}: en or ar")
         if adviser_reads_all and not tool_fields:
             raise ValueError("adviser_reads_all is on only with tool_fields (final order 9, C.1)")
+        if adviser_reads_reasons and not adviser_reads_all:
+            raise ValueError("adviser_reads_reasons is on only with adviser_reads_all (final order 18)")
+        self.adviser_reads_reasons = adviser_reads_reasons  # final order 18: off only to replay a log without it
         if dates_by_code and not tool_fields:
             raise ValueError("dates_by_code is on only with tool_fields (final order 14b: the field is a tool field)")
         self.dates_by_code = dates_by_code  # final order 14b: off only to replay a log recorded without it
@@ -337,6 +347,8 @@ class Coordinator:
                                                 **({"cancel_by_subscriber": True} if self.cancel_by_subscriber else {}),
                                                 **({"complaint_to_subscriber": True} if self.complaint_to_subscriber
                                                    else {}),
+                                                **({"adviser_reads_reasons": True} if self.adviser_reads_reasons
+                                                   else {}),  # final order 18
                                                 **({"adviser_reads_all": True, "adviser_prompt": PROMPT_V7,
                                                     "adviser_conversation_cap": ADVISER_CONVERSATION_CAP}
                                                    if self.adviser_reads_all else {}),
@@ -562,7 +574,7 @@ class Coordinator:
                 seen, hidden = chat[-ADVISER_CONVERSATION_CAP:], max(0, len(chat) - ADVISER_CONVERSATION_CAP)
             else:
                 events = [json.loads(x) for x in self.log.path.read_text(encoding="utf-8").splitlines()]
-                seen = history_lines(events, self.senders)
+                seen = history_lines(events, self.senders, self.adviser_reads_reasons)
         self.senders[step["n"]] = str(step.get("from", ""))
         self.step_texts[step["n"]] = step.get(f"text_{self.lang}", "")  # 14f amendment 1 stop 2: the operator's file
         self.recipients[step["n"]] = str(to)

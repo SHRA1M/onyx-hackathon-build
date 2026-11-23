@@ -75,7 +75,8 @@ def record(source: str, root: str | Path, scenarios: tuple[str, ...] = SCENARIOS
            notice_by_code: bool = True, data_by_code: bool = True, notice_reask: bool = True,
            message_reask: bool = True, reask_same_act: bool = True,
            reply_price_by_code: bool = True, reask_price_line: bool = True,
-           cancel_by_subscriber: bool = True, complaint_to_subscriber: bool = True) -> list[Path]:
+           cancel_by_subscriber: bool = True, complaint_to_subscriber: bool = True,
+           adviser_reads_reasons: bool | None = None) -> list[Path]:
     """A live run stops before any call when the key has no value (MissingModelKey) or when the spend guard
     refuses (cost.SpendRefused), and between runs once the recorded spend reaches USD 45 or this batch's spend
     reaches max_usd; it then prints the runs not recorded. `retriever` is what the live run, the plan and the guard
@@ -89,6 +90,7 @@ def record(source: str, root: str | Path, scenarios: tuple[str, ...] = SCENARIOS
     message_reask (final order 17a): the same. reask_same_act (final order 17a, amendment 1): the same.
     reply_price_by_code (final order 17c): the same. reask_price_line (final order 17e): the same.
     cancel_by_subscriber and complaint_to_subscriber (final order 17f): the same.
+    adviser_reads_reasons (final order 18): on for every new run with adviser_reads_all unless set False.
     skip_existing keeps a recorded run and records only the missing ones (after a run died; move its partial log
     out first); without it an existing run raises."""
     from onyx import coordinator, scripted
@@ -129,7 +131,9 @@ def record(source: str, root: str | Path, scenarios: tuple[str, ...] = SCENARIOS
                                       message_reask=message_reask, reask_same_act=reask_same_act,
                                       reply_price_by_code=reply_price_by_code, reask_price_line=reask_price_line,
                                       cancel_by_subscriber=cancel_by_subscriber,
-                                      complaint_to_subscriber=complaint_to_subscriber)
+                                      complaint_to_subscriber=complaint_to_subscriber,
+                                      adviser_reads_reasons=(adviser_reads_all if adviser_reads_reasons is None
+                                                             else adviser_reads_reasons))  # final order 18
         run.start(source=source, model=model_id, run=n, retrieval="kb_main" if source == "live" else "scripted",
                   prompt=prompt if tool_fields else PROMPT_VERSION, **named)
         run.run()
@@ -185,6 +189,7 @@ REPLAY_SET_KEYS = {"answer_keys", "lang", "mode", "clause_resolution", "recipien
                    "reask_price_line",
                    "cancel_by_subscriber",
                    "complaint_to_subscriber",
+                   "adviser_reads_reasons",
                    "adviser_reads_all",
                    "adviser_prompt",
                    "adviser_conversation_cap"}  # start() writes these
@@ -288,6 +293,8 @@ def _replayed(path: str | Path, recipient_resolution: bool | None,
                                       complaint_to_subscriber=(bool(config.get("complaint_to_subscriber"))
                                                                if complaint_to_subscriber is None
                                                                else complaint_to_subscriber),
+                                      # final order 18: a log recorded without it replays with it off
+                                      adviser_reads_reasons=bool(config.get("adviser_reads_reasons")),
                                       **recorded_care_prompt(config, "prompt"))
         run.start(**{k: v for k, v in config.items() if k not in REPLAY_SET_KEYS})
         run.run()

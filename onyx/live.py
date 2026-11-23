@@ -117,7 +117,8 @@ class LiveSession:
                  notice_by_code: bool = True, data_by_code: bool = True, sent_by_code: bool = True,
                  notice_reask: bool = True, message_reask: bool = True, reask_same_act: bool = True,
                  reply_price_by_code: bool = True, reask_price_line: bool = True,
-                 cancel_by_subscriber: bool = True, complaint_to_subscriber: bool = True) -> None:
+                 cancel_by_subscriber: bool = True, complaint_to_subscriber: bool = True,
+                 adviser_reads_reasons: bool | None = None) -> None:
         demo = tools.demo()
         if subscriber_id not in demo["subscribers"]:
             raise ValueError(f"{subscriber_id}: not a demo subscriber ({', '.join(demo['subscribers'])})")
@@ -147,7 +148,10 @@ class LiveSession:
                                        reply_price_by_code=reply_price_by_code,  # final order 17c: the same
                                        reask_price_line=reask_price_line,  # final order 17e: the same
                                        cancel_by_subscriber=cancel_by_subscriber,  # final order 17f: the same
-                                       complaint_to_subscriber=complaint_to_subscriber)  # final order 17f
+                                       complaint_to_subscriber=complaint_to_subscriber,  # final order 17f
+                                       # final order 18: on wherever adviser_reads_all is, unless set False
+                                       adviser_reads_reasons=(adviser_reads_all if adviser_reads_reasons is None
+                                                              else adviser_reads_reasons))
         if sent_by_code:
             guarded.outgoing = self.coordinator.outgoing
         self.ids = identifiers.of(self.coordinator.record) if sent_by_code else None
@@ -578,6 +582,7 @@ def replay_session(path: str | Path, into: str | Path, facts_by_code: bool | Non
                                                 is None else cancel_by_subscriber),  # final order 17f
                           complaint_to_subscriber=(bool(config.get("complaint_to_subscriber")) if
                                                    complaint_to_subscriber is None else complaint_to_subscriber),
+                          adviser_reads_reasons=bool(config.get("adviser_reads_reasons")),  # final order 18
                           **runs.recorded_care_prompt(config, "prompt_version"))
     for agent in session.coordinator.agents.values():
         agent.model = _Unguarded(agent.model)
