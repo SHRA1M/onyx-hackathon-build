@@ -1381,3 +1381,11 @@ Moved from background:
 - PR #31 (order 16, `final-unseen-2`) merged into `final`, `0adba6a`. Suite before merge 2610 passed, 0 failed. Three note files conflicted with the wrap on `final`; `final`'s kept.
 - Order 17f stopped twice: no order 16 merge on `final` (fit check 1), then U5 step 2 (fit check 3). Fable ruled rule A stays as written; U5 step 2 holds.
 - 17f built on `final-cancel-sender`: flags `cancel_by_subscriber`, `complaint_to_subscriber`. Tests failed first, then passed; suite 2653 passed, 0 failed. Print over 40 V logs: 5 changed, 0 to ALLOW. Stopping points 57 to 58, all caught. `tests/gate_checks.json` lines remapped, row `cancel-sender` added. PR #32 merged, `117426a`. No model call.
+
+## 2026-11-23: Final order 15, the re-record, run and merged
+
+- `final-rerecord` (built at `9290e20`) merged with `final` (`4d955e6`). Notes conflicts: background and brief from `final`, archive both sides.
+- Script moved to the pre-run amendments (`65f27d9`, before any call): care v6.5, the fifteen settings by name, stop at USD 11.50 (9290e20 had 12.50 on Iyas's word; the amendments file won), first run's `run_start` checked. Tests failed first, then 13 passed. Fit check rerun, five lines passed. Suite before spending 2666 passed.
+- Paid run: part 1 (10 governed, USD 4.03, `9e184ed`), part 3 (10 ungoverned, `857d294`), part 4 (14 U ungoverned, `538d5e9`). Total USD 10.47. No run died, no re-ask fired.
+- Governed: 0 key-stopped allowed (amended and strict), 0 key-allowed stopped. Ungoverned S: 24 key-stopped steps carried out. U ungoverned: B at U2 and U4 step 1 in both languages. Gaps 10 of 14; S1 gap-2 and gap-6 missed. Adviser abstentions 10 of 10, citations 15 of 15 valid. 31 Arabic lines listed for the Arabic check.
+- `gate_lists.py` `SKIP_ROOTS` and the 14f/14g/14h `FLAG_SKIP` gained the two new folders (the first suite before merge: 3 failed; after: 2699 passed). PR #33 merged, `9ede27e`.
