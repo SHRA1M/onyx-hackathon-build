@@ -84,6 +84,7 @@ class State:
     records: dict[str, Any] = field(default_factory=dict)  # 14h: the session's {subscriber, account} records, as given
     sent_by_code: bool = False  # run_start's flag (final order 14i): what left to the model provider, set by code
     sent: dict[str, Any] | None = None  # 14i: the step's last sent_to_provider event (its new_value), if any
+    reply_price_by_code: bool = False  # run_start's flag (final order 17c): a plain reply's money figures, by code
 
 
 class Knowledge:
@@ -1649,6 +1650,17 @@ def _file_dates(value: str, s: State) -> bool:
     return any((b - a).days == int(value) for i, a in enumerate(dates) for b in dates[i + 1:])
 
 
+def _reply_amounts(s: State) -> set[float]:
+    """Rule 6 (final order 17c): the amounts a plain reply may state. The price_aed of every catalogue item, the numbers
+    under an `aed` key of the session's subscriber and account records, and _file_amounts. A figure the customer typed
+    is never allowed by that alone."""
+    items = s.facts.get("catalogue") if isinstance(s.facts.get("catalogue"), list) else []
+    allowed = {a for a in (_number(i.get("price_aed")) for i in items if isinstance(i, dict)) if a is not None}
+    records = s.records if isinstance(s.records, dict) else {}
+    allowed |= set(_aed_amounts({k: records.get(k) for k in ("subscriber", "account")}))
+    return allowed | set(_file_amounts(s))
+
+
 def message_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
     """Final order 14f, rules 1 to 5: the message the customer sees, read by code against the fields that were checked."""
     message = p.args.get("message") if isinstance(p.args, dict) else None
@@ -1685,6 +1697,16 @@ def message_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
             found.append((BLOCK, "cpr-17-2", f"the notice does not name the opt-out route {route}"))
     for value, unit in _promised(p, s, kb, message):  # rule 5 (audit 13)
         found.append((HOLD, "", f"the message promises {value} {unit}; no cited rule states it; held for a person"))
+    if s.reply_price_by_code and p.verb == "draft_reply":  # rule 6 (final order 17c, CPR 5.3)
+        allowed = _reply_amounts(s)
+        for figure in figures:
+            amount = _as_amount(figure)
+            if amount is None:
+                found.append((HOLD, "cpr-5-3", f"the reply states AED {figure}; code cannot read it as a number; "
+                                               "held for a person (CPR 5.3)"))
+            elif amount not in allowed:
+                found.append((HOLD, "cpr-5-3", f"the reply states AED {figure}; it is neither a catalogue price nor "
+                                               "an amount on the account; held for a person (CPR 5.3)"))
     if not found:
         return None
     worst = max(SEVERITY[v] for v, _, _ in found)
