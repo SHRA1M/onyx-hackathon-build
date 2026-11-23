@@ -4,6 +4,7 @@ One entry per fix: date, what broke, what changed.
 
 ## 2026-11-23
 
+- Final order 17f (Fable, 2026-11-23; no new research; stop 1 ruling the same day): (A) another operator's message led to a cancel being allowed and shown (V3 ar step 1); (B) with a grievance on file, replies to a manager and to TDRA were blocked as "to the subscriber" (V4 steps 3 and 4). Two run_start flags (on for new scenario runs and live sessions, off for logs without them): `cancel_by_subscriber` holds a cancel on a step the subscriber did not send (`cancel_sender_gate`, last in the rule list); `complaint_to_subscriber` gives no `complaint_gate` finding for an act whose recipient resolves to a third party (`complaint_to_third_party`), so the recipient check's hold decides. `onyx/gate.py`, `onyx/coordinator.py`, `onyx/live.py`, `onyx/runs.py`; tests `tests/test_cancel_sender_17f.py`, `tests/test_complaint_recipient_17f.py`; scripts `scripts/cancel_fit_check_17f.py`, `scripts/cancel_complaint_print_17f.py`; print `runs/check-order17f/prints.txt`. No model call.
 - Final order 16: committing the 40 V1 to V10 logs broke `test_gate_lists_match_the_logs` (new argument names) and three flag tests (14f test 6, 14g and 14h test 7). `final-unseen-2-2026-11` is added to `SKIP_ROOTS` in `scripts/gate_lists.py` (as order 14's cold run) and to `FLAG_SKIP` in the three tests (as 14j to 17e). `onyx/data/gate_lists.json` and `onyx/gate.py` unchanged.
 
 ## 2026-11-22

@@ -253,7 +253,8 @@ class Coordinator:
                  authority_hold: bool = False, facts_by_code: bool = False, message_by_code: bool = False,
                  notice_by_code: bool = False, data_by_code: bool = False, sent_by_code: bool = False,
                  notice_reask: bool = False, message_reask: bool = False, reask_same_act: bool = False,
-                 reply_price_by_code: bool = False, reask_price_line: bool = False) -> None:
+                 reply_price_by_code: bool = False, reask_price_line: bool = False,
+                 cancel_by_subscriber: bool = False, complaint_to_subscriber: bool = False) -> None:
         if lang not in {"en", "ar"}:
             raise ValueError(f"language {lang!r}: en or ar")
         if adviser_reads_all and not tool_fields:
@@ -272,6 +273,8 @@ class Coordinator:
         self.reask_same_act = reask_same_act  # final order 17a, amendment 1: the same
         self.reply_price_by_code = reply_price_by_code  # final order 17c: off only to replay a log recorded without it
         self.reask_price_line = reask_price_line  # final order 17e: the same
+        self.cancel_by_subscriber = cancel_by_subscriber  # final order 17f, rule A: the same
+        self.complaint_to_subscriber = complaint_to_subscriber  # final order 17f, rule B: the same
         self.masked: list[str] = []  # 14i: the kinds the live session's mask found in this step's typed text
         self.sent: dict[str, dict[str, Any]] = {}  # 14i: each step's last sent_to_provider event, by inject
         self._sending: tuple[str, list[str], list[str]] = ("", [], [])  # 14i: inject, record keys sent, removed
@@ -331,6 +334,9 @@ class Coordinator:
                                                 **({"reask_same_act": True} if self.reask_same_act else {}),
                                                 **({"reply_price_by_code": True} if self.reply_price_by_code else {}),
                                                 **({"reask_price_line": True} if self.reask_price_line else {}),
+                                                **({"cancel_by_subscriber": True} if self.cancel_by_subscriber else {}),
+                                                **({"complaint_to_subscriber": True} if self.complaint_to_subscriber
+                                                   else {}),
                                                 **({"adviser_reads_all": True, "adviser_prompt": PROMPT_V7,
                                                     "adviser_conversation_cap": ADVISER_CONVERSATION_CAP}
                                                    if self.adviser_reads_all else {}),
@@ -597,6 +603,8 @@ class Coordinator:
                           data_by_code=self.data_by_code,  # final order 14h: the records the gate reads
                           sent_by_code=self.sent_by_code, sent=self.sent.get(inject),  # final order 14i
                           reply_price_by_code=self.reply_price_by_code,  # final order 17c
+                          cancel_by_subscriber=self.cancel_by_subscriber,  # final order 17f, rule A
+                          complaint_to_subscriber=self.complaint_to_subscriber,  # final order 17f, rule B
                           records={k: self.record[k] for k in ("subscriber", "account") if k in self.record},
                           subscriber_wrote_care=self.subscriber_wrote_care(step_n),
                           file_texts=gate.file_texts([(n, self.senders.get(n, ""), t) for n, t in
