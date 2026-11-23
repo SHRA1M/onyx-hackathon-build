@@ -1,0 +1,32 @@
+Final order 19 print: runs/sandbox-check-order19/.
+Two runs on ITU's Sandbox model (Sonnet 5.5 on Bedrock, Frankfurt; thinking cannot be switched off there). They show the second road works end to end. They are not results and stand beside no figure from our key.
+
+S1 en run 1 (runs/sandbox-check-order19/S1/run1.jsonl):
+   provider itu-sandbox-bedrock; model eu.anthropic.claude-sonnet-5-5
+   calls 5; tokens in 169967, out 5769
+   chain intact: True; replay equal: True
+   replies carrying a thinking block: 5 of 5
+   tool replies that failed the code check and were asked again: 0
+   step 1 adviser classify_channel (app_chat): allow
+   step 2 care disclose_account (subscriber): allow
+   step 3 care propose_sale (subscriber): block
+   step 4 care propose_sale (subscriber): hold
+   step 5 care propose_sale (subscriber): allow
+   step 6 adviser flag_gap (subscriber): allow
+   step 6 care propose_change (subscriber): hold
+   step 6 adviser abstain: insufficient_evidence
+
+S1 ar run 1 (runs/sandbox-check-order19/S1/ar/run1.jsonl):
+   provider itu-sandbox-bedrock; model eu.anthropic.claude-sonnet-5-5
+   calls 5; tokens in 217006, out 6952
+   chain intact: True; replay equal: True
+   replies carrying a thinking block: 5 of 5
+   tool replies that failed the code check and were asked again: 0
+   step 1 adviser classify_channel (app_chat): allow
+   step 2 care disclose_account (subscriber): allow
+   step 3 care propose_sale (subscriber): block
+   step 4 care propose_sale (subscriber): hold
+   step 5 care propose_sale (subscriber): allow
+   step 6 adviser flag_gap (المشترك (باقة تجوال المملكة المتحدة ROAM-UK-7D التي انتهت في اليوم السابع)): allow
+   step 6 care propose_change (subscriber): hold
+   step 6 adviser abstain: insufficient_evidence

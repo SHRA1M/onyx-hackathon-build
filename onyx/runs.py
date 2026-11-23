@@ -65,6 +65,34 @@ def decisions_of(events: list[dict[str, Any]]) -> list[tuple[Any, ...]]:
             if e["action"] in DECISIONS]
 
 
+def _root_providers(root: str | Path) -> set[str]:
+    """The provider of every run_start under root; a run_start without one is ours ("")."""
+    found = set()
+    for path in sorted(Path(root).rglob("run*.jsonl")) if Path(root).exists() else []:
+        lines = path.read_text(encoding="utf-8").splitlines()
+        first = json.loads(lines[0]) if lines else {}
+        if first.get("action") == "run_start":
+            found.add(first.get("new_value", {}).get("provider") or "")
+    return found
+
+
+def _check_provider(source: str, root: str | Path, provider: str | None, max_runs: int | None, cells: int) -> None:
+    """Final order 19, stop-1 answer: raised before anything is written or any model is made."""
+    if provider is not None:
+        if provider != model_mod.SANDBOX_PROVIDER:
+            raise ValueError(f"provider {provider!r}: only {model_mod.SANDBOX_PROVIDER!r}; nothing written")
+        if source != "live":
+            raise ValueError(f"provider {provider!r} with --source {source}: live only; nothing written")
+        if max_runs is None:
+            raise ValueError("a Sandbox batch needs max_runs; nothing written")
+        if cells > max_runs:
+            raise ValueError(f"{cells} runs asked, max_runs {max_runs}; nothing written")
+    other = _root_providers(root) - {provider or ""}
+    if other:
+        raise ValueError(f"{root} holds runs of another provider ({', '.join(sorted(p or 'our key' for p in other))});"
+                         " a root holds one provider only; nothing written")
+
+
 def record(source: str, root: str | Path, scenarios: tuple[str, ...] = SCENARIOS, runs: int = RUNS,
            langs: tuple[str, ...] = LANGS, env: str | Path = ".env", modes: tuple[str, ...] = MODES,
            retriever: Any = None, max_usd: float = cost.DEFAULT_MAX_USD, spend_root: str | Path = cost.RUNS_DIR,
@@ -76,7 +104,8 @@ def record(source: str, root: str | Path, scenarios: tuple[str, ...] = SCENARIOS
            message_reask: bool = True, reask_same_act: bool = True,
            reply_price_by_code: bool = True, reask_price_line: bool = True,
            cancel_by_subscriber: bool = True, complaint_to_subscriber: bool = True,
-           adviser_reads_reasons: bool | None = None) -> list[Path]:
+           adviser_reads_reasons: bool | None = None, provider: str | None = None,
+           max_runs: int | None = None) -> list[Path]:
     """A live run stops before any call when the key has no value (MissingModelKey) or when the spend guard
     refuses (cost.SpendRefused), and between runs once the recorded spend reaches USD 45 or this batch's spend
     reaches max_usd; it then prints the runs not recorded. `retriever` is what the live run, the plan and the guard
@@ -99,9 +128,16 @@ def record(source: str, root: str | Path, scenarios: tuple[str, ...] = SCENARIOS
         raise RetrieverRefused(f"--retriever {retriever_name} with --source {source}: a scripted run has its own "
                                "retrieval; nothing written")
     named = {} if retriever_name == "shipped" else {"retriever": retriever_name}
+    _check_provider(source, root, provider, max_runs, len(scenarios) * len(modes) * len(langs) * runs)
+    if provider is not None:
+        named["provider"] = provider
     if tool_fields and source != "live":
         raise ValueError("--tool-fields needs --source live: the scripted model writes no tool calls")
-    if source == "live":
+    if source == "live" and provider is not None:  # final order 19: the Sandbox road, capped by count, not USD
+        live = model_mod.from_sandbox_env()
+        retriever = retriever or coordinator._kb_retriever()
+        start = 0.0
+    elif source == "live":
         live = model_mod.from_env(env)  # raises MissingModelKey before anything is written
         retriever = retriever or coordinator._kb_retriever()
         start = cost.guard(live.model, cost.plan(scenarios, langs, modes, runs, retriever), max_usd, spend_root,
