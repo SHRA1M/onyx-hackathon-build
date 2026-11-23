@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-11-23 (wrap: order 16 done, 40 runs, USD 11.55).
+Updated 2026-11-23 (wrap: order 16 merged as PR #31, order 17f merged as PR #32).
 
 ## What this is
 
@@ -90,16 +90,16 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Open
 
-- Final orders 14e to 14k, 17a to 17e: merged into `final`. Flags on for new runs and live: `facts_by_code`, `message_by_code`, `notice_by_code`, `data_by_code`, `notice_reask`, `reply_price_by_code` (17c), `reask_price_line` (17e); `sent_by_code` live only. Care prompt v6.5. Details: archive.
+- Final orders 14e to 14k, 17a to 17f: merged into `final`. Flags on for new runs and live: `facts_by_code`, `message_by_code`, `notice_by_code`, `data_by_code`, `notice_reask`, `reply_price_by_code` (17c), `reask_price_line` (17e), `cancel_by_subscriber` and `complaint_to_subscriber` (17f); `sent_by_code` live only. Care prompt v6.5. Details: archive.
 - Skip lists: `check-order14j`, `check-order14k`, `check-order17`, `check-order17a`, `check-order17a-2`, `check-order17b`, `check-order17d`, `check-order17e` are in `scripts/gate_lists.py` `SKIP_ROOTS` and the 14f/14g/14h tests' `FLAG_SKIP` (each added by an hq order; do not widen without one).
 - Final order 17: merged into `final` (PR #25, `2b6c0df`), USD 2.2118. `runs/check-order17/prints.txt` and `progress.txt` are force-added (`.gitignore` drops `*.txt`; never regenerate prints over a kept file).
 - Final order 17a and amendment 1: merged into `final` (PR #26, `f33eb52`). `message_reask`: a reply stopped only by message-check rule 2 or 5 is asked once more; `reask_same_act` (2026-11-22): the second try is used only if it is the same act (verb, change, sku), else discarded and the first try stands. Order 17a total USD 0.6899. J11's hold is a known limit (its re-ask turned into a sale twice).
 - Final order 17d (2026-11-22): merged into `final` (PR #29, `95bf4fa`), USD 1.2225. Want 8 of 11.
-- Final order 17e: merged into `final` (PR #30, `2a14a3b`). Care prompt v6.5 and `reask_price_line` on `final`.
-- Final order 16 (2026-11-23): done on `final-unseen-2` (`58c489d`, pushed, no PR yet). 40 runs in `runs/final-unseen-2-2026-11/`, USD 11.55. Governed B 0/0, W 4 en 2 ar; gate off B 6 en 5 ar. Report-back `docs/report-back/2026-11-23-final-order-16-second-unseen-set.md` (3 open questions for hq). Folder joined `SKIP_ROOTS` and the 14f/g/h `FLAG_SKIP`.
+- Final order 16: merged into `final` (PR #31, `0adba6a`). 40 V logs in `runs/final-unseen-2-2026-11/`, USD 11.55. Report-back `docs/report-back/2026-11-23-final-order-16-second-unseen-set.md` (open questions for hq).
+- Final order 17f: merged into `final` (PR #32, `117426a`). Rule A holds a cancel on a step the subscriber did not send (`cancel_sender_gate`); rule B gives no `complaint_gate` finding for an act to a third party. Stopping points 58. Neither has met a real model: order 15 is their first run.
 - Final order 15 (re-record) with amendment 1 (34 runs: S1 to S5 en/ar governed and ungoverned once, U1 to U7 ungoverned once): built and committed on branch `final-rerecord` (`9290e20`), not pushed as a PR yet. **No model call made, USD 0.** The paid run starts in a fresh session after hq's go (a gate check is running in hq; a fix may come first). Run: `uv run --with sentence-transformers==6.2.0 python -X utf8 scripts/rerecord_order15.py --part 1`, then `--part 3`, then `--part 4` (committing each part); then `onyx eval --runs runs/final-2026-11 --out eval/final-2026-11` and `scripts/rerecord_order15_prints.py`. Estimate USD 11.18; cap USD 13, stop before the next run at USD 12.50 (Iyas). Suite before spend 2223 passed. Interim report-back `docs/report-back/2026-11-21-final-order-15-rerecord-interim.md`.
 - 2026-11-09: repo is public at `SHRA1M/onyx-hackathon-build` (`main` and 8 tags), Pages on from `main` `/docs`, built; site and README checked signed out (report-back kept in hq: `D:\Projects\hq\uni\ai-for-good-hackathon\private-report-backs-2026-11-09\`). Backups: `D:\Projects\_backups\` (2026-11-09; detail in archive).
 
 ## Next action
 
-hq reads the order 16 report-back. Then order 15's paid run on `final-rerecord`, in a fresh session.
+Order 15's paid run on `final-rerecord`, after hq's go, in a fresh session. `final-rerecord` was cut before 17f: bring it up to `final` first.

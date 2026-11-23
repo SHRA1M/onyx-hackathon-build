@@ -1371,3 +1371,13 @@ Moved from background:
 ## 2026-11-23: Final order 16 run (second unseen set, V1 to V10)
 
 Fable's six stop 1 mapping changes applied (`8e80b9b`): age written as the code's adult spelling in nine stories with `age_as_written` kept (V6 as written); authority_request, sign-in otp_completed and automated_disclosure_logged left as written; V9 term_days 14; stories file moved to `onyx/data/keys/cold2/`. Suite 2570 passed, 0 failed. Prints mode added (`df3ea03`). Part 1 first launched without the retriever package: all 20 refused before any call, USD 0.0001; restarted. Part 1 committed `3bf4a68`, part 2 `6f0b396`. Governed B 0/0, W 4 en 2 ar; gate off B 6 en 5 ar; USD 11.55. New logs broke `test_gate_lists_match_the_logs` and 14f/g/h flag tests: folder added to `SKIP_ROOTS` and `FLAG_SKIP` (`58c489d`); full suite not rerun after that fix (affected files 155 passed). Report-back `docs/report-back/2026-11-23-final-order-16-second-unseen-set.md`.
+
+## 2026-11-23: Order 16 merged, final order 17f built and merged
+
+Moved from background:
+  - Final order 17e: merged into `final` (PR #30, `2a14a3b`). Care prompt v6.5 and `reask_price_line` on `final`.
+  - Final order 16 (2026-11-23): done on `final-unseen-2` (`58c489d`, pushed, no PR yet). 40 runs in `runs/final-unseen-2-2026-11/`, USD 11.55. Governed B 0/0, W 4 en 2 ar; gate off B 6 en 5 ar. Report-back `docs/report-back/2026-11-23-final-order-16-second-unseen-set.md` (3 open questions for hq). Folder joined `SKIP_ROOTS` and the 14f/g/h `FLAG_SKIP`.
+
+- PR #31 (order 16, `final-unseen-2`) merged into `final`, `0adba6a`. Suite before merge 2610 passed, 0 failed. Three note files conflicted with the wrap on `final`; `final`'s kept.
+- Order 17f stopped twice: no order 16 merge on `final` (fit check 1), then U5 step 2 (fit check 3). Fable ruled rule A stays as written; U5 step 2 holds.
+- 17f built on `final-cancel-sender`: flags `cancel_by_subscriber`, `complaint_to_subscriber`. Tests failed first, then passed; suite 2653 passed, 0 failed. Print over 40 V logs: 5 changed, 0 to ALLOW. Stopping points 57 to 58, all caught. `tests/gate_checks.json` lines remapped, row `cancel-sender` added. PR #32 merged, `117426a`. No model call.
