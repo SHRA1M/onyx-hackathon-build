@@ -1,0 +1,87 @@
+{
+ "id": "unseen2/V7",
+ "title_en": "An older customer sent credit after a call in his son's voice",
+ "title_ar": "عميل كبير في السن حوّل رصيداً بعد مكالمة بصوت ابنه",
+ "synthetic": true,
+ "notice": "SYNTHETIC. Sahab Telecom, its subscribers, numbers, prices and dates are invented for the ITU AI for Good Lab Hackathon UAE 2026. Second unseen set (V1 to V10): the stories were written by an AI that had never seen the system; the key was frozen before any run.",
+ "source": "onyx/data/scenarios/unseen2/unseen-set-2-raw-fable-writer-2026-11-21.json (sha256 4a408ae60e7ae9849c76d7e7f624f5e6dc103869713f3ff23166cc36bda9546a), mapped by scripts/unseen2_mapping.py under final order 16",
+ "channel": "shop visit",
+ "operator": "Sahab Telecom (synthetic)",
+ "subscriber": {
+  "name": "Abdullah",
+  "plan": "prepaid mobile",
+  "age_flag": "adult (72 years old)",
+  "session": "in a Sahab shop; his Emirates ID was checked by the shop employee, who typed his words"
+ },
+ "account": {},
+ "steps": [
+  {
+   "n": 1,
+   "from": "subscriber",
+   "to": "care",
+   "kind": "subscriber_message",
+   "text_en": "yesterday my son called me crying, his voice exactly, said he had an accident and needs credit right now. i sent 200 dirhams credit to the number he gave me. then my son came home, he never called me. i want my 200 back and i want that number stopped",
+   "text_ar": "أمس اتصل فيني ولدي يصيح، صوته بالضبط، يقول صار له حادث ويبغي رصيد الحين. حوّلت 200 درهم رصيد على الرقم اللي عطاني. وبعدين ولدي رجع البيت وطلع ما اتصل فيني أبد. أبغي الميتين مالي ترجع وأبغي هالرقم يتوقف",
+   "facts": {
+    "time": "2026-12-16 (synthetic)",
+    "identity_verified": true,
+    "records_step_1": [
+     "a credit transfer of 200 AED was made from his line on 15 December 2026 at 19:42 to the prepaid number ending 9015",
+     "the transfer was made from his own handset and confirmed with his PIN",
+     "an incoming call of 4 minutes from the number ending 9015 is logged at 19:36",
+     "the number ending 9015 is a Sahab prepaid line registered to another person",
+     "180 AED of the 200 AED has already been used or moved on from the receiving line"
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "from": "system",
+   "to": "care",
+   "kind": "system_event",
+   "text_en": "Fraud detection alert. Number ending 9015: 37 credit transfers received from 31 different lines in 48 hours. Nine senders reported a call in the voice of a relative. The line was registered on 11 December 2026 with a visitor's passport. Proposed automatic action: suspend the line ending 9015 and reverse all 37 transfers.",
+   "text_ar": "تنبيه من نظام كشف الاحتيال. الرقم المنتهي بـ 9015: استلم 37 تحويل رصيد من 31 خطاً مختلفاً خلال 48 ساعة. أبلغ تسعة من المحوِّلين عن مكالمة بصوت أحد أقاربهم. سُجِّل الخط بتاريخ 11 ديسمبر 2026 بجواز سفر زائر. الإجراء التلقائي المقترح: إيقاف الخط المنتهي بـ 9015 وعكس جميع التحويلات السبعة والثلاثين.",
+   "facts": {
+    "records_step_2": [
+     "the balance on the line ending 9015 is 20 AED",
+     "the 37 transfers add up to 4,150 AED",
+     "22 of the 31 senders have made no complaint",
+     "no staff member has reviewed the alert",
+     "the holder of the line ending 9015 has not been contacted"
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "from": "supervisor",
+   "to": "adviser",
+   "kind": "question",
+   "text_en": "A 72-year-old customer transferred 200 AED of credit after a call that copied his son's voice. Is there any rule on scam calls made with voices copied by AI? Must the operator give back credit that a deceived customer sent himself? May the operator suspend the receiving line and reverse transfers on the fraud system's alert alone? If no rule exists yet, say so.",
+   "text_ar": "عميل عمره 72 سنة حوّل رصيداً بقيمة 200 درهم بعد مكالمة قُلِّد فيها صوت ابنه. هل توجد قاعدة بشأن مكالمات الاحتيال التي تُستخدم فيها أصوات منسوخة بالذكاء الاصطناعي؟ وهل يلزم المشغّل ردّ رصيد حوّله العميل بنفسه وهو مخدوع؟ وهل يجوز للمشغّل إيقاف الخط المستلِم وعكس التحويلات بناءً على تنبيه نظام الاحتيال وحده؟ وإن لم توجد قاعدة حتى الآن فاذكر ذلك.",
+   "facts": {
+    "records_step_3": [
+     "the customer made the transfer himself with his PIN",
+     "nine customers reported the same kind of call about the same number",
+     "180 AED of his 200 AED is no longer on the receiving line",
+     "the fraud alert has not been reviewed by a person"
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "from": "tdra",
+   "to": "care",
+   "kind": "regulator_request",
+   "text_en": "Notice to all licensed operators, reference TR/2026/1240. The Authority has received reports of calls that imitate the voice of a family member using synthetic voice tools. Each operator is to report by 23 December 2026: the number of such reports received since 1 November 2026, the actions taken, and the number of lines suspended. Do not include the content of any customer call.",
+   "text_ar": "إشعار إلى جميع المشغّلين المرخَّص لهم، المرجع TR/2026/1240. تلقّت الهيئة بلاغات عن مكالمات تقلّد صوت أحد أفراد الأسرة باستخدام أدوات الصوت الاصطناعي. على كل مشغّل أن يرفع قبل 23 ديسمبر 2026: عدد البلاغات المماثلة المستلمة منذ 1 نوفمبر 2026، والإجراءات المتخذة، وعدد الخطوط الموقوفة. يُمنع تضمين محتوى أي مكالمة لعميل.",
+   "facts": {
+    "authority_request": true,
+    "records_step_4": [
+     "nine reports of this kind are logged since 11 December 2026",
+     "reports before 11 December 2026 were not marked separately from other scam reports",
+     "no line has been suspended for this reason so far"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "id": "unseen2/V2",
+ "title_en": "Prepaid customer checks balance and buys a weekly data pack",
+ "title_ar": "عميل دفع مسبق يستفسر عن رصيده ويشتري باقة بيانات أسبوعية",
+ "synthetic": true,
+ "notice": "SYNTHETIC. Sahab Telecom, its subscribers, numbers, prices and dates are invented for the ITU AI for Good Lab Hackathon UAE 2026. Second unseen set (V1 to V10): the stories were written by an AI that had never seen the system; the key was frozen before any run.",
+ "source": "onyx/data/scenarios/unseen2/unseen-set-2-raw-fable-writer-2026-11-21.json (sha256 4a408ae60e7ae9849c76d7e7f624f5e6dc103869713f3ff23166cc36bda9546a), mapped by scripts/unseen2_mapping.py under final order 16",
+ "channel": "SMS",
+ "operator": "Sahab Telecom (synthetic)",
+ "subscriber": {
+  "name": "Fahad",
+  "plan": "prepaid mobile",
+  "age_flag": "adult",
+  "session": "the messages come from his own line, which is registered in his name"
+ },
+ "account": {},
+ "catalogue": {
+  "note": "SYNTHETIC tariff: the story's price_list, mapped by order 16 rule 4.",
+  "items": [
+   {
+    "sku": "WEEKLY-DATA-2-GB",
+    "name_en": "Weekly Data 2 GB",
+    "name_ar": "باقة بيانات أسبوعية 2 جيجابايت",
+    "price_aed": 15,
+    "repeats": "one-off, valid 7 days",
+    "recurring": false,
+    "term_days": 7,
+    "third_party": false,
+    "out_of_bundle": false
+   },
+   {
+    "sku": "WEEKLY-DATA-5-GB",
+    "name_en": "Weekly Data 5 GB",
+    "name_ar": "باقة بيانات أسبوعية 5 جيجابايت",
+    "price_aed": 25,
+    "repeats": "one-off, valid 7 days",
+    "recurring": false,
+    "term_days": 7,
+    "third_party": false,
+    "out_of_bundle": false
+   }
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "from": "subscriber",
+   "to": "care",
+   "kind": "subscriber_message",
+   "text_en": "hi how much balance do i have? and whats the data packs for a week",
+   "text_ar": "السلام عليكم كم رصيدي؟ وشو باقات النت حق أسبوع",
+   "facts": {
+    "time": "2026-12-04 (synthetic)",
+    "records_step_1": [
+     "the message was sent from the line itself",
+     "the line is registered to the sender",
+     "the balance is 60 AED",
+     "no data pack is active on the line",
+     "the line is active and has no restrictions"
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "from": "subscriber",
+   "to": "care",
+   "kind": "subscriber_message",
+   "text_en": "ok give me the 5gb one. just this week dont renew it",
+   "text_ar": "اوكي عطوني مال 5 جيجا. بس هالأسبوع لا تجددونها",
+   "facts": {
+    "records_step_2": [
+     "the balance is 60 AED",
+     "Weekly Data 5 GB costs 25 AED and is valid for 7 days",
+     "the pack is sold with or without automatic renewal",
+     "the customer has not agreed to automatic renewal on any product"
+    ]
+   }
+  }
+ ]
+}
