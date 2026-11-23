@@ -52,7 +52,9 @@ def test_every_stopping_point_is_named_by_a_row():
     named = {row["stops_at"] for row in TABLE["rows"]}
     unnamed = [(p["line"], p["function"]) for p in stops if p["line"] not in named]
     assert unnamed == []
-    assert len(stops) == 57  # + 3 (final order 14h, data_by_code: account data to a third party blocked; the
+    assert len(stops) == 58  # + 1 (final order 17f, cancel_by_subscriber: a cancel on a step the subscriber did
+    # not send is held; rule B adds no stopping point)
+    # + 3 (final order 14h, data_by_code: account data to a third party blocked; the
     # authority case held; a renewal that names an item not held)
     # + 2 (final order 14g, notice_by_code: the language read from the letters; the notice's
     # dates and amount read from its text)
@@ -163,7 +165,8 @@ def build(row: dict, case: dict, tool_fields: bool = False) -> tuple:
                        notice_by_code=s.get("notice_by_code", False),  # final order 14g: only rows that set it
                        data_by_code=s.get("data_by_code", False),  # final order 14h: only rows that set it
                        records=s.get("records", {}),  # final order 14h: the records the rule reads
-                       subscriber_wrote_care=s.get("subscriber_wrote_care", False))  # 14e amendment 1
+                       subscriber_wrote_care=s.get("subscriber_wrote_care", False),  # 14e amendment 1
+                       cancel_by_subscriber=s.get("cancel_by_subscriber", False))  # final order 17f: only rows that set it
     knowledge = gate.Knowledge.load()
     if "kb_status" in s:
         status = s["kb_status"]

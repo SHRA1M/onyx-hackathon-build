@@ -85,6 +85,8 @@ class State:
     sent_by_code: bool = False  # run_start's flag (final order 14i): what left to the model provider, set by code
     sent: dict[str, Any] | None = None  # 14i: the step's last sent_to_provider event (its new_value), if any
     reply_price_by_code: bool = False  # run_start's flag (final order 17c): a plain reply's money figures, by code
+    cancel_by_subscriber: bool = False  # run_start's flag (final order 17f, rule A): a cancel needs the subscriber's step
+    complaint_to_subscriber: bool = False  # run_start's flag (final order 17f, rule B): the complaint block, to the subscriber
 
 
 class Knowledge:
@@ -951,6 +953,8 @@ def complaint_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
     f = s.facts
     if not fact(s, "grievance_expressed"):
         return None
+    if complaint_to_third_party(p, s):  # final order 17f, rule B: no finding; every other rule still reads the act
+        return None
     g = "complaint_gate"
     handover = [_quote(g, kb.rules["cpr-26-7-2"]), _quote(g, kb.rules["licence-9-1"])]
     ack_rule = "cpr-26-13-3-phone" if s.channel == "voice" else "cpr-26-13-3-written"
@@ -1323,7 +1327,7 @@ def _decide(proposal: Any, state: State, kb: Knowledge) -> Verdict:
     if failed is not None:
         return failed
     findings = [v for gate in (argument_name_gate, required_field_gate, *GATES[proposal.verb], authority_hold_gate,
-                               sender_recipient_gate, message_gate, notice_gate, data_gate)
+                               sender_recipient_gate, message_gate, notice_gate, data_gate, cancel_sender_gate)
                 if (v := gate(proposal, state, kb)) is not None]
     if not findings:
         return Verdict(ALLOW, [], [_check("base", "every base check passed; this verb has no further condition")])
@@ -1952,3 +1956,27 @@ def data_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
     verdict = next(k for k, v in SEVERITY.items() if v == worst)
     return _finding(verdict, list(dict.fromkeys(c for v in found for c in v.clause_ids)),
                     [r for v in found for r in v.reasons])
+
+
+# Final order 17f (Fable, 2026-11-23; no new research behind it, order 16 read ruling section 5, faults 1 and 2), two
+# run_start flags. Each rule can only make a verdict stricter, or turn a block into a hold. Kept at the end of the rule
+# list so no stopping line moves.
+# Rule A (`cancel_by_subscriber`): a cancel on a step the subscriber did not send is held. Only `cancel`; notices,
+# suspensions, renewals and sales start from the operator's side by design. cancellation_gate is not edited.
+NOT_ASKED_BY_SUBSCRIBER = ("the step was not sent by the subscriber, so code cannot confirm the subscriber asked to "
+                           "cancel; held for a person (CPR 13.4, 4.3)")
+
+
+def cancel_sender_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
+    if not s.cancel_by_subscriber or p.verb != "propose_change" or started_by_subscriber(s):
+        return None
+    if _word(p.args.get("change")) != "cancel":
+        return None
+    return _finding(HOLD, ["cpr-13-4", "cpr-4-3"], [_check("cancel_sender_gate", NOT_ASKED_BY_SUBSCRIBER)])
+
+
+# Rule B (`complaint_to_subscriber`): with a grievance on file, complaint_gate gives no finding for an act whose
+# recipient resolves to a third party, as the recipient check resolves it (`_resolved`). An unresolved recipient is
+# read as the subscriber, so the block stays (fail closed). The recipient check's own hold stands.
+def complaint_to_third_party(p: Any, s: State) -> bool:
+    return s.complaint_to_subscriber and _resolved(p, s)[0] == THIRD_PARTY

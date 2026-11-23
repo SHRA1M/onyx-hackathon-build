@@ -116,7 +116,8 @@ class LiveSession:
                  facts_by_code: bool = True, message_by_code: bool = True,
                  notice_by_code: bool = True, data_by_code: bool = True, sent_by_code: bool = True,
                  notice_reask: bool = True, message_reask: bool = True, reask_same_act: bool = True,
-                 reply_price_by_code: bool = True, reask_price_line: bool = True) -> None:
+                 reply_price_by_code: bool = True, reask_price_line: bool = True,
+                 cancel_by_subscriber: bool = True, complaint_to_subscriber: bool = True) -> None:
         demo = tools.demo()
         if subscriber_id not in demo["subscribers"]:
             raise ValueError(f"{subscriber_id}: not a demo subscriber ({', '.join(demo['subscribers'])})")
@@ -144,7 +145,9 @@ class LiveSession:
                                        message_reask=message_reask,  # final order 17a: on for every new session
                                        reask_same_act=reask_same_act,  # final order 17a, amendment 1: the same
                                        reply_price_by_code=reply_price_by_code,  # final order 17c: the same
-                                       reask_price_line=reask_price_line)  # final order 17e: the same
+                                       reask_price_line=reask_price_line,  # final order 17e: the same
+                                       cancel_by_subscriber=cancel_by_subscriber,  # final order 17f: the same
+                                       complaint_to_subscriber=complaint_to_subscriber)  # final order 17f
         if sent_by_code:
             guarded.outgoing = self.coordinator.outgoing
         self.ids = identifiers.of(self.coordinator.record) if sent_by_code else None
@@ -537,7 +540,9 @@ def replay(path: str | Path) -> tuple[list[tuple[Any, ...]], list[tuple[Any, ...
 
 def replay_session(path: str | Path, into: str | Path, facts_by_code: bool | None = None,
                    message_by_code: bool | None = None, notice_by_code: bool | None = None,
-                   data_by_code: bool | None = None, reply_price_by_code: bool | None = None) -> LiveSession:
+                   data_by_code: bool | None = None, reply_price_by_code: bool | None = None,
+                   cancel_by_subscriber: bool | None = None,
+                   complaint_to_subscriber: bool | None = None) -> LiveSession:
     """The session re-driven offline from a live session's log, its replay log written to `into` (final order 13:
     the tests compare shown lines and cases as well as decisions). A broken chain is never replayed. facts_by_code: None
     reads the log's own start config; True forces final order 14e's reading on an old log, to print what it would
@@ -569,6 +574,10 @@ def replay_session(path: str | Path, into: str | Path, facts_by_code: bool | Non
                           reply_price_by_code=(bool(config.get("reply_price_by_code")) if reply_price_by_code is None
                                                else reply_price_by_code),  # final order 17c
                           reask_price_line=bool(config.get("reask_price_line")),  # final order 17e
+                          cancel_by_subscriber=(bool(config.get("cancel_by_subscriber")) if cancel_by_subscriber
+                                                is None else cancel_by_subscriber),  # final order 17f
+                          complaint_to_subscriber=(bool(config.get("complaint_to_subscriber")) if
+                                                   complaint_to_subscriber is None else complaint_to_subscriber),
                           **runs.recorded_care_prompt(config, "prompt_version"))
     for agent in session.coordinator.agents.values():
         agent.model = _Unguarded(agent.model)
