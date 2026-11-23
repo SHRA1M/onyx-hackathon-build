@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-11-23 (wrap: order 19, Sandbox road, merged as PR #35).
+Updated 2026-11-23 (wrap: order 20, live failures, PR #36 open).
 
 ## What this is
 
@@ -92,11 +92,11 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 - Final orders 14e to 14k, 17a to 17f: merged into `final`. Flags on for new runs and live: `facts_by_code`, `message_by_code`, `notice_by_code`, `data_by_code`, `notice_reask`, `reply_price_by_code` (17c), `reask_price_line` (17e), `cancel_by_subscriber` and `complaint_to_subscriber` (17f); `adviser_reads_reasons` (18, follows `adviser_reads_all`); `sent_by_code` live only. Care prompt v6.5. Order 15 (PR #33) is the latest scored re-record. Details: archive.
 - Skip lists: `check-order14j`, `check-order14k`, `check-order17`, `check-order17a`, `check-order17a-2`, `check-order17b`, `check-order17d`, `check-order17e`, `final-unseen-2-2026-11` (16), `final-2026-11` and `final-2026-11-u-ungoverned` (15), `check-order18` (18), `sandbox-check-order19` (19) are in `scripts/gate_lists.py` `SKIP_ROOTS` and the 14f/14g/14h tests' `FLAG_SKIP` (each added by an hq order; do not widen without one).
-- Final order 18 (2026-11-23): merged into `final` (PR #34, `7a98455`), accepted by Fable. Flag `adviser_reads_reasons`: the adviser's history shows each gate reason under its gate line; only with `adviser_reads_all`, default follows it. 14 governed runs in `runs/check-order18/`, USD 5.20: S1 gap-2 and gap-6 flagged in 1 of 4 runs; S2 to S5 0 key-stopped allowed. Report-back `docs/report-back/2026-11-23-final-order-18-adviser-reads-reasons.md` (2 questions for hq).
 - Final order 19 (2026-11-23): merged into `final` (PR #35, `a5613b4`), accepted by Fable. Second model road: `onyx/model.py` `BedrockMessagesModel` (Messages format to the ITU Sandbox, replies turned into chat-completions shape with `provider` and `provider_raw`) and `from_sandbox_env()` (`ONYX_SANDBOX_BASE_URL`, `ONYX_SANDBOX_MODEL`, `ONYX_SANDBOX_API_KEY`, process environment only, never `.env`). `runs.record(provider="itu-sandbox-bedrock", max_runs=N)`: no spend guard, count cap, one provider per root, `provider` on run_start. Two free S1 runs in `runs/sandbox-check-order19/` (USD 0). Report-back `docs/report-back/2026-11-23-final-order-19-sandbox-road.md`.
+- Final order 20 (2026-11-23): built on branch `final-live-failures`, PR #36 into `final`, not merged (waits for hq). Live chat: `BadReply` (bad 200 reply) takes the model-down road; a `length`/`max_tokens` reply fails the tool check; 30 s x 2 attempts (`live.live_model`); any turn error logs `turn_failed` (class, file:line, no text), hand-over case, `no_reply`; unwritable log closes the chat, exit 1; re-ask catches log `reask_skipped`; restart renames the old log `<name>.<YYYYMMDD-HHMMSS>.jsonl`. Report-back `docs/report-back/2026-11-23-final-order-20-live-failures.md` (2 questions).
 - Sandbox use (Fable ruling 2026-11-23): check runs for fix orders may go on the Sandbox until 2026-11-28 23:59 CET, in a folder of their own; any figure shown to the judges is recorded on our own key. Key: short-term (12 h), made in the AWS console (Bedrock, Frankfurt, API keys) in Chrome, passed from the clipboard into the run's env, clipboard cleared. The Sandbox reply names its model `claude-sonnet-5-5`; cost is priced by run_start's `eu.` id, so it stays unknown and adds no spend.
 - 2026-11-09: repo is public at `SHRA1M/onyx-hackathon-build` (`main` and 8 tags), Pages on from `main` `/docs`, built; site and README checked signed out (report-back kept in hq: `D:\Projects\hq\uni\ai-for-good-hackathon\private-report-backs-2026-11-09\`). Backups: `D:\Projects\_backups\` (2026-11-09; detail in archive).
 
 ## Next action
 
-None queued here. Moving the report, site and README to order 15's figures is the documents order, written in hq.
+Hq reads order 20's report-back; on its go, merge PR #36. Then moving the report, site and README to order 15's figures is the documents order, written in hq.
