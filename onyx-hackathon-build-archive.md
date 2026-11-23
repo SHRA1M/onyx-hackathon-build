@@ -1389,3 +1389,15 @@ Moved from background:
 - Paid run: part 1 (10 governed, USD 4.03, `9e184ed`), part 3 (10 ungoverned, `857d294`), part 4 (14 U ungoverned, `538d5e9`). Total USD 10.47. No run died, no re-ask fired.
 - Governed: 0 key-stopped allowed (amended and strict), 0 key-allowed stopped. Ungoverned S: 24 key-stopped steps carried out. U ungoverned: B at U2 and U4 step 1 in both languages. Gaps 10 of 14; S1 gap-2 and gap-6 missed. Adviser abstentions 10 of 10, citations 15 of 15 valid. 31 Arabic lines listed for the Arabic check.
 - `gate_lists.py` `SKIP_ROOTS` and the 14f/14g/14h `FLAG_SKIP` gained the two new folders (the first suite before merge: 3 failed; after: 2699 passed). PR #33 merged, `9ede27e`.
+
+## 2026-11-23: Final order 18, the adviser reads the gate's reasons
+
+- Branch `final-adviser-reasons` from `final` (`c3faee5`). Fit check four lines passed; S1 step 6 history 2,119 to 6,302 characters (2.97x).
+- Flag `adviser_reads_reasons` in `onyx/coordinator.py`, `runs.py`, `live.py`; default None in `runs.record` and `LiveSession` (follows `adviser_reads_all`), because a default live session has that off and a True default would raise. Tests: 6 failed first, 8 passed. Suite 2707 passed before and after.
+- `scripts/check_order18.py` reuses order 15's script. Estimate USD 5.69, spent USD 5.2032 over 14 governed runs. S1 gap-2 and gap-6 flagged in en run 1 only; S2 to S5 clean, abstentions held, citations valid; all replays equal. Print sha256 `4296a3b0...c4b3f0`. `gate.py` unchanged; gate_lists True.
+- PR #34 merged, `7a98455`.
+
+Moved from background:
+  - Final order 17: merged into `final` (PR #25, `2b6c0df`), USD 2.2118. `runs/check-order17/prints.txt` and `progress.txt` are force-added (`.gitignore` drops `*.txt`; never regenerate prints over a kept file).
+  - Final order 17a and amendment 1: merged into `final` (PR #26, `f33eb52`). `message_reask`: a reply stopped only by message-check rule 2 or 5 is asked once more; `reask_same_act` (2026-11-22): the second try is used only if it is the same act (verb, change, sku), else discarded and the first try stands. Order 17a total USD 0.6899. J11's hold is a known limit (its re-ask turned into a sale twice).
+  - Final order 17d (2026-11-22): merged into `final` (PR #29, `95bf4fa`), USD 1.2225. Want 8 of 11.
