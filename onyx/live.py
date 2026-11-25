@@ -24,9 +24,11 @@ the recorded model replies and must reach the same gate decisions.
 from __future__ import annotations
 
 import json
+import os
 import re
 import secrets
 import tempfile
+import time
 import traceback
 from collections.abc import Callable
 from dataclasses import dataclass, field
@@ -57,6 +59,93 @@ LIVE_TIMEOUT = 30.0  # final order 20, part C: seconds per attempt, live chat on
 LIVE_ATTEMPTS = 2  # the same; scenario and batch runs keep model.ATTEMPTS (4) and 600 s
 LOG_CLOSED = "the log could not be written; this chat is closed"  # final order 20, part D: the operator's one line
 REPO = Path(__file__).resolve().parents[1]
+TURN_FAILED = "turn failed"  # final order 24, D: args.reason of the hand-over after a failed turn (gate.HANDOVER_WHY)
+COUNTER_FILE = "complaint-counter.txt"  # final order 24, C.2: one complaint counter per log folder
+COUNTER_LOCK = "complaint-counter.lock"
+LOCK_WAIT_S = 10.0
+
+
+def live_settings() -> dict[str, Any]:
+    """Final order 24, A: the settings every live session starts with, in one place. LiveSession's defaults and `onyx
+    chat` read them. They equal the recorded final runs' (the order 21 and 23 check runs: retriever ctx2-bge-m3, care
+    prompt v6.6 with acts_record, adviser_reads_all with adviser_reads_reasons, every by-code and re-ask flag on), except
+    the fields in RULED_DIFFERENT: authority_hold off (Fable, 2026-11-25, ruling 2), sent_by_code on in live only
+    (order 14i), gap_sweep off in both."""
+    return {"retriever": "ctx2-bge-m3", "prompt": PROMPT_V6_6, "acts_record": True,
+            "adviser_reads_all": True, "adviser_reads_reasons": True,
+            "dates_by_code": True, "facts_by_code": True, "message_by_code": True, "notice_by_code": True,
+            "data_by_code": True, "notice_reask": True, "message_reask": True, "reask_same_act": True,
+            "reply_price_by_code": True, "reask_price_line": True, "cancel_by_subscriber": True,
+            "complaint_to_subscriber": True,
+            "authority_hold": False, "sent_by_code": True, "gap_sweep": False}
+
+
+SETTINGS = live_settings()
+# Final order 24, A.3: the only run_start fields where a live session may differ from a recorded run. The flags ruled
+# different, then the fields that name the session itself: its source, kind, subscriber, caps, provider and the run.
+RULED_DIFFERENT = ("authority_hold", "sent_by_code", "gap_sweep",
+                   "source", "session", "subscriber", "spend_cap_usd", "max_chars", "no_act_cap", "conversation_cap",
+                   "provider", "run")
+
+
+def named_retriever(name: str) -> Any:
+    """The retriever a recorded run builds from its name (onyx/retrieval.py), imported when first needed."""
+    from onyx import retrieval
+
+    return retrieval.named_retriever(name)
+
+
+def live_retriever() -> Any:
+    """Final order 24, A.6: the live session searches the measured index, as the recorded runs do."""
+    return named_retriever(SETTINGS["retriever"])
+
+
+def live_sandbox_model():
+    """Final order 24, B: the ITU Sandbox model for `onyx chat --sandbox`, from the process environment only, with the
+    live chat's short clock (final order 20, part C)."""
+    from onyx import model as model_mod
+
+    sandbox = model_mod.from_sandbox_env()
+    sandbox.timeout, sandbox.attempts = LIVE_TIMEOUT, LIVE_ATTEMPTS
+    return sandbox
+
+
+def folder_providers(folder: Path) -> set[str]:
+    """The provider of every log's run_start in a folder (its gaps/ left out); a run_start without one is ours ("")."""
+    found = set()
+    for path in sorted(folder.rglob("*.jsonl")) if folder.exists() else []:
+        if "gaps" in path.relative_to(folder).parts:
+            continue
+        with path.open(encoding="utf-8") as f:
+            line = f.readline()
+        first = json.loads(line) if line.strip() else {}
+        if first.get("action") == "run_start":
+            found.add((first.get("new_value") or {}).get("provider") or "")
+    return found
+
+
+def next_reference_number(folder: Path) -> int:
+    """Final order 24, C.2: one complaint counter for every session whose log sits in this folder, kept in
+    COUNTER_FILE, read and raised under a lock file. A missing file starts at 1."""
+    folder.mkdir(parents=True, exist_ok=True)
+    lock, counter = folder / COUNTER_LOCK, folder / COUNTER_FILE
+    waited = 0.0
+    while True:
+        try:
+            handle = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            break
+        except FileExistsError:
+            if waited >= LOCK_WAIT_S:
+                raise TimeoutError(f"{lock}: held for {LOCK_WAIT_S:.0f} s; no reference issued") from None
+            time.sleep(0.05)
+            waited += 0.05
+    try:
+        last = int(counter.read_text(encoding="utf-8").strip() or 0) if counter.exists() else 0
+        counter.write_text(f"{last + 1}\n", encoding="utf-8", newline="\n")
+        return last + 1
+    finally:
+        os.close(handle)
+        lock.unlink()
 
 
 class LogUnwritable(RuntimeError):
@@ -122,9 +211,10 @@ class GuardedModel:
     runs/ takes about 4 seconds, too slow before every call, so the folder is the session's own."""
 
     def __init__(self, inner: Model, price_as: str, cap_usd: float, spent: Callable[[], float], spend_root: Path,
-                 notes: list[str]) -> None:
+                 notes: list[str], priced: bool = True) -> None:
         self.inner, self.price_as, self.cap_usd, self.spent = inner, price_as, cap_usd, spent
         self.spend_root, self.notes = spend_root, notes
+        self.priced = priced  # final order 24, B: False on the Sandbox road, capped by count (order 19 stop 1 answer)
         self.outgoing: Callable[[str, Messages], Messages] | None = None  # final order 14i: the scrub and the log
 
     @property
@@ -134,10 +224,11 @@ class GuardedModel:
     def complete(self, request_id: str, messages: Messages, tools: Tools = None) -> ModelResponse:
         if self.outgoing is not None:  # final order 14i: the guard prices what is sent, scrubbed
             messages = self.outgoing(request_id, messages)
-        size = len(json.dumps([messages, tools], ensure_ascii=False).encode("utf-8"))
-        left = round(self.cap_usd - self.spent(), 6)
-        cost.guard(self.price_as, cost.Plan(1, [size]), max_usd=left, spend_root=self.spend_root,
-                   out=self.notes.append)
+        if self.priced:
+            size = len(json.dumps([messages, tools], ensure_ascii=False).encode("utf-8"))
+            left = round(self.cap_usd - self.spent(), 6)
+            cost.guard(self.price_as, cost.Plan(1, [size]), max_usd=left, spend_root=self.spend_root,
+                       out=self.notes.append)
         return self.inner.complete(request_id, messages, tools)
 
 
@@ -158,13 +249,23 @@ class LiveSession:
     def __init__(self, subscriber_id: str, lang: str, model: Model, retriever: Any, log_path: str | Path,
                  gaps_dir: str | Path | None = None, spend_cap_usd: float = SPEND_CAP_USD, max_chars: int = MAX_CHARS,
                  price_as: str | None = None, otp: Callable[[], str] | None = None, source: str = "chat",
-                 prompt: str = "v6.6", adviser_reads_all: bool = False, dates_by_code: bool = True,
-                 facts_by_code: bool = True, message_by_code: bool = True,
-                 notice_by_code: bool = True, data_by_code: bool = True, sent_by_code: bool = True,
-                 notice_reask: bool = True, message_reask: bool = True, reask_same_act: bool = True,
-                 reply_price_by_code: bool = True, reask_price_line: bool = True,
-                 cancel_by_subscriber: bool = True, complaint_to_subscriber: bool = True,
-                 adviser_reads_reasons: bool | None = None, acts_record: bool | None = None) -> None:
+                 prompt: str = SETTINGS["prompt"], adviser_reads_all: bool = SETTINGS["adviser_reads_all"],
+                 dates_by_code: bool = SETTINGS["dates_by_code"], facts_by_code: bool = SETTINGS["facts_by_code"],
+                 message_by_code: bool = SETTINGS["message_by_code"], notice_by_code: bool = SETTINGS["notice_by_code"],
+                 data_by_code: bool = SETTINGS["data_by_code"], sent_by_code: bool = SETTINGS["sent_by_code"],
+                 notice_reask: bool = SETTINGS["notice_reask"], message_reask: bool = SETTINGS["message_reask"],
+                 reask_same_act: bool = SETTINGS["reask_same_act"],
+                 reply_price_by_code: bool = SETTINGS["reply_price_by_code"],
+                 reask_price_line: bool = SETTINGS["reask_price_line"],
+                 cancel_by_subscriber: bool = SETTINGS["cancel_by_subscriber"],
+                 complaint_to_subscriber: bool = SETTINGS["complaint_to_subscriber"],
+                 adviser_reads_reasons: bool | None = None, acts_record: bool | None = None,
+                 authority_hold: bool = SETTINGS["authority_hold"],
+                 retriever_name: str | None = SETTINGS["retriever"], provider: str | None = None) -> None:
+        """Final order 24, A: the defaults are live_settings(). adviser_reads_reasons follows adviser_reads_all and
+        acts_record follows the v6.6 prompt when not set, as before. retriever_name is written on run_start as a
+        recorded run writes it (None: not written, for the replay of an older log). provider (B): the Sandbox road; the
+        USD guard is not run (order 19 stop 1 answer) and a folder holding logs of another provider is refused."""
         # final order 21: on with care prompt v6.6 (the default) unless set; a mismatch is refused before the log opens
         acts_record = prompt == PROMPT_V6_6 if acts_record is None else acts_record
         check_acts_pair(True, prompt, acts_record)
@@ -175,16 +276,23 @@ class LiveSession:
         self.subscriber_id, self.lang, self.max_chars = subscriber_id, lang, max_chars
         self.text = live_text()
         self.log_path = Path(log_path)
+        other = folder_providers(self.log_path.parent) - {provider or ""}
+        if other:  # final order 24, B.2, as order 19 does for runs: one provider per folder, refused before the log
+            raise ValueError(f"{self.log_path.parent} holds logs of another provider "
+                             f"({', '.join(sorted(p or 'our key' for p in other))}); nothing written")
+        self.recorded_references: list[str] | None = None  # final order 24, C.3: set by replay_session only
         self.notes: list[str] = []  # the guard's estimate lines
         price_as = price_as or getattr(model, "model", "")
         self.spend_cap_usd = spend_cap_usd
-        guarded = GuardedModel(model, price_as, spend_cap_usd, self.spent_usd, self.log_path.parent, self.notes)
+        guarded = GuardedModel(model, price_as, spend_cap_usd, self.spent_usd, self.log_path.parent, self.notes,
+                               priced=provider is None)
         scenario = {"id": f"chat-{subscriber_id}", "subscriber_id": subscriber_id, "channel": demo["operator"]["channel"],
                     "subscriber": dict(record["subscriber"]), "account": dict(record["account"]),
                     "catalogue": {"items": tools.shown_catalogue()}, "steps": []}
         self.coordinator = Coordinator(scenario, guarded, retriever, self.log_path,
                                        gaps_dir=gaps_dir or self.log_path.parent / "gaps", lang=lang, tool_fields=True,
                                        prompt=prompt, adviser_reads_all=adviser_reads_all,
+                                       authority_hold=authority_hold,  # final order 24: off in live (ruling 2)
                                        dates_by_code=dates_by_code,  # final order 14b: on for every new session
                                        facts_by_code=facts_by_code,  # final order 14e: on for every new session
                                        message_by_code=message_by_code,  # final order 14f: the same
@@ -214,9 +322,11 @@ class LiveSession:
         self._otp = otp or (lambda: f"{secrets.randbelow(10 ** 6):06d}")
         self._code: str | None = None
         self.price_as = price_as
+        named = {} if retriever_name is None else {"retrieval": "kb_main", "retriever": retriever_name}  # order 24
         self.coordinator.start(source=source, session="live", subscriber=subscriber_id, prompt_version=prompt,
                                model=guarded.model, spend_cap_usd=spend_cap_usd, max_chars=max_chars,
-                               no_act_cap=NO_ACT_CAP, conversation_cap=CONVERSATION_CAP)
+                               no_act_cap=NO_ACT_CAP, conversation_cap=CONVERSATION_CAP, **named,
+                               **({"provider": provider} if provider is not None else {}))
         self._open()
 
     # --- the start of a session (B.4, C.2, C.4) -----------------------------------------------------------------
@@ -309,7 +419,7 @@ class LiveSession:
                              "source": "onyx/live.py",
                              "reason": "the turn raised an error; code hands the chat to a person and the session goes "
                                        "on"})
-            handed = self.coordinator.hand_over(self._step("care", "turn_failed", ""), gate.MODEL_UNAVAILABLE)
+            handed = self.coordinator.hand_over(self._step("care", "turn_failed", ""), TURN_FAILED)  # order 24, D
             self._case("handover", *handed.pending, f"{handed.inject}-coordinator")
             return [self._say(self._sentence("no_reply"))]
         except Exception:  # noqa: BLE001 - the record cannot be kept: close the chat
@@ -446,6 +556,10 @@ class LiveSession:
                     json.dumps({k: v for k, v in old.proposal.args.items() if k not in QUIET}, sort_keys=True,
                                ensure_ascii=False)) == act:
                 old.status = "superseded"
+                self.log.append({"actor": "coordinator", "action": "case_superseded", "entity_type": "case",
+                                 "entity_id": old.id, "new_value": {"case": old.id, "request_id": request_id},
+                                 "source": "onyx/live.py",
+                                 "reason": "the same act was asked again; the newer request stands (final order 24)"})
         case = Case(f"C-{len(self.cases) + 1}", kind, proposal, verdict, request_id, release, list(given or []))
         self.cases.append(case)
         self.log.append({"actor": "coordinator", "action": "case_opened", "entity_type": "case", "entity_id": case.id,
@@ -518,7 +632,10 @@ class LiveSession:
         ack_text = unit[ack["unit"]][self.lang].format(n=ack["value"])
         conclude_text = unit[conclude["unit"]][self.lang].format(n=conclude["value"])
         fmt = (c.facts.get("complaint_reference_format") or tools.demo()["operator"]["complaint_reference_format"])
-        reference = fmt.replace("NNNN", f"{self.log.seq + 1:04d}")
+        if self.recorded_references is not None:  # final order 24, C.3: a replay shows the recorded reference
+            reference = self.recorded_references.pop(0)
+        else:  # C.2: one counter per log folder, so two sessions there never share a reference
+            reference = fmt.replace("NNNN", f"{next_reference_number(self.log_path.parent):04d}")
         c.write_fact("complaint_reference", reference, "onyx/live.py, format from the account record",
                      "a reference number for the Consumer Complaint (CPR 26.13.2)")
         self.log.append({"actor": "coordinator", "action": "complaint_reference_issued", "entity_type": "fact",
@@ -675,7 +792,10 @@ def replay_session(path: str | Path, into: str | Path, facts_by_code: bool | Non
                                                    complaint_to_subscriber is None else complaint_to_subscriber),
                           adviser_reads_reasons=bool(config.get("adviser_reads_reasons")),  # final order 18
                           acts_record=bool(config.get("acts_record")),  # final order 21
+                          authority_hold=bool(config.get("authority_hold")),  # final order 24
+                          retriever_name=config.get("retriever"), provider=config.get("provider"),
                           **runs.recorded_care_prompt(config, "prompt_version"))
+    session.recorded_references = [e["entity_id"] for e in events if e["action"] == "complaint_reference_issued"]
     for agent in session.coordinator.agents.values():
         agent.model = _Unguarded(agent.model)
     for e in events:
@@ -718,21 +838,38 @@ class _Unguarded:
 # --- command line (B.6: the test tool for this order, not the product) -------------------------------------------
 
 def _cli(args) -> int:
-    from onyx import coordinator as coordinator_mod
     from onyx import model as model_mod
 
+    sandbox = bool(getattr(args, "sandbox", False))
+    if sandbox and args.live:
+        print("--sandbox and --live: choose one; nothing written")
+        return 2
+    if sandbox and not args.out:  # final order 24, B.2: a Sandbox chat's log goes only where --out says
+        print("--sandbox needs --out (a folder of Sandbox logs only); nothing written")
+        return 2
     out = Path(args.out or f"runs/local/chat-{args.subscriber}-{args.lang}.jsonl")
     try:
-        model = live_model() if args.live else model_mod.MockModel()
+        model = live_sandbox_model() if sandbox else live_model() if args.live else model_mod.MockModel()
     except model_mod.MissingModelKey as missing:  # final order 20, part D: one line, no traceback
         print(missing)
+        return 2
+    try:
+        retriever = live_retriever()  # final order 24, A.6: the measured index, never _kb_retriever
+    except Exception as refused:  # noqa: BLE001 - one line, no traceback (the index is missing or stale)
+        print(f"{type(refused).__name__}: {refused}")
+        return 2
+    other = folder_providers(out.parent) - {model_mod.SANDBOX_PROVIDER if sandbox else ""}
+    if other:  # checked before the old log is renamed, so a refused start changes nothing
+        print(f"{out.parent} holds logs of another provider ({', '.join(sorted(p or 'our key' for p in other))}); "
+              "nothing written")
         return 2
     kept = keep_old_log(out)  # final order 20, part E
     if kept is not None:
         print(f"The earlier log is kept as {kept}; its open cases are not reloaded.")
     try:
-        session = LiveSession(args.subscriber, args.lang, model, coordinator_mod._kb_retriever(), out,
-                              spend_cap_usd=args.max_usd, price_as=None if args.live else "claude-sonnet-5-5")
+        session = LiveSession(args.subscriber, args.lang, model, retriever, out, spend_cap_usd=args.max_usd,
+                              price_as=None if args.live or sandbox else "claude-sonnet-5-5",
+                              provider=model_mod.SANDBOX_PROVIDER if sandbox else None)
     except OSError:
         print(LOG_CLOSED)
         return 1
@@ -790,6 +927,8 @@ def register(subparsers) -> None:
     parser.add_argument("--subscriber", required=True, help="a demo subscriber: S1 to S5 or D1")
     parser.add_argument("--lang", choices=("en", "ar"), default="en")
     parser.add_argument("--live", action="store_true", help="call the real model (costs money: only with Iyas's go)")
+    parser.add_argument("--sandbox", action="store_true",
+                        help="call the ITU Sandbox model (process environment; needs --out; final order 24)")
     parser.add_argument("--max-usd", type=float, default=SPEND_CAP_USD, help="the session's spend cap")
     parser.add_argument("--out", help="session log path (default runs/local/chat-<subscriber>-<lang>.jsonl)")
     parser.set_defaults(func=_cli)

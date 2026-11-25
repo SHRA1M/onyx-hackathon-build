@@ -270,14 +270,18 @@ def numbers_line(shown: list[str], sid: str) -> list[str]:
     return out
 
 
-def run_chat(chat: dict[str, Any], model: Any, retriever: Any, path: Path, out: Log) -> dict[str, Any]:
+def run_chat(chat: dict[str, Any], model: Any, retriever: Any, path: Path, out: Log,
+             make_session: Any = None) -> dict[str, Any]:
+    """make_session (final order 24): (subscriber, lang, model, retriever, path) -> LiveSession, for a session on the
+    live settings and the Sandbox; None keeps this runner's own session."""
     from onyx import live
 
     sid = chat["subscriber"]
     lang = LANG[sid]
     capture = Capture(model)
-    session = live.LiveSession(sid, lang, capture, retriever, path, price_as=model.model, source="check",
-                               prompt=PROMPT, adviser_reads_all=True)
+    session = (make_session(sid, lang, capture, retriever, path) if make_session is not None else
+               live.LiveSession(sid, lang, capture, retriever, path, price_as=model.model, source="check",
+                                prompt=PROMPT, adviser_reads_all=True))
     transcript = [("shown", session.opening)]
     for i, typed in enumerate(lines_of(chat)):
         transcript.append(("customer", typed))
