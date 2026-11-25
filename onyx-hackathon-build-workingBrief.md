@@ -4,19 +4,22 @@ Updated 2026-11-26 (Opus, wrap). Handover for the next session.
 
 ## Objective
 
-None open here. Final order 26 is finished and merged (PR #41, `final` at `22c42dc`). The next session starts from `final` and waits for an order from hq.
+Finish final order 27, the reach run (`docs/work-orders/2026-11-26-final-order-27-reach-run.md`), on branch `final-reach`. The build is done and committed before any model call (`b5e98e1`). Start at "Not run yet" step 1 of `docs/report-back/2026-11-26-final-order-27-reach-interim.md`.
 
-## What hq is writing (per `final-order-26-read-ruling-2026-11-26-fable.md`)
+## Next moves
 
-1. Order 25b: the customer sentences, plus two items from the order-26 read. (a) C8: after the sale is carried out, the last line shown still says "Please complete the OTP"; no line says the bundle was added. Its fit check confirms it on `final` first. (b) The complaint acknowledgement is one language when the record says unknown; ruled for now: both languages, the message's first.
-2. The reach run (its own order, 2026-11-27): it also counts how often care proposes a sale on a question that only asks (C1 twice, C2 once in order 26's chats).
+1. `git switch final-reach`, `git pull`.
+2. Launch with `uv run --with sentence-transformers==6.2.0 python -X utf8 scripts/reach_order27.py`: `--first` (R6 en run 1; stop on failure), `--run1`, then commit the 20 logs and `runs/check-reach/progress.txt` (force-add) before any repeat.
+3. `--repeats`, `--seen`, `--live` (parts C, D), `--ask-only` (part E). Each writes a flushed `progress.txt`; stop if one is silent 10 minutes.
+4. `--print`, suite again (one file per process), full report-back, PR against `final`. Do not merge.
 
 ## Things to know
 
-- Sandbox runs: key from `C:\Users\SUPER\.config\onyx\sandbox-key.txt` (made 21:41 UTC 2026-11-25, good until about 09:41 UTC 2026-11-26 at most). Launch with `uv run --with sentence-transformers==6.2.0`. Sandbox closes 2026-11-28 23:59 CET.
-- A dead launch of a check run goes to `runs/<check-folder>/_died/`, never `runs/_failed/`.
+- Sandbox key: `C:\Users\SUPER\.config\onyx\sandbox-key.txt`, made 21:41 UTC 2026-11-25; the script refuses it at 12 h (09:41 UTC 2026-11-26). Fresh key in Iyas's Chrome when needed. A 403 mid-run: fresh key, go on from the next cell not run.
+- A run that dies before its first step is answered: move its log to `_died/` in its folder, start it once more, say so.
+- Stop and report if the runs are not finished by 2026-11-28 18:00 Amman. The Sandbox closes 2026-11-28 23:59 CET.
 
 ## Other open (hq)
 
-- Order 25a fit check 4: `runs/local/` is read by five walkers; a local run breaks the suite.
+- Order 25b (customer sentences plus the two order-26 read items) waits in hq.
 - GitHub Actions not starting since 2026-11-25 (billing): Iyas checks "Billing & plans".

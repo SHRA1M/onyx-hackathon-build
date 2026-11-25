@@ -1522,3 +1522,12 @@ Moved from background (size): order 19 `runs.record(provider="itu-sandbox-bedroc
 - Two suite logs were CRLF; converted to LF before commit and hashes rewritten in the report-backs.
 - Seen, not judged: care proposed a sale on questions that only ask (C1 twice; Fable adds C2). Fable's read also found C8's last line after the sale still asks for the OTP, and the complaint acknowledgement is one language when the record says unknown. Both go to order 25b.
 - Commit `3ef9d6c`, PR #41 merged into `final` at `22c42dc` on Iyas's word. Report-back `docs/report-back/2026-11-25-final-order-26-reply-language.md`.
+
+## 2026-11-26: Final order 27, the reach run: built, interim (no model call)
+
+- Moved here from background (still true): final order 25a (2026-11-25, merged, PR #40 `80023a2`): `onyx serve`, `onyx/pages/`, staff sign-in, caps, warm-up. E.4 line 5 not met (a released hand-over carries out no act).
+- Branch `final-reach` cut from `origin/final` `22c42dc`; the order-26 wrap commit `640381c` (unpushed on local `final`) cherry-picked onto it at this wrap.
+- Fit check, seven lines, all with the order (detail in the interim report-back). Part C staff name: H-01, first on the operator's roster (S1's account names no one), as order 25a.
+- Set and key copied byte for byte to `onyx/data/keys/reach/`; ten stories `unseen/R1-...` to `R10-...` written by `scripts/reach_order27.py --scenarios`; no fact name changed. Mock proofs fire for all ten in both languages; R3 and R4 by code alone. The first R8 mock lacked the `interruption_date` content item (the builder's mock, fixed there).
+- Counting decisions made before any result: R2's recipient reason read with its bracket note set aside (gate._resolved always adds one); part C cites every non-`flag_gap` proposal's ids through `tools.rules_by_chunk()`, an error notice counted as NO ANSWER.
+- Tests 68 passed (31 failed first with the files aside); suite one file per process 2953 passed, 0 failed (`runs/check-reach/suite-before-runs.log`, sha256 5391cb8f...). Commit before any call `b5e98e1`; interim report-back `docs/report-back/2026-11-26-final-order-27-reach-interim.md`. Stopped at 273k tokens of context before the runs (about 2 hours).
