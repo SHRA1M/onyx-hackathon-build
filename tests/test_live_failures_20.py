@@ -303,7 +303,7 @@ def test_9_the_notice_reask_check_raises(tmp_path, monkeypatch):
     def run(path, patch):
         model = R14k({"chat-D1-1-care": notice, "chat-D1-1-care-reask": notice})
         session = live.LiveSession("D1", "en", model, _empty, path, price_as="claude-sonnet-5-5",
-                                   otp=lambda: "123456", notice_reask=patch, message_reask=False)
+                                   otp=lambda: "123456", notice_reask=patch, message_reask=False, prompt="v6.5")
         if patch:
             monkeypatch.setattr(coordinator.gate, "decide", _raises)
         return session.say("I got a message about my invoice."), session, model
@@ -323,7 +323,7 @@ def test_9_the_message_reask_check_raises(tmp_path, monkeypatch):
     def run(path, patch):
         model = R17a({"chat-S1-1-care": SOON})
         session = live.LiveSession("S1", "en", model, runs.RecordedRetriever(_read(J11)), path,
-                                   price_as="claude-sonnet-5-5", otp=lambda: "123456", message_reask=patch)
+                                   price_as="claude-sonnet-5-5", otp=lambda: "123456", message_reask=patch, prompt="v6.5")
         if patch:
             monkeypatch.setattr(coordinator.gate, "decide", _raises)
         return session.say("If I buy the UK roaming bundle now, how fast is it activated? I fly in 2 hours."), \

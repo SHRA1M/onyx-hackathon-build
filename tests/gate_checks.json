@@ -4924,6 +4924,7 @@
           ]
         },
         "args": {
+          "recipient_type": "subscriber",
           "message": "Nothing has been cancelled.",
           "denies_recorded_act": false
         }

@@ -82,7 +82,7 @@ class Replies:
 def _session(tmp_path, sid, log, replies, **kw):
     model = Replies(replies)
     session = live.LiveSession(sid, "en", model, runs.RecordedRetriever(_read(log)), tmp_path / "chat.jsonl",
-                               price_as="claude-sonnet-5-5", otp=lambda: "123456", **kw)
+                               price_as="claude-sonnet-5-5", otp=lambda: "123456", **{"prompt": "v6.5", **kw})  # final order 21: the default moved to v6.6; this test pins v6.5
     return session, model
 
 
@@ -233,7 +233,7 @@ def test_7_a_notice_14k_asks_again_is_two_calls_in_all(tmp_path):
     notice = _args(wrong, services=["DATA-10GB-MONTHLY"])
     model = Replies({"chat-D1-1-care": notice, "chat-D1-1-care-reask": notice})
     session = live.LiveSession("D1", "en", model, lambda q, d, k: [], tmp_path / "chat.jsonl",
-                               price_as="claude-sonnet-5-5", otp=lambda: "123456")
+                               price_as="claude-sonnet-5-5", otp=lambda: "123456", prompt="v6.5")  # final order 21: the default moved to v6.6; this test pins v6.5
     session.say("I got a message about my invoice.")
     events = session._events()
     assert model.ids() == ["chat-D1-1-care", "chat-D1-1-care-reask"]
