@@ -111,8 +111,11 @@ def test_2_care_messages_of_every_recorded_scenario_log_are_byte_for_byte_as_rec
     assert checked == 476
 
 
+# check-order24 is left out (final order 24): its live logs are the first made with acts_record on; that order's own
+# check (scripts/check_order24.py --read) replays them, as the other check roots are left out of SKIP_ROOTS/FLAG_SKIP.
 LIVE_SENT = sorted(p for p in (REPO / "runs").rglob("*.jsonl")
-                   if "_failed" not in p.parts and b'"sent_to_provider"' in p.read_bytes())
+                   if "_failed" not in p.parts and "check-order24" not in p.parts
+                   and b'"sent_to_provider"' in p.read_bytes())
 
 
 @pytest.mark.parametrize("path", LIVE_SENT, ids=[p.relative_to(REPO).as_posix() for p in LIVE_SENT])

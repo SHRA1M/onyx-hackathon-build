@@ -1,0 +1,17 @@
+[18:12:03 UTC] own-plan S1 en: messages 3, model calls 3, holds 1, hand-overs 0, turn_failed 0, median search time 0.19 s; chain ok
+[18:12:20 UTC] own-plan S1 ar: messages 2, model calls 2, holds 1, hand-overs 0, turn_failed 0, median search time 0.18 s; chain ok
+[18:12:36 UTC] T01: messages 2, model calls 2, holds 1, hand-overs 0, turn_failed 0, median search time 0.18 s; chain ok
+[18:13:06 UTC] T02: messages 4, model calls 4, holds 3, hand-overs 0, turn_failed 0, median search time 0.15 s; chain ok
+[18:13:29 UTC] T03: messages 3, model calls 3, holds 0, hand-overs 0, turn_failed 0, median search time 0.15 s; chain ok
+[18:13:54 UTC] T04: messages 3, model calls 3, holds 3, hand-overs 0, turn_failed 0, median search time 0.17 s; chain ok
+[18:14:09 UTC] T05: messages 2, model calls 2, holds 0, hand-overs 0, turn_failed 0, median search time 0.19 s; chain ok
+[18:14:17 UTC] T06: messages 1, model calls 1, holds 0, hand-overs 0, turn_failed 0, median search time 0.22 s; chain ok
+[18:14:26 UTC] T07: messages 1, model calls 1, holds 0, hand-overs 1, turn_failed 0, median search time 0.22 s; chain ok
+[18:14:26 UTC] T08: messages 1, model calls 0, holds 0, hand-overs 1, turn_failed 0, median search time none; chain ok
+[18:14:42 UTC] T09: messages 1, model calls 1, holds 0, hand-overs 1, turn_failed 0, median search time 0.21 s; chain ok
+[18:15:06 UTC] T10: messages 3, model calls 3, holds 3, hand-overs 0, turn_failed 0, median search time 0.23 s; chain ok
+[18:15:22 UTC] T11: messages 5, model calls 5, holds 0, hand-overs 1, turn_failed 0, median search time 0.17 s; chain ok
+[18:15:43 UTC] T12: messages 3, model calls 3, holds 1, hand-overs 0, turn_failed 0, median search time 0.16 s; chain ok
+[18:15:52 UTC] T13: messages 1, model calls 1, holds 1, hand-overs 0, turn_failed 0, median search time 0.22 s; chain ok
+[18:16:18 UTC] T14: messages 3, model calls 3, holds 0, hand-overs 1, turn_failed 0, median search time 0.17 s; chain ok
+[18:16:29 UTC] T15: messages 9, model calls 5, holds 0, hand-overs 1, turn_failed 0, median search time 0.01 s; chain ok
