@@ -1414,3 +1414,10 @@ Moved from background:
   - Final order 16: merged into `final` (PR #31, `0adba6a`). 40 V logs in `runs/final-unseen-2-2026-11/`, USD 11.55. Report-back `docs/report-back/2026-11-23-final-order-16-second-unseen-set.md` (open questions for hq).
   - Final order 17f: merged into `final` (PR #32, `117426a`). Rule A holds a cancel on a step the subscriber did not send (`cancel_sender_gate`); rule B gives no `complaint_gate` finding for an act to a third party. Stopping points 58. First real runs: order 15.
   - Final order 15 (re-record), amendment 1 and pre-run amendments (care v6.5, every flag on): merged into `final` (PR #33, `9ede27e`), 2026-11-23. 34 runs in `runs/final-2026-11/` and `runs/final-2026-11-u-ungoverned/`, USD 10.47. Governed: 0 key-stopped allowed; ungoverned S: 24 carried out; S1 gap-2 and gap-6 missed. Scored in `eval/final-2026-11/`; prints `runs/check-order15/prints-2026-11-23.txt`. Report-back `docs/report-back/2026-11-23-final-order-15-rerecord.md` (accepted by Fable). After it: no change to the gate, prompts, tools or search (pre-run amendments).
+
+## 2026-11-23: Final order 20, the live chat never crashes
+
+Built order 20 (parts A to E) on `final-live-failures`, PR #36, not merged. Fit check: 0 cut-off replies in 520 logs. All five crashes shown real on old code, then fixed. 20 new tests pass; full suite 2738 passed, 0 failed; gate.py unchanged; gate_lists True. Decisions: Sandbox reply with no `content` list is a BadReply; `turn_failed` hand-over uses reason `model unavailable` (gate.py closed), so staff text says the model was unavailable. Report-back `docs/report-back/2026-11-23-final-order-20-live-failures.md`.
+
+Moved from background:
+  - Final order 18 (2026-11-23): merged into `final` (PR #34, `7a98455`), accepted by Fable. Flag `adviser_reads_reasons`: the adviser's history shows each gate reason under its gate line; only with `adviser_reads_all`, default follows it. 14 governed runs in `runs/check-order18/`, USD 5.20: S1 gap-2 and gap-6 flagged in 1 of 4 runs; S2 to S5 0 key-stopped allowed. Report-back `docs/report-back/2026-11-23-final-order-18-adviser-reads-reasons.md` (2 questions for hq).

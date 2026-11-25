@@ -61,6 +61,16 @@ CONVERSATION_CAP = 20  # messages of the chat so far shown to care (final order 
 LANGUAGE = {"en": "English", "ar": "Arabic"}
 
 
+CUT_OFF = "the reply was cut off at the token limit"  # final order 20, part B
+CUT_OFF_REASONS = {"length", "max_tokens"}  # finish_reason: chat-completions, and the Sandbox's stop_reason passed on
+
+
+def _cut_off(raw: dict[str, Any]) -> bool:
+    choices = raw.get("choices") if isinstance(raw, dict) else None
+    first = choices[0] if isinstance(choices, list) and choices and isinstance(choices[0], dict) else {}
+    return first.get("finish_reason") in CUT_OFF_REASONS
+
+
 @dataclass
 class Proposal:
     verb: str
@@ -390,6 +400,8 @@ class Agent:
             response = self.model.complete(rid, messages, tools=definitions)
             model_ms = round((time.perf_counter() - started) * 1000, 3)
             proposals, errors = self._parse_calls(response, context)
+            if _cut_off(response.raw):  # final order 20, part B: whatever its tool calls hold
+                proposals, errors = [], [CUT_OFF] + errors
             for read in self._reads:
                 self._append({"action": "tool_value_read", "entity_type": "step", "entity_id": rid, "new_value": read,
                               "source": "onyx/tools.py read_deadline_rule",

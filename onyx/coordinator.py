@@ -528,7 +528,8 @@ class Coordinator:
             try:
                 if gate.decide(proposal, without, self.kb).verdict != gate.ALLOW:
                     return []  # another gate stops it too
-            except Exception:  # noqa: BLE001 - a gate exception is never a reason to ask again
+            except Exception as error:  # noqa: BLE001 - a gate exception is never a reason to ask again
+                self._reask_skipped(error, "notice", result.inject)
                 return []
             found = [r.get("text", "") for r in verdict.reasons if r.get("gate") == "notice_gate"]
             if not found or not all(is_text_reason(t) for t in found):
@@ -555,13 +556,23 @@ class Coordinator:
             try:
                 if gate.decide(proposal, without, self.kb).verdict != gate.ALLOW:
                     return []  # another gate stops it too
-            except Exception:  # noqa: BLE001 - a gate exception is never a reason to ask again
+            except Exception as error:  # noqa: BLE001 - a gate exception is never a reason to ask again
+                self._reask_skipped(error, "message", result.inject)
                 return []
             found = [r.get("text", "") for r in verdict.reasons if r.get("gate") == "message_gate"]
             if not found or not all(is_message_reason(t) for t in found):
                 return []
             reasons += [t for t in found if t not in reasons]
         return reasons
+
+    def _reask_skipped(self, error: BaseException, check: str, inject: str) -> None:
+        """Final order 20, part D: the re-ask check raised; no second call, as before, and now one log event with the
+        error's class name (never its text)."""
+        self.log.append({"actor": "coordinator", "action": "reask_skipped", "entity_type": "step",
+                         "entity_id": f"{inject}-care", "new_value": {"error": type(error).__name__,
+                                                                                   "check": check},
+                         "source": "onyx/coordinator.py",
+                         "reason": "the gate raised in the re-ask check; no second call is made"})
 
     # --- staged release ---------------------------------------------------------------------------------------
 
