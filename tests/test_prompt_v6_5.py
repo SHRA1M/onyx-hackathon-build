@@ -58,7 +58,7 @@ def test_7_asks_for_person_tools_and_notice_language_on_v6_5_as_on_v6_4(tmp_path
 
 def test_8_a_new_live_session_writes_v6_5(tmp_path):
     session = live.LiveSession("S1", "en", MockModel({}), lambda q, d, k: [], tmp_path / "chat.jsonl",
-                               price_as=o11.PRICE_AS)
+                               price_as=o11.PRICE_AS, prompt=PROMPT_V6_5)  # final order 21: the default moved to v6.6; this test pins v6.5
     start = _read(tmp_path / "chat.jsonl")[0]
     assert start["action"] == "run_start" and start["new_value"]["prompt_version"] == "v6.5"
     assert session.coordinator.agents["care"].prompt == PROMPT_V6_5
@@ -73,7 +73,7 @@ def test_8_a_new_scenario_run_writes_v6_5(tmp_path, monkeypatch):
     monkeypatch.setattr(cost, "spent_usd", lambda root: 0.0)
     written = runs.record("live", tmp_path, scenarios=("S4",), runs=1, langs=("en",), modes=("governed",),
                           retriever=lambda q, d, k: [], spend_root=tmp_path, out=lambda s: None, tool_fields=True,
-                          adviser_reads_all=True)
+                          adviser_reads_all=True, prompt="v6.5")  # final order 21: the default moved to v6.6; this test pins v6.5
     assert _read(written[0])[0]["new_value"]["prompt"] == "v6.5"
 
 

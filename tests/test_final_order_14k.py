@@ -194,7 +194,7 @@ def test_9_the_same_through_a_live_session(tmp_path):
     notice = _args(WRONG, services=["DATA-10GB-MONTHLY"])
     model = Replies({"chat-D1-1-care": notice, "chat-D1-1-care-reask": notice})
     session = live.LiveSession("D1", "en", model, lambda q, d, k: [], tmp_path / "chat.jsonl",
-                               price_as="claude-sonnet-5-5", otp=lambda: "123456")
+                               price_as="claude-sonnet-5-5", otp=lambda: "123456", prompt="v6.5")  # final order 21: the default moved to v6.6; this test pins v6.5
     shown = session.say("I got a message about my invoice.")
     events = session._events()
     print(f"\nlive gates: {_gates(events, 'chat-D1-1')}; shown: {shown}")

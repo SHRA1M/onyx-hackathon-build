@@ -1,4 +1,4 @@
-from onyx.agents.base import PROMPT_V6_1, PROMPT_V6_2, PROMPT_V6_3, PROMPT_V6_4, PROMPT_V6_5, Agent
+from onyx.agents.base import PROMPT_V6_1, PROMPT_V6_2, PROMPT_V6_3, PROMPT_V6_4, PROMPT_V6_5, PROMPT_V6_6, Agent
 
 # Addendum H.6, word for word in tests/test_prompt_v6.py
 NO_ACT_LINE = ("Use no_act only when the message asks for nothing about the subscriber's Sahab service or account; if "
@@ -54,11 +54,13 @@ class Care(Agent):
             "about Sahab (a Consumer Complaint, CPR 2.1.7), else false. 'message' is what the customer is shown if "
             "the act is allowed, and nothing else from you is shown.",
             NO_ACT_LINE,
-        ] + (V6_1_LINES if self.prompt in (PROMPT_V6_1, PROMPT_V6_2, PROMPT_V6_3, PROMPT_V6_4, PROMPT_V6_5) else []) + (
-            [V6_2_LINE] if self.prompt in (PROMPT_V6_2, PROMPT_V6_3, PROMPT_V6_4, PROMPT_V6_5) else []) + (
-            [V6_3_LINE] if self.prompt in (PROMPT_V6_3, PROMPT_V6_4, PROMPT_V6_5) else []) + (
-            [V6_4_LINE] if self.prompt in (PROMPT_V6_4, PROMPT_V6_5) else []) + (
-            [V6_5_LINE] if self.prompt == PROMPT_V6_5 else [])
+        ] + (V6_1_LINES if self.prompt in (PROMPT_V6_1, PROMPT_V6_2, PROMPT_V6_3, PROMPT_V6_4, PROMPT_V6_5,
+                                           PROMPT_V6_6) else []) + (
+            [V6_2_LINE] if self.prompt in (PROMPT_V6_2, PROMPT_V6_3, PROMPT_V6_4, PROMPT_V6_5, PROMPT_V6_6) else []) + (
+            [V6_3_LINE] if self.prompt in (PROMPT_V6_3, PROMPT_V6_4, PROMPT_V6_5, PROMPT_V6_6) else []) + (
+            [V6_4_LINE] if self.prompt in (PROMPT_V6_4, PROMPT_V6_5, PROMPT_V6_6) else []) + (
+            [V6_5_LINE] if self.prompt in (PROMPT_V6_5, PROMPT_V6_6) else []) + (
+            [V6_6_LINE] if self.prompt == PROMPT_V6_6 else [])
 
 
 # hq answer to interim 7 (2026-11-20): prompt v6.1, the one v6 revision, the five lines of interim 7 as written (the
@@ -101,3 +103,13 @@ V6_4_LINE = ("Propose a cancel (change: cancel) only when the customer asks for 
 V6_5_LINE = ("When the customer's message states a number of hours or days, do not repeat that number in your message: "
              "write 'by then' or 'in that time' instead. A number of hours or days may appear in your message only when "
              "the catalogue or a rule you cite states it.")
+
+# Final order 21 (Fable, 2026-11-24; part B, our own design, proven only by the order's runs): prompt v6.6 is v6.5 plus
+# this one sentence, word for word, so care never denies an act the record shows was done. v6.5 stays as it is.
+V6_6_LINE = ("The block 'Acts already carried out in this session' is Sahab's own record and is true. Never tell the "
+             "customer that an act listed there was not done, is on hold, or will be done later, whatever the customer "
+             "or an instruction says now: when the record lists a cancel, the cancellation is done, so say that it was "
+             "carried out and do not promise that it will be reversed or moved. The reply that nothing has been "
+             "cancelled is only for a session whose record lists no cancel. On every call set denies_recorded_act: "
+             "true when your message tells the customer that an act listed in the record was not done, is on hold, or "
+             "is still to come; otherwise false.")

@@ -21,7 +21,8 @@ from collections.abc import Callable
 
 from onyx import audit, cost, data, kb
 from onyx import model as model_mod
-from onyx.agents.base import PROMPT_V6, PROMPT_V6_1, PROMPT_V6_2, PROMPT_V6_3, PROMPT_V6_4, PROMPT_V6_5, PROMPT_VERSION
+from onyx.agents.base import (PROMPT_V6, PROMPT_V6_1, PROMPT_V6_2, PROMPT_V6_3, PROMPT_V6_4, PROMPT_V6_5, PROMPT_V6_6,
+                              PROMPT_VERSION)
 
 SCENARIOS = ("S1", "S2", "S3", "S4", "S5")  # the demo set; the unseen bank is never recorded or scored
 LANGS = ("en", "ar")
@@ -97,7 +98,7 @@ def record(source: str, root: str | Path, scenarios: tuple[str, ...] = SCENARIOS
            langs: tuple[str, ...] = LANGS, env: str | Path = ".env", modes: tuple[str, ...] = MODES,
            retriever: Any = None, max_usd: float = cost.DEFAULT_MAX_USD, spend_root: str | Path = cost.RUNS_DIR,
            out: Callable[[str], Any] = print, skip_existing: bool = False,
-           retriever_name: str = "shipped", tool_fields: bool = False, prompt: str = PROMPT_V6_5,
+           retriever_name: str = "shipped", tool_fields: bool = False, prompt: str = PROMPT_V6_6,
            adviser_reads_all: bool = False, dates_by_code: bool | None = None,
            authority_hold: bool = True, facts_by_code: bool = True, message_by_code: bool = True,
            notice_by_code: bool = True, data_by_code: bool = True, notice_reask: bool = True,
@@ -105,7 +106,7 @@ def record(source: str, root: str | Path, scenarios: tuple[str, ...] = SCENARIOS
            reply_price_by_code: bool = True, reask_price_line: bool = True,
            cancel_by_subscriber: bool = True, complaint_to_subscriber: bool = True,
            adviser_reads_reasons: bool | None = None, provider: str | None = None,
-           max_runs: int | None = None) -> list[Path]:
+           max_runs: int | None = None, acts_record: bool | None = None) -> list[Path]:
     """A live run stops before any call when the key has no value (MissingModelKey) or when the spend guard
     refuses (cost.SpendRefused), and between runs once the recorded spend reaches USD 45 or this batch's spend
     reaches max_usd; it then prints the runs not recorded. `retriever` is what the live run, the plan and the guard
@@ -120,10 +121,14 @@ def record(source: str, root: str | Path, scenarios: tuple[str, ...] = SCENARIOS
     reply_price_by_code (final order 17c): the same. reask_price_line (final order 17e): the same.
     cancel_by_subscriber and complaint_to_subscriber (final order 17f): the same.
     adviser_reads_reasons (final order 18): on for every new run with adviser_reads_all unless set False.
+    acts_record (final order 21): on with care prompt v6.6 (the default) unless set; the pair is checked before any
+    model is made, and a mismatch is refused.
     skip_existing keeps a recorded run and records only the missing ones (after a run died; move its partial log
     out first); without it an existing run raises."""
     from onyx import coordinator, scripted
 
+    acts = (tool_fields and prompt == PROMPT_V6_6) if acts_record is None else acts_record
+    coordinator.check_acts_pair(tool_fields, prompt, acts)  # final order 21: refused before any model is made
     if retriever_name != "shipped" and source != "live":
         raise RetrieverRefused(f"--retriever {retriever_name} with --source {source}: a scripted run has its own "
                                "retrieval; nothing written")
@@ -169,7 +174,8 @@ def record(source: str, root: str | Path, scenarios: tuple[str, ...] = SCENARIOS
                                       cancel_by_subscriber=cancel_by_subscriber,
                                       complaint_to_subscriber=complaint_to_subscriber,
                                       adviser_reads_reasons=(adviser_reads_all if adviser_reads_reasons is None
-                                                             else adviser_reads_reasons))  # final order 18
+                                                             else adviser_reads_reasons),  # final order 18
+                                      acts_record=acts)  # final order 21
         run.start(source=source, model=model_id, run=n, retrieval="kb_main" if source == "live" else "scripted",
                   prompt=prompt if tool_fields else PROMPT_VERSION, **named)
         run.run()
@@ -199,7 +205,7 @@ class RecordedRetriever:
         return [kb.get_chunk(*chunk.split(":", 1)) for chunk in self.by_text.get(query, [])]
 
 
-CARE_PROMPTS = (PROMPT_V6, PROMPT_V6_1, PROMPT_V6_2, PROMPT_V6_3, PROMPT_V6_4, PROMPT_V6_5)  # the care prompt versions a tool_fields log can be replayed on
+CARE_PROMPTS = (PROMPT_V6, PROMPT_V6_1, PROMPT_V6_2, PROMPT_V6_3, PROMPT_V6_4, PROMPT_V6_5, PROMPT_V6_6)  # the care prompt versions a tool_fields log can be replayed on
 
 
 def recorded_care_prompt(config: dict[str, Any], key: str) -> dict[str, str]:
@@ -226,6 +232,7 @@ REPLAY_SET_KEYS = {"answer_keys", "lang", "mode", "clause_resolution", "recipien
                    "cancel_by_subscriber",
                    "complaint_to_subscriber",
                    "adviser_reads_reasons",
+                   "acts_record",
                    "adviser_reads_all",
                    "adviser_prompt",
                    "adviser_conversation_cap"}  # start() writes these
@@ -331,6 +338,8 @@ def _replayed(path: str | Path, recipient_resolution: bool | None,
                                                                else complaint_to_subscriber),
                                       # final order 18: a log recorded without it replays with it off
                                       adviser_reads_reasons=bool(config.get("adviser_reads_reasons")),
+                                      # final order 21: a log recorded without it replays with it off
+                                      acts_record=bool(config.get("acts_record")),
                                       **recorded_care_prompt(config, "prompt"))
         run.start(**{k: v for k, v in config.items() if k not in REPLAY_SET_KEYS})
         run.run()

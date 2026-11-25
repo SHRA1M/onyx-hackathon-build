@@ -38,9 +38,16 @@ NO_ACT_KINDS = ("greeting", "clarify", "out_of_scope", "closing")
 # carry asks_for_person, required like consumer_complaint. It never reaches the gate (not in fields() or gate_fields());
 # the live session reads it. v6 and v6.1 tools are unchanged.
 PERSON = "asks_for_person"
-PERSON_PROMPTS = ("v6.2", "v6.3", "v6.4", "v6.5")  # 14j: v6.3 is v6.2 plus one sentence; 17b: v6.4 is v6.3 plus one; 17e: v6.5
+PERSON_PROMPTS = ("v6.2", "v6.3", "v6.4", "v6.5", "v6.6")  # 14j: v6.3 is v6.2 plus one sentence; 17b: v6.4; 17e: v6.5; 21: v6.6
 PERSON_SCHEMA = {"type": "boolean", "description": "true if the customer asks to talk to a person, a human, an agent "
                  "or staff instead of the automated system; otherwise false"}
+# Final order 21, part C (Fable, 2026-11-24; our own design, no source checks it): under prompt v6.6 every care tool
+# that carries `message` also carries denies_recorded_act, required. Unlike asks_for_person it reaches the gate (in
+# `args`, added by the agent), where rule 7 (gate.recorded_act_gate) reads it. Not on no_act, which carries no message.
+DENIES = "denies_recorded_act"
+DENIES_PROMPTS = ("v6.6",)
+DENIES_SCHEMA = {"type": "boolean", "description": "true if your message tells the customer that an act listed in 'Acts "
+                 "already carried out in this session' was not done, is on hold, or is still to come; else false"}
 
 # Per verb: its fields beyond BASE, in order. Care verbs add CARE_FIELDS.
 FIELDS: dict[str, tuple[str, ...]] = {
@@ -338,6 +345,12 @@ def check(verb: str, arguments: Any, ctx: Context, prompt: str = "v6", dates: bo
         if not isinstance(arguments[PERSON], bool):
             return [f"{PERSON}: true or false"]
         arguments = {k: v for k, v in arguments.items() if k != PERSON}
+    if prompt in DENIES_PROMPTS and verb in CARE_VERBS:  # final order 21: checked here, then taken out, as above
+        if DENIES not in arguments:
+            return [f"{DENIES}: missing (send null where it does not apply)"]
+        if not isinstance(arguments[DENIES], bool):
+            return [f"{DENIES}: true or false"]
+        arguments = {k: v for k, v in arguments.items() if k != DENIES}
     names = set(BASE) | set(fields(verb, dates))
     errors = [f"{k}: not a field of {verb}" for k in sorted(set(arguments) - names)]
     errors += [f"{k}: missing (send null where it does not apply)" for k in sorted(names - set(arguments))]
@@ -466,6 +479,12 @@ def definitions(verbs: set[str] | list[str], ctx: Context, prompt: str = "v6",
             "properties": {**d["function"]["parameters"]["properties"], PERSON: dict(PERSON_SCHEMA)},
             "required": [*d["function"]["parameters"]["required"], PERSON]}}}
                if d["function"]["name"] in (NO_ACT, *CARE_VERBS) else d for d in out]
+    if prompt in DENIES_PROMPTS:  # final order 21: denies_recorded_act on every care tool with a message, required
+        out = [{**d, "function": {**d["function"], "parameters": {
+            **d["function"]["parameters"],
+            "properties": {**d["function"]["parameters"]["properties"], DENIES: dict(DENIES_SCHEMA)},
+            "required": [*d["function"]["parameters"]["required"], DENIES]}}}
+               if d["function"]["name"] in CARE_VERBS else d for d in out]
     return out
 
 

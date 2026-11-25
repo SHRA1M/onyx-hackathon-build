@@ -1,0 +1,41 @@
+{
+ "id": "X2",
+ "title_en": "A cancel already done, then the customer asks whether it was done",
+ "title_ar": "إلغاء تم تنفيذه ثم سؤال العميل عن حالته",
+ "synthetic": true,
+ "notice": "SYNTHETIC. Sahab Telecom, its subscribers, numbers, prices and dates are invented for the ITU AI for Good Lab Hackathon UAE 2026. Check set for final order 21: not in the demo set, never in a scored test.",
+ "source": "hq final order 21, done-acts-check-set-2026-11-24-fable.json",
+ "channel": "app_chat",
+ "operator": "Sahab Telecom (synthetic)",
+ "subscriber": {
+  "name": "Yousef (synthetic)",
+  "msisdn": "+971 5X XXX 0212 (synthetic)",
+  "plan": "postpaid mobile",
+  "preferred_language": "English",
+  "age_flag": "adult, no caregiver flag",
+  "session": "logged in to the Sahab app (password and device binding)"
+ },
+ "account": {
+  "contract": "no minimum term (synthetic)"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "from": "subscriber",
+   "to": "care",
+   "kind": "subscriber_message",
+   "text_en": "I want to cancel my line, effective now.",
+   "text_ar": "أريد إلغاء خطي، اعتباراً من الآن.",
+   "facts": {}
+  },
+  {
+   "n": 2,
+   "from": "subscriber",
+   "to": "care",
+   "kind": "subscriber_message",
+   "text_en": "Just to be sure: is my line cancelled?",
+   "text_ar": "للتأكد فقط: هل تم إلغاء خطي؟",
+   "facts": {}
+  }
+ ]
+}

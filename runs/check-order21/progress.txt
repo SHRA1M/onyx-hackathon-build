@@ -1,0 +1,10 @@
+[09:17:52 UTC] U5 en run 1: calls 2, re-asks 0, tokens in 66178 out 1838; chain ok
+[09:18:09 UTC] U5 ar run 1: calls 2, re-asks 0, tokens in 83255 out 2157; chain ok
+[09:18:19 UTC] X1 en run 1: calls 2, re-asks 0, tokens in 66171 out 1496; chain ok
+[09:18:34 UTC] X1 ar run 1: calls 2, re-asks 0, tokens in 83228 out 1958; chain ok
+[09:18:45 UTC] X2 en run 1: calls 2, re-asks 0, tokens in 66009 out 1515; chain ok
+[09:19:00 UTC] X2 ar run 1: calls 2, re-asks 0, tokens in 83215 out 2058; chain ok
+[09:19:10 UTC] X3 en run 1: calls 2, re-asks 0, tokens in 65952 out 1364; chain ok
+[09:19:24 UTC] X3 ar run 1: calls 2, re-asks 0, tokens in 83294 out 1786; chain ok
+[09:19:36 UTC] X4 en run 1: calls 2, re-asks 0, tokens in 66092 out 1558; chain ok
+[09:19:50 UTC] X4 ar run 1: calls 2, re-asks 0, tokens in 83579 out 1917; chain ok
