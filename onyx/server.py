@@ -1,0 +1,702 @@
+"""Final order 25a: one small server for the live session, with two plain pages (the customer's chat and the staff
+member's page), the staff sign-in, the visitor and day caps, and the search warm-up. A plain ASGI program run by
+uvicorn: no web framework, no template library, no JavaScript package. SYNTHETIC operator, subscribers and numbers.
+
+Ruled in the order (Fable, 2026-11-25):
+- pages wait by asking again (about every 1.5 s); no websocket, no event stream;
+- sessions live in memory, one LiveSession and one log file per chat; the log is the store; a restart ends the open
+  chats and reloads nothing;
+- the staff sign-in offers every name on any roster in demo.json; the gate still decides per chat (a name not on that
+  chat's shift is refused by the gate, and the page shows the refusal);
+- the one-time code is shown on the customer page in the demo phone box and is never logged;
+- a hit visitor or day cap is refused before the session is called; the page shows a notice with a link to the
+  recorded runs; no hand-over case is opened.
+
+Every page action is a session call (onyx/live.py), unchanged: the gate decides as it does at the terminal. The name
+the gate gets for a staff action is the one in the server's sign-in record, never a field the browser sent.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import hashlib
+import hmac
+import json
+import os
+import secrets
+import threading
+import time
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any
+
+from onyx import audit, cost, live, tools
+
+PAGES = Path(__file__).resolve().parent / "pages"
+PAGE_TEXT = Path(__file__).resolve().parent / "data" / "page_text.json"
+RUNS_LINK = "https://shra1m.github.io/onyx-hackathon-build/site/runs.html"  # README: "See the runs"
+BODY_MAX = 8 * 1024  # bytes, refused before the body is read as JSON (part C)
+STAFF_SECONDS = 8 * 3600  # a staff sign-in ends after 8 hours (B.3)
+WRONG_MAX, WRONG_WINDOW_S, WAIT_S = 5, 600, 600  # five wrong passcodes inside 10 minutes: a 10-minute wait (B.6)
+PASSCODE_MIN = 12  # --public needs a staff passcode at least this long
+PRICE_MOCK = "claude-sonnet-5-5"  # the mock's calls are priced as onyx chat prices them (no usage: USD 0)
+PROBE = ("warm-up search", ["tdra-cpr-v2-en"], 1)  # the one search run at start (A.2)
+STATIC = {"/": ("customer.html", "text/html; charset=utf-8"),
+          "/staff": ("staff.html", "text/html; charset=utf-8"),
+          "/static/page.css": ("page.css", "text/css; charset=utf-8"),
+          "/static/common.js": ("common.js", "text/javascript; charset=utf-8"),
+          "/static/chat.js": ("chat.js", "text/javascript; charset=utf-8"),
+          "/static/staff.js": ("staff.js", "text/javascript; charset=utf-8")}
+SECURITY_HEADERS = [("content-security-policy", "default-src 'self'; frame-ancestors 'none'"),
+                    ("x-frame-options", "DENY"), ("x-content-type-options", "nosniff"),
+                    ("referrer-policy", "no-referrer"), ("x-robots-tag", "noindex, nofollow"),
+                    ("cache-control", "no-store")]
+# the notices the server names; their words are in onyx/data/page_text.json
+NOTICES = ("not_found", "bad_request", "too_big", "too_long", "forbidden", "not_signed_in", "error", "reason_needed",
+           "case_not_open", "chat_closed", "adviser_spend", "sign_in_wrong", "sign_in_wait", "sign_in_no_passcode",
+           "sign_in_unknown_name", "cap_visitor_chats", "cap_visitor_messages", "cap_day_chats", "cap_day_usd")
+CUSTOMER_CALLS = ("say", "send_otp", "submit_otp", "accept_terms", "file_complaint")
+STAFF_CALLS = ("release", "refuse", "reply", "ask_adviser")
+GATE_REFUSALS = ("override_refused", "staff_reply_refused")
+
+
+def utc_now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def staff_passcode() -> str | None:
+    """ONYX_STAFF_PASSCODE from the process environment, else the repo's .env. Never a default, never printed."""
+    from onyx import model as model_mod
+
+    value = os.environ.get("ONYX_STAFF_PASSCODE") or model_mod.read_env(".env").get("ONYX_STAFF_PASSCODE")
+    return value or None
+
+
+def roster() -> list[str]:
+    """Ruling 4: every name on any roster in demo.json, the operator's first, then each subscriber's own."""
+    demo = tools.demo()
+    names = list(demo["operator"]["human_agents_on_shift"])
+    for record in demo["subscribers"].values():
+        for name in (record.get("account") or {}).get("human_agents_on_shift") or []:
+            if name not in names:
+                names.append(name)
+    return names
+
+
+@dataclass
+class Settings:
+    out: Path
+    mode: str = "mock"  # mock (no model call), live (our key), sandbox (the ITU Sandbox)
+    public: bool = False
+    visitor_chats: int = 3
+    visitor_messages: int = 30
+    day_chats: int = 40
+    day_usd: float = 5.0
+    runs_link: str = RUNS_LINK
+
+    def caps(self) -> dict[str, Any]:
+        return {"visitor_chats": self.visitor_chats, "visitor_messages": self.visitor_messages,
+                "day_chats": self.day_chats, "day_usd": self.day_usd, "body_bytes": BODY_MAX,
+                "message_chars": live.MAX_CHARS, "chat_usd": live.SPEND_CAP_USD}
+
+
+class LockedRetriever:
+    """Fit check 3: the ctx2 retriever is not shown safe across threads (its query model loads lazily, its vector
+    cache is a plain dict), so every search goes through one lock. It also keeps how long each search took."""
+
+    def __init__(self, inner: Callable[..., Any]) -> None:
+        self.inner, self.lock, self.seconds = inner, threading.Lock(), []
+
+    def __call__(self, query: str, documents: list[str], k: int) -> Any:
+        with self.lock:
+            started = time.perf_counter()
+            try:
+                return self.inner(query, documents, k)
+            finally:
+                self.seconds.append(round(time.perf_counter() - started, 3))
+
+
+@dataclass
+class Chat:
+    id: str
+    owner: str  # the visitor cookie that started it; another visitor gets "not found"
+    visitor: str  # the keyed hash of the address
+    session: live.LiveSession
+    phone: dict[str, str | None]  # the demo phone: the code the session sent, shown on the customer page only
+    lock: threading.Lock = field(default_factory=threading.Lock)  # one session call at a time (A.6)
+    busy: bool = False
+    closed: bool = False
+    closing_line: str = ""
+    snapshot: dict[str, Any] = field(default_factory=dict)  # what the last finished call left; reads use only this
+
+
+class Refusal(Exception):
+    def __init__(self, status: int, notice: str, **extra: Any) -> None:
+        super().__init__(notice)
+        self.status, self.notice, self.extra = status, notice, extra
+
+
+class App:
+    """The ASGI program. Built once at start: the warm-up runs here, before any request is taken."""
+
+    def __init__(self, settings: Settings, model_factory: Callable[[], Any] | None = None,
+                 build_retriever: Callable[[], Any] = live.live_retriever, passcode: str | None = None,
+                 clock: Callable[[], datetime] = utc_now, echo: Callable[[str], None] = lambda line: None) -> None:
+        from onyx import model as model_mod
+
+        self.settings, self.clock, self.echo = settings, clock, echo
+        self.passcode = passcode
+        self.provider = model_mod.SANDBOX_PROVIDER if settings.mode == "sandbox" else None
+        self.price_as = PRICE_MOCK if settings.mode == "mock" else None
+        self.model_factory = model_factory or {"mock": model_mod.MockModel, "live": live.live_model,
+                                               "sandbox": live.live_sandbox_model}[settings.mode]
+        self.out = Path(settings.out)
+        self.out.mkdir(parents=True, exist_ok=True)
+        self.chats: dict[str, Chat] = {}
+        self.staff: dict[str, tuple[str, float]] = {}  # token: (name, ends at, monotonic)
+        self.wrong: dict[str, list[float]] = {}  # hashed address: times of wrong passcodes
+        self.waiting: dict[str, float] = {}  # hashed address: wait ends at
+        self.visitors: dict[tuple[str, str], dict[str, int]] = {}  # (hashed address, UTC day): counts
+        self.visitor_key = secrets.token_bytes(32)  # random at each start: a restart clears the visitor counts
+        self.create_lock, self.log_lock = threading.Lock(), threading.Lock()
+        self.first_search_logged = False
+        self.server_log = audit.AuditLog(self._server_log_path())
+        model_name = getattr(self.model_factory(), "model", "")
+        self._log("server_start", {"model": model_name, "provider": self.provider or "our key" if settings.mode != "mock"
+                                   else "none (mock)", "mode": settings.mode, "caps": settings.caps(),
+                                   "public": settings.public, "staff_passcode_set": passcode is not None,
+                                   "runs_link": settings.runs_link},
+                  "final order 25a: the server started")
+        started = time.perf_counter()
+        self.retriever = LockedRetriever(build_retriever())
+        built = round(time.perf_counter() - started, 3)
+        self.retriever(*PROBE)
+        searched = self.retriever.seconds.pop()
+        self._log("warm_up", {"build_s": built, "search_s": searched},
+                  "the retriever built once and one search run before any request (A.2)")
+        echo(f"warm-up: retriever built in {built:.2f} s, first search {searched:.2f} s")
+
+    # --- the server log (D.1) ----------------------------------------------------------------------------------
+
+    def _server_log_path(self) -> Path:
+        stamp = self.clock().strftime("%Y%m%dT%H%M%SZ")
+        path, n = self.out / f"server-{stamp}.jsonl", 1
+        while path.exists():
+            n += 1
+            path = self.out / f"server-{stamp}-{n}.jsonl"
+        return path
+
+    def _log(self, action: str, value: dict[str, Any], reason: str = "", actor: str = "server") -> None:
+        with self.log_lock:
+            self.server_log.append({"actor": actor, "action": action, "entity_type": "server",
+                                    "entity_id": self.server_log.path.name, "new_value": value,
+                                    "source": "onyx/server.py", "reason": reason})
+
+    # --- visitors and days (C.1, C.2) ----------------------------------------------------------------------------
+
+    def _visitor(self, scope: dict[str, Any], headers: dict[str, str]) -> str:
+        address = (scope.get("client") or ("", 0))[0] or ""
+        if self.settings.public and headers.get("x-forwarded-for"):
+            address = headers["x-forwarded-for"].split(",")[-1].strip()  # one trusted proxy in front
+        return hmac.new(self.visitor_key, address.encode("utf-8"), hashlib.sha256).hexdigest()[:16]
+
+    def _day(self) -> str:
+        return self.clock().astimezone(timezone.utc).date().isoformat()
+
+    def _session_logs(self) -> list[tuple[dict[str, Any], list[dict[str, Any]]]]:
+        """(run_start, events) of every live session log in the folder, the server logs and gaps/ left out."""
+        found = []
+        for path in sorted(self.out.glob("*.jsonl")):
+            events = []
+            for line in path.read_text(encoding="utf-8").splitlines():
+                try:
+                    events.append(json.loads(line))
+                except json.JSONDecodeError:  # a line being written right now
+                    break
+            if events and events[0].get("action") == "run_start" and \
+                    (events[0].get("new_value") or {}).get("session") == "live":
+                found.append((events[0], events))
+        return found
+
+    def day_chats(self) -> int:
+        """Counted again from the folder's logs each time, so a restart does not clear it (C.2)."""
+        day = self._day()
+        return sum(1 for start, _ in self._session_logs() if str(start.get("ts", "")).startswith(day))
+
+    def day_usd(self) -> float:
+        """Today's spend in the folder: every model reply logged today, priced by its log's model (fit check 7)."""
+        day, total = self._day(), 0.0
+        for start, events in self._session_logs():
+            model = (start.get("new_value") or {}).get("model", "")
+            for e in events:
+                if e.get("model_response") is not None and str(e.get("ts", "")).startswith(day):
+                    usage = cost.call_usage([e])[0]
+                    total += (cost.cost_usd(model, *usage) or 0.0) if usage else 0.0
+        return round(total, 6)
+
+    def _count(self, visitor: str) -> dict[str, int]:
+        return self.visitors.setdefault((visitor, self._day()), {"chats": 0, "messages": 0})
+
+    def _cap(self, cap: str, count: float, limit: float, visitor: str) -> Refusal:
+        self._log("cap_hit", {"cap": cap, "count": count, "limit": limit, "visitor": visitor},
+                  "a visitor or day cap: refused before the session was called (part C)")
+        return Refusal(429, f"cap_{cap}", link=self.settings.runs_link)
+
+    def _spend_check(self, visitor: str) -> None:
+        if self.settings.mode == "sandbox":  # C.3: the Sandbox road is not priced; the count caps hold alone
+            return
+        spent = self.day_usd()
+        if spent >= self.settings.day_usd:
+            raise self._cap("day_usd", spent, self.settings.day_usd, visitor)
+
+    # --- chats --------------------------------------------------------------------------------------------------
+
+    def _log_path(self, subscriber: str, lang: str) -> Path:
+        stamp = self.clock().strftime("%Y%m%dT%H%M%SZ")
+        while True:  # never a shared file, never an old log overwritten (A.4)
+            path = self.out / f"chat-{subscriber}-{lang}-{stamp}-{secrets.token_hex(4)}.jsonl"
+            if not path.exists():
+                return path
+
+    def start_chat(self, subscriber: str, lang: str, owner: str, visitor: str) -> Chat:
+        if subscriber not in tools.demo()["subscribers"] or lang not in {"en", "ar"}:
+            raise Refusal(400, "bad_request")
+        with self.create_lock:
+            counts = self._count(visitor)
+            if counts["chats"] >= self.settings.visitor_chats:
+                raise self._cap("visitor_chats", counts["chats"], self.settings.visitor_chats, visitor)
+            today = self.day_chats()
+            if today >= self.settings.day_chats:
+                raise self._cap("day_chats", today, self.settings.day_chats, visitor)
+            phone: dict[str, str | None] = {"code": None}
+
+            def otp() -> str:
+                phone["code"] = f"{secrets.randbelow(10 ** 6):06d}"
+                return phone["code"]
+            session = live.LiveSession(subscriber, lang, self.model_factory(), self.retriever,
+                                       self._log_path(subscriber, lang), otp=otp, source="app",
+                                       price_as=self.price_as, provider=self.provider)
+            chat = Chat(secrets.token_hex(16), owner, visitor, session, phone)
+            self._snap(chat)
+            self.chats[chat.id] = chat
+            counts["chats"] += 1
+        self._log("chat_started", {"log": session.log_path.name, "subscriber": subscriber, "lang": lang,
+                                   "visitor": visitor})
+        return chat
+
+    def _snap(self, chat: Chat) -> None:
+        s = chat.session
+        chat.snapshot = {"lines": [dict(line) for line in s.conversation], "cases": s.open_cases(),
+                         "subscriber": s.subscriber_id, "lang": s.lang, "on_shift": list(s.on_shift())}
+
+    def _run(self, chat: Chat, call: Callable[[], Any]) -> Any:
+        """One session call under the chat's lock; the snapshot is renewed when it ends. LogUnwritable closes the
+        chat with the session's existing line (A.8)."""
+        with chat.lock:
+            if chat.closed:
+                raise Refusal(409, "chat_closed", line=chat.closing_line)
+            chat.busy = True
+            try:
+                return call()
+            except live.LogUnwritable:
+                chat.closed, chat.closing_line = True, live.LOG_CLOSED
+                raise Refusal(409, "chat_closed", line=live.LOG_CLOSED) from None
+            finally:
+                try:
+                    self._snap(chat)
+                finally:
+                    chat.busy = False
+                    self._first_search()
+
+    def _first_search(self) -> None:
+        if not self.first_search_logged and self.retriever.seconds:
+            self.first_search_logged = True
+            self._log("first_search", {"search_s": self.retriever.seconds[0]},
+                      "the first search of the first chat after the warm-up (order 25a, E.2)")
+            self.echo(f"first search of the first chat: {self.retriever.seconds[0]:.2f} s")
+
+    def customer_call(self, chat: Chat, name: str, body: dict[str, Any], visitor: str) -> dict[str, Any]:
+        s = chat.session
+        if name == "say":
+            text = body.get("text")
+            if not isinstance(text, str):
+                raise Refusal(400, "bad_request")
+            counts = self._count(visitor)
+            if counts["messages"] >= self.settings.visitor_messages:
+                raise self._cap("visitor_messages", counts["messages"], self.settings.visitor_messages, visitor)
+            self._spend_check(visitor)
+            counts["messages"] += 1  # reads for news count against nothing (C.6)
+            return {"shown": self._run(chat, lambda: s.say(text))}
+        if name == "submit_otp" and not isinstance(body.get("code"), str):
+            raise Refusal(400, "bad_request")
+
+        def act() -> list[str]:
+            try:  # as onyx chat's _typed: an error in any command ends as a failed turn (order 20, part D)
+                if name == "send_otp":
+                    s.send_otp()
+                    return []
+                if name == "submit_otp":
+                    shown = s.submit_otp(body["code"])
+                    chat.phone["code"] = None
+                    return shown
+                return getattr(s, name)()
+            except live.LogUnwritable:
+                raise
+            except Exception as error:  # noqa: BLE001 - never a traceback
+                return s.turn_failed(error)
+        return {"shown": self._run(chat, act)}
+
+    def staff_call(self, chat: Chat, name: str, body: dict[str, Any], who: str, visitor: str) -> dict[str, Any]:
+        """Every staff action under the signed-in name `who`; a name in the body is never read (B.4)."""
+        s = chat.session
+        if name in {"release", "refuse"}:
+            case, reason = body.get("case"), body.get("reason")
+            if not isinstance(case, str):
+                raise Refusal(400, "bad_request")
+            if not isinstance(reason, str) or not reason.strip():
+                raise Refusal(400, "reason_needed")
+            call = (lambda: getattr(s, name)(case, who, reason.strip()))
+        elif name == "reply":
+            text = body.get("text")
+            if not isinstance(text, str) or not text.strip():
+                raise Refusal(400, "bad_request")
+            if len(text) > s.max_chars:
+                raise Refusal(400, "too_long")
+            call = (lambda: s.staff_reply(who, text))
+        else:  # ask_adviser: the same length cap, and it counts in the day's spend (C.4)
+            text = body.get("text")
+            if not isinstance(text, str) or not text.strip():
+                raise Refusal(400, "bad_request")
+            if len(text) > s.max_chars:
+                raise Refusal(400, "too_long")
+            self._spend_check(visitor)
+            return self._adviser(chat, text)
+        before = self._log_length(s)
+        try:
+            shown = self._run(chat, call)
+        except (KeyError, ValueError):  # no such case, or not open: a plain line
+            raise Refusal(409, "case_not_open") from None
+        refused = [e for e in self._log_since(s, before) if e["action"] in GATE_REFUSALS]
+        return {"shown": shown, "refused": refused[-1]["reason"] if refused else None}
+
+    def _adviser(self, chat: Chat, text: str) -> dict[str, Any]:
+        try:
+            result = self._run(chat, lambda: chat.session.ask_adviser(text))
+        except cost.SpendRefused:  # the session's own guard (C.4): a plain line on the staff page
+            return {"notice": "adviser_spend"}
+        except Refusal:
+            raise
+        except Exception:  # noqa: BLE001 - a plain line, never the error's text
+            return {"notice": "error"}
+        return {"adviser": adviser_view(result)}
+
+    @staticmethod
+    def _log_length(session: live.LiveSession) -> int:
+        return len(session.log_path.read_text(encoding="utf-8").splitlines())
+
+    @staticmethod
+    def _log_since(session: live.LiveSession, n: int) -> list[dict[str, Any]]:
+        return [json.loads(line) for line in session.log_path.read_text(encoding="utf-8").splitlines()[n:]]
+
+    # --- views ----------------------------------------------------------------------------------------------------
+
+    def customer_view(self, chat: Chat) -> dict[str, Any]:
+        snap = chat.snapshot
+        return {"lines": snap["lines"], "code": chat.phone["code"], "busy": chat.busy, "closed": chat.closed,
+                "closing_line": chat.closing_line, "max_chars": chat.session.max_chars, "lang": snap["lang"],
+                "subscriber": snap["subscriber"]}
+
+    def staff_view(self, chat: Chat) -> dict[str, Any]:
+        snap = chat.snapshot
+        return {"id": chat.id, "lines": snap["lines"], "cases": snap["cases"], "subscriber": snap["subscriber"],
+                "lang": snap["lang"], "on_shift": snap["on_shift"], "busy": chat.busy, "closed": chat.closed}
+
+    def open_cases(self) -> list[dict[str, Any]]:
+        return [{"chat": chat.id, "subscriber": chat.snapshot["subscriber"], "lang": chat.snapshot["lang"], **case}
+                for chat in list(self.chats.values()) for case in chat.snapshot["cases"]]
+
+    # --- staff sign-in (B) -----------------------------------------------------------------------------------------
+
+    def sign_in(self, name: Any, passcode: Any, visitor: str) -> str:
+        now = time.monotonic()
+        if self.waiting.get(visitor, 0) > now:
+            self._log("sign_in_wait", {"name": str(name)[:80], "visitor": visitor},
+                      "five wrong passcodes inside 10 minutes from this address: it waits 10 minutes")
+            raise Refusal(429, "sign_in_wait")
+        if self.passcode is None:
+            self._log("sign_in_refused", {"name": str(name)[:80], "visitor": visitor, "why": "no passcode set"})
+            raise Refusal(403, "sign_in_no_passcode")
+        if not isinstance(name, str) or name not in roster():
+            self._log("sign_in_refused", {"name": str(name)[:80], "visitor": visitor, "why": "not on any roster"})
+            raise Refusal(403, "sign_in_unknown_name")
+        given = passcode.encode("utf-8") if isinstance(passcode, str) else b""
+        # the same time whether right or wrong: both sides hashed to one length, then compare_digest
+        right = hmac.compare_digest(hashlib.sha256(given).digest(),
+                                    hashlib.sha256(self.passcode.encode("utf-8")).digest())
+        if not right:
+            recent = [t for t in self.wrong.get(visitor, []) if now - t < WRONG_WINDOW_S] + [now]
+            self.wrong[visitor] = recent
+            self._log("sign_in_refused", {"name": name, "visitor": visitor, "why": "wrong passcode",
+                                          "wrong_in_10_min": len(recent)})
+            if len(recent) >= WRONG_MAX:
+                self.waiting[visitor], self.wrong[visitor] = now + WAIT_S, []
+            raise Refusal(403, "sign_in_wrong")
+        self.wrong.pop(visitor, None)
+        token = secrets.token_urlsafe(32)
+        self.staff[token] = (name, now + STAFF_SECONDS)
+        self._log("sign_in", {"name": name, "visitor": visitor}, "a staff member signed in (demo sign-in)", actor=name)
+        return token
+
+    def signed_in(self, token: str | None) -> str | None:
+        entry = self.staff.get(token or "")
+        if entry is None:
+            return None
+        if entry[1] <= time.monotonic():
+            self.staff.pop(token, None)
+            return None
+        return entry[0]
+
+    def sign_out(self, token: str, visitor: str) -> None:
+        name, _ = self.staff.pop(token)
+        self._log("sign_out", {"name": name, "visitor": visitor}, "a staff member signed out", actor=name)
+
+    # --- ASGI --------------------------------------------------------------------------------------------------
+
+    async def __call__(self, scope: dict[str, Any], receive: Callable, send: Callable) -> None:
+        if scope["type"] == "lifespan":
+            while True:
+                message = await receive()
+                if message["type"] == "lifespan.startup":
+                    await send({"type": "lifespan.startup.complete"})
+                elif message["type"] == "lifespan.shutdown":
+                    await send({"type": "lifespan.shutdown.complete"})
+                    return
+        if scope["type"] != "http":
+            return
+        cookies: list[str] = []
+        try:
+            status, ctype, body = await self._handle(scope, receive, cookies)
+        except Refusal as refusal:
+            status, ctype = refusal.status, "application/json; charset=utf-8"
+            body = json.dumps({"notice": refusal.notice, **refusal.extra}, ensure_ascii=False).encode("utf-8")
+        except Exception as error:  # noqa: BLE001 - a plain line on the page, never a traceback or the error's text
+            self._log("server_error", {"error": type(error).__name__, "where": live._where(error)})
+            status, ctype, body = 500, "application/json; charset=utf-8", b'{"notice": "error"}'
+        headers = [(b"content-type", ctype.encode()), (b"content-length", str(len(body)).encode())]
+        headers += [(k.encode(), v.encode()) for k, v in SECURITY_HEADERS]
+        headers += [(b"set-cookie", c.encode()) for c in cookies]
+        await send({"type": "http.response.start", "status": status, "headers": headers})
+        await send({"type": "http.response.body", "body": body})
+
+    def _cookie(self, name: str, value: str, max_age: int | None = None) -> str:
+        parts = [f"{name}={value}", "Path=/", "HttpOnly", "SameSite=Strict"]
+        if max_age is not None:
+            parts.append(f"Max-Age={max_age}")
+        if self.settings.public:
+            parts.append("Secure")
+        return "; ".join(parts)
+
+    async def _handle(self, scope: dict[str, Any], receive: Callable, cookies: list[str]) -> tuple[int, str, bytes]:
+        method, path = scope["method"], scope["path"]
+        headers = {k.decode("latin-1").lower(): v.decode("latin-1") for k, v in scope.get("headers", [])}
+        jar = _cookies(headers.get("cookie", ""))
+        visitor = self._visitor(scope, headers)
+        if method == "GET":
+            if path in STATIC:
+                name, ctype = STATIC[path]
+                return 200, ctype, (PAGES / name).read_bytes()
+            if path == "/page_text.json":
+                return 200, "application/json; charset=utf-8", PAGE_TEXT.read_bytes()
+        if method == "POST":
+            origin = headers.get("origin")
+            own = f"{'https' if self.settings.public else 'http'}://{headers.get('host', '')}"
+            if origin != own:  # a request that changes anything comes from this site only (B.3)
+                raise Refusal(403, "forbidden")
+            body = await _read_body(headers, receive)
+        else:
+            body = {}
+        parts = [p for p in path.split("/") if p]
+        if parts[:1] == ["api"]:
+            return _json(await self._customer(method, parts[1:], body, jar, visitor, cookies))
+        if parts[:2] == ["staff", "api"]:
+            return _json(await self._staff(method, parts[2:], body, jar, visitor, cookies))
+        raise Refusal(404, "not_found")
+
+    async def _customer(self, method: str, parts: list[str], body: dict[str, Any], jar: dict[str, str],
+                        visitor: str, cookies: list[str]) -> Any:
+        if method == "GET" and parts == ["options"]:
+            return {"subscribers": list(tools.demo()["subscribers"]), "langs": ["en", "ar"],
+                    "max_chars": live.MAX_CHARS, "runs_link": self.settings.runs_link}
+        if method == "GET" and parts == ["roster"]:  # the sign-in form's list (ruling 4); synthetic names
+            return {"names": roster()}
+        if method == "POST" and parts == ["chat"]:
+            owner = jar.get("onyx_visitor")
+            if not owner or len(owner) > 64:
+                owner = secrets.token_urlsafe(24)
+                cookies.append(self._cookie("onyx_visitor", owner))
+            chat = await asyncio.to_thread(self.start_chat, str(body.get("subscriber", "")), str(body.get("lang", "")),
+                                           owner, visitor)
+            return {"id": chat.id, **self.customer_view(chat)}
+        if len(parts) >= 2 and parts[0] == "chat":
+            chat = self.chats.get(parts[1])
+            if chat is None or not hmac.compare_digest(chat.owner, jar.get("onyx_visitor", "")):
+                raise Refusal(404, "not_found")
+            if method == "GET" and len(parts) == 2:
+                return self.customer_view(chat)
+            if method == "POST" and len(parts) == 3 and parts[2] in CUSTOMER_CALLS:
+                return await asyncio.to_thread(self.customer_call, chat, parts[2], body, visitor)
+        raise Refusal(404, "not_found")
+
+    async def _staff(self, method: str, parts: list[str], body: dict[str, Any], jar: dict[str, str], visitor: str,
+                     cookies: list[str]) -> Any:
+        if method == "POST" and parts == ["sign_in"]:
+            token = self.sign_in(body.get("name"), body.get("passcode"), visitor)
+            cookies.append(self._cookie("onyx_staff", token, STAFF_SECONDS))
+            return {"name": self.staff[token][0]}
+        token = jar.get("onyx_staff", "")
+        who = self.signed_in(token)
+        if who is None:  # every staff route, reads included (B.5)
+            raise Refusal(401, "not_signed_in")
+        if method == "POST" and parts == ["sign_out"]:
+            self.sign_out(token, visitor)
+            cookies.append(self._cookie("onyx_staff", "", 0))
+            return {"signed_out": True}
+        if method == "GET" and parts == ["me"]:
+            return {"name": who}
+        if method == "GET" and parts == ["cases"]:
+            return {"cases": self.open_cases(), "chats": [self.staff_view(c)["id"] for c in self.chats.values()]}
+        if len(parts) >= 2 and parts[0] == "chat":
+            chat = self.chats.get(parts[1])
+            if chat is None:
+                raise Refusal(404, "not_found")
+            if method == "GET" and len(parts) == 2:
+                return self.staff_view(chat)
+            if method == "POST" and len(parts) == 3 and parts[2] in STAFF_CALLS:
+                return await asyncio.to_thread(self.staff_call, chat, parts[2], body, who, visitor)
+        raise Refusal(404, "not_found")
+
+
+def adviser_view(result: Any) -> dict[str, Any]:
+    """Fit check 6: an abstention carries answer INSUFFICIENT_EVIDENCE and the clauses searched; an answer carries the
+    adviser's proposals, each with its clause ids, its quoted words and the gate's verdict."""
+    if result.answer:
+        return {"answer": result.answer, "searched": result.searched, "gaps": result.gaps}
+    return {"answer": "", "proposals": [{"verb": p.verb, "target": p.target, "clause_ids": p.clause_ids,
+                                         "quote": p.quote, "rationale": p.rationale,
+                                         "message": str(p.args.get("message", "") or ""),
+                                         "verdict": v.verdict, "verdict_clause_ids": v.clause_ids}
+                                        for p, v in result.verdicts],
+            "held_for_a_person": result.pending is not None}
+
+
+def _cookies(header: str) -> dict[str, str]:
+    jar = {}
+    for part in header.split(";"):
+        name, sep, value = part.strip().partition("=")
+        if sep:
+            jar[name] = value
+    return jar
+
+
+def _json(value: Any) -> tuple[int, str, bytes]:
+    return 200, "application/json; charset=utf-8", json.dumps(value, ensure_ascii=False).encode("utf-8")
+
+
+async def _read_body(headers: dict[str, str], receive: Callable) -> dict[str, Any]:
+    """At most BODY_MAX bytes, refused before anything is read as JSON; the body must be one JSON object."""
+    try:
+        declared = int(headers.get("content-length", "0") or 0)
+    except ValueError:
+        raise Refusal(400, "bad_request") from None
+    if declared > BODY_MAX:
+        raise Refusal(413, "too_big")
+    raw, more = b"", True
+    while more:
+        message = await receive()
+        if message["type"] == "http.disconnect":
+            raise Refusal(400, "bad_request")
+        raw += message.get("body", b"")
+        more = message.get("more_body", False)
+        if len(raw) > BODY_MAX:
+            raise Refusal(413, "too_big")
+    if not raw.strip():
+        return {}
+    try:
+        value = json.loads(raw.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        raise Refusal(400, "bad_request") from None
+    if not isinstance(value, dict):
+        raise Refusal(400, "bad_request")
+    return value
+
+
+# --- command line ---------------------------------------------------------------------------------------------------
+
+def run_server(app: App, host: str, port: int) -> None:
+    import uvicorn
+
+    # no access log: it would print each visitor's address and each chat's id
+    uvicorn.run(app, host=host, port=port, access_log=False, log_level="warning", proxy_headers=False,
+                server_header=False, lifespan="on")
+
+
+def _cli(args) -> int:
+    from onyx import model as model_mod
+
+    sandbox, ours = bool(getattr(args, "sandbox", False)), bool(getattr(args, "live", False))
+    public = bool(getattr(args, "public", False))
+    if sandbox and ours:
+        print("--sandbox and --live: choose one; not started")
+        return 2
+    if sandbox and not args.out:
+        print("--sandbox needs --out (a folder of Sandbox logs only); not started")
+        return 2
+    passcode = staff_passcode()
+    if public and sandbox:
+        print("--public is refused on the ITU Sandbox model; not started")
+        return 2
+    if public and (passcode is None or len(passcode) < PASSCODE_MIN):
+        print(f"--public needs ONYX_STAFF_PASSCODE set ({PASSCODE_MIN} characters or more); not started")
+        return 2
+    settings = Settings(out=Path(args.out or "runs/local/app"), mode="sandbox" if sandbox else "live" if ours else "mock",
+                        public=public, visitor_chats=args.visitor_chats, visitor_messages=args.visitor_messages,
+                        day_chats=args.day_chats, day_usd=args.day_usd, runs_link=args.runs_link)
+    provider = model_mod.SANDBOX_PROVIDER if sandbox else ""
+    other = live.folder_providers(settings.out) - {provider}
+    if other:
+        print(f"{settings.out} holds logs of another provider ({', '.join(sorted(p or 'our key' for p in other))}); "
+              "not started")
+        return 2
+    try:
+        app = App(settings, passcode=passcode, echo=print)
+    except model_mod.MissingModelKey as missing:
+        print(missing)
+        return 2
+    except Exception as refused:  # noqa: BLE001 - one line, no traceback (the index is missing or stale)
+        print(f"{type(refused).__name__}: {refused}")
+        return 2
+    host = "0.0.0.0" if public else "127.0.0.1"
+    print(f"Mizan demo server (SYNTHETIC operator and subscribers), {settings.mode} model; logs in {settings.out}; "
+          f"http://{'<this host>' if public else '127.0.0.1'}:{args.port}/ (customer), /staff (staff)")
+    if passcode is None:
+        print("No ONYX_STAFF_PASSCODE set: the staff page refuses every sign-in.")
+    run_server(app, host, args.port)
+    return 0
+
+
+def register(subparsers) -> None:
+    parser = subparsers.add_parser("serve", help="the demo server: customer chat and staff page (final order 25a)")
+    parser.add_argument("--live", action="store_true", help="call the real model on our key (costs money)")
+    parser.add_argument("--sandbox", action="store_true", help="call the ITU Sandbox model (needs --out)")
+    parser.add_argument("--out", help="the log folder (default runs/local/app/)")
+    parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--public", action="store_true",
+                        help="listen on every address (needs a staff passcode of 12+ characters; not on the Sandbox)")
+    parser.add_argument("--visitor-chats", type=int, default=3, help="new chats per visitor per UTC day")
+    parser.add_argument("--visitor-messages", type=int, default=30, help="messages per visitor per UTC day")
+    parser.add_argument("--day-chats", type=int, default=40, help="new chats per UTC day, whole server")
+    parser.add_argument("--day-usd", type=float, default=5.0, help="spend per UTC day, whole server, our key")
+    parser.add_argument("--runs-link", default=RUNS_LINK, help="the recorded runs page named in a cap notice")
+    parser.set_defaults(func=_cli)
