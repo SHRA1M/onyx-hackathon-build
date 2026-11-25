@@ -1,22 +1,20 @@
 # Working brief: onyx-hackathon-build
 
-Updated 2026-11-25 (Opus, wrap). Handover for the next session.
+Updated 2026-11-26 (Opus, wrap). Handover for the next session.
 
 ## Objective
 
-Finish final order 26 (the reply follows the message language). Code, tests and suite are done on branch `final-reply-language` (pushed, no PR). The eight Sandbox check chats stopped at the first call: `HTTP Error 403: Forbidden`. Interim report-back: `docs/report-back/2026-11-25-final-order-26-reply-language-interim.md`.
+None open here. Final order 26 is finished and merged (PR #41, `final` at `22c42dc`). The next session starts from `final` and waits for an order from hq.
 
-## Open questions (Iyas brings the answers)
+## What hq is writing (per `final-order-26-read-ruling-2026-11-26-fable.md`)
 
-1. May a fresh Sandbox key be made in Iyas's Chrome (Bedrock, Frankfurt, API keys, short-term) and the saved file replaced, though the saved key was only 5.1 hours old when refused?
-2. Move the failed log `runs/check-order26/C1-S1-en.jsonl` to `runs/_failed/check-order26/`? `scripts/check_order26.py` refuses to run while any log is in `runs/check-order26/`.
+1. Order 25b: the customer sentences, plus two items from the order-26 read. (a) C8: after the sale is carried out, the last line shown still says "Please complete the OTP"; no line says the bundle was added. Its fit check confirms it on `final` first. (b) The complaint acknowledgement is one language when the record says unknown; ruled for now: both languages, the message's first.
+2. The reach run (its own order, 2026-11-27): it also counts how often care proposes a sale on a question that only asks (C1 twice, C2 once in order 26's chats).
 
-## Next moves
+## Things to know
 
-1. With the answers: run `uv run --with sentence-transformers==6.2.0 python -X utf8 scripts/check_order26.py` (about 15 minutes; watch `runs/check-order26/progress.txt`, stop at 5 quiet minutes), then `--read` (prints and the ten D.6 lines).
-2. One round: if a D.6 line is not met, report it and change nothing.
-3. Final report-back opening with the ten D.6 lines and the order's six "Known and left" lines word for word; force-add the prints file and `progress.txt`; commit, push, open the PR into `final`. Do not merge.
-4. Deadline: ready for a PR by 2026-11-27 21:00 Amman. The Sandbox closes 2026-11-28 23:59 CET.
+- Sandbox runs: key from `C:\Users\SUPER\.config\onyx\sandbox-key.txt` (made 21:41 UTC 2026-11-25, good until about 09:41 UTC 2026-11-26 at most). Launch with `uv run --with sentence-transformers==6.2.0`. Sandbox closes 2026-11-28 23:59 CET.
+- A dead launch of a check run goes to `runs/<check-folder>/_died/`, never `runs/_failed/`.
 
 ## Other open (hq)
 

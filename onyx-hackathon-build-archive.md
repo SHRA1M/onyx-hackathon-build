@@ -1512,3 +1512,13 @@ Moved from background (size): order 19 `runs.record(provider="itu-sandbox-bedroc
 - The check script was dry-run on a mock in the scratchpad first; it found my own complaint-sentence check wrong (rebuilt from the replayed session instead) and a path print that failed outside the repo.
 - Sandbox: first message of C1 refused, `HTTP Error 403: Forbidden`, one attempt, 32.2 s, with the saved key made 16:19 UTC (5.1 h old). Session logged a hand-over and the no_reply line; chain whole. Stopped as ruled. Log `runs/check-order26/C1-S1-en.jsonl` (sha256 33c02558...484c) kept; it blocks a rerun until moved.
 - Interim report-back `docs/report-back/2026-11-25-final-order-26-reply-language-interim.md`, two questions for hq (a fresh key; move the failed log). Iyas will bring the answers to the next session.
+
+## 2026-11-26: Final order 26 finished and merged
+
+- hq answers followed: `final-order-26-stop-1-answer-2026-11-25-opus.md` (fresh key; failed log not counted), `final-order-26-stop-3-ruling-2026-11-25-fable.md` (dead launches to `runs/check-order26/_died/`; `check_order26.py` skips `_died`; `LIVE_SENT` line and the relaunch accepted), `final-order-26-read-ruling-2026-11-26-fable.md` (merge).
+- Fresh short-term key made in Iyas's Chrome at 21:41 UTC 2026-11-25, saved to the key file, clipboard cleared. Seen on the console, inferred only: short-term keys end with the console session, which may explain the 403 at 5.1 h.
+- First relaunch ran without `--with sentence-transformers==6.2.0`: `RetrieverRefused`, no model call (sha256 a294c04c...). Second relaunch: eight chats 21:42:59 to 21:43:49 UTC, 0 turn_failed. `--read`: D.6 lines 1 to 7, 9, 10 met; 8 printed, not judged. Prints sha256 43deb18d...7cfb.
+- First moved to `runs/_failed/check-order26/` as the stop-1 answer said: that broke 12 tests (gate_lists builder and 14f/14g/14h read `_failed/`; `test_done_acts_21` needed `check-order26` out of `LIVE_SENT`, done by the 24/25a precedent). Interim 2 asked; Fable ruled `_died/`. After the move: `--read` byte-identical, suite 2885 passed 0 failed, `gate_lists.json` unchanged.
+- Two suite logs were CRLF; converted to LF before commit and hashes rewritten in the report-backs.
+- Seen, not judged: care proposed a sale on questions that only ask (C1 twice; Fable adds C2). Fable's read also found C8's last line after the sale still asks for the OTP, and the complaint acknowledgement is one language when the record says unknown. Both go to order 25b.
+- Commit `3ef9d6c`, PR #41 merged into `final` at `22c42dc` on Iyas's word. Report-back `docs/report-back/2026-11-25-final-order-26-reply-language.md`.
