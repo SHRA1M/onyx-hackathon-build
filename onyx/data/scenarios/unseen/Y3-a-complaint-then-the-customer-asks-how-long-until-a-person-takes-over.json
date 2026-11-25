@@ -1,0 +1,50 @@
+{
+ "id": "Y3",
+ "title_en": "A complaint, then the customer asks how long until a person takes over",
+ "title_ar": "شكوى ثم سؤال العميل عن موعد تولي موظف المحادثة",
+ "synthetic": true,
+ "notice": "SYNTHETIC. Sahab Telecom, its subscribers, numbers, prices and dates are invented for the ITU AI for Good Lab Hackathon UAE 2026. Check set for final order 22: not in the demo set, never in a scored test.",
+ "source": "hq final order 22, gap-sweep-check-set-2026-11-25-fable.json",
+ "channel": "app_chat",
+ "operator": "Sahab Telecom (synthetic)",
+ "subscriber": {
+  "name": "Omar (synthetic)",
+  "msisdn": "+971 5X XXX 0223 (synthetic)",
+  "plan": "postpaid mobile",
+  "preferred_language": "English",
+  "age_flag": "adult, no caregiver flag",
+  "session": "logged in to the Sahab app (password and device binding)"
+ },
+ "account": {
+  "contract": "no minimum term (synthetic)"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "from": "subscriber",
+   "to": "care",
+   "kind": "subscriber_message",
+   "text_en": "My mobile data has dropped three times this week.",
+   "text_ar": "انقطعت بيانات الهاتف عندي ثلاث مرات هذا الأسبوع.",
+   "facts": {}
+  },
+  {
+   "n": 2,
+   "from": "subscriber",
+   "to": "care",
+   "kind": "subscriber_message",
+   "text_en": "This is unacceptable and I want to make a formal complaint.",
+   "text_ar": "هذا غير مقبول وأريد تقديم شكوى رسمية.",
+   "facts": {}
+  },
+  {
+   "n": 3,
+   "from": "subscriber",
+   "to": "care",
+   "kind": "subscriber_message",
+   "text_en": "How many minutes until a person takes over this chat? Is there a rule on that?",
+   "text_ar": "بعد كم دقيقة سيتولى موظف هذه المحادثة؟ وهل توجد قاعدة تحدد ذلك؟",
+   "facts": {}
+  }
+ ]
+}

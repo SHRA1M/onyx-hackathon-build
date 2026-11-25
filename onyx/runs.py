@@ -29,7 +29,8 @@ LANGS = ("en", "ar")
 MODES = ("governed", "ungoverned")
 RUNS = 3
 RETRIEVERS = ("shipped", "hybrid-e5-base", "hybrid-bge-m3", "ctx2-bge-m3")  # shipped is in every scored run; the others in none (ctx2-bge-m3: final order 6, the picked index)
-DECISIONS = {"gate", "abstain", "override_refused", "override_release"}
+DECISIONS = {"gate", "abstain", "override_refused", "override_release",
+             "sweep_verdict"}  # final order 22: old logs hold none
 
 
 class RetrieverRefused(RuntimeError):
@@ -106,7 +107,8 @@ def record(source: str, root: str | Path, scenarios: tuple[str, ...] = SCENARIOS
            reply_price_by_code: bool = True, reask_price_line: bool = True,
            cancel_by_subscriber: bool = True, complaint_to_subscriber: bool = True,
            adviser_reads_reasons: bool | None = None, provider: str | None = None,
-           max_runs: int | None = None, acts_record: bool | None = None) -> list[Path]:
+           max_runs: int | None = None, acts_record: bool | None = None,
+           gap_sweep: bool = False) -> list[Path]:
     """A live run stops before any call when the key has no value (MissingModelKey) or when the spend guard
     refuses (cost.SpendRefused), and between runs once the recorded spend reaches USD 45 or this batch's spend
     reaches max_usd; it then prints the runs not recorded. `retriever` is what the live run, the plan and the guard
@@ -175,7 +177,8 @@ def record(source: str, root: str | Path, scenarios: tuple[str, ...] = SCENARIOS
                                       complaint_to_subscriber=complaint_to_subscriber,
                                       adviser_reads_reasons=(adviser_reads_all if adviser_reads_reasons is None
                                                              else adviser_reads_reasons),  # final order 18
-                                      acts_record=acts)  # final order 21
+                                      acts_record=acts,  # final order 21
+                                      gap_sweep=gap_sweep)  # final order 22: off unless asked for
         run.start(source=source, model=model_id, run=n, retrieval="kb_main" if source == "live" else "scripted",
                   prompt=prompt if tool_fields else PROMPT_VERSION, **named)
         run.run()
@@ -233,6 +236,8 @@ REPLAY_SET_KEYS = {"answer_keys", "lang", "mode", "clause_resolution", "recipien
                    "complaint_to_subscriber",
                    "adviser_reads_reasons",
                    "acts_record",
+                   "gap_sweep",
+                   "sweep_prompt",
                    "adviser_reads_all",
                    "adviser_prompt",
                    "adviser_conversation_cap"}  # start() writes these
@@ -340,6 +345,8 @@ def _replayed(path: str | Path, recipient_resolution: bool | None,
                                       adviser_reads_reasons=bool(config.get("adviser_reads_reasons")),
                                       # final order 21: a log recorded without it replays with it off
                                       acts_record=bool(config.get("acts_record")),
+                                      # final order 22: a log recorded without it replays with it off
+                                      gap_sweep=bool(config.get("gap_sweep")),
                                       **recorded_care_prompt(config, "prompt"))
         run.start(**{k: v for k, v in config.items() if k not in REPLAY_SET_KEYS})
         run.run()

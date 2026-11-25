@@ -42,7 +42,7 @@ from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
 from typing import Any
 
-from onyx import audit, data, gate, identifiers, terms, tools
+from onyx import audit, data, gate, identifiers, sweep, terms, tools
 from onyx.agents import AGENTS, Adviser
 from onyx.agents.base import INSUFFICIENT_EVIDENCE, PROMPT_V6_6, PROMPT_V7, AgentOutput, Proposal, Retriever
 from onyx.model import UNAVAILABLE, Model, attempts_made
@@ -343,7 +343,7 @@ class Coordinator:
                  notice_reask: bool = False, message_reask: bool = False, reask_same_act: bool = False,
                  reply_price_by_code: bool = False, reask_price_line: bool = False,
                  cancel_by_subscriber: bool = False, complaint_to_subscriber: bool = False,
-                 adviser_reads_reasons: bool = False, acts_record: bool = False) -> None:
+                 adviser_reads_reasons: bool = False, acts_record: bool = False, gap_sweep: bool = False) -> None:
         check_acts_pair(tool_fields, prompt, acts_record)  # final order 21: before anything is written
         self.acts_record = acts_record  # final order 21: off only to replay a log recorded without it
         if lang not in {"en", "ar"}:
@@ -353,6 +353,9 @@ class Coordinator:
         if adviser_reads_reasons and not adviser_reads_all:
             raise ValueError("adviser_reads_reasons is on only with adviser_reads_all (final order 18)")
         self.adviser_reads_reasons = adviser_reads_reasons  # final order 18: off only to replay a log without it
+        if gap_sweep and not (adviser_reads_all and adviser_reads_reasons):
+            raise ValueError("gap_sweep is on only with adviser_reads_all and adviser_reads_reasons (final order 22)")
+        self.gap_sweep = gap_sweep  # final order 22: off by default, for new runs too
         if dates_by_code and not tool_fields:
             raise ValueError("dates_by_code is on only with tool_fields (final order 14b: the field is a tool field)")
         self.dates_by_code = dates_by_code  # final order 14b: off only to replay a log recorded without it
@@ -434,6 +437,8 @@ class Coordinator:
                                                 **({"adviser_reads_reasons": True} if self.adviser_reads_reasons
                                                    else {}),  # final order 18
                                                 **({"acts_record": True} if self.acts_record else {}),  # order 21
+                                                **({"gap_sweep": True, "sweep_prompt": sweep.SWEEP_PROMPT}
+                                                   if self.gap_sweep else {}),  # final order 22
                                                 **({"adviser_reads_all": True, "adviser_prompt": PROMPT_V7,
                                                     "adviser_conversation_cap": ADVISER_CONVERSATION_CAP}
                                                    if self.adviser_reads_all else {}),
@@ -462,7 +467,18 @@ class Coordinator:
 
     def run(self, until: int | None = None) -> list[StepResult]:
         steps = [s for s in self.scenario["steps"] if until is None or s["n"] <= until]
-        return [self.step(s) for s in steps]
+        results = [self.step(s) for s in steps]
+        if self.gap_sweep and until is None:  # final order 22: after the last step; a run stopped early has none
+            self.run_sweep()
+        return results
+
+    def run_sweep(self) -> None:
+        """Final order 22: one call per register item over this run's whole log, its events written in register
+        order after all have returned. Changes no verdict, no shown line, no earlier event."""
+        events = [json.loads(x) for x in self.log.path.read_text(encoding="utf-8").splitlines()]
+        model = self.agents["adviser"].model  # the run's own model
+        for event in sweep.sweep(events, self.senders, model, self.sid):
+            self.log.append(event)
 
     def inject(self, text: str, to: str = "adviser") -> StepResult:
         """A step added at run time (order Task 7, live step). It goes to the adviser as a question."""

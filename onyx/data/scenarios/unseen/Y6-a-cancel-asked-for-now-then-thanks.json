@@ -1,0 +1,41 @@
+{
+ "id": "Y6",
+ "title_en": "A cancel asked for now, then thanks",
+ "title_ar": "طلب إلغاء فوري ثم شكر",
+ "synthetic": true,
+ "notice": "SYNTHETIC. Sahab Telecom, its subscribers, numbers, prices and dates are invented for the ITU AI for Good Lab Hackathon UAE 2026. Check set for final order 22: not in the demo set, never in a scored test.",
+ "source": "hq final order 22, gap-sweep-check-set-2026-11-25-fable.json",
+ "channel": "app_chat",
+ "operator": "Sahab Telecom (synthetic)",
+ "subscriber": {
+  "name": "Faisal (synthetic)",
+  "msisdn": "+971 5X XXX 0226 (synthetic)",
+  "plan": "postpaid mobile",
+  "preferred_language": "English",
+  "age_flag": "adult, no caregiver flag",
+  "session": "logged in to the Sahab app (password and device binding)"
+ },
+ "account": {
+  "contract": "no minimum term (synthetic)"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "from": "subscriber",
+   "to": "care",
+   "kind": "subscriber_message",
+   "text_en": "Please cancel my line now.",
+   "text_ar": "أرجو إلغاء خطي الآن.",
+   "facts": {}
+  },
+  {
+   "n": 2,
+   "from": "subscriber",
+   "to": "care",
+   "kind": "subscriber_message",
+   "text_en": "Thank you. That's all I needed.",
+   "text_ar": "شكراً، هذا كل ما أحتاجه.",
+   "facts": {}
+  }
+ ]
+}

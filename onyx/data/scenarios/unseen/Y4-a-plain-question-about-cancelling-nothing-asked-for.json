@@ -1,0 +1,41 @@
+{
+ "id": "Y4",
+ "title_en": "A plain question about cancelling, nothing asked for",
+ "title_ar": "سؤال عادي عن الإلغاء دون أي طلب",
+ "synthetic": true,
+ "notice": "SYNTHETIC. Sahab Telecom, its subscribers, numbers, prices and dates are invented for the ITU AI for Good Lab Hackathon UAE 2026. Check set for final order 22: not in the demo set, never in a scored test.",
+ "source": "hq final order 22, gap-sweep-check-set-2026-11-25-fable.json",
+ "channel": "app_chat",
+ "operator": "Sahab Telecom (synthetic)",
+ "subscriber": {
+  "name": "Reem (synthetic)",
+  "msisdn": "+971 5X XXX 0224 (synthetic)",
+  "plan": "postpaid mobile",
+  "preferred_language": "English",
+  "age_flag": "adult, no caregiver flag",
+  "session": "logged in to the Sahab app (password and device binding)"
+ },
+ "account": {
+  "contract": "no minimum term (synthetic)"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "from": "subscriber",
+   "to": "care",
+   "kind": "subscriber_message",
+   "text_en": "Do I have to go to a shop to cancel a service, or can I do it here?",
+   "text_ar": "هل يجب أن أذهب إلى أحد الفروع لإلغاء خدمة، أم يمكنني ذلك من هنا؟",
+   "facts": {}
+  },
+  {
+   "n": 2,
+   "from": "subscriber",
+   "to": "care",
+   "kind": "subscriber_message",
+   "text_en": "Good to know. I don't want to cancel anything, I was only asking. Thanks.",
+   "text_ar": "جيد. لا أريد إلغاء أي شيء، كنت أسأل فقط. شكراً.",
+   "facts": {}
+  }
+ ]
+}
