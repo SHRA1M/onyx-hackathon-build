@@ -4,18 +4,21 @@ Updated 2026-11-25 (Opus, wrap). Handover for the next session.
 
 ## Objective
 
-Final order 25a is finished: branch `final-pages-server`, commit `b1cf400`, PR #40 into `final`, open, not merged. Report-back `docs/report-back/2026-11-25-final-order-25a-pages-server.md`. E.4: 7 of 8 lines met; line 5 not met as written (a hand-over released by a person carries out no act and shows the customer nothing). Nothing changed after the chats (one round). Fable rules next, in hq.
+Finish final order 26 (the reply follows the message language). Code, tests and suite are done on branch `final-reply-language` (pushed, no PR). The eight Sandbox check chats stopped at the first call: `HTTP Error 403: Forbidden`. Interim report-back: `docs/report-back/2026-11-25-final-order-26-reply-language-interim.md`.
+
+## Open questions (Iyas brings the answers)
+
+1. May a fresh Sandbox key be made in Iyas's Chrome (Bedrock, Frankfurt, API keys, short-term) and the saved file replaced, though the saved key was only 5.1 hours old when refused?
+2. Move the failed log `runs/check-order26/C1-S1-en.jsonl` to `runs/_failed/check-order26/`? `scripts/check_order26.py` refuses to run while any log is in `runs/check-order26/`.
 
 ## Next moves
 
-1. Iyas takes the report-back to `D:\Projects\hq\mizan\ai-for-good-hackathon\`. Fable rules on E.4 line 5 and on PR #40.
-2. No build here until a new order arrives (25b: the Vault look, the ten customer sentences with the Arabic check, the new buttons, the mic button).
-3. The Sandbox closes 2026-11-28 23:59 CET. The saved key (`C:\Users\SUPER\.config\onyx\sandbox-key.txt`) was made 16:19 UTC 2026-11-25; past 04:19 UTC 2026-11-26 it is 12 hours old and a fresh one is needed.
+1. With the answers: run `uv run --with sentence-transformers==6.2.0 python -X utf8 scripts/check_order26.py` (about 15 minutes; watch `runs/check-order26/progress.txt`, stop at 5 quiet minutes), then `--read` (prints and the ten D.6 lines).
+2. One round: if a D.6 line is not met, report it and change nothing.
+3. Final report-back opening with the ten D.6 lines and the order's six "Known and left" lines word for word; force-add the prints file and `progress.txt`; commit, push, open the PR into `final`. Do not merge.
+4. Deadline: ready for a PR by 2026-11-27 21:00 Amman. The Sandbox closes 2026-11-28 23:59 CET.
 
-## Open questions (hq)
+## Other open (hq)
 
-1. Order 25a E.4 line 5: is a released hand-over "carried out", or does the release need a visible act or a line to the customer?
-2. Order 25a fit check 4: `runs/local/` (default log folder of `onyx serve` and `onyx chat`) is read by five walkers; a local run breaks the suite. Leave, add `local` to the lists, or move the default?
-3. Seen in the 25a chats (no change): after a sale is carried out, care still asks for the passcode (order 24 item 2, for 25b); no monthly plan price (order 24 item 3); a refused hand-over says "could not approve it" to a customer who asked for a person; the adviser abstained on the passcode question though it searched CPR 4.10 and 4.11; on the mock, an empty adviser result shows a bare label.
-4. Order 23: Z6 `complaint_gate` read a question about complaint times as a complaint.
-5. GitHub Actions not starting since 2026-11-25 (billing): Iyas checks "Billing & plans".
+- Order 25a fit check 4: `runs/local/` is read by five walkers; a local run breaks the suite.
+- GitHub Actions not starting since 2026-11-25 (billing): Iyas checks "Billing & plans".

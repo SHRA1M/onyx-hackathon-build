@@ -70,20 +70,22 @@ def live_settings() -> dict[str, Any]:
     chat` read them. They equal the recorded final runs' (the order 21 and 23 check runs: retriever ctx2-bge-m3, care
     prompt v6.6 with acts_record, adviser_reads_all with adviser_reads_reasons, every by-code and re-ask flag on), except
     the fields in RULED_DIFFERENT: authority_hold off (Fable, 2026-11-25, ruling 2), sent_by_code on in live only
-    (order 14i), gap_sweep off in both."""
+    (order 14i), gap_sweep off in both. Final order 26: reply_follows_message on in live only (a recorded run has one
+    language by construction)."""
     return {"retriever": "ctx2-bge-m3", "prompt": PROMPT_V6_6, "acts_record": True,
             "adviser_reads_all": True, "adviser_reads_reasons": True,
             "dates_by_code": True, "facts_by_code": True, "message_by_code": True, "notice_by_code": True,
             "data_by_code": True, "notice_reask": True, "message_reask": True, "reask_same_act": True,
             "reply_price_by_code": True, "reask_price_line": True, "cancel_by_subscriber": True,
             "complaint_to_subscriber": True,
-            "authority_hold": False, "sent_by_code": True, "gap_sweep": False}
+            "authority_hold": False, "sent_by_code": True, "gap_sweep": False,
+            "reply_follows_message": True}
 
 
 SETTINGS = live_settings()
 # Final order 24, A.3: the only run_start fields where a live session may differ from a recorded run. The flags ruled
 # different, then the fields that name the session itself: its source, kind, subscriber, caps, provider and the run.
-RULED_DIFFERENT = ("authority_hold", "sent_by_code", "gap_sweep",
+RULED_DIFFERENT = ("authority_hold", "sent_by_code", "gap_sweep", "reply_follows_message",
                    "source", "session", "subscriber", "spend_cap_usd", "max_chars", "no_act_cap", "conversation_cap",
                    "provider", "run")
 
@@ -200,6 +202,18 @@ def mask(text: str, ids: dict[str, str] | None = None) -> tuple[str, list[str]]:
     return text, found
 
 
+def turn_language(typed: str, current: str) -> tuple[str, float, float]:
+    """Final order 26, ruling 3: the language of one typed message, from its letters as typed (before the mask), and
+    the Arabic and Latin shares of its letters (gate.letter_shares). Arabic share at or above gate.LANGUAGE_SHARE:
+    Arabic. Else any Latin letter: English. Else (digits, signs, no letters): `current` is kept."""
+    arabic, latin = gate.letter_shares(typed)
+    if arabic >= gate.LANGUAGE_SHARE:
+        return "ar", arabic, latin
+    if latin > 0:
+        return "en", arabic, latin
+    return current, arabic, latin
+
+
 def complaint_forms() -> list[dict[str, Any]]:
     return live_text()["complaint_words"]["forms"]
 
@@ -261,7 +275,8 @@ class LiveSession:
                  complaint_to_subscriber: bool = SETTINGS["complaint_to_subscriber"],
                  adviser_reads_reasons: bool | None = None, acts_record: bool | None = None,
                  authority_hold: bool = SETTINGS["authority_hold"],
-                 retriever_name: str | None = SETTINGS["retriever"], provider: str | None = None) -> None:
+                 retriever_name: str | None = SETTINGS["retriever"], provider: str | None = None,
+                 reply_follows_message: bool = SETTINGS["reply_follows_message"]) -> None:
         """Final order 24, A: the defaults are live_settings(). adviser_reads_reasons follows adviser_reads_all and
         acts_record follows the v6.6 prompt when not set, as before. retriever_name is written on run_start as a
         recorded run writes it (None: not written, for the replay of an older log). provider (B): the Sandbox road; the
@@ -281,6 +296,9 @@ class LiveSession:
             raise ValueError(f"{self.log_path.parent} holds logs of another provider "
                              f"({', '.join(sorted(p or 'our key' for p in other))}); nothing written")
         self.recorded_references: list[str] | None = None  # final order 24, C.3: set by replay_session only
+        self.reply_follows_message = reply_follows_message  # final order 26
+        self.preferred_language = record["subscriber"].get("preferred_language")
+        self.recorded_languages: list[dict[str, Any]] | None = None  # final order 26, C: set by replay_session only
         self.notes: list[str] = []  # the guard's estimate lines
         price_as = price_as or getattr(model, "model", "")
         self.spend_cap_usd = spend_cap_usd
@@ -326,6 +344,7 @@ class LiveSession:
         self.coordinator.start(source=source, session="live", subscriber=subscriber_id, prompt_version=prompt,
                                model=guarded.model, spend_cap_usd=spend_cap_usd, max_chars=max_chars,
                                no_act_cap=NO_ACT_CAP, conversation_cap=CONVERSATION_CAP, **named,
+                               **({"reply_follows_message": True} if reply_follows_message else {}),
                                **({"provider": provider} if provider is not None else {}))
         self._open()
 
@@ -373,6 +392,30 @@ class LiveSession:
         key = "otp" if "an OTP completed" in texts else "terms" if "acceptance of the terms" in texts else "other"
         return self.text["why"][key][self.lang]
 
+    def _turn_language(self, typed: str, call: str) -> str:
+        """Final order 26, B: the language of a typed message (turn_language), logged as one `turn_language` event
+        with the two shares, never the text. On replay the recorded event is taken, in order (the logged text is
+        masked, so its letters are not the typed ones)."""
+        before = self.lang
+        if self.recorded_languages is not None:
+            recorded = self.recorded_languages.pop(0)
+            lang, arabic, latin = recorded["language"], recorded["arabic_share"], recorded["latin_share"]
+        else:
+            lang, arabic, latin = turn_language(typed, before)
+            arabic, latin = round(arabic, 4), round(latin, 4)
+        self.log.append({"actor": "coordinator", "action": "turn_language", "entity_type": "session",
+                         "entity_id": self.coordinator.sid,
+                         "new_value": {"language": lang, "arabic_share": arabic, "latin_share": latin,
+                                       "before": before, "kept": not arabic and not latin, "call": call,
+                                       "preferred_language": self.preferred_language},
+                         "source": "onyx/live.py turn_language",
+                         "reason": "the reply follows the language of the message, read from its letters by code "
+                                   "(final order 26)"})
+        return lang
+
+    def _set_language(self, lang: str) -> None:
+        self.lang = self.coordinator.lang = lang
+
     def _call(self, call: str, **args: Any) -> None:
         self.log.append({"actor": "session", "action": "session_call", "entity_type": "session",
                          "entity_id": self.coordinator.sid, "new_value": {"call": call, **args},
@@ -402,6 +445,8 @@ class LiveSession:
         only, under 14i's flag: the logged text is already masked, so the kinds the mask found are the logged ones.
         Final order 20, part D: anything that goes wrong in the turn ends in no_reply and a hand-over case."""
         try:
+            if self.reply_follows_message:  # final order 26: first, before the length check and the mask
+                self._set_language(self._turn_language(typed, "say"))
             return self._say_turn(typed, recorded_masked)
         except LogUnwritable:
             raise
@@ -714,7 +759,17 @@ class LiveSession:
 
     def ask_adviser(self, text: str, recorded_masked: list[str] | None = None) -> StepResult:
         """E.5: a question to the adviser, as Coordinator.inject sends it (kind inject, to the adviser), numbered in
-        this session's steps."""
+        this session's steps. Final order 26: under reply_follows_message the question's language is used for this
+        call only; the customer's is put back after it, also when it fails."""
+        customer = self.lang
+        try:
+            if self.reply_follows_message:
+                self._set_language(self._turn_language(text, "ask_adviser"))
+            return self._ask_adviser(text, recorded_masked)
+        finally:
+            self._set_language(customer)
+
+    def _ask_adviser(self, text: str, recorded_masked: list[str] | None = None) -> StepResult:
         text, masked = mask(text, self.ids)
         if recorded_masked is not None and self.ids is not None:  # replay only, as in say
             masked = list(recorded_masked)
@@ -794,8 +849,11 @@ def replay_session(path: str | Path, into: str | Path, facts_by_code: bool | Non
                           acts_record=bool(config.get("acts_record")),  # final order 21
                           authority_hold=bool(config.get("authority_hold")),  # final order 24
                           retriever_name=config.get("retriever"), provider=config.get("provider"),
+                          reply_follows_message=bool(config.get("reply_follows_message")),  # final order 26
                           **runs.recorded_care_prompt(config, "prompt_version"))
     session.recorded_references = [e["entity_id"] for e in events if e["action"] == "complaint_reference_issued"]
+    if session.reply_follows_message:  # final order 26, C: each turn's language from the log, never the masked text
+        session.recorded_languages = [e["new_value"] for e in events if e["action"] == "turn_language"]
     for agent in session.coordinator.agents.values():
         agent.model = _Unguarded(agent.model)
     for e in events:

@@ -41,7 +41,7 @@ CANDIDATE_ROOT = "_superseded"
 SKIP_ROOTS = ("check-order5", "check-order9", "check-order10", "check-order11",
               "check-order12", "final-cold-2026-11", "check-order14b",
               "check-order14c", "check-order14j", "check-order14k", "check-order17", "check-order17a", "check-order17a-2", "check-order17b", "check-order17d", "check-order17e", "final-unseen-2-2026-11",
-              "final-2026-11", "final-2026-11-u-ungoverned", "check-order18", "sandbox-check-order19", "check-order21", "check-order22", "check-order23", "check-order24", "check-order25a")  # check runs and the cold runs, not scored
+              "final-2026-11", "final-2026-11-u-ungoverned", "check-order18", "sandbox-check-order19", "check-order21", "check-order22", "check-order23", "check-order24", "check-order25a", "check-order26")  # check runs and the cold runs, not scored
 # (final orders 5, 9, 10, 11, 12; final order 14 allows skipping its folder as order 9 did; 14b's re-run of U1;
 # 14c's re-run of U6; 14j's and 14k's checks, answer to the 14k interim 2026-11-22)
 # final order 15: the re-record and its U baseline, skipped as order 14 did (order 15, build item 4; 2026-11-23)
