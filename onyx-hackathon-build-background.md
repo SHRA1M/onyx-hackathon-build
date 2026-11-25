@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-11-24 (wrap: order 20 accepted and merged, PR #36).
+Updated 2026-11-25 (wrap: order 21 built in part on `final-done-acts`, not finished).
 
 ## What this is
 
@@ -67,7 +67,7 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 - The session's permission check refuses `gh pr merge`, force-push, Pages and visibility changes: Iyas runs them as one `! ` line (2026-11-09).
 
 - An annex paragraph with Arabic and no Latin letters builds right-to-left (`_rtl`, `docs/build_report.py`). Arabic inside an English annex paragraph scrambles in Word.
-- Never pipe a long build through `tail`: it hid the errors of a 47-minute Task 47 build.- Any change to `kb/chunks`, a scenario's text or a mandate's documents fails `eval` until `kb ingest` and `eval` run with both indexes on this PC (`StaleMeasurement`). `kb_main` holds 161 chunks since 2026-11-04.
+- Any change to `kb/chunks`, a scenario's text or a mandate's documents fails `eval` until `kb ingest` and `eval` run with both indexes on this PC (`StaleMeasurement`). `kb_main` holds 161 chunks since 2026-11-04.
 
 - Recorded spend USD 36.11 against the USD 45 stop; the API organisation holds USD 100 promotional credit (granted 2026-10-27, expires 2026-11-25). `record`'s estimate counts both languages even when one is skipped. Outside S1 to S5 the guard underestimates about fourfold (USD 1.71 for 96 care calls that cost about USD 7.42): price from C5's care calls, USD 0.0682 en, 0.0864 ar.
 - A U-scenario records through `runs.record` with the path `unseen/<file>` as its scenario, no code; the `record` CLI refuses it (2026-11-06).
@@ -93,10 +93,11 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 - Final orders 14e to 14k, 17a to 17f: merged into `final`. Flags on for new runs and live: `facts_by_code`, `message_by_code`, `notice_by_code`, `data_by_code`, `notice_reask`, `reply_price_by_code` (17c), `reask_price_line` (17e), `cancel_by_subscriber` and `complaint_to_subscriber` (17f); `adviser_reads_reasons` (18, follows `adviser_reads_all`); `sent_by_code` live only. Care prompt v6.5. Order 15 (PR #33) is the latest scored re-record. Details: archive.
 - Skip lists: `check-order14j`, `check-order14k`, `check-order17`, `check-order17a`, `check-order17a-2`, `check-order17b`, `check-order17d`, `check-order17e`, `final-unseen-2-2026-11` (16), `final-2026-11` and `final-2026-11-u-ungoverned` (15), `check-order18` (18), `sandbox-check-order19` (19) are in `scripts/gate_lists.py` `SKIP_ROOTS` and the 14f/14g/14h tests' `FLAG_SKIP` (each added by an hq order; do not widen without one).
 - Final order 19 (2026-11-23): merged into `final` (PR #35, `a5613b4`), accepted by Fable. Second model road: `onyx/model.py` `BedrockMessagesModel` (Messages format to the ITU Sandbox, replies turned into chat-completions shape with `provider` and `provider_raw`) and `from_sandbox_env()` (`ONYX_SANDBOX_BASE_URL`, `ONYX_SANDBOX_MODEL`, `ONYX_SANDBOX_API_KEY`, process environment only, never `.env`). `runs.record(provider=..., max_runs=N)` (detail in archive). Two free S1 runs in `runs/sandbox-check-order19/` (USD 0). Report-back `docs/report-back/2026-11-23-final-order-19-sandbox-road.md`.
-- Final order 20 (2026-11-23): merged into `final` 2026-11-24 (PR #36, `100c230`), accepted by Fable (hq `final-order-20-read-ruling-2026-11-23-fable.md`); suite 2738 passed, 0 failed. Own staff text for `turn_failed` waits for the pages order (one `HANDOVER_WHY` line); `cancel_fit_check_17f.py` left as is. Live chat: `BadReply` (bad 200 reply) takes the model-down road; a `length`/`max_tokens` reply fails the tool check; 30 s x 2 attempts (`live.live_model`); any turn error logs `turn_failed` (class, file:line, no text), hand-over case, `no_reply`; unwritable log closes the chat, exit 1; re-ask catches log `reask_skipped`; restart renames the old log `<name>.<YYYYMMDD-HHMMSS>.jsonl`. Report-back `docs/report-back/2026-11-23-final-order-20-live-failures.md` (2 questions).
+- Final order 20 (2026-11-23): merged into `final` (PR #36, `100c230`), accepted by Fable; the live chat never crashes, hangs or loses its record. Detail: archive, 2026-11-23 and 2026-11-24.
+- Final order 21 (2026-11-24, done acts record, care prompt v6.6, rule 7): built on branch `final-done-acts`, not finished. Flag `acts_record` (only with v6.6 and tool_fields); defaults of new runs and live moved to v6.6. Suite 31 failed (old tests that relied on the v6.5 default: pin `prompt="v6.5"` in their helpers, as 17e did; one `recorded-act:met_en` proof case). Still to do: suite to 0, `gate_stops.py` (59), ten Sandbox runs (`scripts/check_order21.py --run`, key from Iyas), prints, report-back, PR. Interim: `docs/report-back/2026-11-25-final-order-21-done-acts-interim.md`.
 - Sandbox use (Fable ruling 2026-11-23): check runs for fix orders may go on the Sandbox until 2026-11-28 23:59 CET, in a folder of their own; any figure shown to the judges is recorded on our own key. Key: short-term (12 h), made in the AWS console (Bedrock, Frankfurt, API keys) in Chrome, passed from the clipboard into the run's env, clipboard cleared. The Sandbox reply names its model `claude-sonnet-5-5`; cost is priced by run_start's `eu.` id, so it stays unknown and adds no spend.
 - 2026-11-09: repo is public at `SHRA1M/onyx-hackathon-build` (`main` and 8 tags), Pages on from `main` `/docs`, built; site and README checked signed out (report-back kept in hq: `D:\Projects\hq\uni\ai-for-good-hackathon\private-report-backs-2026-11-09\`). Backups: `D:\Projects\_backups\` (2026-11-09; detail in archive).
 
 ## Next action
 
-Wait for hq's next order. Moving the report, site and README to order 15's figures is the documents order, written in hq.
+Finish order 21 on `final-done-acts`: read the interim report-back, fix the 31 suite failures, then ask Iyas for a fresh Sandbox key and run `scripts/check_order21.py`.

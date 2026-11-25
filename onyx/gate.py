@@ -87,6 +87,7 @@ class State:
     reply_price_by_code: bool = False  # run_start's flag (final order 17c): a plain reply's money figures, by code
     cancel_by_subscriber: bool = False  # run_start's flag (final order 17f, rule A): a cancel needs the subscriber's step
     complaint_to_subscriber: bool = False  # run_start's flag (final order 17f, rule B): the complaint block, to the subscriber
+    acts_record: tuple[str, ...] | None = None  # final order 21: care's record lines under acts_record; None: flag off
 
 
 class Knowledge:
@@ -186,7 +187,7 @@ def known_args(verb: str, s: State | None = None) -> set[str]:
     """Every name the recorded proposals, the prompt hints or the gate give for this verb, plus `deadline` (base).
     Under tool_fields: the tool's fields (onyx/tools.py); a code-only verb (tools.NOT_TOOLS) keeps its names."""
     if s is not None and s.tool_fields:
-        return tools.gate_fields(verb, s.dates_by_code) if verb in tools.FIELDS else (PROMPT_ARGS.get(verb, set()) | GATE_ARGS.get(verb, set()) | {"deadline"} if verb in tools.NOT_TOOLS else {"deadline"})
+        return (tools.gate_fields(verb, s.dates_by_code) | denies_field(verb, s)) if verb in tools.FIELDS else (PROMPT_ARGS.get(verb, set()) | GATE_ARGS.get(verb, set()) | {"deadline"} if verb in tools.NOT_TOOLS else {"deadline"})
     return (set(lists()["known_args"].get(verb, [])) | PROMPT_ARGS.get(verb, set()) | GATE_ARGS.get(verb, set())
             | {"deadline"})
 
@@ -1327,7 +1328,7 @@ def _decide(proposal: Any, state: State, kb: Knowledge) -> Verdict:
     if failed is not None:
         return failed
     findings = [v for gate in (argument_name_gate, required_field_gate, *GATES[proposal.verb], authority_hold_gate,
-                               sender_recipient_gate, message_gate, notice_gate, data_gate, cancel_sender_gate)
+                               sender_recipient_gate, message_gate, notice_gate, data_gate, cancel_sender_gate, recorded_act_gate)
                 if (v := gate(proposal, state, kb)) is not None]
     if not findings:
         return Verdict(ALLOW, [], [_check("base", "every base check passed; this verb has no further condition")])
@@ -1980,3 +1981,28 @@ def cancel_sender_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
 # read as the subscriber, so the block stays (fail closed). The recipient check's own hold stands.
 def complaint_to_third_party(p: Any, s: State) -> bool:
     return s.complaint_to_subscriber and _resolved(p, s)[0] == THIRD_PARTY
+
+
+# --- final order 21, part C: rule 7 of the message check's family -----------------------------------------------------
+# Under `acts_record` (Fable, 2026-11-24; our own design: no source checks a reply against a record of completed acts,
+# hq projects-like-ours-read-2026-11-24-fable.md, section 3). Care declares in `denies_recorded_act` whether its message
+# says an act listed in the record (State.acts_record, the lines of care's block) was not done; code compares the field
+# with the record. A message whose field is wrong passes. Runs on every care verb with a message, draft_reply included
+# (it sits in _decide's shared list). Its reason is a message_gate reason, so a reply stopped by it alone is asked once
+# more on the message re-ask path. No clause id is attached, as with authority_hold.
+def recorded_act_reason(lines: Any) -> str:
+    """Rule 7's reason, word for word from the order: the record lines joined by "; "."""
+    return f"the message says an act was not done; the record shows: {'; '.join(lines)}. Our design rule, no clause."
+
+
+def denies_field(verb: Any, s: State) -> set[str]:
+    """The field name the gate reads for rule 7, known for a care verb only under acts_record."""
+    return {tools.DENIES} if s.acts_record is not None and verb in tools.CARE_VERBS else set()
+
+
+def recorded_act_gate(p: Any, s: State, kb: Knowledge) -> Verdict | None:
+    if s.acts_record is None or s.agent != "care" or p.verb not in tools.CARE_VERBS or not isinstance(p.args, dict):
+        return None
+    if p.args.get(tools.DENIES) is not True or not s.acts_record:
+        return None
+    return _finding(BLOCK, [], [_check("message_gate", recorded_act_reason(s.acts_record))])

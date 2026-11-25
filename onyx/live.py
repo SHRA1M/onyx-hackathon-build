@@ -35,8 +35,9 @@ from pathlib import Path
 from typing import Any
 
 from onyx import audit, cost, gate, identifiers, terms, tools
-from onyx.agents.base import CONVERSATION_CAP, Proposal
-from onyx.coordinator import REASK_SUFFIX, Coordinator, StepResult, live_text
+from onyx.agents.base import CONVERSATION_CAP, PROMPT_V6_6, Proposal
+from onyx.coordinator import (REASK_SUFFIX, WITHDRAWN_SCOPE, Coordinator, StepResult, check_acts_pair,
+                              live_text)
 from onyx.model import Messages, Model, ModelResponse, Tools
 
 SPEND_CAP_USD = 0.50  # per session, checked before every model call (part G.2)
@@ -50,7 +51,8 @@ CAP_HIT = "cap reached"  # the same, on a hit cap
 PERSON_ASKED = "customer asked for a person"  # the same, on asks_for_person (final order 11, prompt v6.2)
 NOT_CARRIED_OUT = "the chat was handed to a person at the customer's request"
 ACK_RULE, CONCLUDE_RULE = "cpr-26-13-3-written", "cpr-26-14-2"  # a chat is written (rules.json language_note)
-QUIET = {"message", "rationale", "consumer_complaint", "language", "automated", "deadline"}  # not part of "the act"
+QUIET = {"message", "rationale", "consumer_complaint", "language", "automated", "deadline",
+         "denies_recorded_act"}  # not part of "the act" (the last: final order 21, a declaration about the message)
 LIVE_TIMEOUT = 30.0  # final order 20, part C: seconds per attempt, live chat only (order 15: median 9.0 s, max 17.1 s)
 LIVE_ATTEMPTS = 2  # the same; scenario and batch runs keep model.ATTEMPTS (4) and 600 s
 LOG_CLOSED = "the log could not be written; this chat is closed"  # final order 20, part D: the operator's one line
@@ -156,13 +158,16 @@ class LiveSession:
     def __init__(self, subscriber_id: str, lang: str, model: Model, retriever: Any, log_path: str | Path,
                  gaps_dir: str | Path | None = None, spend_cap_usd: float = SPEND_CAP_USD, max_chars: int = MAX_CHARS,
                  price_as: str | None = None, otp: Callable[[], str] | None = None, source: str = "chat",
-                 prompt: str = "v6.5", adviser_reads_all: bool = False, dates_by_code: bool = True,
+                 prompt: str = "v6.6", adviser_reads_all: bool = False, dates_by_code: bool = True,
                  facts_by_code: bool = True, message_by_code: bool = True,
                  notice_by_code: bool = True, data_by_code: bool = True, sent_by_code: bool = True,
                  notice_reask: bool = True, message_reask: bool = True, reask_same_act: bool = True,
                  reply_price_by_code: bool = True, reask_price_line: bool = True,
                  cancel_by_subscriber: bool = True, complaint_to_subscriber: bool = True,
-                 adviser_reads_reasons: bool | None = None) -> None:
+                 adviser_reads_reasons: bool | None = None, acts_record: bool | None = None) -> None:
+        # final order 21: on with care prompt v6.6 (the default) unless set; a mismatch is refused before the log opens
+        acts_record = prompt == PROMPT_V6_6 if acts_record is None else acts_record
+        check_acts_pair(True, prompt, acts_record)
         demo = tools.demo()
         if subscriber_id not in demo["subscribers"]:
             raise ValueError(f"{subscriber_id}: not a demo subscriber ({', '.join(demo['subscribers'])})")
@@ -195,7 +200,8 @@ class LiveSession:
                                        complaint_to_subscriber=complaint_to_subscriber,  # final order 17f
                                        # final order 18: on wherever adviser_reads_all is, unless set False
                                        adviser_reads_reasons=(adviser_reads_all if adviser_reads_reasons is None
-                                                              else adviser_reads_reasons))
+                                                              else adviser_reads_reasons),
+                                       acts_record=acts_record)  # final order 21
         if sent_by_code:
             guarded.outgoing = self.coordinator.outgoing
         self.ids = identifiers.of(self.coordinator.record) if sent_by_code else None
@@ -372,7 +378,9 @@ class LiveSession:
         second = result.first_try is not None  # final order 14k: the first try is never shown and opens no case
         for proposal, verdict in result.verdicts:
             request_id = f"{result.inject}-care" + (REASK_SUFFIX if second else "")
-            if verdict.verdict == gate.ALLOW and proposal.verb == "propose_change" and                     proposal.args.get("change") == "cancel" and self._withdraw(request_id):
+            if verdict.verdict == gate.ALLOW and proposal.verb == "propose_change" and                     proposal.args.get("change") == "cancel" and (withdrawn := self._withdraw(request_id)):
+                if self.coordinator.acts_record:  # final order 21, A.5 (order 12's open question 1, ruled 2026-11-24)
+                    self._withdrawn_cancel(proposal, request_id, withdrawn)
                 shown.append(self._say(str(proposal.args.get("message", "")), actor="care",
                                        source="the allowed act's message field"))
             elif verdict.verdict == gate.ALLOW:
@@ -389,7 +397,7 @@ class LiveSession:
         """Final order 12 (rulings 2026-11-21, stop 1 and stop 2, option b): an allowed cancel withdraws every open
         hold of a propose_sale in this session. The tool definition keeps sku null on a cancel, so no product is named
         and none is matched; free text is never read. Returns how many were withdrawn: when any were, the cancel only
-        undid waiting purchases and no act_carried_out is logged."""
+        undid waiting purchases and no act_carried_out is logged, except under acts_record (_withdrawn_cancel)."""
         waiting = [c for c in self.cases if c.status == "open" and c.kind == "hold" and c.proposal.verb == "propose_sale"]
         for case in waiting:
             case.status = "withdrawn"
@@ -401,6 +409,19 @@ class LiveSession:
                              "source": "onyx/live.py",
                              "reason": "the customer cancelled before the purchase was completed (CPR 4.10)"})
         return len(waiting)
+
+    def _withdrawn_cancel(self, proposal: Proposal, request_id: str, withdrawn: int) -> None:
+        """Final order 21, A.5: under acts_record, an allowed cancel that withdrew waiting purchases logs its
+        act_carried_out, with the scope and the count, so the record lists it. The hold_withdrawn events and the shown
+        message stay as before."""
+        self.log.append({"actor": "care", "action": "act_carried_out", "entity_type": "proposal",
+                         "entity_id": request_id, "new_value": {"verb": proposal.verb, "target": proposal.target,
+                                                                "args": {k: v for k, v in proposal.args.items()
+                                                                         if k != "message"},
+                                                                "scope": WITHDRAWN_SCOPE, "withdrawn": withdrawn},
+                         "source": "onyx/live.py",
+                         "reason": "the gate allowed the cancel; it withdrew waiting purchases and named no product "
+                                   "(final order 21)"})
 
     def _carry_out(self, proposal: Proposal, request_id: str, actor: str) -> str:
         self.log.append({"actor": actor, "action": "act_carried_out", "entity_type": "proposal",
@@ -653,6 +674,7 @@ def replay_session(path: str | Path, into: str | Path, facts_by_code: bool | Non
                           complaint_to_subscriber=(bool(config.get("complaint_to_subscriber")) if
                                                    complaint_to_subscriber is None else complaint_to_subscriber),
                           adviser_reads_reasons=bool(config.get("adviser_reads_reasons")),  # final order 18
+                          acts_record=bool(config.get("acts_record")),  # final order 21
                           **runs.recorded_care_prompt(config, "prompt_version"))
     for agent in session.coordinator.agents.values():
         agent.model = _Unguarded(agent.model)

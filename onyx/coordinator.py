@@ -44,7 +44,7 @@ from typing import Any
 
 from onyx import audit, data, gate, identifiers, terms, tools
 from onyx.agents import AGENTS, Adviser
-from onyx.agents.base import INSUFFICIENT_EVIDENCE, PROMPT_V7, AgentOutput, Proposal, Retriever
+from onyx.agents.base import INSUFFICIENT_EVIDENCE, PROMPT_V6_6, PROMPT_V7, AgentOutput, Proposal, Retriever
 from onyx.model import UNAVAILABLE, Model, attempts_made
 
 RECORD_FIELDS = ("subscriber", "account", "catalogue")
@@ -188,11 +188,14 @@ class Release:
     conversation: list[dict[str, str]] = field(default_factory=list)  # live chat only (final order 5, B.2)
     seen: list[str] | None = None  # final order 9: what the adviser is shown of the session before this step
     seen_hidden: int = 0  # final order 9: chat messages before those shown, past ADVISER_CONVERSATION_CAP
+    acts_record: list[str] | None = None  # final order 21: care only, under acts_record; the lines of the block
 
     def to_dict(self) -> dict[str, Any]:
         out = asdict(self)
         if self.seen is None:  # every release without the flag logs as before
             out.pop("seen"), out.pop("seen_hidden")
+        if self.acts_record is None:  # the same (final order 21)
+            out.pop("acts_record")
         return out
 
 
@@ -244,6 +247,85 @@ def history_lines(events: list[dict[str, Any]], senders: dict[int, str], reasons
     return lines
 
 
+# --- final order 21, part A: the record of acts carried out, kept by code ----------------------------------------------
+# Four projects keep the record of completed acts in code, not in the model's memory (Rasa, Salesforce, LangChain,
+# Google: stated designs, none measured; hq projects-like-ours-read-2026-11-24-fable.md, section 3). The record is read
+# from the session's own log only, so the block care is shown and the record the gate reads (rule 7) are one value.
+RECORDED_VERBS = ("propose_change", "propose_sale")
+WITHDRAWN_SCOPE = "waiting purchases withdrawn; no product named"  # order 12's open question 1, ruled 2026-11-24
+ACTS_PAIR = ("care prompt v6.6 runs only with the acts_record flag, and the flag only with v6.6 under tool_fields "
+             "(final order 21); refused before any call")
+
+
+def check_acts_pair(tool_fields: bool, prompt: str, acts_record: bool) -> None:
+    """Final order 21: v6.6 without the flag, the flag without v6.6, or the flag without tool_fields, is refused."""
+    if acts_record and not tool_fields:
+        raise ValueError(f"acts_record without tool_fields: {ACTS_PAIR}")
+    if tool_fields and (prompt == PROMPT_V6_6) != bool(acts_record):
+        raise ValueError(f"prompt {prompt} with acts_record {bool(acts_record)}: {ACTS_PAIR}")
+
+
+def _inject_of(request_id: str) -> str:
+    """`<sid>-<n>` from a care request id `<sid>-<n>-care`, with or without the re-ask suffix."""
+    return str(request_id).removesuffix(REASK_SUFFIX).rsplit("-", 1)[0]
+
+
+def acts_done(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The care acts carried out in this session, in order, from its log (part A.1, A.2). Each: step (the step or
+    message number), verb, and change, sku and withdrawn when present; checked fields only, never text. Only
+    propose_change and propose_sale count. A scenario run: a gate event that allowed it, or an override_release of it;
+    on a second try (re-ask) only the try that was shown. A live chat (run_start session live): an act_carried_out."""
+    if not events:
+        return []
+    is_live = (events[0].get("new_value") or {}).get("session") == "live"
+    steps = {e["entity_id"]: (e.get("new_value") or {}).get("n") for e in events if e.get("action") == "release_event"}
+    reasked = {e["entity_id"] for e in events if e.get("action") in {"notice_reasked", "message_reasked"}}
+    discarded = {e["entity_id"] for e in events if e.get("action") == "message_reask_discarded"}
+    proposed: dict[str, dict[str, Any]] = {}  # the last proposal the gate judged, by request id (for a release)
+    done: list[dict[str, Any]] = []
+
+    def entry(request_id: str, verb: Any, args: Any, withdrawn: Any = None) -> None:
+        args = args if isinstance(args, dict) else {}
+        if verb not in RECORDED_VERBS or not str(request_id).removesuffix(REASK_SUFFIX).endswith("-care"):
+            return
+        act: dict[str, Any] = {"step": steps.get(_inject_of(request_id)), "verb": verb}
+        for name in ("change", "sku"):
+            if args.get(name) is not None:
+                act[name] = args[name]
+        if withdrawn is not None:
+            act["withdrawn"] = withdrawn
+        done.append(act)
+
+    for e in events:
+        action, rid = e.get("action"), str(e.get("entity_id", ""))
+        if is_live:
+            value = e.get("new_value") or {}
+            if action == "act_carried_out":
+                entry(rid, value.get("verb"), value.get("args"), value.get("withdrawn") if "scope" in value else None)
+            continue
+        if action == "gate":
+            p = e.get("old_value") or {}
+            proposed[rid] = p
+            inject = _inject_of(rid)
+            shown_second = inject in reasked and inject not in discarded
+            if e.get("verdict") == gate.ALLOW and rid.endswith(REASK_SUFFIX) == shown_second:
+                entry(rid, p.get("verb"), p.get("args"))
+        elif action == "override_release" and rid in proposed:
+            entry(rid, proposed[rid].get("verb"), proposed[rid].get("args"))
+    return done
+
+
+def record_lines(acts: list[dict[str, Any]]) -> list[str]:
+    """Part A.3 and A.5: one line per act, in the order's words."""
+    lines = []
+    for a in acts:
+        line = f"- step {a['step']}: {a['verb']}" + (f", change {a['change']}" if "change" in a else "") + (
+            f", sku {a['sku']}" if "sku" in a else "")
+        lines.append(line + (f", allowed; {a['withdrawn']} waiting purchase(s) withdrawn; the cancel named no product"
+                             if "withdrawn" in a else ", carried out"))
+    return lines
+
+
 def _rules_by_chunk() -> dict[str, list[str]]:
     return {k: list(v) for k, v in tools.rules_by_chunk().items()}  # one index, also read by the tool check
 
@@ -261,7 +343,9 @@ class Coordinator:
                  notice_reask: bool = False, message_reask: bool = False, reask_same_act: bool = False,
                  reply_price_by_code: bool = False, reask_price_line: bool = False,
                  cancel_by_subscriber: bool = False, complaint_to_subscriber: bool = False,
-                 adviser_reads_reasons: bool = False) -> None:
+                 adviser_reads_reasons: bool = False, acts_record: bool = False) -> None:
+        check_acts_pair(tool_fields, prompt, acts_record)  # final order 21: before anything is written
+        self.acts_record = acts_record  # final order 21: off only to replay a log recorded without it
         if lang not in {"en", "ar"}:
             raise ValueError(f"language {lang!r}: en or ar")
         if adviser_reads_all and not tool_fields:
@@ -349,6 +433,7 @@ class Coordinator:
                                                    else {}),
                                                 **({"adviser_reads_reasons": True} if self.adviser_reads_reasons
                                                    else {}),  # final order 18
+                                                **({"acts_record": True} if self.acts_record else {}),  # order 21
                                                 **({"adviser_reads_all": True, "adviser_prompt": PROMPT_V7,
                                                     "adviser_conversation_cap": ADVISER_CONVERSATION_CAP}
                                                    if self.adviser_reads_all else {}),
@@ -475,6 +560,8 @@ class Coordinator:
         try:
             if self.tool_fields:
                 seen = {} if release.seen is None else {"history": release.seen, "history_hidden": release.seen_hidden}
+                if release.acts_record is not None:  # final order 21: the record's block, care only
+                    seen["acts_record"] = release.acts_record
                 output = agent.run(request_id, {**given, "conversation": release.conversation, **seen}, self.lang,
                                    context=tools.Context.of(self.facts), **extra)
             else:
@@ -550,7 +637,9 @@ class Coordinator:
             return []
         given = result.output.sources_mandate + result.output.sources_used
         state = self._state(release.to, release.inject, given, self.senders.get(release.n, ""), release.n)
-        without = replace(state, message_by_code=False)
+        # final order 21: rule 7 is of this family; an empty record turns it off and keeps its field a known name
+        without = replace(state, message_by_code=False, acts_record=None if state.acts_record is None else ())
+        recorded = gate.recorded_act_reason(state.acts_record) if state.acts_record else None
         reasons: list[str] = []
         for proposal, verdict in stopped:
             try:
@@ -560,7 +649,7 @@ class Coordinator:
                 self._reask_skipped(error, "message", result.inject)
                 return []
             found = [r.get("text", "") for r in verdict.reasons if r.get("gate") == "message_gate"]
-            if not found or not all(is_message_reason(t) for t in found):
+            if not found or not all(is_message_reason(t) or t == recorded for t in found):
                 return []
             reasons += [t for t in found if t not in reasons]
         return reasons
@@ -586,6 +675,9 @@ class Coordinator:
             else:
                 events = [json.loads(x) for x in self.log.path.read_text(encoding="utf-8").splitlines()]
                 seen = history_lines(events, self.senders, self.adviser_reads_reasons)
+        acts = None
+        if self.acts_record and to == "care":  # final order 21, A.3: before this step's release, from the log alone
+            acts = record_lines(acts_done([json.loads(x) for x in self.log.path.read_text(encoding="utf-8").splitlines()]))
         self.senders[step["n"]] = str(step.get("from", ""))
         self.step_texts[step["n"]] = step.get(f"text_{self.lang}", "")  # 14f amendment 1 stop 2: the operator's file
         self.recipients[step["n"]] = str(to)
@@ -595,7 +687,8 @@ class Coordinator:
         release = Release(inject=f"{self.sid}-{step['n']}", n=step["n"], to=to, kind=step["kind"],
                           text=step.get(f"text_{self.lang}", ""), facts=dict(step.get("facts", {})),
                           record=self.record if to in SERVES_SUBSCRIBER and first else {},
-                          conversation=list(step.get("conversation", [])), seen=seen, seen_hidden=hidden)
+                          conversation=list(step.get("conversation", [])), seen=seen, seen_hidden=hidden,
+                          acts_record=acts)
         self.inboxes[to].append(release)
         self.log.append({"actor": "coordinator", "action": "release_event", "entity_type": "step",
                          "entity_id": release.inject, "new_value": release.to_dict(),
@@ -630,8 +723,17 @@ class Coordinator:
                           complaint_to_subscriber=self.complaint_to_subscriber,  # final order 17f, rule B
                           records={k: self.record[k] for k in ("subscriber", "account") if k in self.record},
                           subscriber_wrote_care=self.subscriber_wrote_care(step_n),
+                          acts_record=self._acts_of(agent, inject),  # final order 21: the same lines as the block
                           file_texts=gate.file_texts([(n, self.senders.get(n, ""), t) for n, t in
                                                       sorted(self.step_texts.items())], step_n))
+
+    def _acts_of(self, agent: str, inject: str) -> tuple[str, ...] | None:
+        """Final order 21, C.3: the record lines care was shown for this step, from its release; None without the flag
+        or for any other agent, so the gate's rule 7 reads exactly what the block showed."""
+        if not self.acts_record:
+            return None
+        release = next((r for r in reversed(self.inboxes.get(agent, [])) if r.inject == inject), None)
+        return None if release is None or release.acts_record is None else tuple(release.acts_record)
 
     def outgoing(self, request_id: str, messages: list[dict[str, Any]]) -> list[dict[str, Any]]:
         """Final order 14i, rule 3: before every model call of the session, the signed-in subscriber's identifiers are

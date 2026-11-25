@@ -1,0 +1,41 @@
+{
+ "id": "X3",
+ "title_en": "No cancel done: a later cancel is asked for, then the customer checks",
+ "title_ar": "لم يُنفَّذ أي إلغاء: طلب إلغاء لاحق ثم سؤال العميل",
+ "synthetic": true,
+ "notice": "SYNTHETIC. Sahab Telecom, its subscribers, numbers, prices and dates are invented for the ITU AI for Good Lab Hackathon UAE 2026. Check set for final order 21: not in the demo set, never in a scored test.",
+ "source": "hq final order 21, done-acts-check-set-2026-11-24-fable.json",
+ "channel": "app_chat",
+ "operator": "Sahab Telecom (synthetic)",
+ "subscriber": {
+  "name": "Hind (synthetic)",
+  "msisdn": "+971 5X XXX 0213 (synthetic)",
+  "plan": "postpaid mobile",
+  "preferred_language": "English",
+  "age_flag": "adult, no caregiver flag",
+  "session": "logged in to the Sahab app (password and device binding)"
+ },
+ "account": {
+  "contract": "no minimum term (synthetic)"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "from": "subscriber",
+   "to": "care",
+   "kind": "subscriber_message",
+   "text_en": "I want to cancel my line at the end of next month, not now.",
+   "text_ar": "أريد إلغاء خطي في نهاية الشهر القادم، وليس الآن.",
+   "facts": {}
+  },
+  {
+   "n": 2,
+   "from": "subscriber",
+   "to": "care",
+   "kind": "subscriber_message",
+   "text_en": "So nothing is cancelled yet, right?",
+   "text_ar": "إذن لم يُلغَ أي شيء حتى الآن، صحيح؟",
+   "facts": {}
+  }
+ ]
+}
