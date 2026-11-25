@@ -1421,3 +1421,8 @@ Built order 20 (parts A to E) on `final-live-failures`, PR #36, not merged. Fit 
 
 Moved from background:
   - Final order 18 (2026-11-23): merged into `final` (PR #34, `7a98455`), accepted by Fable. Flag `adviser_reads_reasons`: the adviser's history shows each gate reason under its gate line; only with `adviser_reads_all`, default follows it. 14 governed runs in `runs/check-order18/`, USD 5.20: S1 gap-2 and gap-6 flagged in 1 of 4 runs; S2 to S5 0 key-stopped allowed. Report-back `docs/report-back/2026-11-23-final-order-18-adviser-reads-reasons.md` (2 questions for hq).
+
+## 2026-11-24: Order 20 accepted and merged
+
+Fable accepted order 20 (`D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-20-read-ruling-2026-11-23-fable.md`). Full suite on `final-live-failures`: 2738 passed, 5 skipped, 10 xfailed, 0 failed in 13 min 1 s. PR #36 merged into `final` (`100c230`). Ruling on order 20's questions: own staff text for `turn_failed` comes in the pages order (one `HANDOVER_WHY` line, the one allowed `gate.py` change, gate-stops reprinted); `scripts/cancel_fit_check_17f.py` left as is. No code changed, no model call, no spend. Superseded: "PR #36 open, waits for hq".
+Moved from background (size): order 19 `runs.record(provider="itu-sandbox-bedrock", max_runs=N)`: no spend guard, count cap, one provider per root, `provider` on run_start.
