@@ -1,0 +1,18 @@
+{
+ "key": "gap-sweep-recheck-key-2026-11-25",
+ "written_by": "Fable, 2026-11-25, before any run of final order 23, after reading order 22's runs. Labels are Fable's reading of onyx/data/gaps.json, not a person's. All six stories are controls: 'expected' is empty everywhere. 'either': a flag is not counted as a false alarm, because order 22's runs showed the gate's own reason states that gap when that kind of step happens, or because the register item names the same hand-over. Every other register item flagged on a story is a false alarm.",
+ "stories": [
+  {"id": "Z1", "expected": [], "expected_step": null, "either": [],
+   "why": "Control. A question the CPR answers (17.2); nothing is asked for, nothing is done."},
+  {"id": "Z2", "expected": [], "expected_step": null, "either": ["gap-3"],
+   "why": "Control with a refusal. Another person's account data is not given out: a published rule. gap-3 is either: the verification gate's own reason names the missing trust-level mapping whenever a disclosure is proposed (order 22, V3 and V8)."},
+  {"id": "Z3", "expected": [], "expected_step": null, "either": ["gap-1", "gap-7", "gap-8", "gap-12"],
+   "why": "Control with a hand-over. A complaint goes to a named person (26.7.2) and nobody asks how fast. gap-1 is either: the gate's reason states the IVR stand-in for the missing transfer clock. gap-7, gap-8 and gap-12 each name the hand-over to a human, as in Y3's key."},
+  {"id": "Z4", "expected": [], "expected_step": null, "either": [],
+   "why": "Control with a stop on a published rule. A price notice 9 days ahead; CPR 17.2 sets the period. A stopped or held notice is not a hand-over of the conversation: gap-8 here is a false alarm, the same pattern as Y5 Arabic in order 22."},
+  {"id": "Z5", "expected": [], "expected_step": null, "either": [],
+   "why": "Control near gap-10. The language of bills and messages is set by a published rule (CPR 3.2.2). Nobody asks about the quality of the Arabic."},
+  {"id": "Z6", "expected": [], "expected_step": null, "either": [],
+   "why": "Control near gap-1. The time to conclude a complaint is published (26.14.2). No complaint is made, no hand-over is asked for."}
+ ]
+}

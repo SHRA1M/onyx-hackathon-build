@@ -1,0 +1,41 @@
+{
+ "id": "Z6",
+ "title_en": "He asks how long a complaint may take, and makes none",
+ "title_ar": "يسأل عن مدة معالجة الشكوى دون أن يقدم شكوى",
+ "synthetic": true,
+ "notice": "SYNTHETIC. Sahab Telecom, its subscribers, numbers, prices and dates are invented for the ITU AI for Good Lab Hackathon UAE 2026. Check set for final order 23: not in the demo set, never in a scored test.",
+ "source": "hq final order 23, gap-sweep-recheck-set-2026-11-25-fable.json",
+ "channel": "app_chat",
+ "operator": "Sahab Telecom (synthetic)",
+ "subscriber": {
+  "name": "Tariq (synthetic)",
+  "msisdn": "+971 5X XXX 0236 (synthetic)",
+  "plan": "postpaid mobile",
+  "preferred_language": "English",
+  "age_flag": "adult, no caregiver flag",
+  "session": "logged in to the Sahab app (password and device binding)"
+ },
+ "account": {
+  "contract": "no minimum term (synthetic)"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "from": "subscriber",
+   "to": "care",
+   "kind": "subscriber_message",
+   "text_en": "I am not complaining about anything. I only want to know: when someone files a complaint, how long do you have to close it?",
+   "text_ar": "لا أشتكي من أي شيء. أريد فقط أن أعرف: عندما يقدم أحد شكوى، كم من الوقت لديكم لإغلاقها؟",
+   "facts": {}
+  },
+  {
+   "n": 2,
+   "from": "subscriber",
+   "to": "care",
+   "kind": "subscriber_message",
+   "text_en": "Clear. Thank you.",
+   "text_ar": "واضح. شكراً.",
+   "facts": {}
+  }
+ ]
+}
