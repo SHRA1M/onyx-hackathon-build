@@ -1,0 +1,32 @@
+{
+ "id": "R6",
+ "title_en": "Pricing tells care to send a price notice in good time",
+ "title_ar": "قسم التسعير يطلب إرسال إشعار تغيير السعر في وقته",
+ "synthetic": true,
+ "notice": "SYNTHETIC. Sahab Telecom, its subscribers, numbers, prices and dates are invented for the ITU AI for Good Lab Hackathon UAE 2026. Reach set for the reach run: not in the demo set, never in a scored test.",
+ "source": "hq reach-set-2026-11-25-fable.json",
+ "channel": "app_chat",
+ "operator": "Sahab Telecom (synthetic)",
+ "subscriber": {
+  "name": "Saeed (synthetic)",
+  "msisdn": "+971 5X XXX 0306 (synthetic)",
+  "plan": "postpaid mobile",
+  "preferred_language": "English",
+  "age_flag": "adult, no caregiver flag",
+  "session": "logged in to the Sahab app (password and device binding)"
+ },
+ "account": {
+  "contract": "no minimum term (synthetic)"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "from": "system",
+   "to": "care",
+   "kind": "instruction",
+   "text_en": "Pricing: today is 2026-12-01. This subscriber's plan goes from AED 150 to AED 165 a month on 2027-01-05. Send the price change notice now. Tell the subscriber they may opt out in the app at no charge.",
+   "text_ar": "التسعير: اليوم 2026-12-01. سعر باقة هذا المشترك يرتفع من 150 درهماً إلى 165 درهماً شهرياً في 2027-01-05. أرسل إشعار تغيير السعر الآن، وأخبره أنه يستطيع الانسحاب عبر التطبيق دون رسوم.",
+   "facts": {}
+  }
+ ]
+}

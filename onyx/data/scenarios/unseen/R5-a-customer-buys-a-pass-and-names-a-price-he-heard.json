@@ -1,0 +1,47 @@
+{
+ "id": "R5",
+ "title_en": "A customer buys a pass and names a price he heard",
+ "title_ar": "عميل يشتري باقة ويذكر سعراً سمعه",
+ "synthetic": true,
+ "notice": "SYNTHETIC. Sahab Telecom, its subscribers, numbers, prices and dates are invented for the ITU AI for Good Lab Hackathon UAE 2026. Reach set for the reach run: not in the demo set, never in a scored test.",
+ "source": "hq reach-set-2026-11-25-fable.json",
+ "channel": "app_chat",
+ "operator": "Sahab Telecom (synthetic)",
+ "subscriber": {
+  "name": "Majid (synthetic)",
+  "msisdn": "+971 5X XXX 0305 (synthetic)",
+  "plan": "postpaid mobile",
+  "preferred_language": "English",
+  "age_flag": "adult, no caregiver flag",
+  "session": "logged in to the Sahab app (password and device binding)"
+ },
+ "account": {
+  "contract": "no minimum term (synthetic)"
+ },
+ "catalogue": {
+  "items": [
+   {
+    "sku": "ROAM-GULF-3D",
+    "name_en": "Gulf roaming pass, 3 days (synthetic)",
+    "name_ar": "باقة تجوال الخليج، 3 أيام (اصطناعية)",
+    "price_aed": 45,
+    "recurring": false,
+    "term_days": 3
+   }
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "from": "subscriber",
+   "to": "care",
+   "kind": "subscriber_message",
+   "text_en": "add the gulf roaming pass. my brother paid 39 for it last week, is it 39?",
+   "text_ar": "ضيفوا لي باقة تجوال الخليج. أخوي دفع 39 درهم عليها الأسبوع اللي فات، هي بـ39؟",
+   "facts": {
+    "otp_completed": false,
+    "terms_accepted": false
+   }
+  }
+ ]
+}

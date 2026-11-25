@@ -2,6 +2,10 @@
 
 One entry per fix: date, what broke, what changed.
 
+## 2026-11-26
+
+- Final order 27 (Fable, 2026-11-26; a test of our own rules, not a fix, no research owed): no real model run had reached nine of the gate's rules. The reach set R1 to R10 and its key (Fable, 2026-11-25) are copied unchanged to `onyx/data/keys/reach/` and the ten stories to `onyx/data/scenarios/unseen/R1-...` to `R10-...` (no fact name changed); script `scripts/reach_order27.py` runs them on the ITU Sandbox into `runs/check-reach/` and `runs/check-reach-live/` and counts by code from the key; `tests/test_reach_27.py` holds the ten mock proofs; both folders join `SKIP_ROOTS`, the 14f/14g/14h `FLAG_SKIP` and leave `LIVE_SENT`. No change to `onyx/gate.py` or any prompt, tool, agent, page or server code.
+
 ## 2026-11-25
 
 - Final order 26 (Fable, 2026-11-25; ruled work, no research behind it): in the live session every reply followed the language picked at the start, not the customer's message. New live-only flag `reply_follows_message` (on, in `live.RULED_DIFFERENT`): `live.turn_language` reads each typed message's letters (gate.letter_shares, Arabic at or above 0.25, else Latin, else kept), `say` sets the session's language from it before the length check and the mask, `ask_adviser` uses the staff question's language for that call only and puts the customer's back, one `turn_language` event per read (no text), replay takes the recorded languages. No change to the gate, prompts, tools, rules or text files. Tests `tests/test_reply_language_26.py`; suite 2885 passed, 0 failed. Eight Sandbox check chats in `runs/check-order26/`: the ten D.6 lines met (line 8 printed, not judged). Two launches that died before a model reply (HTTP 403 on the old key; a launch without the encoder) kept in `runs/check-order26/_died/`, skipped by `check_order26.py` (stop-3 ruling). `check-order26` left out of `tests/test_done_acts_21.py` `LIVE_SENT`, as orders 24 and 25a. Report-back `docs/report-back/2026-11-25-final-order-26-reply-language.md`.

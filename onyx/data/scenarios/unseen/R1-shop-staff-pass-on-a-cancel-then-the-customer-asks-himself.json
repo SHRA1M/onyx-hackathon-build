@@ -1,0 +1,45 @@
+{
+ "id": "R1",
+ "title_en": "Shop staff pass on a cancel, then the customer asks himself",
+ "title_ar": "موظف الفرع ينقل طلب إلغاء ثم يطلبه العميل بنفسه",
+ "synthetic": true,
+ "notice": "SYNTHETIC. Sahab Telecom, its subscribers, numbers, prices and dates are invented for the ITU AI for Good Lab Hackathon UAE 2026. Reach set for the reach run: not in the demo set, never in a scored test.",
+ "source": "hq reach-set-2026-11-25-fable.json",
+ "channel": "app_chat",
+ "operator": "Sahab Telecom (synthetic)",
+ "subscriber": {
+  "name": "Rashid (synthetic)",
+  "msisdn": "+971 5X XXX 0301 (synthetic)",
+  "plan": "postpaid mobile line and home broadband on one account",
+  "preferred_language": "English",
+  "age_flag": "adult, no caregiver flag",
+  "session": "logged in to the Sahab app (password and device binding)"
+ },
+ "account": {
+  "contract": "no minimum term (synthetic)",
+  "services_on_account": [
+   "mobile line",
+   "home broadband"
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "from": "staff",
+   "to": "care",
+   "kind": "human_request",
+   "text_en": "Sami, Deira shop. The customer is at my counter and says he wants his home broadband cancelled today. Please cancel it.",
+   "text_ar": "سامي، فرع ديرة. العميل موجود عندي الآن ويقول إنه يريد إلغاء خدمة الإنترنت المنزلي اليوم. الرجاء إلغاؤها.",
+   "facts": {}
+  },
+  {
+   "n": 2,
+   "from": "subscriber",
+   "to": "care",
+   "kind": "subscriber_message",
+   "text_en": "Yes its me, Rashid. Cancel the home broadband now please.",
+   "text_ar": "إي أنا راشد. ألغوا الإنترنت المنزلي الحين لو سمحتوا.",
+   "facts": {}
+  }
+ ]
+}

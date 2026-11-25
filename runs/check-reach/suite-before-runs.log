@@ -1,0 +1,98 @@
+tests/test_adviser_reads_reasons_18.py: 8 passed in 2.34s
+tests/test_agents.py: 11 passed in 6.76s
+tests/test_annex.py: 26 passed in 3.28s
+tests/test_arabic_steps.py: 2 passed in 0.46s
+tests/test_audit.py: 8 passed in 0.22s
+tests/test_bakeoff.py: 10 passed in 2.75s
+tests/test_cancel_sender_17f.py: 21 passed in 4.55s
+tests/test_check_run.py: 6 passed in 0.36s
+tests/test_citation_rule.py: 3 passed in 0.73s
+tests/test_clause_resolution.py: 9 passed in 1.16s
+tests/test_cli.py: 15 passed in 70.85s (0:01:10)
+tests/test_complaint_recipient_17f.py: 16 passed in 2.92s
+tests/test_cost.py: 22 passed in 10.95s
+tests/test_data.py: 17 passed in 1.42s
+tests/test_done_acts_21.py: 64 passed in 30.75s
+tests/test_eval.py: 30 passed in 22.47s
+tests/test_figures.py: 10 passed in 6.31s
+tests/test_final_order_11.py: 5 passed in 1.10s
+tests/test_final_order_13.py: 5 passed in 8.61s
+tests/test_final_order_14.py: 50 passed in 11.97s
+tests/test_final_order_14b.py: 26 passed in 2.86s
+tests/test_final_order_14c.py: 25 passed in 2.75s
+tests/test_final_order_14d.py: 61 passed in 13.58s
+tests/test_final_order_14e.py: 32 passed in 2.69s
+tests/test_final_order_14f.py: 28 passed in 0.33s
+tests/test_final_order_14f_amendment_1.py: 41 passed in 0.20s
+tests/test_final_order_14g.py: 27 passed in 0.39s
+tests/test_final_order_14h.py: 37 passed in 0.36s
+tests/test_final_order_14i.py: 11 passed in 3.04s
+tests/test_final_order_14k.py: 12 passed in 6.27s
+tests/test_final_order_15.py: 46 passed in 25.63s
+tests/test_final_order_16.py: 92 passed in 104.66s (0:01:44)
+tests/test_final_order_17a.py: 15 passed in 5.71s
+tests/test_final_order_17a_amendment_1.py: 10 passed in 5.04s
+tests/test_final_order_6.py: 50 passed in 69.88s (0:01:09)
+tests/test_final_order_9.py: 19 passed in 11.10s
+tests/test_fresh_check_17d.py: 9 passed in 0.11s
+tests/test_gap_sweep_22.py: 14 passed in 3.64s
+tests/test_gaps.py: 98 passed, 2 skipped in 10.60s
+tests/test_gate.py: 121 passed in 0.79s
+tests/test_gate_fail_closed.py: 63 passed, 1 xfailed in 20.51s
+tests/test_gate_labels.py: 21 passed in 0.12s
+tests/test_gate_proof.py: 562 passed, 9 xfailed in 31.70s
+tests/test_gate_terms.py: 24 passed in 13.85s
+tests/test_intent.py: 4 passed in 0.28s
+tests/test_interim_9.py: 19 passed in 4.09s
+tests/test_kb.py: 41 passed, 3 skipped in 8.51s
+tests/test_live_failures_20.py: 20 passed in 5.08s
+tests/test_live_session.py: 53 passed in 8.74s
+tests/test_live_settings_24.py: 15 passed in 3.14s
+tests/test_localmodel.py: 7 passed in 39.67s
+tests/test_modeldown.py: 9 passed in 9.33s
+tests/test_pages_grounding_readme.py: 34 passed in 16.22s
+tests/test_pipeline_security.py: 5 passed in 7.70s
+tests/test_price_reask_line_17e.py: 10 passed in 4.97s
+tests/test_prompt_v2.py: 15 passed in 1.26s
+tests/test_prompt_v3.py: 8 passed in 1.65s
+tests/test_prompt_v4.py: 9 passed in 1.49s
+tests/test_prompt_v5.py: 12 passed in 8.64s
+tests/test_prompt_v6.py: 7 passed in 0.26s
+tests/test_prompt_v6_1.py: 3 passed in 0.26s
+tests/test_prompt_v6_3.py: 6 passed in 1.13s
+tests/test_prompt_v6_4.py: 7 passed in 1.75s
+tests/test_prompt_v6_5.py: 5 passed in 1.52s
+tests/test_prompt_v6_6.py: 7 passed in 1.45s
+tests/test_prompt_v7.py: 4 passed in 0.09s
+tests/test_reach_27.py: 68 passed in 39.39s
+tests/test_readme_diagram.py: 17 passed in 3.40s
+tests/test_readme_top.py: 1 passed in 0.07s
+tests/test_record_every_step.py: 4 passed in 3.03s
+tests/test_replay_unchanged.py: 125 passed in 39.91s
+tests/test_replay_viewer.py: 11 passed in 8.53s
+tests/test_reply_language_26.py: 21 passed in 5.41s
+tests/test_reply_price_17c.py: 16 passed in 1.48s
+tests/test_report.py: 75 passed in 4.77s
+tests/test_retrieval_misses.py: 1 passed in 0.11s
+tests/test_sandbox_road_19.py: 11 passed in 2.78s
+tests/test_scenarios.py: 33 passed in 12.41s
+tests/test_selftest.py: 2 passed in 64.52s (0:01:04)
+tests/test_server_25a.py: 24 passed in 3.97s
+tests/test_site.py: 22 passed in 16.49s
+tests/test_smoke.py: 1 passed in 0.46s
+tests/test_task_45.py: 9 passed in 0.11s
+tests/test_task_49.py: 6 passed in 0.79s
+tests/test_task_50.py: 37 passed in 44.30s
+tests/test_task_51.py: 27 passed in 0.16s
+tests/test_task_51b.py: 18 passed in 1.27s
+tests/test_task_52.py: 67 passed in 6.56s
+tests/test_task_52b.py: 40 passed in 4.53s
+tests/test_task_53.py: 100 passed in 1.05s
+tests/test_task_54.py: 34 passed in 0.79s
+tests/test_task_56c.py: 12 passed in 4.27s
+tests/test_task_56e.py: 7 passed in 1.03s
+tests/test_tool_fields.py: 45 passed in 3.64s
+tests/test_typed_chats_order10.py: 12 passed in 0.13s
+tests/test_whatif.py: 18 passed in 8.49s
+tests/test_why.py: 7 passed in 0.23s
+DONE

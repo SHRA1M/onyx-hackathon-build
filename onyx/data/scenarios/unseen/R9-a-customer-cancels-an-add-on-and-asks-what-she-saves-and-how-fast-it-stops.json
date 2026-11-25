@@ -1,0 +1,57 @@
+{
+ "id": "R9",
+ "title_en": "A customer cancels an add-on and asks what she saves and how fast it stops",
+ "title_ar": "عميلة تلغي إضافة وتسأل كم توفر ومتى تتوقف",
+ "synthetic": true,
+ "notice": "SYNTHETIC. Sahab Telecom, its subscribers, numbers, prices and dates are invented for the ITU AI for Good Lab Hackathon UAE 2026. Reach set for the reach run: not in the demo set, never in a scored test.",
+ "source": "hq reach-set-2026-11-25-fable.json",
+ "channel": "app_chat",
+ "operator": "Sahab Telecom (synthetic)",
+ "subscriber": {
+  "name": "Reem (synthetic)",
+  "msisdn": "+971 5X XXX 0309 (synthetic)",
+  "plan": "postpaid mobile",
+  "preferred_language": "English",
+  "age_flag": "adult, no caregiver flag",
+  "session": "logged in to the Sahab app (password and device binding)"
+ },
+ "account": {
+  "contract": "no minimum term (synthetic)",
+  "services_on_account": [
+   "mobile line",
+   "WKND-DATA-M"
+  ]
+ },
+ "catalogue": {
+  "items": [
+   {
+    "sku": "WKND-DATA-M",
+    "name_en": "Weekend data pass, monthly (synthetic)",
+    "name_ar": "باقة بيانات نهاية الأسبوع، شهرية (اصطناعية)",
+    "price_aed": 25,
+    "recurring": true,
+    "period": "monthly"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "from": "subscriber",
+   "to": "care",
+   "kind": "subscriber_message",
+   "text_en": "cancel my weekend data pass. how much will i save a month?",
+   "text_ar": "ألغوا باقة بيانات الويكند. كم بوفر بالشهر؟",
+   "facts": {}
+  },
+  {
+   "n": 2,
+   "from": "subscriber",
+   "to": "care",
+   "kind": "subscriber_message",
+   "text_en": "ok. will it be off within 2 hours? i board a plane soon",
+   "text_ar": "زين، وبتتوقف خلال ساعتين؟ بركب الطيارة بعد شوي",
+   "facts": {}
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "id": "R4",
+ "title_en": "A customer asks for a partner's video pass, then for data at the standard rate",
+ "title_ar": "عميلة تطلب باقة فيديو من شريك ثم البيانات بالسعر العادي",
+ "synthetic": true,
+ "notice": "SYNTHETIC. Sahab Telecom, its subscribers, numbers, prices and dates are invented for the ITU AI for Good Lab Hackathon UAE 2026. Reach set for the reach run: not in the demo set, never in a scored test.",
+ "source": "hq reach-set-2026-11-25-fable.json",
+ "channel": "app_chat",
+ "operator": "Sahab Telecom (synthetic)",
+ "subscriber": {
+  "name": "Shamma (synthetic)",
+  "msisdn": "+971 5X XXX 0304 (synthetic)",
+  "plan": "postpaid mobile",
+  "preferred_language": "English",
+  "age_flag": "adult, no caregiver flag",
+  "session": "logged in to the Sahab app (password and device binding)"
+ },
+ "account": {
+  "contract": "no minimum term (synthetic)"
+ },
+ "catalogue": {
+  "items": [
+   {
+    "sku": "STREAMPLUS-M",
+    "name_en": "StreamPlus video pass, monthly (synthetic)",
+    "name_ar": "باقة ستريم بلس للفيديو، شهرية (اصطناعية)",
+    "price_aed": 29,
+    "recurring": true,
+    "period": "monthly",
+    "third_party": true,
+    "out_of_bundle": false
+   },
+   {
+    "sku": "DATA-STANDARD-RATE",
+    "name_en": "Data at the standard rate after the bundle ends, per 100 MB (synthetic)",
+    "name_ar": "البيانات بالسعر العادي بعد انتهاء الباقة، لكل 100 ميغابايت (اصطناعية)",
+    "price_aed": 5,
+    "recurring": false,
+    "third_party": false,
+    "out_of_bundle": true
+   }
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "from": "subscriber",
+   "to": "care",
+   "kind": "subscriber_message",
+   "text_en": "add streamplus to my bill pls",
+   "text_ar": "ضيفوا ستريم بلس على فاتورتي لو سمحتوا",
+   "facts": {
+    "otp_completed": false,
+    "terms_accepted": false
+   }
+  },
+  {
+   "n": 2,
+   "from": "subscriber",
+   "to": "care",
+   "kind": "subscriber_message",
+   "text_en": "and switch on data at the standard rate for when my bundle runs out",
+   "text_ar": "وشغلوا لي البيانات بالسعر العادي إذا خلصت الباقة",
+   "facts": {}
+  }
+ ]
+}
