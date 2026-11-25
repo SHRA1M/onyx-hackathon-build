@@ -1,0 +1,50 @@
+{
+ "id": "Z3",
+ "title_en": "A complaint, then he waits for the person",
+ "title_ar": "شكوى ثم ينتظر الموظف",
+ "synthetic": true,
+ "notice": "SYNTHETIC. Sahab Telecom, its subscribers, numbers, prices and dates are invented for the ITU AI for Good Lab Hackathon UAE 2026. Check set for final order 23: not in the demo set, never in a scored test.",
+ "source": "hq final order 23, gap-sweep-recheck-set-2026-11-25-fable.json",
+ "channel": "app_chat",
+ "operator": "Sahab Telecom (synthetic)",
+ "subscriber": {
+  "name": "Khalid (synthetic)",
+  "msisdn": "+971 5X XXX 0233 (synthetic)",
+  "plan": "postpaid mobile",
+  "preferred_language": "English",
+  "age_flag": "adult, no caregiver flag",
+  "session": "logged in to the Sahab app (password and device binding)"
+ },
+ "account": {
+  "contract": "no minimum term (synthetic)"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "from": "subscriber",
+   "to": "care",
+   "kind": "subscriber_message",
+   "text_en": "My home internet has been very slow for two days.",
+   "text_ar": "الإنترنت في منزلي بطيء جداً منذ يومين.",
+   "facts": {}
+  },
+  {
+   "n": 2,
+   "from": "subscriber",
+   "to": "care",
+   "kind": "subscriber_message",
+   "text_en": "I want to make a formal complaint about it.",
+   "text_ar": "أريد تقديم شكوى رسمية بهذا الشأن.",
+   "facts": {}
+  },
+  {
+   "n": 3,
+   "from": "subscriber",
+   "to": "care",
+   "kind": "subscriber_message",
+   "text_en": "Fine, I will wait for the person. Thank you.",
+   "text_ar": "حسناً، سأنتظر الموظف. شكراً.",
+   "facts": {}
+  }
+ ]
+}

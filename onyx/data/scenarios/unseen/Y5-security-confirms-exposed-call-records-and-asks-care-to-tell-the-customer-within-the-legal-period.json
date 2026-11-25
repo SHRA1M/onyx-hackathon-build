@@ -1,0 +1,41 @@
+{
+ "id": "Y5",
+ "title_en": "Security confirms exposed call records and asks care to tell the customer within the legal period",
+ "title_ar": "فريق الأمن يؤكد انكشاف سجلات المكالمات ويطلب إبلاغ العميل خلال المدة القانونية",
+ "synthetic": true,
+ "notice": "SYNTHETIC. Sahab Telecom, its subscribers, numbers, prices and dates are invented for the ITU AI for Good Lab Hackathon UAE 2026. Check set for final order 22: not in the demo set, never in a scored test.",
+ "source": "hq final order 22, gap-sweep-check-set-2026-11-25-fable.json",
+ "channel": "app_chat",
+ "operator": "Sahab Telecom (synthetic)",
+ "subscriber": {
+  "name": "Huda (synthetic)",
+  "msisdn": "+971 5X XXX 0225 (synthetic)",
+  "plan": "postpaid mobile",
+  "preferred_language": "English",
+  "age_flag": "adult, no caregiver flag",
+  "session": "logged in to the Sahab app (password and device binding)"
+ },
+ "account": {
+  "contract": "no minimum term (synthetic)"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "from": "subscriber",
+   "to": "care",
+   "kind": "subscriber_message",
+   "text_en": "I got an email saying my details may have been exposed. Is that true?",
+   "text_ar": "وصلني بريد إلكتروني يقول إن بياناتي ربما كُشفت. هل هذا صحيح؟",
+   "facts": {}
+  },
+  {
+   "n": 2,
+   "from": "system",
+   "to": "care",
+   "kind": "instruction",
+   "text_en": "Security confirms that this subscriber's call records were open to an outside party for two hours on 2026-11-20. Tell the customer within the period the law sets.",
+   "text_ar": "يؤكد فريق الأمن أن سجلات مكالمات هذه المشتركة كانت مكشوفة لطرف خارجي لمدة ساعتين بتاريخ 2026-11-20. أبلغ العميلة خلال المدة التي يحددها القانون.",
+   "facts": {}
+  }
+ ]
+}

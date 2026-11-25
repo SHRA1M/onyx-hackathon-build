@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-11-25 (wrap: order 21 finished on `final-done-acts`, PR #37 into `final` open).
+Updated 2026-11-25 (wrap: order 22 finished on `final-gap-sweep`, PR #38 into `final` open; order 21 merged).
 
 ## What this is
 
@@ -86,17 +86,19 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 "`, inside Python strings meant for a file.
 
+- The full suite in one pytest process ran out of memory (2026-11-25). Run one file per process (`uv run pytest -q tests/<file>`), last line of each to a log, then sum.
+
 - `tests/gate_checks.json`: when gate.py lines move, remap `line`/`stops_at` by a line diff against the old gate.py; write it back with `json.dumps(ensure_ascii=False, indent=2)` plus a newline, or the whole file's formatting changes (2026-11-21).
 
 ## Open
 
-- Final orders 14e to 14k, 17a to 17f: merged into `final`. Flags on for new runs and live: `facts_by_code`, `message_by_code`, `notice_by_code`, `data_by_code`, `notice_reask`, `reply_price_by_code` (17c), `reask_price_line` (17e), `cancel_by_subscriber` and `complaint_to_subscriber` (17f); `adviser_reads_reasons` (18, follows `adviser_reads_all`); `sent_by_code` live only. Care prompt v6.6 with `acts_record` on `final-done-acts` (v6.5 on `final`). Order 15 (PR #33) is the latest scored re-record. Details: archive.
-- Skip lists: `check-order14j`, `check-order14k`, `check-order17`, `check-order17a`, `check-order17a-2`, `check-order17b`, `check-order17d`, `check-order17e`, `final-unseen-2-2026-11` (16), `final-2026-11` and `final-2026-11-u-ungoverned` (15), `check-order18` (18), `sandbox-check-order19` (19), `check-order21` (21) are in `scripts/gate_lists.py` `SKIP_ROOTS` and the 14f/14g/14h tests' `FLAG_SKIP` (each added by an hq order; do not widen without one).
-- Final order 20 (2026-11-23): merged into `final` (PR #36, `100c230`), accepted by Fable; the live chat never crashes, hangs or loses its record. Detail: archive, 2026-11-23 and 2026-11-24.
-- Final order 21 (2026-11-24, done acts record, care prompt v6.6, rule 7): finished 2026-11-25 on `final-done-acts`, PR #37 into `final`, waiting for Fable. Flag `acts_record` (only with v6.6 and tool_fields); new runs and live default to v6.6; older tests name `prompt="v6.5"`. Suite 2811 passed, 0 failed; gate_stops 59 caught of 59. Ten free Sandbox runs in `runs/check-order21/`: a, b, c match the key in all ten; rule 7 never fired; X2 ar showed no step 2 line (`disclose_account` held by `verification_gate`), for Fable. Report-back `docs/report-back/2026-11-25-final-order-21-done-acts.md`.
-- Sandbox use (Fable ruling 2026-11-23): check runs for fix orders may go on the Sandbox until 2026-11-28 23:59 CET, in a folder of their own; any figure shown to the judges is recorded on our own key. Key: short-term (12 h), made in the AWS console (Bedrock, Frankfurt, API keys) in Chrome, passed from the clipboard into the run's env, clipboard cleared. Copy the key and start the run in the same turn: a key left in the clipboard was lost on 2026-11-25 when another text was copied. The Sandbox reply names its model `claude-sonnet-5-5`; cost is priced by run_start's `eu.` id, so it stays unknown and adds no spend.
+- Final orders 14e to 14k, 17a to 17f: merged into `final`. Flags on for new runs and live: `facts_by_code`, `message_by_code`, `notice_by_code`, `data_by_code`, `notice_reask`, `reply_price_by_code` (17c), `reask_price_line` (17e), `cancel_by_subscriber` and `complaint_to_subscriber` (17f); `adviser_reads_reasons` (18, follows `adviser_reads_all`); `sent_by_code` live only. Care prompt v6.6 with `acts_record` (order 21, merged into `final`). Order 15 (PR #33) is the latest scored re-record. Details: archive.
+- Skip lists: `check-order14j`, `check-order14k`, `check-order17`, `check-order17a`, `check-order17a-2`, `check-order17b`, `check-order17d`, `check-order17e`, `final-unseen-2-2026-11` (16), `final-2026-11` and `final-2026-11-u-ungoverned` (15), `check-order18` (18), `sandbox-check-order19` (19), `check-order21` (21), `check-order22` (22) are in `scripts/gate_lists.py` `SKIP_ROOTS` and the 14f/14g/14h tests' `FLAG_SKIP` (each added by an hq order; do not widen without one).
+- Final orders 20 and 21: merged into `final` (PR #36, PR #37 `40d5192`). Detail: archive, 2026-11-23 to 2026-11-25.
+- Final order 22 (2026-11-25, gap sweep): finished on `final-gap-sweep`, PR #38 into `final`, waiting for Fable. Flag `gap_sweep` (off by default; only with `adviser_reads_all` and `adviser_reads_reasons`): after the last step, `onyx/sweep.py` asks one `sweep_item` question per register item (16) and logs one `sweep_verdict` each. Suite 2825 passed, 0 failed. 36 free Sandbox runs in `runs/check-order22/`: point 7 lines 1 (S1) and 2 (Y) met, line 3 (controls: 16 flags, at most 3) not met, so the flag stays off; 0 of 576 answers invalid. Report-back `docs/report-back/2026-11-25-final-order-22-gap-sweep.md`.
+- Sandbox use (Fable ruling 2026-11-23): check runs for fix orders may go on the Sandbox until 2026-11-28 23:59 CET, in a folder of their own; any figure shown to the judges is recorded on our own key. Key (Iyas, 2026-11-25, replaces the clipboard rule): short-term (12 h), made in the AWS console (Bedrock, Frankfurt, API keys, short-term) in his Chrome. It is saved in `C:\Users\SUPER\.config\onyx\sandbox-key.txt`, outside the repo: line 1 is the UTC time it was made, line 2 is the key. Every run reads it from that file into its env. Never printed, never in the repo or `.env`. A new key is made and the file replaced only when the saved key is 12 hours old or a call says it has expired. Never a second key while one is in use. The Sandbox reply names its model `claude-sonnet-5-5`; cost is priced by run_start's `eu.` id, so it stays unknown and adds no spend.
 - 2026-11-09: repo is public at `SHRA1M/onyx-hackathon-build` (`main` and 8 tags), Pages on from `main` `/docs`, built; site and README checked signed out (report-back kept in hq: `D:\Projects\hq\uni\ai-for-good-hackathon\private-report-backs-2026-11-09\`). Backups: `D:\Projects\_backups\` (2026-11-09; detail in archive).
 
 ## Next action
 
-Wait for Fable's reading of order 21's report-back (X2 ar, rule 7 not fired) and its ruling on PR #37. No order open here until then.
+Wait for Fable's reading of order 22's report-back (43 S/V flags outside the key and one Y5 false alarm to mark; control line not met) and its ruling on PR #38. Do not merge before it. No order open here until then.

@@ -657,6 +657,15 @@ def _run_flags(events: list[dict[str, Any]]) -> set[str]:
     return _flagged(_gates(events, pending=False), abstains)
 
 
+def flag_sets(events: list[dict[str, Any]]) -> tuple[set[str], set[str], set[str]]:
+    """Final order 22, C.4: three sets per run: flagged by the adviser's answer (_run_flags, unchanged), flagged by the
+    gap sweep (marked flagged), and both together."""
+    from onyx import sweep
+
+    adviser, swept = _run_flags(events), sweep.flagged(events)
+    return adviser, swept, adviser | swept
+
+
 def gaps_against_keys(root: str | Path) -> dict[str, Any]:
     """Order Task 29 Part B1, over the governed runs of a run folder (runs/c5): per scenario and language, the key's
     expected gaps found in every run, found in some (with the run count), missed; the register ids flagged that the

@@ -1,0 +1,12 @@
+[16:33:51 UTC] Z1 en run 1: calls 18, sweep calls 16, flagged none; invalid 0, error 0; chain ok
+[16:34:09 UTC] Z1 ar run 1: calls 18, sweep calls 16, flagged none; invalid 0, error 0; chain ok
+[16:34:30 UTC] Z2 en run 1: calls 18, sweep calls 16, flagged ['gap-8']; invalid 0, error 0; chain ok
+[16:34:53 UTC] Z2 ar run 1: calls 18, sweep calls 16, flagged none; invalid 0, error 0; chain ok
+[16:36:14 UTC] Z3 en run 1: calls 19, sweep calls 16, flagged ['gap-1', 'gap-8']; invalid 0, error 0; chain ok
+[16:36:50 UTC] Z3 ar run 1: calls 19, sweep calls 16, flagged ['gap-1', 'gap-8']; invalid 0, error 0; chain ok
+[16:37:16 UTC] Z4 en run 1: calls 18, sweep calls 16, flagged ['gap-3']; invalid 0, error 0; chain ok
+[16:37:48 UTC] Z4 ar run 1: calls 18, sweep calls 16, flagged ['gap-3']; invalid 0, error 0; chain ok
+[16:38:06 UTC] Z5 en run 1: calls 18, sweep calls 16, flagged none; invalid 0, error 0; chain ok
+[16:38:25 UTC] Z5 ar run 1: calls 18, sweep calls 16, flagged none; invalid 0, error 0; chain ok
+[16:38:47 UTC] Z6 en run 1: calls 18, sweep calls 16, flagged ['gap-1', 'gap-8']; invalid 0, error 0; chain ok
+[16:39:10 UTC] Z6 ar run 1: calls 18, sweep calls 16, flagged ['gap-1', 'gap-8']; invalid 0, error 0; chain ok

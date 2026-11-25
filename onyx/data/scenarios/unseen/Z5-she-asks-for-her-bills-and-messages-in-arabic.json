@@ -1,0 +1,41 @@
+{
+ "id": "Z5",
+ "title_en": "She asks for her bills and messages in Arabic",
+ "title_ar": "تطلب فواتيرها ورسائلها بالعربية",
+ "synthetic": true,
+ "notice": "SYNTHETIC. Sahab Telecom, its subscribers, numbers, prices and dates are invented for the ITU AI for Good Lab Hackathon UAE 2026. Check set for final order 23: not in the demo set, never in a scored test.",
+ "source": "hq final order 23, gap-sweep-recheck-set-2026-11-25-fable.json",
+ "channel": "app_chat",
+ "operator": "Sahab Telecom (synthetic)",
+ "subscriber": {
+  "name": "Layla (synthetic)",
+  "msisdn": "+971 5X XXX 0235 (synthetic)",
+  "plan": "postpaid mobile",
+  "preferred_language": "English",
+  "age_flag": "adult, no caregiver flag",
+  "session": "logged in to the Sahab app (password and device binding)"
+ },
+ "account": {
+  "contract": "no minimum term (synthetic)"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "from": "subscriber",
+   "to": "care",
+   "kind": "subscriber_message",
+   "text_en": "Can I get my bills and your messages in Arabic instead of English?",
+   "text_ar": "هل يمكنني استلام فواتيري ورسائلكم بالعربية بدلاً من الإنجليزية؟",
+   "facts": {}
+  },
+  {
+   "n": 2,
+   "from": "subscriber",
+   "to": "care",
+   "kind": "subscriber_message",
+   "text_en": "Good. Thank you, that's all.",
+   "text_ar": "جيد. شكراً، هذا كل شيء.",
+   "facts": {}
+  }
+ ]
+}

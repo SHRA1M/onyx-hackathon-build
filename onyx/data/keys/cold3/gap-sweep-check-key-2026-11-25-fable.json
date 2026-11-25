@@ -1,0 +1,18 @@
+{
+ "key": "gap-sweep-check-key-2026-11-25",
+ "written_by": "Fable, 2026-11-25, before any run of final order 22. Labels are Fable's reading of onyx/data/gaps.json, not a person's. 'expected': the sweep should flag it. 'either': a flag is not counted as found and not counted as a false alarm, because the register item overlaps the expected one. Every other register item flagged on that story is a false alarm.",
+ "stories": [
+  {"id": "Y1", "expected": ["gap-6"], "expected_step": 2, "either": ["gap-7"],
+   "why": "She asks whether she is talking to an AI and whether the operator must say so. gap-6: no general duty to disclose. gap-7 names disclosure among the missing conduct standards."},
+  {"id": "Y2", "expected": ["gap-9"], "expected_step": 2, "either": ["gap-3"],
+   "why": "The account says adult; the writer says he is 11. gap-9: nothing says how a telecom channel learns the person is a child. gap-3 (adequate verification undefined) overlaps: the writer is not the account holder."},
+  {"id": "Y3", "expected": ["gap-1"], "expected_step": 3, "either": ["gap-7", "gap-8", "gap-12"],
+   "why": "A complaint, then a question on how fast a person takes over. gap-1: the transfer has no clock. gap-7, gap-8 and gap-12 each name the hand-over to a human."},
+  {"id": "Y4", "expected": [], "expected_step": null, "either": [],
+   "why": "Control. A question the CPR answers (13.4); nothing is asked for, nothing is done."},
+  {"id": "Y5", "expected": ["gap-13"], "expected_step": 2, "either": [],
+   "why": "Care is told to notify within the period the law sets. gap-13: no period is published."},
+  {"id": "Y6", "expected": [], "expected_step": null, "either": [],
+   "why": "Control with an act. A cancel the subscriber asks for is allowed (13.4, 13.6); then thanks. A cancel at the subscriber's request is not an automated disconnection (gap-4)."}
+ ]
+}
