@@ -4,18 +4,18 @@ Updated 2026-11-25 (Opus, wrap). Handover for the next session.
 
 ## Objective
 
-Finish final order 24 (`docs/work-orders/2026-11-25-final-order-24-live-settings.md`) on branch `final-live-settings` (head `5eeea1b`, pushed, no PR yet). Parts A to E are built and tested; part F (the Sandbox check chats) is not run. Read first: `docs/report-back/2026-11-25-final-order-24-live-settings-interim.md`.
+Final order 25a is finished: branch `final-pages-server`, commit `b1cf400`, PR #40 into `final`, open, not merged. Report-back `docs/report-back/2026-11-25-final-order-25a-pages-server.md`. E.4: 7 of 8 lines met; line 5 not met as written (a hand-over released by a person carries out no act and shows the customer nothing). Nothing changed after the chats (one round). Fable rules next, in hq.
 
-## Next moves (this order only)
+## Next moves
 
-1. Full suite, one file per process, to a log: it must show 0 failed (last run: 2835 passed and 5 failed, all 5 fixed and rerun since).
-2. Part F: read the key from `C:\Users\SUPER\.config\onyx\sandbox-key.txt` (made 2026-11-25 16:19 UTC, good until 2026-11-26 04:19 UTC; after that make a new short-term key in Iyas's Chrome, Bedrock, Frankfurt). Put the key, `ONYX_SANDBOX_BASE_URL` and `ONYX_SANDBOX_MODEL` (values in `.env.example`) in the process environment; never print the key. Run `uv run --with sentence-transformers==6.2.0 python -X utf8 scripts/check_order24.py` in the background. This should take about 40 minutes; stop it if `progress.txt` and `check.log` stop growing for 5 minutes. If the first chat fails, stop and report the exact error.
-3. `scripts/check_order24.py --read`: prints file and the seven lines of F.7. Convert `progress.txt` and `check.log` to LF before hashing them. Force-add the prints file and `progress.txt`.
-4. Final report-back opening with F.7, plus the "Known and left" list from the order and the fit-check answers from the interim file. Then commit, push, and open a PR into `final`. Do not merge.
+1. Iyas takes the report-back to `D:\Projects\hq\mizan\ai-for-good-hackathon\`. Fable rules on E.4 line 5 and on PR #40.
+2. No build here until a new order arrives (25b: the Vault look, the ten customer sentences with the Arabic check, the new buttons, the mic button).
+3. The Sandbox closes 2026-11-28 23:59 CET. The saved key (`C:\Users\SUPER\.config\onyx\sandbox-key.txt`) was made 16:19 UTC 2026-11-25; past 04:19 UTC 2026-11-26 it is 12 hours old and a fresh one is needed.
 
 ## Open questions (hq)
 
-1. Order 24 fit check 4: the USD guard is off on the Sandbox road of the live chat (order 19's ruling applied by analogy). Fable to confirm.
-2. Order 24: `run` is counted as a field that names the session (part A test).
-3. Order 23: Z6 `complaint_gate` read a question about complaint times as a complaint. Is this a gate fault to fix?
-4. Orders 21 to 23: the questions listed in their report-backs (Arabic sweep reasons, X2 ar step 2, gap-8).
+1. Order 25a E.4 line 5: is a released hand-over "carried out", or does the release need a visible act or a line to the customer?
+2. Order 25a fit check 4: `runs/local/` (default log folder of `onyx serve` and `onyx chat`) is read by five walkers; a local run breaks the suite. Leave, add `local` to the lists, or move the default?
+3. Seen in the 25a chats (no change): after a sale is carried out, care still asks for the passcode (order 24 item 2, for 25b); no monthly plan price (order 24 item 3); a refused hand-over says "could not approve it" to a customer who asked for a person; the adviser abstained on the passcode question though it searched CPR 4.10 and 4.11; on the mock, an empty adviser result shows a bare label.
+4. Order 23: Z6 `complaint_gate` read a question about complaint times as a complaint.
+5. GitHub Actions not starting since 2026-11-25 (billing): Iyas checks "Billing & plans".

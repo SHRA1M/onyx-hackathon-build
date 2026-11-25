@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title data-text="customer_title"></title>
+<link rel="stylesheet" href="/static/page.css">
+<script src="/static/common.js" defer></script>
+<script src="/static/chat.js" defer></script>
+</head>
+<body>
+<header class="banner">
+  <p class="demo" data-text="demo_line"></p>
+  <p data-text="automated_line"></p>
+</header>
+<main>
+  <form id="start-form" class="panel">
+    <label><span data-text="pick_subscriber"></span> <select id="subscriber"></select></label>
+    <label><span data-text="pick_lang"></span> <select id="lang"></select></label>
+    <button type="submit" data-text="start"></button>
+  </form>
+  <section id="chat" class="panel" hidden>
+    <ol id="lines" class="lines" aria-live="polite"></ol>
+    <p id="busy" class="busy" data-text="busy" hidden></p>
+    <form id="say-form">
+      <label for="message" data-text="message_label"></label>
+      <textarea id="message" rows="3"></textarea>
+      <p class="counter"><span data-text="counter_label"></span>: <span id="counter"></span></p>
+      <button type="submit" id="send" data-text="send"></button>
+    </form>
+    <div class="controls">
+      <button type="button" id="send-code" data-text="send_code"></button>
+      <div class="phone">
+        <p data-text="phone_label"></p>
+        <p id="phone-code" class="code"></p>
+      </div>
+      <form id="code-form">
+        <label for="code" data-text="code_label"></label>
+        <input id="code" inputmode="numeric" autocomplete="one-time-code">
+        <button type="submit" data-text="submit_code"></button>
+      </form>
+      <button type="button" id="accept" data-text="accept_terms"></button>
+      <button type="button" id="complain" data-text="file_complaint"></button>
+    </div>
+  </section>
+  <p id="notice" class="notice" role="status"></p>
+</main>
+</body>
+</html>

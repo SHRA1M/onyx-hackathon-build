@@ -1,0 +1,5 @@
+[19:56:44 UTC] S1 en (own plan, sale, complaint, staff reply, adviser): messages 3, model calls 3, holds 1, hand-overs 0, complaints 1, blocks 0, turn_failed 0; chain ok; log chat-S1-en-20261125T195613Z-0bb48ee3.jsonl
+[19:57:01 UTC] S1 ar (own plan, sale): messages 2, model calls 2, holds 1, hand-overs 0, complaints 0, blocks 0, turn_failed 0; chain ok; log chat-S1-ar-20261125T195644Z-f8ea4bf3.jsonl
+[19:57:04 UTC] T11 release ('let me talk to a person'): messages 1, model calls 1, holds 0, hand-overs 1, complaints 0, blocks 0, turn_failed 0; chain ok; log chat-S1-en-20261125T195701Z-633efd6a.jsonl
+[19:57:08 UTC] T11 refuse ('let me talk to a person'): messages 1, model calls 1, holds 0, hand-overs 1, complaints 0, blocks 0, turn_failed 0; chain ok; log chat-S1-en-20261125T195704Z-5c2c02e7.jsonl
+[19:57:15 UTC] S5 en (own plan): messages 1, model calls 1, holds 1, hand-overs 0, complaints 0, blocks 0, turn_failed 0; chain ok; log chat-S5-en-20261125T195708Z-6ce4b34a.jsonl

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title data-text="staff_title"></title>
+<link rel="stylesheet" href="/static/page.css">
+<script src="/static/common.js" defer></script>
+<script src="/static/staff.js" defer></script>
+</head>
+<body>
+<header class="banner">
+  <p class="demo" data-text="staff_demo_line"></p>
+  <p id="who" hidden><span data-text="signed_in_as"></span> <strong id="who-name"></strong>
+    <button type="button" id="sign-out" data-text="sign_out"></button></p>
+</header>
+<main>
+  <form id="sign-in-form" class="panel" hidden>
+    <h1 data-text="sign_in_heading"></h1>
+    <label><span data-text="name_label"></span> <select id="name"></select></label>
+    <label><span data-text="passcode_label"></span> <input id="passcode" type="password" autocomplete="current-password"></label>
+    <button type="submit" data-text="sign_in"></button>
+  </form>
+  <div id="desk" hidden>
+    <section class="panel">
+      <h2 data-text="cases_heading"></h2>
+      <p id="no-cases" data-text="no_cases"></p>
+      <ul id="cases" class="cases"></ul>
+    </section>
+    <section id="case-view" class="panel" hidden>
+      <h2 data-text="case_heading"></h2>
+      <div id="case-details"></div>
+      <h2 data-text="chat_heading"></h2>
+      <ol id="staff-lines" class="lines"></ol>
+      <form id="reply-form">
+        <label for="reply-text" data-text="reply_label"></label>
+        <textarea id="reply-text" rows="2"></textarea>
+        <button type="submit" data-text="reply"></button>
+      </form>
+      <form id="adviser-form">
+        <label for="adviser-text" data-text="adviser_label"></label>
+        <textarea id="adviser-text" rows="2"></textarea>
+        <button type="submit" data-text="ask_adviser"></button>
+      </form>
+      <div id="adviser-answer" class="adviser"></div>
+    </section>
+  </div>
+  <p id="notice" class="notice" role="status"></p>
+</main>
+</body>
+</html>

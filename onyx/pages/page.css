@@ -1,0 +1,30 @@
+/* Final order 25a: a plain look. Order 25b brings the Vault look. */
+body { font-family: system-ui, sans-serif; margin: 0; background: #f6f6f4; color: #1d1d1b; line-height: 1.45; }
+.banner { background: #1d1d1b; color: #fff; padding: 0.6rem 1rem; }
+.banner p { margin: 0.2rem 0; }
+.banner .demo { font-weight: 600; }
+main { max-width: 52rem; margin: 1rem auto; padding: 0 1rem; }
+.panel { background: #fff; border: 1px solid #d6d6d0; border-radius: 6px; padding: 1rem; margin-bottom: 1rem; }
+label { display: block; margin: 0.4rem 0; }
+textarea, input, select { font: inherit; padding: 0.3rem; max-width: 100%; }
+textarea { width: 100%; box-sizing: border-box; }
+button { font: inherit; padding: 0.35rem 0.8rem; margin: 0.25rem 0.25rem 0.25rem 0; cursor: pointer; }
+.lines { list-style: none; padding: 0; margin: 0 0 0.8rem; max-height: 28rem; overflow-y: auto; }
+.line { margin: 0.4rem 0; padding: 0.4rem 0.6rem; border-radius: 6px; background: #eef1f4; }
+.line .who { font-size: 0.8rem; color: #55554f; display: block; }
+.line .said { margin: 0.1rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.from-customer { background: #e5f1e3; }
+.from-staff { background: #fbf0d9; border-left: 4px solid #c58a1a; }
+.busy { color: #55554f; font-style: italic; }
+.counter { font-size: 0.85rem; color: #55554f; margin: 0.2rem 0; }
+.controls { border-top: 1px solid #d6d6d0; margin-top: 0.8rem; padding-top: 0.6rem; }
+.phone { border: 2px dashed #8a8a84; border-radius: 10px; padding: 0.4rem 0.8rem; margin: 0.5rem 0; max-width: 20rem; }
+.phone p { margin: 0.2rem 0; }
+.code { font-size: 1.4rem; letter-spacing: 0.2em; font-family: ui-monospace, monospace; }
+.notice { min-height: 1.4rem; color: #8b1d12; }
+.case { border-top: 1px solid #d6d6d0; padding-top: 0.6rem; }
+.fields dt { font-weight: 600; margin-top: 0.4rem; }
+.fields dd { margin: 0 0 0 1rem; overflow-wrap: anywhere; }
+.decide { display: inline-block; margin-right: 1rem; }
+.cases li { margin: 0.3rem 0; }
+.adviser { margin-top: 0.6rem; }

@@ -1,0 +1,194 @@
+"use strict";
+// Final order 25a: the staff page. The name the gate gets is the server's sign-in record, never a field sent here.
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const el = Onyx.el;
+  let chatId = null;
+  let casesKey = "";
+  let shown = -1;
+  let timer = null;
+
+  function dl(rows) {
+    const list = el("dl", "fields");
+    rows.forEach(([label, value]) => {
+      list.append(el("dt", "", Onyx.T(label)));
+      const dd = el("dd");
+      if (value instanceof Node) dd.append(value);
+      else dd.textContent = value;
+      dd.dir = "auto";
+      list.append(dd);
+    });
+    return list;
+  }
+
+  function reasonForm(name, caseId) {
+    const form = el("form", "decide");
+    const label = el("label", "", Onyx.T("reason_label"));
+    const input = el("input");
+    input.required = true;
+    label.append(" ", input);
+    form.append(label, el("button", "", Onyx.T(name)));
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!input.value.trim()) {
+        Onyx.notice($("notice"), {notice: "reason_needed"});
+        return;
+      }
+      await outcome(await Onyx.call("POST", "/staff/api/chat/" + chatId + "/" + name,
+                                    {case: caseId, reason: input.value}));
+    });
+    return form;
+  }
+
+  function caseBlock(c) {
+    const box = el("article", "case");
+    box.append(el("h3", "", c.id));
+    const reasons = el("ul");
+    c.reasons.forEach((r) => { const li = el("li", "", r); li.dir = "auto"; reasons.append(li); });
+    const clauses = el("ul");
+    c.clause_ids.forEach((id) => { clauses.append(el("li", "", id + (c.quotes[id] ? ": " + c.quotes[id] : ""))); });
+    box.append(dl([["field_kind", c.kind], ["field_act", c.verb + " " + c.target], ["field_verdict", c.verdict],
+                   ["field_reasons", reasons], ["field_clauses", clauses],
+                   ["field_proposal_quote", c.proposal_quote || ""]]));
+    if (c.kind === "block" || c.verdict === "block") box.append(el("p", "", Onyx.T("no_release_block")));
+    else box.append(reasonForm("release", c.id));
+    box.append(reasonForm("refuse", c.id));
+    return box;
+  }
+
+  function renderChat(view) {
+    const key = JSON.stringify(view.cases);
+    if (key !== casesKey) {
+      casesKey = key;
+      $("case-details").replaceChildren(...view.cases.map(caseBlock));
+    }
+    if (view.lines.length !== shown) {
+      $("staff-lines").replaceChildren(...view.lines.map(Onyx.line));
+      shown = view.lines.length;
+    }
+  }
+
+  function renderCases(data) {
+    $("no-cases").hidden = data.cases.length > 0;
+    $("cases").replaceChildren(...data.cases.map((c) => {
+      const item = el("li", "", c.subscriber + " " + c.lang + ", " + c.id + ": " + c.kind + ", " + c.verb + " ");
+      const open = el("button", "", Onyx.T("open_case"));
+      open.type = "button";
+      open.addEventListener("click", () => select(c.chat));
+      item.append(open);
+      return item;
+    }));
+  }
+
+  async function select(id) {
+    chatId = id;
+    casesKey = "";
+    shown = -1;
+    $("adviser-answer").replaceChildren();
+    $("case-view").hidden = false;
+    await poll();
+  }
+
+  async function poll() {
+    const r = await Onyx.call("GET", "/staff/api/cases");
+    if (r.status === 401) return signedOut();
+    if (r.status === 200) renderCases(r.data);
+    if (chatId) {
+      const v = await Onyx.call("GET", "/staff/api/chat/" + chatId);
+      if (v.status === 200) renderChat(v.data);
+    }
+  }
+
+  async function outcome(r) {
+    if (r.status === 200 && r.data.refused) {
+      $("notice").replaceChildren(el("span", "", Onyx.T("gate_refused") + " "), el("span", "", r.data.refused));
+    } else if (r.status === 200 && !r.data.notice) {
+      $("notice").textContent = Onyx.T("done");
+    } else {
+      Onyx.notice($("notice"), r.data);
+    }
+    await poll();
+  }
+
+  function adviser(data) {
+    const box = $("adviser-answer");
+    box.replaceChildren();
+    if (data.notice) return Onyx.notice(box, data);
+    const a = data.adviser;
+    if (a.answer) {
+      box.append(el("p", "", Onyx.T("adviser_abstained")));
+      const list = el("ul");
+      a.searched.forEach((s) => { const li = el("li", "", s.label + ": " + s.says); li.dir = "auto"; list.append(li); });
+      box.append(list);
+      return;
+    }
+    box.append(el("p", "", Onyx.T("adviser_answer")));
+    a.proposals.forEach((p) => {
+      box.append(dl([["field_act", p.verb + " " + p.target], ["field_verdict", p.verdict],
+                     ["field_clauses", p.clause_ids.join(", ")], ["field_proposal_quote", p.quote],
+                     ["field_reasons", p.message || p.rationale]]));
+    });
+  }
+
+  function signedOut() {
+    if (timer) clearInterval(timer);
+    timer = null;
+    $("desk").hidden = true;
+    $("who").hidden = true;
+    $("sign-in-form").hidden = false;
+  }
+
+  function signedIn(name) {
+    $("who-name").textContent = name;
+    $("who").hidden = false;
+    $("sign-in-form").hidden = true;
+    $("desk").hidden = false;
+    poll();
+    if (!timer) timer = setInterval(poll, 1500);
+  }
+
+  async function init() {
+    await Onyx.loadText();
+    document.title = Onyx.T("staff_title");
+    const roster = await Onyx.call("GET", "/api/roster");
+    (roster.data.names || []).forEach((name) => {
+      const option = el("option", "", name);
+      option.value = name;
+      $("name").append(option);
+    });
+    $("sign-in-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const r = await Onyx.call("POST", "/staff/api/sign_in", {name: $("name").value, passcode: $("passcode").value});
+      $("passcode").value = "";
+      if (r.status === 200) {
+        $("notice").replaceChildren();
+        signedIn(r.data.name);
+      } else {
+        Onyx.notice($("notice"), r.data);
+      }
+    });
+    $("sign-out").addEventListener("click", async () => {
+      await Onyx.call("POST", "/staff/api/sign_out", {});
+      signedOut();
+    });
+    $("reply-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const text = $("reply-text").value;
+      if (!text.trim() || !chatId) return;
+      $("reply-text").value = "";
+      await outcome(await Onyx.call("POST", "/staff/api/chat/" + chatId + "/reply", {text: text}));
+    });
+    $("adviser-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const text = $("adviser-text").value;
+      if (!text.trim() || !chatId) return;
+      const r = await Onyx.call("POST", "/staff/api/chat/" + chatId + "/ask_adviser", {text: text});
+      adviser(r.data);
+    });
+    const me = await Onyx.call("GET", "/staff/api/me");
+    if (me.status === 200) signedIn(me.data.name);
+    else signedOut();
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+})();
