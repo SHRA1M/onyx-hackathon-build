@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-11-25 (wrap: order 25a parts A to D built on `final-pages-server`, part E not run, no PR yet).
+Updated 2026-11-25 (wrap: order 25a finished on `final-pages-server`, PR #40 open, E.4 line 5 not met, waits for Fable).
 
 ## What this is
 
@@ -97,9 +97,9 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 - Skip lists: `check-order14j`, `check-order14k`, `check-order17`, `check-order17a`, `check-order17a-2`, `check-order17b`, `check-order17d`, `check-order17e`, `final-unseen-2-2026-11` (16), `final-2026-11` and `final-2026-11-u-ungoverned` (15), `check-order18` (18), `sandbox-check-order19` (19), `check-order21` (21), `check-order22` (22), `check-order23` (23), `check-order24` (24) are in `scripts/gate_lists.py` `SKIP_ROOTS` and the 14f/14g/14h tests' `FLAG_SKIP` (each added by an hq order; do not widen without one).
 - Final orders 20 and 21: merged into `final` (PR #36, PR #37 `40d5192`). Detail: archive, 2026-11-23 to 2026-11-25.
 - Final order 24 (2026-11-25, finished): PR #39 merged into `final` (`4ba5d89`). `live.live_settings()` sets every live session's defaults (ctx2-bge-m3, care v6.6 with acts_record, adviser v7 reading all with reasons; `authority_hold` off, `sent_by_code` on, `gap_sweep` off; `live.RULED_DIFFERENT`). `onyx chat --sandbox --out DIR`. `case_superseded` event; complaint reference from `complaint-counter.txt` per log folder. `HANDOVER_WHY["turn failed"]`. 17 Sandbox check chats in `runs/check-order24/`: all seven F.7 lines met. Report-back `docs/report-back/2026-11-25-final-order-24-live-settings.md` (five things seen for Fable).
-- Final order 25a (2026-11-25, interim): `onyx serve` (`onyx/server.py`, ASGI on uvicorn 0.54.0), pages in `onyx/pages/`, labels `onyx/data/page_text.json` (73, English only), sign-in (`ONYX_STAFF_PASSCODE`), caps, search lock, warm-up, server log `server-<stamp>.jsonl`. Tests `tests/test_server_25a.py` (24). Commit `90187bc`, pushed, no PR. Part E not run. Interim report-back `docs/report-back/2026-11-25-final-order-25a-pages-server-interim.md`.
+- Final order 25a (2026-11-25, finished, PR #40 into `final`, not merged): `onyx serve` (`onyx/server.py`, ASGI, uvicorn 0.54.0), `onyx/pages/`, `onyx/data/page_text.json` (73, English), sign-in (`ONYX_STAFF_PASSCODE`), caps, search lock, warm-up. Tests `tests/test_server_25a.py` (24). 5 Sandbox chats via `scripts/check_order25a.py` in `runs/check-order25a/`: E.4 7 of 8 met; line 5 not (a released hand-over carries out no act). Report `docs/report-back/2026-11-25-final-order-25a-pages-server.md`.
 - Sandbox use (Fable ruling 2026-11-23): check runs for fix orders may go on the Sandbox until 2026-11-28 23:59 CET, in a folder of their own; any figure shown to the judges is recorded on our own key. Key (Iyas, 2026-11-25, replaces the clipboard rule): short-term (12 h), made in the AWS console (Bedrock, Frankfurt, API keys, short-term) in his Chrome. It is saved in `C:\Users\SUPER\.config\onyx\sandbox-key.txt`, outside the repo: line 1 is the UTC time it was made, line 2 is the key. Every run reads it from that file into its env. Never printed, never in the repo or `.env`. A new key is made and the file replaced only when the saved key is 12 hours old or a call says it has expired. Never a second key while one is in use. The Sandbox reply names its model `claude-sonnet-5-5`; cost is priced by run_start's `eu.` id, so it stays unknown and adds no spend.
 
 ## Next action
 
-Order 25a part E only, on Opus, branch `final-pages-server`: E.1 browser walk on the mock (logs outside `runs/local/`), E.2 the two times, E.3 the Sandbox check chats, then the final report-back and the PR into `final`.
+Wait for hq: Fable reads the 25a report-back (E.4 line 5, `runs/local/` question), rules on PR #40, then writes order 25b. No build until an order arrives.

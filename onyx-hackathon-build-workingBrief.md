@@ -4,19 +4,18 @@ Updated 2026-11-25 (Opus, wrap). Handover for the next session.
 
 ## Objective
 
-Finish final order 25a (`D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-25a-server-pages-sign-in-2026-11-25.md`): part E only. Parts A to D are built on `final-pages-server` (commit `90187bc`, pushed, no PR); 24 tests pass; suite 2864 passed, 0 failed. Interim report-back: `docs/report-back/2026-11-25-final-order-25a-pages-server-interim.md`.
+Final order 25a is finished: branch `final-pages-server`, commit `b1cf400`, PR #40 into `final`, open, not merged. Report-back `docs/report-back/2026-11-25-final-order-25a-pages-server.md`. E.4: 7 of 8 lines met; line 5 not met as written (a hand-over released by a person carries out no act and shows the customer nothing). Nothing changed after the chats (one round). Fable rules next, in hq.
 
 ## Next moves
 
-1. Opus, branch `final-pages-server`, `git pull`. Read the interim report-back, then the order's part E.
-2. E.1: start `onyx serve` on the mock with `uv run --with sentence-transformers==6.2.0 python -m onyx serve --out <scratchpad folder> --port 8765`, with `ONYX_STAFF_PASSCODE` set to a walk passcode made by `uv run python` (plain `python` is the Windows stub, exit 49). Logs outside `runs/local/`. Playwright walk, screenshots of each page in each language into the report folder.
-3. E.2: the warm-up time and the first search of the first chat (the server log has `warm_up` and `first_search`).
-4. E.3: Sandbox chats through the pages' own routes into `runs/check-order25a/` (already in every skip list); key from `C:\Users\SUPER\.config\onyx\sandbox-key.txt` if under 12 hours old (made 16:19 UTC 2026-11-25, so likely expired: a fresh one in Iyas's Chrome). One chat first. `progress.txt` flushed after each chat. Sandbox closes 2026-11-28 23:59 CET.
-5. `scripts/gate_stops.py` reprint (about 10 minutes, to a log), the final report-back opening with the eight E.4 lines, the PR into `final`. Do not merge.
+1. Iyas takes the report-back to `D:\Projects\hq\mizan\ai-for-good-hackathon\`. Fable rules on E.4 line 5 and on PR #40.
+2. No build here until a new order arrives (25b: the Vault look, the ten customer sentences with the Arabic check, the new buttons, the mic button).
+3. The Sandbox closes 2026-11-28 23:59 CET. The saved key (`C:\Users\SUPER\.config\onyx\sandbox-key.txt`) was made 16:19 UTC 2026-11-25; past 04:19 UTC 2026-11-26 it is 12 hours old and a fresh one is needed.
 
 ## Open questions (hq)
 
-1. Order 25a fit check 4: `runs/local/` (default log folder of `onyx serve` and `onyx chat`) is read by five walkers; a local run breaks the suite. Leave, add `local` to the lists, or move the default?
-2. Order 24 report items still open with Fable (adviser and CPR 4.10/4.11, "Nothing has been added or charged yet" after a sale, no monthly plan price).
-3. Order 23: Z6 `complaint_gate` read a question about complaint times as a complaint.
-4. GitHub Actions not starting since 2026-11-25 (billing): Iyas checks "Billing & plans".
+1. Order 25a E.4 line 5: is a released hand-over "carried out", or does the release need a visible act or a line to the customer?
+2. Order 25a fit check 4: `runs/local/` (default log folder of `onyx serve` and `onyx chat`) is read by five walkers; a local run breaks the suite. Leave, add `local` to the lists, or move the default?
+3. Seen in the 25a chats (no change): after a sale is carried out, care still asks for the passcode (order 24 item 2, for 25b); no monthly plan price (order 24 item 3); a refused hand-over says "could not approve it" to a customer who asked for a person; the adviser abstained on the passcode question though it searched CPR 4.10 and 4.11; on the mock, an empty adviser result shows a bare label.
+4. Order 23: Z6 `complaint_gate` read a question about complaint times as a complaint.
+5. GitHub Actions not starting since 2026-11-25 (billing): Iyas checks "Billing & plans".
