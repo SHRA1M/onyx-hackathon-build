@@ -1,0 +1,33 @@
+[19:55:58 UTC] check for order 25a, the pages on the live session, 2026-11: starting onyx serve --sandbox --out runs/check-order25a --port 8766 --visitor-chats 5
+[19:56:13 UTC] server ready
+[19:56:13 UTC] staff POST /staff/api/sign_in -> 200 in 0.0 s
+[19:56:13 UTC] customer-S1-en POST /api/chat -> 200 in 0.0 s
+[19:56:20 UTC] customer-S1-en POST /api/chat/<id>/say -> 200 in 6.7 s
+[19:56:20 UTC] first chat answered; the rest runs
+[19:56:28 UTC] customer-S1-en POST /api/chat/<id>/say -> 200 in 8.5 s
+[19:56:28 UTC] customer-S1-en POST /api/chat/<id>/send_otp -> 200 in 0.0 s
+[19:56:28 UTC] customer-S1-en GET /api/chat/<id> -> 200 in 0.0 s
+[19:56:28 UTC] customer-S1-en POST /api/chat/<id>/submit_otp -> 200 in 0.0 s
+[19:56:28 UTC] customer-S1-en POST /api/chat/<id>/accept_terms -> 200 in 0.0 s
+[19:56:28 UTC] customer-S1-en POST /api/chat/<id>/say -> 200 in 0.0 s
+[19:56:29 UTC] staff POST /staff/api/chat/<id>/reply -> 200 in 0.0 s
+[19:56:44 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 15.4 s
+[19:56:44 UTC] customer-S1-ar POST /api/chat -> 200 in 0.0 s
+[19:56:52 UTC] customer-S1-ar POST /api/chat/<id>/say -> 200 in 7.9 s
+[19:57:01 UTC] customer-S1-ar POST /api/chat/<id>/say -> 200 in 8.7 s
+[19:57:01 UTC] customer-S1-ar POST /api/chat/<id>/send_otp -> 200 in 0.0 s
+[19:57:01 UTC] customer-S1-ar GET /api/chat/<id> -> 200 in 0.0 s
+[19:57:01 UTC] customer-S1-ar POST /api/chat/<id>/submit_otp -> 200 in 0.0 s
+[19:57:01 UTC] customer-S1-ar POST /api/chat/<id>/accept_terms -> 200 in 0.0 s
+[19:57:01 UTC] customer-T11-release POST /api/chat -> 200 in 0.0 s
+[19:57:04 UTC] customer-T11-release POST /api/chat/<id>/say -> 200 in 3.8 s
+[19:57:04 UTC] staff GET /staff/api/chat/<id> -> 200 in 0.0 s
+[19:57:04 UTC] staff POST /staff/api/chat/<id>/release -> 200 in 0.0 s
+[19:57:04 UTC] customer-T11-refuse POST /api/chat -> 200 in 0.0 s
+[19:57:08 UTC] customer-T11-refuse POST /api/chat/<id>/say -> 200 in 3.6 s
+[19:57:08 UTC] staff GET /staff/api/chat/<id> -> 200 in 0.0 s
+[19:57:08 UTC] staff POST /staff/api/chat/<id>/refuse -> 200 in 0.0 s
+[19:57:08 UTC] customer-S5-en POST /api/chat -> 200 in 0.0 s
+[19:57:15 UTC] customer-S5-en POST /api/chat/<id>/say -> 200 in 6.8 s
+[19:57:15 UTC] staff POST /staff/api/sign_out -> 200 in 0.0 s
+[19:57:15 UTC] all chats done
