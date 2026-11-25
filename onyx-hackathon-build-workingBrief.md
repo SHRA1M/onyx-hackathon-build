@@ -4,19 +4,18 @@ Updated 2026-11-25 (Opus, wrap). Handover for the next session.
 
 ## Objective
 
-None open. Final order 22 (gap sweep) is finished on `final-gap-sweep`; PR #38 into `final` waits for Fable's reading. The flag `gap_sweep` stays off: point 7 line 3 (control runs) was not met.
+Finish final order 24 (`docs/work-orders/2026-11-25-final-order-24-live-settings.md`) on branch `final-live-settings` (head `5eeea1b`, pushed, no PR yet). Parts A to E are built and tested; part F (the Sandbox check chats) is not run. Read first: `docs/report-back/2026-11-25-final-order-24-live-settings-interim.md`.
 
-## Next moves
+## Next moves (this order only)
 
-1. Wait for hq's ruling on `docs/report-back/2026-11-25-final-order-22-gap-sweep.md`. Do not merge PR #38 before it.
-2. If Fable accepts: merge PR #38 into `final` only at Iyas's go, then wrap.
-3. A new order arrives as a new dated file; build only that.
-4. Sandbox key: the new rule (saved file, reuse until 12 h) is in the background. The file does not exist yet; the next run makes it.
+1. Full suite, one file per process, to a log: it must show 0 failed (last run: 2835 passed and 5 failed, all 5 fixed and rerun since).
+2. Part F: read the key from `C:\Users\SUPER\.config\onyx\sandbox-key.txt` (made 2026-11-25 16:19 UTC, good until 2026-11-26 04:19 UTC; after that make a new short-term key in Iyas's Chrome, Bedrock, Frankfurt). Put the key, `ONYX_SANDBOX_BASE_URL` and `ONYX_SANDBOX_MODEL` (values in `.env.example`) in the process environment; never print the key. Run `uv run --with sentence-transformers==6.2.0 python -X utf8 scripts/check_order24.py` in the background. This should take about 40 minutes; stop it if `progress.txt` and `check.log` stop growing for 5 minutes. If the first chat fails, stop and report the exact error.
+3. `scripts/check_order24.py --read`: prints file and the seven lines of F.7. Convert `progress.txt` and `check.log` to LF before hashing them. Force-add the prints file and `progress.txt`.
+4. Final report-back opening with F.7, plus the "Known and left" list from the order and the fit-check answers from the interim file. Then commit, push, and open a PR into `final`. Do not merge.
 
 ## Open questions (hq)
 
-1. Order 22: Fable marks the 43 S/V sweep flags outside the key and the one Y5 ar false alarm (gap-8); what follows the not-met control line is a new order.
-2. Order 22: 33 sweep reasons came back in Arabic in Arabic runs, though part B asks for English.
-3. Order 21: X2 ar step 2 showed no line (`disclose_account` held by `verification_gate`); rule 7 never fired in a real-model run.
-4. Order 18 report-back: keep the flag; more S1 runs (Sandbox free until 2026-11-28 23:59 CET)?
-5. Orders 15 and 16 report-backs: old rows, chunk-form cites (V7, V8), two Arabic INSUFFICIENT_EVIDENCE misses; P5 runner check (17e), K05 (17d).
+1. Order 24 fit check 4: the USD guard is off on the Sandbox road of the live chat (order 19's ruling applied by analogy). Fable to confirm.
+2. Order 24: `run` is counted as a field that names the session (part A test).
+3. Order 23: Z6 `complaint_gate` read a question about complaint times as a complaint. Is this a gate fault to fix?
+4. Orders 21 to 23: the questions listed in their report-backs (Arabic sweep reasons, X2 ar step 2, gap-8).

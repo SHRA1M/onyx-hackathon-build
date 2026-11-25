@@ -1420,6 +1420,7 @@ HANDOVER_WHY = {
                           "waits for that person.",
     "cap reached": "a session cap was reached on {}: no model proposes; code hands it to a person; it waits for that "
                    "person.",
+    "turn failed": "The system could not finish this turn; the log's turn_failed event names the cause.",
 }
 
 

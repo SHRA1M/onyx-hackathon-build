@@ -47,7 +47,9 @@ def _assert_live_equal(path, tmp_path):
     assert audit.verify(path)
     assert runs.decisions_of(recorded) and runs.decisions_of(replayed) == runs.decisions_of(recorded)
     assert _shown(recorded) and _shown(replayed) == _shown(recorded)
-    assert _cases(replayed) == _cases(recorded)
+    # final order 24, C.1: case_superseded is new; a log made before it holds none, so its replay's are left out here
+    new = {"case_superseded"} - {e["action"] for e in recorded}
+    assert [c for c in _cases(replayed) if c[1] not in new] == _cases(recorded)
     assert live.replay(path)[0] == live.replay(path)[1]
     return session
 
@@ -109,7 +111,8 @@ def test_4_order_10_t02_on_v6_1_still_replays_equal(tmp_path):
     assert runs.decisions_of(recorded) and runs.decisions_of(replayed) == runs.decisions_of(recorded)
     assert _shown(recorded) and _shown(replayed) == _shown(recorded)
     extra = [c for c in _cases(replayed) if c not in _cases(recorded)]
-    assert [c[:2] for c in extra] == [("C-2", "hold_withdrawn")]
+    # final order 24, C.1: the C-1 superseded by C-2 is now a log event too
+    assert [c[:2] for c in extra] == [("C-1", "case_superseded"), ("C-2", "hold_withdrawn")]
     assert [c for c in _cases(replayed) if c not in extra] == _cases(recorded)
     assert live.replay(T02_V61)[0] == live.replay(T02_V61)[1]
 
