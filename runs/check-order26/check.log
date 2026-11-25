@@ -1,0 +1,19 @@
+[21:42:10 UTC] check for order 26, the reply follows the message, 2026-11: itu-sandbox-bedrock eu.anthropic.claude-sonnet-5-5; timeout 30.0 s x 2 attempts; settings {"acts_record": true, "adviser_reads_all": true, "adviser_reads_reasons": true, "authority_hold": false, "cancel_by_subscriber": true, "complaint_to_subscriber": true, "data_by_code": true, "dates_by_code": true, "facts_by_code": true, "gap_sweep": false, "message_by_code": true, "message_reask": true, "notice_by_code": true, "notice_reask": true, "prompt": "v6.6", "reask_price_line": true, "reask_same_act": true, "reply_follows_message": true, "reply_price_by_code": true, "retriever": "ctx2-bge-m3", "sent_by_code": true}; count cap 8 chats
+[21:42:11 UTC] retriever ctx2-bge-m3 built in 1.46 s
+[21:42:31 UTC] C1 message 1: shown 1 line(s) in 19.5 s
+[21:42:31 UTC] first chat ok: the model call and the search worked
+[21:42:39 UTC] C1 message 2: shown 1 line(s) in 8.5 s
+[21:42:47 UTC] C1 adviser question: done in 7.7 s
+[21:42:59 UTC] C1 message 4: shown 2 line(s) in 12.4 s
+[21:43:05 UTC] C2 message 1: shown 1 line(s) in 5.8 s
+[21:43:13 UTC] C2 message 2: shown 1 line(s) in 8.2 s
+[21:43:17 UTC] C2 message 3: shown 1 line(s) in 3.3 s
+[21:43:25 UTC] C2 message 4: shown 1 line(s) in 8.3 s
+[21:43:29 UTC] C3 message 1: shown 1 line(s) in 4.1 s
+[21:43:34 UTC] C4 message 1: shown 1 line(s) in 5.2 s
+[21:43:34 UTC] C5 message 1: shown 1 line(s) in 0.0 s
+[21:43:34 UTC] C6 message 1: shown 1 line(s) in 0.0 s
+[21:43:41 UTC] C7 message 1: shown 1 line(s) in 6.3 s
+[21:43:49 UTC] C8 message 1: shown 1 line(s) in 8.5 s
+[21:43:49 UTC] C8: passcode and acceptance given by the session calls
+[21:43:49 UTC] done: 8 logs in runs/check-order26

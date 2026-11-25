@@ -120,7 +120,7 @@ def _events(path: Path) -> list[dict[str, Any]]:
 
 
 def _chat_logs() -> list[Path]:
-    return [p for p in ROOT.rglob("*.jsonl") if "gaps" not in p.relative_to(ROOT).parts] if ROOT.exists() else []
+    return [p for p in ROOT.rglob("*.jsonl") if not {"gaps", "_died"} & set(p.relative_to(ROOT).parts)] if ROOT.exists() else []
 
 
 def _rel(path: Path) -> str:
