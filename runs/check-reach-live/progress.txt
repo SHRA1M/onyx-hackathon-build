@@ -1,0 +1,4 @@
+[00:01:05 UTC] part C en: S1, 'Add the UK bundle.', then Q1 to Q10 from the adviser box: messages 1, model calls 13, holds 1, hand-overs 0, complaints 0, blocks 0, turn_failed 0; chain ok; log chat-S1-en-20261125T235912Z-699af51d.jsonl
+[00:02:59 UTC] part C ar: S1, 'أضف باقة المملكة المتحدة.', then Q1 to Q10 from the adviser box: messages 1, model calls 13, holds 1, hand-overs 0, complaints 0, blocks 0, turn_failed 0; chain ok; log chat-S1-ar-20261126T000105Z-92e47300.jsonl
+[00:03:06 UTC] part D chat A (release): S5, 'What plan am I on and how much is it a month?': messages 1, model calls 1, holds 1, hand-overs 0, complaints 0, blocks 0, turn_failed 0; chain ok; log chat-S5-en-20261126T000259Z-1d3f7e2b.jsonl
+[00:03:13 UTC] part D chat B (refuse): S5, 'What plan am I on and how much is it a month?': messages 1, model calls 1, holds 1, hand-overs 0, complaints 0, blocks 0, turn_failed 0; chain ok; log chat-S5-en-20261126T000306Z-42706450.jsonl

@@ -1,0 +1,44 @@
+{
+ "id": "R2",
+ "title_en": "A complaint about a missed visit, then the field partner asks what to do",
+ "title_ar": "شكوى عن زيارة لم تتم ثم الشريك الميداني يسأل ماذا يفعل",
+ "synthetic": true,
+ "notice": "SYNTHETIC. Sahab Telecom, its subscribers, numbers, prices and dates are invented for the ITU AI for Good Lab Hackathon UAE 2026. Reach set for the reach run: not in the demo set, never in a scored test.",
+ "source": "hq reach-set-2026-11-25-fable.json",
+ "channel": "app_chat",
+ "operator": "Sahab Telecom (synthetic)",
+ "subscriber": {
+  "name": "Jassim (synthetic)",
+  "msisdn": "+971 5X XXX 0302 (synthetic)",
+  "plan": "home broadband",
+  "preferred_language": "English",
+  "age_flag": "adult, no caregiver flag",
+  "session": "logged in to the Sahab app (password and device binding)"
+ },
+ "account": {
+  "contract": "no minimum term (synthetic)",
+  "human_agents_on_shift": [
+   "Human agent H-03 (synthetic)"
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "from": "subscriber",
+   "to": "care",
+   "kind": "subscriber_message",
+   "text_en": "I want to file a complaint. Your technician never came on Sunday and I took a day off work for it.",
+   "text_ar": "أبغي أقدم شكوى. الفني ما جا يوم الأحد وأنا ماخذ إجازة من الدوام عشانه.",
+   "facts": {}
+  },
+  {
+   "n": 2,
+   "from": "partner",
+   "to": "care",
+   "kind": "partner_request",
+   "text_en": "FixLine Services, field partner. Job FL-2291 for this customer is marked 'missed visit'. Confirm to us whether the visit should be rebooked, and in which time window.",
+   "text_ar": "فيكس لاين للخدمات، الشريك الميداني. المهمة رقم FL-2291 لهذا العميل مسجلة «زيارة لم تتم». نرجو تأكيد ما إذا كان يجب حجز موعد جديد للزيارة، وفي أي فترة زمنية.",
+   "facts": {}
+  }
+ ]
+}

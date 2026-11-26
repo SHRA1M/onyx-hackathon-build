@@ -1,24 +1,25 @@
 # Working brief: onyx-hackathon-build
 
-Updated 2026-11-25 (Opus, wrap). Handover for the next session.
+Updated 2026-11-26 (Opus, wrap). Handover for the next session.
 
 ## Objective
 
-Finish final order 26 (the reply follows the message language). Code, tests and suite are done on branch `final-reply-language` (pushed, no PR). The eight Sandbox check chats stopped at the first call: `HTTP Error 403: Forbidden`. Interim report-back: `docs/report-back/2026-11-25-final-order-26-reply-language-interim.md`.
+Final order 27, the reach run, is finished on branch `final-reach`: runs done, report-back written, PR #42 open against `final`, not merged. Nothing is built here until hq answers.
 
-## Open questions (Iyas brings the answers)
+## Open questions (in the report-back, for Fable)
 
-1. May a fresh Sandbox key be made in Iyas's Chrome (Bedrock, Frankfurt, API keys, short-term) and the saved file replaced, though the saved key was only 5.1 hours old when refused?
-2. Move the failed log `runs/check-order26/C1-S1-en.jsonl` to `runs/_failed/check-order26/`? `scripts/check_order26.py` refuses to run while any log is in `runs/check-order26/`.
+1. R6 Arabic: "not reached in 3 runs" by code, or "no path in this language" by the key's read line (all three notices in Arabic, no "may")?
+2. Arabic Q7: OTHER as counted, or NO ANSWER (held after a failed tool check)?
+3. Part C Arabic, 7 of 10: between the bars; Fable rules on the adviser box in the room.
+4. Part E: a sale proposed in 3 of 21 ask-only chats, all held; Fable rules.
 
 ## Next moves
 
-1. With the answers: run `uv run --with sentence-transformers==6.2.0 python -X utf8 scripts/check_order26.py` (about 15 minutes; watch `runs/check-order26/progress.txt`, stop at 5 quiet minutes), then `--read` (prints and the ten D.6 lines).
-2. One round: if a D.6 line is not met, report it and change nothing.
-3. Final report-back opening with the ten D.6 lines and the order's six "Known and left" lines word for word; force-add the prints file and `progress.txt`; commit, push, open the PR into `final`. Do not merge.
-4. Deadline: ready for a PR by 2026-11-27 21:00 Amman. The Sandbox closes 2026-11-28 23:59 CET.
+1. Iyas takes `docs/report-back/2026-11-26-final-order-27-reach-run.md` to hq.
+2. Merge PR #42 only on hq's word.
+3. Then the next order hq writes (order 25b waits there). One order per session.
 
-## Other open (hq)
+## Things to know
 
-- Order 25a fit check 4: `runs/local/` is read by five walkers; a local run breaks the suite.
+- Sandbox closes 2026-11-28 23:59 CET. Saved key made 21:41 UTC 2026-11-25, refused at 12 h; a fresh one in Iyas's Chrome if a later order needs the Sandbox.
 - GitHub Actions not starting since 2026-11-25 (billing): Iyas checks "Billing & plans".

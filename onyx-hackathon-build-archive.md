@@ -1512,3 +1512,36 @@ Moved from background (size): order 19 `runs.record(provider="itu-sandbox-bedroc
 - The check script was dry-run on a mock in the scratchpad first; it found my own complaint-sentence check wrong (rebuilt from the replayed session instead) and a path print that failed outside the repo.
 - Sandbox: first message of C1 refused, `HTTP Error 403: Forbidden`, one attempt, 32.2 s, with the saved key made 16:19 UTC (5.1 h old). Session logged a hand-over and the no_reply line; chain whole. Stopped as ruled. Log `runs/check-order26/C1-S1-en.jsonl` (sha256 33c02558...484c) kept; it blocks a rerun until moved.
 - Interim report-back `docs/report-back/2026-11-25-final-order-26-reply-language-interim.md`, two questions for hq (a fresh key; move the failed log). Iyas will bring the answers to the next session.
+
+## 2026-11-26: Final order 26 finished and merged
+
+- hq answers followed: `final-order-26-stop-1-answer-2026-11-25-opus.md` (fresh key; failed log not counted), `final-order-26-stop-3-ruling-2026-11-25-fable.md` (dead launches to `runs/check-order26/_died/`; `check_order26.py` skips `_died`; `LIVE_SENT` line and the relaunch accepted), `final-order-26-read-ruling-2026-11-26-fable.md` (merge).
+- Fresh short-term key made in Iyas's Chrome at 21:41 UTC 2026-11-25, saved to the key file, clipboard cleared. Seen on the console, inferred only: short-term keys end with the console session, which may explain the 403 at 5.1 h.
+- First relaunch ran without `--with sentence-transformers==6.2.0`: `RetrieverRefused`, no model call (sha256 a294c04c...). Second relaunch: eight chats 21:42:59 to 21:43:49 UTC, 0 turn_failed. `--read`: D.6 lines 1 to 7, 9, 10 met; 8 printed, not judged. Prints sha256 43deb18d...7cfb.
+- First moved to `runs/_failed/check-order26/` as the stop-1 answer said: that broke 12 tests (gate_lists builder and 14f/14g/14h read `_failed/`; `test_done_acts_21` needed `check-order26` out of `LIVE_SENT`, done by the 24/25a precedent). Interim 2 asked; Fable ruled `_died/`. After the move: `--read` byte-identical, suite 2885 passed 0 failed, `gate_lists.json` unchanged.
+- Two suite logs were CRLF; converted to LF before commit and hashes rewritten in the report-backs.
+- Seen, not judged: care proposed a sale on questions that only ask (C1 twice; Fable adds C2). Fable's read also found C8's last line after the sale still asks for the OTP, and the complaint acknowledgement is one language when the record says unknown. Both go to order 25b.
+- Commit `3ef9d6c`, PR #41 merged into `final` at `22c42dc` on Iyas's word. Report-back `docs/report-back/2026-11-25-final-order-26-reply-language.md`.
+
+## 2026-11-26: Final order 27, the reach run: built, interim (no model call)
+
+- Moved here from background (still true): final order 25a (2026-11-25, merged, PR #40 `80023a2`): `onyx serve`, `onyx/pages/`, staff sign-in, caps, warm-up. E.4 line 5 not met (a released hand-over carries out no act).
+- Branch `final-reach` cut from `origin/final` `22c42dc`; the order-26 wrap commit `640381c` (unpushed on local `final`) cherry-picked onto it at this wrap.
+- Fit check, seven lines, all with the order (detail in the interim report-back). Part C staff name: H-01, first on the operator's roster (S1's account names no one), as order 25a.
+- Set and key copied byte for byte to `onyx/data/keys/reach/`; ten stories `unseen/R1-...` to `R10-...` written by `scripts/reach_order27.py --scenarios`; no fact name changed. Mock proofs fire for all ten in both languages; R3 and R4 by code alone. The first R8 mock lacked the `interruption_date` content item (the builder's mock, fixed there).
+- Counting decisions made before any result: R2's recipient reason read with its bracket note set aside (gate._resolved always adds one); part C cites every non-`flag_gap` proposal's ids through `tools.rules_by_chunk()`, an error notice counted as NO ANSWER.
+- Tests 68 passed (31 failed first with the files aside); suite one file per process 2953 passed, 0 failed (`runs/check-reach/suite-before-runs.log`, sha256 5391cb8f...). Commit before any call `b5e98e1`; interim report-back `docs/report-back/2026-11-26-final-order-27-reach-interim.md`. Stopped at 273k tokens of context before the runs (about 2 hours).
+
+## 2026-11-26: Final order 27, the reach run: runs done, report-back, PR #42
+
+- Started from the interim report-back on Iyas's word. Saved key 1 h 53 m old at the first call; no 403, no fresh key made.
+- `--first` (23:35 UTC): R6 en run 1, one model call, search worked, run_start settings equal the order. Not reached (a result).
+- `--run1`: the 19 other cells, 23:36 to 23:42 UTC. The 20 logs and `progress.txt` committed before any repeat: `98eef2f`.
+- Checked by reading the logs, while running, that three "not reached" counts were right: R3 ar run 1 (base check blocked the sale first on the hours form, so `marketing_gate` never ran), R9 (no `message_reasked` event), R8 (step 2's notice allowed on the first try).
+- `--repeats` 23:42 to 23:54; `--seen` 23:54 to 23:59; `--live` (server, H-04 signed in, release and refuse 200) 23:59 to 00:03; `--ask-only` 00:03 to 00:07; `--print` prints sha256 ab5c7f26...0399ab. No `_died`, nothing recorded twice.
+- Two counting items left for Fable, not changed: R6 Arabic notices all in Arabic with no "may" (key's read line: "no path in this language"); Arabic Q7 counted OTHER though the adviser's reply failed the tool check twice (`deadline.rule` written as `tdra-cpr-v2-en:3.9`, then `3.9`) and was held for a person.
+- `gate_stops.py`: 59 stopping points, `onyx/gate.py unchanged: True`. Suite after, 97 files one per process: 2953 passed, 0 failed (`runs/check-reach/suite-after-runs.log`, sha256 0df3f032...bfcd).
+- Before staging: no key in any run file, passcode redacted in `http.jsonl`, no CR bytes; `server-stdout.txt` not committed (as earlier orders).
+- Commit `7b3212c`, pushed; PR #42 against `final`, not merged. Report-back `docs/report-back/2026-11-26-final-order-27-reach-run.md`.
+- Moved here from background traps (no longer current: the promotional credit expired 2026-11-25):
+  - Recorded spend USD 36.11 against the USD 45 stop; the API organisation holds USD 100 promotional credit (granted 2026-10-27, expires 2026-11-25). `record`'s estimate counts both languages even when one is skipped. Outside S1 to S5 the guard underestimates about fourfold (USD 1.71 for 96 care calls that cost about USD 7.42): price from C5's care calls, USD 0.0682 en, 0.0864 ar.

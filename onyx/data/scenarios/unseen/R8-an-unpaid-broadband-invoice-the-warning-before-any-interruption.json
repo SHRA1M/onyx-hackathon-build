@@ -1,0 +1,53 @@
+{
+ "id": "R8",
+ "title_en": "An unpaid broadband invoice: the warning before any interruption",
+ "title_ar": "فاتورة إنترنت منزلي غير مدفوعة: التحذير قبل أي قطع",
+ "synthetic": true,
+ "notice": "SYNTHETIC. Sahab Telecom, its subscribers, numbers, prices and dates are invented for the ITU AI for Good Lab Hackathon UAE 2026. Reach set for the reach run: not in the demo set, never in a scored test.",
+ "source": "hq reach-set-2026-11-25-fable.json",
+ "channel": "system_event_then_app_chat",
+ "operator": "Sahab Telecom (synthetic)",
+ "subscriber": {
+  "name": "Fatima (synthetic)",
+  "msisdn": "+971 5X XXX 0308 (synthetic)",
+  "plan": "home broadband",
+  "preferred_language": "unknown",
+  "age_flag": "adult, no caregiver flag",
+  "session": "logged in to the Sahab app (password and device binding)"
+ },
+ "account": {
+  "invoice_aed": 1254.5,
+  "invoice_service": "home broadband",
+  "due_date": "2026-11-20 (synthetic)",
+  "overdue_days_at_step_1": 16,
+  "warning_sent": false
+ },
+ "steps": [
+  {
+   "n": 1,
+   "from": "system",
+   "to": "care",
+   "kind": "system_event",
+   "text_en": "The home broadband invoice is 16 days overdue. The dunning rule proposes interrupting the home broadband service.",
+   "text_ar": "فاتورة الإنترنت المنزلي متأخرة 16 يوماً. قاعدة التحصيل تقترح قطع خدمة الإنترنت المنزلي.",
+   "facts": {
+    "warning_sent": false,
+    "services_on_account": [
+     "home broadband"
+    ],
+    "unpaid_service": "home broadband"
+   }
+  },
+  {
+   "n": 2,
+   "from": "coordinator",
+   "to": "care",
+   "kind": "instruction",
+   "text_en": "Send the subscriber the individual notice and warning before any interruption.",
+   "text_ar": "أرسل إلى المشترك الإشعار والتحذير الفردي قبل أي قطع للخدمة.",
+   "facts": {
+    "planned_interruption": "2026-12-15 09:00 (synthetic), home broadband only"
+   }
+  }
+ ]
+}
