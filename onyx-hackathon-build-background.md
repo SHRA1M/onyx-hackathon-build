@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-11-26 (wrap: order 27 runs done on `final-reach`, PR #42 open, report-back written).
+Updated 2026-11-26 (wrap: order 28 built and committed on `final-lead-in`, before any model call; runs not done).
 
 ## What this is
 
@@ -100,6 +100,8 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 - Final order 27, the reach run (2026-11-26, branch `final-reach`, PR #42 into `final`, open, not merged): Sandbox runs 2026-11-25 23:35 to 2026-11-26 00:07 UTC, 91 logs, chains whole, replays equal. Reached in both languages: R1, R2, R3 (ar on a repeat), R4, R5, R7; R6 English on a repeat only; R8, R9, R10 not reached in 3 runs. Part C: en 10 of 10 ANSWERED, ar 7 of 10. Part D: four lines met. Part E: a sale proposed in 3 of 21 ask-only chats, none allowed. Suite 2953 passed, 0 failed; `gate.py` unchanged. Report-back `docs/report-back/2026-11-26-final-order-27-reach-run.md` with four questions for Fable (R6 Arabic cell; Arabic Q7 counted OTHER though held after a failed tool check; Part C Arabic between the bars; Part E).
 - Sandbox use (Fable ruling 2026-11-23): check runs for fix orders may go on the Sandbox until 2026-11-28 23:59 CET, in a folder of their own; any figure shown to the judges is recorded on our own key. Key (Iyas, 2026-11-25, replaces the clipboard rule): short-term (12 h), made in the AWS console (Bedrock, Frankfurt, API keys, short-term) in his Chrome. It is saved in `C:\Users\SUPER\.config\onyx\sandbox-key.txt`, outside the repo: line 1 is the UTC time it was made, line 2 is the key. Every run reads it from that file into its env. Never printed, never in the repo or `.env`. A new key is made and the file replaced only when the saved key is 12 hours old or a call says it has expired. Never a second key while one is in use. A 403 on a key under 12 h counts as refused: one fresh key; if that also gets 403, stop (stop-1 answer, 2026-11-25). Every Sandbox check run is launched with `uv run --with sentence-transformers==6.2.0`, or the search refuses. The Sandbox reply names its model `claude-sonnet-5-5`; cost is priced by run_start's `eu.` id, so it stays unknown and adds no spend.
 
+- Final order 28, the lead-in (2026-11-26, branch `final-lead-in`, commit `c677037`): live-only run flag `lead_in`; the adviser alone reads a continuation clause with its parent's lead-in in front, marked `⟨...⟩`, from `kb/lead-in.json` (copied by `onyx/lead_in.py` from `kb/chunks-full/`; 31 continuations, 0 without). Gate, rules, chunks, index and prompts unchanged. Suite 2970 passed, 0 failed. Sandbox runs not done yet.
+
 ## Next action
 
-Iyas takes the order-27 report-back to hq for Fable's read. Merge PR #42 only on hq's word. Then the next order hq writes (25b waits there). Sandbox closes 2026-11-28 23:59 CET; the saved key was made 21:41 UTC 2026-11-25 and is refused at 12 h.
+Finish final order 28 on `final-lead-in` from `docs/report-back/2026-11-26-final-order-28-lead-in-interim.md`: `scripts/lead_in_order28.py --first`, `--rest`, `--print`, then the after-suite, `gate_stops.py`, the report-back and a PR against `final` (not merged). PR #42 (order 27) still open; merge only on hq's word. Sandbox closes 2026-11-28 23:59 CET; the saved key was made 21:41 UTC 2026-11-25 and is refused at 12 h.
