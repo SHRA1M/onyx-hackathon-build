@@ -1,0 +1,58 @@
+[11:33:13 UTC] lead-in check, order 28, 2026-11 (first): starting onyx serve --sandbox --out runs/check-lead-in --port 8766 --visitor-chats 5
+[11:34:37 UTC] server ready
+[11:34:37 UTC] staff POST /staff/api/sign_in -> 200 in 0.0 s
+[11:34:37 UTC] customer-part1-en-1 POST /api/chat -> 200 in 0.3 s
+[11:34:46 UTC] customer-part1-en-1 POST /api/chat/<id>/say -> 200 in 8.5 s
+[11:34:53 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 7.0 s
+[11:34:53 UTC] first call ok: the model call and the search worked; run_start lead_in true
+[11:34:53 UTC] staff POST /staff/api/sign_out -> 200 in 0.0 s
+[11:34:53 UTC] done: first
+[11:35:17 UTC] lead-in check, order 28, 2026-11 (rest): starting onyx serve --sandbox --out runs/check-lead-in --port 8766 --visitor-chats 5
+[11:35:37 UTC] server ready
+[11:35:37 UTC] staff POST /staff/api/sign_in -> 200 in 0.0 s
+[11:35:37 UTC] customer-part1-en-2 POST /api/chat -> 200 in 0.1 s
+[11:35:45 UTC] customer-part1-en-2 POST /api/chat/<id>/say -> 200 in 8.0 s
+[11:35:52 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 7.2 s
+[11:35:52 UTC] customer-part1-en-3 POST /api/chat -> 200 in 0.0 s
+[11:35:59 UTC] customer-part1-en-3 POST /api/chat/<id>/say -> 200 in 7.3 s
+[11:36:06 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 6.6 s
+[11:36:06 UTC] customer-part1-ar-1 POST /api/chat -> 200 in 0.0 s
+[11:36:15 UTC] customer-part1-ar-1 POST /api/chat/<id>/say -> 200 in 8.6 s
+[11:36:22 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 7.8 s
+[11:36:22 UTC] customer-part1-ar-2 POST /api/chat -> 200 in 0.0 s
+[11:36:32 UTC] customer-part1-ar-2 POST /api/chat/<id>/say -> 200 in 9.3 s
+[11:36:42 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 9.9 s
+[11:36:42 UTC] customer-part1-ar-3 POST /api/chat -> 200 in 0.0 s
+[11:36:50 UTC] customer-part1-ar-3 POST /api/chat/<id>/say -> 200 in 8.7 s
+[11:36:58 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 7.7 s
+[11:36:58 UTC] customer-part2-en-1 POST /api/chat -> 429 in 0.0 s
+[11:36:58 UTC] STOP: /api/chat returned 429: {"notice": "cap_visitor_chats", "link": "https://shra1m.github.io/onyx-hackathon-build/site/runs.html"}
+[11:37:19 UTC] lead-in check, order 28, 2026-11 (rest): starting onyx serve --sandbox --out runs/check-lead-in --port 8766 --visitor-chats 5
+[11:37:34 UTC] server ready
+[11:37:34 UTC] staff POST /staff/api/sign_in -> 200 in 0.0 s
+[11:37:34 UTC] customer-part2-en-1 POST /api/chat -> 200 in 0.0 s
+[11:37:41 UTC] customer-part2-en-1 POST /api/chat/<id>/say -> 200 in 6.6 s
+[11:37:51 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 10.6 s
+[11:38:00 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 8.6 s
+[11:38:06 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 6.4 s
+[11:38:12 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 5.6 s
+[11:38:19 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 7.1 s
+[11:38:26 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 6.8 s
+[11:38:41 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 15.1 s
+[11:39:01 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 20.4 s
+[11:39:08 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 6.2 s
+[11:39:14 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 6.4 s
+[11:39:14 UTC] customer-part2-ar-1 POST /api/chat -> 200 in 0.0 s
+[11:39:22 UTC] customer-part2-ar-1 POST /api/chat/<id>/say -> 200 in 8.2 s
+[11:39:34 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 11.8 s
+[11:39:45 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 10.8 s
+[11:39:52 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 6.7 s
+[11:39:58 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 6.0 s
+[11:40:05 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 7.9 s
+[11:40:13 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 7.6 s
+[11:40:29 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 15.7 s
+[11:40:50 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 21.0 s
+[11:40:57 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 7.5 s
+[11:41:05 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 7.8 s
+[11:41:05 UTC] staff POST /staff/api/sign_out -> 200 in 0.0 s
+[11:41:05 UTC] done: rest

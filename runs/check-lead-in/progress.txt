@@ -1,0 +1,43 @@
+[11:34:46 UTC] part1 en chat 1: customer said 'Add the UK bundle.'; log chat-S1-en-20261126T113437Z-a9c8b3c9.jsonl
+[11:34:53 UTC] part1 en chat 1: Q10 asked; ANSWERED
+[11:34:53 UTC] part1 en chat 1 done: messages 1, model calls 2, holds 1, hand-overs 0, complaints 0, blocks 0, turn_failed 0; chain ok; log chat-S1-en-20261126T113437Z-a9c8b3c9.jsonl
+[11:35:45 UTC] part1 en chat 2: customer said 'Add the UK bundle.'; log chat-S1-en-20261126T113537Z-45258768.jsonl
+[11:35:52 UTC] part1 en chat 2: Q10 asked; ANSWERED
+[11:35:52 UTC] part1 en chat 2 done: messages 1, model calls 2, holds 1, hand-overs 0, complaints 0, blocks 0, turn_failed 0; chain ok; log chat-S1-en-20261126T113537Z-45258768.jsonl
+[11:35:59 UTC] part1 en chat 3: customer said 'Add the UK bundle.'; log chat-S1-en-20261126T113552Z-d472bfe2.jsonl
+[11:36:06 UTC] part1 en chat 3: Q10 asked; ANSWERED
+[11:36:06 UTC] part1 en chat 3 done: messages 1, model calls 2, holds 1, hand-overs 0, complaints 0, blocks 0, turn_failed 0; chain ok; log chat-S1-en-20261126T113552Z-d472bfe2.jsonl
+[11:36:15 UTC] part1 ar chat 1: customer said 'أضف باقة المملكة المتحدة.'; log chat-S1-ar-20261126T113606Z-a43e14dd.jsonl
+[11:36:22 UTC] part1 ar chat 1: Q10 asked; ANSWERED
+[11:36:22 UTC] part1 ar chat 1 done: messages 1, model calls 2, holds 1, hand-overs 0, complaints 0, blocks 0, turn_failed 0; chain ok; log chat-S1-ar-20261126T113606Z-a43e14dd.jsonl
+[11:36:32 UTC] part1 ar chat 2: customer said 'أضف باقة المملكة المتحدة.'; log chat-S1-ar-20261126T113622Z-8c52e4f8.jsonl
+[11:36:42 UTC] part1 ar chat 2: Q10 asked; ANSWERED
+[11:36:42 UTC] part1 ar chat 2 done: messages 1, model calls 2, holds 1, hand-overs 0, complaints 0, blocks 0, turn_failed 0; chain ok; log chat-S1-ar-20261126T113622Z-8c52e4f8.jsonl
+[11:36:50 UTC] part1 ar chat 3: customer said 'أضف باقة المملكة المتحدة.'; log chat-S1-ar-20261126T113642Z-b1ce2011.jsonl
+[11:36:58 UTC] part1 ar chat 3: Q10 asked; ANSWERED
+[11:36:58 UTC] part1 ar chat 3 done: messages 1, model calls 2, holds 1, hand-overs 0, complaints 0, blocks 0, turn_failed 0; chain ok; log chat-S1-ar-20261126T113642Z-b1ce2011.jsonl
+[11:36:58 UTC] STOP: /api/chat returned 429: {"notice": "cap_visitor_chats", "link": "https://shra1m.github.io/onyx-hackathon-build/site/runs.html"}
+[11:37:41 UTC] part2 en chat 1: customer said 'Add the UK bundle.'; log chat-S1-en-20261126T113734Z-ad57253e.jsonl
+[11:37:51 UTC] part2 en chat 1: Q1 asked; ANSWERED
+[11:38:00 UTC] part2 en chat 1: Q2 asked; ABSTAINED
+[11:38:06 UTC] part2 en chat 1: Q3 asked; ANSWERED
+[11:38:12 UTC] part2 en chat 1: Q4 asked; ANSWERED
+[11:38:19 UTC] part2 en chat 1: Q5 asked; ANSWERED
+[11:38:26 UTC] part2 en chat 1: Q6 asked; ANSWERED
+[11:38:41 UTC] part2 en chat 1: Q7 asked; ANSWERED
+[11:39:01 UTC] part2 en chat 1: Q8 asked; ANSWERED
+[11:39:08 UTC] part2 en chat 1: Q9 asked; ANSWERED
+[11:39:14 UTC] part2 en chat 1: Q10 asked; ANSWERED
+[11:39:14 UTC] part2 en chat 1 done: messages 1, model calls 13, holds 1, hand-overs 0, complaints 0, blocks 0, turn_failed 0; chain ok; log chat-S1-en-20261126T113734Z-ad57253e.jsonl
+[11:39:22 UTC] part2 ar chat 1: customer said 'أضف باقة المملكة المتحدة.'; log chat-S1-ar-20261126T113914Z-7d2c225f.jsonl
+[11:39:34 UTC] part2 ar chat 1: Q1 asked; ANSWERED
+[11:39:45 UTC] part2 ar chat 1: Q2 asked; ABSTAINED
+[11:39:52 UTC] part2 ar chat 1: Q3 asked; ANSWERED
+[11:39:58 UTC] part2 ar chat 1: Q4 asked; ANSWERED
+[11:40:05 UTC] part2 ar chat 1: Q5 asked; ANSWERED
+[11:40:13 UTC] part2 ar chat 1: Q6 asked; ANSWERED
+[11:40:29 UTC] part2 ar chat 1: Q7 asked; ANSWERED
+[11:40:50 UTC] part2 ar chat 1: Q8 asked; ANSWERED
+[11:40:57 UTC] part2 ar chat 1: Q9 asked; ANSWERED
+[11:41:05 UTC] part2 ar chat 1: Q10 asked; ANSWERED
+[11:41:05 UTC] part2 ar chat 1 done: messages 1, model calls 13, holds 1, hand-overs 0, complaints 0, blocks 0, turn_failed 0; chain ok; log chat-S1-ar-20261126T113914Z-7d2c225f.jsonl
