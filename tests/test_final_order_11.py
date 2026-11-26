@@ -51,7 +51,8 @@ def _calls(*calls):
 def _session(tmp_path, script, subscriber="D1", clauses=("4.3", "4.4", "26.7.2")):
     model = MockModel(script)
     session = live.LiveSession(subscriber, "en", model, _retriever(*clauses), tmp_path / "chat.jsonl",
-                               price_as=PRICE_AS, otp=lambda: "123456", prompt=PROMPT_V6_2)
+                               price_as=PRICE_AS, otp=lambda: "123456", prompt=PROMPT_V6_2,
+                               agreed_sentences=False)  # final order 25b-1, fit check 6: order 5's sentences
     return session, model
 
 

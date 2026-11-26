@@ -39,7 +39,8 @@ def _sale():
 def _session(tmp_path, script=None, lang="en", subscriber="S1", name="chat.jsonl", **kw):
     model = MockModel(script or {})
     session = live.LiveSession(subscriber, lang, model, tls._retriever("4.3", "4.4"), tmp_path / name,
-                               price_as=tls.PRICE_AS, otp=lambda: "123456", **kw)
+                               price_as=tls.PRICE_AS, otp=lambda: "123456",
+                               **{"agreed_sentences": False, **kw})  # final order 25b-1, fit check 6
     return session, model
 
 

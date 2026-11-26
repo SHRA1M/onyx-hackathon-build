@@ -11,6 +11,12 @@
   }
 
   function render(view) {
+    if (view.lang && view.lang !== Onyx.lang()) {  // final order 25b-1: labels follow the chat's language
+      Onyx.setLang(view.lang);
+      document.title = Onyx.T("customer_title");
+      shown = -1;
+    }
+    controls(view);
     if (view.lines.length !== shown) {
       $("lines").replaceChildren(...view.lines.map(Onyx.line));
       shown = view.lines.length;
@@ -20,6 +26,22 @@
     $("phone-code").textContent = view.code || Onyx.T("phone_empty");
     $("busy").hidden = !view.busy;
     if (view.closed) Onyx.notice($("notice"), {notice: "chat_closed", line: view.closing_line});
+  }
+
+  // Final order 25b-1, B.3 and B.5: each control only while it is needed. The offer box and "I accept the terms" while
+  // the open sale waits for the acceptance; the demo phone, the code entry and "Send a new code" while it waits for the
+  // code; the complaint button until the chat is with staff. Every value is put on the page as text.
+  function controls(view) {
+    const needs = view.needs || {};
+    const offer = needs.terms;
+    $("offer").hidden = !offer;
+    if (offer) {
+      $("offer-item").textContent = offer.item;
+      $("offer-price").textContent = Onyx.T("offer_price_value").replace("{price}", offer.price);
+      $("offer-term").textContent = offer.term;
+    }
+    $("code-box").hidden = !needs.code;
+    $("complain").hidden = Boolean(view.with_staff);
   }
 
   async function poll() {
@@ -77,10 +99,14 @@
       option.value = id;
       $("subscriber").append(option);
     });
-    [["en", Onyx.T("lang_en")], ["ar", Onyx.T("lang_ar")]].forEach(([value, label]) => {
-      const option = Onyx.el("option", "", label);
+    [["en", "lang_en"], ["ar", "lang_ar"]].forEach(([value, key]) => {
+      const option = Onyx.el("option", "", Onyx.T(key));
       option.value = value;
       $("lang").append(option);
+    });
+    $("lang").addEventListener("change", () => {  // final order 25b-1: before the start the picker sets the language
+      Onyx.setLang($("lang").value);
+      document.title = Onyx.T("customer_title");
     });
     maxChars = r.data.max_chars || maxChars;
     $("start-form").addEventListener("submit", start);

@@ -56,7 +56,8 @@ SECURITY_HEADERS = [("content-security-policy", "default-src 'self'; frame-ances
 # the notices the server names; their words are in onyx/data/page_text.json
 NOTICES = ("not_found", "bad_request", "too_big", "too_long", "forbidden", "not_signed_in", "error", "reason_needed",
            "case_not_open", "chat_closed", "adviser_spend", "sign_in_wrong", "sign_in_wait", "sign_in_no_passcode",
-           "sign_in_unknown_name", "cap_visitor_chats", "cap_visitor_messages", "cap_day_chats", "cap_day_usd")
+           "sign_in_unknown_name", "cap_visitor_chats", "cap_visitor_messages", "cap_day_chats", "cap_day_usd",
+           "code_wrong", "route_refused")  # final order 25b-1, B.4 and C.2
 CUSTOMER_CALLS = ("say", "send_otp", "submit_otp", "accept_terms", "file_complaint")
 STAFF_CALLS = ("release", "refuse", "reply", "ask_adviser")
 GATE_REFUSALS = ("override_refused", "staff_reply_refused")
@@ -288,8 +289,10 @@ class App:
 
     def _snap(self, chat: Chat) -> None:
         s = chat.session
-        chat.snapshot = {"lines": [dict(line) for line in s.conversation], "cases": s.open_cases(),
-                         "subscriber": s.subscriber_id, "lang": s.lang, "on_shift": list(s.on_shift())}
+        chat.snapshot = {"lines": [dict(line) for line in s.conversation],
+                         "cases": [{**c, **case_controls(c, s)} for c in s.open_cases()],
+                         "subscriber": s.subscriber_id, "lang": s.lang, "on_shift": list(s.on_shift()),
+                         "needs": customer_needs(s), "with_staff": s.is_with_staff()}
 
     def _run(self, chat: Chat, call: Callable[[], Any]) -> Any:
         """One session call under the chat's lock; the snapshot is renewed when it ends. LogUnwritable closes the
@@ -346,7 +349,14 @@ class App:
                 raise
             except Exception as error:  # noqa: BLE001 - never a traceback
                 return s.turn_failed(error)
-        return {"shown": self._run(chat, act)}
+        before = self._log_length(s)
+        shown = self._run(chat, act)
+        if name == "submit_otp":  # final order 25b-1, B.4: a code that did not match says nothing in the chat
+            calls = [e["new_value"] for e in self._log_since(s, before)
+                     if e["action"] == "session_call" and e["new_value"].get("call") == "submit_otp"]
+            if calls and calls[-1].get("matches") is False:
+                return {"shown": shown, "notice": "code_wrong"}
+        return {"shown": shown}
 
     def staff_call(self, chat: Chat, name: str, body: dict[str, Any], who: str, visitor: str) -> dict[str, Any]:
         """Every staff action under the signed-in name `who`; a name in the body is never read (B.4)."""
@@ -357,7 +367,10 @@ class App:
                 raise Refusal(400, "bad_request")
             if not isinstance(reason, str) or not reason.strip():
                 raise Refusal(400, "reason_needed")
-            call = (lambda: getattr(s, name)(case, who, reason.strip()))
+
+            def call() -> list[str]:  # final order 25b-1, C.2: checked under the chat's lock, before the session
+                self._route_check(s, name, case, who)
+                return getattr(s, name)(case, who, reason.strip())
         elif name == "reply":
             text = body.get("text")
             if not isinstance(text, str) or not text.strip():
@@ -380,6 +393,23 @@ class App:
             raise Refusal(409, "case_not_open") from None
         refused = [e for e in self._log_since(s, before) if e["action"] in GATE_REFUSALS]
         return {"shown": shown, "refused": refused[-1]["reason"] if refused else None}
+
+    def _route_check(self, session: live.LiveSession, name: str, case_id: str, who: str) -> None:
+        """Final order 25b-1, C.2 (rulings 1.3, 9 and 10): a release or a refuse for a case whose field is false is
+        refused before the session is called, and written to the server log with the signed-in name, the case and its
+        kind. Hiding a button is not a control. A case not found or not open goes on to the session, which answers as
+        before (case_not_open)."""
+        case = next((c for c in session.open_cases() if c["id"] == case_id), None)
+        if case is None:
+            return
+        field_name = "can_release" if name == "release" else "can_refuse"
+        if case_controls(case, session)[field_name]:
+            return
+        self._log("route_refused", {"name": who, "case": case_id, "kind": case["kind"], "verb": case["verb"],
+                                    "verdict": case["verdict"], "call": name, "log": session.log_path.name},
+                  f"staff cannot {name} this kind of case (final order 25b-1); refused before the session was called",
+                  actor=who)
+        raise Refusal(403, "route_refused")
 
     def _adviser(self, chat: Chat, text: str) -> dict[str, Any]:
         try:
@@ -406,7 +436,7 @@ class App:
         snap = chat.snapshot
         return {"lines": snap["lines"], "code": chat.phone["code"], "busy": chat.busy, "closed": chat.closed,
                 "closing_line": chat.closing_line, "max_chars": chat.session.max_chars, "lang": snap["lang"],
-                "subscriber": snap["subscriber"]}
+                "subscriber": snap["subscriber"], "needs": snap["needs"], "with_staff": snap["with_staff"]}
 
     def staff_view(self, chat: Chat) -> dict[str, Any]:
         snap = chat.snapshot
@@ -578,15 +608,44 @@ class App:
         raise Refusal(404, "not_found")
 
 
+def case_controls(case: dict[str, Any], session: live.LiveSession) -> dict[str, bool]:
+    """Final order 25b-1, C.1: which staff buttons a case gets, set by the server.
+    - kind handover or complaint: neither (ruling 1.3);
+    - kind block, or verdict block: neither (ruling 10);
+    - a hold on propose_sale that still waits for the customer's own code or acceptance: refuse only (ruling 9). A
+      release would carry the sale out with no passcode (CPR 4.10), so any such wait counts, also beside another;
+    - every other hold: both."""
+    if case["kind"] in {"handover", "complaint"} or case["kind"] == "block" or case["verdict"] == "block":
+        return {"can_release": False, "can_refuse": False}
+    needs = session.sale_needs(case["id"]) if case["verb"] == "propose_sale" else {}
+    if needs.get("code") or needs.get("terms"):
+        return {"can_release": False, "can_refuse": True}
+    return {"can_release": True, "can_refuse": True}
+
+
+def customer_needs(session: live.LiveSession) -> dict[str, Any]:
+    """Final order 25b-1, B.3 and B.6: what the customer page shows for the open sale hold, in the order of ruling 2.
+    The acceptance first, with the offer box (item, price, term in the chat's language); then the code. {} when no
+    open sale hold needs anything."""
+    needs = session.sale_needs()
+    if needs.get("terms") and needs.get("item"):
+        return {"terms": live.offer(needs["item"], session.lang)}
+    if needs.get("code"):
+        return {"code": True}
+    return {}
+
+
 def adviser_view(result: Any) -> dict[str, Any]:
     """Fit check 6: an abstention carries answer INSUFFICIENT_EVIDENCE and the clauses searched; an answer carries the
-    adviser's proposals, each with its clause ids, its quoted words and the gate's verdict."""
+    adviser's proposals, each with its clause ids, its quoted words and the gate's verdict. Final order 25b-1, D.1:
+    each proposal also carries the gate's reason texts."""
     if result.answer:
         return {"answer": result.answer, "searched": result.searched, "gaps": result.gaps}
     return {"answer": "", "proposals": [{"verb": p.verb, "target": p.target, "clause_ids": p.clause_ids,
                                          "quote": p.quote, "rationale": p.rationale,
                                          "message": str(p.args.get("message", "") or ""),
-                                         "verdict": v.verdict, "verdict_clause_ids": v.clause_ids}
+                                         "verdict": v.verdict, "verdict_clause_ids": v.clause_ids,
+                                         "reasons": [str(r.get("text", "")) for r in v.reasons]}
                                         for p, v in result.verdicts],
             "held_for_a_person": result.pending is not None}
 

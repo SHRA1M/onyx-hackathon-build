@@ -1,17 +1,31 @@
 "use strict";
 // Final order 25a: shared by both pages. Every label comes from /page_text.json; every text from a person or a model
 // is put on the page with textContent, never as page code.
+// Final order 25b-1: a label is read in the current language (the staff page stays English); setLang re-labels every
+// [data-text] node and sets the page's direction.
 const Onyx = (() => {
   let words = {};
+  let lang = "en";
 
   function T(key) {
-    return (words[key] && words[key].en) || key;
+    return (words[key] && (words[key][lang] || words[key].en)) || key;
+  }
+
+  function relabel() {
+    document.querySelectorAll("[data-text]").forEach((node) => { node.textContent = T(node.dataset.text); });
+  }
+
+  function setLang(next) {
+    lang = next === "ar" ? "ar" : "en";
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    relabel();
   }
 
   async function loadText() {
     const r = await fetch("/page_text.json", {credentials: "same-origin"});
     words = await r.json();
-    document.querySelectorAll("[data-text]").forEach((node) => { node.textContent = T(node.dataset.text); });
+    relabel();
   }
 
   async function call(method, path, body) {
@@ -64,5 +78,6 @@ const Onyx = (() => {
     return item;
   }
 
-  return {T: T, loadText: loadText, call: call, el: el, notice: notice, line: line};
+  return {T: T, loadText: loadText, setLang: setLang, lang: () => lang, call: call, el: el, notice: notice,
+          line: line};
 })();

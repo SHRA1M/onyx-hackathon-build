@@ -23,7 +23,9 @@ from onyx.model import MockModel
 PASS = "demo-pass-0123456789"  # made for the tests; never a default anywhere
 HOST = "testserver"
 ORIGIN = f"http://{HOST}"
-H01, H03 = "Human agent H-01 (synthetic)", "Human agent H-03 (synthetic)"
+H01, H03, H04 = "Human agent H-01 (synthetic)", "Human agent H-03 (synthetic)", "Human agent H-04 (synthetic)"
+V2 = live.live_text()["sentences_v2"]  # final order 25b-1: the server runs the live settings, agreed sentences on
+OWN_PLAN_CLAUSES = ("24.10", "3.3", "16.9.2")  # order 24, E: S5's own-plan question is held, a hold staff may release
 V66 = {"asks_for_person": False, tools.DENIES: False}
 HEADERS = {"content-security-policy": "default-src 'self'", "x-frame-options": "DENY",
            "x-content-type-options": "nosniff", "referrer-policy": "no-referrer", "x-robots-tag": "noindex",
@@ -86,11 +88,12 @@ class Client:
         return asyncio.run(self.send(method, path, body, **kw))
 
 
-def _app(tmp_path, script=None, passcode=PASS, mode="mock", model="mock", clock=None, out=None, **caps):
+def _app(tmp_path, script=None, passcode=PASS, mode="mock", model="mock", clock=None, out=None,
+         clauses=("4.3", "4.4", "4.10", "4.22.1"), **caps):
     settings = server.Settings(out=out or tmp_path / "app", mode=mode, **caps)
     kw = {"clock": clock} if clock else {}
     return server.App(settings, model_factory=lambda: MockModel(script or {}, model=model),
-                      build_retriever=lambda: tls._retriever("4.3", "4.4", "4.10", "4.22.1"), passcode=passcode, **kw)
+                      build_retriever=lambda: tls._retriever(*clauses), passcode=passcode, **kw)
 
 
 def _start(client, subscriber="S1", lang="en"):
@@ -132,15 +135,16 @@ def test_1_a_whole_chat_through_the_server(tmp_path):
     assert view["lines"][0] == {"from": "assistant", "text": _session(app, chat).opening}
     assert c("POST", f"/api/chat/{chat}/say", {"text": "What plan am I on and how much is it a month?"}).status == 200
     held = c("POST", f"/api/chat/{chat}/say", {"text": "Add the UK bundle."}).json()
-    assert "one-time passcode" in held["shown"][0]
+    assert held["shown"] == [V2["accept_terms"]["en"]]  # final order 25b-1: sentence 3 first
     session = _session(app, chat)
     assert [x.status for x in session.cases] == ["open"] and session.cases[0].kind == "hold"
-    assert c("POST", f"/api/chat/{chat}/send_otp", {}).status == 200
+    accepted = c("POST", f"/api/chat/{chat}/accept_terms", {}).json()
+    assert accepted["shown"] == [V2["enter_code"]["en"]]  # sentence 2, the code sent by code before it
     code = c("GET", f"/api/chat/{chat}").json()["code"]  # the demo phone box
     assert re.fullmatch(r"\d{6}", code)
-    assert c("POST", f"/api/chat/{chat}/submit_otp", {"code": code}).json()["shown"] == []
-    done = c("POST", f"/api/chat/{chat}/accept_terms", {}).json()
-    assert done["shown"] == ["Your UK bundle is active."] and session.cases[0].status == "carried_out"
+    done = c("POST", f"/api/chat/{chat}/submit_otp", {"code": code}).json()
+    item = live.catalogue_item("ROAM-UK-7D")
+    assert done["shown"] == [live.sale_done_text(item, "en")] and session.cases[0].status == "carried_out"
     events = _events(session.log_path)
     assert events[0]["new_value"]["source"] == "app"
     carried = [e["new_value"]["verb"] for e in events if e["action"] == "act_carried_out"]
@@ -148,7 +152,7 @@ def test_1_a_whole_chat_through_the_server(tmp_path):
     sale_at = next(i for i, e in enumerate(events) if e["action"] == "act_carried_out"
                    and e["new_value"]["verb"] == "propose_sale")
     before = [e["new_value"].get("call") for e in events[:sale_at] if e["action"] == "session_call"]
-    assert before[-2:] == ["submit_otp", "accept_terms"]  # carried out only after the code and the acceptance
+    assert before[-2:] == ["accept_terms", "submit_otp"]  # carried out only after the acceptance and the code
     assert audit.verify(session.log_path)
     recorded, replayed = live.replay(session.log_path)
     assert recorded == replayed
@@ -204,18 +208,19 @@ def test_3_staff_routes_refuse_without_a_sign_in_and_wrong_passcodes_wait(tmp_pa
 # --- 4: a release sent with another name: the log's actor is the signed-in name -----------------------------------
 
 def test_4_a_release_sent_with_another_name_is_carried_out_under_the_signed_in_name(tmp_path):
-    app = _app(tmp_path, {"chat-S1-1-care": _sale()})
+    app = _app(tmp_path, {"chat-S5-1-care": t24._own_plan()}, clauses=OWN_PLAN_CLAUSES)
     c = Client(app)
-    chat = _start(c)
-    c("POST", f"/api/chat/{chat}/say", {"text": "Add the UK bundle."})
-    staff = _sign_in(app, H01)
+    chat = _start(c, "S5")  # S5's own roster: H-04 only (onyx/data/demo.json)
+    c("POST", f"/api/chat/{chat}/say", {"text": "What plan am I on?"})
+    assert _session(app, chat).cases[0].kind == "hold"
+    staff = _sign_in(app, H04)
     r = staff("POST", f"/staff/api/chat/{chat}/release",
               {"case": "C-1", "reason": "checked by phone", "name": H03, "approver": H03})
     assert r.status == 200 and r.json()["refused"] is None
     events = _events(_session(app, chat).log_path)
     call = [e for e in events if e["action"] == "session_call" and e["new_value"]["call"] == "release"][0]
     done = [e for e in events if e["action"] == "act_carried_out"][0]
-    assert call["new_value"]["approver"] == H01 and done["actor"] == H01
+    assert call["new_value"]["approver"] == H04 and done["actor"] == H04
     assert not any(e["actor"] == H03 or (e.get("new_value") or {}).get("approver") == H03 for e in events)
     print(f"\nrelease sent with name {H03!r}: logged approver {call['new_value']['approver']!r}, "
           f"act carried out by {done['actor']!r}")
@@ -224,10 +229,10 @@ def test_4_a_release_sent_with_another_name_is_carried_out_under_the_signed_in_n
 # --- 5: a signed-in name not on that chat's shift ------------------------------------------------------------------
 
 def test_5_a_signed_in_name_not_on_the_chats_shift_is_refused_by_the_gate(tmp_path):
-    app = _app(tmp_path, {"chat-S2-1-care": _sale()})
+    app = _app(tmp_path, {"chat-S5-1-care": t24._own_plan()}, clauses=OWN_PLAN_CLAUSES)
     c = Client(app)
-    chat = _start(c, "S2")  # S2's own roster: H-01 only (onyx/data/demo.json)
-    c("POST", f"/api/chat/{chat}/say", {"text": "Add the UK bundle."})
+    chat = _start(c, "S5")  # S5's own roster: H-04 only (onyx/data/demo.json)
+    c("POST", f"/api/chat/{chat}/say", {"text": "What plan am I on?"})
     staff = _sign_in(app, H03)
     r = staff("POST", f"/staff/api/chat/{chat}/release", {"case": "C-1", "reason": "looks fine"})
     body = r.json()
@@ -235,7 +240,7 @@ def test_5_a_signed_in_name_not_on_the_chats_shift_is_refused_by_the_gate(tmp_pa
     refused = [e for e in events if e["action"] == "override_refused"]
     assert refused and refused[0]["actor"] == H03 and body["refused"] == refused[0]["reason"]
     assert "act_carried_out" not in [e["action"] for e in events]
-    print(f"\n{H03} on S2's chat: the page is told {body['refused']!r}")
+    print(f"\n{H03} on S5's chat: the page is told {body['refused']!r}")
 
 
 # --- 6: a release sent for a block -----------------------------------------------------------------------------------
@@ -248,9 +253,12 @@ def test_6_a_release_sent_for_a_block_is_refused_and_logged(tmp_path):
     assert _session(app, chat).cases[0].kind == "block"
     staff = _sign_in(app, H01)
     r = staff("POST", f"/staff/api/chat/{chat}/release", {"case": "C-1", "reason": "release it"})
-    refused = [e for e in _events(_session(app, chat).log_path) if e["action"] == "override_refused"]
-    assert r.json()["refused"] and "only a hold can be released" in refused[0]["reason"]
-    print(f"\nrelease of a block: {refused[0]['reason']}")
+    assert r.status == 403 and r.json()["notice"] == "route_refused"  # final order 25b-1, ruling 10
+    calls = [e for e in _events(_session(app, chat).log_path) if e["action"] == "session_call"
+             and e["new_value"]["call"] == "release"]
+    refused = [e["new_value"] for e in _server_log(app) if e["action"] == "route_refused"]
+    assert calls == [] and refused[0]["name"] == H01 and refused[0]["kind"] == "block"
+    print(f"\nrelease of a block: refused by the server before the session, logged {refused[0]}")
 
 
 # --- 7: each cap ------------------------------------------------------------------------------------------------------
@@ -505,7 +513,22 @@ def test_12_the_passcode_and_the_code_appear_in_no_log(tmp_path):
 
 # --- D.2: the page text -------------------------------------------------------------------------------------------
 
-def test_page_text_holds_every_label_and_none_has_arabic():
+CUSTOMER_NOTICES = ("not_found", "bad_request", "too_big", "too_long", "forbidden", "error", "chat_closed",
+                    "cap_visitor_chats", "cap_visitor_messages", "cap_day_chats", "cap_day_usd", "code_wrong")
+
+
+def customer_entries():
+    """Every label the customer page can show: its own nodes and calls, the chat line labels, the notices of the
+    customer routes (final order 25b-1, B.1)."""
+    keys = set()
+    for name in ("customer.html", "chat.js"):
+        page = (server.PAGES / name).read_text(encoding="utf-8")
+        keys |= set(re.findall(r'data-text="([a-z0-9_]+)"', page)) | set(re.findall(r'\bT\("([a-z0-9_]+)"\)', page))
+    return keys | {"from_customer", "from_assistant", "from_staff", "runs_link_text", "lang_en", "lang_ar"} | \
+        set(CUSTOMER_NOTICES)
+
+
+def test_page_text_holds_every_label_customer_in_both_languages_staff_in_english():
     text = json.loads((server.PAGE_TEXT).read_text(encoding="utf-8"))
     used = set()
     for path in [*server.PAGES.glob("*.html"), *server.PAGES.glob("*.js")]:
@@ -513,10 +536,18 @@ def test_page_text_holds_every_label_and_none_has_arabic():
         used |= set(re.findall(r'\bT\("([a-z0-9_]+)"\)', path.read_text(encoding="utf-8")))
     used |= set(server.NOTICES)
     assert used <= set(text), sorted(used - set(text))
-    assert all(set(entry) == {"en"} and entry["en"] for entry in text.values())
-    without = sum(1 for entry in text.values() if "ar" not in entry)
-    print(f"\npage_text.json: {len(text)} entries, {without} without Arabic")
-    assert without == len(text)
+    assert all(entry["en"] and set(entry) <= {"en", "ar"} for entry in text.values())
+    staff_only = set()
+    for name in ("staff.html", "staff.js"):
+        page = (server.PAGES / name).read_text(encoding="utf-8")
+        staff_only |= set(re.findall(r'data-text="([a-z0-9_]+)"', page)) | set(re.findall(r'\bT\("([a-z0-9_]+)"\)', page))
+    customer = customer_entries()
+    staff_only -= customer
+    assert not [k for k in staff_only if "ar" in text[k]]  # the staff page stays English (final order 25b-1)
+    without = sorted(k for k in customer if "ar" not in text[k])
+    print(f"\npage_text.json: {len(text)} entries; customer-page entries {len(customer)}, {len(without)} without "
+          f"Arabic; staff-only entries {len(staff_only)}, all English only")
+    assert without == []
 
 
 def test_the_server_log_is_chained_and_holds_the_start_and_the_warm_up(tmp_path):

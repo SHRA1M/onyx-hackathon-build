@@ -50,10 +50,17 @@
     box.append(dl([["field_kind", c.kind], ["field_act", c.verb + " " + c.target], ["field_verdict", c.verdict],
                    ["field_reasons", reasons], ["field_clauses", clauses],
                    ["field_proposal_quote", c.proposal_quote || ""]]));
-    if (c.kind === "block" || c.verdict === "block") box.append(el("p", "", Onyx.T("no_release_block")));
-    else box.append(reasonForm("release", c.id));
-    box.append(reasonForm("refuse", c.id));
+    // Final order 25b-1, C.1: a button only when the server's field is true; otherwise the matching line.
+    if (c.can_release) box.append(reasonForm("release", c.id));
+    if (c.can_refuse) box.append(reasonForm("refuse", c.id));
+    if (!c.can_release) box.append(el("p", "", Onyx.T(noDecisionLine(c))));
     return box;
+  }
+
+  function noDecisionLine(c) {
+    if (c.kind === "handover" || c.kind === "complaint") return "no_decision_handover";
+    if (c.kind === "block" || c.verdict === "block") return "no_release_block";
+    return "no_release_customer_step";
   }
 
   function renderChat(view) {
@@ -122,11 +129,27 @@
       box.append(list);
       return;
     }
+    // Final order 25b-1, D.2: nothing returned is said plainly, never an empty box.
+    if (!a.proposals || a.proposals.length === 0 || a.held_for_a_person) {
+      box.append(el("p", "", Onyx.T("adviser_nothing")));
+      return;
+    }
     box.append(el("p", "", Onyx.T("adviser_answer")));
+    // D.3: per proposal, the code's verdict line, the adviser's sentence, the clauses and quoted words, what the code
+    // found (hold or block), then the adviser's own reasoning, each in its own row.
     a.proposals.forEach((p) => {
-      box.append(dl([["field_act", p.verb + " " + p.target], ["field_verdict", p.verdict],
-                     ["field_clauses", p.clause_ids.join(", ")], ["field_proposal_quote", p.quote],
-                     ["field_reasons", p.message || p.rationale]]));
+      const part = el("div", "adviser-answer");
+      part.append(el("p", "verdict-line", Onyx.T("adviser_verdict_" + p.verdict)));
+      const rows = [["adviser_says", p.message || ""], ["field_clauses", p.clause_ids.join(", ")],
+                    ["field_proposal_quote", p.quote || ""]];
+      if (p.verdict === "hold" || p.verdict === "block") {
+        const found = el("ul");
+        (p.reasons || []).forEach((r) => { const li = el("li", "", r); li.dir = "auto"; found.append(li); });
+        rows.push(["adviser_code_reasons", found]);
+      }
+      rows.push(["adviser_reasoning", p.rationale || ""]);
+      part.append(dl(rows));
+      box.append(part);
     });
   }
 

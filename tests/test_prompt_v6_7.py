@@ -64,7 +64,7 @@ def _sale(message="Your UK bundle is active."):
 def _session(tmp_path, script, prompt=None, name="chat.jsonl"):
     kw = {} if prompt is None else {"prompt": prompt}
     return live.LiveSession("S1", "en", MockModel(script), _retriever, tmp_path / name, price_as=PRICE_AS,
-                            otp=lambda: "123456", **kw)
+                            otp=lambda: "123456", agreed_sentences=False, **kw)  # 25b-1, fit check 6
 
 
 def _cases(session):
