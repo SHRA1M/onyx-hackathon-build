@@ -73,7 +73,8 @@ def live_settings() -> dict[str, Any]:
     (order 14i), gap_sweep off in both. Final order 26: reply_follows_message on in live only (a recorded run has one
     language by construction). Final order 28: lead_in on in live only (every recorded run was made without it).
     Final order 25e: care prompt v6.7 in live only (every recorded run was made on v6.6 or earlier). Final order 29:
-    adviser_channel on in live only (every recorded run and earlier log was made without it)."""
+    adviser_channel on in live only (every recorded run and earlier log was made without it). Final order 30:
+    deadline_rule_resolve on in live only (every recorded run and earlier log was made without it)."""
     return {"retriever": "ctx2-bge-m3", "prompt": PROMPT_V6_7, "acts_record": True,
             "adviser_reads_all": True, "adviser_reads_reasons": True,
             "dates_by_code": True, "facts_by_code": True, "message_by_code": True, "notice_by_code": True,
@@ -81,7 +82,7 @@ def live_settings() -> dict[str, Any]:
             "reply_price_by_code": True, "reask_price_line": True, "cancel_by_subscriber": True,
             "complaint_to_subscriber": True,
             "authority_hold": False, "sent_by_code": True, "gap_sweep": False,
-            "reply_follows_message": True, "lead_in": True, "adviser_channel": True}
+            "reply_follows_message": True, "lead_in": True, "adviser_channel": True, "deadline_rule_resolve": True}
 
 
 SETTINGS = live_settings()
@@ -89,6 +90,7 @@ SETTINGS = live_settings()
 # different, then the fields that name the session itself: its source, kind, subscriber, caps, provider and the run.
 RULED_DIFFERENT = ("authority_hold", "sent_by_code", "gap_sweep", "reply_follows_message", "lead_in",
                    "adviser_channel",  # final order 29
+                   "deadline_rule_resolve",  # final order 30
                    "prompt",  # final order 25e: live on care v6.7, every recorded run on v6.6 or earlier
                    "source", "session", "subscriber", "spend_cap_usd", "max_chars", "no_act_cap", "conversation_cap",
                    "provider", "run")
@@ -282,7 +284,8 @@ class LiveSession:
                  retriever_name: str | None = SETTINGS["retriever"], provider: str | None = None,
                  reply_follows_message: bool = SETTINGS["reply_follows_message"],
                  lead_in: bool = SETTINGS["lead_in"],
-                 adviser_channel: bool = SETTINGS["adviser_channel"]) -> None:
+                 adviser_channel: bool = SETTINGS["adviser_channel"],
+                 deadline_rule_resolve: bool = SETTINGS["deadline_rule_resolve"]) -> None:
         """Final order 24, A: the defaults are live_settings(). adviser_reads_reasons follows adviser_reads_all and
         acts_record follows the v6.6 prompt when not set, as before. retriever_name is written on run_start as a
         recorded run writes it (None: not written, for the replay of an older log). provider (B): the Sandbox road; the
@@ -335,7 +338,8 @@ class LiveSession:
                                        adviser_reads_reasons=(adviser_reads_all if adviser_reads_reasons is None
                                                               else adviser_reads_reasons),
                                        acts_record=acts_record,  # final order 21
-                                       lead_in=lead_in)  # final order 28: the adviser alone
+                                       lead_in=lead_in,  # final order 28: the adviser alone
+                                       deadline_rule_resolve=deadline_rule_resolve)  # final order 30
         if sent_by_code:
             guarded.outgoing = self.coordinator.outgoing
         self.ids = identifiers.of(self.coordinator.record) if sent_by_code else None
@@ -865,6 +869,7 @@ def replay_session(path: str | Path, into: str | Path, facts_by_code: bool | Non
                           reply_follows_message=bool(config.get("reply_follows_message")),  # final order 26
                           lead_in=bool(config.get("lead_in")),  # final order 28
                           adviser_channel=bool(config.get("adviser_channel")),  # final order 29
+                          deadline_rule_resolve=bool(config.get("deadline_rule_resolve")),  # final order 30
                           **runs.recorded_care_prompt(config, "prompt_version"))
     session.recorded_references = [e["entity_id"] for e in events if e["action"] == "complaint_reference_issued"]
     if session.reply_follows_message:  # final order 26, C: each turn's language from the log, never the masked text

@@ -203,8 +203,11 @@ class Agent:
     def __init__(self, model: Model, retriever: Retriever, log: audit.AuditLog | None = None,
                  mandate_clauses: bool = True, recorded_mandate: list[str] | None = None,
                  tool_calls: bool = False, prompt: str = PROMPT_V6, reads_all: bool = False,
-                 dates: bool = False, lead_in: bool = False) -> None:
+                 dates: bool = False, lead_in: bool = False, deadline_rule_resolve: bool = False) -> None:
         self.model, self.retriever, self.log = model, retriever, log
+        # final order 30 (run flag deadline_rule_resolve): a deadline.rule written as a clause is resolved by code
+        self.deadline_rule_resolve = deadline_rule_resolve
+        self._given_documents: tuple[str, ...] = ()  # set by _run_tools for each step
         self.lead_in = lead_in  # final order 28 (run flag lead_in): the adviser alone; the parent's lead-in line
         self.dates = dates  # final order 14b (dates_by_code): effective_date in place of notice_days on the tools
         self.reads_all = reads_all  # final order 9 (adviser_reads_all): also the lists `reads_lists_of` names
@@ -369,6 +372,7 @@ class Agent:
         calls, proposals, errors = response.tool_calls, [], []
         self._no_act: list[dict[str, Any]] = []
         self._reads: list[dict[str, Any]] = []
+        self._resolved: list[dict[str, Any]] = []  # final order 30
         self._person = False  # final order 11: any checked call of this reply set asks_for_person
         if not calls:
             return [], ["the reply has no tool call"]
@@ -392,6 +396,13 @@ class Agent:
             if read_as:  # ruling on interim 9, question 2: logged by _run_tools with both values
                 self._reads.append({"field": "deadline.rule", "sent": arguments["deadline"]["rule"], "read_as": read_as})
                 arguments = {**arguments, "deadline": {**arguments["deadline"], "rule": read_as}}
+            elif self.deadline_rule_resolve and isinstance(arguments, dict):  # final order 30, logged by _run_tools
+                chosen = tools.resolve_deadline_rule(arguments, self._given_documents)
+                if chosen:
+                    d = arguments["deadline"]
+                    self._resolved.append({"field": "deadline.rule", "sent": d["rule"], "resolved": chosen,
+                                           "value": d["value"], "unit": d["unit"]})
+                    arguments = {**arguments, "deadline": {**d, "rule": chosen}}
             found = tools.check(name, arguments, context, self.prompt, dates=self.dates)
             if found:
                 errors += [f"call {n} ({name}): {e}" for e in found]
@@ -416,6 +427,7 @@ class Agent:
         out = AgentOutput(self.name, sources_used=[chunk_id(h) for h in hits],
                           sources_mandate=[chunk_id(m) for m in mandate])
         errors: list[str] = []
+        self._given_documents = tuple(dict.fromkeys(chunk_id(c).split(":", 1)[0] for c in given))  # final order 30
         for attempt, rid in enumerate((request_id, f"{request_id}-retry")):
             started = time.perf_counter()
             response = self.model.complete(rid, messages, tools=definitions)
@@ -427,6 +439,11 @@ class Agent:
                 self._append({"action": "tool_value_read", "entity_type": "step", "entity_id": rid, "new_value": read,
                               "source": "onyx/tools.py read_deadline_rule",
                               "reason": "a handed clause id with exactly one rules.json rule with a unit on its chunk"})
+            for res in self._resolved:  # final order 30: the form the model wrote and the id code chose
+                self._append({"action": "deadline_rule_resolved", "entity_type": "step", "entity_id": rid,
+                              "new_value": res, "source": "onyx/tools.py resolve_deadline_rule",
+                              "reason": "deadline.rule named a clause; exactly one rules.json rule with a unit on it "
+                                        "has the reply's value and unit"})
             notes = [response.text] if response.text else []
             if notes and notes[0].lstrip().startswith(INSUFFICIENT_EVIDENCE):
                 notes[0] = INSUFFICIENT_EVIDENCE
