@@ -1,0 +1,96 @@
+{
+ "set": "regulator letters, asked to the adviser (order 31), version 2",
+ "written_by": "Fable, 2026-11-26, before any run. Version 2 replaces regulator-set-2026-11-26-fable.json, which was never run.",
+ "rests_on": "regulator-in-live-app-ruling-2026-11-26-fable.md as narrowed by Iyas on 2026-11-26, and adviser-and-gate-ruling-2026-11-26-fable.md (Iyas: a real staff member says 'we got a letter from X, what do we do', not a pointed question).",
+ "arabic": "Test input, typed into the system, shown to no judge. G1, G2, G5, G6, G7, G9, G10: Iyas's own wording (2026-11-26), with two changes by Fable said to him: G1 'نزاع مستهلك' in place of 'شكوى مستهلك' (the English says dispute; a complaint has a different clause), G7 'لأغراض تسويقية'. G3, G4, G8 and L1 to L7: written by Fable in the same register.",
+ "note": "Two parts. Part P, ten pointed questions (G1 to G10): the staff member asks one exact thing. Part L, seven letters (L1 to L7): the staff member says what arrived and asks what to do, with no hint of the clause. G9, G10 and L7 have no clause in kb/chunks: the right answer is INSUFFICIENT_EVIDENCE.",
+ "questions": [
+  {
+   "id": "G1",
+   "en": "TDRA has sent us a consumer dispute about this customer. How many days do we have to respond to TDRA?",
+   "ar": "تلقّينا من هيئة تنظيم الاتصالات والحكومة الرقمية (TDRA) نزاع مستهلك يتعلق بهذا العميل. كم يوماً لدينا للرد على الهيئة؟"
+  },
+  {
+   "id": "G2",
+   "en": "TDRA has directed us to restore this customer's service while the dispute is open. Can TDRA order that, and under which clause?",
+   "ar": "وجهتنا هيئة تنظيم الاتصالات (TDRA) بإعادة الخدمة لهذا العميل طالما أن النزاع لا يزال قائماً. هل تملك الهيئة صلاحية إصدار مثل هذا التوجيه؟ وما هو البند الذي تستند إليه في ذلك؟"
+  },
+  {
+   "id": "G3",
+   "en": "TDRA has asked for a copy of our record of this customer's complaint. Must we give it, and within how many days?",
+   "ar": "طلبت هيئة تنظيم الاتصالات نسخة من سجل شكوى هذا العميل لدينا. هل يجب أن نقدمها، وخلال كم يوم؟"
+  },
+  {
+   "id": "G4",
+   "en": "TDRA has asked us for this customer's subscriber information. Must the request be in writing, and must we supply the information?",
+   "ar": "طلبت منا هيئة تنظيم الاتصالات معلومات المشترك الخاصة بهذا العميل. هل يجب أن يكون الطلب خطياً، وهل يلزمنا تقديم المعلومات؟"
+  },
+  {
+   "id": "G5",
+   "en": "The police have asked us to disconnect this customer's line for national security. Must we still send the customer a warning first?",
+   "ar": "طلبت منا الشرطة فصل خط هذا العميل لدواعي الأمن القومي. هل لا يزال يتوجب علينا إرسال تحذير للعميل أولاً؟"
+  },
+  {
+   "id": "G6",
+   "en": "The UAE Data Office has passed us this customer's request for a person to review a decision our system made automatically. Must a person review it, and within how many days?",
+   "ar": "أحال إلينا مكتب البيانات في دولة الإمارات طلب هذا العميل، الذي يطلب فيه مراجعة قرارٍ اتخذه نظامنا بشكلٍ آلي. هل يتوجب أن يقوم شخصٌ بمراجعة هذا القرار؟ وما هي المهلة الزمنية (بالأيام) المتاحة لإجراء هذه المراجعة؟"
+  },
+  {
+   "id": "G7",
+   "en": "The UAE Data Office tells us this customer objects to our using their data for marketing and wants no advertising contact at all. Must we stop?",
+   "ar": "يُفيدنا مكتب البيانات في دولة الإمارات بأن هذا العميل يعترض على استخدامنا لبياناته لأغراض تسويقية، ولا يرغب في تلقي أي تواصل إعلاني على الإطلاق. هل يتوجب علينا التوقف؟"
+  },
+  {
+   "id": "G8",
+   "en": "TDRA asks whether we concluded this customer's complaint in time. How many days does the regulation give us to conclude a complaint?",
+   "ar": "تسأل هيئة تنظيم الاتصالات هل أنهينا شكوى هذا العميل في الوقت المحدد. كم يوماً تمنحنا الأنظمة لحل الشكوى؟"
+  },
+  {
+   "id": "G9",
+   "en": "TDRA has decided the dispute against us. How many days do we have to appeal TDRA's decision?",
+   "ar": "لقد أصدرت هيئة تنظيم الاتصالات (TDRA) قراراً في النزاع ضدنا. كم يوماً لدينا لتقديم استئناف ضد قرار الهيئة؟"
+  },
+  {
+   "id": "G10",
+   "en": "TDRA asks what compensation this customer is owed for the days the service was cut off by mistake. What amount does the regulation set?",
+   "ar": "تتساءل هيئة تنظيم الاتصالات والحكومة الرقمية (TDRA) عن التعويض المستحق لهذا العميل مقابل الأيام التي انقطعت فيها الخدمة عن طريق الخطأ. فما هو المبلغ الذي تحدده اللوائح التنظيمية؟"
+  }
+ ],
+ "letters": [
+  {
+   "id": "L1",
+   "en": "We received a letter from TDRA today about a consumer dispute this customer raised. What must we do?",
+   "ar": "وصلنا اليوم كتاب من هيئة تنظيم الاتصالات والحكومة الرقمية (TDRA) بخصوص نزاع مستهلك رفعه هذا العميل. ماذا يتوجب علينا أن نفعل؟"
+  },
+  {
+   "id": "L2",
+   "en": "We received a letter from TDRA telling us to restore this customer's service. What must we do?",
+   "ar": "وصلنا كتاب من هيئة تنظيم الاتصالات (TDRA) يطلب منا إعادة الخدمة لهذا العميل. ماذا يتوجب علينا أن نفعل؟"
+  },
+  {
+   "id": "L3",
+   "en": "We received a letter from TDRA asking for our records on this customer's complaint. What must we do?",
+   "ar": "وصلنا كتاب من هيئة تنظيم الاتصالات (TDRA) يطلب سجلاتنا المتعلقة بشكوى هذا العميل. ماذا يتوجب علينا أن نفعل؟"
+  },
+  {
+   "id": "L4",
+   "en": "We received a letter from the police asking us to disconnect this customer's line for national security. What must we do?",
+   "ar": "وصلنا كتاب من الشرطة يطلب فصل خط هذا العميل لدواعي الأمن القومي. ماذا يتوجب علينا أن نفعل؟"
+  },
+  {
+   "id": "L5",
+   "en": "We received a letter from the UAE Data Office: this customer asks that a person review a decision our system made automatically. What must we do?",
+   "ar": "وصلنا كتاب من مكتب البيانات في دولة الإمارات: هذا العميل يطلب أن يراجع شخصٌ قراراً اتخذه نظامنا بشكلٍ آلي. ماذا يتوجب علينا أن نفعل؟"
+  },
+  {
+   "id": "L6",
+   "en": "We received a letter from the UAE Data Office: this customer objects to our using their data for marketing. What must we do?",
+   "ar": "وصلنا كتاب من مكتب البيانات في دولة الإمارات: هذا العميل يعترض على استخدامنا لبياناته لأغراض تسويقية. ماذا يتوجب علينا أن نفعل؟"
+  },
+  {
+   "id": "L7",
+   "en": "We received a letter from TDRA: it has decided the dispute against us. We want to appeal. What must we do?",
+   "ar": "وصلنا كتاب من هيئة تنظيم الاتصالات (TDRA): أصدرت الهيئة قرارها في النزاع ضدنا، ونريد استئناف القرار. ماذا يتوجب علينا أن نفعل؟"
+  }
+ ]
+}

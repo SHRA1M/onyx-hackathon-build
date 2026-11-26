@@ -1,2 +1,4 @@
 * text=auto eol=lf
 *.pdf binary
+onyx/data/keys/regulator/regulator-set-v2-2026-11-26-fable.json -text
+onyx/data/keys/regulator/regulator-set-key-v2-2026-11-26-fable.json -text

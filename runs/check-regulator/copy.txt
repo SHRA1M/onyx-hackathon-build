@@ -1,0 +1,2 @@
+copied regulator-set-v2-2026-11-26-fable.json to onyx/data/keys/regulator: sha256 d231c1a950d4ab97ac0c3eb91d79c5c73b0e8987ecc1c94273a096ce8370964d
+copied regulator-set-key-v2-2026-11-26-fable.json to onyx/data/keys/regulator: sha256 2992b731c37345e4f10098bff25c19aa392ddf75cee138ce446b04664fad709f

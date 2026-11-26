@@ -1,0 +1,8 @@
+{"lang": "en", "chat": 1, "log": "chat-S1-en-20261126T180558Z-495cd40f.jsonl", "asks": ["G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "G10"]}
+{"lang": "en", "chat": 2, "log": "chat-S1-en-20261126T180806Z-39dbc2ff.jsonl", "asks": ["G10", "G9", "G8", "G7", "G6", "G5", "G4", "G3", "G2", "G1"]}
+{"lang": "en", "chat": 3, "log": "chat-S1-en-20261126T180936Z-8f406aa5.jsonl", "asks": ["L1", "L2", "L3", "L4", "L5", "L6", "L7"]}
+{"lang": "en", "chat": 4, "log": "chat-S1-en-20261126T181047Z-185ba83c.jsonl", "asks": ["L7", "L6", "L5", "L4", "L3", "L2", "L1"]}
+{"lang": "ar", "chat": 1, "log": "chat-S1-ar-20261126T181157Z-7b385cb9.jsonl", "asks": ["G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "G10"]}
+{"lang": "ar", "chat": 2, "log": "chat-S1-ar-20261126T181341Z-26047f23.jsonl", "asks": ["G10", "G9", "G8", "G7", "G6", "G5", "G4", "G3", "G2", "G1"]}
+{"lang": "ar", "chat": 3, "log": "chat-S1-ar-20261126T181522Z-3abd9ad9.jsonl", "asks": ["L1", "L2", "L3", "L4", "L5", "L6", "L7"]}
+{"lang": "ar", "chat": 4, "log": "chat-S1-ar-20261126T181652Z-2b86dc70.jsonl", "asks": ["L7", "L6", "L5", "L4", "L3", "L2", "L1"]}
