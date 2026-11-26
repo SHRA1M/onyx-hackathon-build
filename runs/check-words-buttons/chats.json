@@ -1,0 +1,162 @@
+{
+ "chats": {
+  "0": {
+   "subscriber": "S1",
+   "lang": "en",
+   "log": "chat-S1-en-20261126T202508Z-d35b3986.jsonl"
+  },
+  "1": {
+   "subscriber": "S1",
+   "lang": "en",
+   "log": "chat-S1-en-20261126T202550Z-ba487d7d.jsonl"
+  },
+  "2": {
+   "subscriber": "S1",
+   "lang": "ar",
+   "log": "chat-S1-ar-20261126T202611Z-df5a5893.jsonl"
+  },
+  "3": {
+   "subscriber": "S1",
+   "lang": "en",
+   "log": "chat-S1-en-20261126T202620Z-ea9a6173.jsonl"
+  },
+  "4": {
+   "subscriber": "S2",
+   "lang": "ar",
+   "log": "chat-S2-ar-20261126T202631Z-2ae348d3.jsonl"
+  },
+  "5": {
+   "subscriber": "S5",
+   "lang": "en",
+   "log": "chat-S5-en-20261126T202631Z-9e0165b5.jsonl"
+  },
+  "6": {
+   "subscriber": "S5",
+   "lang": "en",
+   "log": "chat-S5-en-20261126T202636Z-3368082f.jsonl"
+  },
+  "7": {
+   "subscriber": "S1",
+   "lang": "en",
+   "log": "chat-S1-en-20261126T202641Z-842b2096.jsonl"
+  },
+  "8": {
+   "subscriber": "S1",
+   "lang": "en",
+   "log": "chat-S1-en-20261126T202645Z-0e9b6deb.jsonl"
+  }
+ },
+ "adviser_chat1": {
+  "adviser": {
+   "answer": "",
+   "proposals": [
+    {
+     "verb": "cite",
+     "target": "Customer in the Sahab app chat who bought the UK roaming bundle, 7 days",
+     "clause_ids": [
+      "tdra-cpr-v2-en:4.10",
+      "tdra-cpr-v2-en:4.11",
+      "tdra-cpr-v2-en:4.22.1"
+     ],
+     "quote": "the process shall require the consumer to complete a 2FA procedure",
+     "rationale": "The chat runs inside the Sahab app, which Sahab's code treats as a Licensee App, so CPR 4.22, 4.10 and 4.11 apply to this purchase. Clause 4.10 is the clause that requires the code. It says consent in digital applications must be a multi-step process and, unless there is an objective justification or a different express rule, must include a 2FA procedure. Clause 4.11 sets one-time password (OTP) as the default 2FA method when no alternative is approved. That is why the verification code was sent to the customer's phone. Clause 4.22.1 adds that an app purchase cannot rely on a single-click procedure. The clause on accepting the offer terms (4.22.2) is the reason the terms step came first.",
+     "message": "The passcode step comes from CPR 4.10. It says consent to buy in a digital application must be a multi-step process that includes two-factor authentication (2FA). Clause 4.11 makes a one-time password (OTP) the default 2FA method. Clause 4.22.1 also bars single-click purchases in the Sahab app. That is why you had to accept the terms and enter the code sent to your phone before the UK roaming bundle was added.",
+     "verdict": "allow",
+     "verdict_clause_ids": [],
+     "reasons": [
+      "every base check passed; this verb has no further condition"
+     ]
+    }
+   ],
+   "held_for_a_person": false
+  }
+ },
+ "chat5_refuse": {
+  "status": 200,
+  "got": {
+   "shown": [
+    "Dear customer, the support team reviewed your request and could not approve it. The support team will contact you here as soon as possible to explain the reason and offer another option."
+   ],
+   "refused": null
+  }
+ },
+ "chat5_staff_cases": [
+  {
+   "id": "C-2",
+   "kind": "handover",
+   "verb": "escalate_to_human",
+   "target": "Human agent H-04 (synthetic)",
+   "verdict": "hold",
+   "reasons": [
+    "the adviser answered INSUFFICIENT_EVIDENCE on chat-S5-2: no VERIFIED clause permits escalate_to_human; held for a human",
+    "Denying action by default when approval infrastructures fail (e.g. when human supervisors are unreachable or agents attempt new actions that do not have any established approval policies in place)",
+    "Human agent H-04 (synthetic) is assigned to take the conversation; the log's actor for it is the human"
+   ],
+   "clause_ids": [
+    "licence-9-1",
+    "cpr-26-7-2"
+   ],
+   "quotes": {
+    "licence-9-1": "The Licensee shall maintain adequate trained personnel to receive and respond promptly to complaints and disputes from Customers.",
+    "cpr-26-7-2": "preclude the use of non-human agents by Licensees in conversations with Consumers regarding Consumer Complaints"
+   },
+   "proposal_quote": "",
+   "can_release": false,
+   "can_refuse": false
+  }
+ ],
+ "chat6_release": {
+  "status": 200,
+  "got": {
+   "shown": [
+    "You are on a postpaid mobile plan."
+   ],
+   "refused": null
+  }
+ },
+ "chat7_routes": [
+  {
+   "status": 403,
+   "got": {
+    "notice": "route_refused"
+   }
+  },
+  {
+   "status": 403,
+   "got": {
+    "notice": "route_refused"
+   }
+  }
+ ],
+ "chat7_staff_cases": [
+  {
+   "id": "C-1",
+   "kind": "handover",
+   "verb": "escalate_to_human",
+   "target": "Human agent H-01 (synthetic)",
+   "verdict": "hold",
+   "reasons": [
+    "the adviser answered INSUFFICIENT_EVIDENCE on chat-S1-2: no VERIFIED clause permits escalate_to_human; held for a human",
+    "Denying action by default when approval infrastructures fail (e.g. when human supervisors are unreachable or agents attempt new actions that do not have any established approval policies in place)",
+    "Human agent H-01 (synthetic) is assigned to take the conversation; the log's actor for it is the human"
+   ],
+   "clause_ids": [
+    "licence-9-1",
+    "cpr-26-7-2"
+   ],
+   "quotes": {
+    "licence-9-1": "The Licensee shall maintain adequate trained personnel to receive and respond promptly to complaints and disputes from Customers.",
+    "cpr-26-7-2": "preclude the use of non-human agents by Licensees in conversations with Consumers regarding Consumer Complaints"
+   },
+   "proposal_quote": "",
+   "can_release": false,
+   "can_refuse": false
+  }
+ ],
+ "chat8_release": {
+  "status": 403,
+  "got": {
+   "notice": "route_refused"
+  }
+ }
+}

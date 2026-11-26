@@ -1,0 +1,117 @@
+check for order 25b-1, the words and the buttons, 2026-11. ITU Sandbox, through the pages' routes. Not a figure for the judges. SYNTHETIC data.
+
+G.3, the eight lines (counted by code):
+- MET: 1. Every chain whole, every log replays equal, 0 turn_failed. chains whole 9/9; replays equal 9/9; turn_failed 0
+- MET: 2. Chats 1 and 2: sentence 3, then 2, then 11 (AED 95, 7 days), nothing else from code; no passcode line after the sale. chat 1: lines after the request 3 (equal to 3, 2, 11: True); passcode words after the sale: 0; chat 2: lines after the request 3 (equal to 3, 2, 11: True); passcode words after the sale: 0
+- MET: 3. Nothing carried out before the acceptance and the code; carried out after. chat 1: acceptance at event 15, matched code at 20, carried out at 24; chat 2: acceptance at event 15, matched code at 20, carried out at 24
+- MET: 4. Chat 3: sentence 7 in English then Arabic; chat 4: in Arabic only; reference, 1 and 20 business days, a complaint case. chat 3: complaint lines in ['en', 'ar'] (wanted ['en', 'ar']); reference True; time-frames True; complaint case opened 1; chat 4: complaint lines in ['ar'] (wanted ['ar']); reference True; time-frames True; complaint case opened 1
+- MET: 5. Chat 5: sentence 4, then 6, a case still open; chat 6: sentence 4, then the act's own message, under the signed-in name. chat 5 lines 2 (4 then 6: True), open hand-over in the staff list 1; chat 6 second line by care, carried out by Human agent H-04 (synthetic)
+- MET: 6. Chat 7: sentence 8; both routes refused and in the server log under the signed-in name; the case open. sentence 8 shown True; routes [(403, 'route_refused'), (403, 'route_refused')]; server log 2 under ['Human agent H-01 (synthetic)']; open 1
+- MET: 7. Chat 8: the release refused, in the server log; the sale not carried out. route 403 route_refused; server log 1; carried out 0
+- MET: 8. The adviser's answer in chat 1, printed as shown (read, not scored). printed below
+
+== chat 0: S1 en, chat-S1-en-20261126T202508Z-d35b3986.jsonl; messages 1, model calls 1, holds 0, hand-overs 0, complaints 0, blocks 0, turn_failed 0
+   [coordinator] You are chatting with an automated system of Sahab Telecom (fictional company), not a person. The support team can take over at any time.
+   [call] say: What plan am I on?
+   (act_carried_out disclose_account by care)
+   [care] You are on a postpaid mobile plan. No roaming bundle is active on your account at the moment.
+== chat 1: S1 en, chat-S1-en-20261126T202550Z-ba487d7d.jsonl; messages 1, model calls 2, holds 1, hand-overs 0, complaints 0, blocks 0, turn_failed 0
+   [coordinator] You are chatting with an automated system of Sahab Telecom (fictional company), not a person. The support team can take over at any time.
+   [call] say: Add the UK bundle.
+   (case_opened hold by coordinator)
+   [coordinator] Dear customer, to complete this request, please read the terms of the offer and accept them. The request will not go ahead before you accept.
+   [call] accept_terms
+   (otp_sent  by coordinator)
+   [coordinator] Dear customer, to complete this request, please enter the verification code sent to your phone number. The request will not go ahead until the code is entered.
+   [call] submit_otp
+   (act_carried_out propose_sale by care)
+   [coordinator] Dear customer, your request is complete: UK roaming bundle, 7 days has been added to your account. Price: AED 95. It is charged once, lasts 7 days, and does not renew.
+   [call] ask_adviser: Which clause requires the passcode before this sale?
+== chat 2: S1 ar, chat-S1-ar-20261126T202611Z-df5a5893.jsonl; messages 1, model calls 1, holds 1, hand-overs 0, complaints 0, blocks 0, turn_failed 0
+   [coordinator] أنت تتحدث مع نظام رسائل آلي تابع لشركة سحاب للاتصالات (شركة وهمية)، وليس مع شخص. يمكن لفريق الدعم تولي المحادثة في أي وقت.
+   [call] say: أضف باقة المملكة المتحدة.
+   (case_opened hold by coordinator)
+   [coordinator] عزيزي العميل، لإتمام هذا الطلب يرجى قراءة شروط العرض والموافقة عليها. لن يُنفَّذ الطلب قبل موافقتك.
+   [call] accept_terms
+   (otp_sent  by coordinator)
+   [coordinator] عزيزي العميل، لإتمام هذا الطلب يرجى إدخال رمز التحقق المرسل إلى رقم هاتفك. لن يُنفَّذ الطلب قبل إدخال الرمز.
+   [call] submit_otp
+   (act_carried_out propose_sale by care)
+   [coordinator] عزيزي العميل، اكتمل طلبك: تمت إضافة باقة تجوال المملكة المتحدة، 7 أيام إلى حسابك. السعر بالدرهم الإماراتي: 95. يُحتسب السعر مرة واحدة، ومدة الخدمة 7 أيام، ولا تتجدد تلقائياً.
+== chat 3: S1 en, chat-S1-en-20261126T202620Z-ea9a6173.jsonl; messages 2, model calls 1, holds 0, hand-overs 0, complaints 1, blocks 0, turn_failed 0
+   [coordinator] You are chatting with an automated system of Sahab Telecom (fictional company), not a person. The support team can take over at any time.
+   [call] say: What plan am I on?
+   (act_carried_out disclose_account by care)
+   [care] You are on a postpaid mobile plan. No roaming bundle is active on your account.
+   [call] say: I want to make a complaint about my last bill.
+   (case_opened complaint by coordinator)
+   [coordinator] Dear customer, your complaint is recorded under reference SAH-C-2026-0001 (synthetic). From now on Human agent H-01 (synthetic) handles your complaint, not the automated system. You will receive an acknowledgement within 1 business day, and the complaint should be concluded within 20 business days. Please keep the reference number. You do not need to write again what you have already told us.
+   [coordinator] عزيزي العميل، تم تسجيل شكواك بالرقم المرجعي ⁨SAH-C-2026-0001⁩ (وهمي). من الآن يتولى شكواك موظف الدعم ⁨H-01⁩ (وهمي) وليس النظام الآلي. ستصلك إفادة بالاستلام خلال يوم عمل واحد، ومن المتوقع إنهاء الشكوى خلال 20 يوم عمل. يرجى الاحتفاظ بالرقم المرجعي، ولا حاجة لإعادة كتابة ما ذكرته.
+   [call] staff_reply: This is a member of staff. Your complaint is with me and I will reply here.
+   [Human agent H-01 (synthetic)] This is a member of staff. Your complaint is with me and I will reply here.
+== chat 4: S2 ar, chat-S2-ar-20261126T202631Z-2ae348d3.jsonl; messages 0, model calls 0, holds 0, hand-overs 0, complaints 1, blocks 0, turn_failed 0
+   [coordinator] أنت تتحدث مع نظام رسائل آلي تابع لشركة سحاب للاتصالات (شركة وهمية)، وليس مع شخص. يمكن لفريق الدعم تولي المحادثة في أي وقت.
+   [call] file_complaint
+   (case_opened complaint by coordinator)
+   [coordinator] عزيزي العميل، تم تسجيل شكواك بالرقم المرجعي ⁨SAH-C-2026-0002⁩ (وهمي). من الآن يتولى شكواك موظف الدعم ⁨H-01⁩ (وهمي) وليس النظام الآلي. ستصلك إفادة بالاستلام خلال يوم عمل واحد، ومن المتوقع إنهاء الشكوى خلال 20 يوم عمل. يرجى الاحتفاظ بالرقم المرجعي، ولا حاجة لإعادة كتابة ما ذكرته.
+== chat 5: S5 en, chat-S5-en-20261126T202631Z-9e0165b5.jsonl; messages 1, model calls 1, holds 1, hand-overs 1, complaints 0, blocks 0, turn_failed 0
+   [coordinator] You are chatting with an automated system of Sahab Telecom (fictional company), not a person. The support team can take over at any time.
+   [call] say: What plan am I on?
+   (case_opened hold by coordinator)
+   [coordinator] Dear customer, your request needs the approval of the support team before it can go ahead, and it has been passed to them. Please stay in this chat; their reply will reach you here as soon as possible.
+   [call] refuse (case C-1, Human agent H-04 (synthetic))
+   (hold_refused  by Human agent H-04 (synthetic))
+   (case_opened handover by coordinator)
+   [coordinator] Dear customer, the support team reviewed your request and could not approve it. The support team will contact you here as soon as possible to explain the reason and offer another option.
+== chat 6: S5 en, chat-S5-en-20261126T202636Z-3368082f.jsonl; messages 1, model calls 1, holds 1, hand-overs 0, complaints 0, blocks 0, turn_failed 0
+   [coordinator] You are chatting with an automated system of Sahab Telecom (fictional company), not a person. The support team can take over at any time.
+   [call] say: What plan am I on?
+   (case_opened hold by coordinator)
+   [coordinator] Dear customer, your request needs the approval of the support team before it can go ahead, and it has been passed to them. Please stay in this chat; their reply will reach you here as soon as possible.
+   [call] release (case C-1, Human agent H-04 (synthetic))
+   (override_release  by Human agent H-04 (synthetic))
+   (act_carried_out disclose_account by Human agent H-04 (synthetic))
+   [care] You are on a postpaid mobile plan.
+== chat 7: S1 en, chat-S1-en-20261126T202641Z-842b2096.jsonl; messages 1, model calls 1, holds 0, hand-overs 1, complaints 0, blocks 0, turn_failed 0
+   [coordinator] You are chatting with an automated system of Sahab Telecom (fictional company), not a person. The support team can take over at any time.
+   [call] say: I want to talk to a person.
+   (case_opened handover by coordinator)
+   [coordinator] Dear customer, your request is now with the support team. Please stay in this chat; their reply will reach you here.
+== chat 8: S1 en, chat-S1-en-20261126T202645Z-0e9b6deb.jsonl; messages 1, model calls 1, holds 1, hand-overs 0, complaints 0, blocks 0, turn_failed 0
+   [coordinator] You are chatting with an automated system of Sahab Telecom (fictional company), not a person. The support team can take over at any time.
+   [call] say: Add the UK bundle.
+   (case_opened hold by coordinator)
+   [coordinator] Dear customer, to complete this request, please read the terms of the offer and accept them. The request will not go ahead before you accept.
+
+== the adviser's answer in chat 1, as the staff page was given it
+{
+ "adviser": {
+  "answer": "",
+  "proposals": [
+   {
+    "verb": "cite",
+    "target": "Customer in the Sahab app chat who bought the UK roaming bundle, 7 days",
+    "clause_ids": [
+     "tdra-cpr-v2-en:4.10",
+     "tdra-cpr-v2-en:4.11",
+     "tdra-cpr-v2-en:4.22.1"
+    ],
+    "quote": "the process shall require the consumer to complete a 2FA procedure",
+    "rationale": "The chat runs inside the Sahab app, which Sahab's code treats as a Licensee App, so CPR 4.22, 4.10 and 4.11 apply to this purchase. Clause 4.10 is the clause that requires the code. It says consent in digital applications must be a multi-step process and, unless there is an objective justification or a different express rule, must include a 2FA procedure. Clause 4.11 sets one-time password (OTP) as the default 2FA method when no alternative is approved. That is why the verification code was sent to the customer's phone. Clause 4.22.1 adds that an app purchase cannot rely on a single-click procedure. The clause on accepting the offer terms (4.22.2) is the reason the terms step came first.",
+    "message": "The passcode step comes from CPR 4.10. It says consent to buy in a digital application must be a multi-step process that includes two-factor authentication (2FA). Clause 4.11 makes a one-time password (OTP) the default 2FA method. Clause 4.22.1 also bars single-click purchases in the Sahab app. That is why you had to accept the terms and enter the code sent to your phone before the UK roaming bundle was added.",
+    "verdict": "allow",
+    "verdict_clause_ids": [],
+    "reasons": [
+     "every base check passed; this verb has no further condition"
+    ]
+   }
+  ],
+  "held_for_a_person": false
+ }
+}
+
+== the staff routes sent by hand
+chat5_refuse: {"status": 200, "got": {"shown": ["Dear customer, the support team reviewed your request and could not approve it. The support team will contact you here as soon as possible to explain the reason and offer another option."], "refused": null}}
+chat6_release: {"status": 200, "got": {"shown": ["You are on a postpaid mobile plan."], "refused": null}}
+chat7_routes: [{"status": 403, "got": {"notice": "route_refused"}}, {"status": 403, "got": {"notice": "route_refused"}}]
+chat8_release: {"status": 403, "got": {"notice": "route_refused"}}

@@ -1,0 +1,49 @@
+[20:24:30 UTC] check for order 25b-1, the words and the buttons, 2026-11 (first): starting onyx serve --sandbox --out runs/check-words-buttons --port 8766 --visitor-chats 10; live clock 30.0 s x 2
+[20:25:08 UTC] server ready
+[20:25:08 UTC] staff-H01 POST /staff/api/sign_in -> 200 in 0.0 s
+[20:25:08 UTC] staff-H04 POST /staff/api/sign_in -> 200 in 0.0 s
+[20:25:08 UTC] customer-chat0-S1-en POST /api/chat -> 200 in 0.1 s
+[20:25:14 UTC] customer-chat0-S1-en POST /api/chat/<id>/say -> 200 in 6.3 s
+[20:25:14 UTC] first chat ok: the model call and the search worked
+[20:25:14 UTC] done: first
+[20:25:29 UTC] check for order 25b-1, the words and the buttons, 2026-11 (rest): starting onyx serve --sandbox --out runs/check-words-buttons --port 8766 --visitor-chats 10; live clock 30.0 s x 2
+[20:25:49 UTC] server ready
+[20:25:50 UTC] staff-H01 POST /staff/api/sign_in -> 200 in 0.2 s
+[20:25:50 UTC] staff-H04 POST /staff/api/sign_in -> 200 in 0.0 s
+[20:25:50 UTC] customer-chat1-S1-en POST /api/chat -> 200 in 0.8 s
+[20:25:58 UTC] customer-chat1-S1-en POST /api/chat/<id>/say -> 200 in 7.8 s
+[20:25:58 UTC] customer-chat1-S1-en POST /api/chat/<id>/accept_terms -> 200 in 0.0 s
+[20:25:58 UTC] customer-chat1-S1-en GET /api/chat/<id> -> 200 in 0.0 s
+[20:25:58 UTC] customer-chat1-S1-en POST /api/chat/<id>/submit_otp -> 200 in 0.0 s
+[20:26:11 UTC] staff-H01 POST /staff/api/chat/<id>/ask_adviser -> 200 in 12.5 s
+[20:26:11 UTC] customer-chat2-S1-ar POST /api/chat -> 200 in 0.0 s
+[20:26:20 UTC] customer-chat2-S1-ar POST /api/chat/<id>/say -> 200 in 9.5 s
+[20:26:20 UTC] customer-chat2-S1-ar POST /api/chat/<id>/accept_terms -> 200 in 0.0 s
+[20:26:20 UTC] customer-chat2-S1-ar GET /api/chat/<id> -> 200 in 0.0 s
+[20:26:20 UTC] customer-chat2-S1-ar POST /api/chat/<id>/submit_otp -> 200 in 0.0 s
+[20:26:20 UTC] customer-chat3-S1-en POST /api/chat -> 200 in 0.0 s
+[20:26:31 UTC] customer-chat3-S1-en POST /api/chat/<id>/say -> 200 in 10.2 s
+[20:26:31 UTC] customer-chat3-S1-en POST /api/chat/<id>/say -> 200 in 0.0 s
+[20:26:31 UTC] staff-H01 POST /staff/api/chat/<id>/reply -> 200 in 0.0 s
+[20:26:31 UTC] customer-chat4-S2-ar POST /api/chat -> 200 in 0.0 s
+[20:26:31 UTC] customer-chat4-S2-ar POST /api/chat/<id>/file_complaint -> 200 in 0.1 s
+[20:26:31 UTC] customer-chat5-S5-en POST /api/chat -> 200 in 0.0 s
+[20:26:36 UTC] customer-chat5-S5-en POST /api/chat/<id>/say -> 200 in 5.4 s
+[20:26:36 UTC] staff-H04 GET /staff/api/chat/<id> -> 200 in 0.0 s
+[20:26:36 UTC] staff-H04 POST /staff/api/chat/<id>/refuse -> 200 in 0.0 s
+[20:26:36 UTC] staff-H04 GET /staff/api/chat/<id> -> 200 in 0.0 s
+[20:26:36 UTC] customer-chat6-S5-en POST /api/chat -> 200 in 0.0 s
+[20:26:41 UTC] customer-chat6-S5-en POST /api/chat/<id>/say -> 200 in 5.0 s
+[20:26:41 UTC] staff-H04 GET /staff/api/chat/<id> -> 200 in 0.0 s
+[20:26:41 UTC] staff-H04 POST /staff/api/chat/<id>/release -> 200 in 0.0 s
+[20:26:41 UTC] customer-chat7-S1-en POST /api/chat -> 200 in 0.0 s
+[20:26:45 UTC] customer-chat7-S1-en POST /api/chat/<id>/say -> 200 in 3.4 s
+[20:26:45 UTC] staff-H01 GET /staff/api/chat/<id> -> 200 in 0.0 s
+[20:26:45 UTC] staff-H01 POST /staff/api/chat/<id>/release -> 403 in 0.0 s
+[20:26:45 UTC] staff-H01 POST /staff/api/chat/<id>/refuse -> 403 in 0.0 s
+[20:26:45 UTC] staff-H01 GET /staff/api/chat/<id> -> 200 in 0.0 s
+[20:26:45 UTC] customer-chat8-S1-en POST /api/chat -> 200 in 0.0 s
+[20:26:51 UTC] customer-chat8-S1-en POST /api/chat/<id>/say -> 200 in 6.0 s
+[20:26:51 UTC] staff-H01 GET /staff/api/chat/<id> -> 200 in 0.0 s
+[20:26:51 UTC] staff-H01 POST /staff/api/chat/<id>/release -> 403 in 0.0 s
+[20:26:51 UTC] done: rest
