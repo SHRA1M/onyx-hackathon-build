@@ -1,0 +1,53 @@
+[14:24:19 UTC] adviser channel check, order 29, 2026-11 (first): starting onyx serve --sandbox --out runs/check-adviser-channel --port 8766 --visitor-chats 8; model clock 120.0 s x 3 attempts (this server process only)
+[14:24:40 UTC] server ready
+[14:24:40 UTC] staff POST /staff/api/sign_in -> 200 in 0.0 s
+[14:24:40 UTC] customer-part1-en-1 POST /api/chat -> 200 in 0.2 s
+[14:24:48 UTC] customer-part1-en-1 POST /api/chat/<id>/say -> 200 in 8.0 s
+[14:24:54 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 6.1 s
+[14:24:54 UTC] first call ok: the model call and the search worked; run_start adviser_channel true
+[14:24:54 UTC] staff POST /staff/api/sign_out -> 200 in 0.0 s
+[14:24:54 UTC] done: first
+[14:25:14 UTC] adviser channel check, order 29, 2026-11 (rest): starting onyx serve --sandbox --out runs/check-adviser-channel --port 8766 --visitor-chats 8; model clock 120.0 s x 3 attempts (this server process only)
+[14:25:30 UTC] server ready
+[14:25:30 UTC] staff POST /staff/api/sign_in -> 200 in 0.0 s
+[14:25:30 UTC] customer-part1-en-2 POST /api/chat -> 200 in 0.0 s
+[14:25:36 UTC] customer-part1-en-2 POST /api/chat/<id>/say -> 200 in 6.5 s
+[14:25:42 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 5.6 s
+[14:25:42 UTC] customer-part1-en-3 POST /api/chat -> 200 in 0.1 s
+[14:25:50 UTC] customer-part1-en-3 POST /api/chat/<id>/say -> 200 in 8.1 s
+[14:25:57 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 6.8 s
+[14:25:57 UTC] customer-part1-ar-1 POST /api/chat -> 200 in 0.0 s
+[14:26:05 UTC] customer-part1-ar-1 POST /api/chat/<id>/say -> 200 in 7.8 s
+[14:26:12 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 7.4 s
+[14:26:12 UTC] customer-part1-ar-2 POST /api/chat -> 200 in 0.0 s
+[14:26:20 UTC] customer-part1-ar-2 POST /api/chat/<id>/say -> 200 in 7.9 s
+[14:26:28 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 8.0 s
+[14:26:28 UTC] customer-part1-ar-3 POST /api/chat -> 200 in 0.0 s
+[14:26:37 UTC] customer-part1-ar-3 POST /api/chat/<id>/say -> 200 in 8.3 s
+[14:26:44 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 7.5 s
+[14:26:44 UTC] customer-part2-en-1 POST /api/chat -> 200 in 0.0 s
+[14:26:52 UTC] customer-part2-en-1 POST /api/chat/<id>/say -> 200 in 8.0 s
+[14:27:01 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 8.7 s
+[14:27:06 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 5.3 s
+[14:27:12 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 6.5 s
+[14:27:18 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 5.8 s
+[14:27:27 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 8.3 s
+[14:27:35 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 8.9 s
+[14:27:48 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 12.8 s
+[14:28:08 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 19.5 s
+[14:28:14 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 6.0 s
+[14:28:22 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 7.8 s
+[14:28:22 UTC] customer-part2-ar-1 POST /api/chat -> 200 in 0.0 s
+[14:28:30 UTC] customer-part2-ar-1 POST /api/chat/<id>/say -> 200 in 8.6 s
+[14:28:39 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 8.4 s
+[14:28:46 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 6.8 s
+[14:28:53 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 7.7 s
+[14:29:00 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 6.8 s
+[14:29:08 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 8.0 s
+[14:29:24 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 16.4 s
+[14:29:41 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 17.1 s
+[14:29:54 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 12.4 s
+[14:30:01 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 7.4 s
+[14:30:10 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 8.5 s
+[14:30:10 UTC] staff POST /staff/api/sign_out -> 200 in 0.0 s
+[14:30:10 UTC] done: rest

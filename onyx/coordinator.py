@@ -707,7 +707,9 @@ class Coordinator:
         # tools require fields (the catalogue price) that only the record holds; otherwise only with the first
         first = not self.inboxes[to] or self.tool_fields
         release = Release(inject=f"{self.sid}-{step['n']}", n=step["n"], to=to, kind=step["kind"],
-                          text=step.get(f"text_{self.lang}", ""), facts=dict(step.get("facts", {})),
+                          text=step.get(f"text_{self.lang}", ""),
+                          # final order 29: adviser_facts reach the adviser's release alone, never the case's facts
+                          facts={**step.get("facts", {}), **(step.get("adviser_facts", {}) if to == "adviser" else {})},
                           record=self.record if to in SERVES_SUBSCRIBER and first else {},
                           conversation=list(step.get("conversation", [])), seen=seen, seen_hidden=hidden,
                           acts_record=acts)
