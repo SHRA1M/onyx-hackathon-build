@@ -1554,3 +1554,24 @@ Moved from background (size): order 19 `runs.record(provider="itu-sandbox-bedroc
 - 161 committed clauses, 31 continuations, 31 with a lead-in, 28 with Arabic, 0 without. 26.7.2's lead-in matches the source's line 2269.
 - Tests `tests/test_lead_in_28.py` failed first, then 17 passed. Suite 98 files, 2970 passed, 0 failed. Three diffs empty. Commit `c677037` before any call.
 - Stopped at 222k tokens by the wrap rule. Interim `docs/report-back/2026-11-26-final-order-28-lead-in-interim.md`.
+
+## 2026-11-26: Final order 28, the lead-in: runs done, report-back, PR #43
+
+- Started from the interim on Iyas's word. The saved key (21:41 UTC 2026-11-25) was past 12 h. The AWS console sent Chrome to sign-in; Iyas signed in; one fresh short-term key made at 11:32 UTC, saved to the key file, clipboard cleared, never printed.
+- `--first` 11:34 UTC: model call and search worked, `run_start` `lead_in` true. Part 1 English chat 1: "No. An AI agent may not handle ...", cites 26.7.2.
+- `--rest`: part 1's five other chats ran, then the server refused part 2's first chat with 429 `cap_visitor_chats` (the script starts the server with `--visitor-chats 5`, 7 chats wanted). No part 2 log or `chats.jsonl` line was made. Relaunched `--rest` once; it skipped the done chats and ran part 2's two (11:37 to 11:41 UTC). Script not changed.
+- Result: Q10 "No" with `cpr-26-7-2` in 3 of 3 English and 3 of 3 Arabic. Part 2 beside order 27: en Q2 ANSWERED then, ABSTAINED now (the adviser's rationale says 4.22.2 applies "only for purchases made via a Licensee App", which is the lead-in this order added); ar Q7 OTHER then, ANSWERED now; ar Q10 ABSTAINED then, ANSWERED now. en 9 of 10, ar 9 of 10.
+- 8 logs, chains whole, replays equal, 0 turn_failed, 0 reply_failed. Prints sha256 9ad96235...f043. Suite after 98 files: 2970 passed, 0 failed, 5 skipped, 10 xfailed. `gate_stops.py` 59 of 59 caught, `gate.py` unchanged; its output was CRLF, converted to LF before the hash. Three diffs empty.
+- Commit `9eb03a4`, pushed; PR #43 into `final`, retitled at Iyas's word "Final order 28: the adviser reads the lead-in", body links the report-back. Not merged.
+- Moved here from background (still true): final order 26 (2026-11-25, merged, PR #41 `22c42dc`): flag `reply_follows_message` (live only, in `RULED_DIFFERENT`); `live.turn_language` reads each typed message's letters; the adviser call uses the staff question's language and puts the customer's back. Two items for order 25b (C8's last line; the complaint acknowledgement's language): see the 2026-11-26 order 26 entry.
+- Order 27's background line shortened; its full text (Part D four lines met; Part E a sale proposed in 3 of 21 ask-only chats, none allowed; suite 2953 passed; the four Fable questions: R6 Arabic cell, Arabic Q7 counted OTHER, Part C Arabic between the bars, Part E) is in the order 27 entries above.
+
+## 2026-11-26: Final order 25e, a question about a product is not a sale: built, runs done, PR #44 merged
+
+- Branch `final-ask-not-sale` cut from `origin/final` `498fb25`. Fit checks: v6.6 named in care.py, coordinator.py (acts pair), live.py (settings, acts default), runs.py (acts default, CARE_PROMPTS), tools.py (PERSON_PROMPTS, DENIES_PROMPTS); v6.6 care prompt sha256 en `a9cf9406...aa3a`, ar `f2950dc9...017b`; passcode completed by `send_otp`, `submit_otp`, `accept_terms` (check_order26.py:169-171).
+- Built: `PROMPT_V6_7`, `ACTS_PROMPTS`, `care.V6_7_LINE` word for word; v6.7 as v6.6 everywhere; live settings on v6.7, `prompt` joins `RULED_DIFFERENT`; recorded-run default stays v6.6. `tests/test_prompt_v6_7.py` (11, failed first at import). Three old tests pinned the live prompt at v6.6: `test_live_settings_24` a1, a5 now expect v6.7; `test_prompt_v6_6` test 10 names v6.6. `check-ask-not-sale` in SKIP_ROOTS, FLAG_SKIP, out of LIVE_SENT. Build commit `59a5de4` before any model call.
+- Runs (saved key of 11:32 UTC, no new key): first call 13:20 UTC ok, prompt_version v6.7; rest 13:21 to 13:26 UTC. Part A propose_sale 0 of 21 (order 27: 3 of 21), answered by care 21 of 21; part B held for the passcode 6 of 6, released after the passcode in chat 1 of each language; part C 6 of 6 and 6 of 6. 33 logs, chains whole, replays equal, 0 turn_failed, 0 reply_failed, 0 died. Prints sha256 `d570c3f5...3cab`.
+- Suite before and after the runs: 2981 passed, 0 failed, 5 skipped, 10 xfailed (99 files). gate_stops 59 of 59, gate.py unchanged. Four-file diff empty.
+- Commit `82985ff`, PR #44 into `final`. Iyas merged it (`3780c17`) before Fable's read of the part A lines, which the order asked for; noted once.
+- Left for Fable: the line shown after the passcode still asks for the passcode (order 25b-1); English A2 asks which product "it" means.
+- Wrap: order 28's wrap commit `c827ed6` (background, archive, brief) had not reached `final`; this wrap carries its three files forward.
