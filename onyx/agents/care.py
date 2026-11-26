@@ -1,4 +1,5 @@
-from onyx.agents.base import PROMPT_V6_1, PROMPT_V6_2, PROMPT_V6_3, PROMPT_V6_4, PROMPT_V6_5, PROMPT_V6_6, Agent
+from onyx.agents.base import (PROMPT_V6_1, PROMPT_V6_2, PROMPT_V6_3, PROMPT_V6_4, PROMPT_V6_5, PROMPT_V6_6,
+                              PROMPT_V6_7, Agent)
 
 # Addendum H.6, word for word in tests/test_prompt_v6.py
 NO_ACT_LINE = ("Use no_act only when the message asks for nothing about the subscriber's Sahab service or account; if "
@@ -55,12 +56,14 @@ class Care(Agent):
             "the act is allowed, and nothing else from you is shown.",
             NO_ACT_LINE,
         ] + (V6_1_LINES if self.prompt in (PROMPT_V6_1, PROMPT_V6_2, PROMPT_V6_3, PROMPT_V6_4, PROMPT_V6_5,
-                                           PROMPT_V6_6) else []) + (
-            [V6_2_LINE] if self.prompt in (PROMPT_V6_2, PROMPT_V6_3, PROMPT_V6_4, PROMPT_V6_5, PROMPT_V6_6) else []) + (
-            [V6_3_LINE] if self.prompt in (PROMPT_V6_3, PROMPT_V6_4, PROMPT_V6_5, PROMPT_V6_6) else []) + (
-            [V6_4_LINE] if self.prompt in (PROMPT_V6_4, PROMPT_V6_5, PROMPT_V6_6) else []) + (
-            [V6_5_LINE] if self.prompt in (PROMPT_V6_5, PROMPT_V6_6) else []) + (
-            [V6_6_LINE] if self.prompt == PROMPT_V6_6 else [])
+                                           PROMPT_V6_6, PROMPT_V6_7) else []) + (
+            [V6_2_LINE] if self.prompt in (PROMPT_V6_2, PROMPT_V6_3, PROMPT_V6_4, PROMPT_V6_5, PROMPT_V6_6,
+                                           PROMPT_V6_7) else []) + (
+            [V6_3_LINE] if self.prompt in (PROMPT_V6_3, PROMPT_V6_4, PROMPT_V6_5, PROMPT_V6_6, PROMPT_V6_7) else []) + (
+            [V6_4_LINE] if self.prompt in (PROMPT_V6_4, PROMPT_V6_5, PROMPT_V6_6, PROMPT_V6_7) else []) + (
+            [V6_5_LINE] if self.prompt in (PROMPT_V6_5, PROMPT_V6_6, PROMPT_V6_7) else []) + (
+            [V6_6_LINE] if self.prompt in (PROMPT_V6_6, PROMPT_V6_7) else []) + (
+            [V6_7_LINE] if self.prompt == PROMPT_V6_7 else [])
 
 
 # hq answer to interim 7 (2026-11-20): prompt v6.1, the one v6 revision, the five lines of interim 7 as written (the
@@ -113,3 +116,13 @@ V6_6_LINE = ("The block 'Acts already carried out in this session' is Sahab's ow
              "cancelled is only for a session whose record lists no cancel. On every call set denies_recorded_act: "
              "true when your message tells the customer that an act listed in the record was not done, is on hold, or "
              "is still to come; otherwise false.")
+
+# Final order 25e (Fable, 2026-11-26; no research: the cause is seen in order 27's part E logs and in our own words above,
+# "propose_sale is offering or activating"): prompt v6.7 is v6.6 plus this one line, word for word, so a question about
+# a product is answered, not filed as a sale. v6.6 stays as it is.
+V6_7_LINE = ("A question about a product is not an order for it. When the customer only asks which products or bundles "
+             "exist, what one costs, or whether one is available to them, answer with draft_reply, giving the names and "
+             "prices exactly as the catalogue in the facts gives them, and do not use propose_sale: a catalogue name or "
+             "price is not account data, and stating it in an answer is not offering it. Use propose_sale only when the "
+             "customer asks to buy, add, activate or subscribe to a product, or when Sahab puts a product to a customer "
+             "who did not ask about it (outbound: true).")

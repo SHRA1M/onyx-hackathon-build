@@ -37,7 +37,7 @@ from pathlib import Path
 from typing import Any
 
 from onyx import audit, cost, gate, identifiers, terms, tools
-from onyx.agents.base import CONVERSATION_CAP, PROMPT_V6_6, Proposal
+from onyx.agents.base import ACTS_PROMPTS, CONVERSATION_CAP, PROMPT_V6_7, Proposal
 from onyx.coordinator import (REASK_SUFFIX, WITHDRAWN_SCOPE, Coordinator, StepResult, check_acts_pair,
                               live_text)
 from onyx.model import Messages, Model, ModelResponse, Tools
@@ -71,8 +71,9 @@ def live_settings() -> dict[str, Any]:
     prompt v6.6 with acts_record, adviser_reads_all with adviser_reads_reasons, every by-code and re-ask flag on), except
     the fields in RULED_DIFFERENT: authority_hold off (Fable, 2026-11-25, ruling 2), sent_by_code on in live only
     (order 14i), gap_sweep off in both. Final order 26: reply_follows_message on in live only (a recorded run has one
-    language by construction). Final order 28: lead_in on in live only (every recorded run was made without it)."""
-    return {"retriever": "ctx2-bge-m3", "prompt": PROMPT_V6_6, "acts_record": True,
+    language by construction). Final order 28: lead_in on in live only (every recorded run was made without it).
+    Final order 25e: care prompt v6.7 in live only (every recorded run was made on v6.6 or earlier)."""
+    return {"retriever": "ctx2-bge-m3", "prompt": PROMPT_V6_7, "acts_record": True,
             "adviser_reads_all": True, "adviser_reads_reasons": True,
             "dates_by_code": True, "facts_by_code": True, "message_by_code": True, "notice_by_code": True,
             "data_by_code": True, "notice_reask": True, "message_reask": True, "reask_same_act": True,
@@ -86,6 +87,7 @@ SETTINGS = live_settings()
 # Final order 24, A.3: the only run_start fields where a live session may differ from a recorded run. The flags ruled
 # different, then the fields that name the session itself: its source, kind, subscriber, caps, provider and the run.
 RULED_DIFFERENT = ("authority_hold", "sent_by_code", "gap_sweep", "reply_follows_message", "lead_in",
+                   "prompt",  # final order 25e: live on care v6.7, every recorded run on v6.6 or earlier
                    "source", "session", "subscriber", "spend_cap_usd", "max_chars", "no_act_cap", "conversation_cap",
                    "provider", "run")
 
@@ -283,7 +285,7 @@ class LiveSession:
         recorded run writes it (None: not written, for the replay of an older log). provider (B): the Sandbox road; the
         USD guard is not run (order 19 stop 1 answer) and a folder holding logs of another provider is refused."""
         # final order 21: on with care prompt v6.6 (the default) unless set; a mismatch is refused before the log opens
-        acts_record = prompt == PROMPT_V6_6 if acts_record is None else acts_record
+        acts_record = prompt in ACTS_PROMPTS if acts_record is None else acts_record  # v6.7 as v6.6 (order 25e)
         check_acts_pair(True, prompt, acts_record)
         demo = tools.demo()
         if subscriber_id not in demo["subscribers"]:
