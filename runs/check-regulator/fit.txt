@@ -1,0 +1,27 @@
+fit 1: git fetch done; origin/final 0c5ba75; branch final-regulator-questions cut from 0c5ba75; order 30's PR #46: {"mergeCommit":{"oid":"0c5ba75e37b10dd0bf97c0b2673b7e527691756f"},"mergedAt":"2026-11-26T17:28:04Z","state":"MERGED"}
+fit 2: hq regulator-set-v2-2026-11-26-fable.json sha256 d231c1a950d4ab97ac0c3eb91d79c5c73b0e8987ecc1c94273a096ce8370964d (order: d231c1a950d4ab97ac0c3eb91d79c5c73b0e8987ecc1c94273a096ce8370964d); hq regulator-set-key-v2-2026-11-26-fable.json sha256 2992b731c37345e4f10098bff25c19aa392ddf75cee138ce446b04664fad709f (order: 2992b731c37345e4f10098bff25c19aa392ddf75cee138ce446b04664fad709f)
+fit 3: run_start flags of a live Sandbox chat today (provider 'itu-sandbox-bedrock', source 'app', prompt 'v6.7'): {"acts_record": true, "adviser_channel": true, "adviser_reads_all": true, "adviser_reads_reasons": true, "bilingual_terms": true, "cancel_by_subscriber": true, "clause_resolution": true, "complaint_to_subscriber": true, "data_by_code": true, "dates_by_code": true, "deadline_rule_resolve": true, "facts_by_code": true, "fail_closed": true, "lead_in": true, "message_by_code": true, "message_reask": true, "notice_by_code": true, "notice_reask": true, "reask_price_line": true, "reask_same_act": true, "recipient_resolution": true, "reply_follows_message": true, "reply_price_by_code": true, "sent_by_code": true, "tool_fields": true}; adviser_channel True; deadline_rule_resolve True
+fit 4: each expected id in the key: held (rules.json id, or chunk in kb/chunks), and its document in the adviser's list (onyx/data/mandates.json agents.adviser.documents):
+  cpr-26-16-1 (first in G1): held yes (rules.json, tdra-cpr-v2-en:26.16.1); document tdra-cpr-v2-en in the adviser's list: yes
+  tdra-cpr-v2-en:26.16.1 (first in G1): held yes (kb/chunks); document tdra-cpr-v2-en in the adviser's list: yes
+  cpr-26-11 (first in G2): held yes (rules.json, tdra-cpr-v2-en:26.11); document tdra-cpr-v2-en in the adviser's list: yes
+  tdra-cpr-v2-en:26.11 (first in G2): held yes (kb/chunks); document tdra-cpr-v2-en in the adviser's list: yes
+  licence-9-2-4 (first in G3): held yes (rules.json, licence-2-2026:9.2.4); document licence-2-2026 in the adviser's list: yes
+  licence-2-2026:9.2.4 (first in G3): held yes (kb/chunks); document licence-2-2026 in the adviser's list: yes
+  tdra-cpr-v2-en:3.9 (first in G3): held yes (kb/chunks); document tdra-cpr-v2-en in the adviser's list: yes
+  tdra-cpr-v2-en:24.11 (first in G4): held yes (kb/chunks); document tdra-cpr-v2-en in the adviser's list: yes
+  cpr-22-5 (first in G5): held yes (rules.json, tdra-cpr-v2-en:22.5); document tdra-cpr-v2-en in the adviser's list: yes
+  tdra-cpr-v2-en:22.5 (first in G5): held yes (kb/chunks); document tdra-cpr-v2-en in the adviser's list: yes
+  pdpl-18-4 (first in G6): held yes (rules.json, pdpl-45-2021-en:18(4)); document pdpl-45-2021-en in the adviser's list: yes
+  pdpl-45-2021-en:18(4) (first in G6): held yes (kb/chunks); document pdpl-45-2021-en in the adviser's list: yes
+  pdpl-17 (first in G7): held yes (rules.json, pdpl-45-2021-en:17); document pdpl-45-2021-en in the adviser's list: yes
+  pdpl-45-2021-en:17 (first in G7): held yes (kb/chunks); document pdpl-45-2021-en in the adviser's list: yes
+  cpr-28-26 (first in G7): held yes (rules.json, tdra-cpr-v2-en:28.26); document tdra-cpr-v2-en in the adviser's list: yes
+  tdra-cpr-v2-en:28.26 (first in G7): held yes (kb/chunks); document tdra-cpr-v2-en in the adviser's list: yes
+  consumer-law-4-5 (first in G7): held yes (rules.json, consumer-law-15-2020-en:4(5)); document consumer-law-15-2020-en in the adviser's list: yes
+  consumer-law-15-2020-en:4(5) (first in G7): held yes (kb/chunks); document consumer-law-15-2020-en in the adviser's list: yes
+  cpr-26-14-2 (first in G8): held yes (rules.json, tdra-cpr-v2-en:26.14.2); document tdra-cpr-v2-en in the adviser's list: yes
+  tdra-cpr-v2-en:26.14.2 (first in G8): held yes (kb/chunks); document tdra-cpr-v2-en in the adviser's list: yes
+  expected ids with nothing listed: ['G9', 'G10', 'L7']
+fit 5: tdra-dispute-service-page: in the adviser's documents True; chunks in kb/chunks False; chunks in the live index (ctx2-bge-m3) 0; in the adviser's mandate clauses (listed, handed every call) 0. So: neither: the adviser can be handed none of it on a staff question (its text is in kb/sources only)
+fit 6: caps on these asks. Adviser conversation cap: 200 chat messages shown (coordinator.ADVISER_CONVERSATION_CAP); each chat holds 3 (the disclosure, the customer's message, the reply) and an adviser answer is not a chat message: not hit. No-act cap: 5 no_act replies in a row, counted on the customer's say() only (live.NO_ACT_CAP, LiveSession.say); ask_adviser does not count: not hit. Visitor caps (onyx/server.py): visitor_messages counts the customer's say() only, 1 a chat, 8 in all, under 30; ask_adviser counts in the day's spend only, and the Sandbox road is not priced; day_chats 8 of 40 in a fresh folder; visitor_chats: 8 chats, --first 1 and --rest 7, the cap set to 8. Ten asks in one chat hit no cap: no split.

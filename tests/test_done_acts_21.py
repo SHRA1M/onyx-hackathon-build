@@ -119,6 +119,7 @@ LIVE_SENT = sorted(p for p in (REPO / "runs").rglob("*.jsonl")
                    and "check-lead-in" not in p.parts and "check-ask-not-sale" not in p.parts
                    and "check-adviser-channel" not in p.parts  # final order 29
                    and "check-deadline-rule" not in p.parts  # final order 30
+                   and "check-regulator" not in p.parts  # final order 31
                    and b'"sent_to_provider"' in p.read_bytes())
 
 
