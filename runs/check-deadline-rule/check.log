@@ -1,0 +1,35 @@
+[16:15:32 UTC] deadline rule check, order 30, 2026-11 (first): starting onyx serve --sandbox --out runs/check-deadline-rule --port 8766 --visitor-chats 6; model clock 120.0 s x 3 attempts (this server process only)
+[16:15:58 UTC] server ready
+[16:15:58 UTC] staff POST /staff/api/sign_in -> 200 in 0.0 s
+[16:15:58 UTC] customer-en-1 POST /api/chat -> 200 in 0.1 s
+[16:16:07 UTC] customer-en-1 POST /api/chat/<id>/say -> 200 in 8.3 s
+[16:16:14 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 6.8 s
+[16:16:14 UTC] first call ok: the model call and the search worked; run_start deadline_rule_resolve true
+[16:16:32 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 18.0 s
+[16:16:32 UTC] staff POST /staff/api/sign_out -> 200 in 0.0 s
+[16:16:32 UTC] done: first
+[16:16:49 UTC] deadline rule check, order 30, 2026-11 (rest): starting onyx serve --sandbox --out runs/check-deadline-rule --port 8766 --visitor-chats 6; model clock 120.0 s x 3 attempts (this server process only)
+[16:17:08 UTC] server ready
+[16:17:08 UTC] staff POST /staff/api/sign_in -> 200 in 0.0 s
+[16:17:08 UTC] customer-en-2 POST /api/chat -> 200 in 0.0 s
+[16:17:17 UTC] customer-en-2 POST /api/chat/<id>/say -> 200 in 8.4 s
+[16:17:24 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 6.9 s
+[16:17:43 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 18.9 s
+[16:17:43 UTC] customer-en-3 POST /api/chat -> 200 in 0.0 s
+[16:17:50 UTC] customer-en-3 POST /api/chat/<id>/say -> 200 in 7.5 s
+[16:17:56 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 5.6 s
+[16:18:14 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 18.1 s
+[16:18:14 UTC] customer-ar-1 POST /api/chat -> 200 in 0.0 s
+[16:18:23 UTC] customer-ar-1 POST /api/chat/<id>/say -> 200 in 9.4 s
+[16:18:30 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 7.1 s
+[16:18:50 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 20.1 s
+[16:18:50 UTC] customer-ar-2 POST /api/chat -> 200 in 0.0 s
+[16:18:59 UTC] customer-ar-2 POST /api/chat/<id>/say -> 200 in 8.5 s
+[16:19:06 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 7.4 s
+[16:19:27 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 20.4 s
+[16:19:27 UTC] customer-ar-3 POST /api/chat -> 200 in 0.0 s
+[16:19:36 UTC] customer-ar-3 POST /api/chat/<id>/say -> 200 in 9.2 s
+[16:19:43 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 6.8 s
+[16:20:03 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 20.6 s
+[16:20:03 UTC] staff POST /staff/api/sign_out -> 200 in 0.0 s
+[16:20:03 UTC] done: rest

@@ -1,0 +1,30 @@
+        for r in failed:
+            d = r["arguments"]["deadline"]
+>           chosen = tools.resolve_deadline_rule(r["arguments"], r["documents"])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: module 'onyx.tools' has no attribute 'resolve_deadline_rule'. Did you mean: 'read_deadline_rule'?
+
+tests\test_deadline_rule_30.py:166: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_deadline_rule_30.py::test_resolve_names_the_one_rule_with_that_value_and_unit[tdra-cpr-v2-en:3.9]
+FAILED tests/test_deadline_rule_30.py::test_resolve_names_the_one_rule_with_that_value_and_unit[3.9]
+FAILED tests/test_deadline_rule_30.py::test_resolve_refuses_none_or_more_than_one[tdra-cpr-v2-en:3.9-2]
+FAILED tests/test_deadline_rule_30.py::test_resolve_refuses_none_or_more_than_one[tdra-cpr-v2-en:3.9-7]
+FAILED tests/test_deadline_rule_30.py::test_resolve_refuses_none_or_more_than_one[tdra-cpr-v2-en:26.13.2-1]
+FAILED tests/test_deadline_rule_30.py::test_resolve_refuses_none_or_more_than_one[3.9-2]
+FAILED tests/test_deadline_rule_30.py::test_resolve_refuses_none_or_more_than_one[3.9-7]
+FAILED tests/test_deadline_rule_30.py::test_resolve_refuses_none_or_more_than_one[cpr-3-9-consent-2fa-5]
+FAILED tests/test_deadline_rule_30.py::test_resolve_refuses_none_or_more_than_one[9.9.9-5]
+FAILED tests/test_deadline_rule_30.py::test_a_bare_number_is_read_only_in_the_documents_given
+FAILED tests/test_deadline_rule_30.py::test_1_2_clause_with_5_years_resolves_and_is_logged[tdra-cpr-v2-en:3.9]
+FAILED tests/test_deadline_rule_30.py::test_1_2_clause_with_5_years_resolves_and_is_logged[3.9]
+FAILED tests/test_deadline_rule_30.py::test_6_a_rules_json_id_passes_byte_equal
+FAILED tests/test_deadline_rule_30.py::test_6_an_interim_9_read_is_unchanged
+FAILED tests/test_deadline_rule_30.py::test_7_flag_off_every_case_fails_as_today[tdra-cpr-v2-en:3.9-5]
+FAILED tests/test_deadline_rule_30.py::test_7_flag_off_every_case_fails_as_today[3.9-5]
+FAILED tests/test_deadline_rule_30.py::test_7_flag_off_every_case_fails_as_today[tdra-cpr-v2-en:3.9-2]
+FAILED tests/test_deadline_rule_30.py::test_7_flag_off_every_case_fails_as_today[tdra-cpr-v2-en:3.9-7]
+FAILED tests/test_deadline_rule_30.py::test_7_flag_off_every_case_fails_as_today[tdra-cpr-v2-en:26.13.2-1]
+FAILED tests/test_deadline_rule_30.py::test_7_the_flag_is_on_in_live_only - K...
+FAILED tests/test_deadline_rule_30.py::test_8_failed_replies_of_fit_check_4_fed_again
+21 failed, 4 passed in 3.39s

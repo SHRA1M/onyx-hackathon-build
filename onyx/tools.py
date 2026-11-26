@@ -330,6 +330,29 @@ def read_deadline_rule(arguments: Any) -> str | None:
     return found[0] if len(found) == 1 else None
 
 
+def resolve_deadline_rule(arguments: Any, documents: tuple[str, ...] | list[str]) -> str | None:
+    """Final order 30 (run flag deadline_rule_resolve), asked only where read_deadline_rule gave nothing. When
+    deadline.rule is not a rules.json id with a unit, it is read as a clause: a chunk id (`<document>:<chunk>`), or a
+    bare clause number looked up in `documents` (the documents of the clauses the agent was given for the step). Of the
+    rules.json rules with a unit on that clause, those whose value and unit equal the reply's deadline.value and
+    deadline.unit are kept: exactly one, that rule's id; none or more than one, None (the check then fails as before).
+    Code never picks between two rules. The caller logs the form the model wrote and the id chosen."""
+    deadline = arguments.get("deadline") if isinstance(arguments, dict) else None
+    if not isinstance(deadline, dict):
+        return None
+    rule, value, unit = deadline.get("rule"), deadline.get("value"), deadline.get("unit")
+    if not (isinstance(rule, str) and rule and isinstance(value, str) and isinstance(unit, str)):
+        return None
+    rules = {r["id"]: r for r in data.load_rules()}
+    if rules.get(rule, {}).get("unit"):
+        return None  # already a rules.json id with a unit: nothing to resolve
+    chunks = [rule] if ":" in rule else [f"{d}:{rule}" for d in dict.fromkeys(documents)]
+    index = rules_by_chunk_with_unit()
+    candidates = dict.fromkeys(r for c in chunks for r in index.get(c, ()))
+    found = [r for r in candidates if (rules[r]["value"], rules[r]["unit"]) == (value, unit)]
+    return found[0] if len(found) == 1 else None
+
+
 def check(verb: str, arguments: Any, ctx: Context, prompt: str = "v6", dates: bool = False) -> list[str]:
     """Every reason this tool call fails the definition; [] when it passes."""
     if verb == NO_ACT:
