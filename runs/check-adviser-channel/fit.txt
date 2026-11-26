@@ -1,0 +1,12 @@
+fit 1: git fetch done; origin/final 3780c17; branch final-adviser-channel cut from 3780c17; order 25e's PR #44: {"mergeCommit":{"oid":"3780c174c2ddd86e53a002c0be71bff267ce25ff"},"mergedAt":"2026-11-26T13:59:29Z","state":"MERGED"}
+fit 2: the adviser calls a live session can make, and their facts today:
+  a. LiveSession.ask_adviser (staff page: POST /staff/api/chat/<id>/ask_adviser; onyx chat's staff line): LiveSession._step('adviser', 'inject') writes facts {} on the step; the release carries facts {}.
+  b. The adviser's channel classification (Coordinator._classify, kind 'classification'): plain code, no model call, and no live call path makes such a step (scenario runs only).
+  No other live call reaches the adviser: say() releases to care; release, refuse, staff_reply call no agent.
+fit 3: order 28 English part 2 (chat-S1-en-20261126T113734Z-ad57253e.jsonl) replayed with the recorded replies, no model call: 10 adviser releases, 1 carry Q2
+  chat-S1-3: facts {}; record keys []; chat lines seen 3
+fit 4: the facts handed to the adviser are not masked (masking runs on the staff's typed text, live.mask) and are not in record_keys_sent (that lists the record's keys only, identifiers.record_sent). The outgoing scrub (Coordinator.outgoing) replaces the subscriber's identifier values anywhere in the messages; the two new values hold none. On a mock session, the sent_to_provider record of the staff question:
+  adviser_channel False: record_keys_sent []; removed []; masked []; scrubbed {}; bytes 87511
+  adviser_channel True: record_keys_sent []; removed []; masked []; scrubbed {}; bytes 87782
+fit 5: order 28's script started its server with --visitor-chats 5; its --rest had 7 chats and the 6th was refused (429). This order: 8 chats, --first 1 and --rest 7 on one server; the cap is set to 8.
+  operator.channel_note: "Set by Sahab's own setup, by code, not by the customer: this chat runs inside the Sahab mobile app, which the operator treats as a Licensee App (CPR 4.21). For a purchase in this chat, code applies CPR 4.22, 4.10 and 4.11."; CHANNELS['app_chat'] ('4.22', '4.10', '4.11')

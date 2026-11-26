@@ -3,6 +3,7 @@
  "operator": {
   "name": "Sahab Telecom (synthetic)",
   "channel": "app_chat",
+  "channel_note": "Set by Sahab's own setup, by code, not by the customer: this chat runs inside the Sahab mobile app, which the operator treats as a Licensee App (CPR 4.21). For a purchase in this chat, code applies CPR 4.22, 4.10 and 4.11.",
   "cancellation_channels": [
    "app",
    "sms"

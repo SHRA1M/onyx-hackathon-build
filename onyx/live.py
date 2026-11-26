@@ -72,7 +72,8 @@ def live_settings() -> dict[str, Any]:
     the fields in RULED_DIFFERENT: authority_hold off (Fable, 2026-11-25, ruling 2), sent_by_code on in live only
     (order 14i), gap_sweep off in both. Final order 26: reply_follows_message on in live only (a recorded run has one
     language by construction). Final order 28: lead_in on in live only (every recorded run was made without it).
-    Final order 25e: care prompt v6.7 in live only (every recorded run was made on v6.6 or earlier)."""
+    Final order 25e: care prompt v6.7 in live only (every recorded run was made on v6.6 or earlier). Final order 29:
+    adviser_channel on in live only (every recorded run and earlier log was made without it)."""
     return {"retriever": "ctx2-bge-m3", "prompt": PROMPT_V6_7, "acts_record": True,
             "adviser_reads_all": True, "adviser_reads_reasons": True,
             "dates_by_code": True, "facts_by_code": True, "message_by_code": True, "notice_by_code": True,
@@ -80,13 +81,14 @@ def live_settings() -> dict[str, Any]:
             "reply_price_by_code": True, "reask_price_line": True, "cancel_by_subscriber": True,
             "complaint_to_subscriber": True,
             "authority_hold": False, "sent_by_code": True, "gap_sweep": False,
-            "reply_follows_message": True, "lead_in": True}
+            "reply_follows_message": True, "lead_in": True, "adviser_channel": True}
 
 
 SETTINGS = live_settings()
 # Final order 24, A.3: the only run_start fields where a live session may differ from a recorded run. The flags ruled
 # different, then the fields that name the session itself: its source, kind, subscriber, caps, provider and the run.
 RULED_DIFFERENT = ("authority_hold", "sent_by_code", "gap_sweep", "reply_follows_message", "lead_in",
+                   "adviser_channel",  # final order 29
                    "prompt",  # final order 25e: live on care v6.7, every recorded run on v6.6 or earlier
                    "source", "session", "subscriber", "spend_cap_usd", "max_chars", "no_act_cap", "conversation_cap",
                    "provider", "run")
@@ -279,7 +281,8 @@ class LiveSession:
                  authority_hold: bool = SETTINGS["authority_hold"],
                  retriever_name: str | None = SETTINGS["retriever"], provider: str | None = None,
                  reply_follows_message: bool = SETTINGS["reply_follows_message"],
-                 lead_in: bool = SETTINGS["lead_in"]) -> None:
+                 lead_in: bool = SETTINGS["lead_in"],
+                 adviser_channel: bool = SETTINGS["adviser_channel"]) -> None:
         """Final order 24, A: the defaults are live_settings(). adviser_reads_reasons follows adviser_reads_all and
         acts_record follows the v6.6 prompt when not set, as before. retriever_name is written on run_start as a
         recorded run writes it (None: not written, for the replay of an older log). provider (B): the Sandbox road; the
@@ -300,6 +303,7 @@ class LiveSession:
                              f"({', '.join(sorted(p or 'our key' for p in other))}); nothing written")
         self.recorded_references: list[str] | None = None  # final order 24, C.3: set by replay_session only
         self.reply_follows_message = reply_follows_message  # final order 26
+        self.adviser_channel = adviser_channel  # final order 29: the adviser is told the channel on a staff question
         self.preferred_language = record["subscriber"].get("preferred_language")
         self.recorded_languages: list[dict[str, Any]] | None = None  # final order 26, C: set by replay_session only
         self.notes: list[str] = []  # the guard's estimate lines
@@ -349,6 +353,7 @@ class LiveSession:
                                model=guarded.model, spend_cap_usd=spend_cap_usd, max_chars=max_chars,
                                no_act_cap=NO_ACT_CAP, conversation_cap=CONVERSATION_CAP, **named,
                                **({"reply_follows_message": True} if reply_follows_message else {}),
+                               **({"adviser_channel": True} if adviser_channel else {}),  # final order 29
                                **({"provider": provider} if provider is not None else {}))
         self._open()
 
@@ -779,7 +784,11 @@ class LiveSession:
             masked = list(recorded_masked)
         self.coordinator.masked = masked
         self._call("ask_adviser", text=text, masked=masked)
-        return self.coordinator.step(self._step("adviser", "inject", text))
+        step = self._step("adviser", "inject", text)
+        if self.adviser_channel:  # final order 29: two facts for the adviser's release only; nothing shown, nothing added
+            step["adviser_facts"] = {"channel": self.coordinator.channel,
+                                     "channel_note": tools.demo()["operator"]["channel_note"]}
+        return self.coordinator.step(step)
 
     def open_cases(self) -> list[dict[str, Any]]:
         """E.6: the holds and hand-overs waiting, each with reason, clause ids and quoted words."""
@@ -855,6 +864,7 @@ def replay_session(path: str | Path, into: str | Path, facts_by_code: bool | Non
                           retriever_name=config.get("retriever"), provider=config.get("provider"),
                           reply_follows_message=bool(config.get("reply_follows_message")),  # final order 26
                           lead_in=bool(config.get("lead_in")),  # final order 28
+                          adviser_channel=bool(config.get("adviser_channel")),  # final order 29
                           **runs.recorded_care_prompt(config, "prompt_version"))
     session.recorded_references = [e["entity_id"] for e in events if e["action"] == "complaint_reference_issued"]
     if session.reply_follows_message:  # final order 26, C: each turn's language from the log, never the masked text

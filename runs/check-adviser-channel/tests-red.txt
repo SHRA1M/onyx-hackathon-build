@@ -1,0 +1,8 @@
+=========================== short test summary info ===========================
+FAILED tests/test_adviser_channel_29.py::test_1_flag_on_the_adviser_is_handed_the_channel_and_the_note
+FAILED tests/test_adviser_channel_29.py::test_2_flag_off_the_adviser_release_is_as_today
+FAILED tests/test_adviser_channel_29.py::test_3_flag_on_care_release_is_byte_equal
+FAILED tests/test_adviser_channel_29.py::test_4_the_clause_numbers_in_the_note_equal_channels_app_chat
+FAILED tests/test_adviser_channel_29.py::test_5_run_start_writes_the_flag_and_an_order_28_log_replays_equal
+FAILED tests/test_adviser_channel_29.py::test_6_the_customer_is_shown_nothing_new_on_a_staff_question
+6 failed in 0.40s
