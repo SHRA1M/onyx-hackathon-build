@@ -1554,3 +1554,10 @@ Moved from background (size): order 19 `runs.record(provider="itu-sandbox-bedroc
 - 161 committed clauses, 31 continuations, 31 with a lead-in, 28 with Arabic, 0 without. 26.7.2's lead-in matches the source's line 2269.
 - Tests `tests/test_lead_in_28.py` failed first, then 17 passed. Suite 98 files, 2970 passed, 0 failed. Three diffs empty. Commit `c677037` before any call.
 - Stopped at 222k tokens by the wrap rule. Interim `docs/report-back/2026-11-26-final-order-28-lead-in-interim.md`.
+
+## 2026-11-26: Final order 25b-1, the words and the buttons (interim)
+
+- Branch `final-words-buttons` from `origin/final` `1eb19c2`. Nine fit checks run on the mock: 20 of 20 agreed sentences equal the strings file; the three hold states differ by the OTP and acceptance reason texts; a staff release carried out a sale with no code (ruling 9 confirmed); code cannot name the blocking gate, so every block reason is `general`; `local` was in none of the five lists.
+- Built parts A to F: flag `agreed_sentences` in `onyx/live.py`; strings copied by `scripts/words_buttons_25b1.py`; server `case_controls`, `customer_needs`, `route_refused`, `code_wrong`; pages follow the chat's language; adviser box per verdict; `local` and `check-words-buttons` in the skip lists; eye-check page `runs/check-words-buttons/sentences-filled.html`.
+- Tests: new file 22 passed; `test_server_25a` 24 passed (tests 4, 5 moved to S5's own-plan hold, test 6 expects `route_refused`); gate_stops 59 of 59; four-file diff empty. Suite all 103 files: `test_prompt_v6_3` to `v6_6` 1 failed each (old "with staff" sentence, need the flag off), `test_site` 2 failed (not read).
+- G.1 walk on the mock: 14 screenshots, `docs/report-back/order25b1-shots/`. G.2 Sandbox chats not run: session stopped at 380k by the wrap rule. Commits `cc3cda1`, `ac33d77`, `080b367`, pushed; no PR.

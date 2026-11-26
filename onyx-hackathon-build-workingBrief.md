@@ -4,17 +4,19 @@ Updated 2026-11-26 (Opus, wrap). Handover for the next session.
 
 ## Objective
 
-Finish final order 28 (`D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-28-adviser-reads-the-lead-in-2026-11-26.md`) on branch `final-lead-in`. Build, tests and commit are done (`c677037`, before any model call). What is left is the Sandbox runs, the prints, the after-suite, `gate_stops.py`, the report-back and the PR. Interim: `docs/report-back/2026-11-26-final-order-28-lead-in-interim.md`.
+Finish final order 25b-1 (the words and the buttons) on branch `final-words-buttons`. Order: `D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-25b-1-words-and-buttons-2026-11-26.md`. Interim report-back: `docs/report-back/2026-11-26-final-order-25b-1-words-buttons-interim.md`.
 
 ## Next moves
 
-1. `--first`, then `--rest`, then `--print` (`scripts/lead_in_order28.py`, launched with `--with sentence-transformers==6.2.0`). About 15 minutes of runs.
-2. Suite after the runs, one file per process, to `runs/check-lead-in/suite-after-runs.log`. Reprint `scripts/gate_stops.py`.
-3. Report-back `docs/report-back/2026-11-26-final-order-28-lead-in.md`: open with the three English Q10 answers in full, then the Arabic three, then part 2 beside order 27. Carry the two "Known and left" lines the order gives.
-4. Force-add the prints and `progress.txt`. Commit, push, PR against `final`. Do not merge.
+1. Add `agreed_sentences=False` to the session helpers of `tests/test_prompt_v6_3.py` to `v6_6.py` (they pin the old "with staff" sentence).
+2. Read and fix `tests/test_site.py`'s 2 failures (cause not read yet).
+3. Full suite, one file per process, to 0 failed.
+4. Fresh Sandbox key (the saved one is refused from 23:32 UTC 2026-11-26; Iyas signs in to the AWS console in Chrome).
+5. `scripts/check_words_buttons.py --first`, then `--rest`, then `--print`; G.3's eight lines from the prints; force-add the prints and `progress.txt`.
+6. Final report-back, PR into `final`. Do not merge.
 
-## Things to know
+## Open questions (for Fable, in the interim report)
 
-- Saved Sandbox key made 21:41 UTC on 2026-11-25, refused from 09:41 UTC on 2026-11-26. After that, a fresh key in Iyas's Chrome.
-- A part 1 English answer that says "may": report it, make no second change.
-- PR #42 (order 27) is still open. Merge only on hq's word.
+- `_answer`'s fall-through shows the "no reply" sentence with no case behind it.
+- The refusal hand-over's reason is not in `gate.HANDOVER_WHY`, so its staff text is the deny-by-default one.
+- Earlier check folders commit `http.jsonl`, which CI's chain check would read as a log.
