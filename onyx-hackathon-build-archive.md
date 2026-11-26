@@ -1598,3 +1598,19 @@ Order `hq/mizan/ai-for-good-hackathon/final-order-30-deadline-rule-named-by-its-
 - Moved from the background's traps (to keep it under 30,000 characters):
 - An annex paragraph with Arabic and no Latin letters builds right-to-left (`_rtl`, `docs/build_report.py`). Arabic inside an English annex paragraph scrambles in Word.
 - A U-scenario records through `runs.record` with the path `unseen/<file>` as its scenario, no code; the `record` CLI refuses it (2026-11-06).
+
+## 2026-11-26: Final order 31, regulator letters asked to the adviser
+
+Order `hq/mizan/ai-for-good-hackathon/final-order-31-regulator-letters-asked-to-the-adviser-2026-11-26.md` (with Fable's addendum on the key's line endings). Branch `final-regulator-questions` from `origin/final` `0c5ba75`; build `add11d5` before any model call; runs, prints, report-back `95eb10e`; PR #47 into `final`, open, not merged (Fable reads first).
+
+- Fit: PR #46 merged; both hashes equal; live `run_start` has `adviser_channel` and `deadline_rule_resolve` true; 20 of 20 expected ids held and in the adviser's list; `tdra-dispute-service-page` is in the adviser's documents but in no chunk, index or mandate clause (neither searched nor listed); no cap hit.
+- Stop 1: the key had 172 CR; Fable ruled keep the bytes: two `-text` lines in `.gitattributes`. Hashes read back from the commit equal the order's.
+- Tests `tests/test_regulator_31.py`: red (script set aside), one real fault fixed before any run (the AED search took a trailing full stop), then 8 passed.
+- Sandbox 18:05 to 18:18 UTC, 8 chats, 68 asks: G1 to G5, G7, G8, L1 to L6 ANSWERED 4 of 4; G6, G9, G10 ABSTAINED 4 of 4 (G6 with 18(4) searched); L7 ABSTAINED in chat 4, OTHER (marked read) in chat 3, each language. Chains and replays 8 of 8, turn_failed 0, reply_failed 0. Prints sha256 `b27a182292f6f08d9fee1214e5704e6afc671666734019d9c2b7eadd1f7c95e9`.
+- Counting line flagged, not changed: a hyphenated "20-business-day" reads as unit `business day`, so English G8 chat 1 prints "in the sentence only" beside its deadline field.
+- Suite 3020 passed, 0 failed before and after (after: stopped by Claude Code at 64 of 102 files for low memory, the 38 left run on Iyas's go). `gate_stops.py` 59 of 59, gate unchanged.
+- Report-back `docs/report-back/2026-11-26-final-order-31-regulator-questions.md`.
+- Moved from background (size limit), as it stood:
+  - Final orders 27 (reach run) and 28 (`lead_in`): merged into `final` (PR #42, #43, `498fb25`). Results and open questions in their report-backs; detail: archive.
+  - Final order 29 (PR #45, `cee56e1`): flag `adviser_channel` (live and server only, in `RULED_DIFFERENT`); on a staff question the adviser's release carries `channel` and `operator.channel_note`. Detail: archive.
+  - Final order 25e (2026-11-26, PR #44, merged by Iyas `3780c17` before Fable's read): care prompt v6.7 = v6.6 plus the ask-is-not-a-sale line, live and server only. Sandbox check 13:20 to 13:26 UTC, 33 logs: part A `propose_sale` 0 of 21, answered 21 of 21; part B held 6 of 6; part C 6 and 6 of 6. Report-back `docs/report-back/2026-11-26-final-order-25e-ask-not-sale.md`; Fable has not yet read the part A lines.
