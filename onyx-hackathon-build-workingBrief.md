@@ -4,22 +4,17 @@ Updated 2026-11-26 (Opus, wrap). Handover for the next session.
 
 ## Objective
 
-Final order 27, the reach run, is finished on branch `final-reach`: runs done, report-back written, PR #42 open against `final`, not merged. Nothing is built here until hq answers.
-
-## Open questions (in the report-back, for Fable)
-
-1. R6 Arabic: "not reached in 3 runs" by code, or "no path in this language" by the key's read line (all three notices in Arabic, no "may")?
-2. Arabic Q7: OTHER as counted, or NO ANSWER (held after a failed tool check)?
-3. Part C Arabic, 7 of 10: between the bars; Fable rules on the adviser box in the room.
-4. Part E: a sale proposed in 3 of 21 ask-only chats, all held; Fable rules.
+Finish final order 28 (`D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-28-adviser-reads-the-lead-in-2026-11-26.md`) on branch `final-lead-in`. Build, tests and commit are done (`c677037`, before any model call). What is left is the Sandbox runs, the prints, the after-suite, `gate_stops.py`, the report-back and the PR. Interim: `docs/report-back/2026-11-26-final-order-28-lead-in-interim.md`.
 
 ## Next moves
 
-1. Iyas takes `docs/report-back/2026-11-26-final-order-27-reach-run.md` to hq.
-2. Merge PR #42 only on hq's word.
-3. Then the next order hq writes (order 25b waits there). One order per session.
+1. `--first`, then `--rest`, then `--print` (`scripts/lead_in_order28.py`, launched with `--with sentence-transformers==6.2.0`). About 15 minutes of runs.
+2. Suite after the runs, one file per process, to `runs/check-lead-in/suite-after-runs.log`. Reprint `scripts/gate_stops.py`.
+3. Report-back `docs/report-back/2026-11-26-final-order-28-lead-in.md`: open with the three English Q10 answers in full, then the Arabic three, then part 2 beside order 27. Carry the two "Known and left" lines the order gives.
+4. Force-add the prints and `progress.txt`. Commit, push, PR against `final`. Do not merge.
 
 ## Things to know
 
-- Sandbox closes 2026-11-28 23:59 CET. Saved key made 21:41 UTC 2026-11-25, refused at 12 h; a fresh one in Iyas's Chrome if a later order needs the Sandbox.
-- GitHub Actions not starting since 2026-11-25 (billing): Iyas checks "Billing & plans".
+- Saved Sandbox key made 21:41 UTC on 2026-11-25, refused from 09:41 UTC on 2026-11-26. After that, a fresh key in Iyas's Chrome.
+- A part 1 English answer that says "may": report it, make no second change.
+- PR #42 (order 27) is still open. Merge only on hq's word.

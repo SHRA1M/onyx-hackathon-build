@@ -343,8 +343,12 @@ class Coordinator:
                  notice_reask: bool = False, message_reask: bool = False, reask_same_act: bool = False,
                  reply_price_by_code: bool = False, reask_price_line: bool = False,
                  cancel_by_subscriber: bool = False, complaint_to_subscriber: bool = False,
-                 adviser_reads_reasons: bool = False, acts_record: bool = False, gap_sweep: bool = False) -> None:
+                 adviser_reads_reasons: bool = False, acts_record: bool = False, gap_sweep: bool = False,
+                 lead_in: bool = False) -> None:
         check_acts_pair(tool_fields, prompt, acts_record)  # final order 21: before anything is written
+        if lead_in and not tool_fields:
+            raise ValueError("lead_in is on only with tool_fields (final order 28: the adviser's v7 clause list)")
+        self.lead_in = lead_in  # final order 28: on in the live session only; off to replay a log recorded without it
         self.acts_record = acts_record  # final order 21: off only to replay a log recorded without it
         if lang not in {"en", "ar"}:
             raise ValueError(f"language {lang!r}: en or ar")
@@ -397,7 +401,8 @@ class Coordinator:
         wide = {"adviser"} if adviser_reads_all else set()
         self.agents = {name: cls(model, retriever, self.log, mandate_clauses, recorded_mandates.get(name),
                                  tool_calls=tool_fields, prompt=PROMPT_V7 if name in wide else prompt,
-                                 reads_all=name in wide, dates=dates_by_code)
+                                 reads_all=name in wide, dates=dates_by_code,
+                                 lead_in=lead_in and name == "adviser")  # final order 28: the adviser alone
                        for name, cls in AGENTS.items()}
         self.inboxes: dict[str, list[Release]] = {name: [] for name in AGENTS}
         self.record = {name: scenario[name] for name in RECORD_FIELDS if name in scenario}
@@ -437,6 +442,7 @@ class Coordinator:
                                                 **({"adviser_reads_reasons": True} if self.adviser_reads_reasons
                                                    else {}),  # final order 18
                                                 **({"acts_record": True} if self.acts_record else {}),  # order 21
+                                                **({"lead_in": True} if self.lead_in else {}),  # final order 28
                                                 **({"gap_sweep": True, "sweep_prompt": sweep.SWEEP_PROMPT}
                                                    if self.gap_sweep else {}),  # final order 22
                                                 **({"adviser_reads_all": True, "adviser_prompt": PROMPT_V7,

@@ -50,7 +50,7 @@ import time
 from dataclasses import asdict, dataclass, field
 from typing import Any, Protocol
 
-from onyx import audit, data, kb, tools
+from onyx import audit, data, kb, lead_in, tools
 from onyx.model import Model
 
 INSUFFICIENT_EVIDENCE = "INSUFFICIENT_EVIDENCE"
@@ -198,8 +198,9 @@ class Agent:
     def __init__(self, model: Model, retriever: Retriever, log: audit.AuditLog | None = None,
                  mandate_clauses: bool = True, recorded_mandate: list[str] | None = None,
                  tool_calls: bool = False, prompt: str = PROMPT_V6, reads_all: bool = False,
-                 dates: bool = False) -> None:
+                 dates: bool = False, lead_in: bool = False) -> None:
         self.model, self.retriever, self.log = model, retriever, log
+        self.lead_in = lead_in  # final order 28 (run flag lead_in): the adviser alone; the parent's lead-in line
         self.dates = dates  # final order 14b (dates_by_code): effective_date in place of notice_days on the tools
         self.reads_all = reads_all  # final order 9 (adviser_reads_all): also the lists `reads_lists_of` names
         self.tool_calls = tool_calls  # final order 5: prompt v6, the model answers through tool calls
@@ -333,6 +334,9 @@ class Agent:
     def messages_v6(self, step: dict[str, Any], text: str, hits: list[dict[str, Any]], lang: str) -> list[dict[str, str]]:
         clauses = []
         for hit in hits:
+            if self.lead_in:  # final order 28: the lead-in, marked, in front of a continuation (onyx/lead_in.py)
+                clauses.append(lead_in.entry(hit, lang))
+                continue
             clause = f"[{chunk_id(hit)}] {hit['text_en']}"
             if lang == "ar" and hit["text_ar"]:
                 clause += f"\n(Arabic) {hit['text_ar']}"

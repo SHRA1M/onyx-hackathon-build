@@ -1545,3 +1545,12 @@ Moved from background (size): order 19 `runs.record(provider="itu-sandbox-bedroc
 - Commit `7b3212c`, pushed; PR #42 against `final`, not merged. Report-back `docs/report-back/2026-11-26-final-order-27-reach-run.md`.
 - Moved here from background traps (no longer current: the promotional credit expired 2026-11-25):
   - Recorded spend USD 36.11 against the USD 45 stop; the API organisation holds USD 100 promotional credit (granted 2026-10-27, expires 2026-11-25). `record`'s estimate counts both languages even when one is skipped. Outside S1 to S5 the guard underestimates about fourfold (USD 1.71 for 96 care calls that cost about USD 7.42): price from C5's care calls, USD 0.0682 en, 0.0864 ar.
+
+## 2026-11-26: Final order 28, the lead-in: built and committed, interim, no model call yet
+
+- PR #42 still open, so branch `final-lead-in` was cut from `origin/final-reach` (`fc43fa5`, the order-27 wrap above `7b3212c`).
+- Fit check: order 27's English Q10 request (`chat-S1-11-adviser`), rebuilt by replay, handed 26.7.2 with no lead-in. The clause list is built in `Agent.messages_v6` for every agent. The quote check is the gate's (`gate.py` line 1286, against `kb/chunks/` text), not `tools.check`.
+- Built `onyx/lead_in.py` and `kb/lead-in.json` (the lead-ins copied by code, because `kb/chunks-full/` is gitignored). Flag `lead_in` through Agent, Coordinator (adviser only, needs tool_fields), LiveSession, replay, `live_settings`, `RULED_DIFFERENT`, `REPLAY_SET_KEYS`. Mark `⟨ ⟩`.
+- 161 committed clauses, 31 continuations, 31 with a lead-in, 28 with Arabic, 0 without. 26.7.2's lead-in matches the source's line 2269.
+- Tests `tests/test_lead_in_28.py` failed first, then 17 passed. Suite 98 files, 2970 passed, 0 failed. Three diffs empty. Commit `c677037` before any call.
+- Stopped at 222k tokens by the wrap rule. Interim `docs/report-back/2026-11-26-final-order-28-lead-in-interim.md`.
