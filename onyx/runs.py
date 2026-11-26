@@ -236,6 +236,7 @@ REPLAY_SET_KEYS = {"answer_keys", "lang", "mode", "clause_resolution", "recipien
                    "complaint_to_subscriber",
                    "adviser_reads_reasons",
                    "acts_record",
+                   "lead_in",
                    "gap_sweep",
                    "sweep_prompt",
                    "adviser_reads_all",
