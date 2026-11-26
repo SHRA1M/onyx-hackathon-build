@@ -1585,3 +1585,16 @@ Moved from background (size): order 19 `runs.record(provider="itu-sandbox-bedroc
 - Iyas asked to merge before the read; held once, then merged #45 (`cee56e1`) on Fable's ruling section 4. The order 25e wrap (`d18fb93`) had not reached `final`; cherry-picked onto the wrap branch.
 - Moved from background (size limit), as it stood:
   - Final orders 14e to 14k, 17a to 17f: merged into `final`. Flags on for new runs and live: `facts_by_code`, `message_by_code`, `notice_by_code`, `data_by_code`, `notice_reask`, `reply_price_by_code` (17c), `reask_price_line` (17e), `cancel_by_subscriber` and `complaint_to_subscriber` (17f); `adviser_reads_reasons` (18, follows `adviser_reads_all`); `sent_by_code` live only. Care prompt v6.6 with `acts_record` (order 21) for recorded runs; v6.7 (order 25e) live only, `prompt` in `RULED_DIFFERENT`. Order 15 (PR #33) is the latest scored re-record. Orders 20, 21 merged (PR #36, #37). Details: archive.
+
+## 2026-11-26: Final order 30, a deadline's rule named by its clause
+
+Order `hq/mizan/ai-for-good-hackathon/final-order-30-deadline-rule-named-by-its-clause-2026-11-26.md`. Branch `final-deadline-rule` from `origin/final` `cee56e1`; build `57bfe16` before any model call; runs, prints, report-back `63e9bbf`; PR #46 merged `0c5ba75` on Fable's read (fixed, merge yes).
+
+- Cause (order 29's log `chat-S1-8-adviser`): the adviser wrote `deadline.rule` as `tdra-cpr-v2-en:3.9` or bare `3.9`; clause 3.9 holds six rules with a unit, so the interim-9 read (one rule on the chunk) did not apply and the tool check refused it.
+- Built: `tools.resolve_deadline_rule(arguments, documents)`, asked in `Agent._parse_calls` under flag `deadline_rule_resolve` only where `read_deadline_rule` gave nothing. Documents for a bare number: those of the step's `given` clauses. Event `deadline_rule_resolved` {field, sent, resolved, value, unit}. Flag through `Coordinator` (refused without `tool_fields`, every agent, `run_start`), `live.SETTINGS` on, `RULED_DIFFERENT`, `LiveSession`, `replay_session`, `runs.REPLAY_SET_KEYS`. Skip lists carry `check-deadline-rule`. Tests `tests/test_deadline_rule_30.py` (21 red, 25 green). Script `scripts/deadline_rule_order30.py`.
+- Fit 4: 15 deadlines on Q7 and Q8 in orders 27 to 29; 2 passed; 13 failed, of which the rule resolves the 8 Q7 ones (5 years) and refuses the 5 Q8 ones (3.9, 2 years, four rules), as the order's test 3 rules.
+- Sandbox 16:15 to 16:20 UTC, 6 chats: Q7 ANSWERED 3 of 3 per language with 5 years and `cpr-3-9-consent-2fa`; reply_failed 0; chains and replays 6 of 6. Q8 answered in all six; first reply refused each time, retry passed; answers split between 2 and 3 years (Fable reads). Suite 3012 passed, 0 failed, before and after; `gate_stops.py` 59 of 59, gate unchanged. Prints sha256 `bcecbb8d019cae634bbe248d9c7f4b049a8c2a3addb21d7c1ae9312f6f19a98a`.
+- Report-back `docs/report-back/2026-11-26-final-order-30-deadline-rule.md`.
+- Moved from the background's traps (to keep it under 30,000 characters):
+- An annex paragraph with Arabic and no Latin letters builds right-to-left (`_rtl`, `docs/build_report.py`). Arabic inside an English annex paragraph scrambles in Word.
+- A U-scenario records through `runs.record` with the path `unseen/<file>` as its scenario, no code; the `record` CLI refuses it (2026-11-06).

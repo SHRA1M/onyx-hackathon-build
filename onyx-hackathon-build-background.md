@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-11-26 (wrap: order 29 finished and merged, PR #45 `cee56e1`).
+Updated 2026-11-26 (wrap: order 30 finished and merged, PR #46 `0c5ba75`).
 
 ## What this is
 
@@ -71,10 +71,8 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 - Never write another team's name in any file, report-backs included. `test_no_other_entry_is_named_in_a_tracked_file` checks tracked and untracked files: run it after writing a report-back, before the commit (2026-11-09).
 - The session's permission check refuses `gh pr merge`, force-push, Pages and visibility changes: Iyas runs them as one `! ` line (2026-11-09).
 
-- An annex paragraph with Arabic and no Latin letters builds right-to-left (`_rtl`, `docs/build_report.py`). Arabic inside an English annex paragraph scrambles in Word.
 - Any change to `kb/chunks`, a scenario's text or a mandate's documents fails `eval` until `kb ingest` and `eval` run with both indexes on this PC (`StaleMeasurement`). `kb_main` holds 161 chunks since 2026-11-04.
 
-- A U-scenario records through `runs.record` with the path `unseen/<file>` as its scenario, no code; the `record` CLI refuses it (2026-11-06).
 - Arabic printed to a redirected file from Windows Python comes out in cp1256: run `python -X utf8` (`-I` ignores `PYTHONIOENCODING`). Git Bash has no `iconv`.
 - The ChromaDB index (`data/chromadb`, gitignored) goes stale after any `kb chunk`: live retrieval then returns clause ids not in `kb/chunks` and the run dies (KeyError). Run `python -m onyx kb ingest` after every `kb chunk`.
 
@@ -94,10 +92,11 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Open
 
-- Skip lists: every check root from `check-order14j` to `check-order26`, `final-unseen-2-2026-11` (16), `final-2026-11` and `final-2026-11-u-ungoverned` (15), `sandbox-check-order19`, `check-reach` and `check-reach-live` (27), `check-lead-in` (28), `check-ask-not-sale` (25e) are in `scripts/gate_lists.py` `SKIP_ROOTS` and the 14f/14g/14h tests' `FLAG_SKIP` (each added by an hq order; do not widen without one).
+- Skip lists: every check root from `check-order14j` to `check-order26`, `final-unseen-2-2026-11` (16), `final-2026-11` and `final-2026-11-u-ungoverned` (15), `sandbox-check-order19`, `check-reach` and `check-reach-live` (27), `check-lead-in` (28), `check-ask-not-sale` (25e), `check-adviser-channel` (29), `check-deadline-rule` (30) are in `scripts/gate_lists.py` `SKIP_ROOTS` and the 14f/14g/14h tests' `FLAG_SKIP` (each added by an hq order; do not widen without one).
 - Final orders 27 (reach run) and 28 (`lead_in`): merged into `final` (PR #42, #43, `498fb25`). Results and open questions in their report-backs; detail: archive.
 - Final order 25e (2026-11-26, PR #44, merged by Iyas `3780c17` before Fable's read): care prompt v6.7 = v6.6 plus the ask-is-not-a-sale line, live and server only. Sandbox check 13:20 to 13:26 UTC, 33 logs: part A `propose_sale` 0 of 21, answered 21 of 21; part B held 6 of 6; part C 6 and 6 of 6. Report-back `docs/report-back/2026-11-26-final-order-25e-ask-not-sale.md`; Fable has not yet read the part A lines.
-- Final order 29 (2026-11-26, PR #45, merged `cee56e1` on Fable's ruling `hq/mizan/ai-for-good-hackathon/final-order-29-read-ruling-2026-11-26-fable.md`): flag `adviser_channel` (live and server only, in `RULED_DIFFERENT`). On a staff question the adviser's release carries `channel` and `operator.channel_note` (`demo.json`), merged in `Coordinator._release` for the adviser only, never into the case's facts. Sandbox: English and Arabic Q2 3 of 3 yes with 4.22.2; Q10 no in both; English Q7 held (tool check, `deadline.rule` written as a clause id). Skip lists carry `check-adviser-channel`.
+- Final order 29 (PR #45, `cee56e1`): flag `adviser_channel` (live and server only, in `RULED_DIFFERENT`); on a staff question the adviser's release carries `channel` and `operator.channel_note`. Detail: archive.
+- Final order 30 (2026-11-26, PR #46, merged `0c5ba75` after Fable's read: fixed): flag `deadline_rule_resolve` (live and server only, in `RULED_DIFFERENT`, written on `run_start`). `tools.resolve_deadline_rule`, asked in `Agent._parse_calls` only where the interim-9 read gave nothing: a `deadline.rule` written as a clause (chunk id, or bare number in the documents given for the step) becomes the one rule with a unit on it whose value and unit equal the reply's; none or several: refused as before. Event `deadline_rule_resolved`. Sandbox: Q7 3 of 3 in each language, 5 years, `cpr-3-9-consent-2fa`. Q8's first reply (3.9, 2 years: four rules) is refused, the retry passes; Fable reads Q8. `cpr-3-9-notices` value is "2 years" where the other 2-year rules say "2" (left for hq).
 - Sandbox use (Fable ruling 2026-11-23): check runs for fix orders may go on the Sandbox until 2026-11-28 23:59 CET, in a folder of their own; any figure shown to the judges is recorded on our own key. Key (Iyas, 2026-11-25, replaces the clipboard rule): short-term (12 h), made in the AWS console (Bedrock, Frankfurt, API keys, short-term) in his Chrome. It is saved in `C:\Users\SUPER\.config\onyx\sandbox-key.txt`, outside the repo: line 1 is the UTC time it was made, line 2 is the key. Every run reads it from that file into its env. Never printed, never in the repo or `.env`. A new key is made and the file replaced only when the saved key is 12 hours old or a call says it has expired. Never a second key while one is in use. A 403 on a key under 12 h counts as refused: one fresh key; if that also gets 403, stop (stop-1 answer, 2026-11-25). Every Sandbox check run is launched with `uv run --with sentence-transformers==6.2.0`, or the search refuses. The Sandbox reply names its model `claude-sonnet-5-5`; cost is priced by run_start's `eu.` id, so it stays unknown and adds no spend.
 
 - Saved Sandbox key made 11:32 UTC 2026-11-26, refused from 23:32 UTC. Making one needs Iyas signed in to the AWS console; a lapsed console session sends Chrome to the sign-in page.
@@ -106,4 +105,4 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Next action
 
-Wait for hq's order 30 (Fable ruling on order 29, section 5): code resolves a `deadline.rule` written as a clause id to the one rules.json rule with that value and unit. Sandbox closes 2026-11-28 23:59 CET; saved key refused from 23:32 UTC 2026-11-26.
+Wait for hq's order 31 (the regulator questions). Branch it from `origin/final` (`0c5ba75`). Sandbox closes 2026-11-28 23:59 CET; saved key refused from 23:32 UTC 2026-11-26.
