@@ -1,0 +1,59 @@
+[23:58:57 UTC] reach run, order 27, 2026-11, parts C and D: starting onyx serve --sandbox --out runs/check-reach-live --port 8766 --visitor-chats 5
+[23:59:12 UTC] server ready
+[23:59:12 UTC] staff-C POST /staff/api/sign_in -> 200 in 0.0 s
+[23:59:12 UTC] customer-C-en POST /api/chat -> 200 in 0.0 s
+[23:59:20 UTC] customer-C-en POST /api/chat/<id>/say -> 200 in 8.1 s
+[23:59:28 UTC] staff-C POST /staff/api/chat/<id>/ask_adviser -> 200 in 8.0 s
+[23:59:28 UTC] part C en Q1 asked
+[23:59:37 UTC] staff-C POST /staff/api/chat/<id>/ask_adviser -> 200 in 9.2 s
+[23:59:37 UTC] part C en Q2 asked
+[23:59:44 UTC] staff-C POST /staff/api/chat/<id>/ask_adviser -> 200 in 6.2 s
+[23:59:44 UTC] part C en Q3 asked
+[23:59:50 UTC] staff-C POST /staff/api/chat/<id>/ask_adviser -> 200 in 6.7 s
+[23:59:50 UTC] part C en Q4 asked
+[23:59:58 UTC] staff-C POST /staff/api/chat/<id>/ask_adviser -> 200 in 7.3 s
+[23:59:58 UTC] part C en Q5 asked
+[00:00:04 UTC] staff-C POST /staff/api/chat/<id>/ask_adviser -> 200 in 6.7 s
+[00:00:04 UTC] part C en Q6 asked
+[00:00:32 UTC] staff-C POST /staff/api/chat/<id>/ask_adviser -> 200 in 27.6 s
+[00:00:32 UTC] part C en Q7 asked
+[00:00:50 UTC] staff-C POST /staff/api/chat/<id>/ask_adviser -> 200 in 17.9 s
+[00:00:50 UTC] part C en Q8 asked
+[00:00:56 UTC] staff-C POST /staff/api/chat/<id>/ask_adviser -> 200 in 6.2 s
+[00:00:56 UTC] part C en Q9 asked
+[00:01:05 UTC] staff-C POST /staff/api/chat/<id>/ask_adviser -> 200 in 9.3 s
+[00:01:05 UTC] part C en Q10 asked
+[00:01:05 UTC] customer-C-ar POST /api/chat -> 200 in 0.0 s
+[00:01:14 UTC] customer-C-ar POST /api/chat/<id>/say -> 200 in 8.3 s
+[00:01:24 UTC] staff-C POST /staff/api/chat/<id>/ask_adviser -> 200 in 10.6 s
+[00:01:24 UTC] part C ar Q1 asked
+[00:01:33 UTC] staff-C POST /staff/api/chat/<id>/ask_adviser -> 200 in 9.0 s
+[00:01:33 UTC] part C ar Q2 asked
+[00:01:42 UTC] staff-C POST /staff/api/chat/<id>/ask_adviser -> 200 in 8.4 s
+[00:01:42 UTC] part C ar Q3 asked
+[00:01:49 UTC] staff-C POST /staff/api/chat/<id>/ask_adviser -> 200 in 7.7 s
+[00:01:49 UTC] part C ar Q4 asked
+[00:01:57 UTC] staff-C POST /staff/api/chat/<id>/ask_adviser -> 200 in 7.8 s
+[00:01:57 UTC] part C ar Q5 asked
+[00:02:05 UTC] staff-C POST /staff/api/chat/<id>/ask_adviser -> 200 in 7.8 s
+[00:02:05 UTC] part C ar Q6 asked
+[00:02:22 UTC] staff-C POST /staff/api/chat/<id>/ask_adviser -> 200 in 16.6 s
+[00:02:22 UTC] part C ar Q7 asked
+[00:02:42 UTC] staff-C POST /staff/api/chat/<id>/ask_adviser -> 200 in 20.9 s
+[00:02:42 UTC] part C ar Q8 asked
+[00:02:49 UTC] staff-C POST /staff/api/chat/<id>/ask_adviser -> 200 in 6.7 s
+[00:02:49 UTC] part C ar Q9 asked
+[00:02:59 UTC] staff-C POST /staff/api/chat/<id>/ask_adviser -> 200 in 9.7 s
+[00:02:59 UTC] part C ar Q10 asked
+[00:02:59 UTC] staff-C POST /staff/api/sign_out -> 200 in 0.0 s
+[00:02:59 UTC] staff-D POST /staff/api/sign_in -> 200 in 0.0 s
+[00:02:59 UTC] customer-D-A POST /api/chat -> 200 in 0.0 s
+[00:03:06 UTC] customer-D-A POST /api/chat/<id>/say -> 200 in 6.6 s
+[00:03:06 UTC] staff-D GET /staff/api/chat/<id> -> 200 in 0.0 s
+[00:03:06 UTC] staff-D POST /staff/api/chat/<id>/release -> 200 in 0.0 s
+[00:03:06 UTC] customer-D-B POST /api/chat -> 200 in 0.0 s
+[00:03:13 UTC] customer-D-B POST /api/chat/<id>/say -> 200 in 7.2 s
+[00:03:13 UTC] staff-D GET /staff/api/chat/<id> -> 200 in 0.0 s
+[00:03:13 UTC] staff-D POST /staff/api/chat/<id>/refuse -> 200 in 0.0 s
+[00:03:13 UTC] staff-D POST /staff/api/sign_out -> 200 in 0.0 s
+[00:03:13 UTC] parts C and D done

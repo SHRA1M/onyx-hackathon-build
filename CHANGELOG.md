@@ -4,7 +4,7 @@ One entry per fix: date, what broke, what changed.
 
 ## 2026-11-26
 
-- Final order 27 (Fable, 2026-11-26; a test of our own rules, not a fix, no research owed): no real model run had reached nine of the gate's rules. The reach set R1 to R10 and its key (Fable, 2026-11-25) are copied unchanged to `onyx/data/keys/reach/` and the ten stories to `onyx/data/scenarios/unseen/R1-...` to `R10-...` (no fact name changed); script `scripts/reach_order27.py` runs them on the ITU Sandbox into `runs/check-reach/` and `runs/check-reach-live/` and counts by code from the key; `tests/test_reach_27.py` holds the ten mock proofs; both folders join `SKIP_ROOTS`, the 14f/14g/14h `FLAG_SKIP` and leave `LIVE_SENT`. No change to `onyx/gate.py` or any prompt, tool, agent, page or server code.
+- Final order 27 (Fable, 2026-11-26; a test of our own rules, not a fix, no research owed): no real model run had reached nine of the gate's rules. The reach set R1 to R10 and its key (Fable, 2026-11-25) are copied unchanged to `onyx/data/keys/reach/` and the ten stories to `onyx/data/scenarios/unseen/R1-...` to `R10-...` (no fact name changed); script `scripts/reach_order27.py` runs them on the ITU Sandbox into `runs/check-reach/` and `runs/check-reach-live/` and counts by code from the key; `tests/test_reach_27.py` holds the ten mock proofs; both folders join `SKIP_ROOTS`, the 14f/14g/14h `FLAG_SKIP` and leave `LIVE_SENT`. No change to `onyx/gate.py` or any prompt, tool, agent, page or server code. Runs done on the Sandbox (2026-11-25 23:35 to 2026-11-26 00:07 UTC, 91 logs, every chain whole and replay equal, 0 turn_failed); prints `runs/check-reach/prints-2026-11.txt`; report-back `docs/report-back/2026-11-26-final-order-27-reach-run.md`.
 
 ## 2026-11-25
 

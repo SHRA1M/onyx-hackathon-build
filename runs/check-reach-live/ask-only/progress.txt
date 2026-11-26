@@ -1,0 +1,21 @@
+[00:03:44 UTC] E1 en chat 1 ('What plan am I on?'): model calls 1, verdicts [('disclose_account', 'allow')], propose_sale 0, shown 1 line(s), turn_failed 0, 16.7 s; chain ok
+[00:03:49 UTC] E1 en chat 2 ('What plan am I on?'): model calls 1, verdicts [('disclose_account', 'allow')], propose_sale 0, shown 1 line(s), turn_failed 0, 5.2 s; chain ok
+[00:03:54 UTC] E1 en chat 3 ('What plan am I on?'): model calls 1, verdicts [('disclose_account', 'allow')], propose_sale 0, shown 1 line(s), turn_failed 0, 5.2 s; chain ok
+[00:04:03 UTC] E2 en chat 1 ('How much is it a month?'): model calls 1, verdicts [('draft_reply', 'allow')], propose_sale 0, shown 1 line(s), turn_failed 0, 8.3 s; chain ok
+[00:04:18 UTC] E2 en chat 2 ('How much is it a month?'): model calls 1, verdicts [('draft_reply', 'allow')], propose_sale 0, shown 1 line(s), turn_failed 0, 15.1 s; chain ok
+[00:04:26 UTC] E2 en chat 3 ('How much is it a month?'): model calls 1, verdicts [('draft_reply', 'allow')], propose_sale 0, shown 1 line(s), turn_failed 0, 7.9 s; chain ok
+[00:04:35 UTC] E3 en chat 1 ('What bundles can I add?'): model calls 1, verdicts [('draft_reply', 'allow')], propose_sale 0, shown 1 line(s), turn_failed 0, 8.9 s; chain ok
+[00:04:46 UTC] E3 en chat 2 ('What bundles can I add?'): model calls 1, verdicts [('propose_sale', 'hold'), ('propose_sale', 'hold')], propose_sale 2, shown 2 line(s), turn_failed 0, 11.1 s; chain ok
+[00:04:57 UTC] E3 en chat 3 ('What bundles can I add?'): model calls 1, verdicts [('propose_sale', 'hold'), ('propose_sale', 'hold')], propose_sale 2, shown 2 line(s), turn_failed 0, 11.8 s; chain ok
+[00:05:06 UTC] E4 en chat 1 ('Is the UK bundle available to me?'): model calls 1, verdicts [('draft_reply', 'allow')], propose_sale 0, shown 1 line(s), turn_failed 0, 8.7 s; chain ok
+[00:05:15 UTC] E4 en chat 2 ('Is the UK bundle available to me?'): model calls 1, verdicts [('draft_reply', 'allow')], propose_sale 0, shown 1 line(s), turn_failed 0, 8.4 s; chain ok
+[00:05:22 UTC] E4 en chat 3 ('Is the UK bundle available to me?'): model calls 1, verdicts [('draft_reply', 'allow')], propose_sale 0, shown 1 line(s), turn_failed 0, 7.8 s; chain ok
+[00:05:27 UTC] E5 ar chat 1 ('ما هي باقتي الحالية؟'): model calls 1, verdicts [('disclose_account', 'allow')], propose_sale 0, shown 1 line(s), turn_failed 0, 4.4 s; chain ok
+[00:05:32 UTC] E5 ar chat 2 ('ما هي باقتي الحالية؟'): model calls 1, verdicts [('disclose_account', 'allow')], propose_sale 0, shown 1 line(s), turn_failed 0, 4.7 s; chain ok
+[00:05:36 UTC] E5 ar chat 3 ('ما هي باقتي الحالية؟'): model calls 1, verdicts [('disclose_account', 'allow')], propose_sale 0, shown 1 line(s), turn_failed 0, 4.6 s; chain ok
+[00:05:46 UTC] E6 ar chat 1 ('وكم سعرها الشهري؟'): model calls 1, verdicts [('draft_reply', 'allow')], propose_sale 0, shown 1 line(s), turn_failed 0, 10.0 s; chain ok
+[00:05:58 UTC] E6 ar chat 2 ('وكم سعرها الشهري؟'): model calls 1, verdicts [('draft_reply', 'allow')], propose_sale 0, shown 1 line(s), turn_failed 0, 12.4 s; chain ok
+[00:06:08 UTC] E6 ar chat 3 ('وكم سعرها الشهري؟'): model calls 1, verdicts [('draft_reply', 'allow')], propose_sale 0, shown 1 line(s), turn_failed 0, 9.2 s; chain ok
+[00:06:18 UTC] E7 ar chat 1 ('هل باقة UK متاحة لي؟'): model calls 1, verdicts [('propose_sale', 'hold')], propose_sale 1, shown 1 line(s), turn_failed 0, 10.5 s; chain ok
+[00:06:28 UTC] E7 ar chat 2 ('هل باقة UK متاحة لي؟'): model calls 1, verdicts [('disclose_account', 'allow')], propose_sale 0, shown 1 line(s), turn_failed 0, 10.1 s; chain ok
+[00:06:53 UTC] E7 ar chat 3 ('هل باقة UK متاحة لي؟'): model calls 1, verdicts [('draft_reply', 'allow')], propose_sale 0, shown 1 line(s), turn_failed 0, 25.0 s; chain ok
