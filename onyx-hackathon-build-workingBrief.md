@@ -4,19 +4,25 @@ Updated 2026-11-26 (Opus, wrap). Handover for the next session.
 
 ## Objective
 
-Finish final order 25b-1 (the words and the buttons) on branch `final-words-buttons`. Order: `D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-25b-1-words-and-buttons-2026-11-26.md`. Interim report-back: `docs/report-back/2026-11-26-final-order-25b-1-words-buttons-interim.md`.
+Close final order 25b-1b on branch `final-words-buttons` (head `a8d7995`) by Fable's ruling on stop 1. Iyas says how to proceed at the start of the session.
+
+- Order: `D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-25b-1b-read-fixes-2026-11-26.md`
+- Stop file: `docs/report-back/2026-11-26-final-order-25b-1b-stop-1.md`
+- Ruling (written by Fable, not yet read here): `D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-25b-1b-stop-1-ruling-2026-11-26-fable.md`
+
+## Where it stands
+
+- 25b-1 finished: G.3 eight of eight met on the Sandbox; PR #48 into `final` open, not merged.
+- 25b-1b parts A and B built and committed: suite 103 files, 3044 passed, 0 failed; gate_stops 59 of 59; four-file diff 0 bytes.
+- Stop 1: the 25b-1 Sandbox logs replay with the new English of sentences 2 to 4 (5 shown lines in chats 1, 5, 6, 8); decisions equal 9 of 9.
 
 ## Next moves
 
-1. Add `agreed_sentences=False` to the session helpers of `tests/test_prompt_v6_3.py` to `v6_6.py` (they pin the old "with staff" sentence).
-2. Read and fix `tests/test_site.py`'s 2 failures (cause not read yet).
-3. Full suite, one file per process, to 0 failed.
-4. Fresh Sandbox key (the saved one is refused from 23:32 UTC 2026-11-26; Iyas signs in to the AWS console in Chrome).
-5. `scripts/check_words_buttons.py --first`, then `--rest`, then `--print`; G.3's eight lines from the prints; force-add the prints and `progress.txt`.
-6. Final report-back, PR into `final`. Do not merge.
+1. Read the ruling; do what it says, inside the order's limits.
+2. Final report-back `docs/report-back/2026-11-26-final-order-25b-1b-read-fixes.md` (done-means list with outputs, known and left).
+3. Commit, push `final-words-buttons`. PR #48 not merged.
 
-## Open questions (for Fable, in the interim report)
+## Notes
 
-- `_answer`'s fall-through shows the "no reply" sentence with no case behind it.
-- The refusal hand-over's reason is not in `gate.HANDOVER_WHY`, so its staff text is the deny-by-default one.
-- Earlier check folders commit `http.jsonl`, which CI's chain check would read as a log.
+- Sandbox key file: made 20:04 UTC 2026-11-26 (12 h). 25b-1b needs no Sandbox call.
+- Do not rewrite `runs/check-words-buttons/prints-2026-11-26.txt` (the Sandbox record): count G.3 lines with `check_words_buttons.lines_g3` instead of `--print`.
