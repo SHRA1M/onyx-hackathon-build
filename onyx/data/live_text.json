@@ -167,31 +167,31 @@
   },
   "enter_code": {
    "n": 2,
-   "en": "Dear customer, to complete this request, please enter the verification code sent to your phone number. The request will not go ahead until the code is entered.",
+   "en": "Dear customer, to complete this request, please enter the verification code sent to your phone number. The request will not be carried out until the code is entered.",
    "ar": "عزيزي العميل، لإتمام هذا الطلب يرجى إدخال رمز التحقق المرسل إلى رقم هاتفك. لن يُنفَّذ الطلب قبل إدخال الرمز.",
    "checked": false,
-   "source": "agreed 2026-11-20 (customer-sentences-draft-2026-11-20.html)"
+   "source": "English corrected by Iyas 2026-11-26 (order 25b-1b); Arabic agreed 2026-11-20, unchanged"
   },
   "accept_terms": {
    "n": 3,
-   "en": "Dear customer, to complete this request, please read the terms of the offer and accept them. The request will not go ahead before you accept.",
+   "en": "Dear customer, to complete this request, please read the terms of the offer and accept them. The request will not be carried out before you accept.",
    "ar": "عزيزي العميل، لإتمام هذا الطلب يرجى قراءة شروط العرض والموافقة عليها. لن يُنفَّذ الطلب قبل موافقتك.",
    "checked": false,
-   "source": "agreed 2026-11-20 (customer-sentences-draft-2026-11-20.html)"
+   "source": "English corrected by Iyas 2026-11-26 (order 25b-1b); Arabic agreed 2026-11-20, unchanged"
   },
   "needs_approval": {
    "n": 4,
-   "en": "Dear customer, your request needs the approval of the support team before it can go ahead, and it has been passed to them. Please stay in this chat; their reply will reach you here as soon as possible.",
+   "en": "Dear customer, your request needs the approval of the support team before it can be carried out, and it has been passed to them. Please stay in this chat; their reply will reach you here as soon as possible.",
    "ar": "عزيزي العميل، يحتاج طلبك إلى موافقة فريق الدعم قبل تنفيذه، وقد أُحيل إليهم. يرجى البقاء في هذه المحادثة، وسيصلك ردهم هنا في أقرب وقت ممكن.",
    "checked": false,
-   "source": "agreed 2026-11-20 (customer-sentences-draft-2026-11-20.html)"
+   "source": "English corrected by Iyas 2026-11-26 (order 25b-1b); Arabic agreed 2026-11-20, unchanged"
   },
   "blocked": {
    "n": 5,
-   "en": "Dear customer, please excuse us, we cannot carry out this request because {reason}. The support team will contact you here as soon as possible to explain and to offer what can be done.",
-   "ar": "عزيزي العميل، نعتذر منك، لا يمكننا تنفيذ هذا الطلب لأن {reason}. سيتواصل معك فريق الدعم هنا في أقرب وقت ممكن لتوضيح ذلك وعرض ما يمكن تقديمه.",
+   "en": "Dear customer, we apologise. We cannot carry out this request because {reason}. The support team will contact you here as soon as possible to explain the matter and offer the available options.",
+   "ar": "عزيزي العميل، نعتذر منك؛ إذ لا يمكننا تنفيذ هذا الطلب نظراً لأن {reason}. سيتواصل معك فريق الدعم هنا في أقرب وقت ممكن لتوضيح الأمر وعرض الحلول المتاحة.",
    "checked": false,
-   "source": "agreed 2026-11-20 (customer-sentences-draft-2026-11-20.html)"
+   "source": "Arabic written by Iyas 2026-11-26; English agreed by Iyas 2026-11-26 (order 25b-1b)"
   },
   "refused": {
    "n": 6,
@@ -323,10 +323,10 @@
    "gates": [
     "marketing_gate"
    ],
-   "en": "marketing contact is not allowed in this case",
-   "ar": "التواصل التسويقي غير مسموح به في هذه الحالة",
+   "en": "contact for marketing purposes is not allowed in this case",
+   "ar": "التواصل لأغراض تسويقية غير مسموح به في هذه الحالة",
    "checked": false,
-   "source": "new, order 25b-1"
+   "source": "Arabic written by Iyas 2026-11-26; English agreed by Iyas 2026-11-26 (order 25b-1b)"
   },
   "reply": {
    "gates": [

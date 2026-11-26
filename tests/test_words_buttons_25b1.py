@@ -22,7 +22,11 @@ from onyx.model import MockModel
 
 REPO = kb.REPO
 STRINGS = Path(r"D:\Projects\hq\mizan\ai-for-good-hackathon\order-25b-1-strings-2026-11-26-fable.json")
-CPR = "tdra-cpr-v2-en"
+STRINGS_B = Path(r"D:\Projects\hq\mizan\ai-for-good-hackathon\order-25b-1b-strings-2026-11-26-fable.json")
+CHANGED_B = {("sentences_v2", "enter_code"): ("en",), ("sentences_v2", "accept_terms"): ("en",),  # order 25b-1b, A.1
+             ("sentences_v2", "needs_approval"): ("en",), ("sentences_v2", "blocked"): ("en", "ar"),
+             ("block_reasons", "marketing"): ("en", "ar")}
+CPR ="tdra-cpr-v2-en"
 PRICE_AS = "claude-sonnet-5-5"
 SHOWN = {"automated_disclosure": "sentence", "message_to_customer": "text"}
 PRE_CODE = "To confirm the purchase you must complete a two-factor authentication step."  # the model's old line (A.6)
@@ -92,10 +96,14 @@ def _assert_replays_equal(session, tmp_path):
 # --- 1: every added string equals the strings file ---------------------------------------------------------------
 
 def test_1_every_added_string_equals_the_strings_file():
-    if not STRINGS.exists():
-        print(f"\n{STRINGS} not on this machine: skipped")
+    if not (STRINGS.exists() and STRINGS_B.exists()):
+        print(f"\n{STRINGS} or {STRINGS_B.name} not on this machine: skipped")
         pytest.skip("strings file not present")
     strings = json.loads(STRINGS.read_text(encoding="utf-8"))
+    fixes = json.loads(STRINGS_B.read_text(encoding="utf-8"))  # 25b-1b replaces seven values of 25b-1
+    for (block, name), langs in CHANGED_B.items():
+        for lang in langs:
+            strings["sentences" if block == "sentences_v2" else block][name][lang] = fixes[block][name][lang]
     copy = _copy_script()
 
     live_text, page_text = _text(), json.loads(server.PAGE_TEXT.read_text(encoding="utf-8"))
@@ -125,8 +133,14 @@ def test_1_every_added_string_equals_the_strings_file():
                     compared += 1
     assert live_text["sentences"]["opening"]["en"].startswith("You are chatting")  # the old sentences stay
     assert all(e["checked"] is False for e in live_text["sentences_v2"].values())
-    assert copy.main(["--check", "--strings", str(STRINGS)]) == 0
-    print(f"\n{compared} strings compared with {STRINGS.name}: all equal; the copy script's check passes")
+    for (block, name) in CHANGED_B:  # 25b-1b sets each changed entry's source from its own strings file
+        assert live_text[block][name]["source"] == fixes[block][name]["source"], (block, name)
+    made = json.loads(copy.dump_live({**live_text, **copy.live_entries(strings)}))
+    for (block, name) in CHANGED_B:
+        made[block][name]["source"] = fixes[block][name]["source"]
+    assert made == live_text  # the 25b-1 copy script, given the 25b-1b values and sources, makes the file as it is
+    assert json.loads(copy.dump_page(copy.page_entries(strings, page_text))) == page_text
+    print(f"\n{compared} strings compared with {STRINGS.name} and {STRINGS_B.name}: all equal")
 
 
 # --- 2: filled sentences, word for word ---------------------------------------------------------------------------
@@ -136,10 +150,11 @@ def test_2_filled_sentences_word_for_word(tmp_path):
     reasons = _text()["block_reasons"]
     en = {
         "enter_code": "Dear customer, to complete this request, please enter the verification code sent to your phone "
-                      "number. The request will not go ahead until the code is entered.",
+                      "number. The request will not be carried out until the code is entered.",  # 25b-1b
         "accept_terms": "Dear customer, to complete this request, please read the terms of the offer and accept them. "
-                        "The request will not go ahead before you accept.",
-        "needs_approval": "Dear customer, your request needs the approval of the support team before it can go ahead, "
+                        "The request will not be carried out before you accept.",  # 25b-1b
+        "needs_approval": "Dear customer, your request needs the approval of the support team before it can be carried "
+                          "out, "  # 25b-1b
                           "and it has been passed to them. Please stay in this chat; their reply will reach you here "
                           "as soon as possible.",
         "refused": "Dear customer, the support team reviewed your request and could not approve it. The support team "
@@ -156,8 +171,8 @@ def test_2_filled_sentences_word_for_word(tmp_path):
         assert s._sentence(name, lang="en") == text, name
     for name in en:  # Arabic: the agreed text as it stands (no placeholders in these)
         assert s._sentence(name, lang="ar") == V2(live.V2_NAMES.get(name, name), "ar"), name
-    blocked = ("Dear customer, please excuse us, we cannot carry out this request because {}. The support team will "
-               "contact you here as soon as possible to explain and to offer what can be done.")
+    blocked = ("Dear customer, we apologise. We cannot carry out this request because {}. The support team will "
+               "contact you here as soon as possible to explain the matter and offer the available options.")  # 25b-1b
     for key, reason in reasons.items():
         if key in {"about"}:
             continue
@@ -503,3 +518,41 @@ def test_11_a_log_in_runs_local_is_read_by_none_of_the_five(tmp_path):
               f"{len(done_acts.LIVE_SENT)}")
     finally:
         local.unlink()
+
+
+# --- order 25b-1b, part B: a case behind sentence 9 ----------------------------------------------------------------
+
+def _typed(lang):
+    """The customer's message: order 27's UK_FIRST, read by code (the builder writes no Arabic)."""
+    import importlib.util  # noqa: PLC0415
+
+    spec = importlib.util.spec_from_file_location("reach_order27_typed", REPO / "scripts" / "reach_order27.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.UK_FIRST[lang]
+
+
+@pytest.mark.parametrize("lang", ["en", "ar"])
+def test_25b1b_a_reply_with_no_proposal_and_no_no_act_opens_a_case(tmp_path, lang, monkeypatch):
+    """The fall-through of `_answer`: nothing shown, nothing pending. Code hands the turn to a person (reason "no reply
+    to show"), opens a hand-over case, and only then shows sentence 9. The real step runs on a reply that passes the
+    tool check; its output is then emptied (the tool check refuses a reply with no call, so no script gives this)."""
+    from onyx.agents.base import AgentOutput  # noqa: PLC0415
+
+    s = _session(tmp_path, {"chat-S1-1-care": _sale(language=lang)}, lang=lang)
+    real = s.coordinator.step
+
+    def empty(step):
+        done = real(step)
+        return StepResult(done.inject, done.agent, AgentOutput("care"))
+
+    monkeypatch.setattr(s.coordinator, "step", empty)
+    shown = s.say(_typed(lang))
+    events = s._events()
+    actions = [e["action"] for e in events]
+    assert not {"tool_check_failed", "reply_failed", "turn_failed"} & set(actions)  # the fall-through, nothing else
+    assert shown == [V2("no_reply", lang)]
+    assert [c["kind"] for c in s.open_cases()] == ["handover"] and s.with_staff
+    assert any(live.NO_REPLY_TO_SHOW in json.dumps(e, ensure_ascii=False) for e in events)
+    assert audit.verify(s.log_path)  # no replay here: a replay re-runs the recorded reply without the emptying stub
+    print(f"\n{lang}: shown sentence 9; open cases {[(c['id'], c['kind']) for c in s.open_cases()]}")

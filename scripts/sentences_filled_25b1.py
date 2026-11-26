@@ -21,6 +21,7 @@ from onyx import live, tools  # noqa: E402
 OUT = REPO / "runs" / "check-words-buttons" / "sentences-filled.html"
 AGREED = "agreed 2026-11-20"
 NEW = "NEW, not yet read by Iyas"
+CHANGED = "changed 2026-11-26, not yet read by Iyas"  # order 25b-1b, A.3: sentences 2 to 5
 REFERENCE = "SAH-C-2026-0001 (synthetic)"  # made up, in the operator's format (demo.json)
 PERSON = tools.demo()["operator"]["human_agents_on_shift"][0]  # S1 has no roster of its own: the operator's first
 CSS = """
@@ -58,11 +59,11 @@ def build() -> str:
     parts = ["<h2>The sentences, filled with made-up values</h2>"]
     for name in ("opening", "enter_code", "accept_terms", "needs_approval"):
         s = v2[name]
-        parts.append(block(f"Sentence {s['n']} ({name})", s["en"], s["ar"], AGREED))
+        parts.append(block(f"Sentence {s['n']} ({name})", s["en"], s["ar"], AGREED if name == "opening" else CHANGED))
     for key, reason in text["block_reasons"].items():
         parts.append(block(f"Sentence 5 (blocked), reason '{key}'",
                            v2["blocked"]["en"].format(reason=reason["en"]), v2["blocked"]["ar"].format(reason=reason["ar"]),
-                           AGREED, note=f"The sentence is {AGREED}; the reason '{key}' inside it is {NEW}."))
+                           CHANGED, note=f"The sentence is {AGREED}; the reason '{key}' inside it is {NEW}."))
     parts.append(block("Sentence 6 (refused)", v2["refused"]["en"], v2["refused"]["ar"], AGREED))
     rules = {r["id"]: r for r in json.loads((REPO / "onyx" / "data" / "rules.json").read_text(encoding="utf-8"))["rules"]}
     ack, conclude = rules[live.ACK_RULE], rules[live.CONCLUDE_RULE]

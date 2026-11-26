@@ -65,6 +65,7 @@ COUNTER_LOCK = "complaint-counter.lock"
 LOCK_WAIT_S = 10.0
 # Final order 25b-1 (Fable, 2026-11-26), under the flag agreed_sentences: the agreed customer sentences.
 REFUSED_BY_STAFF = "staff refused the request"  # args.reason of the hand-over a refusal opens (ruling 6)
+NO_REPLY_TO_SHOW = "no reply to show"  # the hand-over behind sentence 9 when nothing was shown (order 25b-1b, B)
 V2_NAMES = {"spend_cap": "limit", "no_act_cap": "limit"}  # old sentence name: its agreed sentence (the rest keep theirs)
 OTP_WAIT, TERMS_WAIT = "an OTP completed", "acceptance of the terms"  # the consent gate's hold texts (fit check 3)
 UNIT_FORMS = {"business day": "business days", "business days": "business days", "day": "days", "days": "days"}
@@ -692,6 +693,10 @@ class LiveSession:
                                            source="onyx/data/live_text.json sentences_v2.blocked"))
                 else:
                     shown.append(self._say(self._sentence("blocked", why=self._why(verdict))))
+        if not shown and self.agreed_sentences:  # final order 25b-1b, part B: sentence 9 promises a case
+            handed = self.coordinator.hand_over(self._step("care", "no_reply", ""), NO_REPLY_TO_SHOW)
+            self._case("handover", *handed.pending, f"{handed.inject}-coordinator")
+            self.with_staff = True
         return shown or [self._say(self._sentence("no_reply"))]
 
     def _withdraw(self, request_id: str) -> int:
