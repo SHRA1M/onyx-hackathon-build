@@ -115,7 +115,7 @@ def test_10_asks_for_person_and_notice_language_on_v6_6_as_on_v6_5(tmp_path):
 
 def test_10_a_new_live_session_and_a_new_run_write_v6_6_and_the_flag(tmp_path, monkeypatch):
     session = live.LiveSession("S1", "en", MockModel({}), lambda q, d, k: [], tmp_path / "chat.jsonl",
-                               price_as=o11.PRICE_AS)
+                               price_as=o11.PRICE_AS, prompt=PROMPT_V6_6)  # final order 25e: the live default moved to v6.7; this test pins v6.6
     start = _read(tmp_path / "chat.jsonl")[0]["new_value"]
     assert start["prompt_version"] == "v6.6" and start["acts_record"] is True
     assert session.coordinator.agents["care"].prompt == PROMPT_V6_6

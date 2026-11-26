@@ -44,7 +44,7 @@ from typing import Any
 
 from onyx import audit, data, gate, identifiers, sweep, terms, tools
 from onyx.agents import AGENTS, Adviser
-from onyx.agents.base import INSUFFICIENT_EVIDENCE, PROMPT_V6_6, PROMPT_V7, AgentOutput, Proposal, Retriever
+from onyx.agents.base import ACTS_PROMPTS, INSUFFICIENT_EVIDENCE, PROMPT_V7, AgentOutput, Proposal, Retriever
 from onyx.model import UNAVAILABLE, Model, attempts_made
 
 RECORD_FIELDS = ("subscriber", "account", "catalogue")
@@ -254,14 +254,14 @@ def history_lines(events: list[dict[str, Any]], senders: dict[int, str], reasons
 RECORDED_VERBS = ("propose_change", "propose_sale")
 WITHDRAWN_SCOPE = "waiting purchases withdrawn; no product named"  # order 12's open question 1, ruled 2026-11-24
 ACTS_PAIR = ("care prompt v6.6 runs only with the acts_record flag, and the flag only with v6.6 under tool_fields "
-             "(final order 21); refused before any call")
+             "(final order 21; v6.7 as v6.6, final order 25e); refused before any call")
 
 
 def check_acts_pair(tool_fields: bool, prompt: str, acts_record: bool) -> None:
     """Final order 21: v6.6 without the flag, the flag without v6.6, or the flag without tool_fields, is refused."""
     if acts_record and not tool_fields:
         raise ValueError(f"acts_record without tool_fields: {ACTS_PAIR}")
-    if tool_fields and (prompt == PROMPT_V6_6) != bool(acts_record):
+    if tool_fields and (prompt in ACTS_PROMPTS) != bool(acts_record):
         raise ValueError(f"prompt {prompt} with acts_record {bool(acts_record)}: {ACTS_PAIR}")
 
 
