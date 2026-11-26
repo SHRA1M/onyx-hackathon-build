@@ -188,10 +188,10 @@
   },
   "blocked": {
    "n": 5,
-   "en": "Dear customer, we apologise. We cannot carry out this request because {reason}. The support team will contact you here as soon as possible to explain the matter and offer the available options.",
-   "ar": "عزيزي العميل، نعتذر منك؛ إذ لا يمكننا تنفيذ هذا الطلب نظراً لأن {reason}. سيتواصل معك فريق الدعم هنا في أقرب وقت ممكن لتوضيح الأمر وعرض الحلول المتاحة.",
+   "en": "Dear customer, we apologise. We cannot carry out this request because {reason}. The support team will contact you here as soon as possible to explain the situation and offer the available options.",
+   "ar": "عزيزي العميل، نعتذر منك؛ إذ لا يمكننا تنفيذ هذا الطلب نظراً لأن {reason}. سيتواصل معك فريق الدعم هنا في أقرب وقت ممكن لتوضيح الأمر وعرض الخيارات المتاحة.",
    "checked": false,
-   "source": "Arabic written by Iyas 2026-11-26; English agreed by Iyas 2026-11-26 (order 25b-1b)"
+   "source": "Arabic written by Iyas 2026-11-26; English corrected by Iyas 2026-11-26 (order 25b-1c)"
   },
   "refused": {
    "n": 6,
@@ -284,9 +284,9 @@
  "block_reasons": {
   "general": {
    "en": "the rules that bind us do not allow it",
-   "ar": "الأنظمة الملزمة لنا لا تسمح به",
+   "ar": "القواعد التي نلتزم بها لا تسمح بذلك",
    "checked": false,
-   "source": "new, order 25b-1"
+   "source": "Arabic written by Iyas 2026-11-26 (order 25b-1c); English unchanged"
   },
   "price": {
    "gates": [
@@ -334,10 +334,10 @@
     "notice_gate",
     "recorded_act_gate"
    ],
-   "en": "the reply prepared for you did not pass our checks",
-   "ar": "الرد المعدّ لك لم يجتز عمليات التحقق لدينا",
+   "en": "it needs to be handled by the support team, not by the automated system",
+   "ar": "معالجته يجب أن يتولاها فريق الدعم وليس النظام الآلي",
    "checked": false,
-   "source": "new, order 25b-1"
+   "source": "new, order 25b-1c: written by Fable 2026-11-26 at Iyas's word (the old reason was wrong to say to a customer); Arabic not yet read by Iyas"
   }
  },
  "people": {
