@@ -4,22 +4,22 @@ Updated 2026-11-26 (Opus, wrap). Handover for the next session.
 
 ## Objective
 
-Finish final order 27, the reach run (`docs/work-orders/2026-11-26-final-order-27-reach-run.md`), on branch `final-reach`. The build is done and committed before any model call (`b5e98e1`). Start at "Not run yet" step 1 of `docs/report-back/2026-11-26-final-order-27-reach-interim.md`.
+Final order 27, the reach run, is finished on branch `final-reach`: runs done, report-back written, PR #42 open against `final`, not merged. Nothing is built here until hq answers.
+
+## Open questions (in the report-back, for Fable)
+
+1. R6 Arabic: "not reached in 3 runs" by code, or "no path in this language" by the key's read line (all three notices in Arabic, no "may")?
+2. Arabic Q7: OTHER as counted, or NO ANSWER (held after a failed tool check)?
+3. Part C Arabic, 7 of 10: between the bars; Fable rules on the adviser box in the room.
+4. Part E: a sale proposed in 3 of 21 ask-only chats, all held; Fable rules.
 
 ## Next moves
 
-1. `git switch final-reach`, `git pull`.
-2. Launch with `uv run --with sentence-transformers==6.2.0 python -X utf8 scripts/reach_order27.py`: `--first` (R6 en run 1; stop on failure), `--run1`, then commit the 20 logs and `runs/check-reach/progress.txt` (force-add) before any repeat.
-3. `--repeats`, `--seen`, `--live` (parts C, D), `--ask-only` (part E). Each writes a flushed `progress.txt`; stop if one is silent 10 minutes.
-4. `--print`, suite again (one file per process), full report-back, PR against `final`. Do not merge.
+1. Iyas takes `docs/report-back/2026-11-26-final-order-27-reach-run.md` to hq.
+2. Merge PR #42 only on hq's word.
+3. Then the next order hq writes (order 25b waits there). One order per session.
 
 ## Things to know
 
-- Sandbox key: `C:\Users\SUPER\.config\onyx\sandbox-key.txt`, made 21:41 UTC 2026-11-25; the script refuses it at 12 h (09:41 UTC 2026-11-26). Fresh key in Iyas's Chrome when needed. A 403 mid-run: fresh key, go on from the next cell not run.
-- A run that dies before its first step is answered: move its log to `_died/` in its folder, start it once more, say so.
-- Stop and report if the runs are not finished by 2026-11-28 18:00 Amman. The Sandbox closes 2026-11-28 23:59 CET.
-
-## Other open (hq)
-
-- Order 25b (customer sentences plus the two order-26 read items) waits in hq.
+- Sandbox closes 2026-11-28 23:59 CET. Saved key made 21:41 UTC 2026-11-25, refused at 12 h; a fresh one in Iyas's Chrome if a later order needs the Sandbox.
 - GitHub Actions not starting since 2026-11-25 (billing): Iyas checks "Billing & plans".

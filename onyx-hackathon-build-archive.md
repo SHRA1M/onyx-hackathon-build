@@ -1531,3 +1531,17 @@ Moved from background (size): order 19 `runs.record(provider="itu-sandbox-bedroc
 - Set and key copied byte for byte to `onyx/data/keys/reach/`; ten stories `unseen/R1-...` to `R10-...` written by `scripts/reach_order27.py --scenarios`; no fact name changed. Mock proofs fire for all ten in both languages; R3 and R4 by code alone. The first R8 mock lacked the `interruption_date` content item (the builder's mock, fixed there).
 - Counting decisions made before any result: R2's recipient reason read with its bracket note set aside (gate._resolved always adds one); part C cites every non-`flag_gap` proposal's ids through `tools.rules_by_chunk()`, an error notice counted as NO ANSWER.
 - Tests 68 passed (31 failed first with the files aside); suite one file per process 2953 passed, 0 failed (`runs/check-reach/suite-before-runs.log`, sha256 5391cb8f...). Commit before any call `b5e98e1`; interim report-back `docs/report-back/2026-11-26-final-order-27-reach-interim.md`. Stopped at 273k tokens of context before the runs (about 2 hours).
+
+## 2026-11-26: Final order 27, the reach run: runs done, report-back, PR #42
+
+- Started from the interim report-back on Iyas's word. Saved key 1 h 53 m old at the first call; no 403, no fresh key made.
+- `--first` (23:35 UTC): R6 en run 1, one model call, search worked, run_start settings equal the order. Not reached (a result).
+- `--run1`: the 19 other cells, 23:36 to 23:42 UTC. The 20 logs and `progress.txt` committed before any repeat: `98eef2f`.
+- Checked by reading the logs, while running, that three "not reached" counts were right: R3 ar run 1 (base check blocked the sale first on the hours form, so `marketing_gate` never ran), R9 (no `message_reasked` event), R8 (step 2's notice allowed on the first try).
+- `--repeats` 23:42 to 23:54; `--seen` 23:54 to 23:59; `--live` (server, H-04 signed in, release and refuse 200) 23:59 to 00:03; `--ask-only` 00:03 to 00:07; `--print` prints sha256 ab5c7f26...0399ab. No `_died`, nothing recorded twice.
+- Two counting items left for Fable, not changed: R6 Arabic notices all in Arabic with no "may" (key's read line: "no path in this language"); Arabic Q7 counted OTHER though the adviser's reply failed the tool check twice (`deadline.rule` written as `tdra-cpr-v2-en:3.9`, then `3.9`) and was held for a person.
+- `gate_stops.py`: 59 stopping points, `onyx/gate.py unchanged: True`. Suite after, 97 files one per process: 2953 passed, 0 failed (`runs/check-reach/suite-after-runs.log`, sha256 0df3f032...bfcd).
+- Before staging: no key in any run file, passcode redacted in `http.jsonl`, no CR bytes; `server-stdout.txt` not committed (as earlier orders).
+- Commit `7b3212c`, pushed; PR #42 against `final`, not merged. Report-back `docs/report-back/2026-11-26-final-order-27-reach-run.md`.
+- Moved here from background traps (no longer current: the promotional credit expired 2026-11-25):
+  - Recorded spend USD 36.11 against the USD 45 stop; the API organisation holds USD 100 promotional credit (granted 2026-10-27, expires 2026-11-25). `record`'s estimate counts both languages even when one is skipped. Outside S1 to S5 the guard underestimates about fourfold (USD 1.71 for 96 care calls that cost about USD 7.42): price from C5's care calls, USD 0.0682 en, 0.0864 ar.
