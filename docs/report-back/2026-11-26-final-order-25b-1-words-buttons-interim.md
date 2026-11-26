@@ -36,7 +36,7 @@ Not run. None is met or not met yet. The driver is written: `scripts/check_words
 - `tests/test_server_25a.py`: 24 passed. Tests 4 and 5 moved to S5's own-plan hold (a hold staff may release); test 6 now expects `route_refused` (ruling 10).
 - `scripts/gate_stops.py`: 59 of 59 caught; `onyx/gate.py` unchanged.
 - `git diff origin/final -- onyx/gate.py onyx/coordinator.py onyx/data/rules.json onyx/data/demo.json`: empty (0 bytes).
-- Full suite (one file per process): **not 0 failed**. `test_prompt_v6_3`, `v6_4`, `v6_5`, `v6_6`: 1 failed each (old "with staff" sentence). `tests/test_site.py`: 2 failed, cause not read; the run was then stopped by Claude Code for low memory on the PC, so the files after it were not run. The next session reads `test_site.py` first.
+- Full suite (one file per process): **not 0 failed**. `test_prompt_v6_3`, `v6_4`, `v6_5`, `v6_6`: 1 failed each (old "with staff" sentence). `tests/test_site.py`: 2 failed, cause not read. All 103 test files ran (the log reached its end); every other file passed. The next session reads `test_site.py` first.
 - G.1 screenshots in `docs/report-back/order25b1-shots/` (14), each opened:
   - customer-en-1-start: opening sentence 1; only the message box and "File a complaint".
   - customer-en-2-offer: sentence 3; offer box (UK roaming bundle, 7 days; AED 95; charged once, 7 days) with "I accept the terms"; no code controls.
