@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-11-26 (wrap: order 28 finished; runs, report-back, PR #43 open).
+Updated 2026-11-26 (wrap: order 29 finished and merged, PR #45 `cee56e1`).
 
 ## What this is
 
@@ -98,11 +98,13 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 - Skip lists: every check root from `check-order14j` to `check-order26`, `final-unseen-2-2026-11` (16), `final-2026-11` and `final-2026-11-u-ungoverned` (15), `sandbox-check-order19`, `check-reach` and `check-reach-live` (27), `check-lead-in` (28), `check-ask-not-sale` (25e) are in `scripts/gate_lists.py` `SKIP_ROOTS` and the 14f/14g/14h tests' `FLAG_SKIP` (each added by an hq order; do not widen without one).
 - Final orders 27 (reach run) and 28 (`lead_in`): merged into `final` (PR #42, #43, `498fb25`). Results and open questions in their report-backs; detail: archive.
 - Final order 25e (2026-11-26, PR #44, merged by Iyas `3780c17` before Fable's read): care prompt v6.7 = v6.6 plus the ask-is-not-a-sale line, live and server only. Sandbox check 13:20 to 13:26 UTC, 33 logs: part A `propose_sale` 0 of 21, answered 21 of 21; part B held 6 of 6; part C 6 and 6 of 6. Report-back `docs/report-back/2026-11-26-final-order-25e-ask-not-sale.md`; Fable has not yet read the part A lines.
+- Final order 29 (2026-11-26, PR #45, merged `cee56e1` on Fable's ruling `hq/mizan/ai-for-good-hackathon/final-order-29-read-ruling-2026-11-26-fable.md`): flag `adviser_channel` (live and server only, in `RULED_DIFFERENT`). On a staff question the adviser's release carries `channel` and `operator.channel_note` (`demo.json`), merged in `Coordinator._release` for the adviser only, never into the case's facts. Sandbox: English and Arabic Q2 3 of 3 yes with 4.22.2; Q10 no in both; English Q7 held (tool check, `deadline.rule` written as a clause id). Skip lists carry `check-adviser-channel`.
 - Sandbox use (Fable ruling 2026-11-23): check runs for fix orders may go on the Sandbox until 2026-11-28 23:59 CET, in a folder of their own; any figure shown to the judges is recorded on our own key. Key (Iyas, 2026-11-25, replaces the clipboard rule): short-term (12 h), made in the AWS console (Bedrock, Frankfurt, API keys, short-term) in his Chrome. It is saved in `C:\Users\SUPER\.config\onyx\sandbox-key.txt`, outside the repo: line 1 is the UTC time it was made, line 2 is the key. Every run reads it from that file into its env. Never printed, never in the repo or `.env`. A new key is made and the file replaced only when the saved key is 12 hours old or a call says it has expired. Never a second key while one is in use. A 403 on a key under 12 h counts as refused: one fresh key; if that also gets 403, stop (stop-1 answer, 2026-11-25). Every Sandbox check run is launched with `uv run --with sentence-transformers==6.2.0`, or the search refuses. The Sandbox reply names its model `claude-sonnet-5-5`; cost is priced by run_start's `eu.` id, so it stays unknown and adds no spend.
 
 - Saved Sandbox key made 11:32 UTC 2026-11-26, refused from 23:32 UTC. Making one needs Iyas signed in to the AWS console; a lapsed console session sends Chrome to the sign-in page.
+- The server's live model clock is 30 s x 2 (`live.LIVE_TIMEOUT`, `LIVE_ATTEMPTS`); an order naming 120 s x 3 sets them in the server process only (order 29's script). Order 28's runs ran on 30 s x 2.
 - `onyx serve --visitor-chats N` refuses chat N+1 with 429 `cap_visitor_chats`; a script running more chats must match it (order 28's `--rest` set 5 for 7 chats; relaunched for the 2 left).
 
 ## Next action
 
-Wait for hq: Fable reads order 25e's part A lines (and the order 27, 28 questions). No order open. Sandbox closes 2026-11-28 23:59 CET.
+Wait for hq's order 30 (Fable ruling on order 29, section 5): code resolves a `deadline.rule` written as a clause id to the one rules.json rule with that value and unit. Sandbox closes 2026-11-28 23:59 CET; saved key refused from 23:32 UTC 2026-11-26.

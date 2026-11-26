@@ -1575,3 +1575,11 @@ Moved from background (size): order 19 `runs.record(provider="itu-sandbox-bedroc
 - Commit `82985ff`, PR #44 into `final`. Iyas merged it (`3780c17`) before Fable's read of the part A lines, which the order asked for; noted once.
 - Left for Fable: the line shown after the passcode still asks for the passcode (order 25b-1); English A2 asks which product "it" means.
 - Wrap: order 28's wrap commit `c827ed6` (background, archive, brief) had not reached `final`; this wrap carries its three files forward.
+
+## 2026-11-26: Final order 29, the adviser is told the channel
+
+- Cause (order 28 log, `chat-S1-3-adviser`): the adviser got `facts {}` on a staff question and abstained on English Q2, since 4.22.2 holds only for a Licensee App.
+- Built flag `adviser_channel` and `operator.channel_note`; tests `tests/test_adviser_channel_29.py` 6 failed first, then passed. Build commit `c7184e5` before any call. Suite 2987 passed, 0 failed, before and after.
+- Sandbox 14:24 to 14:30 UTC, 8 chats, `runs/check-adviser-channel/`: Q2 3 of 3 yes with 4.22.2 in both languages; Q10 no; English Q7 held (reply_failed 1). Chains whole and replays equal 8 of 8. gate_stops 59 of 59, gate.py unchanged.
+- Found: the server's clock is 30 s x 2; order 28 ran on it. Order 29 set 120 s x 3 in the server process only. Visitor cap set to 8 for 8 chats.
+- Iyas asked to merge before the read; held once, then merged #45 (`cee56e1`) on Fable's ruling section 4. The order 25e wrap (`d18fb93`) had not reached `final`; cherry-picked onto the wrap branch.

@@ -4,16 +4,15 @@ Updated 2026-11-26 (Opus, wrap). Handover for the next session.
 
 ## Objective
 
-No order open. Order 25e is finished and merged (PR #44, `3780c17`): care prompt v6.7 live. Report-back `docs/report-back/2026-11-26-final-order-25e-ask-not-sale.md`. Orders 27 and 28 are merged (PR #42, #43).
+No order open. Order 29 is finished and merged (PR #45, `cee56e1`): the adviser is told the channel on a staff question. Report-back `docs/report-back/2026-11-26-final-order-29-adviser-channel.md`; Fable's read `hq/mizan/ai-for-good-hackathon/final-order-29-read-ruling-2026-11-26-fable.md`.
 
-## Open questions (for hq, in the report-backs)
+## Open questions (for hq)
 
-- Order 25e: Fable reads every part A line shown (merged before that read). The line after the passcode still asks for the passcode (order 25b-1's subject).
-- Order 28: is part 1 English "fixed"? English Q2 now abstains, naming 4.22.2's lead-in.
-- Order 27: four questions (R6 Arabic cell; Arabic Q7 counted OTHER; Part C Arabic between the bars; Part E, now answered by 25e).
+- English Q7 held after two failed tool checks (`deadline.rule` as a clause id): order 30, coming from hq.
+- The adviser box stays "drilled questions only" until order 30's Q7 re-ask passes.
 
 ## Next moves
 
-1. Wait for hq's next order.
+1. Wait for order 30.
 2. Sandbox closes 2026-11-28 23:59 CET. Saved key made 11:32 UTC 2026-11-26, refused from 23:32 UTC; a new one needs Iyas signed in to the AWS console.
-3. This wrap commit sits on `final-ask-not-sale`, after the merge; it reaches `final` with the next order's PR.
+3. This wrap sits on branch `wrap-2026-11-26-order-29` (carries the order 25e wrap too); it reaches `final` with order 30's PR, or by its own PR.
