@@ -6,6 +6,12 @@ INTERIM. Opus, branch `final-look-mic`, worktree `D:\Projects\engineering\onyx-l
 
 Part A (the look) and part B (the mic) are built and pass their own tests and the browser walk. The full suite before and after has not been run: both runs were stopped by Claude Code because the PC ran low on memory, and Iyas wrapped before a rerun. The real mic test with Iyas (B.8), the final report-back and the PR are not done. No model call, no money, the Sandbox not used. The main folder was not touched.
 
+## Full suites (2026-11-27, evening, one at a time, nothing else running)
+
+- Before, in `D:\Projects\engineering\onyx-before-25b2` (detached at `dcbbf1e`, search data copied): `3044 passed, 5 skipped, 10 xfailed in 946.88s (0:15:46)`. Log: `runs/check-look-mic/suite-before-full.log` (gitignored).
+- After, in `D:\Projects\engineering\onyx-look-mic` (`215e3f8`): `3049 passed, 5 skipped, 10 xfailed in 994.85s (0:16:34)`. The 5 more are `tests/test_look_mic_25b2.py`. Log: `runs/check-look-mic/suite-after-full.log` (gitignored).
+- Neither stopped for memory.
+
 ## Fit check
 
 1. `git fetch`; `origin/final` = `dcbbf1e`. Nothing newer.
@@ -33,7 +39,7 @@ Part A (the look) and part B (the mic) are built and pass their own tests and th
 
 ## Not run
 
-- Full suite before (clean) and after; `gate_stops.py`; `git diff --stat origin/final` check at the end.
+- `gate_stops.py`; `git diff --stat origin/final` check at the end.
 - B.8, the real mic test with Iyas.
 - Final report-back and PR.
 

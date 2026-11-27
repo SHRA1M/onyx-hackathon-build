@@ -17,8 +17,8 @@ Two orders, one per session, each on Iyas's go:
 
 ## Next moves (25b-2)
 
-1. Full suite before, alone: in `D:\Projects\engineering\onyx-before-25b2` (detached at `dcbbf1e`, data copied), output to `D:\Projects\engineering\onyx-look-mic\runs\check-look-mic\suite-before-full.log`. About 16 minutes. Nothing else running.
-2. Full suite after, alone, in `onyx-look-mic`. Then `scripts/gate_stops.py` (about 10 minutes, to a log).
+1. Done 2026-11-27: full suite before 3044 passed, after 3049 passed, 0 failed each (interim report-back has the lines).
+2. `scripts/gate_stops.py` (about 10 minutes, to a log).
 3. B.8 with Iyas: `uv run python -m onyx serve --port 8778 --out <scratchpad>` from the worktree; his Chrome; four sentences; `runs/check-look-mic/mic-spoken.txt`, one flushed line each.
 4. Final report-back `docs/report-back/2026-11-27-final-order-25b-2-look-mic.md`, push, PR against `final`, not merged. Then `git worktree remove ../onyx-before-25b2`.
 
