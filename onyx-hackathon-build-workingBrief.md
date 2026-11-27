@@ -1,28 +1,26 @@
 # Working brief: onyx-hackathon-build
 
-Updated 2026-11-27 (Opus, wrap, written on branch `final-look-mic`). Handover for the next session.
+Updated 2026-11-27 (Opus, wrap, on `final`). Handover for the next session.
 
 ## Objective
 
-Two orders, one per session, each on Iyas's go:
+Finish final order 32 (the try) on Iyas's go. Order: `D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-32-teammate-try-2026-11-28.md`. Brief: `tester-brief-ruling-2026-11-28-fable.md`; sheet: `tester-sheet-2026-11-28.md` (same folder).
 
-1. Finish final order 25b-2 (the look and the mic) in the worktree `D:\Projects\engineering\onyx-look-mic`, branch `final-look-mic`. Order: `D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-25b-2-look-and-mic-2026-11-27.md`.
-2. Final order 32 (the try), the evening of 2026-11-28, from the main folder `D:\Projects\engineering\onyx-hackathon-build` on `final`, which order 25b-2 does not touch.
+## Where it stands
 
-## Where 25b-2 stands
+- Run early, 2026-11-27 23:00 Amman, at Iyas's word, on `final` `ad4861d`. Tester: Raed, Iyas's father, in the room.
+- Part 1 (10 minutes free) done: one chat, 9 messages, a complaint handed to a person. Then Claude Code stopped the server for low memory. Not restarted (Iyas busy).
+- Stop report: `docs/report-back/2026-11-28-final-order-32-stop-1.md`. Paper notes so far: `runs/local/teammate-try-2026-11-28/paper-notes.txt` (note 1: Enter does not send).
+- Order 25b-2 done: PR #49 merged into `final` by Iyas (hq's Arabic check of the six mic strings was not yet run).
 
-- Built and committed in this wrap on `final-look-mic`: `page.css`, `customer.html`, `staff.html`, `chat.js`, `staff.js` (class names only), `server.py` (7 font entries), `page_text.json` (6 keys by code), tests, walk script, 19 screenshots, CHANGELOG line.
-- Passed: `tests/test_look_mic_25b2.py` plus the page tests, 53 of 53; browser walk 26 of 26.
-- Interim report-back: `docs/report-back/2026-11-27-final-order-25b-2-look-mic-interim.md`.
+## Next moves
 
-## Next moves (25b-2)
-
-1. Done 2026-11-27: full suite before 3044 passed, after 3049 passed, 0 failed each (interim report-back has the lines).
-2. `scripts/gate_stops.py` (about 10 minutes, to a log).
-3. B.8 with Iyas: `uv run python -m onyx serve --port 8778 --out <scratchpad>` from the worktree; his Chrome; four sentences; `runs/check-look-mic/mic-spoken.txt`, one flushed line each.
-4. Final report-back `docs/report-back/2026-11-27-final-order-25b-2-look-mic.md`, push, PR against `final`, not merged. Then `git worktree remove ../onyx-before-25b2`.
+1. Iyas's go, and hq's answer to stop 1 question 1 if he wants it (finish in the same folder, or start over).
+2. Key: saved one made 20:03:45 UTC 2026-11-27; replace if 12 hours old (after 08:03 UTC 2026-11-28).
+3. Close Edge and VS Code; start the server once more, same command and folder (in the stop report).
+4. Parts 2 and 3 with Raed (Arabizi written with Iyas's help: say so). Then steps 4 to 8; report-back `docs/report-back/2026-11-28-final-order-32-teammate-try.md`.
 
 ## Notes
 
-- One suite at a time: two side by side were stopped for low memory on 2026-11-27.
-- Order 32: the tester is Iyas's father (see Claude's memory note).
+- The Sandbox closes 2026-11-29 01:59 Amman.
+- Opus's own chat (left out of counts): `chat-S1-en-20261127T200523Z-00fc7227.jsonl`.

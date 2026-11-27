@@ -45,6 +45,8 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Traps
 
+- The app server under Claude Code is stopped for low memory while it waits idle (2026-11-27, 1.9 GB free of 16 GB); close Edge and VS Code before a long serve.
+
 - A wording change to a sentence that old logs showed (e.g. `sentences.blocked`) changes the next model request's bytes on replay: `test_done_acts_21` test 2 (order 14i) fails for those logs. Check `LIVE_SENT` logs before changing an older sentence (25b-1d stop 2; ruled: `sentences.blocked` stays).
 - A check run's launch that died goes to `runs/<check-folder>/_died/`, never `runs/_failed/`: `gate_lists.py` and the 14f/14g/14h tests read `_failed/` (stop-3 ruling, 2026-11-25).
 
@@ -100,4 +102,4 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Next action
 
-Two things, separate sessions. (1) Order 25b-2 in worktree `D:\Projects\engineering\onyx-look-mic`, on Iyas's go: full suite before in `D:\Projects\engineering\onyx-before-25b2` (detached `dcbbf1e`, data copied), then after, one at a time; gate_stops; commit, push; B.8 mic test with Iyas (mock, port 8778); report-back; PR to `final`, not merged. Interim: `docs/report-back/2026-11-27-final-order-25b-2-look-mic-interim.md`. Then remove `onyx-before-25b2`. (2) Final order 32, the teammate try: `D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-32-teammate-try-2026-11-28.md`. Starts only on Iyas's go, the evening of 2026-11-28, no later than 22:00 Amman. Step 1 done 2026-11-27 (branch `final` at `e22f5ca` plus wrap commits only; no tracked changes; staff passcode in `.env`: yes). At the go: a fresh Sandbox key (the saved one, made 20:04 UTC 2026-11-26, will be over 12 h), then step 2. The order changes no repo file but its report-back. Still open from 25b-1d stop 2 ruling 3: which of the nine red tags on `runs/check-words-buttons/sentences-filled.html` Iyas has read. Sandbox closes 2026-11-29 01:59 Amman.
+Final order 32 (the try), stopped after part 1 (`docs/report-back/2026-11-28-final-order-32-stop-1.md`). Run 2026-11-27 evening at Iyas's word, on `final` `ad4861d` (PR #49 merged). Tester Raed, Iyas's father, in the room; one chat, 9 messages; then Claude Code stopped the server for low memory. To finish, on Iyas's go: key age (made 20:03:45 UTC 2026-11-27); free memory; restart once with the same folder `runs/local/teammate-try-2026-11-28/` and `--visitor-chats 30 --visitor-messages 300`; parts 2 and 3 of the sheet; steps 4 to 8; Opus's chat `chat-S1-en-20261127T200523Z-00fc7227.jsonl` left out. Sandbox closes 2026-11-29 01:59 Amman. Order 25b-2 done (PR #49, merged by Iyas before hq's Arabic check of the six mic strings). Still open from 25b-1d stop 2 ruling 3: which of the nine red tags Iyas has read.
