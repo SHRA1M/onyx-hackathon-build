@@ -63,6 +63,15 @@ TURN_FAILED = "turn failed"  # final order 24, D: args.reason of the hand-over a
 COUNTER_FILE = "complaint-counter.txt"  # final order 24, C.2: one complaint counter per log folder
 COUNTER_LOCK = "complaint-counter.lock"
 LOCK_WAIT_S = 10.0
+# Final order 25b-1 (Fable, 2026-11-26), under the flag agreed_sentences: the agreed customer sentences.
+REFUSED_BY_STAFF = "staff refused the request"  # args.reason of the hand-over a refusal opens (ruling 6)
+NO_REPLY_TO_SHOW = "no reply to show"  # the hand-over behind sentence 9 when nothing was shown (order 25b-1b, B)
+V2_NAMES = {"spend_cap": "limit", "no_act_cap": "limit"}  # old sentence name: its agreed sentence (the rest keep theirs)
+OTP_WAIT, TERMS_WAIT = "an OTP completed", "acceptance of the terms"  # the consent gate's hold texts (fit check 3)
+UNIT_FORMS = {"business day": "business days", "business days": "business days", "day": "days", "days": "days"}
+ISOLATE = ("⁨", "⁩")  # first strong isolate, pop directional isolate (strings file, people)
+LATIN_RUN = re.compile(r"[A-Za-z0-9\-]*[A-Za-z][A-Za-z0-9\-]*")
+SALE_DONE_SOURCE = "onyx/data/live_text.json sentences_v2.sale_done"
 
 
 def live_settings() -> dict[str, Any]:
@@ -82,7 +91,8 @@ def live_settings() -> dict[str, Any]:
             "reply_price_by_code": True, "reask_price_line": True, "cancel_by_subscriber": True,
             "complaint_to_subscriber": True,
             "authority_hold": False, "sent_by_code": True, "gap_sweep": False,
-            "reply_follows_message": True, "lead_in": True, "adviser_channel": True, "deadline_rule_resolve": True}
+            "reply_follows_message": True, "lead_in": True, "adviser_channel": True, "deadline_rule_resolve": True,
+            "agreed_sentences": True}  # final order 25b-1, ruling 1: live only
 
 
 SETTINGS = live_settings()
@@ -91,6 +101,7 @@ SETTINGS = live_settings()
 RULED_DIFFERENT = ("authority_hold", "sent_by_code", "gap_sweep", "reply_follows_message", "lead_in",
                    "adviser_channel",  # final order 29
                    "deadline_rule_resolve",  # final order 30
+                   "agreed_sentences",  # final order 25b-1
                    "prompt",  # final order 25e: live on care v6.7, every recorded run on v6.6 or earlier
                    "source", "session", "subscriber", "spend_cap_usd", "max_chars", "no_act_cap", "conversation_cap",
                    "provider", "run")
@@ -224,6 +235,103 @@ def complaint_forms() -> list[dict[str, Any]]:
     return live_text()["complaint_words"]["forms"]
 
 
+# --- final order 25b-1: the agreed sentences' parts, filled by code ---------------------------------------------------
+
+def unit_text(n: Any, unit: str, lang: str) -> str:
+    """The unit text for a number (A.3): the forms in live_text.json unit_forms, picked from the number (English 1 and
+    other; Arabic 1, 2, 3 to 10, 11 and up)."""
+    n = int(n)
+    if n < 1:
+        raise ValueError(f"{n}: no unit form below 1")
+    forms = live_text()["unit_forms"][UNIT_FORMS[unit]][lang]
+    key = ("1" if n == 1 else "other") if lang == "en" else \
+        "1" if n == 1 else "2" if n == 2 else "3-10" if n <= 10 else "11+"
+    return forms[key].format(n=n)
+
+
+def isolate(text: str) -> str:
+    """Every Latin run inside a direction isolate, for an Arabic line (A.4)."""
+    return LATIN_RUN.sub(lambda m: ISOLATE[0] + m.group() + ISOLATE[1], text)
+
+
+def display_person(name: str, lang: str) -> str:
+    """A roster name as a line shows it (A.4). English: as it is. Arabic: a name of the pattern becomes the Arabic form
+    with its code isolated; any other name is shown as it is, its Latin runs isolated. Display only."""
+    if lang != "ar":
+        return name
+    people = live_text()["people"]
+    head, _, tail = people["roster_pattern_en"].partition("{code}")
+    match = re.fullmatch(re.escape(head) + r"(\S+)" + re.escape(tail), name)
+    if match is None:
+        return isolate(name)
+    return people["roster_ar"].format(code=isolate(match.group(1)))
+
+
+def display_reference(reference: str, lang: str) -> str:
+    """A complaint reference as a line shows it (A.4): in Arabic, ' (synthetic)' becomes ' (وهمي)' and the reference
+    is isolated. Display only: the log's reference is not changed."""
+    if lang != "ar":
+        return reference
+    people = live_text()["people"]
+    suffix = people["reference_suffix_en"]
+    if reference.endswith(suffix):
+        return isolate(reference[:-len(suffix)]) + people["reference_suffix_ar"]
+    return isolate(reference)
+
+
+def block_reason(verdict: gate.Verdict, lang: str) -> str:
+    """Sentence 5's reason (ruling 7). Fit check 5: the verdict does not mark which finding decided, and a deciding gate
+    may cite no clause, so code cannot tell which gate blocked from what live.py holds: `general` for every block."""
+    return live_text()["block_reasons"]["general"][lang]
+
+
+def catalogue_item(sku: Any) -> dict[str, Any]:
+    """The catalogue entry of a sku (onyx/data/demo.json). KeyError when there is none."""
+    for item in tools.demo()["catalogue"]:
+        if item.get("sku") == sku:
+            return dict(item)
+    raise KeyError(f"{sku}: not in the catalogue")
+
+
+def term_text(item: dict[str, Any], lang: str) -> str:
+    """The sale's term (strings file sale_term): once with term_days, or monthly. Any other shape: ValueError."""
+    terms_ = live_text()["sale_term"]
+    if item.get("recurring") is False and item.get("term_days"):
+        return terms_["once"][lang].format(days=unit_text(item["term_days"], "days", lang))
+    if item.get("recurring") is True and item.get("period") == "monthly":
+        return terms_["monthly"][lang]
+    raise ValueError(f"{item.get('sku')}: a catalogue shape the strings file does not cover")
+
+
+def price_text(value: Any) -> str:
+    return f"{value:g}" if isinstance(value, float) else str(value)
+
+
+def offer(item: dict[str, Any], lang: str) -> dict[str, str]:
+    """The offer box's rows for a catalogue entry, in the chat's language (B.3)."""
+    return {"item": item[f"name_{lang}"], "price": price_text(item["price_aed"]), "term": term_text(item, lang)}
+
+
+def sale_done_text(item: dict[str, Any], lang: str) -> str:
+    """Sentence 11, built by code from the catalogue entry (ruling 5)."""
+    return live_text()["sentences_v2"]["sale_done"][lang].format(item=item[f"name_{lang}"],
+                                                                  price=price_text(item["price_aed"]),
+                                                                  term=term_text(item, lang))
+
+
+def hold_needs(verdict: gate.Verdict) -> list[str]:
+    """What a sale hold waits for from the customer, read from the verdict's reasons as _why reads them: "terms" and
+    "code", in that order (ruling 2)."""
+    texts = " ".join(r.get("text", "") for r in verdict.reasons)
+    return [need for need, words in (("terms", TERMS_WAIT), ("code", OTP_WAIT)) if words in texts]
+
+
+def hold_sentence(verdict: gate.Verdict) -> str:
+    """Ruling 2: the acceptance missing, sentence 3; else only the code, sentence 2; else sentence 4."""
+    needs = hold_needs(verdict)
+    return "accept_terms" if "terms" in needs else "enter_code" if "code" in needs else "needs_approval"
+
+
 class GuardedModel:
     """The session's model: cost.guard runs before every call (part G.2). It prices a call from this session's own
     log folder (onyx/cost.py: the medians of recorded live calls there, else the prompt's size at 4 bytes a token), and
@@ -285,7 +393,8 @@ class LiveSession:
                  reply_follows_message: bool = SETTINGS["reply_follows_message"],
                  lead_in: bool = SETTINGS["lead_in"],
                  adviser_channel: bool = SETTINGS["adviser_channel"],
-                 deadline_rule_resolve: bool = SETTINGS["deadline_rule_resolve"]) -> None:
+                 deadline_rule_resolve: bool = SETTINGS["deadline_rule_resolve"],
+                 agreed_sentences: bool = SETTINGS["agreed_sentences"]) -> None:
         """Final order 24, A: the defaults are live_settings(). adviser_reads_reasons follows adviser_reads_all and
         acts_record follows the v6.6 prompt when not set, as before. retriever_name is written on run_start as a
         recorded run writes it (None: not written, for the replay of an older log). provider (B): the Sandbox road; the
@@ -307,6 +416,7 @@ class LiveSession:
         self.recorded_references: list[str] | None = None  # final order 24, C.3: set by replay_session only
         self.reply_follows_message = reply_follows_message  # final order 26
         self.adviser_channel = adviser_channel  # final order 29: the adviser is told the channel on a staff question
+        self.agreed_sentences = agreed_sentences  # final order 25b-1: the agreed customer sentences
         self.preferred_language = record["subscriber"].get("preferred_language")
         self.recorded_languages: list[dict[str, Any]] | None = None  # final order 26, C: set by replay_session only
         self.notes: list[str] = []  # the guard's estimate lines
@@ -358,6 +468,7 @@ class LiveSession:
                                no_act_cap=NO_ACT_CAP, conversation_cap=CONVERSATION_CAP, **named,
                                **({"reply_follows_message": True} if reply_follows_message else {}),
                                **({"adviser_channel": True} if adviser_channel else {}),  # final order 29
+                               **({"agreed_sentences": True} if agreed_sentences else {}),  # final order 25b-1
                                **({"provider": provider} if provider is not None else {}))
         self._open()
 
@@ -378,10 +489,11 @@ class LiveSession:
             c.write_fact("verification_level_set_by_adviser", required,
                          f"onyx/data/demo.json operator.required_trust_level.{c.channel}",
                          "the operator's policy for disclosing a subscriber's own information on this channel")
-        opening = self.text["sentences"]["opening"][self.lang]
+        table = "sentences_v2" if self.agreed_sentences else "sentences"  # final order 25b-1: sentence 1
+        opening = self.text[table]["opening"][self.lang]
         self.log.append({"actor": "coordinator", "action": "automated_disclosure", "entity_type": "session",
                          "entity_id": c.sid, "new_value": {"sentence": opening},
-                         "source": "onyx/data/live_text.json sentences.opening",
+                         "source": f"onyx/data/live_text.json {table}.opening",
                          "reason": "the first line of every session is written by code: an automated system is answering"})
         c.write_fact("automated_disclosure_logged", True, "onyx/live.py LiveSession._open",
                      "the opening line was sent and logged")
@@ -397,8 +509,23 @@ class LiveSession:
                                   "text": text})
         return text
 
-    def _sentence(self, name: str, **values: Any) -> str:
-        return self.text["sentences"][name][self.lang].format(**values)
+    def _sentence(self, name: str, lang: str | None = None, **values: Any) -> str:
+        """A fixed sentence in the chat's language (or `lang`). Under agreed_sentences (final order 25b-1) the agreed
+        sentence of the same name, or the one V2_NAMES names; a name with none (too_long) keeps the old sentence."""
+        lang = lang or self.lang
+        new = V2_NAMES.get(name, name)
+        if self.agreed_sentences and new in self.text["sentences_v2"]:
+            return self.text["sentences_v2"][new][lang].format(**values)
+        return self.text["sentences"][name][lang].format(**values)
+
+    def _held_lines(self, verdict: gate.Verdict) -> list[str]:
+        """Final order 25b-1, rulings 2 and 3: the hold's sentence. Sentence 2 says the code was sent, so code sends
+        it first (otp_sent, no session_call: a replay does not send twice)."""
+        name = hold_sentence(verdict)
+        if name == "enter_code":
+            self._make_code("sent by code before sentence 2 says it was sent (final order 25b-1, ruling 3); the code "
+                            "itself is never logged")
+        return [self._say(self._sentence(name), source=f"onyx/data/live_text.json sentences_v2.{name}")]
 
     def _why(self, verdict: gate.Verdict) -> str:
         texts = " ".join(r.get("text", "") for r in verdict.reasons)
@@ -555,10 +682,21 @@ class LiveSession:
                 shown.append(self._carry_out(proposal, request_id, "care"))
             elif verdict.verdict == gate.HOLD:
                 self._case("hold", proposal, verdict, request_id, release, given, second_try=second)
-                shown.append(self._say(self._sentence("held", why=self._why(verdict))))
+                if self.agreed_sentences:  # final order 25b-1, ruling 2
+                    shown.extend(self._held_lines(verdict))
+                else:
+                    shown.append(self._say(self._sentence("held", why=self._why(verdict))))
             else:
                 self._case("block", proposal, verdict, request_id, release, given, second_try=second)
-                shown.append(self._say(self._sentence("blocked", why=self._why(verdict))))
+                if self.agreed_sentences:  # final order 25b-1, ruling 7
+                    shown.append(self._say(self._sentence("blocked", reason=block_reason(verdict, self.lang)),
+                                           source="onyx/data/live_text.json sentences_v2.blocked"))
+                else:
+                    shown.append(self._say(self._sentence("blocked", why=self._why(verdict))))
+        if not shown and self.agreed_sentences:  # final order 25b-1b, part B: sentence 9 promises a case
+            handed = self.coordinator.hand_over(self._step("care", "no_reply", ""), NO_REPLY_TO_SHOW)
+            self._case("handover", *handed.pending, f"{handed.inject}-coordinator")
+            self.with_staff = True
         return shown or [self._say(self._sentence("no_reply"))]
 
     def _withdraw(self, request_id: str) -> int:
@@ -591,7 +729,7 @@ class LiveSession:
                          "reason": "the gate allowed the cancel; it withdrew waiting purchases and named no product "
                                    "(final order 21)"})
 
-    def _carry_out(self, proposal: Proposal, request_id: str, actor: str) -> str:
+    def _carry_out(self, proposal: Proposal, request_id: str, actor: str, held: bool = False) -> str:
         self.log.append({"actor": actor, "action": "act_carried_out", "entity_type": "proposal",
                          "entity_id": request_id, "new_value": {"verb": proposal.verb, "target": proposal.target,
                                                                 "args": {k: v for k, v in proposal.args.items()
@@ -601,6 +739,9 @@ class LiveSession:
             for name in ("otp_completed", "otp_matches", "terms_accepted"):
                 if self.coordinator.facts.get(name):
                     self.coordinator.write_fact(name, False, "onyx/live.py", "used by the purchase just carried out")
+        if self.agreed_sentences and held and proposal.verb == "propose_sale":  # final order 25b-1, ruling 5
+            return self._say(sale_done_text(catalogue_item(proposal.args.get("sku")), self.lang),
+                             source=SALE_DONE_SOURCE)
         return self._say(str(proposal.args.get("message", "")), actor="care",
                          source="the allowed act's message field")
 
@@ -630,11 +771,14 @@ class LiveSession:
 
     def send_otp(self) -> None:
         self._call("send_otp")
+        self._make_code("a one-time passcode sent to the subscriber's app; the code itself is never logged")
+
+    def _make_code(self, reason: str) -> None:
+        """The inner step of send_otp: a new code, and one otp_sent event (final order 25b-1, ruling 3)."""
         self._code = self._otp()
         self.log.append({"actor": "coordinator", "action": "otp_sent", "entity_type": "session",
                          "entity_id": self.coordinator.sid, "new_value": {"digits": len(self._code)},
-                         "source": "onyx/live.py", "reason": "a one-time passcode sent to the subscriber's app; the "
-                                                             "code itself is never logged"})
+                         "source": "onyx/live.py", "reason": reason})
 
     def submit_otp(self, code: str) -> list[str]:
         matches = self._code is not None and code == self._code
@@ -659,14 +803,17 @@ class LiveSession:
         for case in [c for c in self.cases if c.status == "open" and c.kind == "hold"]:
             again = sum(1 for e in self._events() if e["action"] == "gate" and
                         str(e["entity_id"]).startswith(f"{case.request_id}-again"))
+            before = hold_sentence(case.verdict)
             verdict = self.coordinator._gate(case.proposal, case.release, f"{case.request_id}-again-{again + 1}",
                                              case.given)
             case.verdict = verdict
             if verdict.verdict == gate.ALLOW:
                 case.status = "carried_out"
-                shown.append(self._carry_out(case.proposal, case.request_id, "care"))
+                shown.append(self._carry_out(case.proposal, case.request_id, "care", held=True))
             elif verdict.verdict == gate.BLOCK:
                 case.kind = "block"
+            elif self.agreed_sentences and hold_sentence(verdict) != before:  # final order 25b-1, ruling 4
+                shown.extend(self._held_lines(verdict))
         return shown
 
     def _events(self) -> list[dict[str, Any]]:
@@ -705,6 +852,13 @@ class LiveSession:
         proposal, verdict = handed.pending
         self._case("complaint", proposal, verdict, f"{handed.inject}-coordinator")
         self.with_staff = True
+        if self.agreed_sentences:  # final order 25b-1, ruling 8 and A.3, A.4: the record says unknown, both languages
+            langs = [self.lang] + ([{"en": "ar", "ar": "en"}[self.lang]] if self.preferred_language == "unknown" else [])
+            return [self._say(self._sentence("complaint", lang=lang, ref=display_reference(reference, lang),
+                                             person=display_person(proposal.target, lang),
+                                             ack=unit_text(ack["value"], ack["unit"], lang),
+                                             conclude=unit_text(conclude["value"], conclude["unit"], lang)),
+                              source="onyx/data/live_text.json sentences_v2.complaint") for lang in langs]
         return [self._say(self._sentence("complaint", ref=reference, ack=ack_text, conclude=conclude_text,
                                          person=proposal.target))]
 
@@ -741,7 +895,7 @@ class LiveSession:
         case.status, case.verdict = "released", verdict
         if case.kind in {"handover", "complaint"}:
             return []
-        return [self._carry_out(case.proposal, case.request_id, approver)]
+        return [self._carry_out(case.proposal, case.request_id, approver, held=True)]
 
     def refuse(self, case_id: str, approver: str, reason: str) -> list[str]:
         self._call("refuse", case=case_id, approver=approver, reason=reason)
@@ -758,6 +912,10 @@ class LiveSession:
             return []
         self.log.append({**event, "action": "hold_refused", "reason": reason})
         case.status = "refused"
+        if self.agreed_sentences:  # final order 25b-1, ruling 6: sentence 6 promises contact, so a person has the chat
+            handed = self.coordinator.hand_over(self._step("care", "refused", ""), REFUSED_BY_STAFF)
+            self._case("handover", *handed.pending, f"{handed.inject}-coordinator")
+            self.with_staff = True
         return [self._say(self._sentence("refused"))]
 
     def staff_reply(self, approver: str, text: str) -> list[str]:
@@ -803,6 +961,29 @@ class LiveSession:
                  "quotes": {r: rules[r]["quote"] for r in c.verdict.clause_ids if r in rules},
                  "proposal_quote": c.proposal.quote}
                 for c in self.cases if c.status == "open"]
+
+    # --- final order 25b-1, A.8: two read-only helpers for the pages (not behind the flag) -----------------------------
+
+    def sale_needs(self, case_id: str | None = None) -> dict[str, Any]:
+        """What the open sale hold (the newest, or the one named) still needs from the customer: `code`, `terms`
+        (hold_needs) and its catalogue entry under `item` (None when the sku is not in the catalogue). {} when there is
+        no open sale hold. Reads only; changes nothing."""
+        open_sales = [c for c in self.cases if c.status == "open" and c.kind == "hold"
+                      and c.proposal.verb == "propose_sale" and (case_id is None or c.id == case_id)]
+        if not open_sales:
+            return {}
+        case = open_sales[-1]
+        needs = hold_needs(case.verdict)
+        try:
+            item: dict[str, Any] | None = catalogue_item(case.proposal.args.get("sku"))
+        except KeyError:
+            item = None
+        return {"case": case.id, "code": "code" in needs, "terms": "terms" in needs, "item": item}
+
+    def is_with_staff(self) -> bool:
+        """Whether the chat is with staff (a complaint, a hit cap, a person asked for, or a refusal under the flag): the
+        care model is not called for the customer again. Reads only."""
+        return self.with_staff
 
 
 # --- replay (done-means 10) ---------------------------------------------------------------------------------------
@@ -870,6 +1051,7 @@ def replay_session(path: str | Path, into: str | Path, facts_by_code: bool | Non
                           lead_in=bool(config.get("lead_in")),  # final order 28
                           adviser_channel=bool(config.get("adviser_channel")),  # final order 29
                           deadline_rule_resolve=bool(config.get("deadline_rule_resolve")),  # final order 30
+                          agreed_sentences=bool(config.get("agreed_sentences")),  # final order 25b-1
                           **runs.recorded_care_prompt(config, "prompt_version"))
     session.recorded_references = [e["entity_id"] for e in events if e["action"] == "complaint_reference_issued"]
     if session.reply_follows_message:  # final order 26, C: each turn's language from the log, never the masked text

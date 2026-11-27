@@ -30,17 +30,27 @@
       <button type="submit" id="send" data-text="send"></button>
     </form>
     <div class="controls">
-      <button type="button" id="send-code" data-text="send_code"></button>
-      <div class="phone">
-        <p data-text="phone_label"></p>
-        <p id="phone-code" class="code"></p>
+      <section id="offer" class="offer" hidden>
+        <h3 data-text="offer_heading"></h3>
+        <dl>
+          <dt data-text="offer_item"></dt><dd id="offer-item" dir="auto"></dd>
+          <dt data-text="offer_price"></dt><dd id="offer-price" dir="auto"></dd>
+          <dt data-text="offer_term"></dt><dd id="offer-term" dir="auto"></dd>
+        </dl>
+        <button type="button" id="accept" data-text="accept_terms"></button>
+      </section>
+      <div id="code-box" hidden>
+        <div class="phone">
+          <p data-text="phone_label"></p>
+          <p id="phone-code" class="code"></p>
+        </div>
+        <form id="code-form">
+          <label for="code" data-text="code_label"></label>
+          <input id="code" inputmode="numeric" autocomplete="one-time-code">
+          <button type="submit" data-text="submit_code"></button>
+        </form>
+        <button type="button" id="send-code" data-text="send_code"></button>
       </div>
-      <form id="code-form">
-        <label for="code" data-text="code_label"></label>
-        <input id="code" inputmode="numeric" autocomplete="one-time-code">
-        <button type="submit" data-text="submit_code"></button>
-      </form>
-      <button type="button" id="accept" data-text="accept_terms"></button>
       <button type="button" id="complain" data-text="file_complaint"></button>
     </div>
   </section>

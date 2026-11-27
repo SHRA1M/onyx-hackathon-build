@@ -28,3 +28,12 @@ button { font: inherit; padding: 0.35rem 0.8rem; margin: 0.25rem 0.25rem 0.25rem
 .decide { display: inline-block; margin-right: 1rem; }
 .cases li { margin: 0.3rem 0; }
 .adviser { margin-top: 0.6rem; }
+/* Final order 25b-1: controls shown only when needed; the offer box; right-to-left in Arabic. */
+[hidden] { display: none !important; }
+.offer { border: 1px solid #8a8a84; border-radius: 6px; padding: 0.5rem 0.8rem; margin: 0.5rem 0; max-width: 28rem; }
+.offer h3 { margin: 0 0 0.3rem; font-size: 1rem; }
+.offer dt { font-weight: 600; }
+.offer dd { margin: 0 0 0.3rem; margin-inline-start: 1rem; }
+[dir="rtl"] .from-staff { border-left: none; border-right: 4px solid #c58a1a; }
+.verdict-line { font-weight: 600; }
+.adviser-answer { border-top: 1px solid #d6d6d0; padding-top: 0.4rem; margin-top: 0.4rem; }

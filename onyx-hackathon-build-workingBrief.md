@@ -4,17 +4,25 @@ Updated 2026-11-26 (Opus, wrap). Handover for the next session.
 
 ## Objective
 
-Finish final order 28 (`D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-28-adviser-reads-the-lead-in-2026-11-26.md`) on branch `final-lead-in`. Build, tests and commit are done (`c677037`, before any model call). What is left is the Sandbox runs, the prints, the after-suite, `gate_stops.py`, the report-back and the PR. Interim: `docs/report-back/2026-11-26-final-order-28-lead-in-interim.md`.
+Close final order 25b-1b on branch `final-words-buttons` (head `a8d7995`) by Fable's ruling on stop 1. Iyas says how to proceed at the start of the session.
+
+- Order: `D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-25b-1b-read-fixes-2026-11-26.md`
+- Stop file: `docs/report-back/2026-11-26-final-order-25b-1b-stop-1.md`
+- Ruling (written by Fable, not yet read here): `D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-25b-1b-stop-1-ruling-2026-11-26-fable.md`
+
+## Where it stands
+
+- 25b-1 finished: G.3 eight of eight met on the Sandbox; PR #48 into `final` open, not merged.
+- 25b-1b parts A and B built and committed: suite 103 files, 3044 passed, 0 failed; gate_stops 59 of 59; four-file diff 0 bytes.
+- Stop 1: the 25b-1 Sandbox logs replay with the new English of sentences 2 to 4 (5 shown lines in chats 1, 5, 6, 8); decisions equal 9 of 9.
 
 ## Next moves
 
-1. `--first`, then `--rest`, then `--print` (`scripts/lead_in_order28.py`, launched with `--with sentence-transformers==6.2.0`). About 15 minutes of runs.
-2. Suite after the runs, one file per process, to `runs/check-lead-in/suite-after-runs.log`. Reprint `scripts/gate_stops.py`.
-3. Report-back `docs/report-back/2026-11-26-final-order-28-lead-in.md`: open with the three English Q10 answers in full, then the Arabic three, then part 2 beside order 27. Carry the two "Known and left" lines the order gives.
-4. Force-add the prints and `progress.txt`. Commit, push, PR against `final`. Do not merge.
+1. Read the ruling; do what it says, inside the order's limits.
+2. Final report-back `docs/report-back/2026-11-26-final-order-25b-1b-read-fixes.md` (done-means list with outputs, known and left).
+3. Commit, push `final-words-buttons`. PR #48 not merged.
 
-## Things to know
+## Notes
 
-- Saved Sandbox key made 21:41 UTC on 2026-11-25, refused from 09:41 UTC on 2026-11-26. After that, a fresh key in Iyas's Chrome.
-- A part 1 English answer that says "may": report it, make no second change.
-- PR #42 (order 27) is still open. Merge only on hq's word.
+- Sandbox key file: made 20:04 UTC 2026-11-26 (12 h). 25b-1b needs no Sandbox call.
+- Do not rewrite `runs/check-words-buttons/prints-2026-11-26.txt` (the Sandbox record): count G.3 lines with `check_words_buttons.lines_g3` instead of `--print`.

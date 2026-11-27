@@ -71,7 +71,8 @@ def _openai():
 
 def _session(tmp_path, model, retriever=_empty):
     return live.LiveSession("D1", "en", model, retriever, tmp_path / "chat.jsonl", price_as="claude-sonnet-5-5",
-                            otp=lambda: "123456", prompt="v6")
+                            otp=lambda: "123456", prompt="v6",
+                            agreed_sentences=False)  # final order 25b-1, fit check 6: order 5's sentences
 
 
 def _handed_over(session):
@@ -186,7 +187,7 @@ def test_4_the_log_cannot_be_written(tmp_path, monkeypatch, capsys):
     text = out.out + out.err
     print(f"\nexit {code}; output tail: {text.strip().splitlines()[-2:]}")
     assert code != 0
-    assert f"  > {NO_REPLY}" in text
+    assert f"  > {live.live_text()['sentences_v2']['no_reply']['en']}" in text  # 25b-1: onyx chat is live
     assert "the log could not be written; this chat is closed" in text
     assert "Traceback" not in text
 

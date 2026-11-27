@@ -106,7 +106,8 @@ def test_10_asks_for_person_and_notice_language_on_v6_6_as_on_v6_5(tmp_path):
         assert tools.check_no_act(bad, PROMPT_V6_6) == tools.check_no_act(bad, PROMPT_V6_5) != []
     session = live.LiveSession("D1", "en", MockModel({"chat-D1-1-care": o11._calls(
         ("draft_reply", o11._reply(message="Hello.", **{tools.DENIES: False})))}), o11._retriever("4.3", "4.4", "26.7.2"),
-        tmp_path / "chat.jsonl", price_as=o11.PRICE_AS, otp=lambda: "123456", prompt=PROMPT_V6_6)
+        tmp_path / "chat.jsonl", price_as=o11.PRICE_AS, otp=lambda: "123456", prompt=PROMPT_V6_6,
+        agreed_sentences=False)  # 25b-1, fit check 6
     assert session.say("let me talk to a person") == [o11.WITH_STAFF]
     assert [c["kind"] for c in session.open_cases()] == ["handover"] and session.with_staff
     for sentence in (v63.SENTENCE, v65.SENTENCE):

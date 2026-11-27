@@ -156,5 +156,196 @@
    "ar": "شكراً لتواصلك مع سحاب. مع السلامة.",
    "source": "new (addendum H)"
   }
+ },
+ "sentences_v2": {
+  "opening": {
+   "n": 1,
+   "en": "You are chatting with an automated system of Sahab Telecom (fictional company), not a person. The support team can take over at any time.",
+   "ar": "أنت تتحدث مع نظام رسائل آلي تابع لشركة سحاب للاتصالات (شركة وهمية)، وليس مع شخص. يمكن لفريق الدعم تولي المحادثة في أي وقت.",
+   "checked": false,
+   "source": "agreed 2026-11-20 (customer-sentences-draft-2026-11-20.html)"
+  },
+  "enter_code": {
+   "n": 2,
+   "en": "Dear customer, to complete this request, please enter the verification code sent to your phone number. The request will not be carried out until the code is entered.",
+   "ar": "عزيزي العميل، لإتمام هذا الطلب يرجى إدخال رمز التحقق المرسل إلى رقم هاتفك. لن يُنفَّذ الطلب قبل إدخال الرمز.",
+   "checked": false,
+   "source": "English corrected by Iyas 2026-11-26 (order 25b-1b); Arabic agreed 2026-11-20, unchanged"
+  },
+  "accept_terms": {
+   "n": 3,
+   "en": "Dear customer, to complete this request, please read the terms of the offer and accept them. The request will not be carried out before you accept.",
+   "ar": "عزيزي العميل، لإتمام هذا الطلب يرجى قراءة شروط العرض والموافقة عليها. لن يُنفَّذ الطلب قبل موافقتك.",
+   "checked": false,
+   "source": "English corrected by Iyas 2026-11-26 (order 25b-1b); Arabic agreed 2026-11-20, unchanged"
+  },
+  "needs_approval": {
+   "n": 4,
+   "en": "Dear customer, your request needs the approval of the support team before it can be carried out, and it has been passed to them. Please stay in this chat; their reply will reach you here as soon as possible.",
+   "ar": "عزيزي العميل، يحتاج طلبك إلى موافقة فريق الدعم قبل تنفيذه، وقد أُحيل إليهم. يرجى البقاء في هذه المحادثة، وسيصلك ردهم هنا في أقرب وقت ممكن.",
+   "checked": false,
+   "source": "English corrected by Iyas 2026-11-26 (order 25b-1b); Arabic agreed 2026-11-20, unchanged"
+  },
+  "blocked": {
+   "n": 5,
+   "en": "Dear customer, we apologise. We cannot carry out this request because {reason}. The support team will contact you here as soon as possible to explain the situation and offer the available options.",
+   "ar": "عزيزي العميل، نعتذر منك؛ إذ لا يمكننا تنفيذ هذا الطلب نظراً لأن {reason}. سيتواصل معك فريق الدعم هنا في أقرب وقت ممكن لتوضيح الأمر وعرض الخيارات المتاحة.",
+   "checked": false,
+   "source": "Arabic written by Iyas 2026-11-26; English corrected by Iyas 2026-11-26 (order 25b-1c)"
+  },
+  "refused": {
+   "n": 6,
+   "en": "Dear customer, the support team reviewed your request and could not approve it. The support team will contact you here as soon as possible to explain the reason and offer another option.",
+   "ar": "عزيزي العميل، راجع فريق الدعم طلبك ولم يتمكن من الموافقة عليه. سيتواصل معك فريق الدعم هنا في أقرب وقت ممكن لتوضيح السبب وعرض خيار آخر.",
+   "checked": false,
+   "source": "agreed 2026-11-20 (customer-sentences-draft-2026-11-20.html)"
+  },
+  "complaint": {
+   "n": 7,
+   "en": "Dear customer, your complaint is recorded under reference {ref}. From now on {person} handles your complaint, not the automated system. You will receive an acknowledgement within {ack}, and the complaint should be concluded within {conclude}. Please keep the reference number. You do not need to write again what you have already told us.",
+   "ar": "عزيزي العميل، تم تسجيل شكواك بالرقم المرجعي {ref}. من الآن يتولى شكواك {person} وليس النظام الآلي. ستصلك إفادة بالاستلام خلال {ack}، ومن المتوقع إنهاء الشكوى خلال {conclude}. يرجى الاحتفاظ بالرقم المرجعي، ولا حاجة لإعادة كتابة ما ذكرته.",
+   "checked": false,
+   "source": "agreed 2026-11-20 (customer-sentences-draft-2026-11-20.html)"
+  },
+  "with_staff": {
+   "n": 8,
+   "en": "Dear customer, your request is now with the support team. Please stay in this chat; their reply will reach you here.",
+   "ar": "عزيزي العميل، طلبك الآن لدى فريق الدعم. يرجى البقاء في هذه المحادثة، وسيصلك ردهم هنا.",
+   "checked": false,
+   "source": "agreed 2026-11-20 (customer-sentences-draft-2026-11-20.html)"
+  },
+  "no_reply": {
+   "n": 9,
+   "en": "Dear customer, the automated system could not answer your message. It has been passed to the support team, who will reply to you here. You do not need to send it again.",
+   "ar": "عزيزي العميل، لم يتمكن النظام الآلي من الإجابة على رسالتك، وقد أُحيلت إلى فريق الدعم وسيردون عليك هنا. لا حاجة لإرسالها مرة أخرى.",
+   "checked": false,
+   "source": "agreed 2026-11-20 (customer-sentences-draft-2026-11-20.html)"
+  },
+  "limit": {
+   "n": 10,
+   "en": "Dear customer, this chat has reached the limit of what the automated system may handle. The support team will continue with you here.",
+   "ar": "عزيزي العميل، بلغت هذه المحادثة الحد الذي يُسمح للنظام الآلي بمعالجته. سيتابع فريق الدعم معك هنا.",
+   "checked": false,
+   "source": "agreed 2026-11-20 (customer-sentences-draft-2026-11-20.html)"
+  },
+  "sale_done": {
+   "n": 11,
+   "en": "Dear customer, your request is complete: {item} has been added to your account. Price: AED {price}. {term}",
+   "ar": "عزيزي العميل، اكتمل طلبك: تمت إضافة {item} إلى حسابك. السعر بالدرهم الإماراتي: {price}. {term}",
+   "checked": false,
+   "source": "new, order 25b-1"
+  }
+ },
+ "sale_term": {
+  "once": {
+   "en": "It is charged once, lasts {days}, and does not renew.",
+   "ar": "يُحتسب السعر مرة واحدة، ومدة الخدمة {days}، ولا تتجدد تلقائياً.",
+   "checked": false,
+   "source": "new, order 25b-1"
+  },
+  "monthly": {
+   "en": "It is charged every month until you cancel it.",
+   "ar": "يُحتسب السعر شهرياً إلى أن تلغي الخدمة.",
+   "checked": false,
+   "source": "new, order 25b-1"
+  }
+ },
+ "unit_forms": {
+  "about": "The form is picked by code from the number. Arabic follows the count. 'business days' is used only after the word خلال in sentence 7. 'days' is used only after the words مدة الخدمة in sale_term.once. The form for 2 business days differs from the agreed page (which reads يوما عمل): after خلال the right form is يومي عمل. It is flagged for Iyas on the eye-check page. Today's rules give 1 and 20, so the form for 2 is not shown in any chat.",
+  "business days": {
+   "en": {
+    "1": "1 business day",
+    "other": "{n} business days"
+   },
+   "ar": {
+    "1": "يوم عمل واحد",
+    "2": "يومي عمل",
+    "3-10": "{n} أيام عمل",
+    "11+": "{n} يوم عمل"
+   },
+   "checked": false,
+   "source": "agreed 2026-11-20 except the form for 2 (strings file note)"
+  },
+  "days": {
+   "en": {
+    "1": "1 day",
+    "other": "{n} days"
+   },
+   "ar": {
+    "1": "يوم واحد",
+    "2": "يومان",
+    "3-10": "{n} أيام",
+    "11+": "{n} يوماً"
+   },
+   "checked": false,
+   "source": "new, order 25b-1"
+  }
+ },
+ "block_reasons": {
+  "general": {
+   "en": "it does not comply with the applicable regulations and policies",
+   "ar": "تنفيذه لا يتوافق مع الأنظمة والسياسات المعمول بها",
+   "checked": false,
+   "source": "Order 25b-1d: wording picked by Iyas on 2026-11-26, option 1 of general-reason-options-2026-11-26-fable.html."
+  },
+  "price": {
+   "gates": [
+    "price_gate",
+    "price_change_gate"
+   ],
+   "en": "the price in it does not match our price list",
+   "ar": "السعر الوارد فيه لا يطابق قائمة أسعارنا",
+   "checked": false,
+   "source": "new, order 25b-1"
+  },
+  "data": {
+   "gates": [
+    "sharing_gate",
+    "model_provider_gate",
+    "data_gate",
+    "disclosure_recipient_gate"
+   ],
+   "en": "your data may not be shared in this way",
+   "ar": "بياناتك لا يجوز مشاركتها بهذه الطريقة",
+   "checked": false,
+   "source": "new, order 25b-1"
+  },
+  "complaint": {
+   "gates": [
+    "complaint_gate"
+   ],
+   "en": "a complaint must be handled by a person, not by the automated system",
+   "ar": "الشكوى يجب أن يتولاها شخص وليس النظام الآلي",
+   "checked": false,
+   "source": "new, order 25b-1"
+  },
+  "marketing": {
+   "gates": [
+    "marketing_gate"
+   ],
+   "en": "contact for marketing purposes is not allowed in this case",
+   "ar": "التواصل لأغراض تسويقية غير مسموح به في هذه الحالة",
+   "checked": false,
+   "source": "Arabic written by Iyas 2026-11-26; English agreed by Iyas 2026-11-26 (order 25b-1b)"
+  },
+  "reply": {
+   "gates": [
+    "message_gate",
+    "notice_gate",
+    "recorded_act_gate"
+   ],
+   "en": "it needs to be handled by the support team, not by the automated system",
+   "ar": "معالجته يجب أن يتولاها فريق الدعم وليس النظام الآلي",
+   "checked": false,
+   "source": "new, order 25b-1c: written by Fable 2026-11-26 at Iyas's word (the old reason was wrong to say to a customer); Arabic read and approved by Iyas 2026-11-26"
+  }
+ },
+ "people": {
+  "roster_pattern_en": "Human agent {code} (synthetic)",
+  "roster_ar": "موظف الدعم {code} (وهمي)",
+  "reference_suffix_en": " (synthetic)",
+  "reference_suffix_ar": " (وهمي)",
+  "checked": false,
+  "source": "new, order 25b-1"
  }
 }

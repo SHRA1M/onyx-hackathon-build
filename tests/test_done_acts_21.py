@@ -120,6 +120,8 @@ LIVE_SENT = sorted(p for p in (REPO / "runs").rglob("*.jsonl")
                    and "check-adviser-channel" not in p.parts  # final order 29
                    and "check-deadline-rule" not in p.parts  # final order 30
                    and "check-regulator" not in p.parts  # final order 31
+                   and "check-words-buttons" not in p.parts  # final order 25b-1
+                   and p.relative_to(REPO / "runs").parts[0] != "local"  # final order 25b-1, E (25a read ruling 2)
                    and b'"sent_to_provider"' in p.read_bytes())
 
 
