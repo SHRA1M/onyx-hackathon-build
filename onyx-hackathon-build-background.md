@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-11-26 (wrap on `final-words-buttons`: 25b-1 done, PR #48 open; 25b-1b built, stopped at stop 1; Fable's ruling written, not yet read here).
+Updated 2026-11-27 (wrap on `final-words-buttons`: orders 25b-1b, 25b-1c, 25b-1d done; PR #48 open, not merged).
 
 ## What this is
 
@@ -45,6 +45,7 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Traps
 
+- A wording change to a sentence that old logs showed (e.g. `sentences.blocked`) changes the next model request's bytes on replay: `test_done_acts_21` test 2 (order 14i) fails for those logs. Check `LIVE_SENT` logs before changing an older sentence (25b-1d stop 2; ruled: `sentences.blocked` stays).
 - A check run's launch that died goes to `runs/<check-folder>/_died/`, never `runs/_failed/`: `gate_lists.py` and the 14f/14g/14h tests read `_failed/` (stop-3 ruling, 2026-11-25).
 
 - Exit code 3221225794 in subprocess tests: Windows could not start the child. Rerun those files; not a code fault (2026-11-21).
@@ -56,10 +57,6 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 - `tests/gate_checks.json` pins the gate's stopping points by line number: put new helpers at the end of `onyx/gate.py`; after any gate edit, remap the table's `line`/`stops_at` from a difflib diff of the old and new file (orders 14b, 14c), then rerun `scripts/gate_stops.py` (about 10 minutes, in the background to a log).
 - Under `tool_fields`, `_resolved` reads a `draft_reply` as to a human when `recipient` is `human`, or when `recipient_type` is exactly `human`, `recipient` exactly a roster name and `target` that name or empty (interim-6 ruling, 2026-11-20).
-
-- `onyx eval` on this PC rewrites `build_seconds` for bge-m3 and hybrid-bge-m3 in `eval/retrieval.json` and `eval/results.json` (395.1 to 468.6: the local index was rebuilt 2026-11-19). No figure moves. Restore with `git checkout -- eval/results.json eval/retrieval.json` unless hq rules otherwise (2026-11-20).
-
-- The c5 logs predate `recipient_resolution`: a replay on the log's own config skips `change_word_gate`. Force all three flags (`resolve`, `recipient_resolution`, `bilingual_terms`) to test the live gate version (2026-11-19).
 
 - Git cannot hold branch `final` and `final/<x>` together: order branches are `final-<x>`. Any edit to `onyx/gate.py` inside `complaint_gate` (or any line the annex sketch quotes) also breaks `docs/annex.md` (test_annex) and `docs/report.docx` (test_report, rebuild with `docs/build_report.py`); any gate edit breaks `docs/intent.json` (regenerate with `onyx intent`). An order that forbids doc edits must name these three copies (2026-11-19).
 
@@ -83,7 +80,6 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 - Stop a background server with its own task, never `taskkill` by image name (2026-10-22: that closes every Python process on Iyas's PC).
 - The copied `docs/sources/` text files carry non-UTF-8 bytes: read them with `errors="replace"`. Python heredocs in Git Bash mangle quotes and turn a written \n into a real newline: write the script to the scratchpad, or use the Edit tool.
 
-
 - Numbers in a `[C3 ...]`/`[C5 ...]` tagged paragraph must be in `eval/results.md`, or `docs/build_report.py` fails ("cannot classify"). hq's rule (2026-11-08, orders 2 and 3): other counts go in their own untagged paragraph, pinned by a test; `build_report.py` is not changed. In a bash heredoc, write `chr(10) * 2`, not `"
 
 "`, inside Python strings meant for a file.
@@ -98,9 +94,10 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 - Skip lists: every check root from `check-order14j` to `check-order26`, `final-unseen-2-2026-11` (16), `final-2026-11` and `final-2026-11-u-ungoverned` (15), `sandbox-check-order19`, and on `final-reach` `check-reach` and `check-reach-live` (27) are in `scripts/gate_lists.py` `SKIP_ROOTS` and the 14f/14g/14h tests' `FLAG_SKIP` (each added by an hq order; do not widen without one).
 - Orders 26 to 31 merged into `final` (head `1eb19c2`, PR #47); detail in archive, 2026-11-26.
 - Final order 25b-1 (branch `final-words-buttons`, PR #48 into `final`, not merged): live flag `agreed_sentences` (the agreed sentences, sentence 11 after a held sale, hold 3 then 2 then 4); server `case_controls` and `route_refused`; controls only when needed. Sandbox chats 2026-11-26 20:25 to 20:27 UTC: G.3 eight of eight met; report-back `docs/report-back/2026-11-26-final-order-25b-1-words-buttons.md`.
-- Final order 25b-1b (same branch, head `a8d7995`): seven strings of sentences 2 to 5 copied by code from `order-25b-1b-strings-2026-11-26-fable.json`; `_answer`'s fall-through opens a hand-over case (reason `NO_REPLY_TO_SHOW`) before sentence 9, behind `agreed_sentences`; sentences page tagged. Suite 3044 passed, 0 failed. Stopped at done-means 5: the 25b-1 Sandbox logs replay with the new English in 5 shown lines (decisions equal 9 of 9). Stop file `docs/report-back/2026-11-26-final-order-25b-1b-stop-1.md`; Fable's ruling `D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-25b-1b-stop-1-ruling-2026-11-26-fable.md`.
+- Orders 25b-1b (closed by its stop 1 ruling, `ba02e5b`) and 25b-1c (`88e55ea`: sentence 5 and reasons 'general' ar, 'reply' copied by code; suite 3044 passed, 0 failed; gate_stops 59 of 59) done on the same branch. Replays are reported in 25b-1b ruling 1's form (decisions equal, every shown difference a ruled wording change); sentences are not versioned.
+- Final order 25b-1d (`4655ef2`): reason 'general' en/ar from the strings file, its source from stop 2 ruling 2, 'reply' source; `sentences.blocked` unchanged (stop 2 ruling 1). Suite 3044 passed, 0 failed; gate_stops 59 of 59. Report-back `docs/report-back/2026-11-26-final-order-25b-1d-general-reason.md`.
 - Sandbox use (Fable ruling 2026-11-23): check runs for fix orders may go on the Sandbox until 2026-11-28 23:59 CET, in a folder of their own; any figure shown to the judges is recorded on our own key. Key (Iyas, 2026-11-25, replaces the clipboard rule): short-term (12 h), made in the AWS console (Bedrock, Frankfurt, API keys, short-term) in his Chrome. It is saved in `C:\Users\SUPER\.config\onyx\sandbox-key.txt`, outside the repo: line 1 is the UTC time it was made, line 2 is the key. Every run reads it from that file into its env. Never printed, never in the repo or `.env`. A new key is made and the file replaced only when the saved key is 12 hours old or a call says it has expired. Never a second key while one is in use. A 403 on a key under 12 h counts as refused: one fresh key; if that also gets 403, stop (stop-1 answer, 2026-11-25). Every Sandbox check run is launched with `uv run --with sentence-transformers==6.2.0`, or the search refuses. The Sandbox reply names its model `claude-sonnet-5-5`; cost is priced by run_start's `eu.` id, so it stays unknown and adds no spend.
 
 ## Next action
 
-Close order 25b-1b by Fable's ruling `D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-25b-1b-stop-1-ruling-2026-11-26-fable.md` (not yet read): then the final report-back `docs/report-back/2026-11-26-final-order-25b-1b-read-fixes.md`, commit, push; PR #48 not merged. Sandbox key file: made 20:04 UTC 2026-11-26. Sandbox closes 2026-11-29 01:59 Amman.
+hq: Opus checks the 25b-1d report against the repo; the Arabic check; then the merge of PR #48 into `final` on the local suite (Iyas's word). After the merge, one question to Iyas: which of the nine red tags on `runs/check-words-buttons/sentences-filled.html` he has read (stop 2 ruling 3). Sandbox closes 2026-11-29 01:59 Amman.
