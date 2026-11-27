@@ -1,28 +1,28 @@
 # Working brief: onyx-hackathon-build
 
-Updated 2026-11-27 (Opus, wrap). Handover for the next session.
+Updated 2026-11-27 (Opus, wrap, written on branch `final-look-mic`). Handover for the next session.
 
 ## Objective
 
-Run final order 32, the teammate try, on Iyas's go on the evening of 2026-11-28 (start no later than 22:00 Amman).
+Two orders, one per session, each on Iyas's go:
 
-- Order: `D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-32-teammate-try-2026-11-28.md`
-- Brief (read whole first): `D:\Projects\hq\mizan\ai-for-good-hackathon\tester-brief-ruling-2026-11-28-fable.md`
-- Sheet: `D:\Projects\hq\mizan\ai-for-good-hackathon\tester-sheet-2026-11-28.md`
+1. Finish final order 25b-2 (the look and the mic) in the worktree `D:\Projects\engineering\onyx-look-mic`, branch `final-look-mic`. Order: `D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-25b-2-look-and-mic-2026-11-27.md`.
+2. Final order 32 (the try), the evening of 2026-11-28, from the main folder `D:\Projects\engineering\onyx-hackathon-build` on `final`, which order 25b-2 does not touch.
 
-## Where it stands
+## Where 25b-2 stands
 
-- Step 1 (fit check) done 2026-11-27: branch `final` at `e22f5ca` (PR #48 merge) plus wrap commits; no tracked changes; `ONYX_STAFF_PASSCODE` in `.env`: yes.
-- The passcode was set by `C:\Users\SUPER\.config\onyx\set-staff-passcode.ps1` (outside the repo; hidden input, asked twice, backs up `.env`, checks with `read_env`). Backup: `.env.bak-2026-11-27-031235`.
-- Local `final` had a stale wrap commit (`640381c`, an older copy of `ed9536c`): kept on `backup/final-local-640381c`, `final` reset to `origin/final`.
+- Built and committed in this wrap on `final-look-mic`: `page.css`, `customer.html`, `staff.html`, `chat.js`, `staff.js` (class names only), `server.py` (7 font entries), `page_text.json` (6 keys by code), tests, walk script, 19 screenshots, CHANGELOG line.
+- Passed: `tests/test_look_mic_25b2.py` plus the page tests, 53 of 53; browser walk 26 of 26.
+- Interim report-back: `docs/report-back/2026-11-27-final-order-25b-2-look-mic-interim.md`.
 
-## Next moves
+## Next moves (25b-2)
 
-1. Wait for Iyas's go. Do not start before it.
-2. At the go: fresh Sandbox key (saved key made 20:04 UTC 2026-11-26, past 12 h by then), then order step 2: serve with log folder `runs/local/teammate-try-2026-11-28/`, `--visitor-chats 30 --visitor-messages 300`, one test message, reply inside 60 s.
-3. Steps 3 to 8 as the order says; report-back `docs/report-back/2026-11-28-final-order-32-teammate-try.md`.
+1. Full suite before, alone: in `D:\Projects\engineering\onyx-before-25b2` (detached at `dcbbf1e`, data copied), output to `D:\Projects\engineering\onyx-look-mic\runs\check-look-mic\suite-before-full.log`. About 16 minutes. Nothing else running.
+2. Full suite after, alone, in `onyx-look-mic`. Then `scripts/gate_stops.py` (about 10 minutes, to a log).
+3. B.8 with Iyas: `uv run python -m onyx serve --port 8778 --out <scratchpad>` from the worktree; his Chrome; four sentences; `runs/check-look-mic/mic-spoken.txt`, one flushed line each.
+4. Final report-back `docs/report-back/2026-11-27-final-order-25b-2-look-mic.md`, push, PR against `final`, not merged. Then `git worktree remove ../onyx-before-25b2`.
 
 ## Notes
 
-- The order touches no repo file but its report-back; no commit is needed for it.
-- Sandbox closes 2026-11-29 01:59 Amman. Our key only with Iyas's yes to a USD 5 cap (brief).
+- One suite at a time: two side by side were stopped for low memory on 2026-11-27.
+- Order 32: the tester is Iyas's father (see Claude's memory note).

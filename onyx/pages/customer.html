@@ -9,7 +9,7 @@
 <script src="/static/common.js" defer></script>
 <script src="/static/chat.js" defer></script>
 </head>
-<body>
+<body class="customer">
 <header class="banner">
   <p class="demo" data-text="demo_line"></p>
   <p data-text="automated_line"></p>
@@ -27,8 +27,13 @@
       <label for="message" data-text="message_label"></label>
       <textarea id="message" rows="3"></textarea>
       <p class="counter"><span data-text="counter_label"></span>: <span id="counter"></span></p>
-      <button type="submit" id="send" data-text="send"></button>
+      <div class="send-row">
+        <button type="submit" id="send" data-text="send"></button>
+        <button type="button" id="mic" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg><span id="mic-label" data-text="mic_start"></span></button>
+      </div>
     </form>
+    <p id="mic-note" class="mic-note" data-text="mic_note" hidden></p>
+    <p id="mic-status" class="mic-status" role="status" hidden></p>
     <div class="controls">
       <section id="offer" class="offer" hidden>
         <h3 data-text="offer_heading"></h3>

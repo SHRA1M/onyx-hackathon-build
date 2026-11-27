@@ -90,6 +90,83 @@
     await answer(await Onyx.call("POST", "/api/chat/" + chatId + "/" + name, body));
   }
 
+  // Final order 25b-2, part B: the mic. The browser's own speech-to-text fills the message box; it never sends.
+  // Where the browser has no speech recognition the button and the note stay hidden. One utterance per press; the
+  // language is set from the chat's language; an error's code goes to the console, never to the page.
+  let recognition = null;
+  let micError = false;
+
+  function micLabel(key) {
+    $("mic-label").dataset.text = key;
+    $("mic-label").textContent = Onyx.T(key);
+  }
+
+  function micStatus(key) {
+    $("mic-status").textContent = key ? Onyx.T(key) : "";
+    $("mic-status").hidden = !key;
+  }
+
+  function micResult(event) {
+    const result = event.results[event.resultIndex || 0];
+    const heard = result && result[0] ? result[0].transcript.trim() : "";
+    if (!heard) return;
+    const box = $("message");
+    const before = box.value;
+    box.value = !before ? heard : (/\s$/.test(before) ? before + heard : before + " " + heard);
+    box.dispatchEvent(new Event("input", {bubbles: true}));
+  }
+
+  function micPress() {
+    if (recognition) {
+      recognition.stop();
+      return;
+    }
+    const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    recognition = new Recognition();
+    recognition.lang = Onyx.lang() === "ar" ? "ar-AE" : "en-US";
+    recognition.continuous = false;
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+    micError = false;
+    recognition.onresult = micResult;
+    recognition.onerror = (event) => {
+      console.warn("mic error: " + event.error);
+      micError = true;
+      const denied = event.error === "not-allowed" || event.error === "service-not-allowed";
+      micStatus(denied ? "mic_denied" : "mic_nothing");
+    };
+    recognition.onend = () => {
+      recognition = null;
+      micLabel("mic_start");
+      if (!micError) micStatus(null);
+    };
+    micLabel("mic_stop");
+    micStatus("mic_listening");
+    try {
+      recognition.start();
+    } catch (e) {
+      console.warn("mic error: " + e.name);
+      recognition = null;
+      micLabel("mic_start");
+      micStatus("mic_nothing");
+    }
+  }
+
+  function micSetup() {
+    if (!(window.SpeechRecognition || window.webkitSpeechRecognition)) return;
+    $("mic").hidden = false;
+    $("mic-note").hidden = false;
+    $("mic").addEventListener("click", micPress);
+    // The mic follows the Send button: disabled or hidden when Send is.
+    const follow = () => {
+      $("mic").disabled = $("send").disabled;
+      $("mic").hidden = $("send").hidden;
+      if ($("send").disabled && recognition) recognition.stop();
+    };
+    new MutationObserver(follow).observe($("send"), {attributes: true, attributeFilter: ["disabled", "hidden"]});
+    follow();
+  }
+
   async function init() {
     await Onyx.loadText();
     document.title = Onyx.T("customer_title");
@@ -121,6 +198,7 @@
     });
     $("accept").addEventListener("click", () => act("accept_terms", {}));
     $("complain").addEventListener("click", () => act("file_complaint", {}));
+    micSetup();
   }
 
   document.addEventListener("DOMContentLoaded", init);
