@@ -2,6 +2,10 @@
 
 One entry per fix: date, what broke, what changed.
 
+## 2026-11-27
+
+- Final order 25b-2 (Fable, 2026-11-27; Iyas's ask for a look "that won't look like it's an AI" and a mic button, no research owed): the two live pages had a plain grey look and no voice input. `onyx/pages/page.css` now carries the Mizan site's light look (Vault navy and gold, IBM Plex, the values of `onyx/site.py`), with `color-scheme: light`; the seven fonts are served from `docs/site/fonts/` by seven fixed `STATIC` entries in `onyx/server.py` (security headers unchanged). The customer page gains a "Speak" button (the browser's own Web Speech API, `ar-AE` or `en-US` from the chat's language, one utterance, fills the box and never sends), shown only where the browser has speech recognition, with a note on where the voice goes. Six strings copied by code into `onyx/data/page_text.json` (`scripts/mic_strings_25b2.py`); class names only in `staff.js`. No word on either page changed; every `id` and `data-text` key kept. Tests `tests/test_look_mic_25b2.py`; browser walk `scripts/walk_look_mic.py` (26 of 26 checks on the mock); screenshots `docs/report-back/order25b2-shots/`.
+
 ## 2026-11-26
 
 - Final order 25b-1d (Fable, 2026-11-26, with its stop 1 and stop 2 rulings; Iyas's word, no research behind it): the reason 'general' told a customer "the rules that bind us do not allow it", which Iyas found unprofessional. Four values of `onyx/data/live_text.json`: `block_reasons.general` en and ar copied by code from `order-25b-1d-strings-2026-11-26-fable.json`, its source set to stop 2 ruling 2's line; `block_reasons.reply` source (its Arabic now read and approved by Iyas). The older sentence `sentences.blocked` does not change (stop 2 ruling 1: it is part of what a replay sends to the model, and order 14i's proof needs the same bytes); the live app, with `agreed_sentences` on, never shows it. Test 1 of 25b-1 follows; the sentences page notes the new 'general' wording and the approved 'reply' Arabic. No change to the gate, coordinator, live session, rules or demo, or to `tests/test_done_acts_21.py`.

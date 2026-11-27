@@ -1,0 +1,4 @@
+1 | en-US | said: "Add the UK bundle." | written: "at the UK bundle "
+2 | en-US | said: "What plan am I on?" | written: "what plan am I on"
+3 | ar-AE | said: "بدي أضيف باقة بريطانيا" | written: "بدي اضيف باقه بريطانيه "
+4 | ar-AE | said: "بدي أقدّم شكوى على آخر فاتورة" | not run: Iyas stopped the test after sentence 3 ("it worked, no need")

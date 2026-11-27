@@ -48,7 +48,12 @@ STATIC = {"/": ("customer.html", "text/html; charset=utf-8"),
           "/static/page.css": ("page.css", "text/css; charset=utf-8"),
           "/static/common.js": ("common.js", "text/javascript; charset=utf-8"),
           "/static/chat.js": ("chat.js", "text/javascript; charset=utf-8"),
-          "/static/staff.js": ("staff.js", "text/javascript; charset=utf-8")}
+          "/static/staff.js": ("staff.js", "text/javascript; charset=utf-8"),
+          # final order 25b-2: the seven fonts, served from the one copy in docs/site/fonts/ by fixed entries
+          **{f"/static/fonts/{name}.woff2": (f"../../docs/site/fonts/{name}.woff2", "font/woff2")
+             for name in ("IBMPlexSans-Regular", "IBMPlexSans-SemiBold", "IBMPlexSans-Bold",
+                          "IBMPlexSansArabic-Regular", "IBMPlexSansArabic-SemiBold", "IBMPlexSansArabic-Bold",
+                          "IBMPlexMono-Regular")}}
 SECURITY_HEADERS = [("content-security-policy", "default-src 'self'; frame-ancestors 'none'"),
                     ("x-frame-options", "DENY"), ("x-content-type-options", "nosniff"),
                     ("referrer-policy", "no-referrer"), ("x-robots-tag", "noindex, nofollow"),

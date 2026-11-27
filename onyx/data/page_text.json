@@ -87,5 +87,11 @@
  "adviser_verdict_allow": {"en": "Checked by code: the clause, its quoted words and any deadline."},
  "adviser_verdict_hold": {"en": "Held by code for a person. Read the reason below and check the answer against the quoted clause before you rely on it."},
  "adviser_verdict_block": {"en": "Stopped by code. Read the reason below. Do not pass this answer on as it stands."},
- "adviser_code_reasons": {"en": "What the code found"}
+ "adviser_code_reasons": {"en": "What the code found"},
+ "mic_start": {"en": "Speak", "ar": "تحدّث"},
+ "mic_stop": {"en": "Stop", "ar": "إيقاف"},
+ "mic_listening": {"en": "Listening. Your words will appear in the box. Read them, then press Send.", "ar": "جارٍ الاستماع. ستظهر كلماتك في المربع. اقرأها ثم اضغط «إرسال»."},
+ "mic_note": {"en": "Your browser's speech service turns your voice into text. Nothing is sent to the chat until you press Send.", "ar": "تحوّل خدمة التعرّف على الكلام في متصفحك صوتك إلى نص. لا يُرسل شيء إلى المحادثة حتى تضغط «إرسال»."},
+ "mic_denied": {"en": "The microphone is blocked for this page. Please type your message.", "ar": "الميكروفون محظور لهذه الصفحة. يرجى كتابة رسالتك."},
+ "mic_nothing": {"en": "Nothing was heard. Try again, or type your message.", "ar": "لم يُسمع شيء. حاول مرة أخرى، أو اكتب رسالتك."}
 }

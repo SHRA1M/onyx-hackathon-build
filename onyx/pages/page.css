@@ -1,39 +1,138 @@
-/* Final order 25a: a plain look. Order 25b brings the Vault look. */
-body { font-family: system-ui, sans-serif; margin: 0; background: #f6f6f4; color: #1d1d1b; line-height: 1.45; }
-.banner { background: #1d1d1b; color: #fff; padding: 0.6rem 1rem; }
-.banner p { margin: 0.2rem 0; }
-.banner .demo { font-weight: 600; }
-main { max-width: 52rem; margin: 1rem auto; padding: 0 1rem; }
-.panel { background: #fff; border: 1px solid #d6d6d0; border-radius: 6px; padding: 1rem; margin-bottom: 1rem; }
-label { display: block; margin: 0.4rem 0; }
-textarea, input, select { font: inherit; padding: 0.3rem; max-width: 100%; }
-textarea { width: 100%; box-sizing: border-box; }
-button { font: inherit; padding: 0.35rem 0.8rem; margin: 0.25rem 0.25rem 0.25rem 0; cursor: pointer; }
-.lines { list-style: none; padding: 0; margin: 0 0 0.8rem; max-height: 28rem; overflow-y: auto; }
-.line { margin: 0.4rem 0; padding: 0.4rem 0.6rem; border-radius: 6px; background: #eef1f4; }
-.line .who { font-size: 0.8rem; color: #55554f; display: block; }
-.line .said { margin: 0.1rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-.from-customer { background: #e5f1e3; }
-.from-staff { background: #fbf0d9; border-left: 4px solid #c58a1a; }
-.busy { color: #55554f; font-style: italic; }
-.counter { font-size: 0.85rem; color: #55554f; margin: 0.2rem 0; }
-.controls { border-top: 1px solid #d6d6d0; margin-top: 0.8rem; padding-top: 0.6rem; }
-.phone { border: 2px dashed #8a8a84; border-radius: 10px; padding: 0.4rem 0.8rem; margin: 0.5rem 0; max-width: 20rem; }
-.phone p { margin: 0.2rem 0; }
-.code { font-size: 1.4rem; letter-spacing: 0.2em; font-family: ui-monospace, monospace; }
-.notice { min-height: 1.4rem; color: #8b1d12; }
-.case { border-top: 1px solid #d6d6d0; padding-top: 0.6rem; }
-.fields dt { font-weight: 600; margin-top: 0.4rem; }
-.fields dd { margin: 0 0 0 1rem; overflow-wrap: anywhere; }
-.decide { display: inline-block; margin-right: 1rem; }
-.cases li { margin: 0.3rem 0; }
-.adviser { margin-top: 0.6rem; }
-/* Final order 25b-1: controls shown only when needed; the offer box; right-to-left in Arabic. */
+/* Final order 25b-2: the Mizan site's look (DP Technologies' Vault palette, IBM Plex), light only. Colour values
+   and font families as onyx/site.py SITE_CSS holds them for the light look; the fonts are the one copy in
+   docs/site/fonts/, served at /static/fonts/. No avatar, no emoji, no gradient, no glow, no pill shapes. */
+@font-face { font-family: "IBM Plex Sans"; src: url("/static/fonts/IBMPlexSans-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("/static/fonts/IBMPlexSans-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("/static/fonts/IBMPlexSans-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans Arabic"; src: url("/static/fonts/IBMPlexSansArabic-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans Arabic"; src: url("/static/fonts/IBMPlexSansArabic-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans Arabic"; src: url("/static/fonts/IBMPlexSansArabic-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("/static/fonts/IBMPlexMono-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+:root { color-scheme: light; --navy: #172846; --gold: #f1a716; --bg: #f8f6f4; --panel: #ffffff; --ink: #151b24;
+  --muted: #5d646f; --line: #dadee5; --hold: #914f2f; --allow: #1a7f37; --block: #c62828; --bubble-in: #ffffff;
+  --bubble-out: #eef1f6; }
+@supports (color: oklch(0 0 0)) {
+  :root { --navy: oklch(0.28 0.06 260); --gold: oklch(0.78 0.16 76); --bg: oklch(0.975 0.004 80);
+    --panel: oklch(1 0 0); --ink: oklch(0.22 0.02 260); --muted: oklch(0.5 0.02 260); --line: oklch(0.9 0.01 260);
+    --hold: oklch(0.5 0.1 45); --bubble-out: oklch(0.95 0.01 260); }
+}
 [hidden] { display: none !important; }
-.offer { border: 1px solid #8a8a84; border-radius: 6px; padding: 0.5rem 0.8rem; margin: 0.5rem 0; max-width: 28rem; }
-.offer h3 { margin: 0 0 0.3rem; font-size: 1rem; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.55;
+  font-family: "IBM Plex Sans", "IBM Plex Sans Arabic", "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
+[lang="ar"] body, body[lang="ar"] { font-family: "IBM Plex Sans Arabic", "IBM Plex Sans", "Segoe UI", "Geeza Pro",
+  "Noto Naskh Arabic", Tahoma, Arial, sans-serif; }
+.code, .case h3, .mono { font-family: "IBM Plex Mono", Consolas, "Courier New", monospace; }
+
+/* The top bar: navy, full width, white text, a thin gold line under it. */
+.banner { background: var(--navy); color: #ffffff; padding: 0.7rem 1rem; border-bottom: 3px solid var(--gold); }
+.banner p { margin: 0.15rem auto; max-width: 46rem; overflow-wrap: anywhere; }
+.staff .banner p { max-width: 1440px; }
+.banner .demo { font-weight: 600; }
+.banner strong { font-weight: 600; }
+
+/* Width: a readable column for the customer; the window up to about 1440 px for staff. */
+main { max-width: 46rem; margin: 1.25rem auto; padding: 0 1rem; box-sizing: border-box; }
+.staff main { max-width: 1440px; }
+h1, h2, h3 { color: var(--navy); line-height: 1.3; }
+h1 { font-size: 1.35rem; margin: 0 0 0.6rem; }
+h2 { font-size: 1.1rem; margin: 0 0 0.6rem; }
+h3 { font-size: 1rem; margin: 0 0 0.4rem; }
+
+/* Panels: white, a thin border, square-ish corners. */
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 1rem;
+  margin-bottom: 1rem; }
+
+/* Fields. */
+label { display: block; margin: 0.45rem 0; }
+textarea, input, select { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line);
+  border-radius: 6px; padding: 0.4rem 0.5rem; max-width: 100%; box-sizing: border-box; }
+textarea { width: 100%; resize: vertical; }
+select { padding-inline-end: 1.5rem; }
+
+/* Buttons: the main action navy with white text; the others plain with a border. */
+button { font: inherit; font-weight: 600; cursor: pointer; padding: 0.45rem 0.95rem; border-radius: 6px;
+  border: 1px solid var(--navy); background: var(--navy); color: #ffffff;
+  margin-block: 0.25rem; margin-inline: 0 0.4rem; }
+button:hover { background: var(--ink); border-color: var(--ink); }
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+button.plain, #complain, #send-code, #sign-out, #mic { background: var(--panel); color: var(--navy);
+  border: 1px solid var(--line); }
+button.plain:hover, #complain:hover, #send-code:hover, #sign-out:hover, #mic:hover { border-color: var(--navy);
+  background: var(--panel); }
+.banner #sign-out { margin-inline-start: 0.5rem; padding: 0.2rem 0.7rem; }
+
+/* A clear focus ring on every button and field; gold on the navy bar. */
+button:focus-visible, textarea:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+  outline: 3px solid var(--navy); outline-offset: 2px; }
+.banner button:focus-visible { outline-color: var(--gold); }
+a { color: var(--navy); }
+
+/* The chat: the customer's lines on one side, the system's on the other, staff marked with a gold edge. */
+.lines { list-style: none; padding: 0; margin: 0 0 0.8rem; max-height: 28rem; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 0.5rem; }
+.line { max-width: 85%; box-sizing: border-box; padding: 0.5rem 0.75rem; border-radius: 6px;
+  background: var(--bubble-in); border: 1px solid var(--line); margin-inline: 0 auto; }
+.line .who { font-size: 0.8rem; color: var(--muted); display: block; }
+.line .said { margin: 0.1rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.from-customer { background: var(--bubble-out); border-color: var(--bubble-out); margin-inline: auto 0; }
+.from-staff { border-inline-start: 4px solid var(--gold); }
+.busy { color: var(--muted); font-style: italic; margin: 0 0 0.6rem; }
+.counter { font-size: 0.85rem; color: var(--muted); margin: 0.25rem 0; }
+.send-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+.send-row button { margin: 0; }
+#mic { display: inline-flex; align-items: center; gap: 0.4rem; }
+#mic[hidden] { display: none !important; }
+#mic svg { width: 1.05rem; height: 1.05rem; fill: currentColor; flex: none; }
+.mic-note, .mic-status { font-size: 0.85rem; color: var(--muted); margin: 0.35rem 0 0; }
+.mic-status:empty { display: none; }
+
+/* The controls under the chat: the offer box and the phone box, white panels with a navy heading. */
+.controls { border-top: 1px solid var(--line); margin-top: 0.9rem; padding-top: 0.7rem; }
+.offer { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 0.7rem 0.9rem;
+  margin: 0.5rem 0; max-width: 28rem; }
+.offer h3 { margin: 0 0 0.4rem; font-size: 1rem; }
+.offer dl { margin: 0 0 0.4rem; }
 .offer dt { font-weight: 600; }
 .offer dd { margin: 0 0 0.3rem; margin-inline-start: 1rem; }
-[dir="rtl"] .from-staff { border-left: none; border-right: 4px solid #c58a1a; }
+.phone { background: var(--panel); border: 2px solid var(--ink); border-radius: 18px; padding: 0.6rem 1rem;
+  margin: 0.5rem 0; max-width: 16rem; }
+.phone p { margin: 0.2rem 0; }
+.code { font-size: 1.4rem; letter-spacing: 0.2em; color: var(--navy); }
+.notice { min-height: 1.4rem; color: var(--block); }
+
+/* The staff desk: the case list beside the case view on a wide screen, above it on a narrow one. */
+@media (min-width: 64rem) {
+  #desk:not([hidden]) { display: grid; grid-template-columns: minmax(18rem, 26rem) minmax(0, 1fr); gap: 1rem;
+    align-items: start; }
+}
+.cases { list-style: none; padding: 0; margin: 0; }
+.cases li { margin: 0; padding: 0.45rem 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.cases li:first-child { border-top: none; }
+.cases button { padding: 0.15rem 0.6rem; font-size: 0.9rem; }
+.case { border-top: 1px solid var(--line); padding-top: 0.6rem; margin-top: 0.4rem; }
+.case h3 { font-size: 0.95rem; }
+.fields { margin: 0.2rem 0 0.6rem; }
+.fields dt { font-weight: 600; margin-top: 0.45rem; color: var(--navy); }
+.fields dd { margin: 0; margin-inline-start: 1rem; overflow-wrap: anywhere; }
+.fields ul { margin: 0.1rem 0; padding-inline-start: 1.2rem; }
+.decide { display: block; margin: 0.4rem 0; }
+.decide label { display: inline-block; margin-inline-end: 0.5rem; }
+.adviser { margin-top: 0.8rem; }
+.adviser-answer { border-top: 1px solid var(--line); padding-top: 0.5rem; margin-top: 0.5rem; }
+#reply-form, #adviser-form { margin-top: 0.8rem; }
+
+/* Verdict colours keep their meaning: allow green, hold amber-brown (not the gold), block red. */
 .verdict-line { font-weight: 600; }
-.adviser-answer { border-top: 1px solid #d6d6d0; padding-top: 0.4rem; margin-top: 0.4rem; }
+.verdict-allow { color: var(--allow); }
+.verdict-hold { color: var(--hold); }
+.verdict-block { color: var(--block); }
+.case.verdict-allow { border-inline-start: 4px solid var(--allow); padding-inline-start: 0.7rem; color: inherit; }
+.case.verdict-hold { border-inline-start: 4px solid var(--hold); padding-inline-start: 0.7rem; color: inherit; }
+.case.verdict-block { border-inline-start: 4px solid var(--block); padding-inline-start: 0.7rem; color: inherit; }
+
+@media (max-width: 30rem) {
+  main { padding: 0 0.75rem; margin-top: 0.9rem; }
+  .panel { padding: 0.8rem; }
+  .line { max-width: 92%; }
+}

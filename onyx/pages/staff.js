@@ -27,7 +27,7 @@
     const input = el("input");
     input.required = true;
     label.append(" ", input);
-    form.append(label, el("button", "", Onyx.T(name)));
+    form.append(label, el("button", name === "refuse" ? "plain" : "", Onyx.T(name)));  // 25b-2: refuse is plain
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (!input.value.trim()) {
@@ -41,7 +41,7 @@
   }
 
   function caseBlock(c) {
-    const box = el("article", "case");
+    const box = el("article", "case verdict-" + c.verdict);  // 25b-2: the verdict colour
     box.append(el("h3", "", c.id));
     const reasons = el("ul");
     c.reasons.forEach((r) => { const li = el("li", "", r); li.dir = "auto"; reasons.append(li); });
@@ -79,7 +79,7 @@
     $("no-cases").hidden = data.cases.length > 0;
     $("cases").replaceChildren(...data.cases.map((c) => {
       const item = el("li", "", c.subscriber + " " + c.lang + ", " + c.id + ": " + c.kind + ", " + c.verb + " ");
-      const open = el("button", "", Onyx.T("open_case"));
+      const open = el("button", "plain", Onyx.T("open_case"));  // final order 25b-2: class names only
       open.type = "button";
       open.addEventListener("click", () => select(c.chat));
       item.append(open);
@@ -139,7 +139,7 @@
     // found (hold or block), then the adviser's own reasoning, each in its own row.
     a.proposals.forEach((p) => {
       const part = el("div", "adviser-answer");
-      part.append(el("p", "verdict-line", Onyx.T("adviser_verdict_" + p.verdict)));
+      part.append(el("p", "verdict-line verdict-" + p.verdict, Onyx.T("adviser_verdict_" + p.verdict)));
       const rows = [["adviser_says", p.message || ""], ["field_clauses", p.clause_ids.join(", ")],
                     ["field_proposal_quote", p.quote || ""]];
       if (p.verdict === "hold" || p.verdict === "block") {
