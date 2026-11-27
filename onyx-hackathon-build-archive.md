@@ -1593,3 +1593,11 @@ Moved from background (size): order 19 `runs.record(provider="itu-sandbox-bedroc
 - The stop 2 patch applied, then `sentences.blocked` set back to `88e55ea` and the new source set, by code (scratchpad `fix_25b1d.py`). Four keys changed. "rules that bind us" 1 time, in `sentences.blocked.en`.
 - Test 1 of 25b-1 expects ruling 2's source; its `sentences.blocked` check dropped. `test_done_acts_21` test 2 on all 44 logs (45 passed), unchanged. Suite 103 files, 3044 passed, 0 failed; gate_stops 59 of 59; mock replays decisions 9 of 9, 5 ruled lines. Commit `4655ef2`, pushed; PR #48 open.
 - Slip: the first wrap was interrupted by Iyas after its edit to background and archive had run; finished in this wrap.
+
+## 2026-11-27: Final order 32 set up, waiting for the evening (wrap)
+
+- Read order 32 (the teammate try), the tester brief and the sheet. Iyas: wait for the evening of 2026-11-28, start only on his go.
+- Local `final` had diverged from `origin/final` by one stale wrap commit (`640381c`, an older copy of `ed9536c`). Kept on `backup/final-local-640381c`; `final` reset to `origin/final` (`e22f5ca`, the PR #48 merge).
+- The 2026-11-27 wrap (`60db359`) was pushed to `final-words-buttons` after the merge, so it was not in `final`: cherry-picked onto `final`.
+- Fit check: no tracked changes; `ONYX_STAFF_PASSCODE` was missing from `.env`. Wrote `C:\Users\SUPER\.config\onyx\set-staff-passcode.ps1` (outside the repo): hidden window, asked twice, 12 characters or more, backs up `.env`, writes the line, checks with `onyx.model.read_env`. First run refused (too short, nothing changed); second run: backup `.env.bak-2026-11-27-031235`, "saved: yes".
+- No model call, no Sandbox key made, no code changed.
