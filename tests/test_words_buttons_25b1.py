@@ -29,6 +29,10 @@ CHANGED_B = {("sentences_v2", "enter_code"): ("en",), ("sentences_v2", "accept_t
 STRINGS_C = Path(r"D:\Projects\hq\mizan\ai-for-good-hackathon\order-25b-1c-strings-2026-11-26-fable.json")
 CHANGED_C = {("sentences_v2", "blocked"): ("en", "ar"), ("block_reasons", "general"): ("ar",),  # order 25b-1c
              ("block_reasons", "reply"): ("en", "ar")}
+STRINGS_D = Path(r"D:\Projects\hq\mizan\ai-for-good-hackathon\order-25b-1d-strings-2026-11-26-fable.json")
+CHANGED_D = {("block_reasons", "general"): ("en", "ar"), ("block_reasons", "reply"): ()}  # order 25b-1d (reply: source)
+GENERAL_SOURCE_D = ("Order 25b-1d: wording picked by Iyas on 2026-11-26, option 1 of "  # stop 2 ruling 2, word for word
+                    "general-reason-options-2026-11-26-fable.html.")
 CPR ="tdra-cpr-v2-en"
 PRICE_AS = "claude-sonnet-5-5"
 SHOWN = {"automated_disclosure": "sentence", "message_to_customer": "text"}
@@ -99,18 +103,20 @@ def _assert_replays_equal(session, tmp_path):
 # --- 1: every added string equals the strings file ---------------------------------------------------------------
 
 def test_1_every_added_string_equals_the_strings_file():
-    if not (STRINGS.exists() and STRINGS_B.exists() and STRINGS_C.exists()):
-        print(f"\n{STRINGS}, {STRINGS_B.name} or {STRINGS_C.name} not on this machine: skipped")
+    if not (STRINGS.exists() and STRINGS_B.exists() and STRINGS_C.exists() and STRINGS_D.exists()):
+        print(f"\n{STRINGS}, {STRINGS_B.name}, {STRINGS_C.name} or {STRINGS_D.name} not on this machine: skipped")
         pytest.skip("strings file not present")
     strings = json.loads(STRINGS.read_text(encoding="utf-8"))
     fixes = json.loads(STRINGS_B.read_text(encoding="utf-8"))  # 25b-1b replaces seven values of 25b-1
     fixes_c = json.loads(STRINGS_C.read_text(encoding="utf-8"))  # 25b-1c then replaces five texts
+    fixes_d = json.loads(STRINGS_D.read_text(encoding="utf-8"))  # 25b-1d then replaces reason 'general'
     sources = {}
-    for changed, f in ((CHANGED_B, fixes), (CHANGED_C, fixes_c)):
+    for changed, f in ((CHANGED_B, fixes), (CHANGED_C, fixes_c), (CHANGED_D, fixes_d)):
         for (block, name), langs in changed.items():
             for lang in langs:
                 strings["sentences" if block == "sentences_v2" else block][name][lang] = f[block][name][lang]
             sources[(block, name)] = f[block][name]["source"]
+    sources[("block_reasons", "general")] = GENERAL_SOURCE_D  # 25b-1d stop 2 ruling 2 replaces the strings file's
     copy = _copy_script()
 
     live_text, page_text = _text(), json.loads(server.PAGE_TEXT.read_text(encoding="utf-8"))
@@ -140,14 +146,15 @@ def test_1_every_added_string_equals_the_strings_file():
                     compared += 1
     assert live_text["sentences"]["opening"]["en"].startswith("You are chatting")  # the old sentences stay
     assert all(e["checked"] is False for e in live_text["sentences_v2"].values())
-    for (block, name), source in sources.items():  # 25b-1b and 25b-1c set each changed entry's source
+    for (block, name), source in sources.items():  # 25b-1b, 25b-1c and 25b-1d set each changed entry's source
         assert live_text[block][name]["source"] == source, (block, name)
     made = json.loads(copy.dump_live({**live_text, **copy.live_entries(strings)}))
     for (block, name), source in sources.items():
         made[block][name]["source"] = source
-    assert made == live_text  # the 25b-1 copy script, given the 25b-1b/1c values and sources, makes the file as it is
+    assert made == live_text  # the 25b-1 copy script, given the 25b-1b/1c/1d values and sources, makes the file as it is
     assert json.loads(copy.dump_page(copy.page_entries(strings, page_text))) == page_text
-    print(f"\n{compared} strings compared with {STRINGS.name}, {STRINGS_B.name} and {STRINGS_C.name}: all equal")
+    print(f"\n{compared} strings compared with {STRINGS.name}, {STRINGS_B.name}, {STRINGS_C.name} and "
+          f"{STRINGS_D.name}: all equal")
 
 
 # --- 2: filled sentences, word for word ---------------------------------------------------------------------------

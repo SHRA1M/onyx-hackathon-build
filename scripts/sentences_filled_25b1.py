@@ -22,7 +22,8 @@ OUT = REPO / "runs" / "check-words-buttons" / "sentences-filled.html"
 AGREED = "agreed 2026-11-20"
 NEW = "NEW, not yet read by Iyas"
 CHANGED = "changed 2026-11-26, not yet read by Iyas"  # order 25b-1b, A.3: sentences 2 to 5
-NEW_REPLY = "the reason 'reply' is NEW in order 25b-1c; its Arabic is not yet read by Iyas"  # order 25b-1c
+NEW_REPLY = "the reason 'reply' is new in order 25b-1c; its Arabic was read and approved by Iyas 2026-11-26"  # 25b-1d
+NEW_GENERAL = "wording of reason 'general' changed in order 25b-1d, picked by Iyas 2026-11-26"  # order 25b-1d
 REFERENCE = "SAH-C-2026-0001 (synthetic)"  # made up, in the operator's format (demo.json)
 PERSON = tools.demo()["operator"]["human_agents_on_shift"][0]  # S1 has no roster of its own: the operator's first
 CSS = """
@@ -63,8 +64,10 @@ def build() -> str:
         parts.append(block(f"Sentence {s['n']} ({name})", s["en"], s["ar"], AGREED if name == "opening" else CHANGED))
     for key, reason in text["block_reasons"].items():
         note = f"The sentence is {AGREED}; the reason '{key}' inside it is {NEW}."
-        if key == "reply":  # order 25b-1c
+        if key == "reply":  # order 25b-1c, note changed in 25b-1d
             note += " " + NEW_REPLY
+        if key == "general":  # order 25b-1d
+            note += " " + NEW_GENERAL
         parts.append(block(f"Sentence 5 (blocked), reason '{key}'",
                            v2["blocked"]["en"].format(reason=reason["en"]), v2["blocked"]["ar"].format(reason=reason["ar"]),
                            CHANGED, note=note))
