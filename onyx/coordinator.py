@@ -254,7 +254,7 @@ def history_lines(events: list[dict[str, Any]], senders: dict[int, str], reasons
 RECORDED_VERBS = ("propose_change", "propose_sale")
 WITHDRAWN_SCOPE = "waiting purchases withdrawn; no product named"  # order 12's open question 1, ruled 2026-11-24
 ACTS_PAIR = ("care prompt v6.6 runs only with the acts_record flag, and the flag only with v6.6 under tool_fields "
-             "(final order 21; v6.7 as v6.6, final order 25e); refused before any call")
+             "(final order 21; v6.7 as v6.6, final order 25e; v6.8 as v6.7, final order 33); refused before any call")
 
 
 def check_acts_pair(tool_fields: bool, prompt: str, acts_record: bool) -> None:

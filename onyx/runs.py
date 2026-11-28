@@ -22,7 +22,7 @@ from collections.abc import Callable
 from onyx import audit, cost, data, kb
 from onyx import model as model_mod
 from onyx.agents.base import (PROMPT_V6, PROMPT_V6_1, PROMPT_V6_2, PROMPT_V6_3, PROMPT_V6_4, PROMPT_V6_5, PROMPT_V6_6,
-                              PROMPT_V6_7, PROMPT_VERSION, ACTS_PROMPTS)
+                              PROMPT_V6_7, PROMPT_V6_8, PROMPT_VERSION, ACTS_PROMPTS)
 
 SCENARIOS = ("S1", "S2", "S3", "S4", "S5")  # the demo set; the unseen bank is never recorded or scored
 LANGS = ("en", "ar")
@@ -209,7 +209,7 @@ class RecordedRetriever:
 
 
 CARE_PROMPTS = (PROMPT_V6, PROMPT_V6_1, PROMPT_V6_2, PROMPT_V6_3, PROMPT_V6_4, PROMPT_V6_5, PROMPT_V6_6,
-                PROMPT_V6_7)  # the care prompt versions a tool_fields log can be replayed on
+                PROMPT_V6_7, PROMPT_V6_8)  # the care prompt versions a tool_fields log can be replayed on
 
 
 def recorded_care_prompt(config: dict[str, Any], key: str) -> dict[str, str]:
