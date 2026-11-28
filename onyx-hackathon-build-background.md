@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-11-27 (wrap on `final`: PR #48 merged as `e22f5ca`; final order 32, the teammate try, set up and waiting for the evening of 2026-11-28).
+Updated 2026-11-28 (wrap on `final`: final order 32, the try, stopped twice; waiting for hq on a second restart).
 
 ## What this is
 
@@ -102,4 +102,4 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Next action
 
-Final order 32 (the try), stopped after part 1 (`docs/report-back/2026-11-28-final-order-32-stop-1.md`). Run 2026-11-27 evening at Iyas's word, on `final` `ad4861d` (PR #49 merged). Tester Raed, Iyas's father, in the room; one chat, 9 messages; then Claude Code stopped the server for low memory. To finish, on Iyas's go: key age (made 20:03:45 UTC 2026-11-27); free memory; restart once with the same folder `runs/local/teammate-try-2026-11-28/` and `--visitor-chats 30 --visitor-messages 300`; parts 2 and 3 of the sheet; steps 4 to 8; Opus's chat `chat-S1-en-20261127T200523Z-00fc7227.jsonl` left out. Sandbox closes 2026-11-29 01:59 Amman. Order 25b-2 done (PR #49, merged by Iyas before hq's Arabic check of the six mic strings). Still open from 25b-1d stop 2 ruling 3: which of the nine red tags Iyas has read.
+Final order 32 (the try), stopped twice (`docs/report-back/2026-11-28-final-order-32-stop-2.md`). Part 1 done 2026-11-27 (Raed, Iyas's father, in the room; one chat, 9 messages). 2026-11-28: fresh key 08:59:24 UTC; the one allowed restart used (09:00 UTC, same folder `runs/local/teammate-try-2026-11-28/`, visitor limits 30/300); Raed began part 2 (one chat, 2 messages, no sale on a bare "yes"); then Iyas wrapped and the app was stopped at his word. Waiting for hq: a second start today, or count what is there. Opus chats left out: `chat-S1-en-20261127T200523Z-00fc7227.jsonl`, `chat-S1-en-20261128T090229Z-65c95c2c.jsonl`. Key ends about 20:59 UTC 2026-11-28; Sandbox closes 2026-11-29 01:59 Amman. Order 25b-2 done (PR #49, merged by Iyas before hq's Arabic check of the six mic strings). Still open from 25b-1d stop 2 ruling 3: which of the nine red tags Iyas has read.
