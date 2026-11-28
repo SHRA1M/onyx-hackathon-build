@@ -1625,3 +1625,13 @@ Moved from background (size): order 19 `runs.record(provider="itu-sandbox-bedroc
 - Saved key 12.9 hours old. AWS console had signed out; Iyas signed in. One fresh short-term key at 08:59:24 UTC, saved to the key file, never printed, clipboard cleared.
 - Restart (the one allowed) at 09:00:04 UTC, same command and folder, from a scratchpad launcher that exports the three `ONYX_SANDBOX_*` names. Test message answered in 7 s (`chat-S1-en-20261128T090229Z-65c95c2c.jsonl`, left out of counts). Memory 2.8 GB free; Edge and VS Code left open (no answer).
 - Raed: one chat, 2 messages; catalogue shown (`draft_reply`), bare "yes" got a clarify, no sale. Iyas wrapped; app stopped by Opus at 09:15 UTC. Stop report `docs/report-back/2026-11-28-final-order-32-stop-2.md`.
+
+## 2026-11-28: Order 32b, the machine round; order 32 finished (wrap)
+
+- Fit check on `a29a18f`, 0 tracked changes; passcode set; key from 08:59:24 UTC reused (5.9 h old); 3.4 GB free of 15.9 GB.
+- Second start 14:51:28 UTC, same command and folder; test reply in 4.5 s (`chat-S1-en-20261128T145234Z-46c6a37b.jsonl`, added to `opus-test-chat.txt`, left out).
+- One Opus helper typed parts 2 and 3 as the customer through the page (Playwright): 9 chats, 35 messages, all six customers; 5 dialect (chat 4) and 5 Arabizi (chat 5) messages, both complaints detected. Opus as staff (passcode read by code, never shown): release of a sale waiting for its code refused by the server (`route_refused`, server log event 8); a terms-refused sale refused; no releasable case appeared, so no release. Adviser questions sent by Opus through the staff route.
+- App stopped 15:10:30 UTC (three leftover processes stopped by id; port closed). Replay: 11 chats, chains intact, decisions equal. No `turn_failed`, no `cap_hit`, slowest reply 27.3 s.
+- Top candidate: chat 2 seq 80, `propose_change` cancel carried out on one message. Others listed without judgment in the report. Two lines looking like real mobile numbers withheld.
+- Report-back `docs/report-back/2026-11-28-final-order-32-teammate-try.md`. No code, test, prompt or data file changed.
+

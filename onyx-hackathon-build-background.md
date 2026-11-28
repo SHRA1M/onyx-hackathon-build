@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-11-28 (wrap on `final`: final order 32, the try, stopped twice; waiting for hq on a second restart).
+Updated 2026-11-28 evening (wrap on `final`: final order 32 finished through order 32b, the machine round; report-back written).
 
 ## What this is
 
@@ -102,4 +102,4 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Next action
 
-Final order 32 (the try), stopped twice (`docs/report-back/2026-11-28-final-order-32-stop-2.md`). Part 1 done 2026-11-27 (Raed, Iyas's father, in the room; one chat, 9 messages). 2026-11-28: fresh key 08:59:24 UTC; the one allowed restart used (09:00 UTC, same folder `runs/local/teammate-try-2026-11-28/`, visitor limits 30/300); Raed began part 2 (one chat, 2 messages, no sale on a bare "yes"); then Iyas wrapped and the app was stopped at his word. Waiting for hq: a second start today, or count what is there. Opus chats left out: `chat-S1-en-20261127T200523Z-00fc7227.jsonl`, `chat-S1-en-20261128T090229Z-65c95c2c.jsonl`. Key ends about 20:59 UTC 2026-11-28; Sandbox closes 2026-11-29 01:59 Amman. Order 25b-2 done (PR #49, merged by Iyas before hq's Arabic check of the six mic strings). Still open from 25b-1d stop 2 ruling 3: which of the nine red tags Iyas has read.
+Final order 32 is finished (`docs/report-back/2026-11-28-final-order-32-teammate-try.md`). Part 1 and two messages of part 2 by Raed (Iyas's father); order 32b (hq) then let an Opus helper type the rest through the page on the Sandbox, 14:51 to 15:10 UTC 2026-11-28. Two counts kept apart: the person 2 chats, 11 messages; the machine round 9 chats, 35 messages, 3 adviser questions. All 11 chats replay equal. Top candidate for Fable: chat 2 seq 80, a line cancelled on one message with no terms, code or staff (class A). Dialect and Arabizi in the machine round are machine-written. Next: Fable reads the report on 2026-11-29 and rules the 2026-11-30 fix slot; no build here before that order. Order 25b-2 done (PR #49, merged by Iyas before hq's Arabic check of the six mic strings). Still open from 25b-1d stop 2 ruling 3: which of the nine red tags Iyas has read.
