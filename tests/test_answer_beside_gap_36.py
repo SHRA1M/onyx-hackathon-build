@@ -136,3 +136,54 @@ def test_b4_the_label_is_the_orders_en_and_ar_strings():
     ar = next(l for l in text.splitlines() if l.startswith("ar: "))[4:]
     page_text = json.loads(server.PAGE_TEXT.read_text(encoding="utf-8"))
     assert page_text["adviser_gap_beside"] == {"en": en, "ar": ar}
+
+
+# --- stop 2 ruling (Fable, 2026-11-29): 35b's chat logs are checked with the switch off, the after-36 logs with it on --
+
+def _r35():
+    import sys
+    sys.path.insert(0, str(REPO / "scripts"))
+    import rerecord_order35 as r35
+    return r35
+
+
+def _g1_start() -> dict:
+    return json.loads(G1_EN.read_text(encoding="utf-8").splitlines()[0])["new_value"]
+
+
+def test_stop2_a_35b_chat_run_start_with_the_switch_on_is_named():
+    r35 = _r35()
+    assert r35.settings_differ(_g1_start(), "1c") == []  # as recorded in 35b: the switch absent, read as off
+    bad = r35.settings_differ({**_g1_start(), "answer_beside_gap": True}, "1c")
+    assert bad == ["answer_beside_gap: True, expected off (recorded before order 36)"]
+
+
+def test_stop2_an_after_36_run_start_with_the_switch_off_is_named():
+    r35 = _r35()
+    after = "freeze-2026-11-30-reask-31-after-36"
+    assert after in r35.AFTER_36
+    assert r35.settings_differ({**_g1_start(), "answer_beside_gap": True}, "1c", folder_name=after) == []
+    bad = r35.settings_differ(_g1_start(), "1c", folder_name=after)
+    assert bad == ["answer_beside_gap: False, live_settings True"]
+
+
+# --- section C.1: the smallest change to the re-ask script, an --after-36 flag ---------------------------------------
+
+def test_c1_after_36_moves_1b_and_1c_to_the_new_folders_with_a_usd_9_cap(monkeypatch):
+    r35 = _r35()
+    for name in ("FOLDERS", "GROUP", "CAPS"):
+        monkeypatch.setattr(r35, name, dict(getattr(r35, name)))
+    r35.after_36()
+    assert (r35.FOLDERS["1b"], r35.FOLDERS["1c"]) == r35.AFTER_36
+    assert r35.FOLDERS["1a"] == "freeze-2026-11-30-reask-25e"
+    assert r35.CAPS == {"1": 9.0} and r35.GROUP["1a"] not in r35.CAPS
+    assert [p.name for p in r35.group_folders("1")] == list(r35.AFTER_36)
+
+
+def test_c1_after_36_refuses_any_part_but_1b_and_1c(monkeypatch, capsys):
+    r35 = _r35()
+    for name in ("FOLDERS", "GROUP", "CAPS"):
+        monkeypatch.setattr(r35, name, dict(getattr(r35, name)))
+    for part in ("1a", "2", "5"):
+        assert r35.main(["--after-36", "--part", part]) == r35.REFUSED
+    assert r35.main(["--after-36"]) == r35.REFUSED

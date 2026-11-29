@@ -2,6 +2,7 @@
 from the chat logs by code. No model call. The builder judges no answer; the prints are for Fable to read against the key.
 
     uv run python -X utf8 scripts/answer_beside_gap_order36.py --fit5      # fit check 5, over the order 35b folders
+    uv run python -X utf8 scripts/answer_beside_gap_order36.py --part-1a   # stop 2 ruling's print, over part 1a
 
 Operator, subscribers and numbers are synthetic.
 """
@@ -15,6 +16,7 @@ from typing import Any
 
 REPO = Path(__file__).resolve().parents[1]
 BEFORE = (REPO / "runs" / "freeze-2026-11-30-reask-30", REPO / "runs" / "freeze-2026-11-30-reask-31")
+PART_1A = REPO / "runs" / "freeze-2026-11-30-reask-25e"  # order 35b part 1a: not asked again (stop 2 ruling)
 AFTER = (REPO / "runs" / "freeze-2026-11-30-reask-30-after-36", REPO / "runs" / "freeze-2026-11-30-reask-31-after-36")
 
 
@@ -76,12 +78,13 @@ def cite_and_gap(row: dict[str, Any]) -> bool:
     return "flag_gap" in verbs and any(v != "flag_gap" for v in verbs)
 
 
-def fit5() -> int:
+def fit5(folders: tuple[Path, ...] = BEFORE, label: str = "fit 5", expected: str = " (expected 15)",
+         logs=chat_logs) -> int:
     found = []
     total = 0
-    for folder in BEFORE:
+    for folder in folders:
         labels = ask_labels(folder)
-        for path in chat_logs(folder):
+        for path in logs(folder):
             total += 1
             asks = labels.get(path.name, [])
             for row in adviser_replies(path):
@@ -90,20 +93,36 @@ def fit5() -> int:
                     found.append((folder.name, path.name, q, row["step"],
                                   ", ".join(f"{g['verb']} {g['verdict']}" for g in row["gates"]),
                                   "INSUFFICIENT_EVIDENCE first" if row["ie_first"] else "not first"))
-    print(f"fit 5: {total} chat logs read")
+    print(f"{label}: {total} chat logs read")
     for f in found:
         print("  " + " | ".join(f))
-    print(f"fit 5: adviser replies with a non-flag_gap proposal and a flag_gap that ended in abstain: {len(found)} "
-          f"(expected 15); INSUFFICIENT_EVIDENCE first in {sum(f[5] != 'not first' for f in found)}")
+    print(f"{label}: adviser replies with a non-flag_gap proposal and a flag_gap that ended in abstain: {len(found)}"
+          f"{expected}; INSUFFICIENT_EVIDENCE first in {sum(f[5] != 'not first' for f in found)}")
     return len(found)
+
+
+def part_1a_logs(folder: Path) -> list[Path]:
+    """Part 1a's chat logs: one per chat, named <ask>-S1-<lang>-chat<n>.jsonl (test-calls.jsonl left out)."""
+    return sorted(folder.glob("*-S1-*-chat*.jsonl"))
+
+
+def part_1a() -> int:
+    """The stop 2 ruling's print (Fable, 2026-11-29): fit check 5's count and list, over part 1a's 33 chats. Also how
+    many adviser replies the folder holds at all, so a count of 0 is read against it."""
+    replies = sum(len(adviser_replies(p)) for p in part_1a_logs(PART_1A))
+    print(f"part 1a: adviser replies in the folder, of any kind: {replies}")
+    return fit5((PART_1A,), "part 1a", "", part_1a_logs)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--fit5", action="store_true")
+    parser.add_argument("--part-1a", action="store_true")
     args = parser.parse_args()
     if args.fit5:
         fit5()
+    if args.part_1a:
+        part_1a()
 
 
 if __name__ == "__main__":

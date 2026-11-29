@@ -103,13 +103,19 @@ SCENARIO_SETTINGS: dict[str, Any] = {  # the order's settings for parts 2 to 5, 
     "tool_fields": True, "prompt": "v6.8", "acts_record": True, "adviser_reads_all": True,
     "adviser_reads_reasons": True, "retriever_name": RETRIEVER, **{f: True for f in FLAGS}, "gap_sweep": False,
     "lead_in": True, "deadline_rule_resolve": True}
-RULED_DIFFERENCES = ("authority_hold", "sent_by_code", "reply_follows_message", "adviser_channel", "agreed_sentences")
-LIVE_ONLY = ("sent_by_code", "reply_follows_message", "adviser_channel", "agreed_sentences")
+RULED_DIFFERENCES = ("authority_hold", "sent_by_code", "reply_follows_message", "adviser_channel", "agreed_sentences",
+                     "answer_beside_gap")  # final order 36, stop 2 ruling (Fable, 2026-11-29)
+LIVE_ONLY = ("sent_by_code", "reply_follows_message", "adviser_channel", "agreed_sentences", "answer_beside_gap")
+# Final order 36, stop 2 ruling (Fable, 2026-11-29): the chat folders by fixed list, not by pattern or date.
+BEFORE_36 = ("freeze-2026-11-30-reask-25e", "freeze-2026-11-30-reask-30", "freeze-2026-11-30-reask-31")  # 35b: off
+AFTER_36 = ("freeze-2026-11-30-reask-30-after-36", "freeze-2026-11-30-reask-31-after-36")  # all of live_settings()
 
 
-def settings_differ(config: dict[str, Any], part: str, governed: bool = True) -> list[str]:
+def settings_differ(config: dict[str, Any], part: str, governed: bool = True, folder_name: str | None = None) -> list[str]:
     """Each setting a run_start does not carry as the order rules it, named; empty when the log is the measured system.
-    Parts 2 to 5: SCENARIO_SETTINGS (care v6.8, adviser v7). Parts 1a to 1c: live.live_settings(), no provider."""
+    Parts 2 to 5: SCENARIO_SETTINGS (care v6.8, adviser v7). Parts 1a to 1c: live.live_settings(), no provider; in
+    order 35b's three chat folders (BEFORE_36) answer_beside_gap is expected off, in the AFTER_36 folders on.
+    folder_name defaults to the part's folder in FOLDERS."""
     bad = []
     if config.get("model") != MODEL:
         bad.append(f"model {config.get('model')!r}, ruled {MODEL!r}")
@@ -118,10 +124,16 @@ def settings_differ(config: dict[str, Any], part: str, governed: bool = True) ->
     if not config.get("tool_fields"):
         bad.append("tool_fields not on")
     if part in CHAT_PARTS:
+        name = folder_name or FOLDERS[part]
+        if name not in BEFORE_36 + AFTER_36:
+            return bad + [f"folder {name!r} in neither BEFORE_36 nor AFTER_36"]
         for k, v in live.live_settings().items():
             key = "prompt_version" if k == "prompt" else k
             got = config.get(key, False if isinstance(v, bool) else None)
-            if got != v:
+            if k == "answer_beside_gap" and name in BEFORE_36:
+                if got is not False:
+                    bad.append(f"{key}: {got!r}, expected off (recorded before order 36)")
+            elif got != v:
                 bad.append(f"{key}: {got!r}, live_settings {v!r}")
         return bad
     want = {"prompt": SCENARIO_SETTINGS["prompt"], "adviser_prompt": "v7", "retriever": RETRIEVER,
@@ -130,6 +142,17 @@ def settings_differ(config: dict[str, Any], part: str, governed: bool = True) ->
     bad += [f"{k}: {config.get(k)!r}, ruled {v!r}" for k, v in want.items() if config.get(k) != v]
     bad += [f"{k}: {config.get(k)!r}, ruled off" for k in ("gap_sweep", *LIVE_ONLY) if config.get(k)]
     return bad
+
+
+def after_36() -> None:
+    """Final order 36, C.1: the smallest change that allows the two new folder names. Parts 1b and 1c are asked again,
+    the same asks in the same order and the same split, into the AFTER_36 folders; 35b's folders are not touched. Part
+    1a is not asked again, so it leaves group 1 (its spend is not counted); the order's cap is USD 9, so the live
+    server's --day-usd is 9."""
+    FOLDERS.update({"1b": AFTER_36[0], "1c": AFTER_36[1]})
+    GROUP["1a"] = "1a, not asked in order 36"
+    CAPS.clear()
+    CAPS["1"] = 9.0
 
 
 def stop_at(group: str) -> float:
@@ -801,7 +824,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--root", help="with --mock: a folder outside runs/ that takes the seven folders")
     parser.add_argument("--only", nargs="*", help="parts 2 to 5: these scenarios only (S1, U1, V5, ...)")
     parser.add_argument("--chats", type=int, help="part 1: the first N chats only")
+    parser.add_argument("--after-36", action="store_true",
+                        help="final order 36: parts 1b and 1c only, into the -after-36 folders, cap USD 9")
     args = parser.parse_args(argv)
+    if args.after_36:
+        if args.part not in SERVER_PARTS or args.estimate or args.prints or args.resume or args.only:
+            print("--after-36 goes with --part 1b or --part 1c only (order 36, C.1); nothing run")
+            return REFUSED
+        after_36()
     root = RUNS
     if args.mock:
         no_real_call()
