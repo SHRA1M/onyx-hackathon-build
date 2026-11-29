@@ -158,7 +158,8 @@ def test_5b_the_live_session_writes_the_flag_and_the_adviser_reads_it(tmp_path):
 def test_5c_scenario_runs_keep_the_flag_off(tmp_path):
     import inspect
     assert inspect.signature(Coordinator).parameters["lead_in"].default is False
-    assert "lead_in" not in inspect.signature(runs.record).parameters
+    # final order 35a: record takes lead_in for the re-record, off unless set
+    assert inspect.signature(runs.record).parameters["lead_in"].default is False
     with pytest.raises(ValueError, match="lead_in"):
         Coordinator({"id": "X", "steps": []}, MockModel(), tls._retriever(), tmp_path / "x.jsonl", lead_in=True)
 
