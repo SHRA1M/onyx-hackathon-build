@@ -133,3 +133,7 @@ Also: order 15's item 2 tables are a code copy, so the old row is labelled as or
 
 1. Part 1's estimate (USD 10.75) is USD 0.05 under its stop line (USD 10.80). Tomorrow, part 1 may stop before its last chat.
 2. Found beside the order (Fable's note in the stop 1 answer, not built): a live chat on our key ends after about six model calls under the USD 0.50 cap. That is for the drill and the fix slot.
+
+## After Fable's read (2026-11-29)
+
+Fable's read, `D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-35a-read-ruling-2026-11-29-fable.md`, accepted the order with one change, made: part 1's cap is USD 13 (stop before the next chat at USD 11.70; `CAPS` in `scripts/rerecord_order35.py`, pinned in `tests/test_final_order_35.py`, 35 passed, 1 skipped). The server's `--day-usd` follows part 1's cap by code, so it is now 13, not the 12 of stop 1's departure 3. The USD 30 total still wins.

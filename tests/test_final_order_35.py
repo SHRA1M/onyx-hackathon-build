@@ -153,8 +153,8 @@ def test_e_a_part_at_90_percent_of_its_cap_stops_before_the_next_run(tmp_path, p
 
 
 def test_e_the_caps_are_the_orders():
-    assert r35.CAPS == {"1": 12.0, "2-4": 13.0, "5": 8.0}  # stop 1 answer, Q3
-    assert {g: r35.stop_at(g) for g in r35.CAPS} == {"1": 10.8, "2-4": 11.7, "5": 7.2}
+    assert r35.CAPS == {"1": 13.0, "2-4": 13.0, "5": 8.0}  # stop 1 answer Q3; part 1: 35a read ruling
+    assert {g: r35.stop_at(g) for g in r35.CAPS} == {"1": 11.7, "2-4": 11.7, "5": 7.2}
     assert cost.TOTAL_CAP_USD == 45  # not raised
 
 
