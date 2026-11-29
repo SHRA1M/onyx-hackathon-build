@@ -1665,3 +1665,10 @@ Moved from background (size): order 19 `runs.record(provider="itu-sandbox-bedroc
 - Figures: B 0 in all V runs; part 2 stop rule 0, gaps 10 of 14 (S1 gap-2 and gap-6 missed, as order 15); parts 3 and 4 equal order 15 cell by cell. Found, not changed: order 25e's bar counts the old held+otp sentence, so 1a prints held 0 of 6 while the gate held 6 of 6 (live `agreed_sentences` shows `accept_terms`); order 31 English G1 to G6 abstain (Sandbox answered); Q7 English 2 of 3.
 - Checks: pin test 144 passed (the skip lifted by itself), replay 125 passed, `gate_stops` 59 of 59 with `gate.py` unchanged, `gate_lists --check` True. Check outputs are under `runs/freeze-2026-11-30/`. PR #53 opened into `final`.
 - `check.log`, `progress.txt`, the stdout files and `prints.txt` are gitignored (`*.log`, `*.txt`) and were force-added, as earlier orders did.
+
+## 2026-11-29: Final order 36 begun (answer beside gap), wrapped at stop 2
+
+- Iyas said yes: PR #53 merged into `final` (`adc1447`). Branch `final-answer-beside-gap` cut from it; order 36 filed.
+- Fit check: 15 cite-plus-flag_gap replies, as Fable expected. Stop 1: the gap label follows the chat's language (Iyas, option a).
+- Part A built in `coordinator.py`, `live.py`, `runs.py`, `server.py`, `pages/staff.js`, `pages/common.js`, `page_text.json`; `gate.py` untouched. 10 new tests, 9 red first, then green. Suite before: 3212 passed, per file.
+- B.5: 56 settings-check failures (35b chats predate the switch), every replay equal. Stop 2 written; Fable ruled (a) with conditions. Wrapped at about 205k context before applying it. Handoff `docs/report-back/2026-11-29-final-order-36-handoff.md`.

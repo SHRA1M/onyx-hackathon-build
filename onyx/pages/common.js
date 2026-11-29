@@ -11,6 +11,11 @@ const Onyx = (() => {
     return (words[key] && (words[key][lang] || words[key].en)) || key;
   }
 
+  // Final order 36: one label in a named language (the gap line under an adviser answer follows the chat's language).
+  function TL(key, inLang) {
+    return (words[key] && (words[key][inLang] || words[key].en)) || key;
+  }
+
   function relabel() {
     document.querySelectorAll("[data-text]").forEach((node) => { node.textContent = T(node.dataset.text); });
   }
@@ -78,6 +83,6 @@ const Onyx = (() => {
     return item;
   }
 
-  return {T: T, loadText: loadText, setLang: setLang, lang: () => lang, call: call, el: el, notice: notice,
+  return {T: T, TL: TL, loadText: loadText, setLang: setLang, lang: () => lang, call: call, el: el, notice: notice,
           line: line};
 })();

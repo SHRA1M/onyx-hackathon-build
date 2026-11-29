@@ -51,6 +51,7 @@
  "ask_adviser": {"en": "Ask"},
  "adviser_abstained": {"en": "No law in the knowledge base answers this. Clauses searched:"},
  "adviser_answer": {"en": "The adviser's answer:"},
+ "adviser_gap_beside": {"en": "Also noted by the adviser, a gap in the rules:", "ar": "ولاحظ المستشار أيضاً فجوة في القواعد:"},
  "gate_refused": {"en": "The gate refused this:"},
  "done": {"en": "Done."},
  "not_found": {"en": "This chat was not found.", "ar": "لم يُعثر على هذه المحادثة."},

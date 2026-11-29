@@ -32,7 +32,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-from onyx import audit, cost, live, tools
+from onyx import audit, cost, data, live, tools
 
 PAGES = Path(__file__).resolve().parent / "pages"
 PAGE_TEXT = Path(__file__).resolve().parent / "data" / "page_text.json"
@@ -425,7 +425,10 @@ class App:
             raise
         except Exception:  # noqa: BLE001 - a plain line, never the error's text
             return {"notice": "error"}
-        return {"adviser": adviser_view(result)}
+        view = adviser_view(result)
+        if "gaps_beside" in view:  # final order 36, Iyas 2026-11-29 (a): the gap line's label in the chat's language
+            view["gaps_lang"] = chat.session.lang
+        return {"adviser": view}
 
     @staticmethod
     def _log_length(session: live.LiveSession) -> int:
@@ -646,7 +649,12 @@ def adviser_view(result: Any) -> dict[str, Any]:
     each proposal also carries the gate's reason texts."""
     if result.answer:
         return {"answer": result.answer, "searched": result.searched, "gaps": result.gaps}
-    return {"answer": "", "proposals": [{"verb": p.verb, "target": p.target, "clause_ids": p.clause_ids,
+    beside = {}
+    if result.gaps:  # final order 36: an answer that also flagged a gap; each gap with its line from gaps.json
+        register = data.load_gaps()
+        lines = {g["id"]: g["line"] for g in register["gaps"] + register.get("candidates", [])}
+        beside = {"gaps_beside": [{"id": g, "line": lines.get(g, "")} for g in result.gaps]}
+    return {"answer": "", **beside, "proposals": [{"verb": p.verb, "target": p.target, "clause_ids": p.clause_ids,
                                          "quote": p.quote, "rationale": p.rationale,
                                          "message": str(p.args.get("message", "") or ""),
                                          "verdict": v.verdict, "verdict_clause_ids": v.clause_ids,
