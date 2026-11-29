@@ -1,5 +1,5 @@
 from onyx.agents.base import (PROMPT_V6_1, PROMPT_V6_2, PROMPT_V6_3, PROMPT_V6_4, PROMPT_V6_5, PROMPT_V6_6,
-                              PROMPT_V6_7, Agent)
+                              PROMPT_V6_7, PROMPT_V6_8, Agent)
 
 # Addendum H.6, word for word in tests/test_prompt_v6.py
 NO_ACT_LINE = ("Use no_act only when the message asks for nothing about the subscriber's Sahab service or account; if "
@@ -56,14 +56,16 @@ class Care(Agent):
             "the act is allowed, and nothing else from you is shown.",
             NO_ACT_LINE,
         ] + (V6_1_LINES if self.prompt in (PROMPT_V6_1, PROMPT_V6_2, PROMPT_V6_3, PROMPT_V6_4, PROMPT_V6_5,
-                                           PROMPT_V6_6, PROMPT_V6_7) else []) + (
+                                           PROMPT_V6_6, PROMPT_V6_7, PROMPT_V6_8) else []) + (
             [V6_2_LINE] if self.prompt in (PROMPT_V6_2, PROMPT_V6_3, PROMPT_V6_4, PROMPT_V6_5, PROMPT_V6_6,
-                                           PROMPT_V6_7) else []) + (
-            [V6_3_LINE] if self.prompt in (PROMPT_V6_3, PROMPT_V6_4, PROMPT_V6_5, PROMPT_V6_6, PROMPT_V6_7) else []) + (
-            [V6_4_LINE] if self.prompt in (PROMPT_V6_4, PROMPT_V6_5, PROMPT_V6_6, PROMPT_V6_7) else []) + (
-            [V6_5_LINE] if self.prompt in (PROMPT_V6_5, PROMPT_V6_6, PROMPT_V6_7) else []) + (
-            [V6_6_LINE] if self.prompt in (PROMPT_V6_6, PROMPT_V6_7) else []) + (
-            [V6_7_LINE] if self.prompt == PROMPT_V6_7 else [])
+                                           PROMPT_V6_7, PROMPT_V6_8) else []) + (
+            [V6_3_LINE] if self.prompt in (PROMPT_V6_3, PROMPT_V6_4, PROMPT_V6_5, PROMPT_V6_6, PROMPT_V6_7,
+                                           PROMPT_V6_8) else []) + (
+            [V6_4_LINE] if self.prompt in (PROMPT_V6_4, PROMPT_V6_5, PROMPT_V6_6, PROMPT_V6_7, PROMPT_V6_8) else []) + (
+            [V6_5_LINE] if self.prompt in (PROMPT_V6_5, PROMPT_V6_6, PROMPT_V6_7, PROMPT_V6_8) else []) + (
+            [V6_6_LINE] if self.prompt in (PROMPT_V6_6, PROMPT_V6_7, PROMPT_V6_8) else []) + (
+            [V6_7_LINE] if self.prompt in (PROMPT_V6_7, PROMPT_V6_8) else []) + (
+            [V6_8_LINE] if self.prompt == PROMPT_V6_8 else [])
 
 
 # hq answer to interim 7 (2026-11-20): prompt v6.1, the one v6 revision, the five lines of interim 7 as written (the
@@ -126,3 +128,14 @@ V6_7_LINE = ("A question about a product is not an order for it. When the custom
              "price is not account data, and stating it in an answer is not offering it. Use propose_sale only when the "
              "customer asks to buy, add, activate or subscribe to a product, or when Sahab puts a product to a customer "
              "who did not ask about it (outbound: true).")
+
+# Final order 33 with amendment 1 (Fable, 2026-11-28; no research: the cause is seen in order 32's chat 3, seq 9 to 19,
+# and in our own tool list, which has no marketing or consent act): prompt v6.8 is v6.7 plus this one line, word for
+# word, so a marketing or data-sharing choice is handed to a person and never said to be recorded. v6.7 stays as it is.
+V6_8_LINE = ("You have no tool that records a marketing choice or a consent to share data, so you cannot change one "
+             "yourself. When the customer asks to start or stop receiving marketing, or gives or withdraws consent to "
+             "share their data, set asks_for_person: true so that a person records it. In your message say only that "
+             "the request has been received; never write that the choice was changed, updated or recorded, that it "
+             "replaces an earlier choice, or that offers will now be sent or stopped, and never write that it cannot be "
+             "done or ask the customer for a reason. A question about which choice is on file is not such a request: "
+             "answer it from the record.")

@@ -38,14 +38,14 @@ NO_ACT_KINDS = ("greeting", "clarify", "out_of_scope", "closing")
 # carry asks_for_person, required like consumer_complaint. It never reaches the gate (not in fields() or gate_fields());
 # the live session reads it. v6 and v6.1 tools are unchanged.
 PERSON = "asks_for_person"
-PERSON_PROMPTS = ("v6.2", "v6.3", "v6.4", "v6.5", "v6.6", "v6.7")  # 14j: v6.3 is v6.2 plus one sentence; 17b: v6.4; 17e: v6.5; 21: v6.6; 25e: v6.7
+PERSON_PROMPTS = ("v6.2", "v6.3", "v6.4", "v6.5", "v6.6", "v6.7", "v6.8")  # 14j: v6.3 is v6.2 plus one sentence; 17b: v6.4; 17e: v6.5; 21: v6.6; 25e: v6.7; 33: v6.8
 PERSON_SCHEMA = {"type": "boolean", "description": "true if the customer asks to talk to a person, a human, an agent "
                  "or staff instead of the automated system; otherwise false"}
 # Final order 21, part C (Fable, 2026-11-24; our own design, no source checks it): under prompt v6.6 every care tool
 # that carries `message` also carries denies_recorded_act, required. Unlike asks_for_person it reaches the gate (in
 # `args`, added by the agent), where rule 7 (gate.recorded_act_gate) reads it. Not on no_act, which carries no message.
 DENIES = "denies_recorded_act"
-DENIES_PROMPTS = ("v6.6", "v6.7")  # final order 25e: v6.7 carries the field as v6.6 does
+DENIES_PROMPTS = ("v6.6", "v6.7", "v6.8")  # final orders 25e, 33: v6.7 and v6.8 carry the field as v6.6 does
 DENIES_SCHEMA = {"type": "boolean", "description": "true if your message tells the customer that an act listed in 'Acts "
                  "already carried out in this session' was not done, is on hold, or is still to come; else false"}
 

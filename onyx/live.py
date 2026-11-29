@@ -37,7 +37,7 @@ from pathlib import Path
 from typing import Any
 
 from onyx import audit, cost, gate, identifiers, terms, tools
-from onyx.agents.base import ACTS_PROMPTS, CONVERSATION_CAP, PROMPT_V6_7, Proposal
+from onyx.agents.base import ACTS_PROMPTS, CONVERSATION_CAP, PROMPT_V6_8, Proposal
 from onyx.coordinator import (REASK_SUFFIX, WITHDRAWN_SCOPE, Coordinator, StepResult, check_acts_pair,
                               live_text)
 from onyx.model import Messages, Model, ModelResponse, Tools
@@ -83,8 +83,9 @@ def live_settings() -> dict[str, Any]:
     language by construction). Final order 28: lead_in on in live only (every recorded run was made without it).
     Final order 25e: care prompt v6.7 in live only (every recorded run was made on v6.6 or earlier). Final order 29:
     adviser_channel on in live only (every recorded run and earlier log was made without it). Final order 30:
-    deadline_rule_resolve on in live only (every recorded run and earlier log was made without it)."""
-    return {"retriever": "ctx2-bge-m3", "prompt": PROMPT_V6_7, "acts_record": True,
+    deadline_rule_resolve on in live only (every recorded run and earlier log was made without it). Final order 33:
+    care prompt v6.8 in live only (every recorded run was made on v6.6 or earlier)."""
+    return {"retriever": "ctx2-bge-m3", "prompt": PROMPT_V6_8, "acts_record": True,
             "adviser_reads_all": True, "adviser_reads_reasons": True,
             "dates_by_code": True, "facts_by_code": True, "message_by_code": True, "notice_by_code": True,
             "data_by_code": True, "notice_reask": True, "message_reask": True, "reask_same_act": True,
@@ -102,7 +103,7 @@ RULED_DIFFERENT = ("authority_hold", "sent_by_code", "gap_sweep", "reply_follows
                    "adviser_channel",  # final order 29
                    "deadline_rule_resolve",  # final order 30
                    "agreed_sentences",  # final order 25b-1
-                   "prompt",  # final order 25e: live on care v6.7, every recorded run on v6.6 or earlier
+                   "prompt",  # final orders 25e, 33: live on care v6.8, every recorded run on v6.6 or earlier
                    "source", "session", "subscriber", "spend_cap_usd", "max_chars", "no_act_cap", "conversation_cap",
                    "provider", "run")
 

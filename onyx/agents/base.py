@@ -39,6 +39,9 @@ the conversation block and before the "Step" line. No other agent is shown it.
 v6.7 (final order 25e, care only): v6.6 plus one line (care.V6_7_LINE), so a question about a product is answered
 with draft_reply, not filed as a sale. Everything else as v6.6: acts_record, both declared fields, the tools.
 
+v6.8 (final order 33 with amendment 1, care only): v6.7 plus one line (care.V6_8_LINE): care has no tool that records
+a marketing choice or a consent, so it hands such a request to a person. Everything else as v6.7.
+
 v7 (final order 9, adviser only, under the adviser_reads_all run flag): v6 plus three lines (Adviser.extra_lines_v6).
 Under the flag the adviser is also handed every clause in the verb lists its mandates.json `reads_lists_of` names
 (care's), after its own and before the search results, and is shown everything before its step in the session (the
@@ -66,7 +69,8 @@ PROMPT_V6_4 = "v6.4"  # final order 17b: v6.3 plus the later-cancel sentence; v6
 PROMPT_V6_5 = "v6.5"  # final order 17e: v6.4 plus the customer's-hours sentence; v6.4 stays as it is
 PROMPT_V6_6 = "v6.6"  # final order 21: v6.5 plus the done-acts sentence, under the acts_record run flag only
 PROMPT_V6_7 = "v6.7"  # final order 25e: v6.6 plus the ask-is-not-a-sale line; v6.6 stays as it is
-ACTS_PROMPTS = (PROMPT_V6_6, PROMPT_V6_7)  # final order 25e: v6.7 runs with acts_record as v6.6 does
+PROMPT_V6_8 = "v6.8"  # final order 33: v6.7 plus the choice-is-not-noted line; v6.7 stays as it is
+ACTS_PROMPTS = (PROMPT_V6_6, PROMPT_V6_7, PROMPT_V6_8)  # final orders 25e, 33: v6.7 and v6.8 run with acts_record as v6.6
 PROMPT_V7 = "v7"  # final order 9: the adviser only, under adviser_reads_all; v6 plus three lines
 CONVERSATION_CAP = 20  # messages of the chat so far shown to care (final order 5, B.2)
 # Final order 21, part A.3: the block's first line, word for word; then one line per act, or "(none)"

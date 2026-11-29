@@ -1635,3 +1635,15 @@ Moved from background (size): order 19 `runs.record(provider="itu-sandbox-bedroc
 - Top candidate: chat 2 seq 80, `propose_change` cancel carried out on one message. Others listed without judgment in the report. Two lines looking like real mobile numbers withheld.
 - Report-back `docs/report-back/2026-11-28-final-order-32-teammate-try.md`. No code, test, prompt or data file changed.
 
+
+## 2026-11-29: Final order 33 with amendment 1, a choice is not noted (wrap)
+
+- Branch `final-choice-not-noted` from `origin/final` at `fff774c`. Fit check stopped on V5 step 2 (key asks for the objection recorded on a care step); stop file `docs/report-back/2026-11-28-final-order-33-fit-check-stop.md`. Amendment 1 reworded the line, added a V5 mock test, changed the A/B bar, kept the client's 30 s and 2 attempts.
+- Built: `PROMPT_V6_8` in base.py, `V6_8_LINE` in care.py, live default v6.8, lists in runs.py, tools.py, coordinator.py; `tests/test_prompt_v6_8.py` (13 tests, red then green); `tests/test_prompt_v6_7.py` test 4 pinned to v6.7; skip lists widened for the new folder. Commit `c859b22` before any model call.
+- Run on our key (Sonnet 5.5): estimate USD 1.85, Iyas's go, spend USD 1.3862. A 9/9, B 4/4, C 2/2 and 2/2; turn_failed, reply_failed, tool_check_failed 0; chains and replays 17/17. Prints sha256 `43f89975...043bd`.
+- Suite after the runs first stopped by Claude Code for low memory at file 37 of 105 (0 failed); rerun in four foreground chunks on Iyas's 'rerun': 3062 passed, 0 failed, 5 skipped. gate_stops 59/59, gate.py unchanged.
+- Commit `4ce2072`, PR #50 into `final` open, not merged.
+- Moved here from background Open (2026-11-29):
+  - Final order 25b-1 (PR #48 merged into `final` as `e22f5ca`): live flag `agreed_sentences`; server `case_controls` and `route_refused`. G.3 eight of eight met on the Sandbox; detail in archive and `docs/report-back/2026-11-26-final-order-25b-1-words-buttons.md`.
+  - Final order 25b-1d (`4655ef2`): reason 'general' en/ar from the strings file, its source from stop 2 ruling 2, 'reply' source; `sentences.blocked` unchanged (stop 2 ruling 1). Suite 3044 passed, 0 failed; gate_stops 59 of 59. Report-back `docs/report-back/2026-11-26-final-order-25b-1d-general-reason.md`.
+  - Final order 25b-2 (look and mic, 2026-11-27): built in worktree `D:\Projects\engineering\onyx-look-mic`, branch `final-look-mic`; interim, see Next action. Main folder untouched for order 32.

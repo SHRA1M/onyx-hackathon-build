@@ -128,8 +128,8 @@ def test_3_asks_for_person_and_denies_recorded_act_are_required_on_v6_7_as_on_v6
 # --- 4: a new live session is on v6.7; an old log replays equal -------------------------------------------------------
 
 def test_4_a_new_live_session_writes_v6_7_on_run_start(tmp_path):
-    assert live.live_settings()["prompt"] == PROMPT_V6_7
-    session = _session(tmp_path, {"chat-S1-1-care": {"tool_calls": [_reply("Hello.")]}})
+    session = _session(tmp_path, {"chat-S1-1-care": {"tool_calls": [_reply("Hello.")]}},
+                       prompt=PROMPT_V6_7)  # final order 33: the live default moved to v6.8; this test pins v6.7
     start = session._events()[0]
     assert start["action"] == "run_start" and start["new_value"]["prompt_version"] == "v6.7"
     assert start["new_value"]["acts_record"] is True
@@ -144,7 +144,7 @@ def test_4_a_v6_6_log_replays_equal():
 
 def test_4_a_new_v6_7_log_replays_equal(tmp_path):
     session = _session(tmp_path, {"chat-S1-1-care": {"tool_calls": [_reply(
-        "You can add the UK roaming bundle, 7 days, at AED 95.")]}})
+        "You can add the UK roaming bundle, 7 days, at AED 95.")]}}, prompt=PROMPT_V6_7)  # final order 33: pinned
     session.say(ASK)
     recorded, replayed = live.replay(session.log_path)
     assert recorded == replayed and recorded

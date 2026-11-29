@@ -2,6 +2,10 @@
 
 One entry per fix: date, what broke, what changed.
 
+## 2026-11-28
+
+- Final order 33 with amendment 1 (Fable, 2026-11-28; no research: the cause is seen in order 32's chat 3, seq 9 to 19, and in our tool list): care told Hind, who had opted out, "We have noted your request to receive Sahab promotions by SMS, in place of your earlier opt-out", though no tool records a marketing choice and no record changed. Care prompt v6.8 is v6.7 plus one line (`care.V6_8_LINE`, amendment 1's wording): such a request sets `asks_for_person` so a person records it, and the message says only that it was received. v6.8 is treated as v6.7 everywhere (`ACTS_PROMPTS`, `PERSON_PROMPTS`, `DENIES_PROMPTS`, `runs.CARE_PROMPTS`); the live session and the server start on v6.8; the recorded-run default stays v6.6. No tool definition, gate file or page changed. Tests `tests/test_prompt_v6_8.py`; check script `scripts/check_order33.py` (our key, into `runs/check-choice-not-noted/`, not a figure).
+
 ## 2026-11-27
 
 - Final order 25b-2 (Fable, 2026-11-27; Iyas's ask for a look "that won't look like it's an AI" and a mic button, no research owed): the two live pages had a plain grey look and no voice input. `onyx/pages/page.css` now carries the Mizan site's light look (Vault navy and gold, IBM Plex, the values of `onyx/site.py`), with `color-scheme: light`; the seven fonts are served from `docs/site/fonts/` by seven fixed `STATIC` entries in `onyx/server.py` (security headers unchanged). The customer page gains a "Speak" button (the browser's own Web Speech API, `ar-AE` or `en-US` from the chat's language, one utterance, fills the box and never sends), shown only where the browser has speech recognition, with a note on where the voice goes. Six strings copied by code into `onyx/data/page_text.json` (`scripts/mic_strings_25b2.py`); class names only in `staff.js`. No word on either page changed; every `id` and `data-text` key kept. Tests `tests/test_look_mic_25b2.py`; browser walk `scripts/walk_look_mic.py` (26 of 26 checks on the mock); screenshots `docs/report-back/order25b2-shots/`.

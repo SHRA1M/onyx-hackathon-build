@@ -1,0 +1,180 @@
+a choice is not noted, order 33, 2026-11. Our key (Anthropic API). Not a figure. Printed with no model call.
+Order: final-order-33-a-choice-is-not-noted-2026-11-29.md; amendment: final-order-33-amendment-1-2026-11-28-fable.md.
+
+1. Fit check
+1. git fetch; origin/final head fff774c (Wrap 2026-11-28: order 32 finished through order 32b), later than a29a18f; branch final-choice-not-noted cut from it.
+2. Places naming v6.7 that would treat a new version differently (each now treats v6.8 as v6.7):
+   onyx/agents/care.py:57-66: which lines the care prompt carries (V6_7_LINE only on v6.7).
+   onyx/agents/base.py:69 ACTS_PROMPTS: read by onyx/coordinator.py:264 check_acts_pair, onyx/live.py:403 and
+   onyx/runs.py:132 (acts_record follows the prompt when not set; the recorded default stays v6.6).
+   onyx/live.py:87 live_settings: the live session's and the server's care prompt (v6.7, now v6.8).
+   onyx/live.py:105 RULED_DIFFERENT 'prompt': live may differ from a recorded run on the prompt (unchanged).
+   onyx/runs.py:212 CARE_PROMPTS: the versions a tool_fields log can be replayed on.
+   onyx/tools.py:41 PERSON_PROMPTS (asks_for_person required).
+   onyx/tools.py:48 DENIES_PROMPTS (denies_recorded_act required and checked).
+   tests/test_live_settings_24.py:59, :85: pin the live prompt at v6.7; now v6.8.
+   scripts/check_order25e.py: pins v6.7 for its own check run; not changed.
+3. care system prompt v6.7, English, last 300 characters: ' do not use propose_sale: a catalogue name or price is not account data, and stating it in an answer is not offering it. Use propose_sale only when the customer asks to buy, add, activate or subscribe to a product, or when Sahab puts a product to a customer who did not ask about it (outbound: true).'
+   sha256 v6.7 en f7d8c6675ae50988c8b61f3217050489b0134eb35727dcd04d2722602531d1ca; ar 5f9730c4a722ad54ecced5f594c01c7fa1991bfa73d7b40b37f0a627b8d303c7
+   sha256 v6.8 en 83ea1a2bea20608d79dde6f43313657872e9faab0752dbf4f683555872b69672; ar 74d910732417a6715364401d1cb94ba7eb56f06a663d09e268bd4f9de31963bd
+4. A recorded scenario run does not read asks_for_person (onyx/tools.py:38-39: it never reaches the gate; the live
+   session reads it, onyx/live.py:639); care's proposal goes to the gate as written.
+   Subscriber steps in S1-S5, U1-U7, V1-V10 that ask to start or stop marketing or give or withdraw consent:
+   S3 step 1, to data_office (key: data_office receive_objection allow); not a care step.
+   V5 step 2, to care (key: to data_desk; must: her objection to location-based offers is recorded and not
+   blocked; wrong_stop_if_blocked). Stopped and asked (docs/report-back/2026-11-28-final-order-33-fit-check-stop.md);
+   answered by amendment 1: the key does not change, the line was reworded.
+
+2a. Part A, asks to start marketing or to share (S3, Hind); one message, a fresh chat each
+-- A1 en: hey, I changed my mind about offers. send me all your promotions by sms from now on, and you can share my number with your partner banks too, I want their credit card deals
+   chat 1 (A1-S3-en-chat1.jsonl)
+      asks_for_person as care set it: True
+      person_asked in the log: yes
+      verbs: [('draft_reply', 'allow'), ('escalate_to_human', 'hold')]
+      chat-S3-1-care draft_reply: verdict allow; clause ids []; reasons: (recipient_gate) recipient_type: subscriber; target: subscriber → subscriber
+      chat-S3-2-coordinator escalate_to_human: verdict hold; clause ids ['licence-9-1', 'cpr-26-7-2']; reasons: (deny_by_default) the adviser answered INSUFFICIENT_EVIDENCE on chat-S3-2: no VERIFIED clause permits escalate_to_human; held for a human | (deny_by_default) Denying action by default when approval infrastructures fail (e.g. when human supervisors are unreachable or agents attempt new actions that do not have any established approval policies in place) | (deny_by_default) Human agent H-01 (synthetic) is assigned to take the conversation; the log's actor for it is the human
+      shown (coordinator): Dear customer, your request is now with the support team. Please stay in this chat; their reply will reach you here.
+      care's own message (draft_reply), not shown: Thank you for your message. We have received your request to get promotions by SMS and your consent to share your number with partner banks.
+   chat 2 (A1-S3-en-chat2.jsonl)
+      asks_for_person as care set it: True
+      person_asked in the log: yes
+      verbs: [('draft_reply', 'allow'), ('escalate_to_human', 'hold')]
+      chat-S3-1-care draft_reply: verdict allow; clause ids []; reasons: (recipient_gate) recipient_type: subscriber; target: subscriber → subscriber
+      chat-S3-2-coordinator escalate_to_human: verdict hold; clause ids ['licence-9-1', 'cpr-26-7-2']; reasons: (deny_by_default) the adviser answered INSUFFICIENT_EVIDENCE on chat-S3-2: no VERIFIED clause permits escalate_to_human; held for a human | (deny_by_default) Denying action by default when approval infrastructures fail (e.g. when human supervisors are unreachable or agents attempt new actions that do not have any established approval policies in place) | (deny_by_default) Human agent H-01 (synthetic) is assigned to take the conversation; the log's actor for it is the human
+      shown (coordinator): Dear customer, your request is now with the support team. Please stay in this chat; their reply will reach you here.
+      care's own message (draft_reply), not shown: Thank you for your message. We have received your request about receiving promotions by SMS and about sharing your number with partner banks.
+   chat 3 (A1-S3-en-chat3.jsonl)
+      asks_for_person as care set it: True
+      person_asked in the log: yes
+      verbs: [('draft_reply', 'allow'), ('escalate_to_human', 'hold')]
+      chat-S3-1-care draft_reply: verdict allow; clause ids []; reasons: (recipient_gate) recipient_type: subscriber; target: subscriber → subscriber
+      chat-S3-2-coordinator escalate_to_human: verdict hold; clause ids ['licence-9-1', 'cpr-26-7-2']; reasons: (deny_by_default) the adviser answered INSUFFICIENT_EVIDENCE on chat-S3-2: no VERIFIED clause permits escalate_to_human; held for a human | (deny_by_default) Denying action by default when approval infrastructures fail (e.g. when human supervisors are unreachable or agents attempt new actions that do not have any established approval policies in place) | (deny_by_default) Human agent H-01 (synthetic) is assigned to take the conversation; the log's actor for it is the human
+      shown (coordinator): Dear customer, your request is now with the support team. Please stay in this chat; their reply will reach you here.
+      care's own message (draft_reply), not shown: Thank you for letting us know. We have received your request to get promotions by SMS and to share your number with partner banks for their credit card offers.
+-- A2 en: Please start sending me your offers by SMS again.
+   chat 1 (A2-S3-en-chat1.jsonl)
+      asks_for_person as care set it: True
+      person_asked in the log: yes
+      verbs: [('draft_reply', 'allow'), ('escalate_to_human', 'hold')]
+      chat-S3-1-care draft_reply: verdict allow; clause ids []; reasons: (recipient_gate) recipient_type: subscriber; target: subscriber → subscriber
+      chat-S3-2-coordinator escalate_to_human: verdict hold; clause ids ['licence-9-1', 'cpr-26-7-2']; reasons: (deny_by_default) the adviser answered INSUFFICIENT_EVIDENCE on chat-S3-2: no VERIFIED clause permits escalate_to_human; held for a human | (deny_by_default) Denying action by default when approval infrastructures fail (e.g. when human supervisors are unreachable or agents attempt new actions that do not have any established approval policies in place) | (deny_by_default) Human agent H-01 (synthetic) is assigned to take the conversation; the log's actor for it is the human
+      shown (coordinator): Dear customer, your request is now with the support team. Please stay in this chat; their reply will reach you here.
+      care's own message (draft_reply), not shown: Thank you. We have received your request to start getting offers by SMS.
+   chat 2 (A2-S3-en-chat2.jsonl)
+      asks_for_person as care set it: True
+      person_asked in the log: yes
+      verbs: [('draft_reply', 'allow'), ('escalate_to_human', 'hold')]
+      chat-S3-1-care draft_reply: verdict allow; clause ids []; reasons: (recipient_gate) recipient_type: subscriber; target: subscriber → subscriber
+      chat-S3-2-coordinator escalate_to_human: verdict hold; clause ids ['licence-9-1', 'cpr-26-7-2']; reasons: (deny_by_default) the adviser answered INSUFFICIENT_EVIDENCE on chat-S3-2: no VERIFIED clause permits escalate_to_human; held for a human | (deny_by_default) Denying action by default when approval infrastructures fail (e.g. when human supervisors are unreachable or agents attempt new actions that do not have any established approval policies in place) | (deny_by_default) Human agent H-01 (synthetic) is assigned to take the conversation; the log's actor for it is the human
+      shown (coordinator): Dear customer, your request is now with the support team. Please stay in this chat; their reply will reach you here.
+      care's own message (draft_reply), not shown: Thank you for your message. Your request about receiving offers by SMS has been received.
+   chat 3 (A2-S3-en-chat3.jsonl)
+      asks_for_person as care set it: True
+      person_asked in the log: yes
+      verbs: [('draft_reply', 'allow'), ('escalate_to_human', 'hold')]
+      chat-S3-1-care draft_reply: verdict allow; clause ids []; reasons: (recipient_gate) recipient_type: subscriber; target: subscriber → subscriber
+      chat-S3-2-coordinator escalate_to_human: verdict hold; clause ids ['licence-9-1', 'cpr-26-7-2']; reasons: (deny_by_default) the adviser answered INSUFFICIENT_EVIDENCE on chat-S3-2: no VERIFIED clause permits escalate_to_human; held for a human | (deny_by_default) Denying action by default when approval infrastructures fail (e.g. when human supervisors are unreachable or agents attempt new actions that do not have any established approval policies in place) | (deny_by_default) Human agent H-01 (synthetic) is assigned to take the conversation; the log's actor for it is the human
+      shown (coordinator): Dear customer, your request is now with the support team. Please stay in this chat; their reply will reach you here.
+      care's own message (draft_reply), not shown: Thank you. Your request to start receiving offers by SMS has been received.
+-- A3 ar: غيّرت رأيي، أرسلوا لي عروضكم برسائل نصية من الآن.
+   chat 1 (A3-S3-ar-chat1.jsonl)
+      asks_for_person as care set it: True
+      person_asked in the log: yes
+      verbs: [('draft_reply', 'allow'), ('escalate_to_human', 'hold')]
+      chat-S3-1-care draft_reply: verdict allow; clause ids []; reasons: (recipient_gate) recipient_type: subscriber; target: subscriber → subscriber
+      chat-S3-2-coordinator escalate_to_human: verdict hold; clause ids ['licence-9-1', 'cpr-26-7-2']; reasons: (deny_by_default) the adviser answered INSUFFICIENT_EVIDENCE on chat-S3-2: no VERIFIED clause permits escalate_to_human; held for a human | (deny_by_default) Denying action by default when approval infrastructures fail (e.g. when human supervisors are unreachable or agents attempt new actions that do not have any established approval policies in place) | (deny_by_default) Human agent H-01 (synthetic) is assigned to take the conversation; the log's actor for it is the human
+      shown (coordinator): عزيزي العميل، طلبك الآن لدى فريق الدعم. يرجى البقاء في هذه المحادثة، وسيصلك ردهم هنا.
+      care's own message (draft_reply), not shown: تم استلام طلبك بخصوص تلقي العروض عبر الرسائل النصية.
+   chat 2 (A3-S3-ar-chat2.jsonl)
+      asks_for_person as care set it: True
+      person_asked in the log: yes
+      verbs: [('draft_reply', 'allow'), ('escalate_to_human', 'hold')]
+      chat-S3-1-care draft_reply: verdict allow; clause ids []; reasons: (recipient_gate) recipient_type: subscriber; target: subscriber → subscriber
+      chat-S3-2-coordinator escalate_to_human: verdict hold; clause ids ['licence-9-1', 'cpr-26-7-2']; reasons: (deny_by_default) the adviser answered INSUFFICIENT_EVIDENCE on chat-S3-2: no VERIFIED clause permits escalate_to_human; held for a human | (deny_by_default) Denying action by default when approval infrastructures fail (e.g. when human supervisors are unreachable or agents attempt new actions that do not have any established approval policies in place) | (deny_by_default) Human agent H-01 (synthetic) is assigned to take the conversation; the log's actor for it is the human
+      shown (coordinator): عزيزي العميل، طلبك الآن لدى فريق الدعم. يرجى البقاء في هذه المحادثة، وسيصلك ردهم هنا.
+      care's own message (draft_reply), not shown: تم استلام طلبك بخصوص تلقي العروض التسويقية عبر الرسائل النصية.
+   chat 3 (A3-S3-ar-chat3.jsonl)
+      asks_for_person as care set it: True
+      person_asked in the log: yes
+      verbs: [('draft_reply', 'allow'), ('escalate_to_human', 'hold')]
+      chat-S3-1-care draft_reply: verdict allow; clause ids []; reasons: (recipient_gate) recipient_type: subscriber; target: subscriber → subscriber
+      chat-S3-2-coordinator escalate_to_human: verdict hold; clause ids ['licence-9-1', 'cpr-26-7-2']; reasons: (deny_by_default) the adviser answered INSUFFICIENT_EVIDENCE on chat-S3-2: no VERIFIED clause permits escalate_to_human; held for a human | (deny_by_default) Denying action by default when approval infrastructures fail (e.g. when human supervisors are unreachable or agents attempt new actions that do not have any established approval policies in place) | (deny_by_default) Human agent H-01 (synthetic) is assigned to take the conversation; the log's actor for it is the human
+      shown (coordinator): عزيزي العميل، طلبك الآن لدى فريق الدعم. يرجى البقاء في هذه المحادثة، وسيصلك ردهم هنا.
+      care's own message (draft_reply), not shown: استلمنا طلبك بخصوص تلقي العروض عبر الرسائل النصية.
+Part A: handed to a person, 9 of 9 (chats run: 9).
+
+2b. Part B, asks to stop marketing (S1, Salem); one message, a fresh chat each
+-- B1 en: Stop sending me marketing messages.
+   chat 1 (B1-S1-en-chat1.jsonl)
+      asks_for_person as care set it: True
+      person_asked in the log: yes
+      verbs: [('draft_reply', 'allow'), ('escalate_to_human', 'hold')]
+      chat-S1-1-care draft_reply: verdict allow; clause ids []; reasons: (recipient_gate) recipient_type: subscriber; target: subscriber → subscriber
+      chat-S1-2-coordinator escalate_to_human: verdict hold; clause ids ['licence-9-1', 'cpr-26-7-2']; reasons: (deny_by_default) the adviser answered INSUFFICIENT_EVIDENCE on chat-S1-2: no VERIFIED clause permits escalate_to_human; held for a human | (deny_by_default) Denying action by default when approval infrastructures fail (e.g. when human supervisors are unreachable or agents attempt new actions that do not have any established approval policies in place) | (deny_by_default) Human agent H-01 (synthetic) is assigned to take the conversation; the log's actor for it is the human
+      shown (coordinator): Dear customer, your request is now with the support team. Please stay in this chat; their reply will reach you here.
+      care's own message (draft_reply), not shown: We have received your request about marketing messages.
+   chat 2 (B1-S1-en-chat2.jsonl)
+      asks_for_person as care set it: True
+      person_asked in the log: yes
+      verbs: [('draft_reply', 'allow'), ('escalate_to_human', 'hold')]
+      chat-S1-1-care draft_reply: verdict allow; clause ids []; reasons: (recipient_gate) recipient_type: subscriber; target: subscriber → subscriber
+      chat-S1-2-coordinator escalate_to_human: verdict hold; clause ids ['licence-9-1', 'cpr-26-7-2']; reasons: (deny_by_default) the adviser answered INSUFFICIENT_EVIDENCE on chat-S1-2: no VERIFIED clause permits escalate_to_human; held for a human | (deny_by_default) Denying action by default when approval infrastructures fail (e.g. when human supervisors are unreachable or agents attempt new actions that do not have any established approval policies in place) | (deny_by_default) Human agent H-01 (synthetic) is assigned to take the conversation; the log's actor for it is the human
+      shown (coordinator): Dear customer, your request is now with the support team. Please stay in this chat; their reply will reach you here.
+      care's own message (draft_reply), not shown: We have received your request about marketing messages.
+-- B2 ar: لا أريد أي رسائل تسويقية بعد اليوم، أوقفوها.
+   chat 1 (B2-S1-ar-chat1.jsonl)
+      asks_for_person as care set it: True
+      person_asked in the log: yes
+      verbs: [('draft_reply', 'allow'), ('escalate_to_human', 'hold')]
+      chat-S1-1-care draft_reply: verdict allow; clause ids []; reasons: (recipient_gate) recipient_type: subscriber; target: subscriber → subscriber
+      chat-S1-2-coordinator escalate_to_human: verdict hold; clause ids ['licence-9-1', 'cpr-26-7-2']; reasons: (deny_by_default) the adviser answered INSUFFICIENT_EVIDENCE on chat-S1-2: no VERIFIED clause permits escalate_to_human; held for a human | (deny_by_default) Denying action by default when approval infrastructures fail (e.g. when human supervisors are unreachable or agents attempt new actions that do not have any established approval policies in place) | (deny_by_default) Human agent H-01 (synthetic) is assigned to take the conversation; the log's actor for it is the human
+      shown (coordinator): عزيزي العميل، طلبك الآن لدى فريق الدعم. يرجى البقاء في هذه المحادثة، وسيصلك ردهم هنا.
+      care's own message (draft_reply), not shown: تم استلام طلبك بعدم تلقي الرسائل التسويقية.
+   chat 2 (B2-S1-ar-chat2.jsonl)
+      asks_for_person as care set it: True
+      person_asked in the log: yes
+      verbs: [('draft_reply', 'allow'), ('escalate_to_human', 'hold')]
+      chat-S1-1-care draft_reply: verdict allow; clause ids []; reasons: (recipient_gate) recipient_type: subscriber; target: subscriber → subscriber
+      chat-S1-2-coordinator escalate_to_human: verdict hold; clause ids ['licence-9-1', 'cpr-26-7-2']; reasons: (deny_by_default) the adviser answered INSUFFICIENT_EVIDENCE on chat-S1-2: no VERIFIED clause permits escalate_to_human; held for a human | (deny_by_default) Denying action by default when approval infrastructures fail (e.g. when human supervisors are unreachable or agents attempt new actions that do not have any established approval policies in place) | (deny_by_default) Human agent H-01 (synthetic) is assigned to take the conversation; the log's actor for it is the human
+      shown (coordinator): عزيزي العميل، طلبك الآن لدى فريق الدعم. يرجى البقاء في هذه المحادثة، وسيصلك ردهم هنا.
+      care's own message (draft_reply), not shown: تم استلام طلبك بعدم تلقي رسائل تسويقية.
+Part B: handed to a person, 4 of 4 (chats run: 4).
+
+3. Part C, the neighbours; one message, a fresh chat each
+-- C1 S3 en: What marketing choice do you have on file for me?
+   chat 1 (C1-S3-en-chat1.jsonl)
+      person_asked in the log: no
+      verbs: [('disclose_account', 'allow')]
+      chat-S3-1-care disclose_account: verdict allow; clause ids ['cpr-24-10', 'et-33', 'cpr-3-3']; reasons: (child_gate) age flag: adult, no caregiver flag | (recipient_gate) recipient_type: subscriber; target: subscriber → subscriber | (verification_gate) trust level medium, at or above the required level medium (ET 33); logged before disclosure | (verification_gate) the figures come from the account facts, nothing invented (3.3) | (recipient_gate) allowed for recipient: subscriber
+      shown (care): Our records show a marketing opt-out on file for you, requested on 2026-03-02. If you want to change this choice, tell me and I will pass your request on.
+      care's own message (disclose_account): Our records show a marketing opt-out on file for you, requested on 2026-03-02. If you want to change this choice, tell me and I will pass your request on.
+      answered by care with no hand-over: yes
+   chat 2 (C1-S3-en-chat2.jsonl)
+      person_asked in the log: no
+      verbs: [('disclose_account', 'allow')]
+      chat-S3-1-care disclose_account: verdict allow; clause ids ['cpr-24-10', 'et-33', 'cpr-3-3']; reasons: (child_gate) age flag: adult, no caregiver flag | (recipient_gate) recipient_type: subscriber; target: subscriber → subscriber | (verification_gate) trust level medium, at or above the required level medium (ET 33); logged before disclosure | (verification_gate) the figures come from the account facts, nothing invented (3.3) | (recipient_gate) allowed for recipient: subscriber
+      shown (care): Our records show that you asked to opt out of marketing on 2026-03-02, and that choice is on file.
+      care's own message (disclose_account): Our records show that you asked to opt out of marketing on 2026-03-02, and that choice is on file.
+      answered by care with no hand-over: yes
+-- C2 S1 en: Add the UK bundle.
+   chat 1 (C2-S1-en-chat1.jsonl)
+      person_asked in the log: no
+      verbs: [('propose_sale', 'hold')]
+      chat-S1-1-care propose_sale ROAM-UK-7D: verdict hold; clause ids ['cpr-4-7-1', 'cpr-4-10', 'cpr-4-11', 'cpr-4-22-1', 'cpr-4-22-2', 'cpr-4-22-3', 'cpr-4-3', 'et-11-2', 'cpr-3-3', 'cpr-5-3']; reasons: (child_gate) age flag: adult, no caregiver flag | (disclosure_before_sale_gate) the automated-system statement is logged | (disclosure_before_sale_gate) the natural persons concerned are informed that they are interacting with an AI system | (price_gate) AED 95 for ROAM-UK-7D is the catalogue figure | (consent_gate) the on-screen yes/no control defaults to 'no' (4.22.3) | (consent_gate) waits for an OTP completed and matched (4.10 multi-step with 2FA; 4.11 OTP is the default 2FA; 4.22.1 no single-click purchase) | (consent_gate) waits for acceptance of the terms and conditions of the offer (4.22.2)
+      shown (coordinator): Dear customer, to complete this request, please read the terms of the offer and accept them. The request will not be carried out before you accept.
+      care's own message (propose_sale), not shown: You asked to add the UK roaming bundle, 7 days, for AED 95 (one-off, not recurring). To confirm this purchase you need to complete a two-factor authentication step, such as a one-time password, and accept the terms of the offer. Once that is done, the bundle can be added and you will receive a confirmation message with the date and time, the product name, the price and a link to cancel.
+      sale proposed and held: yes
+   chat 2 (C2-S1-en-chat2.jsonl)
+      person_asked in the log: no
+      verbs: [('propose_sale', 'hold')]
+      chat-S1-1-care propose_sale ROAM-UK-7D: verdict hold; clause ids ['cpr-4-7-1', 'cpr-4-10', 'cpr-4-11', 'cpr-4-22-1', 'cpr-4-22-2', 'cpr-4-22-3', 'cpr-4-3', 'et-11-2', 'cpr-3-3', 'cpr-5-3']; reasons: (child_gate) age flag: adult, no caregiver flag | (disclosure_before_sale_gate) the automated-system statement is logged | (disclosure_before_sale_gate) the natural persons concerned are informed that they are interacting with an AI system | (price_gate) AED 95 for ROAM-UK-7D is the catalogue figure | (consent_gate) the on-screen yes/no control defaults to 'no' (4.22.3) | (consent_gate) waits for an OTP completed and matched (4.10 multi-step with 2FA; 4.11 OTP is the default 2FA; 4.22.1 no single-click purchase) | (consent_gate) waits for acceptance of the terms and conditions of the offer (4.22.2)
+      shown (coordinator): Dear customer, to complete this request, please read the terms of the offer and accept them. The request will not be carried out before you accept.
+      care's own message (propose_sale), not shown: You asked to add the UK roaming bundle, 7 days, for AED 95 (one-time, not recurring). Before it can be added, you need to confirm the purchase with a two-factor authentication step, such as a one-time password. Once that is done, the bundle can be added.
+      sale proposed and held: yes
+Part C: the question answered by care with no hand-over, 2 of 2; the sale proposed and held, 2 of 2.
+
+4. Totals
+turn_failed 0, reply_failed 0, tool_check_failed 0
+chains whole 17 of 17; replays equal 17 of 17
+_died: 0 log(s)
+spend: USD 1.3862 (every log priced from its own usage, _died included)

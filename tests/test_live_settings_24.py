@@ -56,7 +56,7 @@ def _diff(live_start, recorded_start):
 
 def test_a1_the_settings_hold_the_measured_values():
     s = live.live_settings()
-    assert s["retriever"] == "ctx2-bge-m3" and s["prompt"] == "v6.7" and s["acts_record"] is True  # final order 25e
+    assert s["retriever"] == "ctx2-bge-m3" and s["prompt"] == "v6.8" and s["acts_record"] is True  # final order 25e; v6.8, final order 33
     assert s["adviser_reads_all"] is True and s["adviser_reads_reasons"] is True
     assert s["authority_hold"] is False and s["sent_by_code"] is True and s["gap_sweep"] is False
 
@@ -82,7 +82,7 @@ def test_a5_a_live_start_equals_a_recorded_start_but_for_the_ruled_fields(tmp_pa
           f"\ndiffer: {sorted(differ)}")
     assert differ <= set(live.RULED_DIFFERENT), sorted(differ - set(live.RULED_DIFFERENT))
     assert live_start["retriever"] == "ctx2-bge-m3" and live_start["adviser_prompt"] == "v7"
-    assert live_start["adviser_reads_all"] is True and live_start["prompt_version"] == "v6.7"  # final order 25e
+    assert live_start["adviser_reads_all"] is True and live_start["prompt_version"] == "v6.8"  # final order 25e; v6.8, final order 33
     assert "authority_hold" not in live_start and recorded_start["authority_hold"] is True
 
 
