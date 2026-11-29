@@ -108,7 +108,7 @@ def record(source: str, root: str | Path, scenarios: tuple[str, ...] = SCENARIOS
            cancel_by_subscriber: bool = True, complaint_to_subscriber: bool = True,
            adviser_reads_reasons: bool | None = None, provider: str | None = None,
            max_runs: int | None = None, acts_record: bool | None = None,
-           gap_sweep: bool = False) -> list[Path]:
+           gap_sweep: bool = False, lead_in: bool = False, deadline_rule_resolve: bool = False) -> list[Path]:
     """A live run stops before any call when the key has no value (MissingModelKey) or when the spend guard
     refuses (cost.SpendRefused), and between runs once the recorded spend reaches USD 45 or this batch's spend
     reaches max_usd; it then prints the runs not recorded. `retriever` is what the live run, the plan and the guard
@@ -124,7 +124,8 @@ def record(source: str, root: str | Path, scenarios: tuple[str, ...] = SCENARIOS
     cancel_by_subscriber and complaint_to_subscriber (final order 17f): the same.
     adviser_reads_reasons (final order 18): on for every new run with adviser_reads_all unless set False.
     acts_record (final order 21): on with care prompt v6.6 (the default) unless set; the pair is checked before any
-    model is made, and a mismatch is refused.
+    model is made, and a mismatch is refused. lead_in and deadline_rule_resolve (final order 35a): off unless set,
+    handed to the Coordinator unchanged; off, run_start is as before.
     skip_existing keeps a recorded run and records only the missing ones (after a run died; move its partial log
     out first); without it an existing run raises."""
     from onyx import coordinator, scripted
@@ -178,7 +179,9 @@ def record(source: str, root: str | Path, scenarios: tuple[str, ...] = SCENARIOS
                                       adviser_reads_reasons=(adviser_reads_all if adviser_reads_reasons is None
                                                              else adviser_reads_reasons),  # final order 18
                                       acts_record=acts,  # final order 21
-                                      gap_sweep=gap_sweep)  # final order 22: off unless asked for
+                                      gap_sweep=gap_sweep,  # final order 22: off unless asked for
+                                      lead_in=lead_in,  # final order 35a: handed on unchanged
+                                      deadline_rule_resolve=deadline_rule_resolve)  # final order 35a: the same
         run.start(source=source, model=model_id, run=n, retrieval="kb_main" if source == "live" else "scripted",
                   prompt=prompt if tool_fields else PROMPT_VERSION, **named)
         run.run()
