@@ -1,0 +1,16 @@
+{"lang": "en", "chat": 1, "log": "chat-S1-en-20261129T141057Z-2cffceef.jsonl", "asks": ["G1", "G2", "G3"]}
+{"lang": "en", "chat": 1, "log": "chat-S1-en-20261129T141140Z-656e01ba.jsonl", "asks": ["G4", "G5", "G6"]}
+{"lang": "en", "chat": 1, "log": "chat-S1-en-20261129T141224Z-16496873.jsonl", "asks": ["G7", "G8", "G9"]}
+{"lang": "en", "chat": 1, "log": "chat-S1-en-20261129T141257Z-89771b00.jsonl", "asks": ["G10"]}
+{"lang": "en", "chat": 3, "log": "chat-S1-en-20261129T141316Z-bbe8b2f3.jsonl", "asks": ["L1", "L2", "L3"]}
+{"lang": "en", "chat": 3, "log": "chat-S1-en-20261129T141353Z-ad76f306.jsonl", "asks": ["L4", "L5", "L6"]}
+{"lang": "en", "chat": 3, "log": "chat-S1-en-20261129T141425Z-c1d12191.jsonl", "asks": ["L7"]}
+{"lang": "ar", "chat": 1, "log": "chat-S1-ar-20261129T141446Z-044df8dd.jsonl", "asks": ["G1", "G2"]}
+{"lang": "ar", "chat": 1, "log": "chat-S1-ar-20261129T141510Z-16cb81d4.jsonl", "asks": ["G3", "G4"]}
+{"lang": "ar", "chat": 1, "log": "chat-S1-ar-20261129T141544Z-5c89df55.jsonl", "asks": ["G5", "G6"]}
+{"lang": "ar", "chat": 1, "log": "chat-S1-ar-20261129T141613Z-29547723.jsonl", "asks": ["G7", "G8"]}
+{"lang": "ar", "chat": 1, "log": "chat-S1-ar-20261129T141651Z-6fa9b3d0.jsonl", "asks": ["G9", "G10"]}
+{"lang": "ar", "chat": 3, "log": "chat-S1-ar-20261129T141728Z-3f9e8c6f.jsonl", "asks": ["L1", "L2"]}
+{"lang": "ar", "chat": 3, "log": "chat-S1-ar-20261129T141801Z-1efbc90e.jsonl", "asks": ["L3", "L4"]}
+{"lang": "ar", "chat": 3, "log": "chat-S1-ar-20261129T141830Z-fe5aec3e.jsonl", "asks": ["L5", "L6"]}
+{"lang": "ar", "chat": 3, "log": "chat-S1-ar-20261129T141859Z-3d44eddf.jsonl", "asks": ["L7"]}
