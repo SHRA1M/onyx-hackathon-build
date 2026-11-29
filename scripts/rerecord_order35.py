@@ -81,12 +81,13 @@ PARTS = tuple(FOLDERS)
 CHAT_PARTS = ("1a", "1b", "1c")
 SERVER_PARTS = ("1b", "1c")
 GROUP = {"1a": "1", "1b": "1", "1c": "1", "2": "2-4", "3": "2-4", "4": "2-4", "5": "5"}
-CAPS = {"1": 9.0, "2-4": 13.0, "5": 8.0}  # Build 2
+CAPS = {"1": 12.0, "2-4": 13.0, "5": 8.0}  # Build 2; part 1 USD 12 (stop 1 answer, Q3)
 STOP_SHARE = 0.9
-TOTAL_STOP_USD = 30.0  # fit check 8: an estimate above this stops the order
+TOTAL_STOP_USD = 30.0  # stop 1 answer, Q3: a part whose estimate plus the spend so far is above it is refused
+SPLIT_USD = 0.40  # stop 1 answer, Q1: part 1c's chats split, in set order, into chats estimated at or below this
 MODEL, RETRIEVER = "claude-sonnet-5-5", "ctx2-bge-m3"
 MARGIN = 1.10
-BATCH_TIMEOUT_S = 60  # Build 1: 60 s a call, every part
+BATCH_TIMEOUT_S = 60  # Build 1: 60 s a call, parts 2 to 5 only (stop 1 answer, departure 1: part 1 sets no clock)
 S_SCENARIOS, U_SCENARIOS, LANGS = rr.S_SCENARIOS, rr.U_SCENARIOS, ("en", "ar")
 V_SCENARIOS = o16.SCENARIOS
 OK, TEST_CALL_FAILED, CAPPED, REFUSED, SOURCE_DIFFERS, WRONG_MODEL, ESTIMATE_OVER, DIED, NOT_RECORDED, \
@@ -315,6 +316,9 @@ def estimate() -> tuple[dict[str, float], float, list[str]]:
     for part, (what, paths) in _basis().items():
         calls, pin, pout, usd = _priced(paths)
         per[part] = round(usd * MARGIN, 4)
+        if part == "1c":  # stop 1, Q1: the split chats, each with its own first message
+            per[part] = round(sum(c["usd"] for c in split_1c()), 4)
+            what += f", split into {len(split_1c())} chats, each one's first message priced again"
         lines.append(f"estimate, part {part}: USD {per[part]:.2f} ({len(paths)} logs of {what}: {calls} calls, {pin} "
                      f"tokens in, {pout} out, at USD 2 / 10 per MTok, plus 10 percent)")
     calls, pin, pout, usd = _priced(sorted((RUNS / "check-choice-not-noted").glob("*.jsonl")))
@@ -329,24 +333,75 @@ def estimate() -> tuple[dict[str, float], float, list[str]]:
     return per, total, lines
 
 
+# --- part 1c's split (stop 1 answer, Q1) -----------------------------------------------------------------------------
+
+def _rid_step(rid: str) -> int:
+    return int(str(rid).split("-")[2])  # chat-S1-<step>-<agent>[-retry]
+
+
+def ask_costs_1c() -> dict[tuple[str, int], dict[str, Any]]:
+    """Per order 31 chat (chat 1 and chat 3, each language), from its Sandbox log: the customer's first message (step 1,
+    every attempt) and each ask (step 2 on, in the order asked), priced at our key's price, plus 10 percent."""
+    base = RUNS / "check-regulator"
+    out = {}
+    for c in (json.loads(x) for x in (base / "chats.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()):
+        if c["chat"] not in (1, 3):
+            continue
+        usd: dict[int, float] = {}
+        for e in _events(base / c["log"]):
+            if e.get("model_response") is not None:
+                u = cost.call_usage([e])[0] or (0, 0)
+                n = _rid_step(e["model_request_id"])
+                usd[n] = usd.get(n, 0.0) + (cost.cost_usd(MODEL, *u) or 0.0) * MARGIN
+        out[(c["lang"], c["chat"])] = {"say": usd.get(1, 0.0),
+                                       "asks": [(q, usd.get(i + 2, 0.0)) for i, q in enumerate(c["asks"])]}
+    return out
+
+
+def split_1c() -> list[dict[str, Any]]:
+    """Each chat of PART_1C split in the set's order into chats estimated at or below SPLIT_USD (the first message and
+    the asks). Nothing is dropped, moved or reworded; each new chat starts as the old one did."""
+    costs, pieces = ask_costs_1c(), []
+    for lang, k in [tuple(c) for c in PART_1C["chats"]]:
+        say, by_q = costs[(lang, k)]["say"], dict(costs[(lang, k)]["asks"])
+        asks, usd, j, before = [], say, 1, 0
+        for q in PART_1C["order"][str(k)]:
+            if asks and usd + by_q[q] > SPLIT_USD:
+                pieces.append({"lang": lang, "k": k, "j": j, "asks": asks, "usd": round(usd, 4), "offset": before})
+                before, asks, usd, j = before + len(asks), [], say, j + 1
+            asks.append(q)
+            usd += by_q[q]
+        pieces.append({"lang": lang, "k": k, "j": j, "asks": asks, "usd": round(usd, 4), "offset": before})
+    return pieces
+
+
+def split_lines() -> list[str]:
+    return [f"part 1c split: {p['lang']} chat {p['k']}.{p['j']}: asks {p['asks']}, estimate USD {p['usd']:.4f}"
+            + (f"  <- ABOVE USD {SPLIT_USD:.2f}" if p["usd"] > SPLIT_USD else "") for p in split_1c()]
+
+
 # --- the mock (Build 6): each cell answered from the same cell's earlier log -----------------------------------------
 
 class RecordedMock(MockModel):
     """A scripted mock: answers each request id from an earlier log's model responses (the same chat or run made by
     order 15, 16, 25e, 30 or 31), anything else as MockModel does. No call leaves the machine."""
 
-    def __init__(self, source: Path | None, unpriced: bool = False) -> None:
+    def __init__(self, source: Path | None, unpriced: bool = False, offset: int = 0) -> None:
         super().__init__({}, model=MODEL)
-        self.source = source
+        self.source, self.offset = source, offset  # offset: a split 1c chat's asks sit this many steps on in its source
         self.responses = dict(audit.iter_model_responses(source)) if source and Path(source).exists() else {}
         if unpriced:  # --mock-unpriced: the replies without their usage, so no spend cap is reached (the road only)
             self.responses = {k: {x: y for x, y in v.items() if x != "usage"} for k, v in self.responses.items()}
-        self.timeout, self.attempts, self.errors = BATCH_TIMEOUT_S, 1, []
+        self.timeout, self.attempts, self.errors = live.LIVE_TIMEOUT, live.LIVE_ATTEMPTS, []
 
     def complete(self, request_id, messages, tools=None):
-        if request_id in self.responses:
+        old = request_id
+        if self.offset and str(request_id).startswith("chat-") and _rid_step(request_id) >= 2:
+            parts = str(request_id).split("-")
+            old = "-".join(parts[:2] + [str(int(parts[2]) + self.offset)] + parts[3:])
+        if old in self.responses:
             self.sent.append((request_id, messages, tools))
-            return model_mod.ModelResponse(request_id, self.responses[request_id])
+            return model_mod.ModelResponse(request_id, self.responses[old])
         return super().complete(request_id, messages, tools)
 
 
@@ -378,7 +433,9 @@ def server_mock_model(path: Any = ".env") -> RecordedMock:
     n = len(_SERVER_MOCKS)
     _SERVER_MOCKS.append(n)
     i = min(max(n - 1, 0), len(sources) - 1) if sources else -1
-    return RecordedMock(Path(sources[i]) if i >= 0 else None, os.environ.get("ONYX35_MOCK_UNPRICED") == "1")
+    offsets = json.loads(os.environ.get("ONYX35_MOCK_OFFSETS", "[]"))
+    return RecordedMock(Path(sources[i]) if i >= 0 else None, os.environ.get("ONYX35_MOCK_UNPRICED") == "1",
+                        offsets[i] if 0 <= i < len(offsets) else 0)
 
 
 def no_real_call() -> None:
@@ -393,9 +450,21 @@ MOCK_LINE = (f"sys.path.insert(0, {str(REPO / 'scripts')!r}); import rerecord_or
              "live.live_model = r35.server_mock_model; ")
 
 
+CLOCK_LINE = "live.LIVE_TIMEOUT, live.LIVE_ATTEMPTS = {t}, {a}; "
+
+
 def serve_code(mock: bool) -> str:
-    code = o29.SERVE.format(t=BATCH_TIMEOUT_S, a=live.LIVE_ATTEMPTS)
+    """Order 29's SERVE wrapper without its clock line (stop 1 answer, departure 1: the server runs on the values it
+    starts with); under --mock the mock is installed before the server is built."""
+    if CLOCK_LINE not in o29.SERVE:
+        raise SystemExit("STOP: order 29's SERVE wrapper changed; not started")
+    code = o29.SERVE.replace(CLOCK_LINE, "")
     return code.replace("sys.argv = ", MOCK_LINE + "sys.argv = ", 1) if mock else code
+
+
+def clock_line() -> str:
+    return (f"model clock: the live session's own start values, timeout {live.LIVE_TIMEOUT} s x {live.LIVE_ATTEMPTS} "
+            "attempts (onyx/live.py; not set by this script)")
 
 
 # --- running ---------------------------------------------------------------------------------------------------------
@@ -475,11 +544,17 @@ def first_check(part: str, path: Path, governed: bool, out: Callable[[str], Any]
 
 
 def _test_call(m: Any, folder_: Path, out: Callable[[str], Any]) -> bool:
+    """Order 15's test call (30 s, 2 retries); the model's own timeout is put back after it."""
     folder_.mkdir(parents=True, exist_ok=True)
+    saved = getattr(m, "timeout", None)
     with patched(cold, TEST_CALLS=folder_ / "test-calls.jsonl"):
         ok = cold.test_call(m, out) is not None
-    m.timeout = BATCH_TIMEOUT_S
+    m.timeout = saved
     return ok
+
+
+def spent_all(root: Path = RUNS) -> float:
+    return round(sum(spent(g, root) for g in CAPS), 6)
 
 
 def _capped(group: str, root: Path, before: str, out: Callable[[str], Any]) -> bool:
@@ -581,7 +656,11 @@ def _server_part(part: str, out: Callable[[str], Any], root: Path, mock: bool, c
     mod, src = (o30, PART_1B) if part == "1b" else (o31, PART_1C)
     f = folder(part, root)
     f.mkdir(parents=True, exist_ok=True)
-    plan = [tuple(c) for c in src["chats"]][:chats_n or None]
+    if part == "1c":  # stop 1, Q1: the split chats, each a fresh chat, the asks in the set's order
+        pieces = split_1c()[:chats_n or None]
+    else:
+        pieces = [{"lang": lang, "k": k, "j": 1, "asks": None, "offset": 0} for lang, k in src["chats"]][:chats_n or None]
+    plan = [(p["lang"], p["k"]) for p in pieces]
     progress = o25.Log(f / "progress.txt")
     record = (f / "http.jsonl").open("a", encoding="utf-8", newline="\n")
     passcode = secrets.token_urlsafe(18)
@@ -590,11 +669,13 @@ def _server_part(part: str, out: Callable[[str], Any], root: Path, mock: bool, c
         env.pop(k, None)
     if mock:
         env["ONYX35_MOCK_SOURCES"] = json.dumps([str(mock_source(part, c)) for c in plan])
+        env["ONYX35_MOCK_OFFSETS"] = json.dumps([p["offset"] for p in pieces])
         env["ONYX35_MOCK_UNPRICED"] = "1" if MOCK_UNPRICED else "0"
     args = ["serve", "--live", "--out", str(f), "--port", str(o25.PORT), "--visitor-chats", str(len(plan)),
             "--day-usd", str(CAPS["1"])]
-    out(f"part {part}: starting onyx {' '.join(a if a != str(f) else _rel(f) for a in args)}; model clock "
-        f"{BATCH_TIMEOUT_S} s x {live.LIVE_ATTEMPTS} attempts (this server process only){'; MOCK model' if mock else ''}")
+    out(f"part {part}: starting onyx {' '.join(a if a != str(f) else _rel(f) for a in args)} (--visitor-chats and "
+        f"--day-usd differ from the room's server: stop 1 answer, departure 3); {clock_line()}"
+        f"{'; MOCK model' if mock else ''}")
     stdout_path = f / f"server-stdout-{time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())}.txt"
     stdout = stdout_path.open("w", encoding="utf-8")
     server = subprocess.Popen([sys.executable, "-X", "utf8", "-c", serve_code(mock), *args], cwd=REPO, env=env,
@@ -613,11 +694,16 @@ def _server_part(part: str, out: Callable[[str], Any], root: Path, mock: bool, c
             status, _ = staff("POST", "/staff/api/sign_in", {"name": src["staff"], "passcode": passcode})
             if status != 200:
                 raise o25.Stop(f"staff sign-in for {src['staff']} returned {status}")
-            for lang, k in plan:
-                if _capped("1", root, f"{lang} chat {k}", out):
+            for p in pieces:
+                lang, k = p["lang"], p["k"]
+                name = f"{lang} chat {k}" + (f".{p['j']} asks {p['asks']} (estimate USD {p['usd']:.4f})"
+                                             if part == "1c" else "")
+                if _capped("1", root, name, out):
                     return CAPPED
-                path = mod._one_chat(o25, staff, out, progress, record, lang, k)
-                out(chat_row(part, f"{lang} chat {k}", path))
+                order = {**o31.CHAT_ORDER, k: tuple(p["asks"])} if part == "1c" else o31.CHAT_ORDER
+                with patched(o31, CHAT_ORDER=order):  # _one_chat asks CHAT_ORDER[k] less the asks already made
+                    path = mod._one_chat(o25, staff, out, progress, record, lang, k)
+                out(chat_row(part, name, path))
                 capped = [r["q"] for r in _asks(f) if r["log"] == path.name
                           and (r.get("got") or {}).get("notice") == "adviser_spend"]
                 if capped:
@@ -667,10 +753,18 @@ def batch(part: str, out: Callable[[str], Any], root: Path = RUNS, model: Any = 
     out(next(x for x in lines if x.startswith(f"estimate, part {part}:")))
     if group != part:
         out(next(x for x in lines if x.startswith(f"estimate, part {group}:")))
-    out(lines[-1] + f"; spent so far in part {group}'s folders USD {spent(group, root):.4f}")
-    if total > TOTAL_STOP_USD:
-        out(f"STOP AND ASK: the estimate is above USD {TOTAL_STOP_USD:.0f}; no call made")
+    if part == "1c":
+        for line in split_lines():
+            out(line)
+    so_far = spent_all(root)
+    out(lines[-1] + f"; spent so far in part {group}'s folders USD {spent(group, root):.4f}, in all of this order's "
+        f"folders USD {so_far:.4f}")
+    if so_far + per[part] > TOTAL_STOP_USD:
+        out(f"STOP AND ASK: the spend so far USD {so_far:.4f} plus part {part}'s estimate USD {per[part]:.2f} is above "
+            f"USD {TOTAL_STOP_USD:.0f}; no call made")
         return ESTIMATE_OVER
+    if part in CHAT_PARTS:
+        out(clock_line())
     if _capped(group, root, f"part {part}'s first run", out):
         return CAPPED
     if model is None:

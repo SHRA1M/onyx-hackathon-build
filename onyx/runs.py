@@ -354,6 +354,9 @@ def _replayed(path: str | Path, recipient_resolution: bool | None,
                                       acts_record=bool(config.get("acts_record")),
                                       # final order 22: a log recorded without it replays with it off
                                       gap_sweep=bool(config.get("gap_sweep")),
+                                      # final order 35a, stop 1 Q2: a log recorded without them replays with them off
+                                      lead_in=bool(config.get("lead_in")),
+                                      deadline_rule_resolve=bool(config.get("deadline_rule_resolve")),
                                       **recorded_care_prompt(config, "prompt"))
         run.start(**{k: v for k, v in config.items() if k not in REPLAY_SET_KEYS})
         run.run()

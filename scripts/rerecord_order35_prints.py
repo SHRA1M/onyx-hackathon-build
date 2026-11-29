@@ -46,6 +46,8 @@ FIRST_S = r35.RUNS / "final-2026-11"  # order 15's runs, 2026-11-23: the first r
 FIRST_U = r35.RUNS / "final-2026-11-u-ungoverned"  # order 15's U runs: part 4's
 FIRST_V = r35.RUNS / "final-unseen-2-2026-11"  # order 16's runs, 2026-11-23: part 5's
 FIRST_EVAL = REPO / "eval" / "final-2026-11" / "results.md"  # order 15's eval tables
+SPLIT_SENTENCE = ("On the Sandbox ten asks shared one chat; here they are split, because our key's chats stop at USD "
+                  "0.50.")  # Fable, final-order-35a-stop-1-answer-2026-11-29-fable.md, Q1 item 4
 OUR_KEY = ("Order 35a re-ask, on our key (Anthropic API, claude-sonnet-5-5, thinking off), care v6.8 on "
            "live.live_settings(). The lines below are printed by {script} unchanged; where they name the ITU Sandbox, "
            "that is the order they were written for, not where these chats were asked. Not a figure.")
@@ -98,6 +100,12 @@ def part_server(part: str, root: Path) -> Path | None:
         made = mod.write_prints()
     made.replace(out)
     _head(out, f"{script} write_prints")
+    if part == "1c":  # stop 1 answer, Q1: which asks shared a chat, and the report's sentence
+        chats = [json.loads(x) for x in (f / "chats.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
+        lines = [SPLIT_SENTENCE, "Which asks shared a chat (each chat fresh, the same customer first message and staff "
+                                 "name as order 31's):"]
+        lines += [f"  {c['lang']} chat {c['chat']} ({c['log']}): {c['asks']}" for c in chats]
+        out.write_text("\n".join(lines) + "\n\n" + out.read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
     return out
 
 

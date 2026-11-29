@@ -153,9 +153,44 @@ def test_e_a_part_at_90_percent_of_its_cap_stops_before_the_next_run(tmp_path, p
 
 
 def test_e_the_caps_are_the_orders():
-    assert r35.CAPS == {"1": 9.0, "2-4": 13.0, "5": 8.0}
-    assert {g: r35.stop_at(g) for g in r35.CAPS} == {"1": 8.1, "2-4": 11.7, "5": 7.2}
+    assert r35.CAPS == {"1": 12.0, "2-4": 13.0, "5": 8.0}  # stop 1 answer, Q3
+    assert {g: r35.stop_at(g) for g in r35.CAPS} == {"1": 10.8, "2-4": 11.7, "5": 7.2}
     assert cost.TOTAL_CAP_USD == 45  # not raised
+
+
+@pytest.mark.parametrize("part", ("1a", "2", "5"))
+def test_q3_a_part_whose_estimate_and_the_spend_so_far_pass_30_is_refused(tmp_path, part):
+    per, _, _ = r35.estimate()
+    other = "5" if part != "5" else "2"  # spend in another part's folder counts toward the USD 30
+    path = r35.folder(other, tmp_path) / "test-calls.jsonl"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"usd": round(30.0 - per[part] + 0.01, 2), "usage": {}}) + "\n", encoding="utf-8")
+    lines: list[str] = []
+    assert r35.batch(part, lines.append, root=tmp_path, model=_Calls(lines), retriever=lambda q, d, k: []) == \
+        r35.ESTIMATE_OVER
+    assert not any(x.startswith("MODEL CALL") for x in lines)
+
+
+# --- stop 1 answer, Q1: part 1c split; departure 1: part 1 sets no clock --------------------------------------------
+
+def test_q1_part_1c_is_split_in_set_order_at_or_below_40_cents():
+    pieces = r35.split_1c()
+    assert all(p["usd"] <= r35.SPLIT_USD for p in pieces)
+    for lang, k in [tuple(c) for c in r35.PART_1C["chats"]]:
+        mine = [p for p in pieces if (p["lang"], p["k"]) == (lang, k)]
+        assert [q for p in mine for q in p["asks"]] == r35.PART_1C["order"][str(k)]  # nothing dropped or moved
+        assert [p["j"] for p in mine] == list(range(1, len(mine) + 1))
+        assert [p["offset"] for p in mine] == [sum(len(x["asks"]) for x in mine[:i]) for i in range(len(mine))]
+    assert sum(len(p["asks"]) for p in pieces) == 34
+
+
+def test_departure_1_part_1_sets_no_clock():
+    code = r35.serve_code(False)
+    assert "LIVE_TIMEOUT" not in code and "LIVE_ATTEMPTS" not in code
+    assert code == r35.o29.SERVE.replace(r35.CLOCK_LINE, "")
+    m = MockModel({}, model=MODEL)
+    m.timeout = 17
+    assert r35._test_call(m, Path(__import__("tempfile").mkdtemp()), lambda s: None) and m.timeout == 17
 
 
 # --- (f) the test messages are the sources' -----------------------------------------------------------------------
@@ -250,3 +285,26 @@ def test_build_5_the_folders_are_skipped_as_orders_15_25e_and_33_did():
     done_acts = importlib.import_module("test_done_acts_21")
     assert not [p for p in done_acts.LIVE_SENT if names & set(p.parts)]
     assert len(done_acts.LIVE_SENT) == 44
+
+
+# --- stop 1, Q2: a scenario log whose deadline rule code resolved replays equal -----------------------------------
+
+def test_q2_a_resolved_deadline_rule_replays_equal(tmp_path, monkeypatch):
+    """S1 on the mock, lead_in and deadline_rule_resolve on, the adviser's cite naming a clause that code resolves to
+    its one rules.json rule (as order 30's tests write it): the log replays to the same verdicts."""
+    import test_deadline_rule_30 as t30
+    import test_live_session as tls
+
+    cite = t30._cite("tdra-cpr-v2-en:3.9", "5")
+    mock = MockModel(lambda rid, msgs: {"tool_calls": [("cite", cite)]} if rid.endswith("-adviser") else {}, model=MODEL)
+    _no_guard(monkeypatch)
+    monkeypatch.setattr(model_mod, "from_env", lambda env=".env", **kw: mock)
+    written = runs.record("live", tmp_path, scenarios=("S1",), runs=1, langs=("en",), modes=("governed",),
+                          retriever=tls._retriever("3.9", "4.6"), spend_root=tmp_path, out=lambda s: None,
+                          tool_fields=True, prompt="v6.8", adviser_reads_all=True, acts_record=True,
+                          lead_in=True, deadline_rule_resolve=True)
+    events = [json.loads(x) for x in written[0].read_text(encoding="utf-8").splitlines()]
+    assert [e["new_value"]["resolved"] for e in events if e["action"] == "deadline_rule_resolved"] == \
+        ["cpr-3-9-consent-2fa"]
+    recorded, replayed = runs.replay(written[0])
+    assert recorded and replayed == recorded
