@@ -1,0 +1,5 @@
+Fetching 15 files:   0%|          | 0/15 [00:00<?, ?it/s]Fetching 15 files: 100%|██████████| 15/15 [00:00<00:00, 1762.81it/s]
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 18584.95it/s]
+warm-up: retriever built in 1.23 s, first search 10.76 s
+Mizan demo server (SYNTHETIC operator and subscribers), live model; logs in D:\Projects\engineering\onyx-hackathon-build\runs\freeze-2026-11-30-reask-31; http://127.0.0.1:8766/ (customer), /staff (staff)
+first search of the first chat: 0.16 s

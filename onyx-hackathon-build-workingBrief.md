@@ -1,23 +1,24 @@
 # Working brief: onyx-hackathon-build
 
-Updated 2026-11-29 (Opus, wrap, on `final-rerecord-2`). Handover for the next session.
+Updated 2026-11-29 (Opus, wrap, on `final-rerecord-run`). Handover for the next session.
 
 ## Objective
 
-Final order 35b: the paid re-record run on our key, 2026-11-30. Order: `D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-35b-re-record-run-2026-11-30.md`.
+Order 35b is run and reported. PR #53 (`final-rerecord-run` into `final`) waits for Fable's read of `docs/report-back/2026-11-29-final-order-35b-re-record-run.md`. Then come Iyas's merge and the freeze tag.
 
-## Where it stands
+## Open questions (for Fable, in the report)
 
-- Order 35a is finished and accepted by Fable. PR #52 (`final-rerecord-2` into `final`) is open, not merged: merge only on Iyas's word, before 35b starts.
-- `scripts/rerecord_order35.py --estimate`: USD 28.62 of the USD 30 total. Part 1 USD 10.75 against its cap 13 (stop 11.70). Part 1c is 16 chats.
-- 35b's scope (full, or keep USD 80) is Iyas's word.
+1. Part 1a's B and C count: the order 25e bar looks for the old held+otp sentence; the gate held 6 of 6.
+2. `accept_terms` is shown on a hold whose first reason is the passcode.
+3. Order 31's English G1 to G6 abstain on our key.
 
 ## Next moves
 
-1. Merge PR #52 on Iyas's word; cut 35b's branch from `origin/final` as its order says.
-2. Build 35b, one task. Launch with `uv run --with sentence-transformers==6.2.0`.
+1. Wait for Fable's read; build only what it orders, one task per session.
+2. Merge PR #53 and cut the tag only on Iyas's word after the read.
 
 ## Notes
 
-- Model calls go on our key (`.env`), each with a cost estimate and Iyas's go. The Sandbox is closed.
-- Run the full suite one file per process in four foreground chunks; `gate_stops.py` takes over 10 minutes (run it in the background, to a log).
+- Before any paid part, print free memory; under 5,000 MB close programs first (35b stop 1 answer).
+- Model calls go on our key (`.env`), each with an estimate and Iyas's go.
+- GitHub Actions is still blocked by billing; the red `reproduce` check is not the code.
