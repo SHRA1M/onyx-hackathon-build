@@ -2,6 +2,10 @@
 
 One entry per fix: date, what broke, what changed.
 
+## 2026-11-29
+
+- Final order 34 (Fable, 2026-11-28; no research: the cause is seen in `onyx/pages/chat.js`, the box was sent only by the form's submit): on the customer page, pressing Enter did not send the message (Raed's paper note 1). One keydown handler on `#message` in `onyx/pages/chat.js`: Enter with no Shift, Ctrl, Alt or Meta stops the line break and submits the form through the Send button (`requestSubmit`), so `say` runs once with every check it already makes. Shift and Enter is a new line; nothing is sent while a keyboard is composing a word (`isComposing` or key code 229) or while Send is disabled or hidden. No string, label or other page changed; `staff.js` untouched. Tests `tests/test_enter_sends_34.py`; six browser results on the mock in the report-back.
+
 ## 2026-11-28
 
 - Final order 33 with amendment 1 (Fable, 2026-11-28; no research: the cause is seen in order 32's chat 3, seq 9 to 19, and in our tool list): care told Hind, who had opted out, "We have noted your request to receive Sahab promotions by SMS, in place of your earlier opt-out", though no tool records a marketing choice and no record changed. Care prompt v6.8 is v6.7 plus one line (`care.V6_8_LINE`, amendment 1's wording): such a request sets `asks_for_person` so a person records it, and the message says only that it was received. v6.8 is treated as v6.7 everywhere (`ACTS_PROMPTS`, `PERSON_PROMPTS`, `DENIES_PROMPTS`, `runs.CARE_PROMPTS`); the live session and the server start on v6.8; the recorded-run default stays v6.6. No tool definition, gate file or page changed. Tests `tests/test_prompt_v6_8.py`; check script `scripts/check_order33.py` (our key, into `runs/check-choice-not-noted/`, not a figure).

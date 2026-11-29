@@ -189,6 +189,15 @@
     $("start-form").addEventListener("submit", start);
     $("say-form").addEventListener("submit", say);
     $("message").addEventListener("input", count);
+    // Final order 34: Enter alone sends, through the form's own submit, as the Send button does. Shift and Enter
+    // is a new line. Nothing is sent while a keyboard is still composing a word, or while Send is disabled or hidden.
+    $("message").addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" || event.shiftKey || event.ctrlKey || event.altKey || event.metaKey) return;
+      if (event.isComposing || event.keyCode === 229) return;
+      event.preventDefault();
+      if ($("send").disabled || $("send").hidden) return;
+      $("say-form").requestSubmit($("send"));
+    });
     $("send-code").addEventListener("click", () => act("send_otp", {}));
     $("code-form").addEventListener("submit", (event) => {
       event.preventDefault();
