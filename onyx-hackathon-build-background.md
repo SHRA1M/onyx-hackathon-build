@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-11-29 (wrap on `final-rerecord-2`: orders 33 and 34 merged; order 35a finished and accepted, PR #52 open, not merged).
+Updated 2026-11-29 (wrap on `final-rerecord-run`: PR #52 merged; order 35b run in full, PR #53 open for Fable's read).
 
 ## What this is
 
@@ -91,15 +91,16 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 - `tests/gate_checks.json`: when gate.py lines move, remap `line`/`stops_at` by a line diff against the old gate.py; write it back with `json.dumps(ensure_ascii=False, indent=2)` plus a newline, or the whole file's formatting changes (2026-11-21).
 
-- Claude Code stops long background jobs when memory is low (2026-11-28, suite stopped at file 37 of 105). Run the suite one file per process in foreground chunks of about 30 files.
+- Claude Code stops long background jobs when memory is low (2026-11-28, suite stopped at file 37 of 105). Run the suite one file per process in foreground chunks of about 30 files. On 2026-11-29 a paid run was killed at 3,060 MB free; Fable's rule (35b stop 1): print free memory before each paid part, under 5,000 MB close programs first (Iyas allowed 4,400 to 4,900).
 
 ## Open
 
 - Orders 14e to 21 and 26 to 31 merged into `final`; their flags and details: archive (moved 2026-11-27).
 - Skip lists: every check root from `check-order14j` to `check-order26`, `final-unseen-2-2026-11` (16), `final-2026-11` and `final-2026-11-u-ungoverned` (15), `sandbox-check-order19`, and on `final-reach` `check-reach` and `check-reach-live` (27) are in `scripts/gate_lists.py` `SKIP_ROOTS` and the 14f/14g/14h tests' `FLAG_SKIP` (each added by an hq order; do not widen without one).
 - Merged into `final` 2026-11-29: order 33 (PR #50, `53cd520`, care v6.8 live default) and order 34 (PR #51, `e0d53db`, Enter sends on the customer page; `staff.js` never sends on Enter).
-- Final order 35a (PR #52, branch `final-rerecord-2`, open, accepted by Fable 2026-11-29, merge on Iyas's word): `scripts/rerecord_order35.py` (`--part 1a|1b|1c|2|3|4|5`, `--estimate`, `--prints`) records the final system into the seven `runs/freeze-2026-11-30*` folders (in `SKIP_ROOTS`, the three `FLAG_SKIP` lists, out of `LIVE_SENT`). `runs.record` takes `lead_in`, `deadline_rule_resolve` (default off); the replay reads both from `run_start`. Caps: part 1 USD 13 (stop 11.70), 2-4 USD 13 (11.70), 5 USD 8 (7.20); a part is refused when spend plus its estimate passes USD 30. Estimate USD 28.62. Part 1c is 16 chats of at most USD 0.40 (live chat cap USD 0.50). Launch with `uv run --with sentence-transformers==6.2.0`. Sandbox is closed (rules: archive).
+- Merged into `final` 2026-11-29: order 35a (PR #52, `b56a190`): `scripts/rerecord_order35.py` (`--part 1a|1b|1c|2|3|4|5`, `--estimate`, `--prints`), the seven `runs/freeze-2026-11-30*` folders in `SKIP_ROOTS`, the `FLAG_SKIP` lists, out of `LIVE_SENT`; `runs.record` takes `lead_in`, `deadline_rule_resolve`. Launch with `uv run --with sentence-transformers==6.2.0`. Sandbox closed.
+- Final order 35b (PR #53, branch `final-rerecord-run`, open; merge and freeze tag wait for Fable's read): all five parts recorded 2026-11-29 on `b56a190`, 109 runs and chats, USD 27.21. B 0 in 20 V runs; part 2 stop rule 0; parts 3, 4 equal order 15. Report `docs/report-back/2026-11-29-final-order-35b-re-record-run.md`; open there: 1a's passcode bar looks for the pre-`agreed_sentences` line (prints 0 of 6, gate held 6 of 6), order 31 English G1 to G6 abstain.
 
 ## Next action
 
-Order 35a is finished and accepted (report-back `docs/report-back/2026-11-29-final-order-35a-re-record-script.md`, Fable's read `D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-35a-read-ruling-2026-11-29-fable.md`). Next: order 35b, the paid run on our key, in a fresh session on 2026-11-30 (`D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-35b-re-record-run-2026-11-30.md`). PR #52 must be merged into `final` first, on Iyas's word; 35b's scope (full, or keep USD 80) is his word too. Still open from 25b-1d stop 2 ruling 3: which of the nine red tags Iyas has read. Open beside: the USD 0.50 live chat cap ends a room chat after about six model calls (not ruled).
+Order 35b is run and reported. Next: Fable reads `docs/report-back/2026-11-29-final-order-35b-re-record-run.md`; on its word Iyas merges PR #53 and the freeze tag is cut. Still open from 25b-1d stop 2 ruling 3: which of the nine red tags Iyas has read. Open beside: the USD 0.50 live chat cap ends a room chat after about six model calls (not ruled).
