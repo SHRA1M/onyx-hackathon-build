@@ -151,6 +151,7 @@ The order 35b folders are not touched.
 
 8. **The staff page:** `docs/report-back/order36-shots/staff-adviser-gap-beside-en.png` and `-ar.png`, made on the mock from 35b's recorded G1 (en) and G3 (ar) replies. The answer shows as it does today, with the gap line under it. Arabic is shown, not judged.
 9. **A held answer on the staff page (added 2026-11-29, order 36 read section 6):** `docs/report-back/order36-shots/staff-adviser-held-en.png`, made on the mock by `scripts/walk_held_answer_36.py` from the recorded English L1 reply (`chat-S1-en-20261130T000021Z-8a68f4f9.jsonl`, step `chat-S1-2`). The page shows the sentence, marked "Held by code for a person", with the gate's reason ("the message promises 3 days; no cited rule states it; held for a person"). No model call.
+10. **The Arabic label changed after Iyas's eye-check, 2026-11-29** (`final-order-36-label-change-2026-11-29-iyas.md` in hq): the `ar:` line in this order's copy and `adviser_gap_beside.ar` in `onyx/data/page_text.json`, both copied by code from that file (`scripts/label_beside_gap_36.py --replace`); English unchanged. New Arabic shot: `docs/report-back/order36-shots/staff-adviser-gap-beside-ar.png`.
 
 ## Iyas's eye-check list
 

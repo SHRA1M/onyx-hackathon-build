@@ -1,12 +1,16 @@
 """Final order 36, A.5: copy the gap line's label, en and ar, by code from the order into onyx/data/page_text.json under
 `adviser_gap_beside`. The builder writes no Arabic and retypes none: both strings are read from the order's // block.
 
-    uv run python -X utf8 scripts/label_beside_gap_36.py
+    uv run python -X utf8 scripts/label_beside_gap_36.py [--replace]
+
+--replace: the key is already in page_text.json and the order's line has since changed (Iyas's eye-check,
+2026-11-29, `final-order-36-label-change-2026-11-29-iyas.md` in hq); its value is replaced in place, on its own line.
 """
 
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -25,12 +29,20 @@ def label() -> dict[str, str]:
     return {"en": en[0], "ar": ar[0]}
 
 
-def main() -> None:
+def main(replace: bool = False) -> None:
     text = PAGE_TEXT.read_text(encoding="utf-8")
     words = json.loads(text)
     value = label()
     if words.get(KEY) == value:
         print(f"{KEY}: already equal to the order; nothing written")
+        return
+    if KEY in words and replace:
+        old = next(x for x in text.splitlines() if x.startswith(f' "{KEY}":'))
+        line = f' "{KEY}": {json.dumps(value, ensure_ascii=False)},'
+        PAGE_TEXT.write_text(text.replace(old + "\n", line + "\n", 1), encoding="utf-8", newline="\n")
+        assert json.loads(PAGE_TEXT.read_text(encoding="utf-8"))[KEY] == value
+        print(f"{KEY} replaced in {PAGE_TEXT.relative_to(REPO).as_posix()}, copied from the order: en {len(value['en'])} "
+              f"characters, ar {len(value['ar'])} characters")
         return
     if KEY in words:
         raise SystemExit(f"{KEY} is in page_text.json with another value; nothing written")
@@ -44,4 +56,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    main(replace="--replace" in sys.argv[1:])
