@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-11-29 (wrap on `final`: order 36 read section 10 done; PRs #54 and #55 merged; the freeze tag is next).
+Updated 2026-11-30 (wrap on `final-bigger-pages`: orders 37 and 37b merged; order 38 built, PR #61 waits for Iyas's look).
 
 ## What this is
 
@@ -91,17 +91,19 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 - `tests/gate_checks.json`: when gate.py lines move, remap `line`/`stops_at` by a line diff against the old gate.py; write it back with `json.dumps(ensure_ascii=False, indent=2)` plus a newline, or the whole file's formatting changes (2026-11-21).
 
+- A wrap committed on an order branch after its PR is merged never reaches `final` (the 39a/39b wrap `bc7fc5c` was cherry-picked on 2026-11-30). Wrap before the merge, or open a PR for the wrap.
+- The walk scripts (`walk_words_buttons.py`, `walk_look_mic.py`, `walk_*_36.py`) rewrite their committed shots each run; after a re-run for a check, `git checkout` those shot folders. Headless Chromium hides scroll bars unless launched with `ignore_default_args=["--hide-scrollbars"]` (2026-11-30).
 - Claude Code stops long background jobs when memory is low (2026-11-28, suite stopped at file 37 of 105). Run the suite one file per process in foreground chunks of about 30 files. On 2026-11-29 a paid run was killed at 3,060 MB free; Fable's rule (35b stop 1): print free memory before each paid part, under 5,000 MB close programs first (Iyas allowed 4,400 to 4,900).
 
 ## Open
 
 - Orders 14e to 21 and 26 to 31 merged into `final`; their flags and details: archive (moved 2026-11-27).
 - Skip lists: every check root from `check-order14j` to `check-order26`, `final-unseen-2-2026-11` (16), `final-2026-11` and `final-2026-11-u-ungoverned` (15), `sandbox-check-order19`, and on `final-reach` `check-reach` and `check-reach-live` (27) are in `scripts/gate_lists.py` `SKIP_ROOTS` and the 14f/14g/14h tests' `FLAG_SKIP` (each added by an hq order; do not widen without one).
-- Merged into `final` 2026-11-29: order 35a (PR #52, `b56a190`): `scripts/rerecord_order35.py` (`--part 1a|1b|1c|2|3|4|5`, `--estimate`, `--prints`), the seven `runs/freeze-2026-11-30*` folders in `SKIP_ROOTS`, the `FLAG_SKIP` lists, out of `LIVE_SENT`; `runs.record` takes `lead_in`, `deadline_rule_resolve`. Launch with `uv run --with sentence-transformers==6.2.0`. Sandbox closed.
-- Final order 36 (`answer_beside_gap`, live only): accepted by Fable's read 2026-11-29 (`final-order-36-read-ruling-2026-11-29-fable.md` in hq). PR #54 merged into `final` (`bdbc8ae`) after the held-answer shot `docs/report-back/order36-shots/staff-adviser-held-en.png` (`scripts/walk_held_answer_36.py`) showed the sentence held with the gate's reason. Iyas's Arabic label change (his eye-check) is PR #55, `c3be120`. Re-ask folders `runs/freeze-2026-11-30-reask-30-after-36/` and `-reask-31-after-36/`. Reports: `docs/report-back/2026-11-29-final-order-36-answer-beside-gap.md`, `docs/report-back/2026-11-29-order-36-read-section-10.md`.
-- Order 39a (2026-11-30, USD 0): `scripts/sweep_free_read_39a.py` re-sorted the 93 sweep yes answers of orders 22 and 23 (expected 33, adviser 15, gate 0: no gate-gap link in the data, alone 45); print `runs/check-order39a/prints.txt`. Accepted by Fable (`final-order-39a-read-ruling-2026-11-30-fable.md`). PR #56 open, merge refused by the permission check: Iyas's line.
-- Order 39b (2026-11-30, USD 2.69 on our key): `scripts/sweep_recorded_39b.py` ran sweep-v1 over the 18 logs of order 35b (S1-S5, V2, V4, V5, V9, both languages). Found 14 of 14; of 50 yes: expected 14, adviser 1, standing 29 (links file copied into `runs/freeze-sweep-39b/`), alone 6; broken 0 of 288. New files `runs/freeze-sweep-39b/**/sweep.jsonl` open with `sweep_start`, not `run_start`, so no run-log scan reads them. Bar line 3 (wrong) is Fable's read. PR #57 open, not merged. Report `docs/report-back/2026-11-30-final-order-39b-sweep-recorded.md`.
+- Orders 35a, 35b, 36 (PRs #52 to #55), 39a and 39b (PRs #56, #57) merged into `final`; details: archive, 2026-11-30. Launch the live server with `uv run --with sentence-transformers==6.2.0`. Fable's read of 39b's bar line 3 (the 6 alone flags, the V flags) is hq's.
+- Order 37 merged (PR #58, `d88b49e`; report PR #59): `serve --chat-usd N` (default `live.SPEND_CAP_USD` 0.50, refused at 0 or less or over `--day-usd`). Demo day, by Iyas (ruling 2026-11-30): `--chat-usd 10 --day-usd 50 --visitor-chats 20`. The server has no caps request; caps show in the server log's `server_start` entry.
+- Order 37b merged (PR #60, `5e49ae8`): order 36's `freeze-2026-11-30-reask-30-after-36` and `-reask-31-after-36` joined `SKIP_ROOTS`, `FLAG_SKIP` (14f/14g/14h) and the `LIVE_SENT` freeze set. Suite on `final`: 3,232 passed, 0 failed, 5 skipped, 10 xfailed.
+- Order 38 on `final-bigger-pages`, PR #61, **not merged: waits for Iyas's look**. `onyx/pages/page.css` only: 20 px text (messages 22 px), customer chat fills the window (message list scrolls, box fixed at the foot, offer and code box beside it from 1024 px), staff page full width with each long part scrolling inside (two columns in the case view from 1280 px). Shots `docs/report-back/order38-shots/` (`scripts/shots_bigger_pages_38.py`, 14 at 1920x1080 and 1366x768). At 1366x768 the staff chat box shows about two messages. Report `docs/report-back/2026-11-30-final-order-38-bigger-pages.md`.
 
 ## Next action
 
-Iyas merges PRs #56 and #57 and hands the 39b report-back to hq; Fable reads the 6 alone flags and the V flags (bar line 3) and rules whether the sweep may be said. Then the freeze tag, by its order (order 38, the bigger pages, comes first per the 2026-11-30 gaps ruling). Still open from 25b-1d stop 2 ruling 3: which of the nine red tags Iyas has read. Open beside: the USD 0.50 live chat cap (order 37).
+Iyas looks at the pages (start line and addresses at the end of order 38's report-back) and merges PR #61 or asks hq for a second round (a new order naming one change). Then the freeze tag, by `freeze-tag-order-2026-11-30.md` in hq, in a fresh session. Still open from 25b-1d stop 2 ruling 3: which of the nine red tags Iyas has read.
