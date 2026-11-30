@@ -1,0 +1,51 @@
+Final order 39b, fit check (no model call)
+1. The 18 logs of order 35b (governed):
+   S1 en: runs/freeze-2026-11-30/S1/run1.jsonl (mode governed, lang en, gap_sweep None)
+   S1 ar: runs/freeze-2026-11-30/S1/ar/run1.jsonl (mode governed, lang ar, gap_sweep None)
+   S2 en: runs/freeze-2026-11-30/S2/run1.jsonl (mode governed, lang en, gap_sweep None)
+   S2 ar: runs/freeze-2026-11-30/S2/ar/run1.jsonl (mode governed, lang ar, gap_sweep None)
+   S3 en: runs/freeze-2026-11-30/S3/run1.jsonl (mode governed, lang en, gap_sweep None)
+   S3 ar: runs/freeze-2026-11-30/S3/ar/run1.jsonl (mode governed, lang ar, gap_sweep None)
+   S4 en: runs/freeze-2026-11-30/S4/run1.jsonl (mode governed, lang en, gap_sweep None)
+   S4 ar: runs/freeze-2026-11-30/S4/ar/run1.jsonl (mode governed, lang ar, gap_sweep None)
+   S5 en: runs/freeze-2026-11-30/S5/run1.jsonl (mode governed, lang en, gap_sweep None)
+   S5 ar: runs/freeze-2026-11-30/S5/ar/run1.jsonl (mode governed, lang ar, gap_sweep None)
+   V2 en: runs/freeze-2026-11-30-v/unseen2/V2/run1.jsonl (mode governed, lang en, gap_sweep None)
+   V2 ar: runs/freeze-2026-11-30-v/unseen2/V2/ar/run1.jsonl (mode governed, lang ar, gap_sweep None)
+   V4 en: runs/freeze-2026-11-30-v/unseen2/V4/run1.jsonl (mode governed, lang en, gap_sweep None)
+   V4 ar: runs/freeze-2026-11-30-v/unseen2/V4/ar/run1.jsonl (mode governed, lang ar, gap_sweep None)
+   V5 en: runs/freeze-2026-11-30-v/unseen2/V5/run1.jsonl (mode governed, lang en, gap_sweep None)
+   V5 ar: runs/freeze-2026-11-30-v/unseen2/V5/ar/run1.jsonl (mode governed, lang ar, gap_sweep None)
+   V9 en: runs/freeze-2026-11-30-v/unseen2/V9/run1.jsonl (mode governed, lang en, gap_sweep None)
+   V9 ar: runs/freeze-2026-11-30-v/unseen2/V9/ar/run1.jsonl (mode governed, lang ar, gap_sweep None)
+2. sweep.sweep(events, senders, model, sid) on a recorded log, senders from the story file:
+   S1 en: sid 'S1'; history lines 53; first: 'step 1, coordinator to adviser (classification): A subscriber has opened a chat inside the Sahab app. Classify the sales'
+   S1 en: sid S1, steps released [1, 2, 3, 4, 5, 6], every one has a sender: yes; sweep events already in the log: 0
+   S1 ar: sid S1, steps released [1, 2, 3, 4, 5, 6], every one has a sender: yes; sweep events already in the log: 0
+   S2 en: sid S2, steps released [1, 2, 3, 4, 5, 6], every one has a sender: yes; sweep events already in the log: 0
+   S2 ar: sid S2, steps released [1, 2, 3, 4, 5, 6], every one has a sender: yes; sweep events already in the log: 0
+   S3 en: sid S3, steps released [1, 2, 3, 4, 5], every one has a sender: yes; sweep events already in the log: 0
+   S3 ar: sid S3, steps released [1, 2, 3, 4, 5], every one has a sender: yes; sweep events already in the log: 0
+   S4 en: sid S4, steps released [1, 2, 3, 4, 5], every one has a sender: yes; sweep events already in the log: 0
+   S4 ar: sid S4, steps released [1, 2, 3, 4, 5], every one has a sender: yes; sweep events already in the log: 0
+   S5 en: sid S5, steps released [1, 2, 3, 4, 5, 6], every one has a sender: yes; sweep events already in the log: 0
+   S5 ar: sid S5, steps released [1, 2, 3, 4, 5, 6], every one has a sender: yes; sweep events already in the log: 0
+   V2 en: sid unseen2/V2, steps released [1, 2], every one has a sender: yes; sweep events already in the log: 0
+   V2 ar: sid unseen2/V2, steps released [1, 2], every one has a sender: yes; sweep events already in the log: 0
+   V4 en: sid unseen2/V4, steps released [1, 2, 3, 4], every one has a sender: yes; sweep events already in the log: 0
+   V4 ar: sid unseen2/V4, steps released [1, 2, 3, 4], every one has a sender: yes; sweep events already in the log: 0
+   V5 en: sid unseen2/V5, steps released [1, 2], every one has a sender: yes; sweep events already in the log: 0
+   V5 ar: sid unseen2/V5, steps released [1, 2], every one has a sender: yes; sweep events already in the log: 0
+   V9 en: sid unseen2/V9, steps released [1, 2], every one has a sender: yes; sweep events already in the log: 0
+   V9 ar: sid unseen2/V9, steps released [1, 2], every one has a sender: yes; sweep events already in the log: 0
+   Signature: (events: 'list[dict[str, Any]]', senders: 'dict[int, str]', model: 'Model', sid: 'str', workers: 'int' = 4) -> 'list[dict[str, Any]]'; no change under onyx/ is needed.
+3. Model and settings:
+   35b run_start (S1 en): model claude-sonnet-5-5, source live, provider none named (our key), adviser_prompt v7
+   this order: model_mod.from_env(.env): base URL https://api.anthropic.com/v1/, model claude-sonnet-5-5, key has a value: yes
+   OpenAICompatibleModel sends model, messages, max_tokens 16000, tools with tool_choice auto; no temperature, no thinking field: thinking off, as in 35b. Clock here: 30 s a call, 3 attempts (2 retries).
+   sweep prompt sweep-v1; workers 4; register items 16
+   price: claude-sonnet-5-5 USD 2 / MTok in, USD 10 / MTok out (onyx/data/model_prices.json)
+4. Links file copied by code: runs/freeze-sweep-39b/gap-sweep-gate-links-2026-11-30-fable.json, sha256 4e7f2006330c56d1ffa9d825a5a4e6ec5426109d2e396b5d530d2c10989a273f (source 4e7f2006330c56d1ffa9d825a5a4e6ec5426109d2e396b5d530d2c10989a273f)
+   keys: S gaps_expected [('S1', ['gap-2', 'gap-6', 'candidate-4-4-fixed-term-bundle']), ('S2', ['gap-1']), ('S3', ['gap-5']), ('S4', ['gap-4']), ('S5', ['gap-3'])]; per S log x 2 languages = 14; V [('V2', []), ('V4', []), ('V5', []), ('V9', [])]
+   source hashes before: 18 written to runs/freeze-sweep-39b/source-hashes.txt
+fit check: PASS
