@@ -17,7 +17,7 @@
     --hold: oklch(0.5 0.1 45); --bubble-out: oklch(0.95 0.01 260); }
 }
 [hidden] { display: none !important; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; font-size: 125%; }  /* final order 38: 20 px body text, every rem with it */
 body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.55;
   font-family: "IBM Plex Sans", "IBM Plex Sans Arabic", "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 [lang="ar"] body, body[lang="ar"] { font-family: "IBM Plex Sans Arabic", "IBM Plex Sans", "Segoe UI", "Geeza Pro",
@@ -74,7 +74,7 @@ a { color: var(--navy); }
 .line { max-width: 85%; box-sizing: border-box; padding: 0.5rem 0.75rem; border-radius: 6px;
   background: var(--bubble-in); border: 1px solid var(--line); margin-inline: 0 auto; }
 .line .who { font-size: 0.8rem; color: var(--muted); display: block; }
-.line .said { margin: 0.1rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.line .said { margin: 0.1rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 1.1rem; }
 .from-customer { background: var(--bubble-out); border-color: var(--bubble-out); margin-inline: auto 0; }
 .from-staff { border-inline-start: 4px solid var(--gold); }
 .busy { color: var(--muted); font-style: italic; margin: 0 0 0.6rem; }
@@ -109,9 +109,9 @@ a { color: var(--navy); }
 .cases { list-style: none; padding: 0; margin: 0; }
 .cases li { margin: 0; padding: 0.45rem 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
 .cases li:first-child { border-top: none; }
-.cases button { padding: 0.15rem 0.6rem; font-size: 0.9rem; }
+.cases button { padding: 0.15rem 0.6rem; font-size: 1rem; }
 .case { border-top: 1px solid var(--line); padding-top: 0.6rem; margin-top: 0.4rem; }
-.case h3 { font-size: 0.95rem; }
+.case h3 { font-size: 1rem; }
 .fields { margin: 0.2rem 0 0.6rem; }
 .fields dt { font-weight: 600; margin-top: 0.45rem; color: var(--navy); }
 .fields dd { margin: 0; margin-inline-start: 1rem; overflow-wrap: anywhere; }
@@ -135,4 +135,78 @@ a { color: var(--navy); }
   main { padding: 0 0.75rem; margin-top: 0.9rem; }
   .panel { padding: 0.8rem; }
   .line { max-width: 92%; }
+}
+
+/* Final order 38: both pages take the whole window. The parts that grow scroll inside themselves, with a bar that is
+   always shown; the page itself does not grow past the window. Layout and sizes only: no colour, font or word. */
+.banner p, .staff .banner p { max-width: none; }
+main, .staff main { max-width: none; }
+
+/* The customer page: the banner on top, the chat in the rest of the window, the message box fixed at its foot. */
+body.customer { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+.customer .banner { flex: none; }
+.customer main { flex: 1; min-height: 0; margin: 0; padding: 0.6rem 1rem; display: flex; flex-direction: column; }
+.customer main > * { flex: none; }
+.customer #start-form { max-width: 46rem; }
+.customer #chat:not([hidden]) { flex: 1; min-height: 0; margin: 0; display: flex; flex-direction: column; }
+.customer #chat > * { flex: none; }
+.customer #lines { order: 1; flex: 1 1 auto; min-height: 6rem; max-height: none; overflow-y: scroll; margin: 0;
+  padding-inline-end: 0.4rem; }
+.customer #busy { order: 2; margin: 0.4rem 0 0; }
+.customer .controls { order: 3; max-height: 40vh; overflow-y: auto; margin-top: 0.5rem; padding-top: 0.4rem; }
+.customer .controls:not(:has(> :not([hidden]))) { display: none; }
+.customer #say-form { order: 4; margin-top: 0.5rem; }
+.customer #mic-note { order: 5; }
+.customer #mic-status { order: 6; }
+.customer #notice { margin: 0.3rem 0 0; min-height: 0; }
+.customer #notice:empty { display: none; }
+@media (min-width: 64rem) {
+  /* A wide screen: the offer, the code box and the complaint button beside the messages, not under them. */
+  .customer #chat:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem;
+    grid-template-rows: minmax(0, 1fr) auto auto auto auto;
+    grid-template-areas: "lines controls" "busy controls" "form controls" "note controls" "status controls"; }
+  .customer #lines { grid-area: lines; min-height: 0; }
+  .customer #busy { grid-area: busy; }
+  .customer #say-form { grid-area: form; }
+  .customer #mic-note { grid-area: note; }
+  .customer #mic-status { grid-area: status; }
+  .customer .controls { grid-area: controls; width: 24rem; max-height: none; min-height: 0; overflow-y: auto;
+    margin: 0; padding: 0; border-top: none; }
+  .customer .controls .offer, .customer .controls .phone { max-width: none; }
+  .customer .controls .offer { margin-top: 0; }
+}
+
+/* The staff page: the whole width; the list of chats, the chat and the adviser's answers each scroll inside. */
+.staff .lines { max-height: 50vh; overflow-y: scroll; padding-inline-end: 0.4rem; }
+.staff #adviser-answer:not(:empty) { max-height: 40vh; overflow-y: scroll; padding-inline-end: 0.4rem; }
+.staff #cases { max-height: 60vh; overflow-y: auto; }
+@media (min-width: 64rem) {
+  body.staff { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+  .staff .banner { flex: none; }
+  .staff main { flex: 1; min-height: 0; margin: 0; padding: 0.6rem 1rem; display: flex; flex-direction: column; }
+  .staff main > * { flex: none; }
+  .staff #sign-in-form { max-width: 46rem; }
+  .staff #desk:not([hidden]) { flex: 1; min-height: 0; grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    align-items: stretch; }
+  .staff #desk > .panel { min-height: 0; margin: 0; display: flex; flex-direction: column; }
+  .staff #desk > .panel > * { flex: none; }
+  .staff #desk > .panel > #cases { flex: 1 1 auto; min-height: 0; max-height: none; overflow-y: scroll; }
+  .staff #case-view { overflow-y: auto; }
+  .staff #notice { margin: 0.3rem 0 0; min-height: 0; }
+  .staff #notice:empty { display: none; }
+}
+@media (min-width: 80rem) {
+  /* A wide screen: the case and the chat on one side, the adviser on the other; both boxes to type in at the foot. */
+  .staff #case-view:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 1rem;
+    grid-template-rows: auto minmax(0, 1fr) auto minmax(0, 1.5fr) auto;
+    grid-template-areas: "hcase answer" "details answer" "hchat answer" "lines answer" "reply aform"; overflow: hidden; }
+  .staff #case-view > h2:nth-of-type(1) { grid-area: hcase; }
+  .staff #case-view > h2:nth-of-type(2) { grid-area: hchat; }
+  .staff #case-details { grid-area: details; min-height: 0; overflow-y: auto; padding-inline-end: 0.4rem; }
+  .staff #staff-lines { grid-area: lines; min-height: 0; max-height: none; margin: 0; }
+  .staff #reply-form { grid-area: reply; }
+  .staff #adviser-form { grid-area: aform; margin-top: 0; }
+  .staff #adviser-answer { grid-area: answer; min-height: 0; margin-top: 0; }
+  .staff #adviser-answer:not(:empty) { max-height: none; }
 }
