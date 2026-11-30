@@ -2,6 +2,11 @@
 
 One entry per fix: date, what broke, what changed.
 
+## 2026-11-30
+
+- Final order 39b (Fable, 2026-11-30; a measurement, no fix): the gap sweep had never run on our key. `scripts/sweep_recorded_39b.py` ran sweep-v1, words unchanged, over the 18 logs order 35b recorded (S1 to S5, V2, V4, V5, V9, both languages): 288 calls, USD 2.69. Each sweep is a new hash-chained file under `runs/freeze-sweep-39b/`; the recorded logs are unchanged. Nothing under `onyx/` or `tests/` changed.
+- Final order 39a (Fable, 2026-11-30; a count, no fix): `scripts/sweep_free_read_39a.py` re-sorts the sweep answers of orders 22 and 23 by one rule into `runs/check-order39a/prints.txt`. No model call; nothing under `onyx/` or `tests/` changed.
+
 ## 2026-11-29
 
 - Order 36 label change (Iyas's eye-check, 2026-11-29): the Arabic label of the gap line under an adviser answer used the word Iyas replaced. The `ar:` line of `docs/work-orders/2026-11-29-final-order-36-answer-beside-gap.md` and `adviser_gap_beside.ar` in `onyx/data/page_text.json` now carry his line, copied by code; `scripts/label_beside_gap_36.py` gains `--replace` (without it, it still refuses to overwrite). English unchanged; no other Arabic changed.
