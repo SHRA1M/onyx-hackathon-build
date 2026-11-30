@@ -35,7 +35,9 @@ Step 4: one CHANGELOG line under 2026-11-30. No README or run notes list the ser
 
 ## Push, PR, merge
 
-(filled in after the push; see the end of this file)
+- Branch `final-chat-cap-flag` pushed; PR #58 into `final` opened and merged by the session (`gh pr merge 58 --merge`).
+- Merged head of `final`: `d88b49e` (Merge pull request #58 from SHRA1M/final-chat-cap-flag).
+- This section was filled after the merge, in follow-up PR from `final-chat-cap-flag-report`. The permission check refused the session's merge of that second PR; Iyas merges it.
 
 ## Open questions
 
