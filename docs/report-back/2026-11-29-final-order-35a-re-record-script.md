@@ -75,6 +75,7 @@ Each chat starts as order 31's did (the same first message, the same staff name)
 | `reply_follows_message` | no such switch | on | live session only |
 | `adviser_channel` | no such switch | on | live session only |
 | `agreed_sentences` | no such switch | on | live session only |
+| `answer_beside_gap` | no such switch | on | live session only |
 
 The part 1 server differs from the room's server in two flags, both accepted in stop 1 (departure 3): `--visitor-chats` equal to the number of chats, and `--day-usd 12`.
 

@@ -138,6 +138,7 @@
     // D.3: per proposal, the code's verdict line, the adviser's sentence, the clauses and quoted words, what the code
     // found (hold or block), then the adviser's own reasoning, each in its own row.
     a.proposals.forEach((p) => {
+      if (p.verb === "flag_gap") return;  // final order 36: a flagged gap is shown as a gap line below, not as an answer
       const part = el("div", "adviser-answer");
       part.append(el("p", "verdict-line verdict-" + p.verdict, Onyx.T("adviser_verdict_" + p.verdict)));
       const rows = [["adviser_says", p.message || ""], ["field_clauses", p.clause_ids.join(", ")],
@@ -151,6 +152,19 @@
       part.append(dl(rows));
       box.append(part);
     });
+    // Final order 36: the gaps the adviser also flagged, one plain line each (id and its line from gaps.json), under
+    // the answer. The label follows the chat's language (Iyas, 2026-11-29, option a); the rest of the page stays English.
+    if (a.gaps_beside && a.gaps_beside.length) {
+      const side = el("div", "gap-beside");
+      const label = el("p", "", Onyx.TL("adviser_gap_beside", a.gaps_lang));
+      label.dir = a.gaps_lang === "ar" ? "rtl" : "ltr";
+      label.lang = a.gaps_lang === "ar" ? "ar" : "en";
+      side.append(label);
+      const list = el("ul");
+      a.gaps_beside.forEach((g) => { list.append(el("li", "", g.id + (g.line ? ": " + g.line : ""))); });
+      side.append(list);
+      box.append(side);
+    }
   }
 
   function signedOut() {

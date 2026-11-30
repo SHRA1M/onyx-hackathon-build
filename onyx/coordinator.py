@@ -344,7 +344,8 @@ class Coordinator:
                  reply_price_by_code: bool = False, reask_price_line: bool = False,
                  cancel_by_subscriber: bool = False, complaint_to_subscriber: bool = False,
                  adviser_reads_reasons: bool = False, acts_record: bool = False, gap_sweep: bool = False,
-                 lead_in: bool = False, deadline_rule_resolve: bool = False) -> None:
+                 lead_in: bool = False, deadline_rule_resolve: bool = False,
+                 answer_beside_gap: bool = False) -> None:
         check_acts_pair(tool_fields, prompt, acts_record)  # final order 21: before anything is written
         if lead_in and not tool_fields:
             raise ValueError("lead_in is on only with tool_fields (final order 28: the adviser's v7 clause list)")
@@ -352,6 +353,9 @@ class Coordinator:
         if deadline_rule_resolve and not tool_fields:
             raise ValueError("deadline_rule_resolve is on only with tool_fields (final order 30: it reads tool calls)")
         self.deadline_rule_resolve = deadline_rule_resolve  # final order 30: on in the live session only
+        if answer_beside_gap and not tool_fields:
+            raise ValueError("answer_beside_gap is on only with tool_fields (final order 36: it reads tool calls)")
+        self.answer_beside_gap = answer_beside_gap  # final order 36: on in the live session only
         self.acts_record = acts_record  # final order 21: off only to replay a log recorded without it
         if lang not in {"en", "ar"}:
             raise ValueError(f"language {lang!r}: en or ar")
@@ -449,6 +453,8 @@ class Coordinator:
                                                 **({"lead_in": True} if self.lead_in else {}),  # final order 28
                                                 **({"deadline_rule_resolve": True} if self.deadline_rule_resolve
                                                    else {}),  # final order 30
+                                                **({"answer_beside_gap": True} if self.answer_beside_gap
+                                                   else {}),  # final order 36
                                                 **({"gap_sweep": True, "sweep_prompt": sweep.SWEEP_PROMPT}
                                                    if self.gap_sweep else {}),  # final order 22
                                                 **({"adviser_reads_all": True, "adviser_prompt": PROMPT_V7,
@@ -572,6 +578,8 @@ class Coordinator:
             self._abstain(result, release)
             if step.get("pending_proposal"):
                 self._pending(step["pending_proposal"], release, result)
+        elif self.answer_beside_gap and release.to == "adviser" and release.kind in QUESTION_KINDS:
+            self._beside(result, release)
         return result
 
     def _ask(self, agent: Any, release: Release, request_id: str, added: str | None = None) -> StepResult:
@@ -884,8 +892,24 @@ class Coordinator:
         if out is None or not out.proposals or (out.reasoning_chain[:1] == [INSUFFICIENT_EVIDENCE]):
             return True
         if self.tool_fields and any(p.verb == "flag_gap" for p in out.proposals):
-            return True  # v6: a flag_gap call says a rule is missing
+            # final order 36 (live only): beside another proposal, a flag_gap no longer makes the answer an abstention
+            if not (self.answer_beside_gap and any(p.verb != "flag_gap" for p in out.proposals)):
+                return True  # v6: a flag_gap call says a rule is missing
         return all(v.verdict == gate.INSUFFICIENT for _, v in result.verdicts)
+
+    def _beside(self, result: StepResult, release: Release) -> None:
+        """Final order 36: an adviser answer that also flagged a gap. The answer stands as the gate judged it; the gap
+        ids are kept on the step and logged, for the staff page to show beside the answer. Nothing else changes."""
+        out = result.output
+        gaps = [str(p.args.get("gap") or p.target) for p in (out.proposals if out else []) if p.verb == "flag_gap"]
+        if not gaps:
+            return
+        result.gaps = gaps
+        self.log.append({"actor": "coordinator", "action": "answer_beside_gap", "entity_type": "step",
+                         "entity_id": release.inject, "new_value": {"gaps": gaps},
+                         "source": "onyx/coordinator.py _beside",
+                         "reason": "the adviser answered and also flagged a gap: the answer is shown as the gate "
+                                   "judged it, and the gap beside it (final order 36)"})
 
     # --- the complaint signal (final order 5, part D) -------------------------------------------------------
 

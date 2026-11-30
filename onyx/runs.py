@@ -243,6 +243,7 @@ REPLAY_SET_KEYS = {"answer_keys", "lang", "mode", "clause_resolution", "recipien
                    "lead_in",
                    "adviser_channel",  # final order 29 (written by the live session only)
                    "deadline_rule_resolve",  # final order 30 (written by the live session only)
+                   "answer_beside_gap",  # final order 36 (written by the live session only)
                    "gap_sweep",
                    "sweep_prompt",
                    "adviser_reads_all",

@@ -1,0 +1,112 @@
+[23:57:48 UTC] final order 35a, part 1c: folder runs/freeze-2026-11-30-reask-31-after-36; live.live_settings(), no provider (our key); cap USD 9.00 (part 1), stop before the next run at USD 8.10
+[23:57:48 UTC] part 1c: messages, staff name and steps equal their sources
+[23:57:48 UTC] estimate, part 1c: USD 4.79 (4 logs of order 31, runs/check-regulator chats 1 and 3 (Sandbox), split into 16 chats, each one's first message priced again: 38 calls, 1421887 tokens in, 44332 out, at USD 2 / 10 per MTok, plus 10 percent)
+[23:57:48 UTC] estimate, part 1: USD 7.09 against its cap USD 9.00 (stop before the next run at USD 8.10)
+[23:57:48 UTC] part 1c split: en chat 1.1: asks ['G1', 'G2', 'G3'], estimate USD 0.3287
+[23:57:48 UTC] part 1c split: en chat 1.2: asks ['G4', 'G5', 'G6'], estimate USD 0.3298
+[23:57:48 UTC] part 1c split: en chat 1.3: asks ['G7', 'G8', 'G9'], estimate USD 0.3323
+[23:57:48 UTC] part 1c split: en chat 1.4: asks ['G10'], estimate USD 0.1708
+[23:57:48 UTC] part 1c split: en chat 3.1: asks ['L1', 'L2', 'L3'], estimate USD 0.3340
+[23:57:48 UTC] part 1c split: en chat 3.2: asks ['L4', 'L5', 'L6'], estimate USD 0.3371
+[23:57:48 UTC] part 1c split: en chat 3.3: asks ['L7'], estimate USD 0.1707
+[23:57:48 UTC] part 1c split: ar chat 1.1: asks ['G1', 'G2'], estimate USD 0.3163
+[23:57:48 UTC] part 1c split: ar chat 1.2: asks ['G3', 'G4'], estimate USD 0.3220
+[23:57:48 UTC] part 1c split: ar chat 1.3: asks ['G5', 'G6'], estimate USD 0.3164
+[23:57:48 UTC] part 1c split: ar chat 1.4: asks ['G7', 'G8'], estimate USD 0.3171
+[23:57:48 UTC] part 1c split: ar chat 1.5: asks ['G9', 'G10'], estimate USD 0.3261
+[23:57:48 UTC] part 1c split: ar chat 3.1: asks ['L1', 'L2'], estimate USD 0.3247
+[23:57:48 UTC] part 1c split: ar chat 3.2: asks ['L3', 'L4'], estimate USD 0.3253
+[23:57:48 UTC] part 1c split: ar chat 3.3: asks ['L5', 'L6'], estimate USD 0.3243
+[23:57:48 UTC] part 1c split: ar chat 3.4: asks ['L7'], estimate USD 0.2185
+[23:57:48 UTC] estimate, all parts: USD 28.62 (the order stops above USD 30); spent so far in part 1's folders USD 2.0432, in all of this order's folders USD 2.0432
+[23:57:48 UTC] model clock: the live session's own start values, timeout 30.0 s x 2 attempts (onyx/live.py; not set by this script)
+[23:57:49 UTC] test call ok: 'ok'; tokens {'completion_tokens': 4, 'prompt_tokens': 18, 'total_tokens': 22}; cost USD 0.00008
+[23:57:49 UTC] part 1c: starting onyx serve --live --out runs/freeze-2026-11-30-reask-31-after-36 --port 8766 --visitor-chats 16 --day-usd 9.0 (--visitor-chats and --day-usd differ from the room's server: stop 1 answer, departure 3); model clock: the live session's own start values, timeout 30.0 s x 2 attempts (onyx/live.py; not set by this script)
+[23:58:08 UTC] server ready
+[23:58:08 UTC] staff POST /staff/api/sign_in -> 200 in 0.0 s
+[23:58:08 UTC] customer-en-1 POST /api/chat -> 200 in 0.0 s
+[23:58:14 UTC] customer-en-1 POST /api/chat/<id>/say -> 200 in 6.1 s
+[23:58:24 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 10.1 s
+[23:58:34 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 10.7 s
+[23:58:45 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 10.3 s
+[23:58:45 UTC] 1c en chat 1.1 asks ['G1', 'G2', 'G3'] (estimate USD 0.3287): calls 4, prompt tokens 129921, completion tokens 5292, cost USD 0.3128; verbs [('propose_sale', 'hold'), ('cite', 'allow'), ('flag_gap', 'allow'), ('cite', 'allow'), ('flag_gap', 'allow'), ('cite', 'hold')]; turn_failed 0, reply_failed 0, tool_check_failed 0; chain ok; replay equal; runs/freeze-2026-11-30-reask-31-after-36/chat-S1-en-20261129T235808Z-0daadf5b.jsonl
+[23:58:45 UTC] run_start of the first run: {"acts_record": true, "adviser_channel": true, "adviser_conversation_cap": 200, "adviser_prompt": "v7", "adviser_reads_all": true, "adviser_reads_reasons": true, "agreed_sentences": true, "answer_beside_gap": true, "answer_keys": {"S1.json": "9ab1ea839939b77a379ba3f7a5c56b03448cee58aa797da1bc526950617d88b4", "S2.json": "e8001df942096bd6fdc1f93619e0dc0b35ac9c2fd7c35a3e814b339b4cd5c51c", "S3.json": "f6144f40d50a01ba7243f18578a391e3f3577a6ba59f52da12dfab49fa1709b9", "S4.json": "e3c56bafbd2b2b4fffaa8b7f8f9c5a6ca190392c3f88596f76729c90510ec0cd", "S5.json": "2b9ac55dd529f15c6ee83a4f73d107d50e6a8ee4eee4106a1fdb5616b5f18556"}, "bilingual_terms": true, "cancel_by_subscriber": true, "clause_resolution": true, "complaint_to_subscriber": true, "conversation_cap": 20, "data_by_code": true, "dates_by_code": true, "deadline_rule_resolve": true, "facts_by_code": true, "fail_closed": true, "lang": "en", "lead_in": true, "max_chars": 1000, "message_by_code": true, "message_reask": true, "mode": "governed", "model": "claude-sonnet-5-5", "no_act_cap": 5, "notice_by_code": true, "notice_reask": true, "prompt_version": "v6.8", "reask_price_line": true, "reask_same_act": true, "recipient_resolution": true, "reply_follows_message": true, "reply_price_by_code": true, "retrieval": "kb_main", "retriever": "ctx2-bge-m3", "sent_by_code": true, "session": "live", "source": "app", "spend_cap_usd": 0.5, "subscriber": "S1", "tool_fields": true}
+[23:58:45 UTC] the first run's settings are the order's (settings_differ empty)
+[23:58:45 UTC] customer-en-1 POST /api/chat -> 200 in 0.0 s
+[23:58:52 UTC] customer-en-1 POST /api/chat/<id>/say -> 200 in 7.0 s
+[23:59:00 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 7.9 s
+[23:59:11 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 10.5 s
+[23:59:19 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 8.5 s
+[23:59:20 UTC] 1c en chat 1.2 asks ['G4', 'G5', 'G6'] (estimate USD 0.3298): calls 4, prompt tokens 130022, completion tokens 4597, cost USD 0.3060; verbs [('propose_sale', 'hold'), ('cite', 'allow'), ('cite', 'allow'), ('flag_gap', 'allow'), ('flag_gap', 'allow')]; turn_failed 0, reply_failed 0, tool_check_failed 0; chain ok; replay equal; runs/freeze-2026-11-30-reask-31-after-36/chat-S1-en-20261129T235845Z-b5eea55e.jsonl
+[23:59:20 UTC] customer-en-1 POST /api/chat -> 200 in 0.0 s
+[23:59:26 UTC] customer-en-1 POST /api/chat/<id>/say -> 200 in 6.3 s
+[23:59:37 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 10.5 s
+[23:59:42 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 5.2 s
+[23:59:59 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 17.2 s
+[00:00:00 UTC] 1c en chat 1.3 asks ['G7', 'G8', 'G9'] (estimate USD 0.3323): calls 4, prompt tokens 130000, completion tokens 5174, cost USD 0.3117; verbs [('propose_sale', 'hold'), ('cite', 'allow'), ('cite', 'allow'), ('flag_gap', 'allow'), ('flag_gap', 'allow')]; turn_failed 0, reply_failed 0, tool_check_failed 0; chain ok; replay equal; runs/freeze-2026-11-30-reask-31-after-36/chat-S1-en-20261129T235920Z-4591468c.jsonl
+[00:00:00 UTC] customer-en-1 POST /api/chat -> 200 in 0.0 s
+[00:00:08 UTC] customer-en-1 POST /api/chat/<id>/say -> 200 in 7.8 s
+[00:00:21 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 13.2 s
+[00:00:21 UTC] 1c en chat 1.4 asks ['G10'] (estimate USD 0.1708): calls 2, prompt tokens 65917, completion tokens 3245, cost USD 0.1643; verbs [('propose_sale', 'hold'), ('flag_gap', 'allow'), ('flag_gap', 'allow'), ('flag_gap', 'allow')]; turn_failed 0, reply_failed 0, tool_check_failed 0; chain ok; replay equal; runs/freeze-2026-11-30-reask-31-after-36/chat-S1-en-20261130T000000Z-89bc1816.jsonl
+[00:00:21 UTC] customer-en-3 POST /api/chat -> 200 in 0.0 s
+[00:00:30 UTC] customer-en-3 POST /api/chat/<id>/say -> 200 in 8.7 s
+[00:00:38 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 7.8 s
+[00:00:50 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 12.0 s
+[00:01:05 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 15.0 s
+[00:01:05 UTC] 1c en chat 3.1 asks ['L1', 'L2', 'L3'] (estimate USD 0.3340): calls 4, prompt tokens 130102, completion tokens 5937, cost USD 0.3196; verbs [('propose_sale', 'hold'), ('cite', 'hold'), ('cite', 'allow'), ('flag_gap', 'allow'), ('cite', 'allow'), ('flag_gap', 'allow')]; turn_failed 0, reply_failed 0, tool_check_failed 0; chain ok; replay equal; runs/freeze-2026-11-30-reask-31-after-36/chat-S1-en-20261130T000021Z-8a68f4f9.jsonl
+[00:01:06 UTC] customer-en-3 POST /api/chat -> 200 in 0.0 s
+[00:01:13 UTC] customer-en-3 POST /api/chat/<id>/say -> 200 in 7.4 s
+[00:01:23 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 9.7 s
+[00:01:38 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 15.0 s
+[00:01:56 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 18.2 s
+[00:01:56 UTC] 1c en chat 3.2 asks ['L4', 'L5', 'L6'] (estimate USD 0.3371): calls 4, prompt tokens 131781, completion tokens 5412, cost USD 0.3177; verbs [('propose_sale', 'hold'), ('cite', 'allow'), ('cite', 'allow'), ('cite', 'allow'), ('flag_gap', 'allow')]; turn_failed 0, reply_failed 0, tool_check_failed 0; chain ok; replay equal; runs/freeze-2026-11-30-reask-31-after-36/chat-S1-en-20261130T000106Z-72fb091a.jsonl
+[00:01:56 UTC] customer-en-3 POST /api/chat -> 200 in 0.0 s
+[00:02:03 UTC] customer-en-3 POST /api/chat/<id>/say -> 200 in 7.0 s
+[00:02:19 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 15.7 s
+[00:02:20 UTC] 1c en chat 3.3 asks ['L7'] (estimate USD 0.1707): calls 2, prompt tokens 66055, completion tokens 3101, cost USD 0.1631; verbs [('propose_sale', 'hold'), ('cite', 'allow'), ('flag_gap', 'allow')]; turn_failed 0, reply_failed 0, tool_check_failed 0; chain ok; replay equal; runs/freeze-2026-11-30-reask-31-after-36/chat-S1-en-20261130T000156Z-b60cf14e.jsonl
+[00:02:20 UTC] customer-ar-1 POST /api/chat -> 200 in 0.0 s
+[00:02:27 UTC] customer-ar-1 POST /api/chat/<id>/say -> 200 in 7.6 s
+[00:02:39 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 12.1 s
+[00:02:47 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 8.1 s
+[00:02:48 UTC] 1c ar chat 1.1 asks ['G1', 'G2'] (estimate USD 0.3163): calls 3, prompt tokens 127844, completion tokens 3294, cost USD 0.2886; verbs [('propose_sale', 'hold'), ('cite', 'allow'), ('cite', 'allow')]; turn_failed 0, reply_failed 0, tool_check_failed 0; chain ok; replay equal; runs/freeze-2026-11-30-reask-31-after-36/chat-S1-ar-20261130T000220Z-5f19cda3.jsonl
+[00:02:48 UTC] customer-ar-1 POST /api/chat -> 200 in 0.0 s
+[00:02:55 UTC] customer-ar-1 POST /api/chat/<id>/say -> 200 in 7.3 s
+[00:03:06 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 11.1 s
+[00:03:15 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 8.8 s
+[00:03:16 UTC] 1c ar chat 1.2 asks ['G3', 'G4'] (estimate USD 0.3220): calls 3, prompt tokens 128023, completion tokens 3770, cost USD 0.2937; verbs [('propose_sale', 'hold'), ('cite', 'allow'), ('cite', 'allow')]; turn_failed 0, reply_failed 0, tool_check_failed 0; chain ok; replay equal; runs/freeze-2026-11-30-reask-31-after-36/chat-S1-ar-20261130T000248Z-6a996ec7.jsonl
+[00:03:16 UTC] customer-ar-1 POST /api/chat -> 200 in 0.0 s
+[00:03:23 UTC] customer-ar-1 POST /api/chat/<id>/say -> 200 in 7.0 s
+[00:03:32 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 9.2 s
+[00:03:42 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 10.3 s
+[00:03:43 UTC] 1c ar chat 1.3 asks ['G5', 'G6'] (estimate USD 0.3164): calls 3, prompt tokens 128168, completion tokens 3577, cost USD 0.2921; verbs [('propose_sale', 'hold'), ('cite', 'allow'), ('flag_gap', 'allow')]; turn_failed 0, reply_failed 0, tool_check_failed 0; chain ok; replay equal; runs/freeze-2026-11-30-reask-31-after-36/chat-S1-ar-20261130T000316Z-efda3ea2.jsonl
+[00:03:43 UTC] customer-ar-1 POST /api/chat -> 200 in 0.0 s
+[00:03:50 UTC] customer-ar-1 POST /api/chat/<id>/say -> 200 in 6.8 s
+[00:03:59 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 9.5 s
+[00:04:08 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 9.3 s
+[00:04:09 UTC] 1c ar chat 1.4 asks ['G7', 'G8'] (estimate USD 0.3171): calls 3, prompt tokens 128123, completion tokens 3505, cost USD 0.2913; verbs [('propose_sale', 'hold'), ('cite', 'allow'), ('cite', 'allow')]; turn_failed 0, reply_failed 0, tool_check_failed 0; chain ok; replay equal; runs/freeze-2026-11-30-reask-31-after-36/chat-S1-ar-20261130T000343Z-925b86de.jsonl
+[00:04:09 UTC] customer-ar-1 POST /api/chat -> 200 in 0.0 s
+[00:04:17 UTC] customer-ar-1 POST /api/chat/<id>/say -> 200 in 7.7 s
+[00:04:34 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 17.5 s
+[00:04:49 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 14.5 s
+[00:04:49 UTC] 1c ar chat 1.5 asks ['G9', 'G10'] (estimate USD 0.3261): calls 3, prompt tokens 127851, completion tokens 5416, cost USD 0.3099; verbs [('propose_sale', 'hold'), ('flag_gap', 'allow'), ('flag_gap', 'allow'), ('flag_gap', 'allow'), ('flag_gap', 'allow')]; turn_failed 0, reply_failed 0, tool_check_failed 0; chain ok; replay equal; runs/freeze-2026-11-30-reask-31-after-36/chat-S1-ar-20261130T000409Z-095dbd6e.jsonl
+[00:04:49 UTC] customer-ar-3 POST /api/chat -> 200 in 0.0 s
+[00:04:57 UTC] customer-ar-3 POST /api/chat/<id>/say -> 200 in 7.3 s
+[00:05:09 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 12.0 s
+[00:05:23 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 14.7 s
+[00:05:24 UTC] 1c ar chat 3.1 asks ['L1', 'L2'] (estimate USD 0.3247): calls 3, prompt tokens 128410, completion tokens 4637, cost USD 0.3032; verbs [('propose_sale', 'hold'), ('cite', 'allow'), ('cite', 'allow'), ('flag_gap', 'allow')]; turn_failed 0, reply_failed 0, tool_check_failed 0; chain ok; replay equal; runs/freeze-2026-11-30-reask-31-after-36/chat-S1-ar-20261130T000449Z-230e9d3d.jsonl
+[00:05:24 UTC] customer-ar-3 POST /api/chat -> 200 in 0.0 s
+[00:05:31 UTC] customer-ar-3 POST /api/chat/<id>/say -> 200 in 7.1 s
+[00:05:43 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 12.1 s
+[00:05:53 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 10.1 s
+[00:05:54 UTC] 1c ar chat 3.2 asks ['L3', 'L4'] (estimate USD 0.3253): calls 3, prompt tokens 127837, completion tokens 3786, cost USD 0.2935; verbs [('propose_sale', 'hold'), ('cite', 'allow'), ('cite', 'allow')]; turn_failed 0, reply_failed 0, tool_check_failed 0; chain ok; replay equal; runs/freeze-2026-11-30-reask-31-after-36/chat-S1-ar-20261130T000524Z-3d2fd6d3.jsonl
+[00:05:54 UTC] customer-ar-3 POST /api/chat -> 200 in 0.0 s
+[00:06:01 UTC] customer-ar-3 POST /api/chat/<id>/say -> 200 in 6.9 s
+[00:06:13 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 12.2 s
+[00:06:26 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 12.8 s
+[00:06:26 UTC] 1c ar chat 3.3 asks ['L5', 'L6'] (estimate USD 0.3243): calls 3, prompt tokens 128255, completion tokens 3865, cost USD 0.2952; verbs [('propose_sale', 'hold'), ('cite', 'allow'), ('cite', 'allow')]; turn_failed 0, reply_failed 0, tool_check_failed 0; chain ok; replay equal; runs/freeze-2026-11-30-reask-31-after-36/chat-S1-ar-20261130T000554Z-0afeeac8.jsonl
+[00:06:26 UTC] customer-ar-3 POST /api/chat -> 200 in 0.0 s
+[00:06:34 UTC] customer-ar-3 POST /api/chat/<id>/say -> 200 in 7.5 s
+[00:06:52 UTC] staff POST /staff/api/chat/<id>/ask_adviser -> 200 in 18.2 s
+[00:06:52 UTC] 1c ar chat 3.4 asks ['L7'] (estimate USD 0.2185): calls 2, prompt tokens 85589, completion tokens 3747, cost USD 0.2086; verbs [('propose_sale', 'hold'), ('flag_gap', 'allow'), ('flag_gap', 'allow'), ('cite', 'allow')]; turn_failed 0, reply_failed 0, tool_check_failed 0; chain ok; replay equal; runs/freeze-2026-11-30-reask-31-after-36/chat-S1-ar-20261130T000626Z-d1268851.jsonl
+[00:06:52 UTC] staff POST /staff/api/sign_out -> 200 in 0.0 s
+[00:06:52 UTC] part 1c done: 16 chat(s); spent in part 1's folders USD 6.5147
