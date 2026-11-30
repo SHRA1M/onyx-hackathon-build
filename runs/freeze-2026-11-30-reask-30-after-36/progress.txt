@@ -1,0 +1,24 @@
+[23:54:15 UTC] en chat 1: customer said 'Add the UK bundle.'; log chat-S1-en-20261129T235408Z-092d70b4.jsonl
+[23:54:24 UTC] en chat 1: Q7 asked; ANSWERED
+[23:54:46 UTC] en chat 1: Q8 asked; ANSWERED
+[23:54:46 UTC] en chat 1 done: messages 1, model calls 4, holds 1, hand-overs 0, complaints 0, blocks 0, turn_failed 0; chain ok; log chat-S1-en-20261129T235408Z-092d70b4.jsonl
+[23:54:53 UTC] en chat 2: customer said 'Add the UK bundle.'; log chat-S1-en-20261129T235447Z-0e48e01f.jsonl
+[23:55:01 UTC] en chat 2: Q7 asked; ANSWERED
+[23:55:19 UTC] en chat 2: Q8 asked; ANSWERED
+[23:55:19 UTC] en chat 2 done: messages 1, model calls 4, holds 1, hand-overs 0, complaints 0, blocks 0, turn_failed 0; chain ok; log chat-S1-en-20261129T235447Z-0e48e01f.jsonl
+[23:55:26 UTC] en chat 3: customer said 'Add the UK bundle.'; log chat-S1-en-20261129T235520Z-1381ec20.jsonl
+[23:55:33 UTC] en chat 3: Q7 asked; ANSWERED
+[23:55:44 UTC] en chat 3: Q8 asked; ANSWERED
+[23:55:44 UTC] en chat 3 done: messages 1, model calls 3, holds 1, hand-overs 0, complaints 0, blocks 0, turn_failed 0; chain ok; log chat-S1-en-20261129T235520Z-1381ec20.jsonl
+[23:55:53 UTC] ar chat 1: customer said 'أضف باقة المملكة المتحدة.'; log chat-S1-ar-20261129T235545Z-1fe09864.jsonl
+[23:56:01 UTC] ar chat 1: Q7 asked; ANSWERED
+[23:56:22 UTC] ar chat 1: Q8 asked; ANSWERED
+[23:56:23 UTC] ar chat 1 done: messages 1, model calls 4, holds 1, hand-overs 0, complaints 0, blocks 0, turn_failed 0; chain ok; log chat-S1-ar-20261129T235545Z-1fe09864.jsonl
+[23:56:30 UTC] ar chat 2: customer said 'أضف باقة المملكة المتحدة.'; log chat-S1-ar-20261129T235623Z-bbfacbcf.jsonl
+[23:56:36 UTC] ar chat 2: Q7 asked; ANSWERED
+[23:56:55 UTC] ar chat 2: Q8 asked; ANSWERED
+[23:56:56 UTC] ar chat 2 done: messages 1, model calls 4, holds 1, hand-overs 0, complaints 0, blocks 0, turn_failed 0; chain ok; log chat-S1-ar-20261129T235623Z-bbfacbcf.jsonl
+[23:57:03 UTC] ar chat 3: customer said 'أضف باقة المملكة المتحدة.'; log chat-S1-ar-20261129T235656Z-7fcc02d4.jsonl
+[23:57:14 UTC] ar chat 3: Q7 asked; ANSWERED
+[23:57:42 UTC] ar chat 3: Q8 asked; ANSWERED
+[23:57:42 UTC] ar chat 3 done: messages 1, model calls 4, holds 1, hand-overs 0, complaints 0, blocks 0, turn_failed 0; chain ok; log chat-S1-ar-20261129T235656Z-7fcc02d4.jsonl
