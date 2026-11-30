@@ -150,6 +150,7 @@ The order 35b folders are not touched.
 7. **Calls, tokens, cost:** above. Chain and replay per chat: 22 of 22 whole and equal.
 
 8. **The staff page:** `docs/report-back/order36-shots/staff-adviser-gap-beside-en.png` and `-ar.png`, made on the mock from 35b's recorded G1 (en) and G3 (ar) replies. The answer shows as it does today, with the gap line under it. Arabic is shown, not judged.
+9. **A held answer on the staff page (added 2026-11-29, order 36 read section 6):** `docs/report-back/order36-shots/staff-adviser-held-en.png`, made on the mock by `scripts/walk_held_answer_36.py` from the recorded English L1 reply (`chat-S1-en-20261130T000021Z-8a68f4f9.jsonl`, step `chat-S1-2`). The page shows the sentence, marked "Held by code for a person", with the gate's reason ("the message promises 3 days; no cited rule states it; held for a person"). No model call.
 
 ## Iyas's eye-check list
 
