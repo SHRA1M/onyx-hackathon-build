@@ -41,7 +41,7 @@ USD 2.6927 in all (S logs 1.7895, V logs 0.9033), from each reply's usage. Per l
 3. Yes answers: print 50; new files 50.
 4. `git diff final -- onyx/ tests/`: 0 lines.
 5. Total spend USD 2.6927, under USD 25.
-6. Push and PR: below.
+6. Branch `final-sweep-recorded` pushed; PR #57 into `final` opened (https://github.com/SHRA1M/onyx-hackathon-build/pull/57). Not merged: this session's permission check refused the merge of PR #56 earlier today, so the merge line was given to Iyas.
 
 Suite: not run.
 
