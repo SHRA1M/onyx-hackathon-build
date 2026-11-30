@@ -31,7 +31,7 @@ Iyas's word, 2026-11-29: "1" (the fix before the tag).
 
 //
 en: Also noted by the adviser, a gap in the rules:
-ar: ولاحظ المستشار أيضاً فجوة في القواعد:
+ar: ولاحظ المستشار أيضاً فجوة في القوانين:
 //
 
 The Arabic is Fable's, new, not yet read by Iyas. The report-back lists it for his eye-check.
