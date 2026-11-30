@@ -1672,3 +1672,11 @@ Moved from background (size): order 19 `runs.record(provider="itu-sandbox-bedroc
 - Fit check: 15 cite-plus-flag_gap replies, as Fable expected. Stop 1: the gap label follows the chat's language (Iyas, option a).
 - Part A built in `coordinator.py`, `live.py`, `runs.py`, `server.py`, `pages/staff.js`, `pages/common.js`, `page_text.json`; `gate.py` untouched. 10 new tests, 9 red first, then green. Suite before: 3212 passed, per file.
 - B.5: 56 settings-check failures (35b chats predate the switch), every replay equal. Stop 2 written; Fable ruled (a) with conditions. Wrapped at about 205k context before applying it. Handoff `docs/report-back/2026-11-29-final-order-36-handoff.md`.
+
+## 2026-11-30: Final order 36 finished (answer beside gap), not pushed
+
+- Stop 2 ruling applied in `scripts/rerecord_order35.py` only (`BEFORE_36`, `AFTER_36`, `settings_differ` `folder_name`), two tests red first. B.5: 269 passed, 0 failed (was 213 and 56). B.6: 3,224 passed, 0 failed (before 3,212). B.7: 59 of 59, `gate.py` unchanged, lists True.
+- Part 1a print: 33 chats, 0 adviser replies, so 0. `--after-36` flag added (tests red first). Mock dry run: first try lacked sentence-transformers, second killed by Windows for low memory, third passed (22 chats, USD 6.44 priced).
+- Iyas closed his apps; the session closed background Chrome, Edge and Phone Link; 4,900 MB free; Iyas said go below 5,000. Re-ask on our key: 22 chats, 73 calls, USD 6.5147, chains whole and replays equal 22 of 22, no chat died.
+- Prints (`scripts/answer_beside_gap_order36.py --prints`): order 31 after-36 columns equal the Sandbox in every row; Q7 3 of 3 both languages (35b en 2 of 3); 11 answer-plus-gap replies, all shown with the gap (35b: 15, all abstained); 15 answers withheld in 35b now shown, printed whole for Fable.
+- Report-back written; one wrong claim (Q8 6 of 6) caught and fixed to 5 of 6 before commit. Commits `5f36cfd`, `0b97cfb`, `8630a2d`. The push was refused by the session's permission check: it waits for Iyas's go.

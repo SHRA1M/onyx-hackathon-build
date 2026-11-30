@@ -1,21 +1,23 @@
 # Working brief: onyx-hackathon-build
 
-Updated 2026-11-29 (Opus, wrap, on `final-answer-beside-gap`). Handover for the next session.
+Updated 2026-11-30 (Opus, wrap, on `final-answer-beside-gap`). Handover for the next session.
 
 ## Objective
 
-Final order 36 (`answer_beside_gap`), mid-build. Part A and B.1 to B.4 done; stop 2 ruled by Fable, not yet applied. Follow `docs/report-back/2026-11-29-final-order-36-handoff.md` step by step.
+Final order 36 is built, run (22 chats on our key, USD 6.51) and reported. It waits for the push, the PR into `final`, and Fable's read.
 
 ## Open questions
 
-1. None open. PR #53 was merged on Iyas's yes (2026-11-29).
+1. Push and PR: Iyas's go (the push was not made this session).
+2. For Fable (in the report): Q8's deadline still `tdra-cpr-v2-en:3.9`, 2 years, in 5 of 6 chats; the 15 answers now shown to staff, to read against the key.
 
 ## Next moves
 
-1. Apply the stop 2 ruling (`D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-36-stop-2-ruling-2026-11-29-fable.md`), then B.5 to B.7, then section C.
+1. On Iyas's "push": `git push -u origin final-answer-beside-gap`, then a PR into `final` (body from the report-back). No merge, no tag.
+2. Iyas hands `docs/report-back/2026-11-29-final-order-36-answer-beside-gap.md` to hq.
 
 ## Notes
 
-- Before any paid part, print free memory; under 5,000 MB close programs first (1,713 MB at the wrap).
-- Model calls go on our key (`.env`), each with an estimate and Iyas's go. Order 36 cap USD 9.
+- Before any paid part, print free memory; this PC sits near 4,900 MB with everything closed.
+- The live server needs `uv run --with sentence-transformers==6.2.0`.
 - The full suite runs one file per process: `docs/report-back/order36-suite/suite.sh`.
