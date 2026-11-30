@@ -101,11 +101,12 @@ class Settings:
     day_chats: int = 40
     day_usd: float = 5.0
     runs_link: str = RUNS_LINK
+    chat_usd: float = live.SPEND_CAP_USD  # final order 37: spend per chat, set at start
 
     def caps(self) -> dict[str, Any]:
         return {"visitor_chats": self.visitor_chats, "visitor_messages": self.visitor_messages,
                 "day_chats": self.day_chats, "day_usd": self.day_usd, "body_bytes": BODY_MAX,
-                "message_chars": live.MAX_CHARS, "chat_usd": live.SPEND_CAP_USD}
+                "message_chars": live.MAX_CHARS, "chat_usd": self.chat_usd}
 
 
 class LockedRetriever:
@@ -283,7 +284,8 @@ class App:
                 return phone["code"]
             session = live.LiveSession(subscriber, lang, self.model_factory(), self.retriever,
                                        self._log_path(subscriber, lang), otp=otp, source="app",
-                                       price_as=self.price_as, provider=self.provider)
+                                       price_as=self.price_as, provider=self.provider,
+                                       spend_cap_usd=self.settings.chat_usd)
             chat = Chat(secrets.token_hex(16), owner, visitor, session, phone)
             self._snap(chat)
             self.chats[chat.id] = chat
@@ -732,9 +734,14 @@ def _cli(args) -> int:
     if public and (passcode is None or len(passcode) < PASSCODE_MIN):
         print(f"--public needs ONYX_STAFF_PASSCODE set ({PASSCODE_MIN} characters or more); not started")
         return 2
+    chat_usd = float(getattr(args, "chat_usd", live.SPEND_CAP_USD))
+    if not 0 < chat_usd <= args.day_usd:
+        print(f"--chat-usd must be more than 0 and at most --day-usd ({args.day_usd:g}); not started")
+        return 2
     settings = Settings(out=Path(args.out or "runs/local/app"), mode="sandbox" if sandbox else "live" if ours else "mock",
                         public=public, visitor_chats=args.visitor_chats, visitor_messages=args.visitor_messages,
-                        day_chats=args.day_chats, day_usd=args.day_usd, runs_link=args.runs_link)
+                        day_chats=args.day_chats, day_usd=args.day_usd, runs_link=args.runs_link,
+                        chat_usd=chat_usd)
     provider = model_mod.SANDBOX_PROVIDER if sandbox else ""
     other = live.folder_providers(settings.out) - {provider}
     if other:
@@ -770,5 +777,6 @@ def register(subparsers) -> None:
     parser.add_argument("--visitor-messages", type=int, default=30, help="messages per visitor per UTC day")
     parser.add_argument("--day-chats", type=int, default=40, help="new chats per UTC day, whole server")
     parser.add_argument("--day-usd", type=float, default=5.0, help="spend per UTC day, whole server, our key")
+    parser.add_argument("--chat-usd", type=float, default=live.SPEND_CAP_USD, help="spend per chat, our key")
     parser.add_argument("--runs-link", default=RUNS_LINK, help="the recorded runs page named in a cap notice")
     parser.set_defaults(func=_cli)

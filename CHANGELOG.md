@@ -2,6 +2,10 @@
 
 One entry per fix: date, what broke, what changed.
 
+## 2026-11-30
+
+- Final order 37 (Fable, 2026-11-30; no research: the cause is read in `onyx/live.py` line 45 and `onyx/server.py` line 284): every chat the server opened stopped at USD 0.50, about six model calls, with no way to raise it at start. `serve` gains `--chat-usd` (default `live.SPEND_CAP_USD`, 0.50); `Settings.chat_usd` is passed to every `LiveSession` the server builds and reported in `caps()`; 0 or less, or more than `--day-usd`, ends the start with one line. `onyx/live.py` untouched. Tests `tests/test_chat_cap_flag_37.py`.
+
 ## 2026-11-29
 
 - Order 36 label change (Iyas's eye-check, 2026-11-29): the Arabic label of the gap line under an adviser answer used the word Iyas replaced. The `ar:` line of `docs/work-orders/2026-11-29-final-order-36-answer-beside-gap.md` and `adviser_gap_beside.ar` in `onyx/data/page_text.json` now carry his line, copied by code; `scripts/label_beside_gap_36.py` gains `--replace` (without it, it still refuses to overwrite). English unchanged; no other Arabic changed.
