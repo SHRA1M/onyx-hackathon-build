@@ -35,7 +35,7 @@ The script read the 48 old runs and sorted all 93 "yes" answers of the sweep. 33
 1. Two runs, same file: `9593dfcfb87254e8682bc06025ece6d1aea4fcfb52cdd46326c5e495c1ed06b5` both times.
 2. Yes answers: print 93 (82 + 11); logs (mark `flagged`) 93 (82 + 11). Equal.
 3. `git diff final -- onyx/ tests/`: 0 lines.
-4. Push and PR: see the end of the session's chat (the PR link and merge state are given to Iyas there).
+4. Branch `final-sweep-free-read` pushed; PR #56 into `final` opened (https://github.com/SHRA1M/onyx-hackathon-build/pull/56). Merge: refused by the session's permission check, so the merge line was given to Iyas. Not merged at the time of writing.
 
 Suite: not run (nothing under `onyx/` or `tests/` changes).
 
