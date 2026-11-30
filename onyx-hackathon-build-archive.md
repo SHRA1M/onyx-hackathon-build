@@ -1680,3 +1680,12 @@ Moved from background (size): order 19 `runs.record(provider="itu-sandbox-bedroc
 - Iyas closed his apps; the session closed background Chrome, Edge and Phone Link; 4,900 MB free; Iyas said go below 5,000. Re-ask on our key: 22 chats, 73 calls, USD 6.5147, chains whole and replays equal 22 of 22, no chat died.
 - Prints (`scripts/answer_beside_gap_order36.py --prints`): order 31 after-36 columns equal the Sandbox in every row; Q7 3 of 3 both languages (35b en 2 of 3); 11 answer-plus-gap replies, all shown with the gap (35b: 15, all abstained); 15 answers withheld in 35b now shown, printed whole for Fable.
 - Report-back written; one wrong claim (Q8 6 of 6) caught and fixed to 5 of 6 before commit. Commits `5f36cfd`, `0b97cfb`, `8630a2d`. The push was refused by the session's permission check: it waits for Iyas's go.
+
+## 2026-11-29: Order 36 read, section 10: PRs #54 and #55 merged
+
+- Pushed `final-answer-beside-gap` (4 commits ahead, not the read's 3: the wrap commit came after it). PR #54 opened into `final`.
+- Held-answer shot on the mock, no model call: `scripts/walk_held_answer_36.py` (reuses `walk_beside_gap_36.py`, port 8779) from the English L1 reply. The page shows the sentence, "Held by code for a person", and the gate's reason. First run failed on the CSP (`wait_for_function`); a selector wait fixed it.
+- CI `reproduce` red: the standing GitHub billing block, the job never started.
+- `gh pr merge 54` was refused by the permission check. Iyas's `! gh pr merge 54 --merge` arrived as a message and did not run; on his ask the session ran it: `bdbc8ae`.
+- Iyas's Arabic label change (`final-order-36-label-change-2026-11-29-iyas.md`) arrived after the merge, so it went on `final-label-change-36` from `final`, as his file says: the order copy's `ar:` line and `page_text.json` copied by code; `label_beside_gap_36.py` gained `--replace`; 14 + 24 tests passed; Arabic shot remade, English byte-identical. PR #55, merged by Iyas: `c3be120`.
+- Report-back `docs/report-back/2026-11-29-order-36-read-section-10.md`, updated after both merges.

@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-11-29 (wrap on `final-rerecord-run`: PR #52 merged; order 35b run in full, PR #53 open for Fable's read).
+Updated 2026-11-29 (wrap on `final`: order 36 read section 10 done; PRs #54 and #55 merged; the freeze tag is next).
 
 ## What this is
 
@@ -100,8 +100,8 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 - Merged into `final` 2026-11-29: order 33 (PR #50, `53cd520`, care v6.8 live default) and order 34 (PR #51, `e0d53db`, Enter sends on the customer page; `staff.js` never sends on Enter).
 - Merged into `final` 2026-11-29: order 35a (PR #52, `b56a190`): `scripts/rerecord_order35.py` (`--part 1a|1b|1c|2|3|4|5`, `--estimate`, `--prints`), the seven `runs/freeze-2026-11-30*` folders in `SKIP_ROOTS`, the `FLAG_SKIP` lists, out of `LIVE_SENT`; `runs.record` takes `lead_in`, `deadline_rule_resolve`. Launch with `uv run --with sentence-transformers==6.2.0`. Sandbox closed.
 - Final order 35b: PR #53 merged into `final` on Iyas's yes, 2026-11-29 (`adc1447`). Report `docs/report-back/2026-11-29-final-order-35b-re-record-run.md`.
-- Final order 36 (`answer_beside_gap`, live only), branch `final-answer-beside-gap`: built, run and reported 2026-11-30, committed `8630a2d`, **not pushed** (push needs Iyas's go; no PR yet). Re-ask on our key: 22 chats, USD 6.51, into `runs/freeze-2026-11-30-reask-30-after-36/` and `-reask-31-after-36/`. Stop 2 ruling in `scripts/rerecord_order35.py`: fixed lists `BEFORE_36` (switch expected off) and `AFTER_36` (on), `settings_differ(..., folder_name=)`, `--after-36` (1b, 1c only, cap USD 9). Report `docs/report-back/2026-11-29-final-order-36-answer-beside-gap.md`; prints `docs/report-back/order36-prints.md`.
+- Final order 36 (`answer_beside_gap`, live only): accepted by Fable's read 2026-11-29 (`final-order-36-read-ruling-2026-11-29-fable.md` in hq). PR #54 merged into `final` (`bdbc8ae`) after the held-answer shot `docs/report-back/order36-shots/staff-adviser-held-en.png` (`scripts/walk_held_answer_36.py`) showed the sentence held with the gate's reason. Iyas's Arabic label change (his eye-check) is PR #55, `c3be120`. Re-ask folders `runs/freeze-2026-11-30-reask-30-after-36/` and `-reask-31-after-36/`. Reports: `docs/report-back/2026-11-29-final-order-36-answer-beside-gap.md`, `docs/report-back/2026-11-29-order-36-read-section-10.md`.
 
 ## Next action
 
-On Iyas's go: push `final-answer-beside-gap` and open the PR into `final` (order 36). Merge and tag wait for Fable's read of the report-back; Iyas hands its path to hq. Iyas eye-checks the Arabic label `adviser_gap_beside.ar`. Still open from 25b-1d stop 2 ruling 3: which of the nine red tags Iyas has read. Open beside: the USD 0.50 live chat cap ends a room chat after about six model calls (not ruled).
+The freeze tag on `final`, by the freeze rulings already written in hq (not yet a task in this repo; wait for its order). Still open from 25b-1d stop 2 ruling 3: which of the nine red tags Iyas has read. Open beside: the USD 0.50 live chat cap ends a room chat after about six model calls (not ruled).
