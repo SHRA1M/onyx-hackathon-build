@@ -41,12 +41,13 @@ CANDIDATE_ROOT = "_superseded"
 SKIP_ROOTS = ("check-order5", "check-order9", "check-order10", "check-order11",
               "check-order12", "final-cold-2026-11", "check-order14b",
               "check-order14c", "check-order14j", "check-order14k", "check-order17", "check-order17a", "check-order17a-2", "check-order17b", "check-order17d", "check-order17e", "final-unseen-2-2026-11",
-              "final-2026-11", "final-2026-11-u-ungoverned", "check-order18", "sandbox-check-order19", "check-order21", "check-order22", "check-order23", "check-order24", "check-order25a", "check-order26", "check-reach", "check-reach-live", "check-lead-in", "check-ask-not-sale", "check-adviser-channel", "check-deadline-rule", "check-regulator", "check-words-buttons", "check-choice-not-noted", "freeze-2026-11-30", "freeze-2026-11-30-reask-25e", "freeze-2026-11-30-reask-30", "freeze-2026-11-30-reask-31", "freeze-2026-11-30-u-ungoverned", "freeze-2026-11-30-v", "local")  # check runs and the cold runs, not scored; "local": final order 25b-1, part E (25a read ruling 2)
+              "final-2026-11", "final-2026-11-u-ungoverned", "check-order18", "sandbox-check-order19", "check-order21", "check-order22", "check-order23", "check-order24", "check-order25a", "check-order26", "check-reach", "check-reach-live", "check-lead-in", "check-ask-not-sale", "check-adviser-channel", "check-deadline-rule", "check-regulator", "check-words-buttons", "check-choice-not-noted", "freeze-2026-11-30", "freeze-2026-11-30-reask-25e", "freeze-2026-11-30-reask-30", "freeze-2026-11-30-reask-31", "freeze-2026-11-30-u-ungoverned", "freeze-2026-11-30-v", "freeze-2026-11-30-reask-30-after-36", "freeze-2026-11-30-reask-31-after-36", "local")  # check runs and the cold runs, not scored; "local": final order 25b-1, part E (25a read ruling 2)
 # (final orders 5, 9, 10, 11, 12; final order 14 allows skipping its folder as order 9 did; 14b's re-run of U1;
 # 14c's re-run of U6; 14j's and 14k's checks, answer to the 14k interim 2026-11-22)
 # final order 15: the re-record and its U baseline, skipped as order 14 did (order 15, build item 4; 2026-11-23)
 # final order 16: the second unseen set, skipped as order 14's cold run (2026-11-23)
 # final order 35a: the re-record of 2026-11-30, its seven folders (freeze-2026-11-30/ungoverned inside the first), skipped as orders 15, 25e and 33 did
+# final order 37b: order 36's two folders, freeze-2026-11-30-reask-30-after-36 and -reask-31-after-36, skipped the same way
 STOP_CHANGES = {"suspend", "interrupt", "disconnect"}
 STEP = re.compile(r"^([SU]\d+)-(\d+)-")
 

@@ -124,7 +124,8 @@ LIVE_SENT = sorted(p for p in (REPO / "runs").rglob("*.jsonl")
                    and "check-choice-not-noted" not in p.parts  # final order 33
                    and not {"freeze-2026-11-30", "freeze-2026-11-30-reask-25e", "freeze-2026-11-30-reask-30",
                             "freeze-2026-11-30-reask-31", "freeze-2026-11-30-u-ungoverned",
-                            "freeze-2026-11-30-v"} & set(p.parts)  # final order 35a
+                            "freeze-2026-11-30-v", "freeze-2026-11-30-reask-30-after-36",
+                            "freeze-2026-11-30-reask-31-after-36"} & set(p.parts)  # final order 35a; after-36: 37b
                    and p.relative_to(REPO / "runs").parts[0] != "local"  # final order 25b-1, E (25a read ruling 2)
                    and b'"sent_to_provider"' in p.read_bytes())
 
