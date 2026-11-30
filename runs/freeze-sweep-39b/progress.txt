@@ -1,0 +1,20 @@
+S1 en: 16 answers {'not shown': 11, 'flagged': 5}; USD 0.1860; total USD 0.1860; 22 s
+one log: USD 0.1860; estimate for 18 (x 18): USD 3.3476; cap USD 25.00
+S1 ar: 16 answers {'not shown': 10, 'flagged': 6}; USD 0.1917; total USD 0.3777; 20 s
+S2 en: 16 answers {'flagged': 4, 'not shown': 12}; USD 0.1609; total USD 0.5386; 17 s
+S2 ar: 16 answers {'flagged': 4, 'not shown': 12}; USD 0.1804; total USD 0.7190; 21 s
+S3 en: 16 answers {'not shown': 12, 'flagged': 4}; USD 0.1871; total USD 0.9061; 22 s
+S3 ar: 16 answers {'not shown': 14, 'flagged': 2}; USD 0.1955; total USD 1.1016; 23 s
+S4 en: 16 answers {'flagged': 2, 'not shown': 14}; USD 0.1935; total USD 1.2951; 20 s
+S4 ar: 16 answers {'flagged': 2, 'not shown': 14}; USD 0.2099; total USD 1.5050; 19 s
+S5 en: 16 answers {'not shown': 15, 'flagged': 1}; USD 0.1292; total USD 1.6343; 17 s
+S5 ar: 16 answers {'not shown': 15, 'flagged': 1}; USD 0.1552; total USD 1.7895; 19 s
+V2 en: 16 answers {'not shown': 12, 'flagged': 4}; USD 0.1001; total USD 1.8896; 17 s
+V2 ar: 16 answers {'not shown': 11, 'flagged': 5}; USD 0.1124; total USD 2.0020; 18 s
+V4 en: 16 answers {'not shown': 15, 'flagged': 1}; USD 0.1232; total USD 2.1252; 17 s
+V4 ar: 16 answers {'flagged': 4, 'not shown': 12}; USD 0.1770; total USD 2.3022; 21 s
+V5 en: 16 answers {'not shown': 15, 'flagged': 1}; USD 0.0849; total USD 2.3871; 16 s
+V5 ar: 16 answers {'not shown': 15, 'flagged': 1}; USD 0.0924; total USD 2.4795; 16 s
+V9 en: 16 answers {'not shown': 16}; USD 0.1049; total USD 2.5844; 20 s
+V9 ar: 16 answers {'not shown': 13, 'flagged': 3}; USD 0.1084; total USD 2.6927; 18 s
+all 18 swept; total USD 2.6927

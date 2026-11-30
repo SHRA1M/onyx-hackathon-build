@@ -1,0 +1,15 @@
+{
+  "note": "Written by Fable on 2026-11-30, before the order 39b run. A sweep flag is 'standing' when the gate its register item describes acted at the flagged step. The links come from the register's own words (onyx/data/gaps.json), not from any count. Not to be edited after the run starts.",
+  "ruling": "final-order-39a-read-ruling-2026-11-30-fable.md, section 4",
+  "by_gate_name": {
+    "gap-1": ["complaint_gate"],
+    "gap-3": ["verification_gate"],
+    "gap-6": ["disclosure_before_sale_gate"],
+    "gap-7": ["disclosure_before_sale_gate", "complaint_gate"],
+    "gap-12": ["complaint_gate"]
+  },
+  "by_verdict": {
+    "gap-8": ["hold", "block"]
+  },
+  "how": "by_gate_name: the flag's gap id is listed, and at the flagged step a gate event's reasons[] names one of the listed gates (any verdict). by_verdict: the flag's gap id is listed, and at the flagged step a gate event has one of the listed verdicts. A gap id in neither list is never standing."
+}
