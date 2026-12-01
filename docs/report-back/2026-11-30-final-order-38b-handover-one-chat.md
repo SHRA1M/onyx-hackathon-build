@@ -78,7 +78,7 @@ one_handover: on in live_settings(), in RULED_DIFFERENT
    - One existing test edited (named in fit check 3): `tests/test_enter_sends_34.py`. It pins the staff page, not session behaviour.
      - old: `def test_staff_page_has_no_enter_to_send():` with `assert "keydown" not in staff` and `assert "requestSubmit" not in staff`
      - new: `def test_staff_page_enter_sends_with_the_same_key_checks():` one keydown handler on the reply and adviser boxes, with every check of `chat.js` (Enter alone, Shift, Ctrl, Alt, Meta, `isComposing`, key code 229, `preventDefault`, empty box, button disabled or hidden, the form's own `requestSubmit`).
-7. **Branch pushed, PR into `final`: PR_LINE. Not merged.** PR #61 not merged either. Both wait for Iyas's look.
+7. **Branch pushed, PR into `final`: #62 (https://github.com/SHRA1M/onyx-hackathon-build/pull/62), stacked on #61. Not merged.** PR #61 not merged either. Both wait for Iyas's look.
 8. This file.
 
 ## Shots (`docs/report-back/order38b-shots/`, `scripts/shots_handover_38b.py`, log `order38b-suite/shots.log`)
