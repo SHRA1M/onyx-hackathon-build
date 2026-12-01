@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-11-30 (wrap on `final-handover-one-chat`: order 38b built, PR #62 stacked on #61; both wait for Iyas's look).
+Updated 2026-12-01 (wrap on `final-adviser-desk-chats`: order 40c built, PR #64 stacked on #63; #61 to #64 wait for Iyas's look).
 
 ## What this is
 
@@ -98,15 +98,13 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Open
 
-- Orders 14e to 21 and 26 to 31 merged into `final`; their flags and details: archive (moved 2026-11-27).
 - Skip lists: every check root from `check-order14j` to `check-order26`, `final-unseen-2-2026-11` (16), `final-2026-11` and `final-2026-11-u-ungoverned` (15), `sandbox-check-order19`, and on `final-reach` `check-reach` and `check-reach-live` (27) are in `scripts/gate_lists.py` `SKIP_ROOTS` and the 14f/14g/14h tests' `FLAG_SKIP` (widen only by an hq order).
-- Orders 35a, 35b, 36 (PRs #52 to #55), 39a and 39b (PRs #56, #57) merged into `final`; details: archive, 2026-11-30. Fable's read of 39b's bar line 3 (the 6 alone flags, the V flags) is hq's.
-- Order 37 merged (PR #58): `serve --chat-usd N`. Demo day, by Iyas (ruling 2026-11-30): `--chat-usd 10 --day-usd 50 --visitor-chats 20`. Detail: archive, 2026-12-01.
-- Order 37b merged (PR #60): order 36's after-36 folders in every skip list. Detail: archive, 2026-12-01.
+- Orders 14e to 21, 26 to 31, 35a, 35b, 36, 37, 37b, 39a, 39b merged into `final`; detail: archive. Fable's read of 39b's bar line 3 is hq's.
 - Order 38 on `final-bigger-pages`, PR #61, **not merged: waits for Iyas's look**. `page.css` only: bigger text, chat fills the window, staff page full width. Detail: archive, 2026-11-30. Report `docs/report-back/2026-11-30-final-order-38-bigger-pages.md`.
-- Order 38b on `final-handover-one-chat`, PR #62 (stacked on #61, merge #61 first), **not merged: waits for Iyas's look**. Live-only switch `one_handover` (on in `live_settings()`, in `RULED_DIFFERENCES`, off in `LiveSession`): one hand-over case per chat, a person's reply takes the chat, names on staff lines, layout and Enter changes (detail: archive). Stop ruling: `scripts/rerecord_order35.py` expects `one_handover` off in the freeze chat folders. Suite 3,241 passed, 0 failed; replay 131 of 131. Close any old mock server on port 8000 before looking. Report `docs/report-back/2026-11-30-final-order-38b-handover-one-chat.md`.
-- Order 40 on `final-adviser-desk`, PR #63 (stacked on #62), **not merged: waits for Iyas's look**. Third page `/adviser`: signed-in staff ask the adviser alone on a picked customer file; each ask is the unchanged `ask_adviser`; answer drawn by `Onyx.drawAdviser` (in `staff.js`, which starts its own page only where `#case-view` exists). `POST /staff/api/desk` makes a `Chat(desk=True)`, log `desk-*.jsonl`, event `desk_started`; not listed, refuses reply/release/refuse, not in visitor or day chats (`_session_logs(chats_only=True)`), in the day's spend. Suite 3,248 passed, 0 failed; replay 131 of 131. An ask with no customer message is not measured: order 40b. Report `docs/report-back/2026-12-01-final-order-40-adviser-desk.md`.
+- Order 38b on `final-handover-one-chat`, PR #62 (stacked on #61, merge #61 first), **not merged: waits for Iyas's look**. Live-only switch `one_handover` (on in `live_settings()`, in `RULED_DIFFERENCES`, off in `LiveSession`): one hand-over case per chat, a person's reply takes the chat, names on staff lines, layout and Enter changes (detail: archive). Suite 3,241 passed, 0 failed; replay 131 of 131. Report `docs/report-back/2026-11-30-final-order-38b-handover-one-chat.md`.
+- Order 40 on `final-adviser-desk`, PR #63 (stacked on #62), **not merged: waits for Iyas's look**. Third page `/adviser`: signed-in staff ask the adviser alone on a picked customer file; each ask is the unchanged `ask_adviser`; answer drawn by `Onyx.drawAdviser`. `POST /staff/api/desk` makes a `Chat(desk=True)`, log `desk-*.jsonl`, event `desk_started`; not listed, refuses reply/release/refuse, not in visitor or day chats, in the day's spend. Suite 3,248 passed, 0 failed; replay 131 of 131. An ask with no customer message is not measured: order 40b. Report `docs/report-back/2026-12-01-final-order-40-adviser-desk.md`.
+- Order 40c on `final-adviser-desk-chats`, PR #64 (stacked on #63), **not merged: waits for Iyas's look**. `/adviser` gets a "Customer chats" column (count, rows by `Onyx.caseRow` from `staff.js`, period `Onyx.casesPeriod`); "Open" goes to `/staff#chat=<id>`, opened once after sign-in, fragment removed. No server change. Open for hq: the sixth key `desk_chats_count_one`. Page tests need playwright (`order40c-suite/chunk.sh`). Suite 3,254 passed, 0 failed; replay 131 of 131. Report `docs/report-back/2026-12-01-final-order-40c-adviser-desk-chats.md`.
 
 ## Next action
 
-Iyas closes the old mock server on port 8000, starts the mock with the line at the end of order 40's report-back, looks at `/`, `/staff` and `/adviser`, then merges PR #61, #62 and #63 in that order, or asks hq for a second round. Then order 40b (hq writes it after his look) and the freeze tag (`freeze-tag-order-2026-11-30.md` in hq), each in a fresh session. Still open from 25b-1d stop 2 ruling 3: which of the nine red tags Iyas has read.
+Iyas closes the old mock server on port 8000, starts the mock with the line at the end of order 40c's report-back, looks at `/`, `/staff` and `/adviser`, then merges PR #61, #62, #63 and #64 in that order, or asks hq for a second round. Then order 40b (hq writes it after his look) and the freeze tag (`freeze-tag-order-2026-11-30.md` in hq), each in a fresh session. Still open from 25b-1d stop 2 ruling 3: which of the nine red tags Iyas has read.
