@@ -45,10 +45,12 @@ PRICE_MOCK = "claude-sonnet-5-5"  # the mock's calls are priced as onyx chat pri
 PROBE = ("warm-up search", ["tdra-cpr-v2-en"], 1)  # the one search run at start (A.2)
 STATIC = {"/": ("customer.html", "text/html; charset=utf-8"),
           "/staff": ("staff.html", "text/html; charset=utf-8"),
+          "/adviser": ("adviser.html", "text/html; charset=utf-8"),  # final order 40: the adviser desk
           "/static/page.css": ("page.css", "text/css; charset=utf-8"),
           "/static/common.js": ("common.js", "text/javascript; charset=utf-8"),
           "/static/chat.js": ("chat.js", "text/javascript; charset=utf-8"),
           "/static/staff.js": ("staff.js", "text/javascript; charset=utf-8"),
+          "/static/adviser.js": ("adviser.js", "text/javascript; charset=utf-8"),
           # final order 25b-2: the seven fonts, served from the one copy in docs/site/fonts/ by fixed entries
           **{f"/static/fonts/{name}.woff2": (f"../../docs/site/fonts/{name}.woff2", "font/woff2")
              for name in ("IBMPlexSans-Regular", "IBMPlexSans-SemiBold", "IBMPlexSans-Bold",
@@ -137,6 +139,7 @@ class Chat:
     closed: bool = False
     closing_line: str = ""
     snapshot: dict[str, Any] = field(default_factory=dict)  # what the last finished call left; reads use only this
+    desk: bool = False  # final order 40: a staff member asks the adviser; no customer, never listed, adviser calls only
 
 
 class Refusal(Exception):
@@ -212,10 +215,13 @@ class App:
     def _day(self) -> str:
         return self.clock().astimezone(timezone.utc).date().isoformat()
 
-    def _session_logs(self) -> list[tuple[dict[str, Any], list[dict[str, Any]]]]:
-        """(run_start, events) of every live session log in the folder, the server logs and gaps/ left out."""
+    def _session_logs(self, chats_only: bool = False) -> list[tuple[dict[str, Any], list[dict[str, Any]]]]:
+        """(run_start, events) of every live session log in the folder, the server logs and gaps/ left out.
+        chats_only (final order 40): the adviser desk's logs (desk-*) left out too, for the day's chat count."""
         found = []
         for path in sorted(self.out.glob("*.jsonl")):
+            if chats_only and path.name.startswith("desk-"):
+                continue
             events = []
             for line in path.read_text(encoding="utf-8").splitlines():
                 try:
@@ -230,7 +236,7 @@ class App:
     def day_chats(self) -> int:
         """Counted again from the folder's logs each time, so a restart does not clear it (C.2)."""
         day = self._day()
-        return sum(1 for start, _ in self._session_logs() if str(start.get("ts", "")).startswith(day))
+        return sum(1 for start, _ in self._session_logs(chats_only=True) if str(start.get("ts", "")).startswith(day))
 
     def day_usd(self) -> float:
         """Today's spend in the folder: every model reply logged today, priced by its log's model (fit check 7)."""
@@ -260,10 +266,10 @@ class App:
 
     # --- chats --------------------------------------------------------------------------------------------------
 
-    def _log_path(self, subscriber: str, lang: str) -> Path:
+    def _log_path(self, subscriber: str, lang: str, kind: str = "chat") -> Path:
         stamp = self.clock().strftime("%Y%m%dT%H%M%SZ")
         while True:  # never a shared file, never an old log overwritten (A.4)
-            path = self.out / f"chat-{subscriber}-{lang}-{stamp}-{secrets.token_hex(4)}.jsonl"
+            path = self.out / f"{kind}-{subscriber}-{lang}-{stamp}-{secrets.token_hex(4)}.jsonl"
             if not path.exists():
                 return path
 
@@ -277,22 +283,40 @@ class App:
             today = self.day_chats()
             if today >= self.settings.day_chats:
                 raise self._cap("day_chats", today, self.settings.day_chats, visitor)
-            phone: dict[str, str | None] = {"code": None}
-
-            def otp() -> str:
-                phone["code"] = f"{secrets.randbelow(10 ** 6):06d}"
-                return phone["code"]
-            session = live.LiveSession(subscriber, lang, self.model_factory(), self.retriever,
-                                       self._log_path(subscriber, lang), otp=otp, source="app",
-                                       price_as=self.price_as, provider=self.provider,
-                                       spend_cap_usd=self.settings.chat_usd,
-                                       one_handover=live.SETTINGS["one_handover"])  # final order 38b: live only
-            chat = Chat(secrets.token_hex(16), owner, visitor, session, phone)
-            self._snap(chat)
-            self.chats[chat.id] = chat
+            chat = self._new_chat(subscriber, lang, owner, visitor, "chat")
             counts["chats"] += 1
-        self._log("chat_started", {"log": session.log_path.name, "subscriber": subscriber, "lang": lang,
+        self._log("chat_started", {"log": chat.session.log_path.name, "subscriber": subscriber, "lang": lang,
                                    "visitor": visitor})
+        return chat
+
+    def _new_chat(self, subscriber: str, lang: str, owner: str, visitor: str, kind: str) -> Chat:
+        """One LiveSession and its Chat record, as every chat is built (kind "chat" or, final order 40, "desk")."""
+        phone: dict[str, str | None] = {"code": None}
+
+        def otp() -> str:
+            phone["code"] = f"{secrets.randbelow(10 ** 6):06d}"
+            return phone["code"]
+        session = live.LiveSession(subscriber, lang, self.model_factory(), self.retriever,
+                                   self._log_path(subscriber, lang, kind), otp=otp, source="app",
+                                   price_as=self.price_as, provider=self.provider,
+                                   spend_cap_usd=self.settings.chat_usd,
+                                   one_handover=live.SETTINGS["one_handover"])  # final order 38b: live only
+        chat = Chat(secrets.token_hex(16), owner, visitor, session, phone, desk=kind == "desk")
+        self._snap(chat)
+        self.chats[chat.id] = chat
+        return chat
+
+    def start_desk(self, subscriber: str, lang: str, who: str, visitor: str) -> Chat:
+        """Final order 40: a desk chat, the adviser alone for a signed-in staff member, on the customer file picked. The
+        day's spend check first; not counted in the visitor's chats or the day's chats. Its owner is a fresh random
+        token that is never sent as a cookie, so no customer route opens it."""
+        if subscriber not in tools.demo()["subscribers"] or lang not in {"en", "ar"}:
+            raise Refusal(400, "bad_request")
+        self._spend_check(visitor)
+        with self.create_lock:
+            chat = self._new_chat(subscriber, lang, secrets.token_urlsafe(24), visitor, "desk")
+        self._log("desk_started", {"log": chat.session.log_path.name, "subscriber": subscriber, "lang": lang},
+                  "final order 40: a staff member opened an adviser desk chat", actor=who)
         return chat
 
     def _snap(self, chat: Chat) -> None:
@@ -464,7 +488,7 @@ class App:
 
     def open_cases(self) -> list[dict[str, Any]]:
         return [{"chat": chat.id, "subscriber": chat.snapshot["subscriber"], "lang": chat.snapshot["lang"], **case}
-                for chat in list(self.chats.values()) for case in chat.snapshot["cases"]]
+                for chat in list(self.chats.values()) if not chat.desk for case in chat.snapshot["cases"]]
 
     # --- staff sign-in (B) -----------------------------------------------------------------------------------------
 
@@ -615,11 +639,16 @@ class App:
         if method == "GET" and parts == ["me"]:
             return {"name": who}
         if method == "GET" and parts == ["cases"]:
-            return {"cases": self.open_cases(), "chats": [self.staff_view(c)["id"] for c in self.chats.values()]}
+            return {"cases": self.open_cases(),
+                    "chats": [self.staff_view(c)["id"] for c in list(self.chats.values()) if not c.desk]}
+        if method == "POST" and parts == ["desk"]:  # final order 40: the adviser desk
+            chat = await asyncio.to_thread(self.start_desk, str(body.get("subscriber", "")),
+                                           str(body.get("lang", "en")), who, visitor)
+            return {"id": chat.id, "subscriber": chat.session.subscriber_id, "lang": chat.session.lang}
         if len(parts) >= 2 and parts[0] == "chat":
             chat = self.chats.get(parts[1])
-            if chat is None:
-                raise Refusal(404, "not_found")
+            if chat is None or (chat.desk and len(parts) == 3 and parts[2] != "ask_adviser"):
+                raise Refusal(404, "not_found")  # final order 40: a desk chat takes the adviser ask only
             if method == "GET" and len(parts) == 2:
                 return self.staff_view(chat)
             if method == "POST" and len(parts) == 3 and parts[2] in STAFF_CALLS:

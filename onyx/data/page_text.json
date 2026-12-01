@@ -94,5 +94,13 @@
  "mic_listening": {"en": "Listening. Your words will appear in the box. Read them, then press Send.", "ar": "جارٍ الاستماع. ستظهر كلماتك في المربع. اقرأها ثم اضغط «إرسال»."},
  "mic_note": {"en": "Your browser's speech service turns your voice into text. Nothing is sent to the chat until you press Send.", "ar": "تحوّل خدمة التعرّف على الكلام في متصفحك صوتك إلى نص. لا يُرسل شيء إلى المحادثة حتى تضغط «إرسال»."},
  "mic_denied": {"en": "The microphone is blocked for this page. Please type your message.", "ar": "الميكروفون محظور لهذه الصفحة. يرجى كتابة رسالتك."},
- "mic_nothing": {"en": "Nothing was heard. Try again, or type your message.", "ar": "لم يُسمع شيء. حاول مرة أخرى، أو اكتب رسالتك."}
+ "mic_nothing": {"en": "Nothing was heard. Try again, or type your message.", "ar": "لم يُسمع شيء. حاول مرة أخرى، أو اكتب رسالتك."},
+ "adviser_desk_title": {"en": "Sahab Telecom adviser desk (demo)"},
+ "adviser_desk_heading": {"en": "Ask the adviser"},
+ "adviser_desk_file": {"en": "Customer file"},
+ "adviser_desk_new": {"en": "New chat"},
+ "adviser_desk_label": {"en": "Your question, or the text of a letter you received"},
+ "adviser_desk_you": {"en": "You"},
+ "link_adviser_desk": {"en": "Adviser desk"},
+ "link_cases": {"en": "Cases"}
 }
