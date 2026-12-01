@@ -2,7 +2,7 @@
 
 Order: `D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-38b-handover-one-chat-and-layout-2026-11-30.md`. His points: `order-38-iyas-look-2026-11-30.md`. Built on Opus, 2026-11-30, branch `final-handover-one-chat` cut from `final-bigger-pages` at `fda954e` (PR #61, not merged). One round. No model call, USD 0. **Not merged. PR #61 not merged either.**
 
-**Stopped once at done means 6, then finished by Fable's ruling** (`D:\Projects\hq\mizani-for-good-hackathoninal-order-38b-stop-ruling-2026-11-30-fable.md`, sections 2 and 5). The first full suite had 58 failed, all one cause: `scripts/rerecord_order35.py` read the freeze chat logs against `live_settings()`, which now holds `one_handover`. Ruled: in that script only, `one_handover` joins `RULED_DIFFERENCES` and `LIVE_ONLY` and is expected off in all five freeze chat folders (every one was recorded before the switch). Done in 9 lines of the script; no test edited, none pinned a count or name that still failed. Then the suite: 0 failed.
+**Stopped once at done means 6, then finished by Fable's ruling** (`D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-38b-stop-ruling-2026-11-30-fable.md`, sections 2 and 5). The first full suite had 58 failed, all one cause: `scripts/rerecord_order35.py` read the freeze chat logs against `live_settings()`, which now holds `one_handover`. Ruled: in that script only, `one_handover` joins `RULED_DIFFERENCES` and `LIVE_ONLY` and is expected off in all five freeze chat folders (every one was recorded before the switch). Done in 9 lines of the script; no test edited, none pinned a count or name that still failed. Then the suite: 0 failed.
 
 ## His six points
 
