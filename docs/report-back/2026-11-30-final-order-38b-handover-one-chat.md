@@ -1,10 +1,8 @@
-# Final order 38b: one hand-over per chat, the name on the line, the page layout (report-back, INTERIM: stopped at done means 6)
+# Final order 38b: one hand-over per chat, the name on the line, the page layout (report-back)
 
 Order: `D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-38b-handover-one-chat-and-layout-2026-11-30.md`. His points: `order-38-iyas-look-2026-11-30.md`. Built on Opus, 2026-11-30, branch `final-handover-one-chat` cut from `final-bigger-pages` at `fda954e` (PR #61, not merged). One round. No model call, USD 0. **Not merged. PR #61 not merged either.**
 
-**Stopped at done means 6: the full suite has 58 failed, all one cause, and fixing it needs a ruling.** `scripts/rerecord_order35.py` checks that every freeze chat log carries all of `live_settings()`. The freeze logs were recorded before `one_handover` existed, so each now reads `one_handover: False, live_settings True`. Order 36 met the same thing with `answer_beside_gap` and it took a Fable ruling (order 36, stop 2). Nothing else failed; the replay of all 131 freeze logs is equal. No PR opened while the suite is red; the branch is pushed so the pages can be seen.
-
-**The one open question for hq (Fable):** in `scripts/rerecord_order35.py`, should `one_handover` join `RULED_DIFFERENCES` and `LIVE_ONLY`, and count as expected off in all five freeze chat folders (`BEFORE_36` and `AFTER_36`), the way order 36's stop 2 ruling treated `answer_beside_gap` in `BEFORE_36`? With that answer the fix is about 4 lines in that script, no test edited. The tests that fail: `tests/test_final_order_35.py` (56: 55 freeze logs' `settings_differ`, plus `test_the_live_differences_are_the_five_ruled`) and `tests/test_answer_beside_gap_36.py` (2: `test_stop2_a_35b_chat_run_start_with_the_switch_on_is_named`, `test_stop2_an_after_36_run_start_with_the_switch_off_is_named`).
+**Stopped once at done means 6, then finished by Fable's ruling** (`D:\Projects\hq\mizani-for-good-hackathoninal-order-38b-stop-ruling-2026-11-30-fable.md`, sections 2 and 5). The first full suite had 58 failed, all one cause: `scripts/rerecord_order35.py` read the freeze chat logs against `live_settings()`, which now holds `one_handover`. Ruled: in that script only, `one_handover` joins `RULED_DIFFERENCES` and `LIVE_ONLY` and is expected off in all five freeze chat folders (every one was recorded before the switch). Done in 9 lines of the script; no test edited, none pinned a count or name that still failed. Then the suite: 0 failed.
 
 ## His six points
 
@@ -31,7 +29,7 @@ All of points 2 to 4 sit behind one live-only switch, `one_handover`. The server
 - `onyx/live.py`: the switch. A: `_case` opens no second `handover` while a `handover` or `complaint` case is open, and logs `handover_already_open` (open case id, trigger, request id); the gate's hand-over decision is still made and logged as before. B: the first accepted `staff_reply` sets `with_staff` and logs `staff_has_chat` (actor the person); a name not on shift changes nothing. C: a customer message in a chat with staff returns no line. D: `staff_names` (line place to display name, `display_person` in the chat's language at the time) and `line_names()`.
 - `onyx/server.py`: passes the switch; the views carry `names` beside `lines`, only when there is a name.
 - Pages: `customer.html` (complaint button into the send row), `page.css` (the customer grid drops the side column when it is empty; the staff grid puts the case details on the adviser side), `staff.html` (chat, reply, then case details, adviser: the narrow-screen order; ids on two headings and two buttons), `common.js` (name first, a comma per language, the name in its own `bdi`), `chat.js` and `staff.js` (pass the name), `staff.js` (Enter).
-- `tests/test_one_handover_38b.py` (new), `tests/test_enter_sends_34.py` (one test rewritten, below), `scripts/shots_handover_38b.py` (new), `CHANGELOG.md`.
+- `tests/test_one_handover_38b.py` (new), `tests/test_enter_sends_34.py` (one test rewritten, below), `scripts/shots_handover_38b.py` (new), `scripts/rerecord_order35.py` (the stop ruling), `CHANGELOG.md`.
 
 ## Decision taken in the build
 
@@ -69,18 +67,18 @@ All of points 2 to 4 sit behind one live-only switch, `one_handover`. The server
 7. replay equal: 2 decisions, 8 lines, cases [('C-1', 'handover')]
 one_handover: on in live_settings(), in RULED_DIFFERENT
 ```
-4. **Freeze logs replay equal on the branch head** (order 37's `docs/report-back/order37-suite/replay_check.py`, log `order38b-suite/replay.log`): **131 logs, 131 whole and equal, 0 not.**
+4. **Freeze logs replay equal on the branch head** (order 37's `docs/report-back/order37-suite/replay_check.py`, log `order38b-suite/replay.log`): **131 logs, 131 whole and equal, 0 not**, before and after the ruling's script change (`replay-after-ruling.log`).
 5. **Walk scripts on the mock** (`order38b-suite/walks.log`):
    - `walk_words_buttons` exit 0: `14 screenshots in docs/report-back/order25b1-shots`
    - `walk_look_mic` exit 1: `18 of 26 checks passed`. **All 8 misses are A.7d**, the check that the page's visible words come in the same order as before order 25b-2. Checked by code on its `visible-words.json`: at every one of the 8 steps the words are the same set; at 6 steps only the order differs (the complaint button now in the send row; the case details now after the chat), and at the 2 "with staff" steps the one change is the person's name before the label. No word added or lost. These are points 1, 3 and 6. The script is not edited. The other 18 checks pass.
    - `walk_beside_gap_36` exit 0: `shot docs/report-back/order36-shots/staff-adviser-gap-beside-ar.png`
    - `walk_held_answer_36` exit 0: `shot docs/report-back/order36-shots/staff-adviser-held-en.png`
    - Their rewritten shots (orders 25b-1, 25b-2, 36) put back from git.
-6. **Full suite: NOT MET. 3,183 passed, 58 failed, 5 skipped, 10 xfailed** (110 files, one process per file, `order38b-suite/suite-after.log`). The 58: see the stop at the top. Every test that pins session behaviour with the switch off passed unedited (all of `test_live_session.py`, `test_words_buttons_25b1.py`, `test_server_25a.py`, `test_live_settings_24.py` green).
+6. **Full suite: 0 failed. 3,241 passed, 5 skipped, 10 xfailed** (110 files, one process per file, `order38b-suite/suite-after-ruling.log`). That is order 38's 3,232 plus the 9 new tests. The first run, before the ruling, had 58 failed (`order38b-suite/suite-after.log`, cause above). Every test that pins session behaviour with the switch off passed unedited.
    - One existing test edited (named in fit check 3): `tests/test_enter_sends_34.py`. It pins the staff page, not session behaviour.
      - old: `def test_staff_page_has_no_enter_to_send():` with `assert "keydown" not in staff` and `assert "requestSubmit" not in staff`
      - new: `def test_staff_page_enter_sends_with_the_same_key_checks():` one keydown handler on the reply and adviser boxes, with every check of `chat.js` (Enter alone, Shift, Ctrl, Alt, Meta, `isComposing`, key code 229, `preventDefault`, empty box, button disabled or hidden, the form's own `requestSubmit`).
-7. **Branch pushed. PR into `final` NOT opened**, because done means 6 is not met; it opens after the ruling and a green suite. PR #61 not merged.
+7. **Branch pushed, PR into `final`: PR_LINE. Not merged.** PR #61 not merged either. Both wait for Iyas's look.
 8. This file.
 
 ## Shots (`docs/report-back/order38b-shots/`, `scripts/shots_handover_38b.py`, log `order38b-suite/shots.log`)
