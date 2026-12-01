@@ -18,7 +18,7 @@
     }
     controls(view);
     if (view.lines.length !== shown) {
-      $("lines").replaceChildren(...view.lines.map(Onyx.line));
+      $("lines").replaceChildren(...view.lines.map((entry, i) => Onyx.line(entry, (view.names || {})[i])));  // 38b
       shown = view.lines.length;
       const last = $("lines").lastElementChild;
       if (last) last.scrollIntoView({block: "end"});

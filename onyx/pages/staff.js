@@ -70,7 +70,7 @@
       $("case-details").replaceChildren(...view.cases.map(caseBlock));
     }
     if (view.lines.length !== shown) {
-      $("staff-lines").replaceChildren(...view.lines.map(Onyx.line));
+      $("staff-lines").replaceChildren(...view.lines.map((entry, i) => Onyx.line(entry, (view.names || {})[i])));  // 38b
       shown = view.lines.length;
     }
   }
@@ -221,6 +221,18 @@
       if (!text.trim() || !chatId) return;
       const r = await Onyx.call("POST", "/staff/api/chat/" + chatId + "/ask_adviser", {text: text});
       adviser(r.data);
+    });
+    // Final order 38b, point 5: Enter alone sends, through each form's own submit, as its button does; Shift and Enter
+    // is a new line. The same key checks as the customer page (final order 34): nothing while a word is being composed,
+    // nothing while the box is empty or its button is disabled or hidden.
+    [["reply-text", "reply-form", "reply-send"], ["adviser-text", "adviser-form", "adviser-send"]].forEach(([box, form, send]) => {
+      $(box).addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" || event.shiftKey || event.ctrlKey || event.altKey || event.metaKey) return;
+        if (event.isComposing || event.keyCode === 229) return;
+        event.preventDefault();
+        if (!$(box).value.trim() || $(send).disabled || $(send).hidden) return;
+        $(form).requestSubmit($(send));
+      });
     });
     const me = await Onyx.call("GET", "/staff/api/me");
     if (me.status === 200) signedIn(me.data.name);
