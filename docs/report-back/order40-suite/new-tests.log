@@ -1,0 +1,16 @@
+
+GET /adviser 200, GET /static/adviser.js 200; POST /staff/api/desk not signed in: 401 {'notice': 'not_signed_in'}
+.
+desk chat desk-S1-en-20261201T180924Z-8a1c4352.jsonl: session calls ['ask_adviser']; adviser proposals [('cite', 'allow')]; server event {'lang': 'en', 'log': 'desk-S1-en-20261201T180924Z-8a1c4352.jsonl', 'subscriber': 'S1'} actor Human agent H-01 (synthetic)
+.
+/staff/api/cases chats 1 (the customer's only); desk refused: {'reply': 404, 'release': 404, 'refuse': 404}
+.
+a customer's cookie on the desk chat: [404, 404]; on its own chat: 200
+.
+two desk chats: day chats 0 raised, visitor counts {}; a desk log's USD 2.0 is in the day's spend; desk start over the day cap: cap_day_usd {'cap': 'day_usd', 'count': 2.0, 'limit': 1.0, 'visitor': 'c40f1106510a23af'}
+.
+desk-S1-en-20261201T180925Z-faf27999.jsonl: asks ['Which clause covers a bundle sale?', 'And how long may a refund take?'] at steps ['chat-S1-1', 'chat-S1-2']; chain whole, replay equal (2 decisions)
+.
+subscriber S99, empty, language fr: [400, 400, 400] bad_request; no chat started
+.
+7 passed in 1.24s

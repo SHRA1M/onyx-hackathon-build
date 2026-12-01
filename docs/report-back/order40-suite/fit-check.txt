@@ -1,0 +1,14 @@
+Order 40, step 1 fit check (printed before any edit), 2026-12-01
+1. Branch final-adviser-desk cut from final-handover-one-chat head 07d370f (PRs #61 and #62 open, not merged). git diff HEAD --stat: empty.
+2. ask_adviser as the first call of a mock server session (no say before it): works. Step 1 (kind inject, to adviser), facts {channel: app_chat, channel_note: <operator note>}, conversation = the opening disclosure line only. Log: run_start, 4x fact_written, automated_disclosure, fact_written, turn_language, session_call, release_event, sent_to_provider, propose, tool_check_failed (x2, empty mock reply), reply_failed, gate. Model requests chat-S1-1-adviser and -retry. session.cases = [].
+3. An adviser proposal cannot open a case: LiveSession.ask_adviser (live.py 974-996) returns coordinator.step(step) and never calls _case; cases are appended only in _case (live.py 797-798), called from the customer turn (630, 679, 692, 708, 714, 722), complaint (888), caps (905), refuse (952). So no desk answer reaches open_cases() or the staff list.
+4. Tests that pin static paths, staff routes or page_text keys:
+   - tests/test_look_mic_25b2.py::test_a7c_every_id_and_data_text_key_before_is_present_after[staff.html] (new data-text keys in staff.html must be none: needs one edit for link_adviser_desk)
+   - tests/test_look_mic_25b2.py::test_a7a_each_font_route_answers_woff2_and_other_paths_as_before (counts the 7 font paths in STATIC)
+   - tests/test_server_25a.py::test_3_staff_routes_refuse_without_a_sign_in_and_wrong_passcodes_wait (STAFF_ROUTES list)
+   - tests/test_server_25a.py::test_9_script_comes_back_as_text_and_the_headers_are_on_every_route (routes list; every pages/*.js)
+   - tests/test_server_25a.py::test_page_text_holds_every_label_customer_in_both_languages_staff_in_english
+   - tests/test_words_buttons_25b1.py::test_1_every_added_string_equals_the_strings_file (page_text equals the copy script's output)
+   - tests/test_words_buttons_25b1.py::test_9_the_adviser_view (pins text in staff.js)
+   - tests/test_answer_beside_gap_36.py::test_b4_the_label_is_the_orders_en_and_ar_strings (one page_text key)
+   - tests/test_look_mic_25b2.py::test_the_six_mic_strings_equal_the_strings_file (six page_text keys)
