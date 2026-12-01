@@ -1,0 +1,28 @@
+tests/test_final_order_14c.py | 25 passed in 3.64s
+tests/test_final_order_14d.py | 61 passed in 19.32s
+tests/test_final_order_14e.py | 32 passed in 3.50s
+tests/test_final_order_14f.py | 28 passed in 4.18s
+tests/test_final_order_14f_amendment_1.py | 41 passed in 0.32s
+tests/test_final_order_14g.py | 27 passed in 0.53s
+tests/test_final_order_14h.py | 37 passed in 0.45s
+tests/test_final_order_14i.py | 11 passed in 4.06s
+tests/test_final_order_14k.py | 12 passed in 9.13s
+tests/test_final_order_15.py | 46 passed in 35.77s
+tests/test_final_order_16.py | 92 passed in 143.92s (0:02:23)
+tests/test_final_order_17a.py | 15 passed in 7.30s
+tests/test_final_order_17a_amendment_1.py | 10 passed in 6.82s
+tests/test_final_order_35.py | 144 passed in 71.93s (0:01:11)
+tests/test_final_order_6.py | 50 passed in 72.93s (0:01:12)
+tests/test_final_order_9.py | 19 passed in 11.00s
+tests/test_fresh_check_17d.py | 9 passed in 0.10s
+tests/test_gap_sweep_22.py | 14 passed in 3.75s
+tests/test_gaps.py | 98 passed, 2 skipped in 11.28s
+tests/test_gate.py | 121 passed in 0.86s
+tests/test_gate_fail_closed.py | 63 passed, 1 xfailed in 22.24s
+tests/test_gate_labels.py | 21 passed in 0.14s
+tests/test_gate_proof.py | 562 passed, 9 xfailed in 32.60s
+tests/test_gate_terms.py | 24 passed in 13.41s
+tests/test_intent.py | 4 passed in 0.19s
+tests/test_interim_9.py | 19 passed in 3.95s
+tests/test_kb.py | 41 passed, 3 skipped in 4.04s
+tests/test_lead_in_28.py | 17 passed in 6.25s

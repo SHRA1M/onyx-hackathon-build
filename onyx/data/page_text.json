@@ -102,5 +102,11 @@
  "adviser_desk_label": {"en": "Your question, or the text of a letter you received"},
  "adviser_desk_you": {"en": "You"},
  "link_adviser_desk": {"en": "Adviser desk"},
- "link_cases": {"en": "Cases"}
+ "link_cases": {"en": "Cases"},
+ "desk_chats_heading": {"en": "Customer chats"},
+ "desk_chats_count": {"en": "You have {n} open customer chats."},
+ "desk_chats_count_one": {"en": "You have 1 open customer chat."},
+ "desk_no_chats": {"en": "No customer chat is waiting."},
+ "desk_chats_note": {"en": "A chat opens on the Cases page, with the adviser beside it."},
+ "desk_chat_gone": {"en": "That chat is no longer open."}
 }

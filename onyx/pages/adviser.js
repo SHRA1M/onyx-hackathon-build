@@ -6,6 +6,26 @@
   const $ = (id) => document.getElementById(id);
   const el = Onyx.el;
   let deskId = null;
+  let timer = null;
+
+  // Final order 40c: the open customer chats, as the staff page lists them (GET /staff/api/cases, drawn by the staff
+  // page's own row, Onyx.caseRow). "Open" goes to the staff page with that chat. The desk shows no customer message.
+  function drawChats(data) {
+    const chats = new Set(data.cases.map((c) => c.chat)).size;
+    $("desk-no-chats").hidden = chats > 0;
+    $("desk-chats-count").hidden = chats === 0;
+    $("desk-chats-count").textContent = chats === 1 ? Onyx.T("desk_chats_count_one")
+      : Onyx.T("desk_chats_count").replace("{n}", chats);
+    $("desk-cases").replaceChildren(...data.cases.map((c) => Onyx.caseRow(c, () => {
+      location.href = "/staff#chat=" + encodeURIComponent(c.chat);
+    })));
+  }
+
+  async function refreshChats() {
+    const r = await Onyx.call("GET", "/staff/api/cases");
+    if (r.status === 401) return signedOut();
+    if (r.status === 200) drawChats(r.data);
+  }
 
   function setBusy(busy) {
     $("question").disabled = busy;
@@ -64,7 +84,10 @@
   }
 
   function signedOut() {
+    if (timer) clearInterval(timer);
+    timer = null;
     newChat();
+    $("desk-chats").hidden = true;
     $("desk-chat").hidden = true;
     $("who").hidden = true;
     $("sign-in-form").hidden = false;
@@ -74,7 +97,10 @@
     $("who-name").textContent = name;
     $("who").hidden = false;
     $("sign-in-form").hidden = true;
+    $("desk-chats").hidden = false;
     $("desk-chat").hidden = false;
+    refreshChats();
+    if (!timer) timer = setInterval(refreshChats, Onyx.casesPeriod);
   }
 
   async function init() {
