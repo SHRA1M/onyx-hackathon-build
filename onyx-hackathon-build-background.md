@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-11-30 (wrap on `final-bigger-pages`: orders 37 and 37b merged; order 38 built, PR #61 waits for Iyas's look).
+Updated 2026-11-30 (wrap on `final-handover-one-chat`: order 38b built, PR #62 stacked on #61; both wait for Iyas's look).
 
 ## What this is
 
@@ -98,12 +98,13 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 ## Open
 
 - Orders 14e to 21 and 26 to 31 merged into `final`; their flags and details: archive (moved 2026-11-27).
-- Skip lists: every check root from `check-order14j` to `check-order26`, `final-unseen-2-2026-11` (16), `final-2026-11` and `final-2026-11-u-ungoverned` (15), `sandbox-check-order19`, and on `final-reach` `check-reach` and `check-reach-live` (27) are in `scripts/gate_lists.py` `SKIP_ROOTS` and the 14f/14g/14h tests' `FLAG_SKIP` (each added by an hq order; do not widen without one).
-- Orders 35a, 35b, 36 (PRs #52 to #55), 39a and 39b (PRs #56, #57) merged into `final`; details: archive, 2026-11-30. Launch the live server with `uv run --with sentence-transformers==6.2.0`. Fable's read of 39b's bar line 3 (the 6 alone flags, the V flags) is hq's.
+- Skip lists: every check root from `check-order14j` to `check-order26`, `final-unseen-2-2026-11` (16), `final-2026-11` and `final-2026-11-u-ungoverned` (15), `sandbox-check-order19`, and on `final-reach` `check-reach` and `check-reach-live` (27) are in `scripts/gate_lists.py` `SKIP_ROOTS` and the 14f/14g/14h tests' `FLAG_SKIP` (widen only by an hq order).
+- Orders 35a, 35b, 36 (PRs #52 to #55), 39a and 39b (PRs #56, #57) merged into `final`; details: archive, 2026-11-30. Fable's read of 39b's bar line 3 (the 6 alone flags, the V flags) is hq's.
 - Order 37 merged (PR #58, `d88b49e`; report PR #59): `serve --chat-usd N` (default `live.SPEND_CAP_USD` 0.50, refused at 0 or less or over `--day-usd`). Demo day, by Iyas (ruling 2026-11-30): `--chat-usd 10 --day-usd 50 --visitor-chats 20`. The server has no caps request; caps show in the server log's `server_start` entry.
 - Order 37b merged (PR #60, `5e49ae8`): order 36's `freeze-2026-11-30-reask-30-after-36` and `-reask-31-after-36` joined `SKIP_ROOTS`, `FLAG_SKIP` (14f/14g/14h) and the `LIVE_SENT` freeze set. Suite on `final`: 3,232 passed, 0 failed, 5 skipped, 10 xfailed.
-- Order 38 on `final-bigger-pages`, PR #61, **not merged: waits for Iyas's look**. `onyx/pages/page.css` only: 20 px text (messages 22 px), customer chat fills the window (message list scrolls, box fixed at the foot, offer and code box beside it from 1024 px), staff page full width with each long part scrolling inside (two columns in the case view from 1280 px). Shots `docs/report-back/order38-shots/` (`scripts/shots_bigger_pages_38.py`, 14 at 1920x1080 and 1366x768). At 1366x768 the staff chat box shows about two messages. Report `docs/report-back/2026-11-30-final-order-38-bigger-pages.md`.
+- Order 38 on `final-bigger-pages`, PR #61, **not merged: waits for Iyas's look**. `page.css` only: bigger text, chat fills the window, staff page full width. Detail: archive, 2026-11-30. Report `docs/report-back/2026-11-30-final-order-38-bigger-pages.md`.
+- Order 38b on `final-handover-one-chat`, PR #62 (stacked on #61, merge #61 first), **not merged: waits for Iyas's look**. Live-only switch `one_handover` (on in `live_settings()`, in `RULED_DIFFERENCES`, off in `LiveSession`): one hand-over case per chat, a person's reply takes the chat, names on staff lines, layout and Enter changes (detail: archive). Stop ruling: `scripts/rerecord_order35.py` expects `one_handover` off in the freeze chat folders. Suite 3,241 passed, 0 failed; replay 131 of 131. Close any old mock server on port 8000 before looking. Report `docs/report-back/2026-11-30-final-order-38b-handover-one-chat.md`.
 
 ## Next action
 
-Iyas looks at the pages (start line and addresses at the end of order 38's report-back) and merges PR #61 or asks hq for a second round (a new order naming one change). Then the freeze tag, by `freeze-tag-order-2026-11-30.md` in hq, in a fresh session. Still open from 25b-1d stop 2 ruling 3: which of the nine red tags Iyas has read.
+Iyas looks at the pages (start line at the end of order 38b's report-back), then merges PR #61 and then PR #62, or asks hq for a second round (a new order naming one change). Then the freeze tag, by `freeze-tag-order-2026-11-30.md` in hq, in a fresh session. Still open from 25b-1d stop 2 ruling 3: which of the nine red tags Iyas has read.
