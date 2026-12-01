@@ -59,8 +59,14 @@ def test_submits_the_form_and_never_calls_say_directly():
     print("\nstops the default, submits the form through Send, never calls say")
 
 
-def test_staff_page_has_no_enter_to_send():
+def test_staff_page_enter_sends_with_the_same_key_checks():
+    """Final order 38b, point 5 (this test pinned the staff page's lack of Enter until then): one keydown handler, set
+    on the reply box and the adviser box, with the same checks as the customer page and each form's own submit."""
     staff = (server.PAGES / "staff.js").read_text(encoding="utf-8")
-    assert "keydown" not in staff
-    assert "requestSubmit" not in staff
-    print("\nstaff.js: no keydown, no requestSubmit")
+    assert staff.count('addEventListener("keydown"') == 1
+    assert '["reply-text", "reply-form", "reply-send"]' in staff and '["adviser-text", "adviser-form", "adviser-send"]' in staff
+    for check in ('event.key !== "Enter"', "event.shiftKey", "event.ctrlKey", "event.altKey", "event.metaKey",
+                  "event.isComposing", "event.keyCode === 229", "event.preventDefault()", "!$(box).value.trim()",
+                  "$(send).disabled", "$(send).hidden", "$(form).requestSubmit($(send))"):
+        assert check in staff, check
+    print("\nstaff.js: Enter sends the reply and the adviser question through each form, same checks as chat.js")

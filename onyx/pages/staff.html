@@ -29,19 +29,19 @@
       <ul id="cases" class="cases"></ul>
     </section>
     <section id="case-view" class="panel" hidden>
-      <h2 data-text="case_heading"></h2>
-      <div id="case-details"></div>
-      <h2 data-text="chat_heading"></h2>
+      <h2 id="chat-heading" data-text="chat_heading"></h2>
       <ol id="staff-lines" class="lines"></ol>
       <form id="reply-form">
         <label for="reply-text" data-text="reply_label"></label>
         <textarea id="reply-text" rows="2"></textarea>
-        <button type="submit" data-text="reply"></button>
+        <button type="submit" id="reply-send" data-text="reply"></button>
       </form>
+      <h2 id="case-heading" data-text="case_heading"></h2>
+      <div id="case-details"></div>
       <form id="adviser-form">
         <label for="adviser-text" data-text="adviser_label"></label>
         <textarea id="adviser-text" rows="2"></textarea>
-        <button type="submit" data-text="ask_adviser"></button>
+        <button type="submit" id="adviser-send" data-text="ask_adviser"></button>
       </form>
       <div id="adviser-answer" class="adviser"></div>
     </section>

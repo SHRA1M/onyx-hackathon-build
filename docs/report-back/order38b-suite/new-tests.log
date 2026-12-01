@@ -1,0 +1,10 @@
+1. switch off: open cases ['C-1', 'C-2', 'C-3'] (today's behaviour)
+2. switch on: open cases ['C-1']; handover_already_open x2, trigger 'tool check failed'
+3. after the staff reply: shown [], model calls 2 -> 2, with_staff True
+3b. a name not on shift: refused, with_staff stays false
+4. no staff reply yet: model calls 2 -> 4, open cases ['C-1']
+5. complaint: sentence 7 x1, sentence 8 x0, lines to the customer 1, model calls unchanged
+6. the page's staff line: name 'ãæÙİ ÇáÏÚã \u2068H-01\u2069 (æåãí)'; 2 model requests, none carries the name
+7. replay equal: 2 decisions, 8 lines, cases [('C-1', 'handover')]
+one_handover: on in live_settings(), in RULED_DIFFERENT
+9 passed in 4.20s

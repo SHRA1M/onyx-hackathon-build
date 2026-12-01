@@ -285,7 +285,8 @@ class App:
             session = live.LiveSession(subscriber, lang, self.model_factory(), self.retriever,
                                        self._log_path(subscriber, lang), otp=otp, source="app",
                                        price_as=self.price_as, provider=self.provider,
-                                       spend_cap_usd=self.settings.chat_usd)
+                                       spend_cap_usd=self.settings.chat_usd,
+                                       one_handover=live.SETTINGS["one_handover"])  # final order 38b: live only
             chat = Chat(secrets.token_hex(16), owner, visitor, session, phone)
             self._snap(chat)
             self.chats[chat.id] = chat
@@ -297,6 +298,7 @@ class App:
     def _snap(self, chat: Chat) -> None:
         s = chat.session
         chat.snapshot = {"lines": [dict(line) for line in s.conversation],
+                         "names": s.line_names(),  # final order 38b, D: beside the lines, never in them
                          "cases": [{**c, **case_controls(c, s)} for c in s.open_cases()],
                          "subscriber": s.subscriber_id, "lang": s.lang, "on_shift": list(s.on_shift()),
                          "needs": customer_needs(s), "with_staff": s.is_with_staff()}
@@ -442,15 +444,22 @@ class App:
 
     # --- views ----------------------------------------------------------------------------------------------------
 
+    @staticmethod
+    def _names(snap: dict[str, Any]) -> dict[str, Any]:
+        """Final order 38b, D: the staff lines' names, only when there is one (with the switch off, the view as before)."""
+        return {"names": snap["names"]} if snap.get("names") else {}
+
     def customer_view(self, chat: Chat) -> dict[str, Any]:
         snap = chat.snapshot
-        return {"lines": snap["lines"], "code": chat.phone["code"], "busy": chat.busy, "closed": chat.closed,
+        return {"lines": snap["lines"], **self._names(snap), "code": chat.phone["code"], "busy": chat.busy,
+                "closed": chat.closed,
                 "closing_line": chat.closing_line, "max_chars": chat.session.max_chars, "lang": snap["lang"],
                 "subscriber": snap["subscriber"], "needs": snap["needs"], "with_staff": snap["with_staff"]}
 
     def staff_view(self, chat: Chat) -> dict[str, Any]:
         snap = chat.snapshot
-        return {"id": chat.id, "lines": snap["lines"], "cases": snap["cases"], "subscriber": snap["subscriber"],
+        return {"id": chat.id, "lines": snap["lines"], **self._names(snap), "cases": snap["cases"],
+                "subscriber": snap["subscriber"],
                 "lang": snap["lang"], "on_shift": snap["on_shift"], "busy": chat.busy, "closed": chat.closed}
 
     def open_cases(self) -> list[dict[str, Any]]:

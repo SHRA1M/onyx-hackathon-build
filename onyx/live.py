@@ -85,7 +85,8 @@ def live_settings() -> dict[str, Any]:
     adviser_channel on in live only (every recorded run and earlier log was made without it). Final order 30:
     deadline_rule_resolve on in live only (every recorded run and earlier log was made without it). Final order 33:
     care prompt v6.8 in live only (every recorded run was made on v6.6 or earlier). Final order 36: answer_beside_gap
-    on in live only (every recorded run and earlier log was made without it)."""
+    on in live only (every recorded run and earlier log was made without it). Final order 38b: one_handover on in live
+    only (every recorded run and earlier log was made without it)."""
     return {"retriever": "ctx2-bge-m3", "prompt": PROMPT_V6_8, "acts_record": True,
             "adviser_reads_all": True, "adviser_reads_reasons": True,
             "dates_by_code": True, "facts_by_code": True, "message_by_code": True, "notice_by_code": True,
@@ -95,7 +96,8 @@ def live_settings() -> dict[str, Any]:
             "authority_hold": False, "sent_by_code": True, "gap_sweep": False,
             "reply_follows_message": True, "lead_in": True, "adviser_channel": True, "deadline_rule_resolve": True,
             "agreed_sentences": True,  # final order 25b-1, ruling 1: live only
-            "answer_beside_gap": True}  # final order 36: live only
+            "answer_beside_gap": True,  # final order 36: live only
+            "one_handover": True}  # final order 38b: live only (LiveSession's own default is off)
 
 
 SETTINGS = live_settings()
@@ -106,6 +108,7 @@ RULED_DIFFERENT = ("authority_hold", "sent_by_code", "gap_sweep", "reply_follows
                    "deadline_rule_resolve",  # final order 30
                    "agreed_sentences",  # final order 25b-1
                    "answer_beside_gap",  # final order 36
+                   "one_handover",  # final order 38b
                    "prompt",  # final orders 25e, 33: live on care v6.8, every recorded run on v6.6 or earlier
                    "source", "session", "subscriber", "spend_cap_usd", "max_chars", "no_act_cap", "conversation_cap",
                    "provider", "run")
@@ -399,7 +402,8 @@ class LiveSession:
                  adviser_channel: bool = SETTINGS["adviser_channel"],
                  deadline_rule_resolve: bool = SETTINGS["deadline_rule_resolve"],
                  agreed_sentences: bool = SETTINGS["agreed_sentences"],
-                 answer_beside_gap: bool = SETTINGS["answer_beside_gap"]) -> None:
+                 answer_beside_gap: bool = SETTINGS["answer_beside_gap"],
+                 one_handover: bool = False) -> None:
         """Final order 24, A: the defaults are live_settings(). adviser_reads_reasons follows adviser_reads_all and
         acts_record follows the v6.6 prompt when not set, as before. retriever_name is written on run_start as a
         recorded run writes it (None: not written, for the replay of an older log). provider (B): the Sandbox road; the
@@ -422,6 +426,9 @@ class LiveSession:
         self.reply_follows_message = reply_follows_message  # final order 26
         self.adviser_channel = adviser_channel  # final order 29: the adviser is told the channel on a staff question
         self.agreed_sentences = agreed_sentences  # final order 25b-1: the agreed customer sentences
+        self.one_handover = one_handover  # final order 38b: one hand-over per chat, a person's reply takes the chat
+        self.staff_names: dict[int, str] = {}  # final order 38b, D: a staff line's display name, beside the chat
+        self.staff_has_chat: str | None = None  # final order 38b, B: the person whose reply took the chat
         self.preferred_language = record["subscriber"].get("preferred_language")
         self.recorded_languages: list[dict[str, Any]] | None = None  # final order 26, C: set by replay_session only
         self.notes: list[str] = []  # the guard's estimate lines
@@ -475,6 +482,7 @@ class LiveSession:
                                **({"reply_follows_message": True} if reply_follows_message else {}),
                                **({"adviser_channel": True} if adviser_channel else {}),  # final order 29
                                **({"agreed_sentences": True} if agreed_sentences else {}),  # final order 25b-1
+                               **({"one_handover": True} if one_handover else {}),  # final order 38b
                                **({"provider": provider} if provider is not None else {}))
         self._open()
 
@@ -511,9 +519,17 @@ class LiveSession:
     def _say(self, text: str, actor: str = "coordinator", source: str = "onyx/data/live_text.json") -> str:
         self.log.append({"actor": actor, "action": "message_to_customer", "entity_type": "session",
                          "entity_id": self.coordinator.sid, "new_value": {"text": text}, "source": source})
-        self.conversation.append({"from": "staff" if actor not in {"coordinator", "care"} else "assistant",
-                                  "text": text})
+        staff = actor not in {"coordinator", "care"}
+        if staff and self.one_handover:  # final order 38b, D: the name sits beside the chat, never in what a model reads
+            self.staff_names[len(self.conversation)] = display_person(actor, self.lang)
+        self.conversation.append({"from": "staff" if staff else "assistant", "text": text})
         return text
+
+    def line_names(self) -> dict[str, str]:
+        """Final order 38b, D: under one_handover, each staff line's person's display name, keyed by the line's place in
+        the conversation (as text, a JSON key). The pages show it beside the line; the conversation and its lines are
+        never changed, so no model request carries it. {} with the switch off. Reads only."""
+        return {str(i): name for i, name in sorted(self.staff_names.items())}
 
     def _sentence(self, name: str, lang: str | None = None, **values: Any) -> str:
         """A fixed sentence in the chat's language (or `lang`). Under agreed_sentences (final order 25b-1) the agreed
@@ -627,6 +643,8 @@ class LiveSession:
         self._call("say", text=text, masked=masked)
         self.conversation.append({"from": "customer", "text": text})
         if self.with_staff:
+            if self.one_handover:  # final order 38b, C: said once, when the chat went to staff; now taken silently
+                return []
             return [self._say(self._sentence("with_staff"))]
         hits = terms.complaint_hits(text, complaint_forms())
         if hits:  # D signal 2, before any model call
@@ -753,6 +771,17 @@ class LiveSession:
 
     def _case(self, kind: str, proposal: Proposal, verdict: gate.Verdict, request_id: str, release: Any = None,
               given: list[str] | None = None, second_try: bool = False) -> Case:
+        if self.one_handover and kind == "handover":  # final order 38b, A: one open hand-over per chat
+            open_one = next((c for c in self.cases if c.status == "open" and c.kind in {"handover", "complaint"}), None)
+            if open_one is not None:
+                self.log.append({"actor": "coordinator", "action": "handover_already_open", "entity_type": "case",
+                                 "entity_id": open_one.id,
+                                 "new_value": {"case": open_one.id, "trigger": str(proposal.args.get("reason", kind)),
+                                               "request_id": request_id},
+                                 "verdict": verdict.verdict, "source": "onyx/live.py",
+                                 "reason": "this chat already has an open hand-over; no second case is opened (final "
+                                           "order 38b)"})
+                return open_one
         act = (proposal.verb, proposal.target, json.dumps({k: v for k, v in proposal.args.items() if k not in QUIET},
                                                           sort_keys=True, ensure_ascii=False))
         for old in self.cases:  # the same act asked again: the newer one stands, so a release never does it twice
@@ -932,7 +961,15 @@ class LiveSession:
                              "entity_id": self.coordinator.sid, "source": "onyx/live.py",
                              "reason": f"{approver} is not among the people on shift"})
             return []
-        return [self._say(text, actor=approver, source="a person on shift")]
+        shown = [self._say(text, actor=approver, source="a person on shift")]
+        if self.one_handover and self.staff_has_chat is None:  # final order 38b, B: the person who replied has the chat
+            self.staff_has_chat, self.with_staff = approver, True
+            self.log.append({"actor": approver, "action": "staff_has_chat", "entity_type": "session",
+                             "entity_id": self.coordinator.sid, "new_value": {"person": approver},
+                             "source": "onyx/live.py",
+                             "reason": "a person on shift replied: that person has the chat and the care model is not "
+                                       "called for the customer again in it (final order 38b)"})
+        return shown
 
     def ask_adviser(self, text: str, recorded_masked: list[str] | None = None) -> StepResult:
         """E.5: a question to the adviser, as Coordinator.inject sends it (kind inject, to the adviser), numbered in
@@ -1059,6 +1096,7 @@ def replay_session(path: str | Path, into: str | Path, facts_by_code: bool | Non
                           deadline_rule_resolve=bool(config.get("deadline_rule_resolve")),  # final order 30
                           agreed_sentences=bool(config.get("agreed_sentences")),  # final order 25b-1
                           answer_beside_gap=bool(config.get("answer_beside_gap")),  # final order 36
+                          one_handover=bool(config.get("one_handover")),  # final order 38b
                           **runs.recorded_care_prompt(config, "prompt_version"))
     session.recorded_references = [e["entity_id"] for e in events if e["action"] == "complaint_reference_issued"]
     if session.reply_follows_message:  # final order 26, C: each turn's language from the log, never the masked text

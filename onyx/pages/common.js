@@ -74,9 +74,19 @@ const Onyx = (() => {
     }
   }
 
-  function line(entry) {
+  function line(entry, staffName) {
     const item = el("li", "line from-" + entry.from);
-    item.append(el("span", "who", T("from_" + entry.from)));
+    // Final order 38b: a staff line shows its person's name (the view's `names`, beside the lines); the name first,
+    // then the existing label, joined by a comma in the page's language. The name is isolated so its own direction
+    // does not move the label.
+    const who = el("span", "who");
+    if (entry.from === "staff" && staffName) {
+      const name = el("bdi", "", staffName);
+      who.append(name, (lang === "ar" ? "\u060C " : ", ") + T("from_staff"));
+    } else {
+      who.textContent = T("from_" + entry.from);
+    }
+    item.append(who);
     const said = el("p", "said", entry.text);
     said.dir = "auto";
     item.append(said);
