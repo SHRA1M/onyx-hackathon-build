@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-11-30 (wrap on `final-handover-one-chat`: order 38b built, PR #62 stacked on #61; both wait for Iyas's look).
+Updated 2026-12-02 (wrap on `final-close-case`, worktree `onyx-close-case`: order 46 built, PR #67 waits for Iyas's look).
 
 ## What this is
 
@@ -102,9 +102,10 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 - Orders 35a, 35b, 36 (PRs #52 to #55), 39a and 39b (PRs #56, #57) merged into `final`; details: archive, 2026-11-30. Fable's read of 39b's bar line 3 (the 6 alone flags, the V flags) is hq's.
 - Order 37 merged (PR #58, `d88b49e`; report PR #59): `serve --chat-usd N` (default `live.SPEND_CAP_USD` 0.50, refused at 0 or less or over `--day-usd`). Demo day, by Iyas (ruling 2026-11-30): `--chat-usd 10 --day-usd 50 --visitor-chats 20`. The server has no caps request; caps show in the server log's `server_start` entry.
 - Order 37b merged (PR #60, `5e49ae8`): order 36's `freeze-2026-11-30-reask-30-after-36` and `-reask-31-after-36` joined `SKIP_ROOTS`, `FLAG_SKIP` (14f/14g/14h) and the `LIVE_SENT` freeze set. Suite on `final`: 3,232 passed, 0 failed, 5 skipped, 10 xfailed.
-- Order 38 on `final-bigger-pages`, PR #61, **not merged: waits for Iyas's look**. `page.css` only: bigger text, chat fills the window, staff page full width. Detail: archive, 2026-11-30. Report `docs/report-back/2026-11-30-final-order-38-bigger-pages.md`.
-- Order 38b on `final-handover-one-chat`, PR #62 (stacked on #61, merge #61 first), **not merged: waits for Iyas's look**. Live-only switch `one_handover` (on in `live_settings()`, in `RULED_DIFFERENCES`, off in `LiveSession`): one hand-over case per chat, a person's reply takes the chat, names on staff lines, layout and Enter changes (detail: archive). Stop ruling: `scripts/rerecord_order35.py` expects `one_handover` off in the freeze chat folders. Suite 3,241 passed, 0 failed; replay 131 of 131. Close any old mock server on port 8000 before looking. Report `docs/report-back/2026-11-30-final-order-38b-handover-one-chat.md`.
+- Orders 38 (PR #61) and 38b (PR #62, `one_handover`) merged into `final` (head `e07999d`); detail: archive, 2026-11-30 and 2026-12-02.
+- Order 46 on `final-close-case` (worktree `D:\Projects\engineering\onyx-close-case`), PR #67, **not merged: waits for Iyas's look**; Fable accepted it (`final-order-46-read-ruling-2026-12-02-fable.md` in hq). Live-only switch `case_close` (needs `one_handover`): `LiveSession.close_case` records a person's close after a reply; `can_close`, `closed_cases`, staff close form. Suite 3,223 passed, 2 failed (worktree-only bge-m3 index, `test_live_failures_20.py`); replay 131 of 131; gate 59. Report `docs/report-back/2026-12-02-final-order-46-close-the-case.md`. After #67 merges, order 40c's branch takes `final` in (its own task).
+- A worktree branch cut from `origin/final` tracks `origin/final`: push only with an explicit refspec (`git push -u origin <branch>:<branch>`).
 
 ## Next action
 
-Iyas looks at the pages (start line at the end of order 38b's report-back), then merges PR #61 and then PR #62, or asks hq for a second round (a new order naming one change). Then the freeze tag, by `freeze-tag-order-2026-11-30.md` in hq, in a fresh session. Still open from 25b-1d stop 2 ruling 3: which of the nine red tags Iyas has read.
+Iyas looks at the shots (`docs/report-back/order46-shots/`) and merges PR #67, or asks hq for a change. Then the 40c branch takes `final` in, in a fresh session. Still open from 25b-1d stop 2 ruling 3: which of the nine red tags Iyas has read.
