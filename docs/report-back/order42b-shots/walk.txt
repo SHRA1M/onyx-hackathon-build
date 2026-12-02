@@ -1,0 +1,55 @@
+[open] file:///D:/Projects/engineering/onyx-judges/docs/judges/index.html
+[click] every section: folds closed on opening; each fold opened and closed; Open all; Close all
+    1. Standards: 5 folds closed on opening; each opened and closed once; Open all 5/5; Close all 0 open
+    2. Error scenarios: 2 folds closed on opening; each opened and closed once; Open all 2/2; Close all 0 open
+    3. The law followed: 1 folds closed on opening; each opened and closed once; Open all 1/1; Close all 0 open
+    4. Foreign rules: 1 folds closed on opening; each opened and closed once; Open all 1/1; Close all 0 open
+    5. Gaps in the law: 1 folds closed on opening; each opened and closed once; Open all 1/1; Close all 0 open
+    6. Dialect and limits: 2 folds closed on opening; each opened and closed once; Open all 2/2; Close all 0 open
+    7. Figures: 1 folds closed on opening; each opened and closed once; Open all 1/1; Close all 0 open
+    8. Security: 2 folds closed on opening; each opened and closed once; Open all 2/2; Close all 0 open
+    9. Knowledge base and search: 4 folds closed on opening; each opened and closed once; Open all 4/4; Close all 0 open
+    10. Agents and reuse: 7 folds closed on opening; each opened and closed once; Open all 7/7; Close all 0 open
+[keys] Enter and Space on a fold
+    Enter opens (1 open), Enter closes (0), Space opens (1), Space closes (0)
+[keys] ArrowDown from the first section to the last, then ArrowUp back
+    down -> Error scenarios (focus 'Error scenarios', folds open 0)
+    down -> The law followed (focus 'The law followed', folds open 0)
+    down -> Foreign rules (focus 'Foreign rules', folds open 0)
+    down -> Gaps in the law (focus 'Gaps in the law', folds open 0)
+    down -> Dialect and limits (focus 'Dialect and limits', folds open 0)
+    down -> Figures (focus 'Figures', folds open 0)
+    down -> Security (focus 'Security', folds open 0)
+    down -> Knowledge base and search (focus 'Knowledge base and search', folds open 0)
+    down -> Agents and reuse (focus 'Agents and reuse', folds open 0)
+    up -> Knowledge base and search
+    up -> Security
+    up -> Figures
+    up -> Dialect and limits
+    up -> Gaps in the law
+    up -> Foreign rules
+    up -> The law followed
+    up -> Error scenarios
+    up -> Standards
+[reload] on #gaps, with a fold open before it
+    after reload: hash #gaps, heading 'Gaps in the law', folds open 0
+[shots] 1920 x 1080, each section as it opens
+    docs/report-back/order42b-shots/1920-01-standards.png: page 1920 / window 1920, pane 1619 / 1619, folds open 0
+    docs/report-back/order42b-shots/1920-02-errors.png: page 1920 / window 1920, pane 1619 / 1619, folds open 0
+    docs/report-back/order42b-shots/1920-03-law.png: page 1920 / window 1920, pane 1619 / 1619, folds open 0
+    docs/report-back/order42b-shots/1920-04-foreign.png: page 1920 / window 1920, pane 1619 / 1619, folds open 0
+    docs/report-back/order42b-shots/1920-05-gaps.png: page 1920 / window 1920, pane 1619 / 1619, folds open 0
+    docs/report-back/order42b-shots/1920-06-limits.png: page 1920 / window 1920, pane 1619 / 1619, folds open 0
+    docs/report-back/order42b-shots/1920-07-figures.png: page 1920 / window 1920, pane 1619 / 1619, folds open 0
+    docs/report-back/order42b-shots/1920-08-security.png: page 1920 / window 1920, pane 1619 / 1619, folds open 0
+    docs/report-back/order42b-shots/1920-09-kb.png: page 1920 / window 1920, pane 1619 / 1619, folds open 0
+    docs/report-back/order42b-shots/1920-10-agents.png: page 1920 / window 1920, pane 1619 / 1619, folds open 0
+[shots] 1920 x 1080, Figures with all folds open
+    docs/report-back/order42b-shots/1920-figures-open.png: folds open 1 of 1
+[shots] 1366 x 768, Agents and reuse and Standards
+    docs/report-back/order42b-shots/1366-agents.png: page 1366 / window 1366, pane 1065 / 1065
+    docs/report-back/order42b-shots/1366-standards.png: page 1366 / window 1366, pane 1065 / 1065
+    docs/report-back/order42b-shots/1366-agents-map.png: map 1017 x 551, inside the pane: True
+[network] requests 128, not a file on disk: 0
+[console] errors and warnings: 0
+[walk] done: 10 sections by click and by arrow key, every fold opened and closed, Open all and Close all, reload on #gaps kept, network requests outside disk 0, console errors 0, problems 0

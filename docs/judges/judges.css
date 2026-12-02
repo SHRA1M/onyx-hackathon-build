@@ -31,3 +31,42 @@ th, td { border: 1px solid var(--line); padding: 0.3rem 0.45rem; text-align: lef
 th { color: var(--navy); font-weight: 600; background: var(--bg); }
 .src { font-size: 0.8rem; color: var(--muted); margin: 0.2rem 0 0.9rem; overflow-wrap: anywhere; }
 a { color: var(--navy); }
+/* Order 42b: the short line, the tiles, the drawings and the folds. Allow and hold are onyx/pages/page.css's colours. */
+:root { --allow: #1a7f37; --hold: #914f2f; }
+.short { font-size: 1.1rem; margin: 0 0 0.9rem; max-width: 62rem; }
+.lead { color: var(--navy); font-size: 1rem; margin: 0 0 0.2rem; }
+.tiles { display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+.tile { background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--navy); padding: 0.45rem 0.9rem 0.55rem;
+  min-width: 8rem; }
+.tile b { display: block; font-size: 2.1rem; font-weight: 700; color: var(--navy); line-height: 1.15; }
+.tile span { display: block; font-size: 0.8rem; color: var(--muted); }
+.caption { font-size: 0.8rem; color: var(--muted); margin: 0.3rem 0 0.9rem; }
+.y3172 { display: flex; align-items: stretch; margin: 0.3rem 0 0; }
+.node { flex: 1 1 0; min-width: 0; background: var(--panel); border: 2px solid var(--navy); border-radius: 6px;
+  padding: 0.4rem 0.35rem; text-align: center; overflow-wrap: anywhere; }
+.node.main { border-width: 5px; }
+.node b { display: block; font-size: 1.25rem; color: var(--navy); line-height: 1.2; }
+.node .nm { display: block; font-size: 0.75rem; color: var(--muted); }
+.node .tx { display: block; font-size: 0.75rem; margin-top: 0.25rem; line-height: 1.35; }
+.node.wide { margin-top: 0.5rem; }
+.arrow { flex: none; align-self: center; color: var(--muted); padding: 0 0.15rem; font-size: 1.2rem; }
+.map svg { display: block; width: 100%; height: auto; max-height: calc(100vh - 7rem); }
+.map .box { fill: var(--panel); stroke: var(--ink); stroke-width: 1.5; }
+.map .ln { fill: none; stroke: var(--muted); stroke-width: 1.6; }
+.map text { font-family: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
+.map .t { font-size: 18px; font-weight: 600; fill: var(--ink); }
+.map .s, .map .lab { font-size: 13px; fill: var(--muted); }
+.controls { display: flex; gap: 0.5rem; margin: 0.2rem 0 0.6rem; }
+button.ctl { font: inherit; font-size: 0.8rem; padding: 0.2rem 0.75rem; border: 1px solid var(--navy); border-radius: 4px;
+  background: var(--panel); color: var(--navy); cursor: pointer; }
+.fold { border-top: 1px solid var(--line); }
+.fold:last-child { border-bottom: 1px solid var(--line); }
+.fold > h3 { margin: 0; }
+.fold-btn { display: flex; width: 100%; align-items: baseline; gap: 0.5rem; text-align: left; font: inherit; font-weight: 600;
+  color: var(--navy); background: none; border: 0; padding: 0.5rem 0.2rem; cursor: pointer; }
+.fold-btn::before { content: "+"; flex: none; width: 1rem; font-family: "IBM Plex Mono", Consolas, monospace; }
+.fold-btn[aria-expanded="true"]::before { content: "\2212"; }
+.fold-name { display: inline-block; }
+.fold-name::first-letter { text-transform: uppercase; }
+.fold-body { padding: 0 0 0.6rem 1.5rem; }
+button:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }

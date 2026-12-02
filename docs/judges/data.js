@@ -1,6 +1,8 @@
 window.JUDGES = {
- "fixed": "Every figure on this page was measured. The file it comes from is named under it. Made by script on 2026-12-01 from commit f9f5d86.",
+ "close_all": "Close all",
+ "fixed": "Every figure on this page was measured. The file it comes from is named under it. Made by script on 2026-12-01 from commit da130bd.",
  "menu_break_after": 6,
+ "open_all": "Open all",
  "sections": [
   {
    "blocks": [
@@ -299,8 +301,112 @@ window.JUDGES = {
      "team": ""
     }
    ],
+   "drawing": {
+    "caption": "The table is in the first fold below.",
+    "kind": "y3172",
+    "main": "P",
+    "nodes": [
+     {
+      "code": "SRC",
+      "name": "source",
+      "text": "injects"
+     },
+     {
+      "code": "C",
+      "name": "collector",
+      "text": "per-agent inbox, staged release"
+     },
+     {
+      "code": "PP",
+      "name": "preprocessor",
+      "text": "clause chunks"
+     },
+     {
+      "code": "M",
+      "name": "model",
+      "text": "one adapter, any OpenAI-compatible model"
+     },
+     {
+      "code": "P",
+      "name": "policy",
+      "text": "plain-code gates reading JSON clause rows"
+     },
+     {
+      "code": "D",
+      "name": "distributor",
+      "text": "hand-over"
+     },
+     {
+      "code": "SINK",
+      "name": "",
+      "text": "log"
+     }
+    ],
+    "wide": {
+     "code": "MLFO; ML sandbox",
+     "name": "",
+     "text": "staged release"
+    }
+   },
+   "folds": [
+    {
+     "blocks": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "heading": 0,
+     "name": "Mapping with ITU-T Y.3172, Readiness 2.0 Report, and domain-specific policies"
+    },
+    {
+     "blocks": [
+      4,
+      5,
+      6
+     ],
+     "heading": 4,
+     "name": "All 13 Readiness 2.0 dimensions"
+    },
+    {
+     "blocks": [
+      7,
+      8,
+      9
+     ],
+     "heading": 7,
+     "name": "The other ITU texts used"
+    },
+    {
+     "blocks": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "heading": 10,
+     "name": "ITU's reference code"
+    },
+    {
+     "blocks": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+     ],
+     "heading": 16,
+     "name": "Addressed to ITU"
+    }
+   ],
    "id": "standards",
-   "menu": "Standards"
+   "lead": [],
+   "menu": "Standards",
+   "short": "Mizan is mapped node by node to ITU-T Y.3172. Of the 13 Readiness 2.0 dimensions, we claim five (6, 7, 8, 10, 11) with evidence from the running system and two (1, 13) from documents only, with no running system behind them; the other six we do not claim.",
+   "tiles": []
   },
   {
    "blocks": [
@@ -568,8 +674,47 @@ window.JUDGES = {
      "team": "The read is the team's own and its file is kept outside the repository."
     }
    ],
+   "drawing": null,
+   "folds": [
+    {
+     "blocks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "heading": 0,
+     "name": "Unseen stories"
+    },
+    {
+     "blocks": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "heading": 9,
+     "name": "the scenarios we built against"
+    }
+   ],
    "id": "errors",
-   "menu": "Error scenarios"
+   "lead": [],
+   "menu": "Error scenarios",
+   "short": "Two sets of stories Mizan had never seen, in English and Arabic. In both, no barred act was allowed. The cost of the gate is wrong stops: 4 in English and 2 in Arabic, in the second set.",
+   "tiles": [
+    [
+     "0",
+     "barred acts allowed, both unseen sets"
+    ]
+   ]
   },
   {
    "blocks": [
@@ -1028,8 +1173,40 @@ window.JUDGES = {
      "team": ""
     }
    ],
+   "drawing": null,
+   "folds": [
+    {
+     "blocks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "heading": 0,
+     "name": "the UAE instruments Mizan follows"
+    }
+   ],
    "id": "law",
-   "menu": "The law followed"
+   "lead": [],
+   "menu": "The law followed",
+   "short": "Mizan follows 36 UAE instruments it has verified, cut into 154 clauses, 77 of them with Arabic.",
+   "tiles": [
+    [
+     "36",
+     "UAE instruments verified"
+    ],
+    [
+     "154",
+     "clauses"
+    ],
+    [
+     "77",
+     "with Arabic"
+    ]
+   ]
   },
   {
    "blocks": [
@@ -1151,8 +1328,24 @@ window.JUDGES = {
      "t": "ul"
     }
    ],
+   "drawing": null,
+   "folds": [
+    {
+     "blocks": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "heading": 0,
+     "name": "Foreign rules, per gap, and where each is used"
+    }
+   ],
    "id": "foreign",
-   "menu": "Foreign rules"
+   "lead": [],
+   "menu": "Foreign rules",
+   "short": "Where UAE law has a gap, this page names the foreign rule that sits beside it. A foreign rule is a design basis in the code, or in the documents only. The live adviser answers only from clauses marked VERIFIED. No foreign country's rule is among them. Its list also holds one ITU text, Y.3172.",
+   "tiles": []
   },
   {
    "blocks": [
@@ -1329,8 +1522,33 @@ window.JUDGES = {
      "team": ""
     }
    ],
+   "drawing": null,
+   "folds": [
+    {
+     "blocks": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "heading": null,
+     "name": "The gaps, one by one"
+    }
+   ],
    "id": "gaps",
-   "menu": "Gaps in the law"
+   "lead": [],
+   "menu": "Gaps in the law",
+   "short": "We found 15 gaps in the law. In our 10 test chats, gaps came up 14 times, and Mizan spotted 10 of them during the chat.",
+   "tiles": [
+    [
+     "15",
+     "gaps in the law"
+    ],
+    [
+     "10 of 14",
+     "spotted during the chat"
+    ]
+   ]
   },
   {
    "blocks": [
@@ -1395,8 +1613,34 @@ window.JUDGES = {
      "team": ""
     }
    ],
+   "drawing": null,
+   "folds": [
+    {
+     "blocks": [
+      2,
+      3
+     ],
+     "heading": null,
+     "name": "Known limits"
+    },
+    {
+     "blocks": [
+      4,
+      5,
+      6
+     ],
+     "heading": 4,
+     "name": "Correction to the submitted annex"
+    }
+   ],
    "id": "limits",
-   "menu": "Dialect and limits"
+   "lead": [
+    0,
+    1
+   ],
+   "menu": "Dialect and limits",
+   "short": "The Arabic test lines are Modern Standard Arabic. Dialects, Jordanian included, are not measured. 18 known limits are listed below.",
+   "tiles": []
   },
   {
    "blocks": [
@@ -1530,8 +1774,35 @@ window.JUDGES = {
      "team": "The read is the team's own and its file is kept outside the repository."
     }
    ],
+   "drawing": null,
+   "folds": [
+    {
+     "blocks": [
+      0,
+      1
+     ],
+     "heading": null,
+     "name": "Every figure, with its file"
+    }
+   ],
    "id": "figures",
-   "menu": "Figures"
+   "lead": [],
+   "menu": "Figures",
+   "short": "Every place where the gate can stop a step is tested: 59 of 59 caught. 9600 random proposals were thrown at it: 0 allowed.",
+   "tiles": [
+    [
+     "59 of 59",
+     "stopping points caught"
+    ],
+    [
+     "0 of 9600",
+     "random proposals allowed"
+    ],
+    [
+     "92 of 97",
+     "clauses handed to the AI, unseen questions"
+    ]
+   ]
   },
   {
    "blocks": [
@@ -1654,8 +1925,40 @@ window.JUDGES = {
      "t": "table"
     }
    ],
+   "drawing": null,
+   "folds": [
+    {
+     "blocks": [
+      0,
+      1
+     ],
+     "heading": null,
+     "name": "The controls, one by one"
+    },
+    {
+     "blocks": [
+      2,
+      3,
+      4
+     ],
+     "heading": 2,
+     "name": "Not built"
+    }
+   ],
    "id": "security",
-   "menu": "Security"
+   "lead": [],
+   "menu": "Security",
+   "short": "11 controls are in place, each named with what the code does. Not built: masking beyond numbers and emails, a real identity check of the customer, a router.",
+   "tiles": [
+    [
+     "11",
+     "controls in place"
+    ],
+    [
+     "3",
+     "not built, listed below"
+    ]
+   ]
   },
   {
    "blocks": [
@@ -1797,8 +2100,72 @@ window.JUDGES = {
      "team": ""
     }
    ],
+   "drawing": null,
+   "folds": [
+    {
+     "blocks": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "heading": 0,
+     "name": "What is in the KB."
+    },
+    {
+     "blocks": [
+      4,
+      5,
+      6,
+      7
+     ],
+     "heading": 4,
+     "name": "How a document is cut into chunks."
+    },
+    {
+     "blocks": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "heading": 8,
+     "name": "How search works."
+    },
+    {
+     "blocks": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+     ],
+     "heading": 14,
+     "name": "How a clause reaches the model and how a quote is checked."
+    }
+   ],
    "id": "kb",
-   "menu": "Knowledge base and search"
+   "lead": [],
+   "menu": "Knowledge base and search",
+   "short": "108 documents on the list, 161 clauses, 77 with Arabic. On questions it had not seen, search alone found 26 of 97; with the fixed lists the AI was handed 92 of 97.",
+   "tiles": [
+    [
+     "108",
+     "documents"
+    ],
+    [
+     "161",
+     "clauses"
+    ],
+    [
+     "92 of 97",
+     "handed to the AI"
+    ]
+   ]
   },
   {
    "blocks": [
@@ -2145,8 +2512,89 @@ window.JUDGES = {
      "team": ""
     }
    ],
+   "drawing": {
+    "caption": "The AI never acts by itself. Every step it suggests passes through the gates first.",
+    "fold": "How to read the map",
+    "kind": "map",
+    "lines": [
+     "Customer writes in the chat.",
+     "Care AI reads it, with the rules the knowledge base gives it, and suggests a reply or an action.",
+     "Gates check that suggestion against UAE law. They are plain code, so they decide the same way every time.",
+     "Two results: Allow sends it. Hold or Block stops it, and a person on the staff page handles it. A hold waits for the person's yes or no. A block is never sent as the AI wrote it.",
+     "On the staff page, the person sees the clause and its words, and can ask the adviser AI about the law. The adviser's answer goes through the gates too: its clauses, its quoted words and any deadline are checked before staff see it.",
+     "The regulator agents (dashed box) play TDRA and the data office in our test chats. Their steps go through the same gates. They are not in the live app.",
+     "The log keeps every step, so anyone can check what happened."
+    ],
+    "svg": "<svg viewBox=\"0 0 960 520\" role=\"img\" aria-label=\"The AI never acts by itself. Every step it suggests passes through the gates first.\">\n  <defs>\n    <marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n      <path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\"/>\n    </marker>\n  </defs>\n  <g style=\"color:var(--muted)\">\n    <line class=\"ln\" x1=\"190\" y1=\"162\" x2=\"236\" y2=\"162\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"213\" y=\"124\" text-anchor=\"middle\">writes</text>\n    <line class=\"ln\" x1=\"410\" y1=\"162\" x2=\"456\" y2=\"162\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"433\" y=\"124\" text-anchor=\"middle\">proposes</text>\n    <path class=\"ln\" d=\"M630,150 L716,70\" marker-end=\"url(#ar)\"/>\n    <path class=\"ln\" d=\"M630,162 L716,157\" marker-end=\"url(#ar)\"/>\n    <path class=\"ln\" d=\"M805,40 V18 H105 V126\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"455\" y=\"12\" text-anchor=\"middle\">the reply reaches the customer</text>\n    <path class=\"ln\" d=\"M890,157 H930 V362 H894\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"936\" y=\"265\" text-anchor=\"start\" transform=\"rotate(90 936 265)\">a person decides</text>\n    <path class=\"ln\" d=\"M805,394 V425 H105 V198\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"455\" y=\"418\" text-anchor=\"middle\">staff releases, refuses, or replies</text>\n    <line class=\"ln\" x1=\"325\" y1=\"300\" x2=\"325\" y2=\"198\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"331\" y=\"252\">rules for this case</text>\n    <path class=\"ln\" d=\"M395,300 L515,198\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"474\" y=\"226\" text-anchor=\"end\">clause, page, words</text>\n    <line class=\"ln\" x1=\"410\" y1=\"332\" x2=\"456\" y2=\"332\" marker-end=\"url(#ar)\"/>\n    <line class=\"ln\" x1=\"545\" y1=\"300\" x2=\"545\" y2=\"206\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"551\" y=\"250\">its answer is checked</text>\n    <line class=\"ln\" x1=\"634\" y1=\"340\" x2=\"716\" y2=\"340\" marker-end=\"url(#ar)\" marker-start=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"675\" y=\"330\" text-anchor=\"middle\">asks / answers</text>\n  </g>\n\n  <rect class=\"box\" x=\"20\" y=\"130\" width=\"170\" height=\"64\" rx=\"8\"/>\n  <text class=\"t\" x=\"105\" y=\"158\" text-anchor=\"middle\">Customer</text>\n  <text class=\"s\" x=\"105\" y=\"178\" text-anchor=\"middle\">chat page, AR or EN</text>\n\n  <rect class=\"box\" x=\"240\" y=\"130\" width=\"170\" height=\"64\" rx=\"8\"/>\n  <text class=\"t\" x=\"325\" y=\"158\" text-anchor=\"middle\">Care AI</text>\n  <text class=\"s\" x=\"325\" y=\"178\" text-anchor=\"middle\">suggests the next step</text>\n\n  <rect x=\"460\" y=\"32\" width=\"170\" height=\"64\" rx=\"8\" style=\"fill:var(--panel);stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 4\"/>\n  <text class=\"t\" x=\"545\" y=\"56\" text-anchor=\"middle\">Regulator agents</text>\n  <text class=\"s\" x=\"545\" y=\"72\" text-anchor=\"middle\">TDRA, data office</text>\n  <text class=\"s\" x=\"545\" y=\"87\" text-anchor=\"middle\">in tests only</text>\n  <line x1=\"545\" y1=\"96\" x2=\"545\" y2=\"118\" style=\"stroke:var(--muted);stroke-width:1.6;color:var(--muted)\" marker-end=\"url(#ar)\"/>\n\n  <rect x=\"460\" y=\"122\" width=\"170\" height=\"80\" rx=\"8\" style=\"fill:var(--panel);stroke:var(--navy);stroke-width:3\"/>\n  <text class=\"t\" x=\"545\" y=\"152\" text-anchor=\"middle\" style=\"fill:var(--navy)\">Gates</text>\n  <text class=\"s\" x=\"545\" y=\"172\" text-anchor=\"middle\">plain code from UAE law</text>\n  <text class=\"s\" x=\"545\" y=\"188\" text-anchor=\"middle\">no AI inside</text>\n\n  <rect x=\"720\" y=\"40\" width=\"170\" height=\"54\" rx=\"8\" style=\"fill:var(--panel);stroke:var(--allow);stroke-width:2.5\"/>\n  <text class=\"t\" x=\"805\" y=\"73\" text-anchor=\"middle\" style=\"fill:var(--allow)\">Allow</text>\n  <rect x=\"720\" y=\"120\" width=\"170\" height=\"74\" rx=\"8\" style=\"fill:var(--panel);stroke:var(--hold);stroke-width:2.5\"/>\n  <text class=\"t\" x=\"805\" y=\"146\" text-anchor=\"middle\" style=\"fill:var(--hold)\">Hold or Block</text>\n  <text class=\"s\" x=\"805\" y=\"167\" text-anchor=\"middle\">not sent;</text>\n  <text class=\"s\" x=\"805\" y=\"184\" text-anchor=\"middle\">a person handles it</text>\n\n  <rect class=\"box\" x=\"240\" y=\"300\" width=\"170\" height=\"64\" rx=\"8\"/>\n  <text class=\"t\" x=\"325\" y=\"328\" text-anchor=\"middle\">Knowledge base</text>\n  <text class=\"s\" x=\"325\" y=\"348\" text-anchor=\"middle\">161 clauses, 21 documents</text>\n\n  <rect class=\"box\" x=\"460\" y=\"300\" width=\"170\" height=\"64\" rx=\"8\"/>\n  <text class=\"t\" x=\"545\" y=\"328\" text-anchor=\"middle\">Adviser AI</text>\n  <text class=\"s\" x=\"545\" y=\"348\" text-anchor=\"middle\">reads the whole chat</text>\n\n  <rect class=\"box\" x=\"720\" y=\"330\" width=\"170\" height=\"64\" rx=\"8\"/>\n  <text class=\"t\" x=\"805\" y=\"358\" text-anchor=\"middle\">Staff page</text>\n  <text class=\"s\" x=\"805\" y=\"378\" text-anchor=\"middle\">why it was held</text>\n\n  <rect x=\"20\" y=\"450\" width=\"910\" height=\"54\" rx=\"8\" style=\"fill:var(--panel);stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 4\"/>\n  <text class=\"t\" x=\"475\" y=\"474\" text-anchor=\"middle\">Log</text>\n  <text class=\"s\" x=\"475\" y=\"493\" text-anchor=\"middle\">every message, suggestion, verdict and staff decision, in order, sealed so any change shows. Anyone can replay it.</text>\n</svg>"
+   },
+   "folds": [
+    {
+     "blocks": [
+      0,
+      1
+     ],
+     "heading": null,
+     "name": "The agents and what each may do"
+    },
+    {
+     "blocks": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "heading": 2,
+     "name": "Where Mizan sits inside an operator"
+    },
+    {
+     "blocks": [
+      8,
+      9,
+      10,
+      11
+     ],
+     "heading": 8,
+     "name": "One subscriber, seven moments."
+    },
+    {
+     "blocks": [
+      12,
+      13,
+      14
+     ],
+     "heading": 12,
+     "name": "One month inside Sahab"
+    },
+    {
+     "blocks": [
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+     ],
+     "heading": 15,
+     "name": "Reuse"
+    },
+    {
+     "blocks": [
+      21,
+      22,
+      23,
+      24
+     ],
+     "heading": 21,
+     "name": "Simulation"
+    }
+   ],
    "id": "agents",
-   "menu": "Agents and reuse"
+   "lead": [],
+   "menu": "Agents and reuse",
+   "short": "Mizan is not the agents. Mizan is the layer every agent must pass. 2 agents run in the live app: care, adviser.",
+   "tiles": []
   }
  ],
  "source": "Source:",

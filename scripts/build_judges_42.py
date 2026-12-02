@@ -814,6 +814,243 @@ def agents() -> list[dict]:
 SECTIONS = [standards, error_scenarios, law, foreign, gaps_section, limits, figures, security, kb_section, agents]
 
 
+# --- order 42b: a short line, a thing to see, the rest in folds ---------------------------------------------------------
+# hq:final-order-42b-judges-page-short-lines-and-drawings-2026-12-01.md. The blocks above are not touched: each
+# section gets its short line, its tiles and drawing, and its folds (block numbers) beside them. Every number is read
+# from a cell of the page's own tables; a missing cell or a false condition stops the build.
+
+ORDER42B = "hq:final-order-42b-judges-page-short-lines-and-drawings-2026-12-01.md"
+MAP_SOURCE = "hq:judges-map-source-2026-12-01.html"
+OPEN_ALL, CLOSE_ALL = "Open all", "Close all"
+FOLD_NAMES = {"gaps": "The gaps, one by one", "limits": "Known limits", "figures": "Every figure, with its file",
+              "security": "The controls, one by one", "agents": "The agents and what each may do"}
+STANDARDS_CAPTION = "The table is in the first fold below."
+MAP_FOLD = "How to read the map"
+MAP_LINE_4 = ("Two results: Allow sends it. Hold or Block stops it, and a person on the staff page handles it. A hold "
+              "waits for the person's yes or no. A block is never sent as the AI wrote it.")
+MAP_HOLD_OR_BLOCK, MAP_HOLD_LINE = "Hold or Block", "not sent; a person handles it"
+Y3172 = "kb/chunks/itu-t-y3172.jsonl"  # fit check 6: the node names, line 2
+NODES = ["SRC", "C", "PP", "M", "P", "D", "SINK"]
+
+
+def _table(blocks: list[dict], n: int = 0) -> dict:
+    tables = [b for b in blocks if b["t"] == "table"]
+    if len(tables) <= n:
+        raise Stop(f"order 42b: table {n + 1} missing")
+    return tables[n]
+
+
+def _cell(rows: list[list[str]], first: str, col: int) -> str:
+    """The cell in column `col` of the row whose first cell begins with `first`."""
+    row = next((r for r in rows if r[0].startswith(first)), None)
+    if row is None or len(row) <= col:
+        raise Stop(f"order 42b: no cell {col} in the row beginning {first!r}")
+    return row[col]
+
+
+def _num(pattern: str, text: str) -> str:
+    m = re.search(pattern, text)
+    if not m:
+        raise Stop(f"order 42b: {pattern!r} not in the cell {text!r}")
+    return m.group(1)
+
+
+def _block_text(blocks: list[dict], start: str) -> str:
+    """The page's own sentence beginning `start`, copied whole (a paragraph or a list line)."""
+    texts = [b["text"] for b in blocks if b["t"] == "p"] + [i for b in blocks if b["t"] == "ul" for i in b["items"]]
+    hits = [t for t in texts if t.startswith(start)]
+    if len(hits) != 1:
+        raise Stop(f"order 42b: {len(hits)} sentences on the page begin {start!r}")
+    return hits[0]
+
+
+def _need(cond: bool, what: str) -> None:
+    if not cond:
+        raise Stop(f"order 42b: condition false: {what}")
+
+
+def short_lines(by: dict[str, list[dict]]) -> tuple[dict[str, str], dict[str, list[list[str]]]]:
+    """Step 3 and step 4's tiles: the fixed words of the order, filled from the cells it names."""
+    short, tiles = {}, {}
+    std = by["standards"]
+    short["standards"] = ("Mizan is mapped node by node to ITU-T Y.3172. " +
+                          _block_text(std, "Of the 13 Readiness 2.0 dimensions"))
+
+    err = _table(by["errors"])["rows"]
+    _need(len(err) >= 2 and all(r[c].startswith("B 0") for r in err[:2] for c in (3, 4)),
+          "en and ar of the first two error rows begin 'B 0'")
+    w_en, w_ar = _num(r"\bW (\d+)", err[1][3]), _num(r"\bW (\d+)", err[1][4])
+    short["errors"] = ("Two sets of stories Mizan had never seen, in English and Arabic. In both, no barred act was "
+                       f"allowed. The cost of the gate is wrong stops: {w_en} in English and {w_ar} in Arabic, in the "
+                       "second set.")
+    tiles["errors"] = [["0", "barred acts allowed, both unseen sets"]]
+
+    law_t = _table(by["law"])
+    _need(law_t["columns"] == ["status", "rows", "instruments", "chunks", "chunks with Arabic"], "law table columns")
+    inst, chk, ar = (_cell(law_t["rows"], "VERIFIED", c) for c in (2, 3, 4))
+    short["law"] = f"Mizan follows {inst} UAE instruments it has verified, cut into {chk} clauses, {ar} of them with Arabic."
+    tiles["law"] = [[inst, "UAE instruments verified"], [chk, "clauses"], [ar, "with Arabic"]]
+
+    ends = set()
+    for r in _table(by["foreign"])["rows"]:
+        for part in r[2].split(" | "):
+            if part != "none":
+                ends.add(part.rsplit(": ", 1)[-1])
+    _need(ends == {"used in code as a design basis", "documents only"}, f"foreign rules end in two ways only: {ends}")
+    short["foreign"] = ("Where UAE law has a gap, this page names the foreign rule that sits beside it. A foreign rule is "
+                        "a design basis in the code, or in the documents only. " +
+                        _block_text(by["foreign"], "The live adviser answers only from clauses marked VERIFIED"))
+
+    gaps_t = _table(by["gaps"])
+    _need(sum(r[0].startswith("gap-") for r in gaps_t["rows"]) == 15, "the gaps table has 15 rows whose id begins gap-")
+    short["gaps"] = _block_text(by["gaps"], "We found 15 gaps in the law")
+    fig = _table(by["figures"])["rows"]
+    tiles["gaps"] = [["15", "gaps in the law"], [_num(r"^Gaps: (10 of 14)\b", _cell(fig, "Gaps:", 0)),
+                                                  "spotted during the chat"]]
+
+    lim = by["limits"]
+    _need(lim[0] == {"t": "h2", "text": DIALECTS} and lim[1]["t"] == "p" and lim[2]["t"] == "ul",
+          "Dialect and limits opens with its heading, its line and the list of limits")
+    short["limits"] = (_block_text(lim[:2], "The Arabic test lines are Modern Standard Arabic") +
+                       f" {len(lim[2]['items'])} known limits are listed below.")
+
+    caught, stops = _num(r"^caught: (\d+)$", fig[0][0]), _num(r"^stopping points: (\d+)$", fig[0][1])
+    allowed, tried = _num(r"^allowed (\d+),", fig[1][0]), _num(r"proposals tried (\d+)$", fig[1][1])
+    kb_t = by["kb"]
+    rows_, chunks_, with_ar = _table(kb_t)["rows"][0]
+    _need(_table(kb_t)["columns"] == ["rows", "chunks", "chunks with Arabic"], "kb table columns")
+    search = _table(kb_t, 1)
+    alone = _num(r"^(\d+ of \d+)", _cell(search["rows"], "Held-out set A", 1))
+    handed = _num(r"^(\d+ of \d+)", _cell(search["rows"], "Held-out set A", 2))
+    short["figures"] = (f"Every place where the gate can stop a step is tested: {caught} of {stops} caught. {tried} "
+                        f"random proposals were thrown at it: {allowed} allowed.")
+    tiles["figures"] = [[f"{caught} of {stops}", "stopping points caught"],
+                        [f"{allowed} of {tried}", "random proposals allowed"],
+                        [handed, "clauses handed to the AI, unseen questions"]]
+
+    sec = by["security"]
+    n_controls = len(_table(sec)["rows"])
+    i = sec.index({"t": "h", "text": "Not built"})
+    _need(sec[i + 1]["t"] == "ul", "the 'Not built' list follows its heading")
+    not_built = sec[i + 1]["items"]
+    short["security"] = (f"{n_controls} controls are in place, each named with what the code does. Not built: "
+                         f"{', '.join(not_built)}.")
+    tiles["security"] = [[str(n_controls), "controls in place"], [str(len(not_built)), "not built, listed below"]]
+
+    short["kb"] = (f"{rows_} documents on the list, {chunks_} clauses, {with_ar} with Arabic. On questions it had not "
+                   f"seen, search alone found {alone}; with the fixed lists the AI was handed {handed}.")
+    tiles["kb"] = [[rows_, "documents"], [chunks_, "clauses"], [handed, "handed to the AI"]]
+
+    ag = _table(by["agents"])
+    _need(ag["columns"][3] == "where it runs", "the agents table's fourth column")
+    live = [r[0] for r in ag["rows"] if r[3] == "the live app"]
+    _need(bool(live), "at least one agent runs in the live app")
+    short["agents"] = (_block_text(by["agents"], "Mizan is not the agents. Mizan is the layer every agent must pass.")
+                       + f" {len(live)} agents run in the live app: {', '.join(live)}.")
+    return short, tiles
+
+
+def folds(sid: str, blocks: list[dict], lead: list[int]) -> list[dict]:
+    """Step 2: a fold is a heading and every block under it up to the next heading; blocks before the first heading
+    take the fold name the order gives the section. No block is left out, none moves."""
+    out: list[dict] = []
+    for i, b in enumerate(blocks):
+        if i in lead:
+            continue
+        if b["t"] in ("h", "h2"):
+            out.append({"name": b["text"], "heading": i, "blocks": [i]})
+        elif not out:
+            if sid not in FOLD_NAMES:
+                raise Stop(f"order 42b: {sid} has blocks before its first heading and no fold name for them")
+            out.append({"name": FOLD_NAMES[sid], "heading": None, "blocks": [i]})
+        else:
+            out[-1]["blocks"].append(i)
+    return out
+
+
+def y3172_drawing(blocks: list[dict]) -> dict:
+    """Drawing 1: the seven nodes from the Standards table, column 1 and the start of column 2; the full name from the
+    Y.3172 clause file where fit check 6 found one (SINK has none there)."""
+    rows = _table(blocks)["rows"]
+    text = json.loads((REPO / Y3172).read_text(encoding="utf-8").splitlines()[1])["text_en"]
+    names = dict(re.findall(r"• (\w+) \(([a-z ]+)\)", text))
+
+    def start(cell: str) -> str:
+        return re.split(r"[;(]", cell, maxsplit=1)[0].strip()
+    _need([r[0] for r in rows[:7]] == NODES, f"the Standards table's first seven nodes are {NODES}")
+    nodes = [{"code": r[0], "name": names.get(r[0], ""), "text": start(r[1])} for r in rows[:7]]
+    wide = {"code": rows[7][0], "name": "", "text": start(rows[7][1])}
+    return {"kind": "y3172", "nodes": nodes, "wide": wide, "main": "P", "caption": STANDARDS_CAPTION}
+
+
+def _swap(text: str, old: str, new: str) -> str:
+    if text.count(old) != 1:
+        raise Stop(f"order 42b: the map source holds {text.count(old)} copies of {old[:60]!r}")
+    return text.replace(old, new)
+
+
+def map_drawing(documents: int, clauses: int) -> dict:
+    """Drawing 2: the map from the source file, with the order's changes; its caption and the seven lines."""
+    src_text = source_path(MAP_SOURCE).read_text(encoding="utf-8")
+    svg = src_text[src_text.index("<svg"):src_text.index("</svg>") + 6]
+    caption = re.search(r"<!-- Caption -->\s*<p>(.+?)</p>", src_text).group(1)
+    lines = re.findall(r"<li>(.+?)</li>", src_text)
+    _need(len(lines) == 7, "the map source has seven lines")
+    lines[1] = _swap(lines[1], "the library gives it", "the knowledge base gives it")
+    lines[3] = MAP_LINE_4
+    svg = re.sub(r'aria-label="[^"]*"', f'aria-label="{caption}"', svg, count=1)  # the source's own caption
+    svg = _swap(svg, '    <path class="ln" d="M630,174 L716,244" marker-end="url(#ar)"/>\n', "")  # the third arrow
+    svg = _swap(svg, '  <rect x="720" y="220" width="170" height="54" rx="8" style="fill:var(--box);stroke:var(--block);'
+                     'stroke-width:2.5"/>\n  <text class="t" x="805" y="246" text-anchor="middle" style="fill:var(--block)">'
+                     'Block</text>\n  <text class="s" x="805" y="264" text-anchor="middle">never sent</text>\n', "")
+    svg = _swap(svg, '<rect x="720" y="130" width="170" height="54" rx="8" style="fill:var(--box);stroke:var(--hold);'
+                     'stroke-width:2.5"/>\n  <text class="t" x="805" y="163" text-anchor="middle" style="fill:var(--hold)">'
+                     'Hold</text>',
+                '<rect x="720" y="120" width="170" height="74" rx="8" style="fill:var(--box);stroke:var(--hold);'
+                'stroke-width:2.5"/>\n  <text class="t" x="805" y="146" text-anchor="middle" style="fill:var(--hold)">'
+                f'{MAP_HOLD_OR_BLOCK}</text>\n  <text class="s" x="805" y="167" text-anchor="middle">'
+                f'{MAP_HOLD_LINE.split("; ")[0]};</text>\n  <text class="s" x="805" y="184" text-anchor="middle">'
+                f'{MAP_HOLD_LINE.split("; ")[1]}</text>')
+    # three labels moved, words unchanged: at the page's size "proposes" ran under the Gates box and "clause, page,
+    # words" crossed the adviser's line (the 42b walk's first shots)
+    svg = _swap(svg, '<text class="lab" x="213" y="152" text-anchor="middle">writes',
+                '<text class="lab" x="213" y="124" text-anchor="middle">writes')
+    svg = _swap(svg, '<text class="lab" x="433" y="152" text-anchor="middle">proposes',
+                '<text class="lab" x="433" y="124" text-anchor="middle">proposes')
+    svg = _swap(svg, '<text class="lab" x="468" y="262">clause, page, words',
+                '<text class="lab" x="474" y="226" text-anchor="end">clause, page, words')
+    svg = _swap(svg, ">Library<", ">Knowledge base<")
+    svg = _swap(svg, ">161 pieces, 21 documents<", f">{clauses} clauses, {documents} documents<")
+    # the page's own colours (fit check 7 for allow and hold, judges.css for the rest)
+    for old, new in [("var(--box)", "var(--panel)"), ("var(--fg)", "var(--ink)"), ("var(--accent)", "var(--navy)")]:
+        svg = svg.replace(old, new)
+    _need("--block" not in svg and "Block<" not in svg.replace(f"{MAP_HOLD_OR_BLOCK}<", ""),
+          "no Block box is left in the map")
+    return {"kind": "map", "svg": svg, "caption": caption, "fold": MAP_FOLD, "lines": lines}
+
+
+def explain(sections: list[dict]) -> None:
+    """Adds order 42b's short line, tiles, drawing and folds to each section; prints one line per section."""
+    by = {s["id"]: s["blocks"] for s in sections}
+    short, tiles = short_lines(by)
+    ch = chunks()
+    for s in sections:
+        sid = s["id"]
+        s["short"] = short[sid]
+        s["lead"] = [0, 1] if sid == "limits" else []  # the heading "Arabic dialects" and its line become the short line
+        s["tiles"] = tiles.get(sid, [])
+        s["folds"] = folds(sid, s["blocks"], s["lead"])
+        if sid == "standards":
+            s["drawing"] = y3172_drawing(s["blocks"])
+        elif sid == "agents":
+            s["drawing"] = map_drawing(len({c["document_id"] for c in ch}), len(ch))
+        else:
+            s["drawing"] = None
+        print(f"[42b] {s['menu']}: short line {len(s['short'])} characters, tiles {len(s['tiles'])}, "
+              f"drawing {s['drawing']['kind'] if s['drawing'] else 'none'}, folds {len(s['folds'])}: "
+              + "; ".join(f["name"] for f in s["folds"]), flush=True)
+
+
 # --- the page --------------------------------------------------------------------------------------------------------
 
 def paths_named(blocks) -> list[str]:
@@ -868,8 +1105,9 @@ def build(out_dir: Path) -> dict:
         raise Stop(f"{len(misses)} copied text(s) not found word for word; first: {source_path(misses[0][0])}")
     if missing_total:
         raise Stop(f"{missing_total} path(s) named on the page do not exist")
+    explain(sections)  # order 42b
     data = {"title": TITLE, "fixed": FIXED.format(date=date, commit=commit), "source": SOURCE,
-            "menu_break_after": 6, "sections": sections}
+            "menu_break_after": 6, "open_all": OPEN_ALL, "close_all": CLOSE_ALL, "sections": sections}
     text = json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True)
     hits = [w for w in FORBIDDEN if re.search(rf"(?i)\b{re.escape(w)}\b", text)]  # whole words: "networks including"
     if hits:
@@ -938,6 +1176,45 @@ th, td { border: 1px solid var(--line); padding: 0.3rem 0.45rem; text-align: lef
 th { color: var(--navy); font-weight: 600; background: var(--bg); }
 .src { font-size: 0.8rem; color: var(--muted); margin: 0.2rem 0 0.9rem; overflow-wrap: anywhere; }
 a { color: var(--navy); }
+/* Order 42b: the short line, the tiles, the drawings and the folds. Allow and hold are onyx/pages/page.css's colours. */
+:root { --allow: #1a7f37; --hold: #914f2f; }
+.short { font-size: 1.1rem; margin: 0 0 0.9rem; max-width: 62rem; }
+.lead { color: var(--navy); font-size: 1rem; margin: 0 0 0.2rem; }
+.tiles { display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+.tile { background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--navy); padding: 0.45rem 0.9rem 0.55rem;
+  min-width: 8rem; }
+.tile b { display: block; font-size: 2.1rem; font-weight: 700; color: var(--navy); line-height: 1.15; }
+.tile span { display: block; font-size: 0.8rem; color: var(--muted); }
+.caption { font-size: 0.8rem; color: var(--muted); margin: 0.3rem 0 0.9rem; }
+.y3172 { display: flex; align-items: stretch; margin: 0.3rem 0 0; }
+.node { flex: 1 1 0; min-width: 0; background: var(--panel); border: 2px solid var(--navy); border-radius: 6px;
+  padding: 0.4rem 0.35rem; text-align: center; overflow-wrap: anywhere; }
+.node.main { border-width: 5px; }
+.node b { display: block; font-size: 1.25rem; color: var(--navy); line-height: 1.2; }
+.node .nm { display: block; font-size: 0.75rem; color: var(--muted); }
+.node .tx { display: block; font-size: 0.75rem; margin-top: 0.25rem; line-height: 1.35; }
+.node.wide { margin-top: 0.5rem; }
+.arrow { flex: none; align-self: center; color: var(--muted); padding: 0 0.15rem; font-size: 1.2rem; }
+.map svg { display: block; width: 100%; height: auto; max-height: calc(100vh - 7rem); }
+.map .box { fill: var(--panel); stroke: var(--ink); stroke-width: 1.5; }
+.map .ln { fill: none; stroke: var(--muted); stroke-width: 1.6; }
+.map text { font-family: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
+.map .t { font-size: 18px; font-weight: 600; fill: var(--ink); }
+.map .s, .map .lab { font-size: 13px; fill: var(--muted); }
+.controls { display: flex; gap: 0.5rem; margin: 0.2rem 0 0.6rem; }
+button.ctl { font: inherit; font-size: 0.8rem; padding: 0.2rem 0.75rem; border: 1px solid var(--navy); border-radius: 4px;
+  background: var(--panel); color: var(--navy); cursor: pointer; }
+.fold { border-top: 1px solid var(--line); }
+.fold:last-child { border-bottom: 1px solid var(--line); }
+.fold > h3 { margin: 0; }
+.fold-btn { display: flex; width: 100%; align-items: baseline; gap: 0.5rem; text-align: left; font: inherit; font-weight: 600;
+  color: var(--navy); background: none; border: 0; padding: 0.5rem 0.2rem; cursor: pointer; }
+.fold-btn::before { content: "+"; flex: none; width: 1rem; font-family: "IBM Plex Mono", Consolas, monospace; }
+.fold-btn[aria-expanded="true"]::before { content: "\\2212"; }
+.fold-name { display: inline-block; }
+.fold-name::first-letter { text-transform: uppercase; }
+.fold-body { padding: 0 0 0.6rem 1.5rem; }
+button:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
 """
 
 JS = """(function () {
@@ -962,31 +1239,104 @@ JS = """(function () {
   }
   function el(tag, text) { var e = document.createElement(tag); if (text !== undefined) inline(e, text); return e; }
 
+  function block(parent, b) {
+    if (b.t === "h") parent.appendChild(el("h3", b.text));
+    else if (b.t === "h2") parent.appendChild(el("h3", b.text));
+    else if (b.t === "p") parent.appendChild(el("p", b.text));
+    else if (b.t === "ul") { var u = el("ul"); b.items.forEach(function (i) { u.appendChild(el("li", i)); }); parent.appendChild(u); }
+    else if (b.t === "link") { var p = el("p"); var a = el("a", b.text); a.href = b.href; p.appendChild(a); parent.appendChild(p); }
+    else if (b.t === "src") {
+      var s = el("p"); s.className = "src"; s.appendChild(document.createTextNode(data.source + " "));
+      b.paths.forEach(function (path, i) { if (i) s.appendChild(document.createTextNode(", ")); inline(s, "`" + path + "`"); });
+      if (b.design) s.appendChild(document.createTextNode((b.paths.length ? ", " : "") + b.design));
+      if (b.team) s.appendChild(document.createTextNode((b.paths.length ? ". " : "") + b.team));
+      parent.appendChild(s);
+    } else if (b.t === "table") {
+      var t = el("table");
+      if (b.columns.length) {
+        var hr = el("tr"); b.columns.forEach(function (c) { hr.appendChild(el("th", c)); });
+        var th = el("thead"); th.appendChild(hr); t.appendChild(th);
+      }
+      var tb = el("tbody");
+      b.rows.forEach(function (row) { var tr = el("tr"); row.forEach(function (c) { tr.appendChild(el("td", c)); }); tb.appendChild(tr); });
+      t.appendChild(tb); parent.appendChild(t);
+    }
+  }
+
+  // order 42b: a fold is a heading button and the blocks under it; every fold starts closed
+  function fold(parent, id, name, fill) {
+    var box = el("div"); box.className = "fold";
+    var h = el("h3"); var btn = el("button"); btn.type = "button"; btn.className = "fold-btn";
+    btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", id);
+    var n = el("span", name); n.className = "fold-name"; btn.appendChild(n); h.appendChild(btn); box.appendChild(h);
+    var body = el("div"); body.className = "fold-body"; body.id = id; body.hidden = true; fill(body); box.appendChild(body);
+    btn.addEventListener("click", function () { set(btn, btn.getAttribute("aria-expanded") !== "true"); });
+    parent.appendChild(box);
+  }
+  function set(btn, open) {
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    document.getElementById(btn.getAttribute("aria-controls")).hidden = !open;
+  }
+
+  function node(n, extra) {
+    var d = el("div"); d.className = "node" + (extra || "");
+    d.appendChild(el("b", n.code));
+    if (n.name) { var nm = el("span", n.name); nm.className = "nm"; d.appendChild(nm); }
+    var tx = el("span", n.text); tx.className = "tx"; d.appendChild(tx);
+    return d;
+  }
+
+  function drawing(section) {
+    var dr = section.drawing;
+    if (!dr) return;
+    if (dr.kind === "y3172") {
+      var fig = el("figure"); fig.className = "drawing"; fig.style.margin = "0";
+      var row = el("div"); row.className = "y3172";
+      dr.nodes.forEach(function (n, i) {
+        if (i) { var a = el("span", "\\u2192"); a.className = "arrow"; a.setAttribute("aria-hidden", "true"); row.appendChild(a); }
+        row.appendChild(node(n, n.code === dr.main ? " main" : ""));
+      });
+      fig.appendChild(row); fig.appendChild(node(dr.wide, " wide"));
+      var cap = el("figcaption", dr.caption); cap.className = "caption"; fig.appendChild(cap);
+      pane.appendChild(fig);
+    } else if (dr.kind === "map") {
+      var m = el("figure"); m.className = "drawing map"; m.style.margin = "0";
+      m.innerHTML = dr.svg; // made by the build from the map source file; no outside input
+      var c = el("figcaption", dr.caption); c.className = "caption"; m.appendChild(c);
+      pane.appendChild(m);
+      fold(pane, "fold-" + section.id + "-map", dr.fold, function (body) {
+        var ol = el("ol"); dr.lines.forEach(function (l) { ol.appendChild(el("li", l)); }); body.appendChild(ol);
+      });
+    }
+  }
+
   function render(section) {
     pane.textContent = "";
     pane.appendChild(el("h2", section.menu));
-    section.blocks.forEach(function (b) {
-      if (b.t === "h") pane.appendChild(el("h3", b.text));
-      else if (b.t === "h2") pane.appendChild(el("h3", b.text));
-      else if (b.t === "p") pane.appendChild(el("p", b.text));
-      else if (b.t === "ul") { var u = el("ul"); b.items.forEach(function (i) { u.appendChild(el("li", i)); }); pane.appendChild(u); }
-      else if (b.t === "link") { var p = el("p"); var a = el("a", b.text); a.href = b.href; p.appendChild(a); pane.appendChild(p); }
-      else if (b.t === "src") {
-        var s = el("p"); s.className = "src"; s.appendChild(document.createTextNode(data.source + " "));
-        b.paths.forEach(function (path, i) { if (i) s.appendChild(document.createTextNode(", ")); inline(s, "`" + path + "`"); });
-        if (b.design) s.appendChild(document.createTextNode((b.paths.length ? ", " : "") + b.design));
-        if (b.team) s.appendChild(document.createTextNode((b.paths.length ? ". " : "") + b.team));
-        pane.appendChild(s);
-      } else if (b.t === "table") {
-        var t = el("table");
-        if (b.columns.length) {
-          var hr = el("tr"); b.columns.forEach(function (c) { hr.appendChild(el("th", c)); });
-          var th = el("thead"); th.appendChild(hr); t.appendChild(th);
-        }
-        var tb = el("tbody");
-        b.rows.forEach(function (row) { var tr = el("tr"); row.forEach(function (c) { tr.appendChild(el("td", c)); }); tb.appendChild(tr); });
-        t.appendChild(tb); pane.appendChild(t);
-      }
+    section.lead.forEach(function (i) {
+      var b = section.blocks[i];
+      if (b.t === "h" || b.t === "h2") { var l = el("p", b.text); l.className = "lead"; l.style.fontWeight = "600"; pane.appendChild(l); }
+    });
+    var sh = el("p", section.short); sh.className = "short"; pane.appendChild(sh);
+    if (section.tiles.length) {
+      var tl = el("ul"); tl.className = "tiles";
+      section.tiles.forEach(function (t) {
+        var li = el("li"); li.className = "tile"; li.appendChild(el("b", t[0])); li.appendChild(el("span", t[1])); tl.appendChild(li);
+      });
+      pane.appendChild(tl);
+    }
+    drawing(section);
+    var ctl = el("div"); ctl.className = "controls";
+    [[data.open_all, true], [data.close_all, false]].forEach(function (pair) {
+      var b = el("button", pair[0]); b.type = "button"; b.className = "ctl";
+      b.addEventListener("click", function () { pane.querySelectorAll(".fold-btn").forEach(function (f) { set(f, pair[1]); }); });
+      ctl.appendChild(b);
+    });
+    pane.appendChild(ctl);
+    section.folds.forEach(function (f, n) {
+      fold(pane, "fold-" + section.id + "-" + n, f.name, function (body) {
+        f.blocks.forEach(function (i) { if (i !== f.heading) block(body, section.blocks[i]); });
+      });
     });
     pane.scrollTop = 0;
   }

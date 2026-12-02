@@ -2,6 +2,10 @@
 
 One entry per fix: date, what broke, what changed.
 
+## 2026-12-02
+
+- Final order 42b (Fable, 2026-12-01; Iyas's look at order 42 v2): the judges' page opened every section as one long run of tables, with nothing to look at first. Each section now opens with a short line and its tiles or drawing (the Y.3172 row in Standards, the system map in Agents and reuse), and every block of order 42 v2 sits unchanged, in order, inside a fold with "Open all" and "Close all"; tests `tests/test_judges_42.py` (42b part), walk and shots `docs/report-back/order42b-shots/`.
+
 ## 2026-12-01
 
 - Final order 42 v2 with its stop 1 and stop 2 rulings (Fable, 2026-12-01): the judges had no one place to read the standards, error scenarios, law, foreign rules, gaps, dialect and figures. New `docs/judges/` (one page, ten sections, a menu, `#section` addresses, arrow keys), built by `scripts/build_judges_42.py` from the repo's data files and copied sentences, each checked word for word on its source line. `README.md` gains a "Start here" block pointing at it. Stop 2: the report, annex and site stay as submitted (no banner, no annex edit); the annex correction is on the page under "Correction to the submitted annex". Three README-order tests (`tests/test_gaps.py:116`, `tests/test_pages_grounding_readme.py:225`, `tests/test_task_51.py:136`) accept "Start here" first, one line each. Two faults of the generator found by the new tests and fixed before the page was committed: the subject gate count read 8 (only verbs at line start) and is now the distinct gate functions, 17; the forbidden-words check held two backspace bytes in place of `\b`, so it could never match, and now matches whole words. Tests `tests/test_judges_42.py`; walk and shots `docs/report-back/order42-shots/`. Nothing under `onyx/`, `kb/`, `runs/` changed.
