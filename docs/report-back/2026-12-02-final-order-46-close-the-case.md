@@ -1,7 +1,7 @@
 # Report-back, order 46: a person closes the case (final)
 
 Order: `D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-46-close-the-case-2026-12-02.md`. Built on Opus, 2026-12-02, in two sessions (step 1 in the first, steps 2 to 6 in the second; the first stopped at 200k context, see the interim `docs/report-back/2026-12-02-final-order-46-close-the-case-interim.md`).
-Worktree `D:\Projects\engineering\onyx-close-case`, branch `final-close-case`, cut from `final` at `e07999d` (still the head of `final` when this session began). PR against `final`, not merged.
+Worktree `D:\Projects\engineering\onyx-close-case`, branch `final-close-case`, cut from `final` at `e07999d` (still the head of `final` when this session began). PR #67 against `final` (https://github.com/SHRA1M/onyx-hackathon-build/pull/67), not merged.
 
 ## In plain words
 
