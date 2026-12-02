@@ -1,0 +1,29 @@
+## git diff edebbcc -- docs/judges/ (after rebuild)
+diff --git a/docs/judges/data.js b/docs/judges/data.js
+index d99ef24..ab8d76d 100644
+--- a/docs/judges/data.js
++++ b/docs/judges/data.js
+@@ -1,6 +1,6 @@
+ window.JUDGES = {
+  "close_all": "Close all",
+- "fixed": "Every figure on this page was measured. The file it comes from is named under it. Made by script on 2026-12-02 from commit 39dcce0.",
++ "fixed": "Every figure on this page was measured. The file it comes from is named under it. Made by script on 2026-12-02 from commit 5bc807e.",
+  "menu_break_after": 6,
+  "open_all": "Open all",
+  "sections": [
+## changed lines:
+1	1	docs/judges/data.js
+## sha256
+2d0375741a6057b682bcf884003eb34577bd485dd54b52bf350f8aa76cac8513 *docs/judges/data.js
+278eeb70e919af577f90d9ac730ac0b309191d11f4460eb4225379e640f9bf0c *docs/judges/index.html
+a594f1f5442551d1ee6612684ea75556731f018275fba9284d8357a2c7d6728c *docs/judges/judges.css
+a5aeec86255fd453be95a10486904f9697c3ca2ad570c66a2b7c09ec39453dd3 *docs/judges/judges.js
+72d5faf09d7ea5f4e38b922ceb064e3ecf98cd3a2a58a67a105355896a41dbf6 *docs/report.md
+ebe215dbed7728c51b35686fd128544f587314a86f9e52b1025662404c1cf3f4 *docs/annex.md
+4f8cc694a0b2c7937ce1524a52f236bc12ef22c377f3f82cbfc30411bb119e96 *docs/site/index.html
+EQUAL docs/judges/index.html
+EQUAL docs/judges/judges.css
+EQUAL docs/judges/judges.js
+EQUAL docs/report.md
+EQUAL docs/annex.md
+EQUAL docs/site/index.html

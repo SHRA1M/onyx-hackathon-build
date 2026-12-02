@@ -1,0 +1,58 @@
+tests/test_lead_in_28.py | 15 passed, 2 skipped in 5.72s
+tests/test_live_failures_20.py | 20 passed in 6.60s
+tests/test_live_session.py | 53 passed in 10.95s
+tests/test_live_settings_24.py | 15 passed in 3.85s
+tests/test_localmodel.py | 7 passed in 51.73s
+tests/test_look_mic_25b2.py | 5 passed in 0.79s
+tests/test_modeldown.py | 9 passed in 12.49s
+tests/test_one_handover_38b.py | 9 passed in 4.64s
+tests/test_pages_grounding_readme.py | 31 passed, 3 skipped in 14.17s
+tests/test_pipeline_security.py | 5 passed in 13.97s
+tests/test_price_reask_line_17e.py | 10 passed in 5.56s
+tests/test_prompt_v2.py | 15 passed in 1.45s
+tests/test_prompt_v3.py | 8 passed in 1.94s
+tests/test_prompt_v4.py | 9 passed in 1.70s
+tests/test_prompt_v5.py | 12 passed in 11.05s
+tests/test_prompt_v6.py | 7 passed in 0.43s
+tests/test_prompt_v6_1.py | 3 passed in 0.39s
+tests/test_prompt_v6_3.py | 6 passed in 1.34s
+tests/test_prompt_v6_4.py | 7 passed in 1.94s
+tests/test_prompt_v6_5.py | 5 passed in 1.76s
+tests/test_prompt_v6_6.py | 7 passed in 1.66s
+tests/test_prompt_v6_7.py | 11 passed in 3.23s
+tests/test_prompt_v6_8.py | 12 passed, 1 skipped in 4.05s
+tests/test_prompt_v7.py | 4 passed in 0.09s
+tests/test_reach_27.py | 68 passed in 52.01s
+tests/test_readme_diagram.py | 17 passed in 4.03s
+tests/test_readme_top.py | 1 passed in 0.07s
+tests/test_record_every_step.py | 4 passed in 3.64s
+tests/test_regulator_31.py | 8 passed in 0.31s
+tests/test_replay_unchanged.py | 125 passed in 49.61s
+tests/test_replay_viewer.py | 11 passed in 11.05s
+tests/test_reply_language_26.py | 21 passed in 5.80s
+tests/test_reply_price_17c.py | 16 passed in 1.72s
+tests/test_report.py | 75 passed in 7.82s
+tests/test_retrieval_misses.py | 1 passed in 0.11s
+tests/test_sandbox_road_19.py | 11 passed in 3.25s
+tests/test_scenarios.py | 33 passed in 14.98s
+tests/test_selftest.py | 2 passed in 85.00s (0:01:25)
+tests/test_server_25a.py | 24 passed in 4.73s
+tests/test_site.py | 22 passed in 20.33s
+tests/test_smoke.py | 1 passed in 0.95s
+tests/test_task_45.py | 9 passed in 0.14s
+tests/test_task_49.py | 4 passed, 2 skipped in 0.10s
+tests/test_task_50.py | 37 passed in 58.15s
+tests/test_task_51.py | 27 passed in 0.17s
+tests/test_task_51b.py | 13 passed, 5 skipped in 0.41s
+tests/test_task_52.py | 67 passed in 7.96s
+tests/test_task_52b.py | 40 passed in 5.93s
+tests/test_task_53.py | 100 passed in 1.18s
+tests/test_task_54.py | 34 passed in 0.89s
+tests/test_task_56c.py | 12 passed in 5.22s
+tests/test_task_56e.py | 7 passed in 1.07s
+tests/test_tool_fields.py | 45 passed in 4.49s
+tests/test_typed_chats_order10.py | 12 passed in 0.17s
+tests/test_whatif.py | 18 passed in 10.19s
+tests/test_why.py | 7 passed in 0.27s
+tests/test_words_buttons_25b1.py | 24 passed in 5.68s
+CHUNK DONE 58-114

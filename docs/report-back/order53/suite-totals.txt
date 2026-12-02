@@ -1,0 +1,11 @@
+passed: 3274
+failed: 0
+skipped: 34
+xfailed: 10
+error: 0
+files: 114
+tests/test_adviser_desk_40.py | 7 passed in 1.48s
+tests/test_adviser_desk_chats_40c.py | 6 passed in 20.41s
+tests/test_case_close_46.py | 13 passed in 5.37s
+tests/test_judges_42.py | 36 passed in 3.23s
+tests/test_live_failures_20.py | 20 passed in 6.60s

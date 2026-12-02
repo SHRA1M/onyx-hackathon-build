@@ -1,0 +1,5 @@
+tests/test_live_failures_20.py::test_4_the_log_cannot_be_written PASSED  [ 40%]
+tests/test_live_failures_20.py::test_4_a_missing_key_at_start_is_one_line PASSED [ 45%]
+tests/test_live_failures_20.py::test_6_a_restart_keeps_the_old_log PASSED [ 65%]
+tests/test_live_failures_20.py::test_10_turn_failed_never_holds_the_error_message PASSED [ 90%]
+============================= 20 passed in 7.25s ==============================

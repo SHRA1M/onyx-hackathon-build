@@ -1,0 +1,14 @@
+## run 2, on 68bb61a (merge of final 7d1c87a), halves one after the other
+passed: 3278
+failed: 0
+skipped: 34
+xfailed: 10
+error: 0
+files: 115
+empty result lines: 0
+tests/test_adviser_desk_40.py | 7 passed in 1.18s
+tests/test_adviser_desk_chats_40c.py | 6 passed in 16.81s
+tests/test_case_close_46.py | 13 passed in 4.71s
+tests/test_closed_cases_number_48.py | 4 passed in 32.58s
+tests/test_judges_42.py | 36 passed in 5.65s
+tests/test_live_failures_20.py | 20 passed in 6.31s

@@ -1,0 +1,14 @@
+[links] 20 links, 13 distinct addresses
+[link] CPR / CPR v2.0 EN | https://tdra.gov.ae/-/media/About/regulations-and-ruling/EN/CONSUMER-PROTECTION-REGULATIONS-VERSION-20-ISSUED-2572023.ashx | opened, HTTP 200, application/pdf
+[link] AR | https://tdra.gov.ae/-/media/About/regulations-and-ruling/AR/CONSUMER-PROTECTION-REGULATIONS-VERSION-20-ISSUED-2572023-Ar.ashx | opened, HTTP 200, application/pdf
+[link] Telecom Law 3/2003 | https://uaelegislation.gov.ae/en/legislations/1132 | not opened (try 2): HTTPError: HTTP Error 403: Forbidden
+[link] Licence 2/2026 / licence | https://tdra.gov.ae/-/media/About/LICENSING/EN/Licence-22026-Etisalat-Public.ashx | opened, HTTP 200, application/pdf
+[link] PDPL | https://uaelegislation.gov.ae/en/legislations/1972/download | not opened (try 2): HTTPError: HTTP Error 403: Forbidden
+[link] Cabinet 56/2024 | https://uaelegislation.gov.ae/en/legislations/2519 | not opened (try 2): HTTPError: HTTP Error 403: Forbidden
+[link] QoS v3.0 | https://tdra.gov.ae/-/media/About/regulations-and-ruling/Updated-regulations-and-ruling/QoS-Policy-V-30-2-1.ashx | opened, HTTP 200, application/pdf
+[link] Y.3172 | https://www.itu.int/rec/T-REC-Y.3172/en | opened, HTTP 200, text/html
+[link] Readiness 2.0 | https://www.itu.int/dms_pub/itu-t/opb/ai4g/T-AI4G-AI4GOOD-2025-6-PDF-E.pdf | opened, HTTP 200, application/pdf
+[link] IMDA | https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf | opened, HTTP 200, application/pdf
+[link] EU AI Act | https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727 | opened, HTTP 202, text/html; charset=UTF-8
+[link] GDPR | https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504 | opened, HTTP 202, text/html; charset=UTF-8
+[link] COPPA | https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-312/section-312.5 | opened, HTTP 200, text/html; charset=utf-8

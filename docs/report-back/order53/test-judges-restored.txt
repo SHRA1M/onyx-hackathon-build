@@ -1,0 +1,4 @@
+ERROR tests/test_judges_42.py::test_a_second_run_writes_the_same_bytes - buil...
+ERROR tests/test_judges_42.py::test_the_committed_page_is_what_the_script_writes
+ERROR tests/test_judges_42.py::test_every_copied_sentence_is_found_word_for_word_on_its_line
+33 passed, 3 errors in 3.36s

@@ -1,0 +1,22 @@
+## page after rebuild
+624dab43ea57c9ad94de5024fc27533e8f4a2ce1721b7b63a2feeb2854e7aa23 *docs/judges/data.js
+278eeb70e919af577f90d9ac730ac0b309191d11f4460eb4225379e640f9bf0c *docs/judges/index.html
+a594f1f5442551d1ee6612684ea75556731f018275fba9284d8357a2c7d6728c *docs/judges/judges.css
+a5aeec86255fd453be95a10486904f9697c3ca2ad570c66a2b7c09ec39453dd3 *docs/judges/judges.js
+72d5faf09d7ea5f4e38b922ceb064e3ecf98cd3a2a58a67a105355896a41dbf6 *docs/report.md
+ebe215dbed7728c51b35686fd128544f587314a86f9e52b1025662404c1cf3f4 *docs/annex.md
+4f8cc694a0b2c7937ce1524a52f236bc12ef22c377f3f82cbfc30411bb119e96 *docs/site/index.html
+## guarded files on the branch after the merge
+bf6244716cfbf711b284ebcb3ed35d82470a38af377e33cd62ec63bf35da5d6e  onyx/live.py  EQUAL-final
+46eb0da7a08d695ab0af882fda5f3858fad258287f5b92c7cb9a6b9bc3d5a808  onyx/gate.py  EQUAL-final
+0291948d422def7ed649dd1c1301e449fc93ebd78458305aaaec8951dacaafc7  onyx/agents/__init__.py  EQUAL-final
+56d7f8743830eb1565908c81f6f3aeb77f131f70ccdbb6cc7c6e0087b3d414cd  onyx/agents/adviser.py  EQUAL-final
+1cfe31ad5cea0e1e372c4a385dc2a041676f23e801800999641aa3aca24136bd  onyx/agents/base.py  EQUAL-final
+200fe3320ddd1e5954407664ddc57da03dea62d61521fdc780033c6c5c82be70  onyx/agents/care.py  EQUAL-final
+492af83aa86f3796c648e9c6f3b0f3618692d39e003722bab5825408add95cb2  onyx/agents/coordinator.py  EQUAL-final
+366788905bf0eca1bac7e13868aac9f6fc59add290cb2e21342176684628128c  onyx/agents/data_office.py  EQUAL-final
+6d26c1afd314bcee2e3628d423d7d4a7a4fc9ffc9717c4e613e0073c0ac7bf8f  onyx/agents/tdra.py  EQUAL-final
+e4e099812fad76d7753debc37b4572c5ce5c406377cbe830c2d4b99d7af29bf9  onyx/data/rules.json  EQUAL-final
+12a1eed9e4a2d4329414027fa15b239ad88251477d768f8d17c1bd69779a326d  onyx/data/gate_lists.json  EQUAL-final
+a04d341043baa6bb45200d70dfaf8f2130a729c1527aae51cf258de907639026  onyx/data/mandates.json  EQUAL-final
+## git status

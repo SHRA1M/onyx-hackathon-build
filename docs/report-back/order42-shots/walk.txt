@@ -1,0 +1,51 @@
+[open] file:///D:/Projects/engineering/onyx-judges/docs/judges/index.html
+[click] every menu item in turn
+    1. Standards: hash #standards, heading 'Standards', page 1920 / window 1920
+    2. Error scenarios: hash #errors, heading 'Error scenarios', page 1920 / window 1920
+    3. The law followed: hash #law, heading 'The law followed', page 1920 / window 1920
+    4. Foreign rules: hash #foreign, heading 'Foreign rules', page 1920 / window 1920
+    5. Gaps in the law: hash #gaps, heading 'Gaps in the law', page 1920 / window 1920
+    6. Dialect and limits: hash #limits, heading 'Dialect and limits', page 1920 / window 1920
+    7. Figures: hash #figures, heading 'Figures', page 1920 / window 1920
+    8. Security: hash #security, heading 'Security', page 1920 / window 1920
+    9. Knowledge base and search: hash #kb, heading 'Knowledge base and search', page 1920 / window 1920
+    10. Agents and reuse: hash #agents, heading 'Agents and reuse', page 1920 / window 1920
+[keys] ArrowDown from the first item to the last, then ArrowUp back
+    down -> Error scenarios (focus 'Error scenarios')
+    down -> The law followed (focus 'The law followed')
+    down -> Foreign rules (focus 'Foreign rules')
+    down -> Gaps in the law (focus 'Gaps in the law')
+    down -> Dialect and limits (focus 'Dialect and limits')
+    down -> Figures (focus 'Figures')
+    down -> Security (focus 'Security')
+    down -> Knowledge base and search (focus 'Knowledge base and search')
+    down -> Agents and reuse (focus 'Agents and reuse')
+    up -> Knowledge base and search
+    up -> Security
+    up -> Figures
+    up -> Dialect and limits
+    up -> Gaps in the law
+    up -> Foreign rules
+    up -> The law followed
+    up -> Error scenarios
+    up -> Standards
+[reload] on #gaps
+    after reload: hash #gaps, heading 'Gaps in the law'
+[scroll] the right pane scrolls, the menu stays
+    page height 1080 / window 1080; menu top 89.890625
+[shots] 1920 x 1080, each section
+    docs/report-back/order42-shots/1920-01-standards.png: page width 1920, window width 1920, pane 1619 / 1619
+    docs/report-back/order42-shots/1920-02-errors.png: page width 1920, window width 1920, pane 1619 / 1619
+    docs/report-back/order42-shots/1920-03-law.png: page width 1920, window width 1920, pane 1619 / 1619
+    docs/report-back/order42-shots/1920-04-foreign.png: page width 1920, window width 1920, pane 1619 / 1619
+    docs/report-back/order42-shots/1920-05-gaps.png: page width 1920, window width 1920, pane 1619 / 1619
+    docs/report-back/order42-shots/1920-06-limits.png: page width 1920, window width 1920, pane 1619 / 1619
+    docs/report-back/order42-shots/1920-07-figures.png: page width 1920, window width 1920, pane 1619 / 1619
+    docs/report-back/order42-shots/1920-08-security.png: page width 1920, window width 1920, pane 1619 / 1619
+    docs/report-back/order42-shots/1920-09-kb.png: page width 1920, window width 1920, pane 1619 / 1619
+    docs/report-back/order42-shots/1920-10-agents.png: page width 1920, window width 1920, pane 1619 / 1619
+[shots] 1366 x 768, Standards and Figures
+    docs/report-back/order42-shots/1366-standards.png: page width 1366, window width 1366, pane 1065 / 1065
+    docs/report-back/order42-shots/1366-figures.png: page width 1366, window width 1366, pane 1065 / 1065
+[console] errors and warnings: 0
+[walk] done: 10 sections by click, 18 arrow moves, reload on #gaps kept, console errors 0, problems 0
