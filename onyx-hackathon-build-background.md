@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-12-02 (wrap on `final-judges-page`: order 42c built after its stop 1 ruling).
+Updated 2026-12-02 (wrap on `final-judges-page`: order 42d stopped at its source line).
 
 ## What this is
 
@@ -100,8 +100,8 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 - Skip lists: every check root from `check-order14j` to `check-order26`, `final-unseen-2-2026-11` (16), `final-2026-11` and `final-2026-11-u-ungoverned` (15), `sandbox-check-order19`, and on `final-reach` `check-reach` and `check-reach-live` (27) are in `scripts/gate_lists.py` `SKIP_ROOTS` and the 14f/14g/14h tests' `FLAG_SKIP` (widen only by an hq order).
 - Order 38 on `final-bigger-pages`, PR #61, **not merged: waits for Iyas's look**. `page.css` only: bigger text, chat fills the window, staff page full width. Detail: archive, 2026-11-30. Report `docs/report-back/2026-11-30-final-order-38-bigger-pages.md`.
 - Order 38b on `final-handover-one-chat`, PR #62 (stacked on #61, merge #61 first), **not merged: waits for Iyas's look**. Live-only switch `one_handover` (on in `live_settings()`, in `RULED_DIFFERENCES`, off in `LiveSession`): one hand-over case per chat, a person's reply takes the chat, names on staff lines, layout and Enter changes (detail: archive). Stop ruling: `scripts/rerecord_order35.py` expects `one_handover` off in the freeze chat folders. Suite 3,241 passed, 0 failed; replay 131 of 131. Close any old mock server on port 8000 before looking. Report `docs/report-back/2026-11-30-final-order-38b-handover-one-chat.md`.
-- Orders 42 v2, 42b and 42c (judges' page, `docs/judges/`) on `final-judges-page`, worktree `D:\Projects\engineering\onyx-judges`, PR #66 into `final`, **not merged: waits for Iyas's look** (42c's one round). 42c: gap-spotting figure off the page, 95% (92 of 97), map with the coordinator in the middle, foreign rules table with country, link and use. Report `docs/report-back/2026-12-02-final-order-42c-judges-page-iyas-look-2.md`; earlier reports in the archive.
+- Orders 42 v2, 42b and 42c (judges' page, `docs/judges/`) on `final-judges-page`, worktree `D:\Projects\engineering\onyx-judges`, PR #66 into `final`, **not merged: waits for Iyas's look** (42c's one round). 42c: gap-spotting figure off the page, 95% (92 of 97), map with the coordinator in the middle, foreign rules table with country, link and use. Report `docs/report-back/2026-12-02-final-order-42c-judges-page-iyas-look-2.md`; earlier reports in the archive. Order 42d (two rows saying ITU's reference code ran) stopped before any edit: no fixed words name a run record kept outside the repository; question in `docs/report-back/2026-12-02-final-order-42d-interim-stop-1.md`.
 
 ## Next action
 
-Iyas looks at the pages (start line at the end of order 38b's report-back), then merges PR #61 and then PR #62, or asks hq for a second round (a new order naming one change). Iyas looks once at the judges' page (order 42c, PR #66); hq reads the 42c report-back. Then the freeze tag, by `freeze-tag-order-2026-11-30.md` in hq, in a fresh session. Still open from 25b-1d stop 2 ruling 3: which of the nine red tags Iyas has read.
+Iyas looks at the pages (start line at the end of order 38b's report-back), then merges PR #61 and then PR #62, or asks hq for a second round (a new order naming one change). hq rules on order 42d's stop 1; a fresh Opus session in the worktree builds 42d; then Iyas looks once at the judges' page (42c and 42d, PR #66). Then the freeze tag, by `freeze-tag-order-2026-11-30.md` in hq, in a fresh session. Still open from 25b-1d stop 2 ruling 3: which of the nine red tags Iyas has read.

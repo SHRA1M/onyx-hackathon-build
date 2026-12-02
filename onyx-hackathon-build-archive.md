@@ -1753,3 +1753,10 @@ Moved from background (merged, no longer open): - Merged into `final` 2026-11-29
 - Built in `scripts/build_judges_42.py`: gap figure and sweep line off the page (two Gaps lines, two Figures rows), 95% tiles and library line, the map drawn new in the script (coordinator in the middle, arrows 1 to 5, 14 arrows), the foreign rules table as a new block type `rules` (links in a new tab, show all N past six lines), operator table heading and two rows, paragraph replaced by map line 7. Copies are now checked after the short lines are made.
 - Checks: 374 copies found; judges tests 32 passed; suite 3,242 passed, 2 failed (test_live_failures_20, the worktree's missing index); walk 0 errors; report, annex, site sha256 unchanged. Tile "36" = foreign rule rows linked from the 15 gaps.
 - Report `docs/report-back/2026-12-02-final-order-42c-judges-page-iyas-look-2.md`; prints and shots in `docs/report-back/order42c/`.
+
+## 2026-12-02: Order 42d stopped at its source line (judges' page, ITU's reference code run)
+
+- Order 42d (`final-order-42d-judges-page-itu-run-2026-12-02.md` in hq): add two rows to the table under "ITU's reference code" (95 of 100 files, 2,591 pieces; 5 not taken) and name order 45's run record in the source line.
+- Fit check passed: head `551a0b3` (42c), clean, 42c report-back present; the table holds one row ("a measured side-by-side..." / "not run"); its source line already carries `team=True` ("The read is the team's own and its file is kept outside the repository.").
+- Stop on "the source line cannot name the record in a way the page already uses": the page's only outside-record wordings are `TEAM_FILE` (a read) and `DESIGN_NOTES`; neither names a run record, and the order 45 report-back is in no repo. Recommended (a) leave the line as is; (b) hq writes one fixed sentence; (c) commit the report-back here. Nothing edited.
+- Interim report `docs/report-back/2026-12-02-final-order-42d-interim-stop-1.md` (commit `dfde934` on `final-judges-page`, pushed).
