@@ -1,0 +1,46 @@
+=== Fit check 1: origin/final head and the merges of PR #63 and #64
+a5bbcc0 Merge pull request #68 from SHRA1M/final-wrap-order-47
+715f912 Merge pull request #64 from SHRA1M/final-adviser-desk-chats
+68f487c Merge pull request #63 from SHRA1M/final-adviser-desk
+
+=== Fit check 2: renderClosed, closedLine, renderChat as they stood on origin/final
+  function closedLine(c) {  // every value as text, never as page code
+    const time = new Date(c.time).toISOString().slice(0, 16).replace("T", " ");
+    const values = {id: c.id, kind: c.kind, person: c.person, time: time, note: c.note};
+    const line = Onyx.T("closed_case_line").replace(/\{(id|kind|person|time|note)\}/g, (_, k) => values[k]);
+    const item = el("li", "", line);
+    item.dir = "auto";
+    return item;
+  }
+
+  function renderClosed(list) {
+    const box = $("closed-cases");
+    if (!list || !list.length) return box.replaceChildren();
+    const items = el("ul", "closed");
+    list.forEach((c) => items.append(closedLine(c)));
+    box.replaceChildren(el("h3", "", Onyx.T("closed_cases_heading")), items);
+  }
+  function renderChat(view) {
+    const key = JSON.stringify([view.cases, view.closed_cases || []]);
+    if (key !== casesKey) {
+      casesKey = key;
+      $("case-details").replaceChildren(...view.cases.map(caseBlock));
+      renderClosed(view.closed_cases);  // final order 46
+    }
+    if (view.lines.length !== shown) {
+      $("staff-lines").replaceChildren(...view.lines.map((entry, i) => Onyx.line(entry, (view.names || {})[i])));  // 38b
+      shown = view.lines.length;
+    }
+  }
+
+
+page_text.json keys:
+89: "closed_cases_heading": {"en": "Closed cases"},
+90: "closed_case_line": {"en": "{id}, {kind}: closed by {person}, {time} UTC. Note: {note}"},
+staff keys carry en only: pinned by tests/test_server_25a.py::test_page_text_holds_every_label_customer_in_both_languages_staff_in_english
+
+=== Fit check 3: tests and walk scripts that pin the closed list's markup or the words 'Closed cases'
+origin/final:scripts/shots_close_case_46.py:40:          closed_heading: text('#closed-cases h3'), closed_lines: text('#closed-cases li'),
+origin/final:scripts/shots_close_case_46.py:46:  closed_text_on_page: document.body.textContent.includes('Closed cases') || document.body.textContent.includes('Case closed'),
+origin/final:scripts/shots_close_case_46.py:106:        staff.wait_for_selector("#closed-cases li")
+(tests/: none. scripts/shots_close_case_46.py reads '#closed-cases h3' into its printout only; not edited, it now prints [] there)
