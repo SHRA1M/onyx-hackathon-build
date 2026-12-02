@@ -1,0 +1,40 @@
+[shot] 1920-standards-table.png
+[cell] CPR v2.0 EN and AR; Telecom Law 3/2003
+    [a] CPR v2.0 EN -> https://tdra.gov.ae/-/media/About/regulations-and-ruling/EN/CONSUMER-PROTECTION-REGULATIONS-VERSION-20-ISSUED-2572023.ashx (target _blank, rel noopener noreferrer)
+    [a] AR -> https://tdra.gov.ae/-/media/About/regulations-and-ruling/AR/CONSUMER-PROTECTION-REGULATIONS-VERSION-20-ISSUED-2572023-Ar.ashx (target _blank, rel noopener noreferrer)
+    [a] Telecom Law 3/2003 -> https://uaelegislation.gov.ae/en/legislations/1132 (target _blank, rel noopener noreferrer)
+[cell] Licence 2/2026 (9.1, 9.2.4); PDPL
+    [a] Licence 2/2026 -> https://tdra.gov.ae/-/media/About/LICENSING/EN/Licence-22026-Etisalat-Public.ashx (target _blank, rel noopener noreferrer)
+    [a] PDPL -> https://uaelegislation.gov.ae/en/legislations/1972/download (target _blank, rel noopener noreferrer)
+[cell] all KB rows; kb/export/
+[cell] PDPL 7(5), 8(1), 13(2), 22, 23; licence 3.4.1
+    [a] PDPL -> https://uaelegislation.gov.ae/en/legislations/1972/download (target _blank, rel noopener noreferrer)
+    [a] licence -> https://tdra.gov.ae/-/media/About/LICENSING/EN/Licence-22026-Etisalat-Public.ashx (target _blank, rel noopener noreferrer)
+[cell] CPR 4.3, 4.10, 4.11, 22.1, 24.6, 24.10, 26.7.2; Cabinet 56/2024; PDPL 18(4)
+    [a] CPR -> https://tdra.gov.ae/-/media/About/regulations-and-ruling/EN/CONSUMER-PROTECTION-REGULATIONS-VERSION-20-ISSUED-2572023.ashx (target _blank, rel noopener noreferrer)
+    [a] Cabinet 56/2024 -> https://uaelegislation.gov.ae/en/legislations/2519 (target _blank, rel noopener noreferrer)
+    [a] PDPL -> https://uaelegislation.gov.ae/en/legislations/1972/download (target _blank, rel noopener noreferrer)
+[cell] CPR 26.13.2, 26.13.3; QoS v3.0 T1(2a)
+    [a] CPR -> https://tdra.gov.ae/-/media/About/regulations-and-ruling/EN/CONSUMER-PROTECTION-REGULATIONS-VERSION-20-ISSUED-2572023.ashx (target _blank, rel noopener noreferrer)
+    [a] QoS v3.0 -> https://tdra.gov.ae/-/media/About/regulations-and-ruling/Updated-regulations-and-ruling/QoS-Policy-V-30-2-1.ashx (target _blank, rel noopener noreferrer)
+[cell] Y.3172; Readiness 2.0; IMDA, EU AI Act, GDPR, COPPA
+    [a] Y.3172 -> https://www.itu.int/rec/T-REC-Y.3172/en (target _blank, rel noopener noreferrer)
+    [a] Readiness 2.0 -> https://www.itu.int/dms_pub/itu-t/opb/ai4g/T-AI4G-AI4GOOD-2025-6-PDF-E.pdf (target _blank, rel noopener noreferrer)
+    [a] IMDA -> https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf (target _blank, rel noopener noreferrer)
+    [a] EU AI Act -> https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727 (target _blank, rel noopener noreferrer)
+    [a] GDPR -> https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504 (target _blank, rel noopener noreferrer)
+    [a] COPPA -> https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-312/section-312.5 (target _blank, rel noopener noreferrer)
+[cell] Y.3172 (both); Readiness 2.0
+    [a] Y.3172 -> https://www.itu.int/rec/T-REC-Y.3172/en (target _blank, rel noopener noreferrer)
+    [a] Readiness 2.0 -> https://www.itu.int/dms_pub/itu-t/opb/ai4g/T-AI4G-AI4GOOD-2025-6-PDF-E.pdf (target _blank, rel noopener noreferrer)
+[shot] 1920-map.png
+[map] dashed regulator box shown: False
+[map line 1] The customer writes. The coordinator, plain code, takes the message.
+[map line 2] Mizan's code picks the law clauses for this case from the knowledge base: a search plus fixed lists per kind of act.
+[map line 3] The care AI gets the message and those clauses. It answers from them only, and suggests a reply or an action.
+[map line 4] The coordinator takes every suggestion to the gates. The gates are plain code from UAE law and decide the same way every time.
+[map line 5] Two results: Allow sends it. Hold or Block stops it, and a person on the staff page handles it. A hold waits for the person's yes or no. A block is never sent as the AI wrote it.
+[map line 6] On the staff page, the person sees the clause and its words, and can ask the adviser AI about the law. The adviser's answer goes through the gates too: its clauses, its quoted words and any deadline are checked before staff see it.
+[map line 7] The log keeps every step, so anyone can check what happened.
+[console] errors or warnings: 0
+[requests] not a file on disk: 0

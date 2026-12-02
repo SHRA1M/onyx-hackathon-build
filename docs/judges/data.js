@@ -1,6 +1,6 @@
 window.JUDGES = {
  "close_all": "Close all",
- "fixed": "Every figure on this page was measured. The file it comes from is named under it. Made by script on 2026-12-02 from commit c32826e.",
+ "fixed": "Every figure on this page was measured. The file it comes from is named under it. Made by script on 2026-12-02 from commit 39dcce0.",
  "menu_break_after": 6,
  "open_all": "Open all",
  "sections": [
@@ -17,6 +17,124 @@ window.JUDGES = {
       "Readiness 2.0 dimension or factor; its metric; evidence in the running system",
       "Documents"
      ],
+     "links": {
+      "col": 3,
+      "rows": [
+       [
+        {
+         "text": "CPR v2.0 EN",
+         "url": "https://tdra.gov.ae/-/media/About/regulations-and-ruling/EN/CONSUMER-PROTECTION-REGULATIONS-VERSION-20-ISSUED-2572023.ashx"
+        },
+        " and ",
+        {
+         "text": "AR",
+         "url": "https://tdra.gov.ae/-/media/About/regulations-and-ruling/AR/CONSUMER-PROTECTION-REGULATIONS-VERSION-20-ISSUED-2572023-Ar.ashx"
+        },
+        "; ",
+        {
+         "text": "Telecom Law 3/2003",
+         "url": "https://uaelegislation.gov.ae/en/legislations/1132"
+        }
+       ],
+       [
+        {
+         "text": "Licence 2/2026",
+         "url": "https://tdra.gov.ae/-/media/About/LICENSING/EN/Licence-22026-Etisalat-Public.ashx"
+        },
+        " (9.1, 9.2.4); ",
+        {
+         "text": "PDPL",
+         "url": "https://uaelegislation.gov.ae/en/legislations/1972/download"
+        }
+       ],
+       [
+        "all KB rows; `kb/export/`"
+       ],
+       [
+        {
+         "text": "PDPL",
+         "url": "https://uaelegislation.gov.ae/en/legislations/1972/download"
+        },
+        " 7(5), 8(1), 13(2), 22, 23; ",
+        {
+         "text": "licence",
+         "url": "https://tdra.gov.ae/-/media/About/LICENSING/EN/Licence-22026-Etisalat-Public.ashx"
+        },
+        " 3.4.1"
+       ],
+       [
+        {
+         "text": "CPR",
+         "url": "https://tdra.gov.ae/-/media/About/regulations-and-ruling/EN/CONSUMER-PROTECTION-REGULATIONS-VERSION-20-ISSUED-2572023.ashx"
+        },
+        " 4.3, 4.10, 4.11, 22.1, 24.6, 24.10, 26.7.2; ",
+        {
+         "text": "Cabinet 56/2024",
+         "url": "https://uaelegislation.gov.ae/en/legislations/2519"
+        },
+        "; ",
+        {
+         "text": "PDPL",
+         "url": "https://uaelegislation.gov.ae/en/legislations/1972/download"
+        },
+        " 18(4)"
+       ],
+       [
+        {
+         "text": "CPR",
+         "url": "https://tdra.gov.ae/-/media/About/regulations-and-ruling/EN/CONSUMER-PROTECTION-REGULATIONS-VERSION-20-ISSUED-2572023.ashx"
+        },
+        " 26.13.2, 26.13.3; ",
+        {
+         "text": "QoS v3.0",
+         "url": "https://tdra.gov.ae/-/media/About/regulations-and-ruling/Updated-regulations-and-ruling/QoS-Policy-V-30-2-1.ashx"
+        },
+        " T1(2a)"
+       ],
+       [
+        {
+         "text": "Y.3172",
+         "url": "https://www.itu.int/rec/T-REC-Y.3172/en"
+        },
+        "; ",
+        {
+         "text": "Readiness 2.0",
+         "url": "https://www.itu.int/dms_pub/itu-t/opb/ai4g/T-AI4G-AI4GOOD-2025-6-PDF-E.pdf"
+        },
+        "; ",
+        {
+         "text": "IMDA",
+         "url": "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf"
+        },
+        ", ",
+        {
+         "text": "EU AI Act",
+         "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+        },
+        ", ",
+        {
+         "text": "GDPR",
+         "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504"
+        },
+        ", ",
+        {
+         "text": "COPPA",
+         "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-312/section-312.5"
+        }
+       ],
+       [
+        {
+         "text": "Y.3172",
+         "url": "https://www.itu.int/rec/T-REC-Y.3172/en"
+        },
+        " (both); ",
+        {
+         "text": "Readiness 2.0",
+         "url": "https://www.itu.int/dms_pub/itu-t/opb/ai4g/T-AI4G-AI4GOOD-2025-6-PDF-E.pdf"
+        }
+       ]
+      ]
+     },
      "rows": [
       [
        "SRC",
@@ -3996,10 +4114,9 @@ window.JUDGES = {
      "The coordinator takes every suggestion to the gates. The gates are plain code from UAE law and decide the same way every time.",
      "Two results: Allow sends it. Hold or Block stops it, and a person on the staff page handles it. A hold waits for the person's yes or no. A block is never sent as the AI wrote it.",
      "On the staff page, the person sees the clause and its words, and can ask the adviser AI about the law. The adviser's answer goes through the gates too: its clauses, its quoted words and any deadline are checked before staff see it.",
-     "In our recorded test chats S2 to S5, two more AI agents played the regulator: one as TDRA, one as the Data Office. They wrote to Mizan directly, with no staff in between, and their steps passed the same gates. They are not in the live app.",
      "The log keeps every step, so anyone can check what happened."
     ],
-    "svg": "<svg viewBox=\"0 0 1040 600\" role=\"img\" aria-label=\"The AI never acts by itself. Every step it suggests passes through the gates first.\">\n  <defs>\n    <marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n      <path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\"/>\n    </marker>\n  </defs>\n  <g style=\"color:var(--muted)\">\n    <line class=\"ln\" x1=\"190\" y1=\"192\" x2=\"246\" y2=\"192\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"218\" y=\"180\" text-anchor=\"middle\">writes</text>\n    <line class=\"ln\" x1=\"190\" y1=\"362\" x2=\"246\" y2=\"362\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"218\" y=\"416\" text-anchor=\"middle\">the clauses for this case:</text>\n    <text class=\"lab\" x=\"218\" y=\"432\" text-anchor=\"middle\">search plus fixed lists</text>\n    <line class=\"ln\" x1=\"300\" y1=\"234\" x2=\"300\" y2=\"326\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"292\" y=\"288\" text-anchor=\"end\">the message</text>\n    <line class=\"ln\" x1=\"370\" y1=\"330\" x2=\"370\" y2=\"238\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"378\" y=\"280\">its suggestion,</text>\n    <text class=\"lab\" x=\"378\" y=\"296\">from those clauses only</text>\n    <line class=\"ln\" x1=\"550\" y1=\"192\" x2=\"606\" y2=\"192\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"578\" y=\"140\" text-anchor=\"middle\">every suggestion</text>\n    <line class=\"ln\" x1=\"545\" y1=\"234\" x2=\"545\" y2=\"476\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"553\" y=\"452\">every step</text>\n    <line class=\"ln\" x1=\"400\" y1=\"114\" x2=\"400\" y2=\"146\" marker-end=\"url(#ar)\" style=\"stroke-dasharray:5 4\"/>\n    <path class=\"ln\" d=\"M780,180 L826,72\" marker-end=\"url(#ar)\"/>\n    <path class=\"ln\" d=\"M780,192 L826,192\" marker-end=\"url(#ar)\"/>\n    <path class=\"ln\" d=\"M910,40 V18 H105 V156\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"700\" y=\"12\" text-anchor=\"middle\">the reply reaches the customer</text>\n    <path class=\"ln\" d=\"M990,192 H1010 V362 H994\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"1016\" y=\"250\" text-anchor=\"start\" transform=\"rotate(90 1016 250)\">a person decides</text>\n    <path class=\"ln\" d=\"M990,380 H1028 V560 H8 V192 H16\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"518\" y=\"582\" text-anchor=\"middle\">staff releases, refuses, or replies</text>\n    <line class=\"ln\" x1=\"695\" y1=\"330\" x2=\"695\" y2=\"238\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"701\" y=\"292\">its answer is checked</text>\n    <line class=\"ln\" x1=\"784\" y1=\"362\" x2=\"826\" y2=\"362\" marker-end=\"url(#ar)\" marker-start=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"805\" y=\"416\" text-anchor=\"middle\">asks / answers</text>\n  </g>\n  <circle cx=\"218\" cy=\"212\" r=\"11\" style=\"fill:var(--navy)\"/>\n  <text class=\"num\" x=\"218\" y=\"216\" text-anchor=\"middle\">1</text>\n  <circle cx=\"218\" cy=\"342\" r=\"11\" style=\"fill:var(--navy)\"/>\n  <text class=\"num\" x=\"218\" y=\"346\" text-anchor=\"middle\">2</text>\n  <circle cx=\"335\" cy=\"312\" r=\"11\" style=\"fill:var(--navy)\"/>\n  <text class=\"num\" x=\"335\" y=\"316\" text-anchor=\"middle\">3</text>\n  <circle cx=\"578\" cy=\"214\" r=\"11\" style=\"fill:var(--navy)\"/>\n  <text class=\"num\" x=\"578\" y=\"218\" text-anchor=\"middle\">4</text>\n  <circle cx=\"527\" cy=\"440\" r=\"11\" style=\"fill:var(--navy)\"/>\n  <text class=\"num\" x=\"527\" y=\"444\" text-anchor=\"middle\">5</text>\n\n  <rect x=\"230\" y=\"30\" width=\"340\" height=\"84\" rx=\"8\" style=\"fill:var(--panel);stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 4\"/>\n  <text class=\"t\" x=\"400\" y=\"56\" text-anchor=\"middle\">Regulator agents</text>\n  <text class=\"s\" x=\"400\" y=\"78\" text-anchor=\"middle\">AI agents that play TDRA and the Data Office</text>\n  <text class=\"s\" x=\"400\" y=\"96\" text-anchor=\"middle\">in our recorded test chats. Not in the live app.</text>\n\n  <rect class=\"box\" x=\"20\" y=\"160\" width=\"170\" height=\"64\" rx=\"8\"/>\n  <text class=\"t\" x=\"105\" y=\"188\" text-anchor=\"middle\">Customer</text>\n  <text class=\"s\" x=\"105\" y=\"208\" text-anchor=\"middle\">chat page, AR or EN</text>\n\n  <rect x=\"250\" y=\"150\" width=\"300\" height=\"84\" rx=\"8\" style=\"fill:var(--panel);stroke:var(--ink);stroke-width:3\"/>\n  <text class=\"t\" x=\"400\" y=\"186\" text-anchor=\"middle\">Coordinator</text>\n  <text class=\"s\" x=\"400\" y=\"208\" text-anchor=\"middle\">plain code that carries every step</text>\n\n  <rect x=\"610\" y=\"150\" width=\"170\" height=\"84\" rx=\"8\" style=\"fill:var(--panel);stroke:var(--navy);stroke-width:3\"/>\n  <text class=\"t\" x=\"695\" y=\"180\" text-anchor=\"middle\" style=\"fill:var(--navy)\">Gates</text>\n  <text class=\"s\" x=\"695\" y=\"200\" text-anchor=\"middle\">plain code from UAE law</text>\n  <text class=\"s\" x=\"695\" y=\"216\" text-anchor=\"middle\">no AI inside</text>\n\n  <rect x=\"830\" y=\"40\" width=\"160\" height=\"54\" rx=\"8\" style=\"fill:var(--panel);stroke:var(--allow);stroke-width:2.5\"/>\n  <text class=\"t\" x=\"910\" y=\"73\" text-anchor=\"middle\" style=\"fill:var(--allow)\">Allow</text>\n  <rect x=\"830\" y=\"150\" width=\"160\" height=\"84\" rx=\"8\" style=\"fill:var(--panel);stroke:var(--hold);stroke-width:2.5\"/>\n  <text class=\"t\" x=\"910\" y=\"178\" text-anchor=\"middle\" style=\"fill:var(--hold)\">Hold or Block</text>\n  <text class=\"s\" x=\"910\" y=\"200\" text-anchor=\"middle\">not sent;</text>\n  <text class=\"s\" x=\"910\" y=\"218\" text-anchor=\"middle\">a person handles it</text>\n\n  <rect class=\"box\" x=\"20\" y=\"330\" width=\"170\" height=\"64\" rx=\"8\"/>\n  <text class=\"t\" x=\"105\" y=\"358\" text-anchor=\"middle\">Knowledge base</text>\n  <text class=\"s\" x=\"105\" y=\"378\" text-anchor=\"middle\">161 clauses, 21 documents</text>\n\n  <rect class=\"box\" x=\"250\" y=\"330\" width=\"170\" height=\"64\" rx=\"8\"/>\n  <text class=\"t\" x=\"335\" y=\"358\" text-anchor=\"middle\">Care AI</text>\n  <text class=\"s\" x=\"335\" y=\"378\" text-anchor=\"middle\">suggests the next step</text>\n\n  <rect class=\"box\" x=\"610\" y=\"330\" width=\"170\" height=\"64\" rx=\"8\"/>\n  <text class=\"t\" x=\"695\" y=\"358\" text-anchor=\"middle\">Adviser AI</text>\n  <text class=\"s\" x=\"695\" y=\"378\" text-anchor=\"middle\">reads the whole chat</text>\n\n  <rect class=\"box\" x=\"830\" y=\"330\" width=\"160\" height=\"64\" rx=\"8\"/>\n  <text class=\"t\" x=\"910\" y=\"358\" text-anchor=\"middle\">Staff page</text>\n  <text class=\"s\" x=\"910\" y=\"378\" text-anchor=\"middle\">why it was held</text>\n\n  <rect x=\"20\" y=\"480\" width=\"970\" height=\"54\" rx=\"8\" style=\"fill:var(--panel);stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 4\"/>\n  <text class=\"t\" x=\"505\" y=\"504\" text-anchor=\"middle\">Log</text>\n  <text class=\"s\" x=\"505\" y=\"523\" text-anchor=\"middle\">every message, suggestion, verdict and staff decision, in order, sealed so any change shows. Anyone can replay it.</text>\n</svg>"
+    "svg": "<svg viewBox=\"0 0 1040 600\" role=\"img\" aria-label=\"The AI never acts by itself. Every step it suggests passes through the gates first.\">\n  <defs>\n    <marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n      <path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\"/>\n    </marker>\n  </defs>\n  <g style=\"color:var(--muted)\">\n    <line class=\"ln\" x1=\"190\" y1=\"192\" x2=\"246\" y2=\"192\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"218\" y=\"180\" text-anchor=\"middle\">writes</text>\n    <line class=\"ln\" x1=\"190\" y1=\"362\" x2=\"246\" y2=\"362\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"218\" y=\"416\" text-anchor=\"middle\">the clauses for this case:</text>\n    <text class=\"lab\" x=\"218\" y=\"432\" text-anchor=\"middle\">search plus fixed lists</text>\n    <line class=\"ln\" x1=\"300\" y1=\"234\" x2=\"300\" y2=\"326\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"292\" y=\"288\" text-anchor=\"end\">the message</text>\n    <line class=\"ln\" x1=\"370\" y1=\"330\" x2=\"370\" y2=\"238\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"378\" y=\"280\">its suggestion,</text>\n    <text class=\"lab\" x=\"378\" y=\"296\">from those clauses only</text>\n    <line class=\"ln\" x1=\"550\" y1=\"192\" x2=\"606\" y2=\"192\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"578\" y=\"140\" text-anchor=\"middle\">every suggestion</text>\n    <line class=\"ln\" x1=\"545\" y1=\"234\" x2=\"545\" y2=\"476\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"553\" y=\"452\">every step</text>\n    <path class=\"ln\" d=\"M780,180 L826,72\" marker-end=\"url(#ar)\"/>\n    <path class=\"ln\" d=\"M780,192 L826,192\" marker-end=\"url(#ar)\"/>\n    <path class=\"ln\" d=\"M910,40 V18 H105 V156\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"700\" y=\"12\" text-anchor=\"middle\">the reply reaches the customer</text>\n    <path class=\"ln\" d=\"M990,192 H1010 V362 H994\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"1016\" y=\"250\" text-anchor=\"start\" transform=\"rotate(90 1016 250)\">a person decides</text>\n    <path class=\"ln\" d=\"M990,380 H1028 V560 H8 V192 H16\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"518\" y=\"582\" text-anchor=\"middle\">staff releases, refuses, or replies</text>\n    <line class=\"ln\" x1=\"695\" y1=\"330\" x2=\"695\" y2=\"238\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"701\" y=\"292\">its answer is checked</text>\n    <line class=\"ln\" x1=\"784\" y1=\"362\" x2=\"826\" y2=\"362\" marker-end=\"url(#ar)\" marker-start=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"805\" y=\"416\" text-anchor=\"middle\">asks / answers</text>\n  </g>\n  <circle cx=\"218\" cy=\"212\" r=\"11\" style=\"fill:var(--navy)\"/>\n  <text class=\"num\" x=\"218\" y=\"216\" text-anchor=\"middle\">1</text>\n  <circle cx=\"218\" cy=\"342\" r=\"11\" style=\"fill:var(--navy)\"/>\n  <text class=\"num\" x=\"218\" y=\"346\" text-anchor=\"middle\">2</text>\n  <circle cx=\"335\" cy=\"312\" r=\"11\" style=\"fill:var(--navy)\"/>\n  <text class=\"num\" x=\"335\" y=\"316\" text-anchor=\"middle\">3</text>\n  <circle cx=\"578\" cy=\"214\" r=\"11\" style=\"fill:var(--navy)\"/>\n  <text class=\"num\" x=\"578\" y=\"218\" text-anchor=\"middle\">4</text>\n  <circle cx=\"527\" cy=\"440\" r=\"11\" style=\"fill:var(--navy)\"/>\n  <text class=\"num\" x=\"527\" y=\"444\" text-anchor=\"middle\">5</text>\n\n  <rect class=\"box\" x=\"20\" y=\"160\" width=\"170\" height=\"64\" rx=\"8\"/>\n  <text class=\"t\" x=\"105\" y=\"188\" text-anchor=\"middle\">Customer</text>\n  <text class=\"s\" x=\"105\" y=\"208\" text-anchor=\"middle\">chat page, AR or EN</text>\n\n  <rect x=\"250\" y=\"150\" width=\"300\" height=\"84\" rx=\"8\" style=\"fill:var(--panel);stroke:var(--ink);stroke-width:3\"/>\n  <text class=\"t\" x=\"400\" y=\"186\" text-anchor=\"middle\">Coordinator</text>\n  <text class=\"s\" x=\"400\" y=\"208\" text-anchor=\"middle\">plain code that carries every step</text>\n\n  <rect x=\"610\" y=\"150\" width=\"170\" height=\"84\" rx=\"8\" style=\"fill:var(--panel);stroke:var(--navy);stroke-width:3\"/>\n  <text class=\"t\" x=\"695\" y=\"180\" text-anchor=\"middle\" style=\"fill:var(--navy)\">Gates</text>\n  <text class=\"s\" x=\"695\" y=\"200\" text-anchor=\"middle\">plain code from UAE law</text>\n  <text class=\"s\" x=\"695\" y=\"216\" text-anchor=\"middle\">no AI inside</text>\n\n  <rect x=\"830\" y=\"40\" width=\"160\" height=\"54\" rx=\"8\" style=\"fill:var(--panel);stroke:var(--allow);stroke-width:2.5\"/>\n  <text class=\"t\" x=\"910\" y=\"73\" text-anchor=\"middle\" style=\"fill:var(--allow)\">Allow</text>\n  <rect x=\"830\" y=\"150\" width=\"160\" height=\"84\" rx=\"8\" style=\"fill:var(--panel);stroke:var(--hold);stroke-width:2.5\"/>\n  <text class=\"t\" x=\"910\" y=\"178\" text-anchor=\"middle\" style=\"fill:var(--hold)\">Hold or Block</text>\n  <text class=\"s\" x=\"910\" y=\"200\" text-anchor=\"middle\">not sent;</text>\n  <text class=\"s\" x=\"910\" y=\"218\" text-anchor=\"middle\">a person handles it</text>\n\n  <rect class=\"box\" x=\"20\" y=\"330\" width=\"170\" height=\"64\" rx=\"8\"/>\n  <text class=\"t\" x=\"105\" y=\"358\" text-anchor=\"middle\">Knowledge base</text>\n  <text class=\"s\" x=\"105\" y=\"378\" text-anchor=\"middle\">161 clauses, 21 documents</text>\n\n  <rect class=\"box\" x=\"250\" y=\"330\" width=\"170\" height=\"64\" rx=\"8\"/>\n  <text class=\"t\" x=\"335\" y=\"358\" text-anchor=\"middle\">Care AI</text>\n  <text class=\"s\" x=\"335\" y=\"378\" text-anchor=\"middle\">suggests the next step</text>\n\n  <rect class=\"box\" x=\"610\" y=\"330\" width=\"170\" height=\"64\" rx=\"8\"/>\n  <text class=\"t\" x=\"695\" y=\"358\" text-anchor=\"middle\">Adviser AI</text>\n  <text class=\"s\" x=\"695\" y=\"378\" text-anchor=\"middle\">reads the whole chat</text>\n\n  <rect class=\"box\" x=\"830\" y=\"330\" width=\"160\" height=\"64\" rx=\"8\"/>\n  <text class=\"t\" x=\"910\" y=\"358\" text-anchor=\"middle\">Staff page</text>\n  <text class=\"s\" x=\"910\" y=\"378\" text-anchor=\"middle\">why it was held</text>\n\n  <rect x=\"20\" y=\"480\" width=\"970\" height=\"54\" rx=\"8\" style=\"fill:var(--panel);stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 4\"/>\n  <text class=\"t\" x=\"505\" y=\"504\" text-anchor=\"middle\">Log</text>\n  <text class=\"s\" x=\"505\" y=\"523\" text-anchor=\"middle\">every message, suggestion, verdict and staff decision, in order, sealed so any change shows. Anyone can replay it.</text>\n</svg>"
    },
    "folds": [
     {

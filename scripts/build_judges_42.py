@@ -239,6 +239,46 @@ def src(*paths, team=False, design=False, run=False):
             "run": RUN_RECORD if run else ""}
 
 
+# Final order 49 (hq:final-order-49-judges-page-document-links-and-box-2026-12-02.md): each document name in the
+# Standards table's "Documents" column links to its manifest row's url. The names and rows are the order's table; the
+# cell's words do not change, and "all KB rows" and `kb/export/` stay plain text (ruling 3).
+DOC_NAMES = {"CPR v2.0 EN": "tdra-cpr-v2-en", "AR": "tdra-cpr-v2-ar", "CPR": "tdra-cpr-v2-en",
+             "Telecom Law 3/2003": "telecom-law-3-2003-en", "Licence 2/2026": "licence-2-2026",
+             "licence": "licence-2-2026", "PDPL": "pdpl-45-2021-en", "Cabinet 56/2024": "cabinet-56-2024-en",
+             "QoS v3.0": "qos-v3-en", "Y.3172": "itu-t-y3172", "Readiness 2.0": "itu-readiness-2-0",
+             "IMDA": "imda-mgf-agentic-v1-5", "EU AI Act": "eu-ai-act-2026-07-27", "GDPR": "gdpr-art22",
+             "COPPA": "coppa-16cfr312-5"}
+DOC_COLUMN = "Documents"
+DOC_RE = re.compile(r"(?<![\w.])(" + "|".join(re.escape(n) for n in sorted(DOC_NAMES, key=len, reverse=True))
+                    + r")(?![\w])")
+
+
+def doc_parts(cell: str, man: dict) -> list:
+    """A Documents cell as parts: plain text, or {"text": name, "url": the manifest row's url}. Joined, the parts are
+    the cell, character for character, or the build stops."""
+    parts, at = [], 0
+    for m in DOC_RE.finditer(cell):
+        row = man.get(DOC_NAMES[m.group(1)])
+        _need(row is not None and row["url"] and row["status"] == "VERIFIED",
+              f"manifest row {DOC_NAMES[m.group(1)]} with a url, VERIFIED")
+        if m.start() > at:
+            parts.append(cell[at:m.start()])
+        parts.append({"text": m.group(1), "url": row["url"]})
+        at = m.end()
+    if at < len(cell):
+        parts.append(cell[at:])
+    _need("".join(x if isinstance(x, str) else x["text"] for x in parts) == cell, f"the parts join back to {cell!r}")
+    return parts
+
+
+def doc_links(t: dict) -> dict:
+    """The Standards table with its Documents column's link parts beside the copied cells (which stay as they are)."""
+    man = {r["document_id"]: r for r in manifest()}
+    col = t["columns"].index(DOC_COLUMN)
+    t["links"] = {"col": col, "rows": [doc_parts(r[col], man) for r in t["rows"]]}
+    return t
+
+
 # --- the sections ----------------------------------------------------------------------------------------------------
 
 def standards() -> list[dict]:
@@ -250,7 +290,7 @@ def standards() -> list[dict]:
     for n in range(59, 67):  # lines 60 to 67 of the report: the eight node rows, copied cell by cell
         cells = [c.strip() for c in lines[n].strip().strip("|").split("|")]
         rows.append([C(rep, n + 1, cell) for cell in cells])
-    out.append(table([C(rep, 58, c) for c in head], rows))
+    out.append(doc_links(table([C(rep, 58, c) for c in head], rows)))
     out.append(p(C(rep, 69, "Of the 13 Readiness 2.0 dimensions, we claim five (6, 7, 8, 10, 11) with evidence from the "
                             "running system and two (1, 13) from documents only, with no running system behind them; "
                             "the other six we do not claim.")))
@@ -886,7 +926,8 @@ def agents() -> list[dict]:
     head[0] = DESIGN_HEADING
     _need(sorted(changed) == sorted(OPERATOR_ROWS) and len(arows) == 7, "both operator rows found and changed")
     out.append(table(head, arows))
-    out.append(p(MAP_LINES_42C[6]))  # order 42c: replaces "The TDRA agent and the Data Office agent exist only..."
+    out.append(p(MAP_LINES_42C[6]))  # order 42c: replaces "The TDRA agent and the Data Office agent exist only..."; final
+    # order 49: the map's line 7, word for word, already here under the section's second table, so it is not added twice
     out.append(p(C(ag, 89, "\"Each agent is named in the log and can propose only the acts on its own list.\"")))
     out.append(src("onyx/data/mandates.json", "onyx/agents/base.py", "onyx/gate.py", "onyx/audit.py", design=True))
 
@@ -1142,9 +1183,7 @@ MAP_WORDS = {
     "a3_down": C(ORDER42C, 75, "the message"), "a3_up": C(ORDER42C, 75, "its suggestion, from those clauses only"),
     "a4": C(ORDER42C, 76, "every suggestion"), "allow": C(ORDER42C, 76, "the reply reaches the customer"),
     "a5": C(ORDER42C, 77, "every step"),
-    "reg": C(ORDER42C, 79, "Regulator agents: AI agents that play TDRA and the Data Office in our recorded test chats. Not "
-                           "in the live app."),
-}
+}  # final order 49: the dashed "Regulator agents" box, its arrow and its words are off the map
 
 
 def _circle(x: int, y: int, n: int) -> str:
@@ -1156,8 +1195,6 @@ def map_svg(caption: str, clauses: int, documents: int) -> str:
     w = MAP_WORDS
     a2a, a2b = w["a2"].split(": ")
     upa, upb = w["a3_up"].split(", ")
-    reg_t, reg_rest = w["reg"].split(": ", 1)
-    reg_a, reg_b = reg_rest.split(" in our ")
     hb_a, hb_b = MAP_HOLD_LINE.split("; ")
     return f'''<svg viewBox="0 0 1040 600" role="img" aria-label="{caption}">
   <defs>
@@ -1180,7 +1217,6 @@ def map_svg(caption: str, clauses: int, documents: int) -> str:
     <text class="lab" x="578" y="140" text-anchor="middle">{w["a4"]}</text>
     <line class="ln" x1="545" y1="234" x2="545" y2="476" marker-end="url(#ar)"/>
     <text class="lab" x="553" y="452">{w["a5"]}</text>
-    <line class="ln" x1="400" y1="114" x2="400" y2="146" marker-end="url(#ar)" style="stroke-dasharray:5 4"/>
     <path class="ln" d="M780,180 L826,72" marker-end="url(#ar)"/>
     <path class="ln" d="M780,192 L826,192" marker-end="url(#ar)"/>
     <path class="ln" d="M910,40 V18 H105 V156" marker-end="url(#ar)"/>
@@ -1195,11 +1231,6 @@ def map_svg(caption: str, clauses: int, documents: int) -> str:
     <text class="lab" x="805" y="416" text-anchor="middle">asks / answers</text>
   </g>
 {_circle(218, 212, 1)}{_circle(218, 342, 2)}{_circle(335, 312, 3)}{_circle(578, 214, 4)}{_circle(527, 440, 5)}
-  <rect x="230" y="30" width="340" height="84" rx="8" style="fill:var(--panel);stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 4"/>
-  <text class="t" x="400" y="56" text-anchor="middle">{reg_t}</text>
-  <text class="s" x="400" y="78" text-anchor="middle">{reg_a}</text>
-  <text class="s" x="400" y="96" text-anchor="middle">in our {reg_b}</text>
-
   <rect class="box" x="20" y="160" width="170" height="64" rx="8"/>
   <text class="t" x="105" y="188" text-anchor="middle">Customer</text>
   <text class="s" x="105" y="208" text-anchor="middle">chat page, AR or EN</text>
@@ -1256,7 +1287,7 @@ def map_drawing(documents: int, clauses: int) -> dict:
                   "can replay it."]:
         _need(f">{words}<" in old_svg, f"the 42b map source still holds {words!r}")  # kept words are the source's
     lines = [MAP_LINES_42C[0], MAP_LINES_42C[1], MAP_LINES_42C[2], MAP_LINES_42C[3], MAP_LINE_4, old[4],
-             MAP_LINES_42C[6], old[6]]
+             old[6]]  # final order 49: line 7 (MAP_LINES_42C[6]) is off the list; it stays as the agents section's paragraph
     _need(old[4].startswith("On the staff page") and old[6].startswith("The log keeps"), "today's lines 6 and 8")
     return {"kind": "map", "svg": map_svg(caption, clauses, documents), "caption": caption, "fold": MAP_FOLD,
             "lines": lines}
@@ -1524,7 +1555,17 @@ JS = """(function () {
         var th = el("thead"); th.appendChild(hr); t.appendChild(th);
       }
       var tb = el("tbody");
-      b.rows.forEach(function (row) { var tr = el("tr"); row.forEach(function (c) { tr.appendChild(el("td", c)); }); tb.appendChild(tr); });
+      b.rows.forEach(function (row, ri) {
+        var tr = el("tr");
+        row.forEach(function (c, ci) {
+          if (b.links && ci === b.links.col) {  // final order 49: a document name is a link, the rest plain text
+            var td = el("td");
+            b.links.rows[ri].forEach(function (part) { if (typeof part === "string") inline(td, part); else link(td, part.text, part.url); });
+            tr.appendChild(td);
+          } else tr.appendChild(el("td", c));
+        });
+        tb.appendChild(tr);
+      });
       t.appendChild(tb); parent.appendChild(t);
     }
   }

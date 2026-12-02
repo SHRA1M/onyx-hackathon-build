@@ -368,6 +368,8 @@ def test_42b_every_block_before_the_order_is_still_there_in_order_inside_a_fold(
     # order 42d: every source line gains the key "run" (empty but one), and the ITU table gains two rows on top
     before = {sid: [{**x, "run": ""} if x["t"] == "src" else x for x in bl] for sid, bl in before.items()}
     now = {sid: [{**x, "run": ""} if x["t"] == "src" else x for x in s["blocks"]] for sid, s in SECTIONS.items()}
+    # final order 49: the Standards table gains its Documents column's link parts beside the unchanged cells
+    now = {sid: [{k: v for k, v in x.items() if k != "links"} for x in bl] for sid, bl in now.items()}
     itu = now["standards"].index({"t": "h", "text": "ITU's reference code"})
     t = next(n for n in range(itu, len(now["standards"])) if now["standards"][n]["t"] == "table")
     now["standards"][t] = {**now["standards"][t], "rows": now["standards"][t]["rows"][2:]}
@@ -466,8 +468,9 @@ def test_42b_the_map_has_two_results_and_the_counted_numbers():
     assert "Hold or Block" in texts and "Block" not in texts and "never sent" not in texts and "Hold" not in texts
     assert "Library" not in texts and "Knowledge base" in texts
     assert f"{len(ch)} clauses, {len({c['document_id'] for c in ch})} documents" in texts
-    assert "var(--block)" not in d["svg"] and d["svg"].count('marker-end="url(#ar)"') == 14
-    assert d["fold"] == "How to read the map" and len(d["lines"]) == 8
+    # final order 49: the dashed regulator box's arrow is off the map (14 arrows before), and line 7 of the 8
+    assert "var(--block)" not in d["svg"] and d["svg"].count('marker-end="url(#ar)"') == 13
+    assert d["fold"] == "How to read the map" and len(d["lines"]) == 7
     css = (JUDGES / "judges.css").read_text(encoding="utf-8")
     assert "--allow: #1a7f37; --hold: #914f2f;" in css  # onyx/pages/page.css's own (fit check 7)
     y = SECTIONS["standards"]["drawing"]
@@ -512,9 +515,12 @@ def test_42c_the_map_has_the_coordinator_in_the_middle_and_five_numbered_arrows(
     for words in ["writes", "every suggestion", "every step", "the message", "the reply reaches the customer"]:
         assert words in texts, words
     assert d["lines"][0] == "The customer writes. The coordinator, plain code, takes the message."
-    assert d["lines"][6].startswith("In our recorded test chats S2 to S5, two more AI agents played the regulator")
     blocks = SECTIONS["agents"]["blocks"]
-    assert {"t": "p", "text": d["lines"][6]} in blocks
+    # final order 49: line 7 is off the map's list; its sentence stays once, as the paragraph under the second table
+    line7 = [b["text"] for b in blocks if b["t"] == "p" and b["text"].startswith(REGULATOR_LINE[:60])]
+    assert line7 == [REGULATOR_LINE] and not any(x.startswith(REGULATOR_LINE[:60]) for x in d["lines"])
+    tables = [i for i, b in enumerate(blocks) if b["t"] == "table"]
+    assert blocks[tables[1] + 1] == {"t": "p", "text": REGULATOR_LINE}
     assert not any(b.get("text", "").startswith("The TDRA agent and the Data Office agent exist only") for b in blocks)
 
 
@@ -621,3 +627,49 @@ def test_itu_source_line_names_the_run_record_and_no_other_line_does():
     assert sum(1 for b in srcs if b["run"]) == 1
     assert {b["run"] for b in srcs} == {"", RUN_RECORD}
     assert "b.run" in (JUDGES / "judges.js").read_text(encoding="utf-8")
+
+
+# --- final order 49: document links in the Standards table, the regulator box off the map ----------------------------
+
+REGULATOR_LINE = ("In our recorded test chats S2 to S5, two more AI agents played the regulator: one as TDRA, one as the Data "
+                  "Office. They wrote to Mizan directly, with no staff in between, and their steps passed the same gates. "
+                  "They are not in the live app.")
+DOC_ROWS = {"CPR v2.0 EN": "tdra-cpr-v2-en", "AR": "tdra-cpr-v2-ar", "CPR": "tdra-cpr-v2-en",
+            "Telecom Law 3/2003": "telecom-law-3-2003-en", "Licence 2/2026": "licence-2-2026",
+            "licence": "licence-2-2026", "PDPL": "pdpl-45-2021-en", "Cabinet 56/2024": "cabinet-56-2024-en",
+            "QoS v3.0": "qos-v3-en", "Y.3172": "itu-t-y3172", "Readiness 2.0": "itu-readiness-2-0",
+            "IMDA": "imda-mgf-agentic-v1-5", "EU AI Act": "eu-ai-act-2026-07-27", "GDPR": "gdpr-art22",
+            "COPPA": "coppa-16cfr312-5"}  # the order's table, written here apart from the script's
+
+
+def test_49_every_document_name_links_to_its_manifest_url_and_the_two_plain_entries_have_none():
+    import csv
+    with open(REPO / "kb" / "manifest.csv", encoding="utf-8", newline="") as fh:
+        url = {r["document_id"]: r["url"] for r in csv.DictReader(fh)}
+    t = [b for b in SECTIONS["standards"]["blocks"] if b["t"] == "table"][0]
+    col = t["columns"].index("Documents")
+    assert t["links"]["col"] == col and len(t["links"]["rows"]) == len(t["rows"]) == 8
+    names = []
+    for row, parts in zip(t["rows"], t["links"]["rows"]):
+        assert "".join(x if isinstance(x, str) else x["text"] for x in parts) == row[col]  # the cell's words, unchanged
+        for x in parts:
+            if isinstance(x, dict):
+                assert x["url"] == url[DOC_ROWS[x["text"]]] != "", x
+                names.append(x["text"])
+            else:
+                assert not any(re.search(rf"(?<![\w.]){re.escape(n)}(?!\w)", x) for n in DOC_ROWS), x  # no name left plain
+    assert names.count("Y.3172") == 2 and names.count("PDPL") == 3 and names.count("CPR") == 2 and len(names) == 20
+    plain = t["links"]["rows"][2]
+    assert plain == ["all KB rows; `kb/export/`"]  # ruling 3: not one document, and a folder in the repo
+    js = (JUDGES / "judges.js").read_text(encoding="utf-8")
+    assert "b.links.rows[ri].forEach" in js and "link(td, part.text, part.url)" in js
+    assert 'a.target = "_blank"; a.rel = "noopener noreferrer"' in js
+
+
+def test_49_the_regulator_box_is_nowhere_on_the_page():
+    for f in JUDGES.iterdir():
+        if f.is_file():
+            assert "Regulator agents:" not in f.read_text(encoding="utf-8"), f.name
+    svg = SECTIONS["agents"]["drawing"]["svg"]
+    assert "Regulator agents" not in svg and "play TDRA" not in svg and "stroke-dasharray:5 4" not in svg
+    assert svg.count("stroke-dasharray:6 4") == 1 and 'y="480" width="970"' in svg  # the Log's dashed outline stays

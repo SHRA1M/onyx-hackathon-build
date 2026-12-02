@@ -41,7 +41,17 @@
         var th = el("thead"); th.appendChild(hr); t.appendChild(th);
       }
       var tb = el("tbody");
-      b.rows.forEach(function (row) { var tr = el("tr"); row.forEach(function (c) { tr.appendChild(el("td", c)); }); tb.appendChild(tr); });
+      b.rows.forEach(function (row, ri) {
+        var tr = el("tr");
+        row.forEach(function (c, ci) {
+          if (b.links && ci === b.links.col) {  // final order 49: a document name is a link, the rest plain text
+            var td = el("td");
+            b.links.rows[ri].forEach(function (part) { if (typeof part === "string") inline(td, part); else link(td, part.text, part.url); });
+            tr.appendChild(td);
+          } else tr.appendChild(el("td", c));
+        });
+        tb.appendChild(tr);
+      });
       t.appendChild(tb); parent.appendChild(t);
     }
   }
