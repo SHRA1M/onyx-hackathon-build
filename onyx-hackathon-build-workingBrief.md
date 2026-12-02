@@ -4,18 +4,19 @@ Updated 2026-12-02 (Opus, wrap, on `final-judges-page`, worktree `D:\Projects\en
 
 ## Objective
 
-Orders 42 v2, 42b, 42c and 42d (the judges' page) are built on PR #66. hq checked 42d's report-back: passed. The page waits for Iyas's one look at 42c and 42d together. Do not merge PR #66 before that.
+Order 49 (document links in the Standards table, regulator box off the map) is built on PR #66, after 42 v2 to 42d. By order 49, PR #66 is merged into `final` next. It cannot merge yet: it conflicts with `final` in `CHANGELOG.md` and the three wrap files.
 
 ## Open questions
 
-1. Iyas: merge PR #66 after his look, or ask hq for a new order naming one change.
-2. GDPR Art 45(1) has no manifest row (ruling: a knowledge-base item after the final).
-3. Other open PRs from parallel sessions (#61 to #65, #67) keep their own wrap files; this brief will conflict with theirs at merge. Keep both sides.
+1. Iyas: go to merge `final` into `final-judges-page` (keep both sides of the four files; this brings order 46's `onyx/` code into the branch), then re-run `tests/test_judges_42.py` and push.
+2. hq: three Documents links (Telecom Law 3/2003, PDPL, Cabinet 56/2024, all on uaelegislation.gov.ae) answer 403 to a script; not yet opened in a person's browser.
+3. GDPR Art 45(1) has no manifest row (ruling: a knowledge-base item after the final).
 
 ## Next moves
 
-1. Iyas opens `docs/judges/index.html` once (Standards, fold "ITU's reference code", plus 42c's changes).
-2. He merges PR #66 or asks hq for a new order.
+1. On Iyas's go: `git merge origin/final` on `final-judges-page`, resolve the four files keeping both sides, judges tests, push.
+2. Iyas merges PR #66 with the line at the end of `docs/report-back/2026-12-02-final-order-49-judges-page-links-and-box.md`.
+3. Iyas's later look at the page and the freeze stay as he set them; a change he asks for is its own order.
 
 ## Notes
 
