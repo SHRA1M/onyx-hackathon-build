@@ -1729,3 +1729,4 @@ Moved from background (merged, no longer open): - Merged into `final` 2026-11-29
 - PR #66 into `final`, not merged. Report `docs/report-back/2026-12-01-final-order-42-v2-judges-page.md`.
 - Moved from background: Order 37 merged (PR #58, `d88b49e`; report PR #59): `serve --chat-usd N` (default `live.SPEND_CAP_USD` 0.50, refused at 0 or less or over `--day-usd`). Demo day, by Iyas (ruling 2026-11-30): `--chat-usd 10 --day-usd 50 --visitor-chats 20`. The server has no caps request; caps show in the server log's `server_start` entry.
 - Moved from background: Orders 14e to 21 and 26 to 31 merged into `final`; their flags and details: archive (moved 2026-11-27).
+- Moved from background: Orders 35a, 35b, 36 (PRs #52 to #55), 39a and 39b (PRs #56, #57) merged into `final`; details: archive, 2026-11-30. Fable's read of 39b's bar line 3 (the 6 alone flags, the V flags) is hq's.
