@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-12-02 (wrap on `final-close-case`, worktree `onyx-close-case`: order 46 built, PR #67 waits for Iyas's look).
+Updated 2026-12-02 (order 47 on `final-adviser-desk-chats`: `final`, with order 46, merged into both adviser desk branches).
 
 ## What this is
 
@@ -98,7 +98,6 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Open
 
-- Orders 14e to 21 and 26 to 31 merged into `final`; their flags and details: archive (moved 2026-11-27).
 - Skip lists: every check root from `check-order14j` to `check-order26`, `final-unseen-2-2026-11` (16), `final-2026-11` and `final-2026-11-u-ungoverned` (15), `sandbox-check-order19`, and on `final-reach` `check-reach` and `check-reach-live` (27) are in `scripts/gate_lists.py` `SKIP_ROOTS` and the 14f/14g/14h tests' `FLAG_SKIP` (widen only by an hq order).
 - Orders 35a, 35b, 36 (PRs #52 to #55), 39a and 39b (PRs #56, #57) merged into `final`; details: archive, 2026-11-30. Fable's read of 39b's bar line 3 (the 6 alone flags, the V flags) is hq's.
 - Order 37 merged (PR #58, `d88b49e`; report PR #59): `serve --chat-usd N` (default `live.SPEND_CAP_USD` 0.50, refused at 0 or less or over `--day-usd`). Demo day, by Iyas (ruling 2026-11-30): `--chat-usd 10 --day-usd 50 --visitor-chats 20`. The server has no caps request; caps show in the server log's `server_start` entry.
@@ -106,6 +105,8 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 - Orders 38 (PR #61) and 38b (PR #62, `one_handover`) merged into `final` (head `e07999d`); detail: archive, 2026-11-30 and 2026-12-02.
 - Order 46 merged into `final` (PR #67, `336437f`): live-only switch `case_close` (needs `one_handover`): `LiveSession.close_case` records a person's close after a reply; `can_close`, `closed_cases`, staff close form. Report `docs/report-back/2026-12-02-final-order-46-close-the-case.md`.
 - Order 40 on `final-adviser-desk`, PR #63 (base `final` since order 47; `final` merged in on 2026-12-02), **not merged: Iyas merges it after order 47's report**. Third page `/adviser`: signed-in staff ask the adviser alone on a picked customer file; each ask is the unchanged `ask_adviser`; answer drawn by `Onyx.drawAdviser` (in `staff.js`, which starts its own page only where `#case-view` exists). `POST /staff/api/desk` makes a `Chat(desk=True)`, log `desk-*.jsonl`, event `desk_started`; not listed, refuses reply/release/refuse, not in visitor or day chats (`_session_logs(chats_only=True)`), in the day's spend. Suite 3,248 passed, 0 failed; replay 131 of 131. An ask with no customer message is not measured: order 40b. Report `docs/report-back/2026-12-01-final-order-40-adviser-desk.md`.
+- Order 40c on `final-adviser-desk-chats`, PR #64 (stacked on #63; `final` merged in through `final-adviser-desk` on 2026-12-02), **not merged: Iyas sets its base to `final` and merges it after #63**. `/adviser` lists the open customer chats; "Open" goes to `/staff#chat=<id>`. Open for hq: the sixth key `desk_chats_count_one`. Suite 3,254 passed, 0 failed; replay 131 of 131. Detail: archive, 2026-12-01. Report `docs/report-back/2026-12-01-final-order-40c-adviser-desk-chats.md`.
+- Order 45 (2026-12-02): ITU's own ingest ran once, unchanged, on our export in `D:\Projects\engineering\itu-reference-run` (outside every repo): exit 0, 2,591 pieces from 95 of our files, 4 PDFs skipped by ITU's code (no text). Nothing of ours changed. Detail: archive, 2026-12-02. Report `docs/report-back/2026-12-01-final-order-45-itu-reference-run.md` (untracked). hq writes the room line.
 - A worktree branch cut from `origin/final` tracks `origin/final`: push only with an explicit refspec (`git push -u origin <branch>:<branch>`).
 
 ## Next action

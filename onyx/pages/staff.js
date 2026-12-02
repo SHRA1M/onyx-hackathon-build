@@ -7,6 +7,7 @@
   let casesKey = "";
   let shown = -1;
   let timer = null;
+  const CASES_PERIOD = 1500;  // final order 40c: the case list's refresh, the adviser desk's too
 
   function dl(rows) {
     const list = el("dl", "fields");
@@ -118,16 +119,37 @@
     }
   }
 
+  // Final order 40c: the one drawing of a case row, used by this page and the adviser desk; `onOpen` is what "Open" does.
+  function caseRow(c, onOpen) {
+    const item = el("li", "", c.subscriber + " " + c.lang + ", " + c.id + ": " + c.kind + ", " + c.verb + " ");
+    const open = el("button", "plain", Onyx.T("open_case"));  // final order 25b-2: class names only
+    open.type = "button";
+    open.addEventListener("click", () => onOpen(c));
+    item.append(open);
+    return item;
+  }
+
   function renderCases(data) {
     $("no-cases").hidden = data.cases.length > 0;
-    $("cases").replaceChildren(...data.cases.map((c) => {
-      const item = el("li", "", c.subscriber + " " + c.lang + ", " + c.id + ": " + c.kind + ", " + c.verb + " ");
-      const open = el("button", "plain", Onyx.T("open_case"));  // final order 25b-2: class names only
-      open.type = "button";
-      open.addEventListener("click", () => select(c.chat));
-      item.append(open);
-      return item;
-    }));
+    $("cases").replaceChildren(...data.cases.map((c) => caseRow(c, () => select(c.chat))));
+  }
+
+  // Final order 40c: /staff#chat=<id> (from the adviser desk's "Open") opens that chat once, after the sign-in check,
+  // when the id is among the chats GET /staff/api/cases lists; otherwise nothing opens and a plain notice says so.
+  // The fragment is then taken off the address, so a refresh does not reopen it.
+  let wanted = null;
+
+  function chatFromAddress() {
+    const m = /^#chat=(.+)$/.exec(location.hash);
+    return m ? decodeURIComponent(m[1]) : null;
+  }
+
+  function openFromAddress(data) {
+    const id = wanted;
+    wanted = null;
+    history.replaceState(null, "", location.pathname + location.search);
+    if ((data.chats || []).includes(id)) return select(id);
+    Onyx.notice($("notice"), {notice: "desk_chat_gone"});
   }
 
   async function select(id) {
@@ -143,6 +165,7 @@
     const r = await Onyx.call("GET", "/staff/api/cases");
     if (r.status === 401) return signedOut();
     if (r.status === 200) renderCases(r.data);
+    if (r.status === 200 && wanted) return openFromAddress(r.data);
     if (chatId) {
       const v = await Onyx.call("GET", "/staff/api/chat/" + chatId);
       if (v.status === 200) renderChat(v.data);
@@ -224,12 +247,13 @@
     $("sign-in-form").hidden = true;
     $("desk").hidden = false;
     poll();
-    if (!timer) timer = setInterval(poll, 1500);
+    if (!timer) timer = setInterval(poll, CASES_PERIOD);
   }
 
   async function init() {
     await Onyx.loadText();
     document.title = Onyx.T("staff_title");
+    wanted = chatFromAddress();
     const roster = await Onyx.call("GET", "/api/roster");
     (roster.data.names || []).forEach((name) => {
       const option = el("option", "", name);
@@ -283,5 +307,7 @@
   }
 
   Onyx.drawAdviser = drawAdviser;  // final order 40: shared with the adviser desk, not written twice
+  Onyx.caseRow = caseRow;  // final order 40c: the case row, shared the same way
+  Onyx.casesPeriod = CASES_PERIOD;
   document.addEventListener("DOMContentLoaded", () => { if ($("case-view")) init(); });  // the staff page only
 })();
