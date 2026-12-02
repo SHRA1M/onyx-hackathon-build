@@ -1730,3 +1730,12 @@ Moved from background (merged, no longer open): - Merged into `final` 2026-11-29
 - Moved from background: Order 37 merged (PR #58, `d88b49e`; report PR #59): `serve --chat-usd N` (default `live.SPEND_CAP_USD` 0.50, refused at 0 or less or over `--day-usd`). Demo day, by Iyas (ruling 2026-11-30): `--chat-usd 10 --day-usd 50 --visitor-chats 20`. The server has no caps request; caps show in the server log's `server_start` entry.
 - Moved from background: Orders 14e to 21 and 26 to 31 merged into `final`; their flags and details: archive (moved 2026-11-27).
 - Moved from background: Orders 35a, 35b, 36 (PRs #52 to #55), 39a and 39b (PRs #56, #57) merged into `final`; details: archive, 2026-11-30. Fable's read of 39b's bar line 3 (the 6 alone flags, the V flags) is hq's.
+
+## 2026-12-02: Order 42b built (the judges' page explains itself)
+
+- Built in the worktree `D:\Projects\engineering\onyx-judges` on `final-judges-page`, commit `32d9bab`, pushed to PR #66 (not merged). USD 0, no model call; nothing under `onyx/`, `kb/`, `runs/`, `docs/player/` changed; report, annex and site byte for byte the same.
+- Each of the ten sections opens with one short line (fixed words, numbers from table cells) and one thing to see: number tiles in six sections, a Y.3172 node row in Standards, the redrawn system map (Allow, "Hold or Block") in Agents and reuse. Every old block unchanged, in order, inside folds that start closed, with "Open all" and "Close all".
+- Fit check: map claims (a) to (i) all yes against the code; Y.3172 SINK has no full name in `kb/chunks/itu-t-y3172.jsonl:2`.
+- Checks: 332 copied texts found, 0 paths missing; `tests/test_judges_42.py` 26 passed (8 new); walk 0 problems, 0 console errors, 0 requests off disk; map whole at 1366 x 768. Full suite not run (no code outside the page changed, as the order says).
+- Build-time decision for hq: "the sentence beginning X, copied whole" read as the whole paragraph or list line, so the Foreign rules, Gaps and Dialect short lines carry two or three sentences.
+- Report `docs/report-back/2026-12-01-final-order-42b-judges-page-explains-itself.md`; script, walk, shots in `docs/report-back/order42b-shots/`.
