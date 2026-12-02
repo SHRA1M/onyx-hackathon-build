@@ -6,6 +6,8 @@ Built on Opus, 2026-12-02, worktree `D:\Projects\engineering\onyx-judges`, branc
 
 `final` is merged into the judges' page branch, and PR #66 now shows "mergeable" into `final`. Only the four notes files clashed; both sides of each are kept. The code `final` brought is byte for byte `final`'s. After the merge the page generator needed 6 line numbers moved (order 46 added lines above six quoted code lines); with that, the rebuilt page differs from the branch's page in one line only, the stamp that names the commit it was built from. The full suite is 0 failed, the two index tests included, and the freeze logs replay 131 of 131. PR #66 is not merged: that is Iyas's line at the end.
 
+`final` moved twice during the order. Order 47's wrap (`a5bbcc0`) landed before the first merge. Then order 48 (`7d1c87a`, PR #69) landed after the first push. By the ruling's answer 5 it was merged too (`3af8221`, only `CHANGELOG.md` clashed, both entries kept), the page rebuilt (stamp line only again), and the full suite and the replay ran again on that tree: 0 failed, 131 of 131. The final state is in "Second merge" below; PR #66 head `68bb61a` is "mergeable".
+
 ## Who answered each stop
 
 - Stop 1 (generator line numbers; the page's stamp line): answered by Fable, `D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-53-stop-1-ruling-2026-12-02-fable.md`. Interim report: `docs/report-back/2026-12-02-final-order-53-interim-stop-1.md`.
@@ -51,6 +53,16 @@ Equal sha256: `index.html`, `judges.css`, `judges.js`, `docs/report.md`, `docs/a
 **7. Full suite: 0 failed.** 114 files, one pytest process per file, two halves in parallel (about 12 and 30 minutes): **3,274 passed, 0 failed, 0 errors**, 34 skipped, 10 xfailed (`docs/report-back/order53/suite-totals.txt`). The 34 skipped are the same count as order 49's run in this worktree. The index was copied into the worktree first (`.gitignore:23`; `git status` does not show it). `tests/test_live_failures_20.py`: 20 passed; by name (`live-failures-20-named.txt`): `test_4_the_log_cannot_be_written PASSED`, `test_6_a_restart_keeps_the_old_log PASSED`.
 
 **8. PR #66** after a plain push (`edebbcc..bc8e3e3`): `{"baseRefName":"final","headRefOid":"bc8e3e31affc31d33e044163ad48c1191939bba1","mergeable":"MERGEABLE","state":"OPEN"}`. `origin/final` checked again before the push: still `a5bbcc0`. **Not merged by the session.** (This report is pushed after that print, so the PR head moves to the report commit.)
+
+## Second merge (ruling answer 5): `final` `7d1c87a` (order 48)
+
+- `git fetch` after the first push: `origin/final` `a5bbcc0..7d1c87a` (order 48: `onyx/data/page_text.json`, `onyx/pages/page.css`, `onyx/pages/staff.js`, `scripts/shots_closed_cases_48.py`, `tests/test_closed_cases_number_48.py`, its report files, `CHANGELOG.md`). PR #66 showed `CONFLICTING`. `git merge-tree`: `CHANGELOG.md` only.
+- Merge `3af8221` (parents `a641c5c`, `7d1c87a`). `CHANGELOG.md`: the branch's 2026-12-02 entries and order 48's entry, both kept; no line of either side lost. Both sides printed: `docs/report-back/order53/conflicts-2.txt`.
+- It touches `onyx/` and `scripts/`, so the page was rebuilt (`build-2.txt`: 377 copied texts, 0 not found). `git diff edebbcc -- docs/judges/`: one line, the stamp, now `... from commit 3af8221.`; `index.html`, `judges.css`, `judges.js`, report, annex, site: equal (`page-after-rebuild-2.txt`). Commit `68bb61a`.
+- Guarded files: 12 of 12 equal to `7d1c87a` and to `715f912`.
+- Full suite again on `68bb61a`. A first try ran both halves together and was stopped by Claude Code for low memory after 8 files (nothing failed; one line cut); every leftover process was stopped. Iyas said go to re-run one half at a time: **115 files, 3,278 passed, 0 failed, 0 errors**, 34 skipped, 10 xfailed, no cut line (`suite2.log`, `suite2-totals.txt`). Named: `test_judges_42.py` 36, `test_adviser_desk_40.py` 7, `test_adviser_desk_chats_40c.py` 6, `test_case_close_46.py` 13, `test_closed_cases_number_48.py` 4, `test_live_failures_20.py` 20 (`test_4_the_log_cannot_be_written PASSED`, `test_6_a_restart_keeps_the_old_log PASSED`, `live-failures-20-named-2.txt`).
+- Replay again: `ALL: 131 logs, 131 whole and equal, 0 not` (`replay-2.log`).
+- `origin/final` checked again before the push: still `7d1c87a`. Plain push `a641c5c..68bb61a`. `gh pr view 66`: `{"baseRefName":"final","headRefOid":"68bb61a1be8d8ddb9ab92c82add89420fbec1e67","mergeable":"MERGEABLE","state":"OPEN"}`. **Not merged by the session.** This report's commit is pushed after that print.
 
 ## Open for hq
 
