@@ -105,9 +105,11 @@ SCENARIO_SETTINGS: dict[str, Any] = {  # the order's settings for parts 2 to 5, 
     "lead_in": True, "deadline_rule_resolve": True}
 RULED_DIFFERENCES = ("authority_hold", "sent_by_code", "reply_follows_message", "adviser_channel", "agreed_sentences",
                      "answer_beside_gap",  # final order 36, stop 2 ruling (Fable, 2026-11-29)
-                     "one_handover")  # final order 38b, stop ruling (Fable, 2026-11-30)
+                     "one_handover",  # final order 38b, stop ruling (Fable, 2026-11-30)
+                     "case_close")  # final order 46
 LIVE_ONLY = ("sent_by_code", "reply_follows_message", "adviser_channel", "agreed_sentences", "answer_beside_gap",
-             "one_handover")  # final order 38b
+             "one_handover",  # final order 38b
+             "case_close")  # final order 46
 # Final order 36, stop 2 ruling (Fable, 2026-11-29): the chat folders by fixed list, not by pattern or date.
 BEFORE_36 = ("freeze-2026-11-30-reask-25e", "freeze-2026-11-30-reask-30", "freeze-2026-11-30-reask-31")  # 35b: off
 AFTER_36 = ("freeze-2026-11-30-reask-30-after-36", "freeze-2026-11-30-reask-31-after-36")  # all of live_settings()
@@ -117,7 +119,7 @@ def settings_differ(config: dict[str, Any], part: str, governed: bool = True, fo
     """Each setting a run_start does not carry as the order rules it, named; empty when the log is the measured system.
     Parts 2 to 5: SCENARIO_SETTINGS (care v6.8, adviser v7). Parts 1a to 1c: live.live_settings(), no provider; in
     order 35b's three chat folders (BEFORE_36) answer_beside_gap is expected off, in the AFTER_36 folders on;
-    one_handover is expected off in all five (final order 38b, stop ruling).
+    one_handover is expected off in all five (final order 38b, stop ruling), and case_close beside it (final order 46).
     folder_name defaults to the part's folder in FOLDERS."""
     bad = []
     if config.get("model") != MODEL:
@@ -139,6 +141,9 @@ def settings_differ(config: dict[str, Any], part: str, governed: bool = True, fo
             elif k == "one_handover":  # final order 38b, stop ruling: every freeze chat folder predates the switch
                 if got is not False:
                     bad.append(f"{key}: {got!r}, expected off (recorded before order 38b)")
+            elif k == "case_close":  # final order 46: every freeze chat folder predates the switch, as one_handover
+                if got is not False:
+                    bad.append(f"{key}: {got!r}, expected off (recorded before order 46)")
             elif got != v:
                 bad.append(f"{key}: {got!r}, live_settings {v!r}")
         return bad
