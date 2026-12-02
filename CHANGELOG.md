@@ -2,6 +2,10 @@
 
 One entry per fix: date, what broke, what changed.
 
+## 2026-12-01
+
+- Final order 43 v2 (Fable, 2026-12-01; stop 1 ruled the same day): no page showed a recorded unseen run step by step with its proof. New `docs/player/`, built by `scripts/build_player_43.py` from the V7 logs (both languages): one log line a step, its number and hash beside it, the chain checked at build. No file under `onyx/`, `runs/` or `kb/` changed. Tests `tests/test_player_43.py`; shots `docs/report-back/order43-shots/`.
+
 ## 2026-11-30
 
 - Final order 38b (Fable, 2026-11-30; Iyas's look at order 38, six points): every failed reply opened another hand-over case in the same chat (C-1, C-2, C-3), a staff reply left the chat with the model, every later customer message got the "with the support team" sentence again, the customer never saw who was writing, Enter did not send on the staff page, and the case details sat on the chat side. Live-only switch `one_handover` (on in `live_settings()`, off by default in `LiveSession`, in `run_start` only when on, read back in replay): one open hand-over per chat (`handover_already_open`), a person's reply takes the chat (`staff_has_chat`), later customer messages taken silently, the person's display name beside each staff line (the view's `names`, never in the conversation a model reads). Pages: "File a complaint" in the row with Send and Speak and the side column gone when empty; the name before the staff label; Enter sends on the staff page; the case details on the adviser side. No word, rule, prompt or gate changed. Tests `tests/test_one_handover_38b.py`; shots `docs/report-back/order38b-shots/`.
