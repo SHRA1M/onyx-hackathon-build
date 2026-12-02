@@ -1,6 +1,6 @@
 # Report-back: final order 41 v2, the site passcode and the door pass (Opus, 2026-12-02)
 
-Orders: `D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-41-site-passcode-2026-12-01.md` and `final-order-41-v2-site-door-stays-open-2026-12-02.md` (v2 wins where they differ). Worktree `D:\Projects\engineering\onyx-server`, branch `final-site-passcode`, cut from `origin/final` `7d1c87a`. PR into `final`: see the last part. **Not merged.**
+Orders: `D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-41-site-passcode-2026-12-01.md` and `final-order-41-v2-site-door-stays-open-2026-12-02.md` (v2 wins where they differ). Worktree `D:\Projects\engineering\onyx-server`, branch `final-site-passcode`, cut from `origin/final` `7d1c87a`. PR into `final`: #70 (https://github.com/SHRA1M/onyx-hackathon-build/pull/70). **Not merged.**
 
 ## In plain words
 
@@ -83,7 +83,7 @@ So the page scripts' own requests (GET and POST, the staff sign-in included) pas
 
 ### 7. Branch and PR
 
-`origin/final` fetched before the push: still `7d1c87a`, nothing to merge. PR number: in the last part. **Not merged.**
+`origin/final` fetched before the push: still `7d1c87a`, nothing to merge. Pushed by explicit refspec to `final-site-passcode`, commit `9f9257b`. PR #70 into `final`, open. **Not merged.**
 
 ### 8. This file
 
