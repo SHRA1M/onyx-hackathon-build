@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-11-30 (wrap on `final-handover-one-chat`: order 38b built, PR #62 stacked on #61; both wait for Iyas's look).
+Updated 2026-12-02 (wrap on `final-judges-page`: order 42c stopped at its fit check, questions to hq).
 
 ## What this is
 
@@ -98,12 +98,10 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 ## Open
 
 - Skip lists: every check root from `check-order14j` to `check-order26`, `final-unseen-2-2026-11` (16), `final-2026-11` and `final-2026-11-u-ungoverned` (15), `sandbox-check-order19`, and on `final-reach` `check-reach` and `check-reach-live` (27) are in `scripts/gate_lists.py` `SKIP_ROOTS` and the 14f/14g/14h tests' `FLAG_SKIP` (widen only by an hq order).
-- Order 37 merged (PR #58, `d88b49e`): `serve --chat-usd N` (detail: archive, 2026-12-01). Demo day: `--chat-usd 10 --day-usd 50 --visitor-chats 20`.
-- Order 37b merged (PR #60, `5e49ae8`): order 36's two after-36 folders joined the skip lists (detail: archive, 2026-12-01). Suite on `final`: 3,232 passed, 0 failed.
 - Order 38 on `final-bigger-pages`, PR #61, **not merged: waits for Iyas's look**. `page.css` only: bigger text, chat fills the window, staff page full width. Detail: archive, 2026-11-30. Report `docs/report-back/2026-11-30-final-order-38-bigger-pages.md`.
 - Order 38b on `final-handover-one-chat`, PR #62 (stacked on #61, merge #61 first), **not merged: waits for Iyas's look**. Live-only switch `one_handover` (on in `live_settings()`, in `RULED_DIFFERENCES`, off in `LiveSession`): one hand-over case per chat, a person's reply takes the chat, names on staff lines, layout and Enter changes (detail: archive). Stop ruling: `scripts/rerecord_order35.py` expects `one_handover` off in the freeze chat folders. Suite 3,241 passed, 0 failed; replay 131 of 131. Close any old mock server on port 8000 before looking. Report `docs/report-back/2026-11-30-final-order-38b-handover-one-chat.md`.
-- Order 42 v2 and order 42b (judges' page, `docs/judges/`) on `final-judges-page`, worktree `D:\Projects\engineering\onyx-judges`, PR #66 into `final`, **not merged: waits for hq's read and Iyas's look**. 42b (`32d9bab`): each section opens with a short line, tiles or a drawing; old blocks kept in closed folds; report, annex, site unchanged. Reports `docs/report-back/2026-12-01-final-order-42-v2-judges-page.md`, `...-42b-...-explains-itself.md`.
+- Order 42 v2 and order 42b (judges' page, `docs/judges/`) on `final-judges-page`, worktree `D:\Projects\engineering\onyx-judges`, PR #66 into `final`, **not merged: waits for hq's read and Iyas's look**. 42b (`32d9bab`): each section opens with a short line, tiles or a drawing; old blocks kept in closed folds; report, annex, site unchanged. Reports `docs/report-back/2026-12-01-final-order-42-v2-judges-page.md`, `...-42b-...-explains-itself.md`. Order 42c **stopped at its fit check, nothing edited**: `jurisdiction` holds no country names (country is a code in `country`) and 27 foreign items find no manifest row through `kb/local-sources.json`. Questions: `docs/report-back/2026-12-02-final-order-42c-interim-stop-1.md`.
 
 ## Next action
 
-Iyas looks at the pages (start line at the end of order 38b's report-back), then merges PR #61 and then PR #62, or asks hq for a second round (a new order naming one change). hq reads the judges' page (PR #66, orders 42 v2 and 42b) and Iyas looks; one round only, nothing changes before that. Then the freeze tag, by `freeze-tag-order-2026-11-30.md` in hq, in a fresh session. Still open from 25b-1d stop 2 ruling 3: which of the nine red tags Iyas has read.
+Iyas looks at the pages (start line at the end of order 38b's report-back), then merges PR #61 and then PR #62, or asks hq for a second round (a new order naming one change). hq rules on order 42c's stop 1 (two questions, the interim file); then a fresh Opus session in the worktree builds 42c's six changes in one round. Then the freeze tag, by `freeze-tag-order-2026-11-30.md` in hq, in a fresh session. Still open from 25b-1d stop 2 ruling 3: which of the nine red tags Iyas has read.

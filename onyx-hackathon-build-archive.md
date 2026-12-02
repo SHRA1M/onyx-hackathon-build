@@ -1739,3 +1739,10 @@ Moved from background (merged, no longer open): - Merged into `final` 2026-11-29
 - Checks: 332 copied texts found, 0 paths missing; `tests/test_judges_42.py` 26 passed (8 new); walk 0 problems, 0 console errors, 0 requests off disk; map whole at 1366 x 768. Full suite not run (no code outside the page changed, as the order says).
 - Build-time decision for hq: "the sentence beginning X, copied whole" read as the whole paragraph or list line, so the Foreign rules, Gaps and Dialect short lines carry two or three sentences.
 - Report `docs/report-back/2026-12-01-final-order-42b-judges-page-explains-itself.md`; script, walk, shots in `docs/report-back/order42b-shots/`.
+
+## 2026-12-02: Order 42c stopped at its fit check (judges' page, Iyas's second look)
+
+- Moved from the background (settled): Order 37 merged (PR #58, `d88b49e`): `serve --chat-usd N` (detail: archive, 2026-12-01). Demo day: `--chat-usd 10 --day-usd 50 --visitor-chats 20`. Order 37b merged (PR #60, `5e49ae8`): order 36's two after-36 folders joined the skip lists (detail: archive, 2026-12-01). Suite on `final`: 3,232 passed, 0 failed.
+- Order 42c (`final-order-42c-judges-page-iyas-look-2-2026-12-02.md` in hq): step 1 only, head `0582634`, nothing edited. Stop on "anything here disagrees with the repo": (1) `kb/manifest.csv` `jurisdiction` holds only UAE, UAE-free-zone, foreign, international; the country is a code in `country`; (2) 27 foreign items (10 files) find no row through `kb/local-sources.json`: 8 match `document_id` by file name, `canada-ola-part-iv.txt` matches `ca-ola-s22-27` by url, `gdpr-art28-3-art45.txt` has no row.
+- Map fit check: (a), (c), (d), (e) yes; (b) the agent's own plain code calls the search and the fixed lists (`onyx/agents/base.py:304-305`), so arrow 2 lands on Care AI; the search ranks with the embedding model ctx2-bge-m3, no chat-model call. No code change since `32d9bab`.
+- Interim report `docs/report-back/2026-12-02-final-order-42c-interim-stop-1.md`; fit check print `docs/report-back/order42c/fit-check-1-to-4.txt`.
