@@ -1,0 +1,27 @@
+no case: 'No customer chat is waiting.', rows []; one: 'You have 1 open customer chat.' ['S2 en, C-1: handover, escalate_to_human']; two: 'You have 2 open customer chats.' ['S2 en, C-1: handover, escalate_to_human', 'S2 en, C-1: handover, escalate_to_human']
+.
+desk chat 8a787899457600e7dcdfcb45019c41ff: rows before 2, after 2; not in chats
+.
+/staff#chat=aa17cb988543ab10a36af9d28629f9c6: case view open with ['C-1']; address now http://127.0.0.1:54156/staff
+.
+/staff#chat=chat-made-up-0000: nothing opened, notice 'That chat is no longer open.', address {'hash': '', 'view': False}
+.
+signed out at /staff#chat=a9e213437c8fdb6c54b66a4db1a166d3: sign-in form; after sign-in the chat opened and the fragment went
+.
+Open on the desk row for 36e3e5f5acb4b2e21f6601906f897bbe: landed on /staff with its case view open
+.
+GET /adviser 200, GET /static/adviser.js 200; POST /staff/api/desk not signed in: 401 {'notice': 'not_signed_in'}
+.
+desk chat desk-S1-en-20261201T230318Z-5f4016b9.jsonl: session calls ['ask_adviser']; adviser proposals [('cite', 'allow')]; server event {'lang': 'en', 'log': 'desk-S1-en-20261201T230318Z-5f4016b9.jsonl', 'subscriber': 'S1'} actor Human agent H-01 (synthetic)
+.
+/staff/api/cases chats 1 (the customer's only); desk refused: {'reply': 404, 'release': 404, 'refuse': 404}
+.
+a customer's cookie on the desk chat: [404, 404]; on its own chat: 200
+.
+two desk chats: day chats 0 raised, visitor counts {}; a desk log's USD 2.0 is in the day's spend; desk start over the day cap: cap_day_usd {'cap': 'day_usd', 'count': 2.0, 'limit': 1.0, 'visitor': '5e7dce796bbd74a5'}
+.
+desk-S1-en-20261201T230318Z-0af27174.jsonl: asks ['Which clause covers a bundle sale?', 'And how long may a refund take?'] at steps ['chat-S1-1', 'chat-S1-2']; chain whole, replay equal (2 decisions)
+.
+subscriber S99, empty, language fr: [400, 400, 400] bad_request; no chat started
+.
+13 passed in 15.49s

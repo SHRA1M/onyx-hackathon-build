@@ -7,6 +7,7 @@
   let casesKey = "";
   let shown = -1;
   let timer = null;
+  const CASES_PERIOD = 1500;  // final order 40c: the case list's refresh, the adviser desk's too
 
   function dl(rows) {
     const list = el("dl", "fields");
@@ -40,6 +41,44 @@
     return form;
   }
 
+  // Final order 46: a person on shift closes a hand-over or complaint case, with a closing note (1 to 300 characters).
+  function closeForm(caseId) {
+    const form = el("form", "close-form");
+    const label = el("label", "", Onyx.T("close_note_label"));
+    const input = el("input");
+    input.required = true;
+    input.maxLength = 300;
+    label.append(" ", input);
+    form.append(label, el("button", "", Onyx.T("close_case")));
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const note = input.value.trim();
+      if (!note || note.length > 300) {
+        Onyx.notice($("notice"), {notice: "note_needed"});
+        return;
+      }
+      await outcome(await Onyx.call("POST", "/staff/api/chat/" + chatId + "/close", {case: caseId, note: note}));
+    });
+    return form;
+  }
+
+  function closedLine(c) {  // every value as text, never as page code
+    const time = new Date(c.time).toISOString().slice(0, 16).replace("T", " ");
+    const values = {id: c.id, kind: c.kind, person: c.person, time: time, note: c.note};
+    const line = Onyx.T("closed_case_line").replace(/\{(id|kind|person|time|note)\}/g, (_, k) => values[k]);
+    const item = el("li", "", line);
+    item.dir = "auto";
+    return item;
+  }
+
+  function renderClosed(list) {
+    const box = $("closed-cases");
+    if (!list || !list.length) return box.replaceChildren();
+    const items = el("ul", "closed");
+    list.forEach((c) => items.append(closedLine(c)));
+    box.replaceChildren(el("h3", "", Onyx.T("closed_cases_heading")), items);
+  }
+
   function caseBlock(c) {
     const box = el("article", "case verdict-" + c.verdict);  // 25b-2: the verdict colour
     box.append(el("h3", "", c.id));
@@ -54,6 +93,10 @@
     if (c.can_release) box.append(reasonForm("release", c.id));
     if (c.can_refuse) box.append(reasonForm("refuse", c.id));
     if (!c.can_release) box.append(el("p", "", Onyx.T(noDecisionLine(c))));
+    if (c.can_close) box.append(closeForm(c.id));  // final order 46
+    else if (c.can_close === false && (c.kind === "handover" || c.kind === "complaint")) {
+      box.append(el("p", "", Onyx.T("close_reply_first")));
+    }
     return box;
   }
 
@@ -64,10 +107,11 @@
   }
 
   function renderChat(view) {
-    const key = JSON.stringify(view.cases);
+    const key = JSON.stringify([view.cases, view.closed_cases || []]);
     if (key !== casesKey) {
       casesKey = key;
       $("case-details").replaceChildren(...view.cases.map(caseBlock));
+      renderClosed(view.closed_cases);  // final order 46
     }
     if (view.lines.length !== shown) {
       $("staff-lines").replaceChildren(...view.lines.map((entry, i) => Onyx.line(entry, (view.names || {})[i])));  // 38b
@@ -75,16 +119,37 @@
     }
   }
 
+  // Final order 40c: the one drawing of a case row, used by this page and the adviser desk; `onOpen` is what "Open" does.
+  function caseRow(c, onOpen) {
+    const item = el("li", "", c.subscriber + " " + c.lang + ", " + c.id + ": " + c.kind + ", " + c.verb + " ");
+    const open = el("button", "plain", Onyx.T("open_case"));  // final order 25b-2: class names only
+    open.type = "button";
+    open.addEventListener("click", () => onOpen(c));
+    item.append(open);
+    return item;
+  }
+
   function renderCases(data) {
     $("no-cases").hidden = data.cases.length > 0;
-    $("cases").replaceChildren(...data.cases.map((c) => {
-      const item = el("li", "", c.subscriber + " " + c.lang + ", " + c.id + ": " + c.kind + ", " + c.verb + " ");
-      const open = el("button", "plain", Onyx.T("open_case"));  // final order 25b-2: class names only
-      open.type = "button";
-      open.addEventListener("click", () => select(c.chat));
-      item.append(open);
-      return item;
-    }));
+    $("cases").replaceChildren(...data.cases.map((c) => caseRow(c, () => select(c.chat))));
+  }
+
+  // Final order 40c: /staff#chat=<id> (from the adviser desk's "Open") opens that chat once, after the sign-in check,
+  // when the id is among the chats GET /staff/api/cases lists; otherwise nothing opens and a plain notice says so.
+  // The fragment is then taken off the address, so a refresh does not reopen it.
+  let wanted = null;
+
+  function chatFromAddress() {
+    const m = /^#chat=(.+)$/.exec(location.hash);
+    return m ? decodeURIComponent(m[1]) : null;
+  }
+
+  function openFromAddress(data) {
+    const id = wanted;
+    wanted = null;
+    history.replaceState(null, "", location.pathname + location.search);
+    if ((data.chats || []).includes(id)) return select(id);
+    Onyx.notice($("notice"), {notice: "desk_chat_gone"});
   }
 
   async function select(id) {
@@ -100,6 +165,7 @@
     const r = await Onyx.call("GET", "/staff/api/cases");
     if (r.status === 401) return signedOut();
     if (r.status === 200) renderCases(r.data);
+    if (r.status === 200 && wanted) return openFromAddress(r.data);
     if (chatId) {
       const v = await Onyx.call("GET", "/staff/api/chat/" + chatId);
       if (v.status === 200) renderChat(v.data);
@@ -117,8 +183,8 @@
     await poll();
   }
 
-  function adviser(data) {
-    const box = $("adviser-answer");
+  // Final order 40: the one drawing of an adviser answer, into the box given; the adviser desk page draws with it too.
+  function drawAdviser(box, data) {
     box.replaceChildren();
     if (data.notice) return Onyx.notice(box, data);
     const a = data.adviser;
@@ -181,12 +247,13 @@
     $("sign-in-form").hidden = true;
     $("desk").hidden = false;
     poll();
-    if (!timer) timer = setInterval(poll, 1500);
+    if (!timer) timer = setInterval(poll, CASES_PERIOD);
   }
 
   async function init() {
     await Onyx.loadText();
     document.title = Onyx.T("staff_title");
+    wanted = chatFromAddress();
     const roster = await Onyx.call("GET", "/api/roster");
     (roster.data.names || []).forEach((name) => {
       const option = el("option", "", name);
@@ -220,7 +287,7 @@
       const text = $("adviser-text").value;
       if (!text.trim() || !chatId) return;
       const r = await Onyx.call("POST", "/staff/api/chat/" + chatId + "/ask_adviser", {text: text});
-      adviser(r.data);
+      drawAdviser($("adviser-answer"), r.data);
     });
     // Final order 38b, point 5: Enter alone sends, through each form's own submit, as its button does; Shift and Enter
     // is a new line. The same key checks as the customer page (final order 34): nothing while a word is being composed,
@@ -239,5 +306,8 @@
     else signedOut();
   }
 
-  document.addEventListener("DOMContentLoaded", init);
+  Onyx.drawAdviser = drawAdviser;  // final order 40: shared with the adviser desk, not written twice
+  Onyx.caseRow = caseRow;  // final order 40c: the case row, shared the same way
+  Onyx.casesPeriod = CASES_PERIOD;
+  document.addEventListener("DOMContentLoaded", () => { if ($("case-view")) init(); });  // the staff page only
 })();

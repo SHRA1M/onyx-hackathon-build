@@ -218,3 +218,39 @@ body.customer { height: 100vh; height: 100dvh; display: flex; flex-direction: co
   .customer #chat:not([hidden]):not(:has(> .controls > :not([hidden]))) { grid-template-columns: minmax(0, 1fr);
     column-gap: 0; grid-template-areas: "lines" "busy" "form" "note" "status"; }
 }
+
+/* Final order 40: the adviser desk, a third page. The banner on top, the thread of questions and answers in the rest of
+   the window (it scrolls inside, as the customer chat does), the question box at its foot. The link between /staff and
+   /adviser sits above each page's panels. Layout only: no colour, font or word. */
+.page-link { margin: 0 0 0.5rem; }
+.page-link a { font-weight: 600; }
+.adviser-desk #sign-in-form { max-width: 46rem; }
+.adviser-desk .from-desk { background: var(--bubble-out); border-color: var(--bubble-out); margin-inline: auto 0; }
+.adviser-desk .desk-answer { max-width: 85%; box-sizing: border-box; padding: 0 0.75rem 0.5rem; border-radius: 6px;
+  background: var(--bubble-in); border: 1px solid var(--line); margin-inline: 0 auto; }
+.adviser-desk .desk-answer .adviser { margin-top: 0.5rem; }
+.adviser-desk .desk-answer .adviser > p:first-child { margin-top: 0; }
+.adviser-desk #desk-chat .send-row label { margin: 0; }
+body.adviser-desk { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+.adviser-desk .banner { flex: none; }
+.adviser-desk main { flex: 1; min-height: 0; margin: 0; padding: 0.6rem 1rem; display: flex; flex-direction: column; }
+.adviser-desk main > * { flex: none; }
+.adviser-desk #desk-chat:not([hidden]) { flex: 1; min-height: 0; margin: 0; display: flex; flex-direction: column; }
+.adviser-desk #desk-chat > * { flex: none; }
+.adviser-desk #thread { flex: 1 1 auto; min-height: 6rem; max-height: none; overflow-y: scroll; margin: 0.5rem 0 0;
+  padding-inline-end: 0.4rem; }
+.adviser-desk #busy { margin: 0.4rem 0 0; }
+.adviser-desk #ask-form { margin-top: 0.5rem; }
+.adviser-desk #notice { margin: 0.3rem 0 0; min-height: 0; }
+.adviser-desk #notice:empty { display: none; }
+/* Final order 40c: the open customer chats in a column beside the desk chat (above it the thread would fall under its
+   floor at 1366 x 768). The page still fits the window; the column scrolls inside. Layout only: no colour, font or size. */
+.adviser-desk main { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; grid-template-rows: auto minmax(0, 1fr) auto;
+  column-gap: 1rem; max-width: 1440px; }
+.adviser-desk .page-link, .adviser-desk #notice { grid-column: 1 / -1; }
+.adviser-desk #sign-in-form { grid-column: 1 / -1; grid-row: 2; align-self: start; }
+.adviser-desk #desk-chat:not([hidden]) { grid-column: 1; grid-row: 2; }
+.adviser-desk #desk-chats:not([hidden]) { grid-column: 2; grid-row: 2; min-height: 0; margin: 0; overflow-y: auto; }
+.adviser-desk #desk-chats p { margin: 0 0 0.5rem; }
+.adviser-desk #desk-chats-note { color: var(--muted); margin: 0.5rem 0 0; }
+.adviser-desk #notice { grid-row: 3; }

@@ -1,0 +1,32 @@
+Final order 40c, step 1: fit check (printed before any edit), 2026-12-01
+
+1. Base: PR #63 is OPEN, not merged (base final-handover-one-chat). So branch final-adviser-desk-chats is cut from
+   the head of final-adviser-desk, 3908ba2 ("Wrap 2026-12-01: order 40 built"). Tracked changes: 0.
+2. Page words: Onyx.T reads /page_text.json, the file onyx/data/page_text.json (onyx/pages/common.js 10-12, 30-34).
+   104 entries. Existing keys:
+     open_case          {"en": "Open"}
+     no_cases           {"en": "No open cases."}
+     cases_heading      {"en": "Open cases, all open chats"}
+     link_cases         {"en": "Cases"}
+     link_adviser_desk  {"en": "Adviser desk"}
+   No key starting "desk_" exists.
+3. Staff list refresh: onyx/pages/staff.js 184, `timer = setInterval(poll, 1500)` in signedIn (178-185); poll (99-107)
+   calls GET /staff/api/cases, a 401 calls signedOut (171-176, clearInterval). Period 1500 ms.
+4. `location` on the staff page: no. grep "location" in staff.js, staff.html, common.js finds nothing.
+5. Readers of adviser.html, adviser.js, staff.js or the staff case list:
+   tests:
+     tests/test_adviser_desk_40.py::test_1 (GET /adviser and /static/adviser.js; 'id="sign-in-form"' in the page)
+     tests/test_adviser_desk_40.py::test_3 (the desk chat is not listed by GET /staff/api/cases)
+     tests/test_enter_sends_34.py::test_staff_page_enter_sends_with_the_same_key_checks (reads staff.js)
+     tests/test_server_25a.py::test_3 (GET /static/staff.js), ::test_page_text_holds_every_label... (all pages' keys)
+     tests/test_words_buttons_25b1.py::test_9 (reads staff.js), ::test_1 (page_text.json equals the strings files)
+     tests/test_look_mic_25b2.py::test_a7c[staff.html] (ids and data-text keys of staff.html; staff.html not changed here)
+   walk scripts (all click or read '#cases li' / '#cases li button'):
+     scripts/walk_words_buttons.py 171, scripts/walk_look_mic.py 88 (reads staff.js) and 182,
+     scripts/walk_beside_gap_36.py 93, scripts/walk_held_answer_36.py 55, scripts/shots_bigger_pages_38.py 129,
+     scripts/shots_handover_38b.py 57-70, 135, 145, scripts/shots_adviser_desk_40.py 53, 81 (/adviser).
+   So the row's markup (li, first text node, then one button) stays exactly as it is.
+
+Also read: GET /staff/api/cases (onyx/server.py 641-643) returns {"cases": open_cases(), "chats": [non-desk chat ids]};
+open_cases (489-491) skips desk chats and gives each case its chat, subscriber, lang. It carries what the list needs:
+no server change.
