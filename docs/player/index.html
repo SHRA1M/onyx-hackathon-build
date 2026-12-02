@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mizan: recorded test run V7</title>
+<link rel="stylesheet" href="player.css">
+</head>
+<body>
+<header class="banner">
+<p class="demo" id="fixed-1"></p>
+<p id="fixed-2"></p>
+</header>
+<main>
+<div class="top">
+<div class="switch" id="switch"></div>
+<h1 id="title" dir="auto"></h1>
+</div>
+<div class="where">
+<p class="skipped" id="skipped" hidden></p>
+<div class="caption-row"><h2 id="caption"></h2><span class="count" id="count"></span>
+<nav class="nav"><button id="back" class="plain" type="button"></button><button id="next" type="button"></button></nav></div>
+<p class="proof mono" id="proof"></p>
+</div>
+<div class="panes">
+<section class="panel pane" aria-labelledby="h-chat"><h2 id="h-chat"></h2><div id="chat"></div></section>
+<section class="panel pane" aria-labelledby="h-code"><h2 id="h-code"></h2><div id="code"></div></section>
+</div>
+<footer class="foot" id="foot"></footer>
+</main>
+<script src="data.js"></script>
+<script src="player.js"></script>
+</body>
+</html>
