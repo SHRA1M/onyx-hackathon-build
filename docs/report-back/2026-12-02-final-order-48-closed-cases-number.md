@@ -4,7 +4,7 @@
 2. One closed case: its line shows under the button. Two or more: the lines are folded away; a click opens them, a second click folds them.
 3. Found on the way and fixed in the same CSS file: at 1366 x 768 a closed case pushed the chat and the case details out of sight. The closed cases now have their own row.
 
-Order: `docs/work-orders/2026-12-02-final-order-48-closed-cases-number.md` (copied from `D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-48-closed-cases-number-2026-12-02.md`). Branch `final-closed-cases-number`, worktree `D:\Projects\engineering\onyx-pages`, cut from `origin/final` `a5bbcc0`. PR: __PR__ into `final`, not merged.
+Order: `docs/work-orders/2026-12-02-final-order-48-closed-cases-number.md` (copied from `D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-48-closed-cases-number-2026-12-02.md`). Branch `final-closed-cases-number`, worktree `D:\Projects\engineering\onyx-pages`, cut from `origin/final` `a5bbcc0`. PR: #69 into `final`, not merged.
 
 **Stops:** none was hit, so no stop was answered by anyone. The layout fix (point 3) is not a stop in the order; it is reported below as a departure for Iyas's look.
 
@@ -104,7 +104,7 @@ Shots, 1366 x 768:
 
 ### 8. Push and PR
 
-`origin/final` checked before the push: still `a5bbcc0`, not moved, so no merge was needed. Branch pushed; PR __PR__ into `final`. Not merged.
+`origin/final` checked before the push: still `a5bbcc0`, not moved, so no merge was needed. Branch pushed; PR #69 into `final`. Not merged.
 
 ## Open questions for hq
 
