@@ -103,7 +103,7 @@ Walk print `docs/report-back/order49/walk-49.txt`: every link's text, target, `t
 
 ### 8. Commit, push, PR #66
 
-COMMIT
+Commit `fa4b986` on `final-judges-page`, pushed (`39dcce0..fa4b986`). PR #66 has a comment naming the order and this report-back. Not merged by the session. This report-back's last fill-in (this line) is a second commit on top.
 
 ## What changed
 
