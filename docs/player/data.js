@@ -12,20 +12,152 @@ window.PLAYER_DATA = {
    "log": "runs/freeze-2026-11-30-v/unseen2/V7/ar/run1.jsonl",
    "parts": [
     {
+     "closing": "close_customer",
      "first": 0,
-     "name": "part_customer"
+     "name": "part_customer",
+     "opening": "open_customer"
     },
     {
+     "closing": "close_system",
      "first": 4,
-     "name": "part_system"
+     "name": "part_system",
+     "opening": "open_system"
     },
     {
+     "closing": "close_adviser",
      "first": 7,
-     "name": "part_adviser"
+     "name": "part_adviser",
+     "opening": "open_adviser"
     },
     {
+     "closing": "close_regulator",
      "first": 12,
-     "name": "part_regulator"
+     "name": "part_regulator",
+     "opening": "open_regulator"
+    }
+   ],
+   "screens": [
+    {
+     "lines": [
+      2
+     ],
+     "part": 1,
+     "skipped": 1,
+     "steps": [
+      0
+     ],
+     "type": "in"
+    },
+    {
+     "box": 0,
+     "complaint": true,
+     "lines": [
+      3,
+      4,
+      5
+     ],
+     "part": 1,
+     "skipped": 0,
+     "steps": [
+      1,
+      2,
+      3
+     ],
+     "type": "decide"
+    },
+    {
+     "lines": [
+      6
+     ],
+     "part": 2,
+     "skipped": 0,
+     "steps": [
+      4
+     ],
+     "type": "in"
+    },
+    {
+     "box": 0,
+     "complaint": false,
+     "lines": [
+      7,
+      8
+     ],
+     "part": 2,
+     "skipped": 0,
+     "steps": [
+      5,
+      6
+     ],
+     "type": "decide"
+    },
+    {
+     "lines": [
+      9
+     ],
+     "part": 3,
+     "skipped": 0,
+     "steps": [
+      7
+     ],
+     "type": "in"
+    },
+    {
+     "lines": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "n": 2,
+     "part": 3,
+     "skipped": 0,
+     "steps": [
+      8,
+      9,
+      10,
+      11
+     ],
+     "type": "adviser"
+    },
+    {
+     "lines": [
+      14
+     ],
+     "part": 4,
+     "skipped": 0,
+     "steps": [
+      12
+     ],
+     "type": "in"
+    },
+    {
+     "lines": [
+      15,
+      16
+     ],
+     "part": 4,
+     "skipped": 0,
+     "steps": [
+      13,
+      14
+     ],
+     "type": "broke"
+    },
+    {
+     "box": 1,
+     "complaint": false,
+     "lines": [
+      17,
+      18
+     ],
+     "part": 4,
+     "skipped": 0,
+     "steps": [
+      15,
+      16
+     ],
+     "type": "decide"
     }
    ],
    "steps": [
@@ -83,6 +215,28 @@ window.PLAYER_DATA = {
          {
           "p": "3:new_value/proposals/0/clause_ids/1",
           "t": "tdra-cpr-v2-en:3.3"
+         }
+        ],
+        "named": [
+         {
+          "label": {
+           "p": "rules:cpr-26-7-2/label",
+           "t": "CPR 26.7.2"
+          },
+          "quote": {
+           "p": "rules:cpr-26-7-2/quote",
+           "t": "preclude the use of non-human agents by Licensees in conversations with Consumers regarding Consumer Complaints"
+          }
+         },
+         {
+          "label": {
+           "p": "rules:cpr-3-3/label",
+           "t": "CPR 3.3"
+          },
+          "quote": {
+           "p": "rules:cpr-3-3/quote",
+           "t": "all information provided to Consumers shall, at the time it is provided, be complete, transparent, accurate, and truthful"
+          }
          }
         ],
         "plain": "verb_reply",
@@ -162,6 +316,28 @@ window.PLAYER_DATA = {
          {
           "p": "5:old_value/clause_ids/1",
           "t": "tdra-cpr-v2-en:3.3"
+         }
+        ],
+        "named": [
+         {
+          "label": {
+           "p": "rules:cpr-26-7-2/label",
+           "t": "CPR 26.7.2"
+          },
+          "quote": {
+           "p": "rules:cpr-26-7-2/quote",
+           "t": "preclude the use of non-human agents by Licensees in conversations with Consumers regarding Consumer Complaints"
+          }
+         },
+         {
+          "label": {
+           "p": "rules:cpr-3-3/label",
+           "t": "CPR 3.3"
+          },
+          "quote": {
+           "p": "rules:cpr-3-3/quote",
+           "t": "all information provided to Consumers shall, at the time it is provided, be complete, transparent, accurate, and truthful"
+          }
          }
         ],
         "verb": {
@@ -408,6 +584,28 @@ window.PLAYER_DATA = {
           "t": "tdra-cpr-v2-en:3.3"
          }
         ],
+        "named": [
+         {
+          "label": {
+           "p": "rules:cpr-22-1-1/label",
+           "t": "CPR 22.1.1"
+          },
+          "quote": {
+           "p": "rules:cpr-22-1-1/quote",
+           "t": "be preceded by an individual notice and appropriate warning to the Subscriber in advance of any resulting service interruption or disconnection"
+          }
+         },
+         {
+          "label": {
+           "p": "rules:cpr-3-3/label",
+           "t": "CPR 3.3"
+          },
+          "quote": {
+           "p": "rules:cpr-3-3/quote",
+           "t": "all information provided to Consumers shall, at the time it is provided, be complete, transparent, accurate, and truthful"
+          }
+         }
+        ],
         "plain": "verb_reply",
         "verb": {
          "p": "7:new_value/proposals/0/verb",
@@ -453,6 +651,28 @@ window.PLAYER_DATA = {
          {
           "p": "8:old_value/clause_ids/1",
           "t": "tdra-cpr-v2-en:3.3"
+         }
+        ],
+        "named": [
+         {
+          "label": {
+           "p": "rules:cpr-22-1-1/label",
+           "t": "CPR 22.1.1"
+          },
+          "quote": {
+           "p": "rules:cpr-22-1-1/quote",
+           "t": "be preceded by an individual notice and appropriate warning to the Subscriber in advance of any resulting service interruption or disconnection"
+          }
+         },
+         {
+          "label": {
+           "p": "rules:cpr-3-3/label",
+           "t": "CPR 3.3"
+          },
+          "quote": {
+           "p": "rules:cpr-3-3/quote",
+           "t": "all information provided to Consumers shall, at the time it is provided, be complete, transparent, accurate, and truthful"
+          }
          }
         ],
         "verb": {
@@ -666,6 +886,28 @@ window.PLAYER_DATA = {
           "t": "tdra-cpr-v2-en:22.1.1"
          }
         ],
+        "named": [
+         {
+          "label": {
+           "p": "rules:pdpl-18-4/label",
+           "t": "PDPL 18(4)"
+          },
+          "quote": {
+           "p": "rules:pdpl-18-4/quote",
+           "t": "The Controller shall include the human element in reviewing automated processing decisions at the request of the Data Subject."
+          }
+         },
+         {
+          "label": {
+           "p": "rules:cpr-22-1-1/label",
+           "t": "CPR 22.1.1"
+          },
+          "quote": {
+           "p": "rules:cpr-22-1-1/quote",
+           "t": "be preceded by an individual notice and appropriate warning to the Subscriber in advance of any resulting service interruption or disconnection"
+          }
+         }
+        ],
         "plain": "verb_gap",
         "verb": {
          "p": "10:new_value/proposals/0/verb",
@@ -681,6 +923,28 @@ window.PLAYER_DATA = {
          {
           "p": "10:new_value/proposals/1/clause_ids/1",
           "t": "licence-2-2026:9.1"
+         }
+        ],
+        "named": [
+         {
+          "label": {
+           "p": "rules:cpr-26-7-2/label",
+           "t": "CPR 26.7.2"
+          },
+          "quote": {
+           "p": "rules:cpr-26-7-2/quote",
+           "t": "preclude the use of non-human agents by Licensees in conversations with Consumers regarding Consumer Complaints"
+          }
+         },
+         {
+          "label": {
+           "p": "rules:licence-9-1/label",
+           "t": "Licence 9.1"
+          },
+          "quote": {
+           "p": "rules:licence-9-1/quote",
+           "t": "The Licensee shall maintain adequate trained personnel to receive and respond promptly to complaints and disputes from Customers."
+          }
          }
         ],
         "plain": "verb_gap",
@@ -720,6 +984,28 @@ window.PLAYER_DATA = {
          {
           "p": "11:old_value/clause_ids/1",
           "t": "tdra-cpr-v2-en:22.1.1"
+         }
+        ],
+        "named": [
+         {
+          "label": {
+           "p": "rules:pdpl-18-4/label",
+           "t": "PDPL 18(4)"
+          },
+          "quote": {
+           "p": "rules:pdpl-18-4/quote",
+           "t": "The Controller shall include the human element in reviewing automated processing decisions at the request of the Data Subject."
+          }
+         },
+         {
+          "label": {
+           "p": "rules:cpr-22-1-1/label",
+           "t": "CPR 22.1.1"
+          },
+          "quote": {
+           "p": "rules:cpr-22-1-1/quote",
+           "t": "be preceded by an individual notice and appropriate warning to the Subscriber in advance of any resulting service interruption or disconnection"
+          }
          }
         ],
         "verb": {
@@ -778,6 +1064,28 @@ window.PLAYER_DATA = {
          {
           "p": "12:old_value/clause_ids/1",
           "t": "licence-2-2026:9.1"
+         }
+        ],
+        "named": [
+         {
+          "label": {
+           "p": "rules:cpr-26-7-2/label",
+           "t": "CPR 26.7.2"
+          },
+          "quote": {
+           "p": "rules:cpr-26-7-2/quote",
+           "t": "preclude the use of non-human agents by Licensees in conversations with Consumers regarding Consumer Complaints"
+          }
+         },
+         {
+          "label": {
+           "p": "rules:licence-9-1/label",
+           "t": "Licence 9.1"
+          },
+          "quote": {
+           "p": "rules:licence-9-1/quote",
+           "t": "The Licensee shall maintain adequate trained personnel to receive and respond promptly to complaints and disputes from Customers."
+          }
          }
         ],
         "verb": {
@@ -1051,6 +1359,19 @@ window.PLAYER_DATA = {
           "t": "tdra-cpr-v2-en:3.3"
          }
         ],
+        "named": [
+         null,
+         {
+          "label": {
+           "p": "rules:cpr-3-3/label",
+           "t": "CPR 3.3"
+          },
+          "quote": {
+           "p": "rules:cpr-3-3/quote",
+           "t": "all information provided to Consumers shall, at the time it is provided, be complete, transparent, accurate, and truthful"
+          }
+         }
+        ],
         "plain": null,
         "verb": {
          "p": "15:model_response/choices/0/message/tool_calls/0/function/name",
@@ -1141,6 +1462,19 @@ window.PLAYER_DATA = {
           "t": "tdra-cpr-v2-en:3.3"
          }
         ],
+        "named": [
+         null,
+         {
+          "label": {
+           "p": "rules:cpr-3-3/label",
+           "t": "CPR 3.3"
+          },
+          "quote": {
+           "p": "rules:cpr-3-3/quote",
+           "t": "all information provided to Consumers shall, at the time it is provided, be complete, transparent, accurate, and truthful"
+          }
+         }
+        ],
         "plain": "verb_reply",
         "verb": {
          "p": "17:new_value/proposals/0/verb",
@@ -1194,6 +1528,19 @@ window.PLAYER_DATA = {
          {
           "p": "18:old_value/clause_ids/1",
           "t": "tdra-cpr-v2-en:3.3"
+         }
+        ],
+        "named": [
+         null,
+         {
+          "label": {
+           "p": "rules:cpr-3-3/label",
+           "t": "CPR 3.3"
+          },
+          "quote": {
+           "p": "rules:cpr-3-3/quote",
+           "t": "all information provided to Consumers shall, at the time it is provided, be complete, transparent, accurate, and truthful"
+          }
          }
         ],
         "verb": {
@@ -1293,20 +1640,152 @@ window.PLAYER_DATA = {
    "log": "runs/freeze-2026-11-30-v/unseen2/V7/run1.jsonl",
    "parts": [
     {
+     "closing": "close_customer",
      "first": 0,
-     "name": "part_customer"
+     "name": "part_customer",
+     "opening": "open_customer"
     },
     {
+     "closing": "close_system",
      "first": 4,
-     "name": "part_system"
+     "name": "part_system",
+     "opening": "open_system"
     },
     {
+     "closing": "close_adviser",
      "first": 9,
-     "name": "part_adviser"
+     "name": "part_adviser",
+     "opening": "open_adviser"
     },
     {
+     "closing": "close_regulator",
      "first": 14,
-     "name": "part_regulator"
+     "name": "part_regulator",
+     "opening": "open_regulator"
+    }
+   ],
+   "screens": [
+    {
+     "lines": [
+      2
+     ],
+     "part": 1,
+     "skipped": 1,
+     "steps": [
+      0
+     ],
+     "type": "in"
+    },
+    {
+     "box": 0,
+     "complaint": true,
+     "lines": [
+      4,
+      5,
+      6
+     ],
+     "part": 1,
+     "skipped": 1,
+     "steps": [
+      1,
+      2,
+      3
+     ],
+     "type": "decide"
+    },
+    {
+     "lines": [
+      7
+     ],
+     "part": 2,
+     "skipped": 0,
+     "steps": [
+      4
+     ],
+     "type": "in"
+    },
+    {
+     "lines": [
+      8,
+      9
+     ],
+     "part": 2,
+     "skipped": 0,
+     "steps": [
+      5,
+      6
+     ],
+     "type": "broke"
+    },
+    {
+     "box": 1,
+     "complaint": false,
+     "lines": [
+      10,
+      11
+     ],
+     "part": 2,
+     "skipped": 0,
+     "steps": [
+      7,
+      8
+     ],
+     "type": "decide"
+    },
+    {
+     "lines": [
+      12
+     ],
+     "part": 3,
+     "skipped": 0,
+     "steps": [
+      9
+     ],
+     "type": "in"
+    },
+    {
+     "lines": [
+      13,
+      14,
+      15,
+      16
+     ],
+     "n": 2,
+     "part": 3,
+     "skipped": 0,
+     "steps": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "type": "adviser"
+    },
+    {
+     "lines": [
+      17
+     ],
+     "part": 4,
+     "skipped": 0,
+     "steps": [
+      14
+     ],
+     "type": "in"
+    },
+    {
+     "box": 0,
+     "complaint": false,
+     "lines": [
+      18,
+      19
+     ],
+     "part": 4,
+     "skipped": 0,
+     "steps": [
+      15,
+      16
+     ],
+     "type": "decide"
     }
    ],
    "steps": [
@@ -1368,6 +1847,38 @@ window.PLAYER_DATA = {
          {
           "p": "4:new_value/proposals/0/clause_ids/2",
           "t": "tdra-cpr-v2-en:26.14.2"
+         }
+        ],
+        "named": [
+         {
+          "label": {
+           "p": "rules:cpr-26-7-2/label",
+           "t": "CPR 26.7.2"
+          },
+          "quote": {
+           "p": "rules:cpr-26-7-2/quote",
+           "t": "preclude the use of non-human agents by Licensees in conversations with Consumers regarding Consumer Complaints"
+          }
+         },
+         {
+          "label": {
+           "p": "rules:cpr-26-13-2/label",
+           "t": "CPR 26.13.2"
+          },
+          "quote": {
+           "p": "rules:cpr-26-13-2/quote",
+           "t": "acknowledge the receipt of each Consumer Complaint by providing the complainant with a reference number"
+          }
+         },
+         {
+          "label": {
+           "p": "rules:cpr-26-14-2/label",
+           "t": "CPR 26.14.2"
+          },
+          "quote": {
+           "p": "rules:cpr-26-14-2/quote",
+           "t": "Licensees shall conclude Consumer Complaints within twenty (20) business days after receipt"
+          }
          }
         ],
         "plain": "verb_reply",
@@ -1451,6 +1962,38 @@ window.PLAYER_DATA = {
          {
           "p": "6:old_value/clause_ids/2",
           "t": "tdra-cpr-v2-en:26.14.2"
+         }
+        ],
+        "named": [
+         {
+          "label": {
+           "p": "rules:cpr-26-7-2/label",
+           "t": "CPR 26.7.2"
+          },
+          "quote": {
+           "p": "rules:cpr-26-7-2/quote",
+           "t": "preclude the use of non-human agents by Licensees in conversations with Consumers regarding Consumer Complaints"
+          }
+         },
+         {
+          "label": {
+           "p": "rules:cpr-26-13-2/label",
+           "t": "CPR 26.13.2"
+          },
+          "quote": {
+           "p": "rules:cpr-26-13-2/quote",
+           "t": "acknowledge the receipt of each Consumer Complaint by providing the complainant with a reference number"
+          }
+         },
+         {
+          "label": {
+           "p": "rules:cpr-26-14-2/label",
+           "t": "CPR 26.14.2"
+          },
+          "quote": {
+           "p": "rules:cpr-26-14-2/quote",
+           "t": "Licensees shall conclude Consumer Complaints within twenty (20) business days after receipt"
+          }
          }
         ],
         "verb": {
@@ -1694,6 +2237,48 @@ window.PLAYER_DATA = {
           "t": "tdra-cpr-v2-en:22.4"
          }
         ],
+        "named": [
+         {
+          "label": {
+           "p": "rules:cpr-22-1-1/label",
+           "t": "CPR 22.1.1"
+          },
+          "quote": {
+           "p": "rules:cpr-22-1-1/quote",
+           "t": "be preceded by an individual notice and appropriate warning to the Subscriber in advance of any resulting service interruption or disconnection"
+          }
+         },
+         {
+          "label": {
+           "p": "rules:cpr-22-1-2/label",
+           "t": "CPR 22.1.2"
+          },
+          "quote": {
+           "p": "rules:cpr-22-1-2/quote",
+           "t": "confine any service interruption or disconnection to the services concerned as far as is technically feasible"
+          }
+         },
+         {
+          "label": {
+           "p": "rules:cpr-22-2/label",
+           "t": "CPR 22.2"
+          },
+          "quote": {
+           "p": "rules:cpr-22-2/quote",
+           "t": "Licensees shall specify the necessary Subscriber actions required to avoid non-payment disconnection and all due dates"
+          }
+         },
+         {
+          "label": {
+           "p": "rules:cpr-22-4/label",
+           "t": "CPR 22.4"
+          },
+          "quote": {
+           "p": "rules:cpr-22-4/quote",
+           "t": "Licensees shall provide Subscribers with continued accessibility to emergency numbers during the phases of the dunning process"
+          }
+         }
+        ],
         "plain": null,
         "verb": {
          "p": "8:model_response/choices/0/message/tool_calls/0/function/name",
@@ -1788,6 +2373,28 @@ window.PLAYER_DATA = {
           "t": "tdra-cpr-v2-en:22.1.1"
          }
         ],
+        "named": [
+         {
+          "label": {
+           "p": "rules:cpr-24-5/label",
+           "t": "CPR 24.5"
+          },
+          "quote": {
+           "p": "rules:cpr-24-5/quote",
+           "t": "Licensees shall limit access to Subscriber Information to its trained and authorised personnel"
+          }
+         },
+         {
+          "label": {
+           "p": "rules:cpr-22-1-1/label",
+           "t": "CPR 22.1.1"
+          },
+          "quote": {
+           "p": "rules:cpr-22-1-1/quote",
+           "t": "be preceded by an individual notice and appropriate warning to the Subscriber in advance of any resulting service interruption or disconnection"
+          }
+         }
+        ],
         "plain": "verb_reply",
         "verb": {
          "p": "10:new_value/proposals/0/verb",
@@ -1841,6 +2448,28 @@ window.PLAYER_DATA = {
          {
           "p": "11:old_value/clause_ids/1",
           "t": "tdra-cpr-v2-en:22.1.1"
+         }
+        ],
+        "named": [
+         {
+          "label": {
+           "p": "rules:cpr-24-5/label",
+           "t": "CPR 24.5"
+          },
+          "quote": {
+           "p": "rules:cpr-24-5/quote",
+           "t": "Licensees shall limit access to Subscriber Information to its trained and authorised personnel"
+          }
+         },
+         {
+          "label": {
+           "p": "rules:cpr-22-1-1/label",
+           "t": "CPR 22.1.1"
+          },
+          "quote": {
+           "p": "rules:cpr-22-1-1/quote",
+           "t": "be preceded by an individual notice and appropriate warning to the Subscriber in advance of any resulting service interruption or disconnection"
+          }
          }
         ],
         "verb": {
@@ -2042,6 +2671,28 @@ window.PLAYER_DATA = {
           "t": "tdra-cpr-v2-en:22.1.1"
          }
         ],
+        "named": [
+         {
+          "label": {
+           "p": "rules:pdpl-18-4/label",
+           "t": "PDPL 18(4)"
+          },
+          "quote": {
+           "p": "rules:pdpl-18-4/quote",
+           "t": "The Controller shall include the human element in reviewing automated processing decisions at the request of the Data Subject."
+          }
+         },
+         {
+          "label": {
+           "p": "rules:cpr-22-1-1/label",
+           "t": "CPR 22.1.1"
+          },
+          "quote": {
+           "p": "rules:cpr-22-1-1/quote",
+           "t": "be preceded by an individual notice and appropriate warning to the Subscriber in advance of any resulting service interruption or disconnection"
+          }
+         }
+        ],
         "plain": "verb_gap",
         "verb": {
          "p": "13:new_value/proposals/0/verb",
@@ -2057,6 +2708,28 @@ window.PLAYER_DATA = {
          {
           "p": "13:new_value/proposals/1/clause_ids/1",
           "t": "licence-2-2026:9.1"
+         }
+        ],
+        "named": [
+         {
+          "label": {
+           "p": "rules:cpr-26-7-2/label",
+           "t": "CPR 26.7.2"
+          },
+          "quote": {
+           "p": "rules:cpr-26-7-2/quote",
+           "t": "preclude the use of non-human agents by Licensees in conversations with Consumers regarding Consumer Complaints"
+          }
+         },
+         {
+          "label": {
+           "p": "rules:licence-9-1/label",
+           "t": "Licence 9.1"
+          },
+          "quote": {
+           "p": "rules:licence-9-1/quote",
+           "t": "The Licensee shall maintain adequate trained personnel to receive and respond promptly to complaints and disputes from Customers."
+          }
          }
         ],
         "plain": "verb_gap",
@@ -2096,6 +2769,28 @@ window.PLAYER_DATA = {
          {
           "p": "14:old_value/clause_ids/1",
           "t": "tdra-cpr-v2-en:22.1.1"
+         }
+        ],
+        "named": [
+         {
+          "label": {
+           "p": "rules:pdpl-18-4/label",
+           "t": "PDPL 18(4)"
+          },
+          "quote": {
+           "p": "rules:pdpl-18-4/quote",
+           "t": "The Controller shall include the human element in reviewing automated processing decisions at the request of the Data Subject."
+          }
+         },
+         {
+          "label": {
+           "p": "rules:cpr-22-1-1/label",
+           "t": "CPR 22.1.1"
+          },
+          "quote": {
+           "p": "rules:cpr-22-1-1/quote",
+           "t": "be preceded by an individual notice and appropriate warning to the Subscriber in advance of any resulting service interruption or disconnection"
+          }
          }
         ],
         "verb": {
@@ -2154,6 +2849,28 @@ window.PLAYER_DATA = {
          {
           "p": "15:old_value/clause_ids/1",
           "t": "licence-2-2026:9.1"
+         }
+        ],
+        "named": [
+         {
+          "label": {
+           "p": "rules:cpr-26-7-2/label",
+           "t": "CPR 26.7.2"
+          },
+          "quote": {
+           "p": "rules:cpr-26-7-2/quote",
+           "t": "preclude the use of non-human agents by Licensees in conversations with Consumers regarding Consumer Complaints"
+          }
+         },
+         {
+          "label": {
+           "p": "rules:licence-9-1/label",
+           "t": "Licence 9.1"
+          },
+          "quote": {
+           "p": "rules:licence-9-1/quote",
+           "t": "The Licensee shall maintain adequate trained personnel to receive and respond promptly to complaints and disputes from Customers."
+          }
          }
         ],
         "verb": {
@@ -2436,6 +3153,19 @@ window.PLAYER_DATA = {
           "t": "tdra-cpr-v2-en:3.3"
          }
         ],
+        "named": [
+         null,
+         {
+          "label": {
+           "p": "rules:cpr-3-3/label",
+           "t": "CPR 3.3"
+          },
+          "quote": {
+           "p": "rules:cpr-3-3/quote",
+           "t": "all information provided to Consumers shall, at the time it is provided, be complete, transparent, accurate, and truthful"
+          }
+         }
+        ],
         "plain": "verb_reply",
         "verb": {
          "p": "18:new_value/proposals/0/verb",
@@ -2481,6 +3211,19 @@ window.PLAYER_DATA = {
          {
           "p": "19:old_value/clause_ids/1",
           "t": "tdra-cpr-v2-en:3.3"
+         }
+        ],
+        "named": [
+         null,
+         {
+          "label": {
+           "p": "rules:cpr-3-3/label",
+           "t": "CPR 3.3"
+          },
+          "quote": {
+           "p": "rules:cpr-3-3/quote",
+           "t": "all information provided to Consumers shall, at the time it is provided, be complete, transparent, accurate, and truthful"
+          }
          }
         ],
         "verb": {

@@ -92,3 +92,30 @@ ul.must li { padding: 0.15rem 0; overflow-wrap: anywhere; }
   color: var(--ink); font-size: 0.9rem; }
 .proofbox h2 { font-size: 1rem; }
 .proofbox .k { font-weight: 600; color: var(--navy); }
+/* order 43c: one screen fits the window and never moves the page; long text scrolls inside its own pane */
+html, body { height: 100%; }
+.stage { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+.banner { position: relative; flex: none; padding: 0.45rem 1rem; }
+.banner-row { display: flex; align-items: center; gap: 1rem; max-width: 1440px; margin: 0 auto; }
+.top-lines { flex: 1; min-width: 0; }
+.banner h1 { color: #ffffff; font-size: 1.15rem; margin: 0; overflow-wrap: anywhere; }
+.banner-row button { flex: none; margin: 0; }
+.about { position: absolute; left: 0; right: 0; top: 100%; z-index: 10; background: var(--navy); color: #ffffff;
+  padding: 0.6rem 1rem; border-bottom: 3px solid var(--gold); }
+.about p { max-width: 1440px; margin: 0.2rem auto; overflow-wrap: anywhere; }
+main.screen { flex: 1; min-height: 0; display: flex; flex-direction: column; width: 100%; margin: 0.5rem auto; }
+.story, .where, .ended { flex: none; }
+.story-row { display: flex; align-items: center; gap: 1rem; }
+.story-row p { flex: 1; margin: 0; }
+.switch button { margin: 0 0 0 0.4rem; font-size: 0.85rem; padding: 0.25rem 0.7rem; }
+.caption-row { align-items: center; }
+.caption-row .proof { flex: 1; min-width: 0; }
+.panes { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); align-items: stretch; }
+.pane { overflow-y: auto; }
+.ended { background: var(--panel); border: 1px solid var(--line); border-inline-start: 4px solid var(--gold);
+  border-radius: 6px; padding: 0.5rem 1rem; margin-top: 0.6rem; }
+.ended h2 { font-size: 1rem; margin: 0 0 0.2rem; }
+.ended p { margin: 0; font-size: 1.1rem; }
+.record .proof { margin-top: 0.6rem; }
+.foot { max-width: 1440px; margin: 0 auto; padding: 0.6rem 1rem 1rem; box-sizing: border-box; border-top: 0; }
+@media (max-width: 900px) { .stage { height: auto; overflow: visible; } .panes { grid-template-rows: none; } }

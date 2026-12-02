@@ -1,0 +1,67 @@
+en: part button '1. The customer' -> Screen 1 of 9 (Proof: log lines 2 of 19), Part 1 of 4, marked '1. The customer'
+en: part button '2. The fraud alert' -> Screen 3 of 9 (Proof: log lines 7 of 19), Part 2 of 4, marked '2. The fraud alert'
+en: part button '3. The adviser' -> Screen 6 of 9 (Proof: log lines 12 of 19), Part 3 of 4, marked '3. The adviser'
+en: part button '4. The regulator' -> Screen 8 of 9 (Proof: log lines 17 of 19), Part 4 of 4, marked '4. The regulator'
+en: About this test opened: visible True, lines on top now 6
+1920x1080 en: Screen 1 of 9 (Proof: log lines 2 of 19): stage 1080/1080 px, panes 772 px, bottom 1070, sideways False, top lines 2, bare codes []
+1920x1080 en: Screen 2 of 9 (Proof: log lines 4, 5, 6 of 19): stage 1080/1080 px, panes 642 px, bottom 1070, sideways False, top lines 2, bare codes []
+en: full record opened at Screen 2 of 9 (Proof: log lines 4, 5, 6 of 19): visible True, control 'Hide the full record'
+1920x1080 en: Screen 3 of 9 (Proof: log lines 7 of 19): stage 1080/1080 px, panes 772 px, bottom 1070, sideways False, top lines 2, bare codes []
+1920x1080 en: Screen 4 of 9 (Proof: log lines 8, 9 of 19): stage 1080/1080 px, panes 772 px, bottom 1070, sideways False, top lines 2, bare codes []
+1920x1080 en: Screen 5 of 9 (Proof: log lines 10, 11 of 19): stage 1080/1080 px, panes 642 px, bottom 1070, sideways False, top lines 2, bare codes []
+1920x1080 en: Screen 6 of 9 (Proof: log lines 12 of 19): stage 1080/1080 px, panes 772 px, bottom 1070, sideways False, top lines 2, bare codes []
+1920x1080 en: Screen 7 of 9 (Proof: log lines 13, 14, 15, 16 of 19): stage 1080/1080 px, panes 675 px, bottom 1070, sideways False, top lines 2, bare codes []
+1920x1080 en: Screen 8 of 9 (Proof: log lines 17 of 19): stage 1080/1080 px, panes 772 px, bottom 1070, sideways False, top lines 2, bare codes []
+1920x1080 en: Screen 9 of 9 (Proof: log lines 18, 19 of 19): stage 1080/1080 px, panes 642 px, bottom 1070, sideways False, top lines 2, bare codes []
+1920x1080 en: 9 screens walked by Next to 'Screen 9 of 9 (Proof: log lines 18, 19 of 19)'; scroll before and after Next and Back equal on every screen
+ar: part button '1. The customer' -> Screen 1 of 9 (Proof: log lines 2 of 18), Part 1 of 4, marked '1. The customer'
+ar: part button '2. The fraud alert' -> Screen 3 of 9 (Proof: log lines 6 of 18), Part 2 of 4, marked '2. The fraud alert'
+ar: part button '3. The adviser' -> Screen 5 of 9 (Proof: log lines 9 of 18), Part 3 of 4, marked '3. The adviser'
+ar: part button '4. The regulator' -> Screen 7 of 9 (Proof: log lines 14 of 18), Part 4 of 4, marked '4. The regulator'
+ar: About this test opened: visible True, lines on top now 6
+1920x1080 ar: Screen 1 of 9 (Proof: log lines 2 of 18): stage 1080/1080 px, panes 772 px, bottom 1070, sideways False, top lines 2, bare codes []
+1920x1080 ar: Screen 2 of 9 (Proof: log lines 3, 4, 5 of 18): stage 1080/1080 px, panes 642 px, bottom 1070, sideways False, top lines 2, bare codes []
+ar: full record opened at Screen 2 of 9 (Proof: log lines 3, 4, 5 of 18): visible True, control 'Hide the full record'
+1920x1080 ar: Screen 3 of 9 (Proof: log lines 6 of 18): stage 1080/1080 px, panes 772 px, bottom 1070, sideways False, top lines 2, bare codes []
+1920x1080 ar: Screen 4 of 9 (Proof: log lines 7, 8 of 18): stage 1080/1080 px, panes 642 px, bottom 1070, sideways False, top lines 2, bare codes []
+1920x1080 ar: Screen 5 of 9 (Proof: log lines 9 of 18): stage 1080/1080 px, panes 772 px, bottom 1070, sideways False, top lines 2, bare codes []
+1920x1080 ar: Screen 6 of 9 (Proof: log lines 10, 11, 12, 13 of 18): stage 1080/1080 px, panes 675 px, bottom 1070, sideways False, top lines 2, bare codes []
+1920x1080 ar: Screen 7 of 9 (Proof: log lines 14 of 18): stage 1080/1080 px, panes 772 px, bottom 1070, sideways False, top lines 2, bare codes []
+1920x1080 ar: Screen 8 of 9 (Proof: log lines 15, 16 of 18): stage 1080/1080 px, panes 772 px, bottom 1070, sideways False, top lines 2, bare codes []
+1920x1080 ar: Screen 9 of 9 (Proof: log lines 17, 18 of 18): stage 1080/1080 px, panes 642 px, bottom 1070, sideways False, top lines 2, bare codes []
+1920x1080 ar: 9 screens walked by Next to 'Screen 9 of 9 (Proof: log lines 17, 18 of 18)'; scroll before and after Next and Back equal on every screen
+1366x768 en: Screen 1 of 9 (Proof: log lines 2 of 19): stage 768/768 px, panes 460 px, bottom 758, sideways False, top lines 2, bare codes []
+1366x768 en: Screen 2 of 9 (Proof: log lines 4, 5, 6 of 19): stage 768/768 px, panes 330 px, bottom 758, sideways False, top lines 2, bare codes []
+1366x768 en: Screen 3 of 9 (Proof: log lines 7 of 19): stage 768/768 px, panes 460 px, bottom 758, sideways False, top lines 2, bare codes []
+1366x768 en: Screen 4 of 9 (Proof: log lines 8, 9 of 19): stage 768/768 px, panes 460 px, bottom 758, sideways False, top lines 2, bare codes []
+1366x768 en: Screen 5 of 9 (Proof: log lines 10, 11 of 19): stage 768/768 px, panes 330 px, bottom 758, sideways False, top lines 2, bare codes []
+1366x768 en: Screen 6 of 9 (Proof: log lines 12 of 19): stage 768/768 px, panes 460 px, bottom 758, sideways False, top lines 2, bare codes []
+1366x768 en: Screen 7 of 9 (Proof: log lines 13, 14, 15, 16 of 19): stage 768/768 px, panes 330 px, bottom 758, sideways False, top lines 2, bare codes []
+1366x768 en: Screen 8 of 9 (Proof: log lines 17 of 19): stage 768/768 px, panes 460 px, bottom 758, sideways False, top lines 2, bare codes []
+1366x768 en: Screen 9 of 9 (Proof: log lines 18, 19 of 19): stage 768/768 px, panes 330 px, bottom 758, sideways False, top lines 2, bare codes []
+1366x768 en: 9 screens walked by Next to 'Screen 9 of 9 (Proof: log lines 18, 19 of 19)'; scroll before and after Next and Back equal on every screen
+1366x768 ar: Screen 1 of 9 (Proof: log lines 2 of 18): stage 768/768 px, panes 460 px, bottom 758, sideways False, top lines 2, bare codes []
+1366x768 ar: Screen 2 of 9 (Proof: log lines 3, 4, 5 of 18): stage 768/768 px, panes 330 px, bottom 758, sideways False, top lines 2, bare codes []
+1366x768 ar: Screen 3 of 9 (Proof: log lines 6 of 18): stage 768/768 px, panes 460 px, bottom 758, sideways False, top lines 2, bare codes []
+1366x768 ar: Screen 4 of 9 (Proof: log lines 7, 8 of 18): stage 768/768 px, panes 330 px, bottom 758, sideways False, top lines 2, bare codes []
+1366x768 ar: Screen 5 of 9 (Proof: log lines 9 of 18): stage 768/768 px, panes 460 px, bottom 758, sideways False, top lines 2, bare codes []
+1366x768 ar: Screen 6 of 9 (Proof: log lines 10, 11, 12, 13 of 18): stage 768/768 px, panes 330 px, bottom 758, sideways False, top lines 2, bare codes []
+1366x768 ar: Screen 7 of 9 (Proof: log lines 14 of 18): stage 768/768 px, panes 460 px, bottom 758, sideways False, top lines 2, bare codes []
+1366x768 ar: Screen 8 of 9 (Proof: log lines 15, 16 of 18): stage 768/768 px, panes 460 px, bottom 758, sideways False, top lines 2, bare codes []
+1366x768 ar: Screen 9 of 9 (Proof: log lines 17, 18 of 18): stage 768/768 px, panes 330 px, bottom 758, sideways False, top lines 2, bare codes []
+1366x768 ar: 9 screens walked by Next to 'Screen 9 of 9 (Proof: log lines 17, 18 of 18)'; scroll before and after Next and Back equal on every screen
+shot docs/report-back/order43c-shots/en-screen-1.png (1920 x 1080, Screen 1 of 9 (Proof: log lines 2 of 19); Plex loaded: True)
+shot docs/report-back/order43c-shots/en-screen-2.png (1920 x 1080, Screen 2 of 9 (Proof: log lines 4, 5, 6 of 19); Plex loaded: True)
+shot docs/report-back/order43c-shots/en-screen-3.png (1920 x 1080, Screen 3 of 9 (Proof: log lines 7 of 19); Plex loaded: True)
+shot docs/report-back/order43c-shots/en-screen-4.png (1920 x 1080, Screen 4 of 9 (Proof: log lines 8, 9 of 19); Plex loaded: True)
+shot docs/report-back/order43c-shots/en-screen-5.png (1920 x 1080, Screen 5 of 9 (Proof: log lines 10, 11 of 19); Plex loaded: True)
+shot docs/report-back/order43c-shots/en-screen-6.png (1920 x 1080, Screen 6 of 9 (Proof: log lines 12 of 19); Plex loaded: True)
+shot docs/report-back/order43c-shots/en-screen-7.png (1920 x 1080, Screen 7 of 9 (Proof: log lines 13, 14, 15, 16 of 19); Plex loaded: True)
+shot docs/report-back/order43c-shots/en-screen-8.png (1920 x 1080, Screen 8 of 9 (Proof: log lines 17 of 19); Plex loaded: True)
+shot docs/report-back/order43c-shots/en-screen-9.png (1920 x 1080, Screen 9 of 9 (Proof: log lines 18, 19 of 19); Plex loaded: True)
+shot docs/report-back/order43c-shots/en-screen-2-record-open.png (1920 x 1080, Screen 2 of 9 (Proof: log lines 4, 5, 6 of 19); Plex loaded: True)
+shot docs/report-back/order43c-shots/en-proof-box.png (1920 x 1080, Screen 9 of 9 (Proof: log lines 18, 19 of 19); Plex loaded: True)
+shot docs/report-back/order43c-shots/ar-screen-2-first-decision.png (1920 x 1080, Screen 2 of 9 (Proof: log lines 3, 4, 5 of 18); Plex loaded: True)
+shot docs/report-back/order43c-shots/ar-screen-8-broken-reply.png (1920 x 1080, Screen 8 of 9 (Proof: log lines 15, 16 of 18); Plex loaded: True)
+shot docs/report-back/order43c-shots/en-screen-1-1366.png (1366 x 768, Screen 1 of 9 (Proof: log lines 2 of 19); Plex loaded: True)
+walk done: 0 problems (console errors, failed loads, fit, scroll, top lines, bare codes, parts, About, full record)
