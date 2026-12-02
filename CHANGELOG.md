@@ -4,6 +4,7 @@ One entry per fix: date, what broke, what changed.
 
 ## 2026-12-02
 
+- Final order 42c with its stop 1 ruling (Fable, 2026-12-02; Iyas's second look): the judges' page showed the gap-spotting figure (10 of 14), "92 of 97" with no words saying what it meant, a map with no coordinator, a foreign rules table nobody could read, and the heading "Box in Iyas's picture". The gap figure and the sweep line are off the page (report and annex unchanged); 92 of 97 shows as "95%" with its meaning; the map has the coordinator in the middle and five numbered arrows; the foreign rules table gives the country or body in bold, the source as a link (new tab), the clause numbers and where it is used; four wordings fixed. All through `scripts/build_judges_42.py`; tests in `tests/test_judges_42.py`.
 - Final order 42b (Fable, 2026-12-01; Iyas's look at order 42 v2): the judges' page opened every section as one long run of tables, with nothing to look at first. Each section now opens with a short line and its tiles or drawing (the Y.3172 row in Standards, the system map in Agents and reuse), and every block of order 42 v2 sits unchanged, in order, inside a fold with "Open all" and "Close all"; tests `tests/test_judges_42.py` (42b part), walk and shots `docs/report-back/order42b-shots/`.
 
 ## 2026-12-01

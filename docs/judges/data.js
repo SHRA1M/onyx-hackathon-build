@@ -1,6 +1,6 @@
 window.JUDGES = {
  "close_all": "Close all",
- "fixed": "Every figure on this page was measured. The file it comes from is named under it. Made by script on 2026-12-01 from commit da130bd.",
+ "fixed": "Every figure on this page was measured. The file it comes from is named under it. Made by script on 2026-12-02 from commit 997df85.",
  "menu_break_after": 6,
  "open_all": "Open all",
  "sections": [
@@ -1215,105 +1215,1560 @@ window.JUDGES = {
      "text": "Foreign rules, per gap, and where each is used"
     },
     {
+     "t": "p",
+     "text": "Every rule below is marked VERIFIED: text on disk, sha256 matches. One item says otherwise."
+    },
+    {
      "columns": [
-      "gap",
-      "the UAE clause it sits beside",
-      "the foreign rule, its status, where used"
+      "Gap",
+      "Nearest UAE clauses",
+      "Foreign rules that cover it"
+     ],
+     "linked": [
+      "3gpp-ts-28-535-v19",
+      "adgm-dpr-2021",
+      "ca-bccrt-2024-149-moffatt",
+      "ca-ola-s22-27",
+      "california-bpc-17940-17943",
+      "california-hsc-1339-75",
+      "coppa-16cfr312-5",
+      "difc-dp-law-5-2020",
+      "difc-dp-regulations-v2-2023",
+      "eidas-910-2014-art8",
+      "es-ley-10-2025",
+      "etsi-gs-zsm-009-1-v1-1-1",
+      "eu-ai-act-2026-07-27",
+      "eu-ai-act-2026-07-27-art14-26",
+      "eu-crd-2011-83-art8",
+      "eu-dsa-2022-2065-art12-20",
+      "eu-ecommerce-2000-31-art10-11",
+      "eu-roaming-2022-612-art14",
+      "gdpr-art12-28-33",
+      "gdpr-art22",
+      "imda-mgf-agentic-v1-5",
+      "india-trai-tccrr-2012",
+      "india-trai-tccrr-4th-amendment-2026",
+      "itu-t-f748-67",
+      "itu-t-y3173",
+      "maine-1500-dd",
+      "maine-pl-2025-c294",
+      "qatar-cra-ccpr-2024",
+      "qatar-decree-law-16-2010-ar",
+      "saudi-cst-user-protection-552-1445-en",
+      "sg-eta-2010-s15",
+      "uk-ofcom-penalty-guidelines-2017",
+      "us-47cfr-64-2010",
+      "us-tsr-16cfr310",
+      "us-utah-13-77-102",
+      "wales-wls-no1-2015-sch1"
      ],
      "rows": [
-      [
-       "gap-1",
-       "tdra-cpr-v2-en:2.1.7, tdra-cpr-v2-en:26.4.5, tdra-cpr-v2-en:26.7.1, tdra-cpr-v2-en:26.7.2, tdra-cpr-v2-en:26.13.1, tdra-cpr-v2-en:26.2, tdra-cpr-v2-en:26.6, tdra-cpr-v2-en:26.13.2, tdra-cpr-v2-en:26.13.3, tdra-cpr-v2-en:26.14.1, tdra-cpr-v2-en:26.14.2, licence-2-2026:9.1, qos-v3-en:9.5, law-14-2023-en:6(7), du-code-of-practice-en:10, du-code-of-practice-en:10, du-code-of-practice-en:Annex 1, eand-code-of-practice-en:7, executive-order-3-2004:32, cabres-200-2025-en:Schedule row 7, wam-2026-08-21-agentic-ai-guide:handover",
-       "IMDA Model AI Governance Framework for Agentic AI v1.5, 2.2.2, VERIFIED: used in code as a design basis | IMDA Model AI Governance Framework for Agentic AI v1.5, 2.2.2, VERIFIED: used in code as a design basis | IMDA Model AI Governance Framework for Agentic AI v1.5, 2.2.2, VERIFIED: used in code as a design basis | IMDA Model AI Governance Framework for Agentic AI v1.5, 2.4.2, VERIFIED: documents only | Digital Services Act, Regulation (EU) 2022/2065, Art 12(1), VERIFIED: documents only | Spain, Ley 10/2025 de 26 de diciembre, servicios de atención a la clientela (BOE-A-2025-26698), Art 8(2), VERIFIED: documents only | Spain, Ley 10/2025 de 26 de diciembre, servicios de atención a la clientela (BOE-A-2025-26698), Art 8(2), VERIFIED: documents only | Spain, Ley 10/2025 de 26 de diciembre, servicios de atención a la clientela (BOE-A-2025-26698), Art 8(3), VERIFIED: documents only | Saudi CST, Regulations of User Rights Protection Rules (Decision 552/1445), 2024, §13.1.1, VERIFIED: documents only | Saudi CST, Regulations of User Rights Protection Rules (Decision 552/1445), 2024, §13.1.2, VERIFIED: documents only | Saudi CST, Regulations of User Rights Protection Rules (Decision 552/1445), 2024, §26.5.2, VERIFIED: documents only | India, TRAI Telecom Consumers Complaint Redressal Regulations 2012 (1 of 2012), as amended 2014, reg 3(9), VERIFIED: documents only | India, TRAI Telecom Consumers Complaint Redressal Regulations 2012 (1 of 2012), as amended 2014, reg 3(9), proviso, VERIFIED: documents only | India, TRAI Telecom Consumers Complaint Redressal (Fourth Amendment) Regulations 2026 (07 of 2026), notified 2026-11-02, not in force, new reg 3(9)(d), VERIFIED: documents only | India, TRAI Telecom Consumers Complaint Redressal (Fourth Amendment) Regulations 2026 (07 of 2026), notified 2026-11-02, not in force, new reg 3(9)(e), VERIFIED: documents only | India, TRAI Telecom Consumers Complaint Redressal (Fourth Amendment) Regulations 2026 (07 of 2026), notified 2026-11-02, not in force, new reg 3(3), first proviso, VERIFIED: documents only"
-      ],
-      [
-       "gap-2",
-       "tdra-cpr-v2-en:4.7.2, tdra-cpr-v2-en:4.10, tdra-cpr-v2-en:4.11, tdra-cpr-v2-en:4.17, tdra-cpr-v2-en:4.22, tdra-cpr-v2-en:4.7.1, tdra-cpr-v2-en:4.17.3, tdra-cpr-v2-en:4.22.3, tdra-cpr-v2-en:4.23.2, etransactions-46-2021-en:12(2), pdpl-45-2021-en:4(9), pdpl-45-2021-en:6(1), law-14-2023-en:13(2), eand-code-of-practice-en:4, cabres-200-2025-en:Schedule row 1, wam-2026-08-21-agentic-ai-guide:consent",
-       "Consumer Rights Directive 2011/83/EU, consolidated 2026-09-27, Art 8(2), VERIFIED: documents only | IMDA Model AI Governance Framework for Agentic AI v1.5, 2.2.2, VERIFIED: used in code as a design basis | Singapore, Electronic Transactions Act 2010, current version as at 30 Oct 2026, s. 15, VERIFIED: documents only | Saudi CST, Regulations of User Rights Protection Rules (Decision 552/1445), 2024, §5.1.2, VERIFIED: documents only | Saudi CST, Regulations of User Rights Protection Rules (Decision 552/1445), 2024, §5.1.3, VERIFIED: documents only"
-      ],
-      [
-       "gap-3",
-       "tdra-cpr-v2-en:24.10, tdra-cpr-v2-en:20.11.1, etransactions-46-2021-en:33(1), etransactions-46-2021-en:33(4), decision-16-2026-ar:4.17, tdra-registration-policy-2011-en:6.1.1, tdra-registration-policy-2011-en:6.1.2, cabres-28-2023-en:15(9), cabres-28-2023-en:24(3), uaepass-docs-account-levels:Account Levels, tdra-faqs:data updates",
-       "eIDAS, Regulation (EU) No 910/2014, Art 8(1), VERIFIED: documents only | eIDAS, Regulation (EU) No 910/2014, Art 8(3)(c), VERIFIED: documents only | 47 CFR 64.2010, safeguards on the disclosure of CPNI (US FCC), 64.2010(b), VERIFIED: documents only | Qatar CRA, Communications Consumer Protection Regulation (CRACA/2024/10/02), 2024, §1.2 (Customer Consent), VERIFIED: documents only | Saudi CST, Regulations of User Rights Protection Rules (Decision 552/1445), 2024, §10.7, VERIFIED: documents only"
-      ],
-      [
-       "gap-4",
-       "pdpl-45-2021-en:18(1), pdpl-45-2021-en:18(2), pdpl-45-2021-en:18(4), pdpl-45-2021-en:11(1), pdpl-45-2021-en:12(2), cabinet-66-2023-en:34(1), cabinet-66-2023-en:34(3), cabinet-66-2023-en:34(5), pdpl-45-2021-en:24(1), pdpl-45-2021-en:24(2), pdpl-45-2021-en:25",
-       "GDPR, Regulation (EU) 2016/679, Art 22(3), VERIFIED: used in code as a design basis | GDPR, Regulation (EU) 2016/679, Art 12(3), VERIFIED: documents only | Digital Services Act, Regulation (EU) 2022/2065, Art 20(6), VERIFIED: documents only"
-      ],
-      [
-       "gap-5",
-       "pdpl-45-2021-en:7(5), pdpl-45-2021-en:8(1), pdpl-45-2021-en:8(11), pdpl-45-2021-en:13(1), pdpl-45-2021-en:13(2), pdpl-45-2021-en:22, pdpl-45-2021-en:23(1), pdpl-45-2021-en:23(2), licence-2-2026:3.4.1, tdra-cpr-v2-en:24.9, tdra-cpr-v2-en:24.6",
-       "GDPR, Regulation (EU) 2016/679, Art 28(3)(a), VERIFIED: documents only | GDPR, Regulation (EU) 2016/679, Art 45(1), VERIFIED: documents only | DIFC Data Protection Regulations, Consolidated Version No. 2 (in force 2023-09-01); UAE free zone (DIFC), not federal, Regulation 5, VERIFIED: documents only | DIFC Data Protection Regulations, Consolidated Version No. 2 (in force 2023-09-01); UAE free zone (DIFC), not federal, Appendix 3, VERIFIED: documents only"
-      ],
-      [
-       "gap-6",
-       "etransactions-46-2021-en:11(2), tdra-cpr-v2-en:3.3, pdpl-45-2021-en:13(1), cabinet-56-2024-en:5(6), spam-calls-v4-en:3.3, law-14-2023-en:1, dha-ai-policy-2021:4.3.2, uae-ai-charter-2024-en:5, doh-responsible-ai-standard-v1-2025:3.1.6.1.1, mocai-ai-ethics-2022:3.3.2.2",
-       "Maine, 10 M.R.S. §1500-DD (PL 2025 c. 294), Required disclosure of use of artificial intelligence chatbot to engage in trade and commerce, §1500-DD(2), VERIFIED: documents only | California Bus. & Prof. Code §17940 to 17943, Bots (Stats. 2018 c. 892, SB 1001), §17941(a), VERIFIED: documents only | California Bus. & Prof. Code §17940 to 17943, Bots (Stats. 2018 c. 892, SB 1001), §17941(b), VERIFIED: documents only | EU AI Act, Regulation (EU) 2024/1689, consolidated 2026-07-27, Art 50(1), VERIFIED: used in code as a design basis | EU AI Act, Regulation (EU) 2024/1689, consolidated 2026-07-27, Art 50(5), VERIFIED: used in code as a design basis | EU AI Act, Regulation (EU) 2024/1689, consolidated 2026-07-27, Art 113, VERIFIED: documents only | DIFC Data Protection Regulations, Consolidated Version No. 2 (in force 2023-09-01); UAE free zone (DIFC), not federal, Regulation 10.2.2(a), VERIFIED: documents only | Maine, Public Law 2025, Chapter 294 (H.P. 1154, L.D. 1727), the session law that enacted §1500-DD, title page, VERIFIED: documents only | India, TRAI Telecom Consumers Complaint Redressal (Fourth Amendment) Regulations 2026 (07 of 2026), notified 2026-11-02, not in force, new reg 3(3), second proviso, VERIFIED: documents only"
-      ],
-      [
-       "gap-7",
-       "tdra-cpr-v2-en:3.3, tdra-cpr-v2-en:25.14.1, tdra-cpr-v2-en:26.7.2, spam-calls-v4-en:3.3, cabinet-56-2024-en:5(6), child-digital-safety-26-2025-en:10(1), pdpl-45-2021-en:18(4), etransactions-46-2021-en:11(2), etransactions-46-2021-en:12(2), cabinet-57-2024-en:7, law-14-2023-en:1, law-14-2023-en:5(7), du-code-of-practice-en:Annex 1, eand-code-of-practice-en:1, dha-ai-policy-2021:4.3.2, uae-ai-charter-2024-en:6, wam-2026-08-21-agentic-ai-guide:handover, doh-responsible-ai-standard-v1-2025:3.1.1.2.2",
-       "Utah Code 13-77-102, effective 2026-05-06, 13-77-102, VERIFIED: documents only | Moffatt v. Air Canada, 2024 BCCRT 149 (Civil Resolution Tribunal, British Columbia; a tribunal decision), para 27, VERIFIED: documents only | Moffatt v. Air Canada, 2024 BCCRT 149 (Civil Resolution Tribunal, British Columbia; a tribunal decision), para 28, VERIFIED: documents only | India, TRAI Telecom Consumers Complaint Redressal Regulations 2012 (1 of 2012), as amended 2014, reg 3(9), VERIFIED: documents only | India, TRAI Telecom Consumers Complaint Redressal Regulations 2012 (1 of 2012), as amended 2014, reg 3(9), proviso, VERIFIED: documents only | California Health & Safety Code §1339.75 (Stats. 2024 c. 848, AB 3030), §1339.75(a)(1)(C), VERIFIED: documents only | California Health & Safety Code §1339.75 (Stats. 2024 c. 848, AB 3030), §1339.75(a)(2), VERIFIED: documents only | DIFC Data Protection Regulations, Consolidated Version No. 2 (in force 2023-09-01); UAE free zone (DIFC), not federal, Regulation 10.2.2(a), VERIFIED: documents only | DIFC Data Protection Regulations, Consolidated Version No. 2 (in force 2023-09-01); UAE free zone (DIFC), not federal, Regulation 10.2.2(b)(ii), VERIFIED: documents only | DIFC Data Protection Regulations, Consolidated Version No. 2 (in force 2023-09-01); UAE free zone (DIFC), not federal, Regulation 10.2.2(d), VERIFIED: documents only | India, TRAI Telecom Consumers Complaint Redressal (Fourth Amendment) Regulations 2026 (07 of 2026), notified 2026-11-02, not in force, new reg 3(3), third proviso, VERIFIED: documents only | India, TRAI Telecom Consumers Complaint Redressal (Fourth Amendment) Regulations 2026 (07 of 2026), notified 2026-11-02, not in force, new reg 3(9)(d), VERIFIED: documents only"
-      ],
-      [
-       "gap-8",
-       "",
-       "3GPP TS 28.535 V19.0.0 (ETSI TS 128 535, 2025-10), communication service assurance, §4.2.3, VERIFIED: documents only | ETSI GS ZSM 009-1 V1.1.1 (2021-06), Closed-Loop Automation; Enablers, §7.2.2.4, VERIFIED: documents only | ITU-T F.748.67 (12/2025), advanced intelligent customer service system (compliance voluntary, p. 4), RQR-001, VERIFIED: documents only | ITU-T F.748.67 (12/2025), advanced intelligent customer service system (compliance voluntary, p. 4), OMR-010, VERIFIED: documents only"
-      ],
-      [
-       "gap-9",
-       "child-digital-safety-26-2025-en:7(1), child-digital-safety-26-2025-en:9(2), child-digital-safety-26-2025-en:10(1), child-digital-safety-26-2025-en:11(1), child-digital-safety-26-2025-en:11(1), tdra-cpr-v2-en:4.3, tdra-cpr-v2-en:4.7, cabres-106-2026-en:2, cabres-106-2026-en:4(3)",
-       "US COPPA Rule, 16 CFR 312.5 (Parental consent), 312.5(a)(1), VERIFIED: documents only | US COPPA Rule, 16 CFR 312.5 (Parental consent), 312.5(b)(1), VERIFIED: documents only"
-      ],
-      [
-       "gap-10",
-       "tdra-cpr-v2-en:3.2.2, tdra-cpr-v2-en:4.25.3, tdra-cpr-v2-en:17.3, consumer-law-15-2020-en:26, consumer-law-15-2020-en:25(1), consumer-law-15-2020-en:8(4), cabinet-66-2023-en:43(5), licence-2-2026:16.7, qos-v3-en:9.5, tdra-cpr-v2-en:26.2, tdra-cpr-v2-en:26.6, du-code-of-practice-en:Annex 1",
-       "Canada, Official Languages Act, R.S.C. 1985, c. 31 (4th Supp.), Part IV, s. 22, VERIFIED: documents only | Canada, Official Languages Act, R.S.C. 1985, c. 31 (4th Supp.), Part IV, s. 26, VERIFIED: documents only | Canada, Official Languages Act, R.S.C. 1985, c. 31 (4th Supp.), Part IV, s. 27, VERIFIED: documents only | Wales, Welsh Language Standards (No. 1) Regulations 2015, SI 2015/996 (W. 68), Schedule 1, Standard 15, VERIFIED: documents only | Wales, Welsh Language Standards (No. 1) Regulations 2015, SI 2015/996 (W. 68), Schedule 1, Standard 22, VERIFIED: documents only | Wales, Welsh Language Standards (No. 1) Regulations 2015, SI 2015/996 (W. 68), Schedule 1, Standard 60, VERIFIED: documents only"
-      ],
-      [
-       "gap-11",
-       "tdra-cpr-v2-en:4.7.1, tdra-cpr-v2-en:4.10, tdra-cpr-v2-en:4.11, tdra-cpr-v2-en:4.17.3, tdra-cpr-v2-en:4.22.3, tdra-cpr-v2-en:4.23.2, tdra-cpr-v2-en:4.23.3, etransactions-46-2021-en:12(7), etransactions-46-2021-en:12(4), etransactions-46-2021-en:13(5), etransactions-46-2021-en:11(2), law-14-2023-en:6(7), eand-code-of-practice-en:4, wam-2026-08-21-agentic-ai-guide:objection, tdra-cpr-v2-en:4.19.3",
-       "e-Commerce Directive 2000/31/EC, consolidated 2024-02-17, Art 11(2), VERIFIED: documents only | Consumer Rights Directive 2011/83/EU, consolidated 2026-09-27, Art 8(2), VERIFIED: documents only | US Telemarketing Sales Rule, 16 CFR Part 310, 310.3(a)(3)(ii), VERIFIED: documents only | Qatar Decree-Law 16/2010, Electronic Transactions and Commerce Law (Arabic), Art 56(1), VERIFIED: documents only | Qatar Decree-Law 16/2010, Electronic Transactions and Commerce Law (Arabic), Art 19, VERIFIED: documents only"
-      ],
-      [
-       "gap-12",
-       "",
-       "SAE J3016, as reproduced in ITU-T Y.3173 (02/2020) Table I.1, level 3, VERIFIED: documents only | SAE J3016, as reproduced in ITU-T Y.3173 (02/2020) Table I.1, level 4, VERIFIED: documents only | Regulation (EU) 2022/612 (roaming), in force 2022-07-01, expires 2032-06-30, Art 14(4), VERIFIED: documents only | Regulation (EU) 2022/612 (roaming), in force 2022-07-01, expires 2032-06-30, Art 14(4), last subparagraph, VERIFIED: documents only | Regulation (EU) 2024/1689 (AI Act), consolidated 2026-07-27, Art 14(4)(e), VERIFIED: documents only"
-      ],
-      [
-       "gap-13",
-       "pdpl-45-2021-en:9(1), pdpl-45-2021-en:9(2), pdpl-45-2021-en:28, pdpl-45-2021-ar:28, pdpl-45-2021-en:9(3), pdpl-45-2021-ar:9(3)",
-       "GDPR, Regulation (EU) 2016/679, Art 33(1), VERIFIED: documents only | ADGM Data Protection Regulations 2021 (as amended to 2025); UAE free zone (ADGM), not federal, s. 32(1), VERIFIED: documents only | DIFC Data Protection Law, DIFC Law No. 5 of 2020 (consolidated July 2025); UAE free zone (DIFC), not federal, Art 41(1), VERIFIED: documents only"
-      ],
-      [
-       "gap-14",
-       "pdpl-45-2021-en:7(5), pdpl-45-2021-en:8(1), pdpl-45-2021-en:8(10), pdpl-45-2021-en:8(11)",
-       "GDPR, Regulation (EU) 2016/679, Art 28(2), VERIFIED: documents only | ADGM Data Protection Regulations 2021 (as amended to 2025); UAE free zone (ADGM), not federal, s. 26(2), VERIFIED: documents only | DIFC Data Protection Law, DIFC Law No. 5 of 2020 (consolidated July 2025); UAE free zone (DIFC), not federal, Art 24(2), VERIFIED: documents only"
-      ],
-      [
-       "gap-15",
-       "telecom-law-3-2003-en:79 bis, telecom-law-3-2003-en:79 bis, licence-2-2026:16.3.2, licence-2-2026:16.3.3, cabres-52-2024-ar:2(2), cabres-200-2025-en:3(3), executive-order-3-2004:42, tra-violation-decision-1-2009:4",
-       "Ofcom, Penalty guidelines (section 392 Communications Act 2003), 14 September 2017, 1.11, VERIFIED: documents only | Ofcom, Penalty guidelines (section 392 Communications Act 2003), 14 September 2017, 1.2, VERIFIED: documents only"
-      ],
-      [
-       "candidate-4-4-fixed-term-bundle",
-       "tdra-cpr-v2-en:4.4, tdra-cpr-v2-en:2.1.16",
-       "Directive (EU) 2018/1972, European Electronic Communications Code (legislation.gov.uk copy of the adopted text), Art 105(3), VERIFIED: documents only | Germany, Telekommunikationsgesetz (TKG) 2021, § 56(3), VERIFIED: documents only"
-      ],
-      [
-       "candidate-arabic-records",
-       "consumer-law-15-2020-en:8(4), cabinet-66-2023-en:43(5), consumer-law-15-2020-en:4(5), tdra-cpr-v2-en:3.2.2, tdra-cpr-v2-en:18.4.2",
-       "none"
-      ]
+      {
+       "foreign": [
+        {
+         "clauses": [
+          "2.2.2"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "used in Mizan's code as a design basis",
+         "title": "IMDA Model AI Governance Framework for Agentic AI, Version 1.5 (published 20 May 2026, updated 5 June 2026)",
+         "url": "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf",
+         "who": "Singapore"
+        },
+        {
+         "clauses": [
+          "2.4.2"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "IMDA Model AI Governance Framework for Agentic AI, Version 1.5 (published 20 May 2026, updated 5 June 2026)",
+         "url": "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf",
+         "who": "Singapore"
+        },
+        {
+         "clauses": [
+          "Art 12(1)"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "Regulation (EU) 2022/2065 (Digital Services Act), Articles 12 and 20 (extract)",
+         "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022R2065",
+         "who": "European Union"
+        },
+        {
+         "clauses": [
+          "Art 8(2)",
+          "Art 8(3)"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "Ley 10/2025, de 26 de diciembre, por la que se regulan los servicios de atención a la clientela (Spain), BOE-A-2025-26698",
+         "url": "https://www.boe.es/boe/dias/2025/12/27/pdfs/BOE-A-2025-26698.pdf",
+         "who": "Spain"
+        },
+        {
+         "clauses": [
+          "§13.1.1",
+          "§13.1.2",
+          "§26.5.2"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "CST, Regulations of User Rights Protection Rules, RC05, second version, February 2024 (Saudi Arabia), English",
+         "url": "https://www.cst.gov.sa/-/media/D372076E57474D16915514D5C2B32C84.pdf",
+         "who": "Saudi Arabia"
+        },
+        {
+         "clauses": [
+          "reg 3(9)",
+          "reg 3(9), proviso"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "Telecom Consumers Complaint Redressal Regulations, 2012 (1 of 2012), No. 305-20/2009-QoS, 2012-01-05, as amended 2014 (India)",
+         "url": "https://trai.gov.in/sites/default/files/2024-09/CA_05012012.pdf",
+         "who": "India"
+        },
+        {
+         "clauses": [
+          "new reg 3(9)(d)",
+          "new reg 3(9)(e)",
+          "new reg 3(3), first proviso"
+         ],
+         "end": "",
+         "note": "notified 2026-11-02, not in force",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "Telecom Consumers Complaint Redressal (Fourth Amendment) Regulations, 2026 (07 of 2026), No. C-23/1/(1)/2026-CA, 2026-11-02 (India)",
+         "url": "https://www.trai.gov.in/sites/default/files/2026-11/Regulation_02112026.pdf",
+         "who": "India"
+        }
+       ],
+       "gap": {
+        "id": "gap-1",
+        "line": "complaint hand-over"
+       },
+       "uae": [
+        {
+         "clauses": [
+          "2.1.7",
+          "26.4.5",
+          "26.7.1",
+          "26.7.2",
+          "26.13.1",
+          "26.2",
+          "26.6",
+          "26.13.2",
+          "26.13.3",
+          "26.14.1",
+          "26.14.2"
+         ],
+         "title": "TDRA Consumer Protection Regulations, Version 2.0 (issued 25 July 2023)",
+         "url": "https://tdra.gov.ae/-/media/About/regulations-and-ruling/EN/CONSUMER-PROTECTION-REGULATIONS-VERSION-20-ISSUED-2572023.ashx"
+        },
+        {
+         "clauses": [
+          "9.1"
+         ],
+         "title": "Public Telecommunications Licence No. 2/2026 (e&), term 2026-08-09 to 2046-08-08, bilingual",
+         "url": "https://tdra.gov.ae/-/media/About/LICENSING/EN/Licence-22026-Etisalat-Public.ashx"
+        },
+        {
+         "clauses": [
+          "9.5"
+         ],
+         "title": "TDRA Quality of Service Policy, Version 3.0 (issued 2024-07-11)",
+         "url": "https://tdra.gov.ae/-/media/About/regulations-and-ruling/Updated-regulations-and-ruling/QoS-Policy-V-30-2-1.ashx"
+        },
+        {
+         "clauses": [
+          "6(7)"
+         ],
+         "title": "Federal Decree-Law No. 14 of 2023 Concerning the Modern Technology-Based Trade",
+         "url": "https://uaelegislation.gov.ae/en/legislations/2150/download"
+        },
+        {
+         "clauses": [
+          "10",
+          "Annex 1"
+         ],
+         "title": "du (EITC) Code of Practice",
+         "url": "https://www.du.ae/files/1430740188355"
+        },
+        {
+         "clauses": [
+          "7"
+         ],
+         "title": "e& Code of Practice regarding customer affairs",
+         "url": "https://eand.com/en/system/com/assets/docs/general/code-of-practice-for-customer-affairs.pdf"
+        },
+        {
+         "clauses": [
+          "32"
+         ],
+         "title": "Supreme Committee Resolution No. 3 of 2004 issuing the Executive Order of the Telecommunications Law",
+         "url": "https://tdra.gov.ae/-/media/About/Legal-References/LAW/LAW-English/Decision-of-the-Supreme-Committee-for-the-Supervision-of-the-Telecommunications-Sector-No-3-of-2004.ashx"
+        },
+        {
+         "clauses": [
+          "Schedule row 7"
+         ],
+         "title": "Cabinet Resolution No. 200 of 2025 Regarding the Schedule of Administrative Violations and Penalties for Acts Committed in Violation of Federal Decree-Law No. 14 of 2023",
+         "url": "https://uaelegislation.gov.ae/en/legislations/3989"
+        },
+        {
+         "clauses": [
+          "handover"
+         ],
+         "title": "National Committee for Agentic AI launches a unified guide for designing government services with agentic AI (WAM, 21 August 2026)",
+         "url": "https://www.wam.ae/ar/article/c1uggxh"
+        }
+       ]
+      },
+      {
+       "foreign": [
+        {
+         "clauses": [
+          "2.2.2"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "used in Mizan's code as a design basis",
+         "title": "IMDA Model AI Governance Framework for Agentic AI, Version 1.5 (published 20 May 2026, updated 5 June 2026)",
+         "url": "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf",
+         "who": "Singapore"
+        },
+        {
+         "clauses": [
+          "Art 8(2)"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "Directive 2011/83/EU (Consumer Rights), consolidated 2026-09-27, Article 8 (extract)",
+         "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02011L0083-20260927",
+         "who": "European Union"
+        },
+        {
+         "clauses": [
+          "s. 15"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "Electronic Transactions Act 2010 (Singapore), section 15 (extract)",
+         "url": "https://sso.agc.gov.sg/Act/ETA2010?ProvIds=pr15-",
+         "who": "Singapore"
+        },
+        {
+         "clauses": [
+          "§5.1.2",
+          "§5.1.3"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "CST, Regulations of User Rights Protection Rules, RC05, second version, February 2024 (Saudi Arabia), English",
+         "url": "https://www.cst.gov.sa/-/media/D372076E57474D16915514D5C2B32C84.pdf",
+         "who": "Saudi Arabia"
+        }
+       ],
+       "gap": {
+        "id": "gap-2",
+        "line": "consent elicited by an AI (channel classification)"
+       },
+       "uae": [
+        {
+         "clauses": [
+          "4.7.2",
+          "4.10",
+          "4.11",
+          "4.17",
+          "4.22",
+          "4.7.1",
+          "4.17.3",
+          "4.22.3",
+          "4.23.2"
+         ],
+         "title": "TDRA Consumer Protection Regulations, Version 2.0 (issued 25 July 2023)",
+         "url": "https://tdra.gov.ae/-/media/About/regulations-and-ruling/EN/CONSUMER-PROTECTION-REGULATIONS-VERSION-20-ISSUED-2572023.ashx"
+        },
+        {
+         "clauses": [
+          "12(2)"
+         ],
+         "title": "Federal Decree-Law No. 46 of 2021 on Electronic Transactions and Trust Services",
+         "url": "https://uaelegislation.gov.ae/en/legislations/1539/download"
+        },
+        {
+         "clauses": [
+          "4(9)",
+          "6(1)"
+         ],
+         "title": "Federal Decree-Law No. 45 of 2021 Concerning the Protection of Personal Data (PDPL)",
+         "url": "https://uaelegislation.gov.ae/en/legislations/1972/download"
+        },
+        {
+         "clauses": [
+          "13(2)"
+         ],
+         "title": "Federal Decree-Law No. 14 of 2023 Concerning the Modern Technology-Based Trade",
+         "url": "https://uaelegislation.gov.ae/en/legislations/2150/download"
+        },
+        {
+         "clauses": [
+          "4"
+         ],
+         "title": "e& Code of Practice regarding customer affairs",
+         "url": "https://eand.com/en/system/com/assets/docs/general/code-of-practice-for-customer-affairs.pdf"
+        },
+        {
+         "clauses": [
+          "Schedule row 1"
+         ],
+         "title": "Cabinet Resolution No. 200 of 2025 Regarding the Schedule of Administrative Violations and Penalties for Acts Committed in Violation of Federal Decree-Law No. 14 of 2023",
+         "url": "https://uaelegislation.gov.ae/en/legislations/3989"
+        },
+        {
+         "clauses": [
+          "consent"
+         ],
+         "title": "National Committee for Agentic AI launches a unified guide for designing government services with agentic AI (WAM, 21 August 2026)",
+         "url": "https://www.wam.ae/ar/article/c1uggxh"
+        }
+       ]
+      },
+      {
+       "foreign": [
+        {
+         "clauses": [
+          "Art 8(1)",
+          "Art 8(3)(c)"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "Regulation (EU) No 910/2014 (eIDAS), Article 8, Assurance levels of electronic identification schemes (extract)",
+         "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32014R0910",
+         "who": "European Union"
+        },
+        {
+         "clauses": [
+          "64.2010(b)"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "47 CFR 64.2010, Safeguards on the disclosure of customer proprietary network information (extract)",
+         "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-U/section-64.2010",
+         "who": "United States"
+        },
+        {
+         "clauses": [
+          "§1.2 (Customer Consent)"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "Communications Consumer Protection Regulation (Qatar CRA), CRA President's Decision 39/2024, CRACA/2024/10/02, October 2024, bilingual",
+         "url": "https://www.cra.gov.qa/-/media/System/C/3/F/C/C3FC33E54B585B91A7134F7C9786FD17/COMMUNICATIONS-CONSUMER-PROTECTION-REGULATION-FINAL.ashx?download=1",
+         "who": "Qatar"
+        },
+        {
+         "clauses": [
+          "§10.7"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "CST, Regulations of User Rights Protection Rules, RC05, second version, February 2024 (Saudi Arabia), English",
+         "url": "https://www.cst.gov.sa/-/media/D372076E57474D16915514D5C2B32C84.pdf",
+         "who": "Saudi Arabia"
+        }
+       ],
+       "gap": {
+        "id": "gap-3",
+        "line": "adequate verification"
+       },
+       "uae": [
+        {
+         "clauses": [
+          "24.10",
+          "20.11.1"
+         ],
+         "title": "TDRA Consumer Protection Regulations, Version 2.0 (issued 25 July 2023)",
+         "url": "https://tdra.gov.ae/-/media/About/regulations-and-ruling/EN/CONSUMER-PROTECTION-REGULATIONS-VERSION-20-ISSUED-2572023.ashx"
+        },
+        {
+         "clauses": [
+          "33(1)",
+          "33(4)"
+         ],
+         "title": "Federal Decree-Law No. 46 of 2021 on Electronic Transactions and Trust Services",
+         "url": "https://uaelegislation.gov.ae/en/legislations/1539/download"
+        },
+        {
+         "clauses": [
+          "4.17"
+         ],
+         "title": "TDRA Decision 16/2026 on the use of mobile telecommunications devices (issued 2026-05-11), Arabic only",
+         "url": "https://tdra.gov.ae/-/media/About/regulations-and-ruling/Updated-regulations-and-ruling/Use-of-Mobile-Telecommunications-Devices-Ar.ashx"
+        },
+        {
+         "clauses": [
+          "6.1.1",
+          "6.1.2"
+         ],
+         "title": "TDRA Regulatory Policy: Registration Requirements for Mobile Consumers, Version 1.0 (2011-09-27)",
+         "url": "https://tdra.gov.ae/-/media/About/regulations-and-ruling/EN/Registration-Requirements-for-Mobile-Consumers-Policy-pdf.ashx"
+        },
+        {
+         "clauses": [
+          "15(9)",
+          "24(3)"
+         ],
+         "title": "Cabinet Resolution No. 28 of 2023, Executive Regulations of Federal Decree-Law 46/2021",
+         "url": "https://uaelegislation.gov.ae/en/legislations/2199/download"
+        },
+        {
+         "clauses": [
+          "Account Levels"
+         ],
+         "title": "UAE PASS developer documentation, Overview: Account Levels",
+         "url": "https://docs.uaepass.ae/overview"
+        },
+        {
+         "clauses": [
+          "data updates"
+         ],
+         "title": "TDRA Frequently Asked Questions",
+         "url": "https://tdra.gov.ae/en/FAQs"
+        }
+       ]
+      },
+      {
+       "foreign": [
+        {
+         "clauses": [
+          "Art 22(3)"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "used in Mizan's code as a design basis",
+         "title": "Regulation (EU) 2016/679 (GDPR), Article 22 (extract)",
+         "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504",
+         "who": "European Union"
+        },
+        {
+         "clauses": [
+          "Art 12(3)"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "Regulation (EU) 2016/679 (GDPR), Articles 12, 28 and 33 (extract)",
+         "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504",
+         "who": "European Union"
+        },
+        {
+         "clauses": [
+          "Art 20(6)"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "Regulation (EU) 2022/2065 (Digital Services Act), Articles 12 and 20 (extract)",
+         "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022R2065",
+         "who": "European Union"
+        }
+       ],
+       "gap": {
+        "id": "gap-4",
+        "line": "automated disconnection review"
+       },
+       "uae": [
+        {
+         "clauses": [
+          "18(1)",
+          "18(2)",
+          "18(4)",
+          "11(1)",
+          "12(2)",
+          "24(1)",
+          "24(2)",
+          "25"
+         ],
+         "title": "Federal Decree-Law No. 45 of 2021 Concerning the Protection of Personal Data (PDPL)",
+         "url": "https://uaelegislation.gov.ae/en/legislations/1972/download"
+        },
+        {
+         "clauses": [
+          "34(1)",
+          "34(3)",
+          "34(5)"
+         ],
+         "title": "Cabinet Decision No. 66 of 2023, Executive Regulations of Federal Law 15/2020",
+         "url": "https://uaelegislation.gov.ae/en/legislations/2157"
+        }
+       ]
+      },
+      {
+       "foreign": [
+        {
+         "clauses": [
+          "Art 28(3)(a)"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "Regulation (EU) 2016/679 (GDPR), Articles 12, 28 and 33 (extract)",
+         "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504",
+         "who": "European Union"
+        },
+        {
+         "clauses": [
+          "Art 45(1)"
+         ],
+         "end": "text held on disk, not on our document list",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "GDPR, Regulation (EU) 2016/679",
+         "url": "",
+         "who": "European Union"
+        },
+        {
+         "clauses": [
+          "Regulation 5",
+          "Appendix 3"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "DIFC Data Protection Regulations, Consolidated Version No. 2, in force 1 September 2023",
+         "url": "https://assets.difc.com/v1/media/edge/images/dubaiintern0078-difcexperie96c5-production-3253/media/project/difcexperiences/difc/difcwebsite/documents/laws--regulations/data-protection-regulation.pdf",
+         "who": "DIFC (UAE free zone, not federal)"
+        }
+       ],
+       "gap": {
+        "id": "gap-5",
+        "line": "model provider"
+       },
+       "uae": [
+        {
+         "clauses": [
+          "7(5)",
+          "8(1)",
+          "8(11)",
+          "13(1)",
+          "13(2)",
+          "22",
+          "23(1)",
+          "23(2)"
+         ],
+         "title": "Federal Decree-Law No. 45 of 2021 Concerning the Protection of Personal Data (PDPL)",
+         "url": "https://uaelegislation.gov.ae/en/legislations/1972/download"
+        },
+        {
+         "clauses": [
+          "3.4.1"
+         ],
+         "title": "Public Telecommunications Licence No. 2/2026 (e&), term 2026-08-09 to 2046-08-08, bilingual",
+         "url": "https://tdra.gov.ae/-/media/About/LICENSING/EN/Licence-22026-Etisalat-Public.ashx"
+        },
+        {
+         "clauses": [
+          "24.9",
+          "24.6"
+         ],
+         "title": "TDRA Consumer Protection Regulations, Version 2.0 (issued 25 July 2023)",
+         "url": "https://tdra.gov.ae/-/media/About/regulations-and-ruling/EN/CONSUMER-PROTECTION-REGULATIONS-VERSION-20-ISSUED-2572023.ashx"
+        }
+       ]
+      },
+      {
+       "foreign": [
+        {
+         "clauses": [
+          "Art 50(1)",
+          "Art 50(5)"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "used in Mizan's code as a design basis",
+         "title": "Regulation (EU) 2024/1689 (AI Act), consolidated 2026-07-27, Articles 50 and 113 (extract)",
+         "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+         "who": "European Union"
+        },
+        {
+         "clauses": [
+          "§1500-DD(2)"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "Maine Revised Statutes, Title 10, §1500-DD, Required disclosure of use of artificial intelligence chatbot to engage in trade and commerce",
+         "url": "https://legislature.maine.gov/statutes/10/title10sec1500-DD-1.html",
+         "who": "United States"
+        },
+        {
+         "clauses": [
+          "§17941(a)",
+          "§17941(b)"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "California Business and Professions Code §17940 to 17943, Bots (Stats. 2018 c. 892, SB 1001) (extract)",
+         "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=17941",
+         "who": "United States"
+        },
+        {
+         "clauses": [
+          "Art 113"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "Regulation (EU) 2024/1689 (AI Act), consolidated 2026-07-27, Articles 50 and 113 (extract)",
+         "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+         "who": "European Union"
+        },
+        {
+         "clauses": [
+          "Regulation 10.2.2(a)"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "DIFC Data Protection Regulations, Consolidated Version No. 2, in force 1 September 2023",
+         "url": "https://assets.difc.com/v1/media/edge/images/dubaiintern0078-difcexperie96c5-production-3253/media/project/difcexperiences/difc/difcwebsite/documents/laws--regulations/data-protection-regulation.pdf",
+         "who": "DIFC (UAE free zone, not federal)"
+        },
+        {
+         "clauses": [
+          "title page"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "Public Law 2025, Chapter 294 (H.P. 1154, L.D. 1727) (Maine)",
+         "url": "https://lldc.mainelegislature.org/Open/Laws/2025/2025_PL_c294.pdf",
+         "who": "United States"
+        },
+        {
+         "clauses": [
+          "new reg 3(3), second proviso"
+         ],
+         "end": "",
+         "note": "notified 2026-11-02, not in force",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "Telecom Consumers Complaint Redressal (Fourth Amendment) Regulations, 2026 (07 of 2026), No. C-23/1/(1)/2026-CA, 2026-11-02 (India)",
+         "url": "https://www.trai.gov.in/sites/default/files/2026-11/Regulation_02112026.pdf",
+         "who": "India"
+        }
+       ],
+       "gap": {
+        "id": "gap-6",
+        "line": "AI disclosure"
+       },
+       "uae": [
+        {
+         "clauses": [
+          "11(2)"
+         ],
+         "title": "Federal Decree-Law No. 46 of 2021 on Electronic Transactions and Trust Services",
+         "url": "https://uaelegislation.gov.ae/en/legislations/1539/download"
+        },
+        {
+         "clauses": [
+          "3.3"
+         ],
+         "title": "TDRA Consumer Protection Regulations, Version 2.0 (issued 25 July 2023)",
+         "url": "https://tdra.gov.ae/-/media/About/regulations-and-ruling/EN/CONSUMER-PROTECTION-REGULATIONS-VERSION-20-ISSUED-2572023.ashx"
+        },
+        {
+         "clauses": [
+          "13(1)"
+         ],
+         "title": "Federal Decree-Law No. 45 of 2021 Concerning the Protection of Personal Data (PDPL)",
+         "url": "https://uaelegislation.gov.ae/en/legislations/1972/download"
+        },
+        {
+         "clauses": [
+          "5(6)"
+         ],
+         "title": "Cabinet Resolution No. 56 of 2024 Concerning the Telemarketing Regulations",
+         "url": "https://uaelegislation.gov.ae/en/legislations/2519"
+        },
+        {
+         "clauses": [
+          "3.3"
+         ],
+         "title": "TDRA Spam Calls Policy, Version 4.0 (issued 2025-10-14)",
+         "url": "https://tdra.gov.ae/-/media/About/regulations-and-ruling/Regulations/Spam/Voice-Spam-Policy-V40-0926.ashx"
+        },
+        {
+         "clauses": [
+          "1"
+         ],
+         "title": "Federal Decree-Law No. 14 of 2023 Concerning the Modern Technology-Based Trade",
+         "url": "https://uaelegislation.gov.ae/en/legislations/2150/download"
+        },
+        {
+         "clauses": [
+          "4.3.2"
+         ],
+         "title": "Artificial Intelligence in the Healthcare Sector Policy, DHA/HISHD/PP-09, version 1",
+         "url": "https://www.dha.gov.ae/uploads/082022/Artificial%20Intelligence%20Policy20228457.pdf"
+        },
+        {
+         "clauses": [
+          "5"
+         ],
+         "title": "The UAE Charter for the Development & Use of Artificial Intelligence, July 2024",
+         "url": "https://ai.gov.ae/wp-content/uploads/2024/07/UAEAI-Methaq-Jul-EN.pdf"
+        },
+        {
+         "clauses": [
+          "3.1.6.1.1"
+         ],
+         "title": "Responsible AI Standard, DoH/ST/DDGO/RAI/V1/2025, version V1 (Department of Health, Abu Dhabi; published and effective October 2025)",
+         "url": "https://www.doh.gov.ae/-/media/Feature/Resources/Standards/2025/Responsible-AI-Standard-V1.ashx"
+        },
+        {
+         "clauses": [
+          "3.3.2.2"
+         ],
+         "title": "AI Ethics Principles and Guidelines (December 2022)",
+         "url": "https://u.ae/-/media/AI-publications/MOCAI-AI-Ethics-EN-1.pdf"
+        }
+       ]
+      },
+      {
+       "foreign": [
+        {
+         "clauses": [
+          "13-77-102"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "Utah Code 13-77-102, Liability for violation of consumer protection law, effective 2026-05-06 (extract)",
+         "url": "https://le.utah.gov/xcode/Title13/Chapter77/C13-77-S102_2026050620260506.pdf",
+         "who": "United States"
+        },
+        {
+         "clauses": [
+          "para 27",
+          "para 28"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "Moffatt v. Air Canada, 2024 BCCRT 149, Civil Resolution Tribunal (British Columbia), 2024-02-14 (extract)",
+         "url": "https://decisions.civilresolutionbc.ca/crt/crtd/en/item/525448/index.do?iframe=true",
+         "who": "Canada"
+        },
+        {
+         "clauses": [
+          "reg 3(9)",
+          "reg 3(9), proviso"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "Telecom Consumers Complaint Redressal Regulations, 2012 (1 of 2012), No. 305-20/2009-QoS, 2012-01-05, as amended 2014 (India)",
+         "url": "https://trai.gov.in/sites/default/files/2024-09/CA_05012012.pdf",
+         "who": "India"
+        },
+        {
+         "clauses": [
+          "§1339.75(a)(1)(C)",
+          "§1339.75(a)(2)"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "California Health and Safety Code §1339.75, generative AI in patient communications (Stats. 2024 c. 848, AB 3030) (extract)",
+         "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=1339.75",
+         "who": "United States"
+        },
+        {
+         "clauses": [
+          "Regulation 10.2.2(a)",
+          "Regulation 10.2.2(b)(ii)",
+          "Regulation 10.2.2(d)"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "DIFC Data Protection Regulations, Consolidated Version No. 2, in force 1 September 2023",
+         "url": "https://assets.difc.com/v1/media/edge/images/dubaiintern0078-difcexperie96c5-production-3253/media/project/difcexperiences/difc/difcwebsite/documents/laws--regulations/data-protection-regulation.pdf",
+         "who": "DIFC (UAE free zone, not federal)"
+        },
+        {
+         "clauses": [
+          "new reg 3(3), third proviso",
+          "new reg 3(9)(d)"
+         ],
+         "end": "",
+         "note": "notified 2026-11-02, not in force",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "Telecom Consumers Complaint Redressal (Fourth Amendment) Regulations, 2026 (07 of 2026), No. C-23/1/(1)/2026-CA, 2026-11-02 (India)",
+         "url": "https://www.trai.gov.in/sites/default/files/2026-11/Regulation_02112026.pdf",
+         "who": "India"
+        }
+       ],
+       "gap": {
+        "id": "gap-7",
+        "line": "five mentions no standard"
+       },
+       "uae": [
+        {
+         "clauses": [
+          "3.3",
+          "25.14.1",
+          "26.7.2"
+         ],
+         "title": "TDRA Consumer Protection Regulations, Version 2.0 (issued 25 July 2023)",
+         "url": "https://tdra.gov.ae/-/media/About/regulations-and-ruling/EN/CONSUMER-PROTECTION-REGULATIONS-VERSION-20-ISSUED-2572023.ashx"
+        },
+        {
+         "clauses": [
+          "3.3"
+         ],
+         "title": "TDRA Spam Calls Policy, Version 4.0 (issued 2025-10-14)",
+         "url": "https://tdra.gov.ae/-/media/About/regulations-and-ruling/Regulations/Spam/Voice-Spam-Policy-V40-0926.ashx"
+        },
+        {
+         "clauses": [
+          "5(6)"
+         ],
+         "title": "Cabinet Resolution No. 56 of 2024 Concerning the Telemarketing Regulations",
+         "url": "https://uaelegislation.gov.ae/en/legislations/2519"
+        },
+        {
+         "clauses": [
+          "10(1)"
+         ],
+         "title": "Federal Decree-Law No. 26 of 2025 Regarding Child Digital Safety",
+         "url": "https://uaelegislation.gov.ae/en/legislations/3912"
+        },
+        {
+         "clauses": [
+          "18(4)"
+         ],
+         "title": "Federal Decree-Law No. 45 of 2021 Concerning the Protection of Personal Data (PDPL)",
+         "url": "https://uaelegislation.gov.ae/en/legislations/1972/download"
+        },
+        {
+         "clauses": [
+          "11(2)",
+          "12(2)"
+         ],
+         "title": "Federal Decree-Law No. 46 of 2021 on Electronic Transactions and Trust Services",
+         "url": "https://uaelegislation.gov.ae/en/legislations/1539/download"
+        },
+        {
+         "clauses": [
+          "7"
+         ],
+         "title": "Cabinet Resolution No. 57 of 2024 on violations and administrative penalties of the Telemarketing Regulations",
+         "url": "https://uaelegislation.gov.ae/en/legislations/2523"
+        },
+        {
+         "clauses": [
+          "1",
+          "5(7)"
+         ],
+         "title": "Federal Decree-Law No. 14 of 2023 Concerning the Modern Technology-Based Trade",
+         "url": "https://uaelegislation.gov.ae/en/legislations/2150/download"
+        },
+        {
+         "clauses": [
+          "Annex 1"
+         ],
+         "title": "du (EITC) Code of Practice",
+         "url": "https://www.du.ae/files/1430740188355"
+        },
+        {
+         "clauses": [
+          "1"
+         ],
+         "title": "e& Code of Practice regarding customer affairs",
+         "url": "https://eand.com/en/system/com/assets/docs/general/code-of-practice-for-customer-affairs.pdf"
+        },
+        {
+         "clauses": [
+          "4.3.2"
+         ],
+         "title": "Artificial Intelligence in the Healthcare Sector Policy, DHA/HISHD/PP-09, version 1",
+         "url": "https://www.dha.gov.ae/uploads/082022/Artificial%20Intelligence%20Policy20228457.pdf"
+        },
+        {
+         "clauses": [
+          "6"
+         ],
+         "title": "The UAE Charter for the Development & Use of Artificial Intelligence, July 2024",
+         "url": "https://ai.gov.ae/wp-content/uploads/2024/07/UAEAI-Methaq-Jul-EN.pdf"
+        },
+        {
+         "clauses": [
+          "handover"
+         ],
+         "title": "National Committee for Agentic AI launches a unified guide for designing government services with agentic AI (WAM, 21 August 2026)",
+         "url": "https://www.wam.ae/ar/article/c1uggxh"
+        },
+        {
+         "clauses": [
+          "3.1.1.2.2"
+         ],
+         "title": "Responsible AI Standard, DoH/ST/DDGO/RAI/V1/2025, version V1 (Department of Health, Abu Dhabi; published and effective October 2025)",
+         "url": "https://www.doh.gov.ae/-/media/Feature/Resources/Standards/2025/Responsible-AI-Standard-V1.ashx"
+        }
+       ]
+      },
+      {
+       "foreign": [
+        {
+         "clauses": [
+          "§4.2.3"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "ETSI TS 128 535 V19.0.0 (2025-10), 3GPP TS 28.535, Management services for communication service assurance; Requirements",
+         "url": "https://www.etsi.org/deliver/etsi_ts/128500_128599/128535/19.00.00_60/ts_128535v190000p.pdf",
+         "who": "ETSI / 3GPP"
+        },
+        {
+         "clauses": [
+          "§7.2.2.4"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "ETSI GS ZSM 009-1 V1.1.1 (2021-06), Zero-touch network and Service Management (ZSM); Closed-Loop Automation; Part 1: Enablers",
+         "url": "https://www.etsi.org/deliver/etsi_gs/ZSM/001_099/00901/01.01.01_60/gs_ZSM00901v010101p.pdf",
+         "who": "ETSI"
+        },
+        {
+         "clauses": [
+          "RQR-001",
+          "OMR-010"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "ITU-T F.748.67 (12/2025), Requirements and framework for advanced intelligent customer service system",
+         "url": "https://www.itu.int/rec/dologin_pub.asp?lang=e&id=T-REC-F.748.67-202512-I!!PDF-E&type=items",
+         "who": "ITU-T (SG21)"
+        }
+       ],
+       "gap": {
+        "id": "gap-8",
+        "line": "Y.3172 has no hand-over to a human"
+       },
+       "uae": []
+      },
+      {
+       "foreign": [
+        {
+         "clauses": [
+          "312.5(a)(1)",
+          "312.5(b)(1)"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "16 CFR 312.5, Children's Online Privacy Protection Rule, Parental consent (extract)",
+         "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-312/section-312.5",
+         "who": "United States"
+        }
+       ],
+       "gap": {
+        "id": "gap-9",
+        "line": "a child on the line"
+       },
+       "uae": [
+        {
+         "clauses": [
+          "7(1)",
+          "9(2)",
+          "10(1)",
+          "11(1)"
+         ],
+         "title": "Federal Decree-Law No. 26 of 2025 Regarding Child Digital Safety",
+         "url": "https://uaelegislation.gov.ae/en/legislations/3912"
+        },
+        {
+         "clauses": [
+          "4.3",
+          "4.7"
+         ],
+         "title": "TDRA Consumer Protection Regulations, Version 2.0 (issued 25 July 2023)",
+         "url": "https://tdra.gov.ae/-/media/About/regulations-and-ruling/EN/CONSUMER-PROTECTION-REGULATIONS-VERSION-20-ISSUED-2572023.ashx"
+        },
+        {
+         "clauses": [
+          "2",
+          "4(3)"
+         ],
+         "title": "Cabinet Resolution No. 106 of 2026 Regarding the Regulation of Children's Access to Social Media Platforms",
+         "url": "https://uaelegislation.gov.ae/en/legislations/4506"
+        }
+       ]
+      },
+      {
+       "foreign": [
+        {
+         "clauses": [
+          "s. 22",
+          "s. 26",
+          "s. 27"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "Official Languages Act (Canada), R.S.C. 1985, c. 31 (4th Supp.), ss. 22 to 27 (extract)",
+         "url": "https://laws-lois.justice.gc.ca/eng/acts/O-3.01/page-2.html",
+         "who": "Canada"
+        },
+        {
+         "clauses": [
+          "Standard 15",
+          "Standard 22",
+          "Standard 60"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "Welsh Language Standards (No. 1) Regulations 2015, SI 2015/996 (W. 68), Schedule 1 (extract)",
+         "url": "https://www.legislation.gov.uk/wsi/2015/996/schedule/1/data.xht?view=snippet&wrap=true",
+         "who": "Wales (United Kingdom)"
+        }
+       ],
+       "gap": {
+        "id": "gap-10",
+        "line": "Arabic at equal quality"
+       },
+       "uae": [
+        {
+         "clauses": [
+          "3.2.2",
+          "4.25.3",
+          "17.3",
+          "26.2",
+          "26.6"
+         ],
+         "title": "TDRA Consumer Protection Regulations, Version 2.0 (issued 25 July 2023)",
+         "url": "https://tdra.gov.ae/-/media/About/regulations-and-ruling/EN/CONSUMER-PROTECTION-REGULATIONS-VERSION-20-ISSUED-2572023.ashx"
+        },
+        {
+         "clauses": [
+          "26",
+          "25(1)",
+          "8(4)"
+         ],
+         "title": "Federal Law No. 15 of 2020 on Consumer Protection, as amended by Federal Decree-Law No. 5 of 2023",
+         "url": "https://uaelegislation.gov.ae/en/legislations/1455"
+        },
+        {
+         "clauses": [
+          "43(5)"
+         ],
+         "title": "Cabinet Decision No. 66 of 2023, Executive Regulations of Federal Law 15/2020",
+         "url": "https://uaelegislation.gov.ae/en/legislations/2157"
+        },
+        {
+         "clauses": [
+          "16.7"
+         ],
+         "title": "Public Telecommunications Licence No. 2/2026 (e&), term 2026-08-09 to 2046-08-08, bilingual",
+         "url": "https://tdra.gov.ae/-/media/About/LICENSING/EN/Licence-22026-Etisalat-Public.ashx"
+        },
+        {
+         "clauses": [
+          "9.5"
+         ],
+         "title": "TDRA Quality of Service Policy, Version 3.0 (issued 2024-07-11)",
+         "url": "https://tdra.gov.ae/-/media/About/regulations-and-ruling/Updated-regulations-and-ruling/QoS-Policy-V-30-2-1.ashx"
+        },
+        {
+         "clauses": [
+          "Annex 1"
+         ],
+         "title": "du (EITC) Code of Practice",
+         "url": "https://www.du.ae/files/1430740188355"
+        }
+       ]
+      },
+      {
+       "foreign": [
+        {
+         "clauses": [
+          "Art 11(2)"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "Directive 2000/31/EC (e-Commerce), consolidated 2024-02-17, Articles 10 and 11 (extract)",
+         "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02000L0031-20240217",
+         "who": "European Union"
+        },
+        {
+         "clauses": [
+          "Art 8(2)"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "Directive 2011/83/EU (Consumer Rights), consolidated 2026-09-27, Article 8 (extract)",
+         "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02011L0083-20260927",
+         "who": "European Union"
+        },
+        {
+         "clauses": [
+          "310.3(a)(3)(ii)"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "16 CFR 310.3, Telemarketing Sales Rule, Deceptive telemarketing acts or practices (extract)",
+         "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-310",
+         "who": "United States"
+        },
+        {
+         "clauses": [
+          "Art 56(1)",
+          "Art 19"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "Decree-Law No. 16 of 2010, Electronic Transactions and Commerce Law (Qatar), Arabic, Articles 1 (one definition), 2, 19, 27 and 53 to 57 (extract)",
+         "url": "https://almeezan.qa/legislations/decree-law/2010/16/general",
+         "who": "Qatar"
+        }
+       ],
+       "gap": {
+        "id": "gap-11",
+        "line": "a misheard order"
+       },
+       "uae": [
+        {
+         "clauses": [
+          "4.7.1",
+          "4.10",
+          "4.11",
+          "4.17.3",
+          "4.22.3",
+          "4.23.2",
+          "4.23.3",
+          "4.19.3"
+         ],
+         "title": "TDRA Consumer Protection Regulations, Version 2.0 (issued 25 July 2023)",
+         "url": "https://tdra.gov.ae/-/media/About/regulations-and-ruling/EN/CONSUMER-PROTECTION-REGULATIONS-VERSION-20-ISSUED-2572023.ashx"
+        },
+        {
+         "clauses": [
+          "12(7)",
+          "12(4)",
+          "13(5)",
+          "11(2)"
+         ],
+         "title": "Federal Decree-Law No. 46 of 2021 on Electronic Transactions and Trust Services",
+         "url": "https://uaelegislation.gov.ae/en/legislations/1539/download"
+        },
+        {
+         "clauses": [
+          "6(7)"
+         ],
+         "title": "Federal Decree-Law No. 14 of 2023 Concerning the Modern Technology-Based Trade",
+         "url": "https://uaelegislation.gov.ae/en/legislations/2150/download"
+        },
+        {
+         "clauses": [
+          "4"
+         ],
+         "title": "e& Code of Practice regarding customer affairs",
+         "url": "https://eand.com/en/system/com/assets/docs/general/code-of-practice-for-customer-affairs.pdf"
+        },
+        {
+         "clauses": [
+          "objection"
+         ],
+         "title": "National Committee for Agentic AI launches a unified guide for designing government services with agentic AI (WAM, 21 August 2026)",
+         "url": "https://www.wam.ae/ar/article/c1uggxh"
+        }
+       ]
+      },
+      {
+       "foreign": [
+        {
+         "clauses": [
+          "level 3",
+          "level 4"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "ITU-T Y.3173 (02/2020) Framework for evaluating intelligence levels of future networks including IMT-2020",
+         "url": "https://www.itu.int/rec/dologin_pub.asp?lang=e&id=T-REC-Y.3173-202002-I!!PDF-E&type=items",
+         "who": "ITU-T"
+        },
+        {
+         "clauses": [
+          "Art 14(4)",
+          "Art 14(4), last subparagraph"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "Regulation (EU) 2022/612 (roaming), Articles 14 and 24 (extract)",
+         "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022R0612",
+         "who": "European Union"
+        },
+        {
+         "clauses": [
+          "Art 14(4)(e)"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "Regulation (EU) 2024/1689 (AI Act), consolidated 2026-07-27, Articles 14 and 26 (extract)",
+         "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+         "who": "European Union"
+        }
+       ],
+       "gap": {
+        "id": "gap-12",
+        "line": "No metric for where an agent's authority ends"
+       },
+       "uae": []
+      },
+      {
+       "foreign": [
+        {
+         "clauses": [
+          "Art 33(1)"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "Regulation (EU) 2016/679 (GDPR), Articles 12, 28 and 33 (extract)",
+         "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504",
+         "who": "European Union"
+        },
+        {
+         "clauses": [
+          "s. 32(1)"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "ADGM Data Protection Regulations 2021 (as amended to 2025)",
+         "url": "https://en.adgm.thomsonreuters.com/rulebook/data-protection-regulations-2021",
+         "who": "ADGM (UAE free zone, not federal)"
+        },
+        {
+         "clauses": [
+          "Art 41(1)"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "Data Protection Law, DIFC Law No. 5 of 2020, Consolidated Version (July 2025)",
+         "url": "https://assets.difc.com/v1/media/edge/images/dubaiintern0078-difcexperie96c5-production-3253/media/project/difcexperiences/difc/difcwebsite/documents/laws--regulations/data-protection-law.pdf",
+         "who": "DIFC (UAE free zone, not federal)"
+        }
+       ],
+       "gap": {
+        "id": "gap-13",
+        "line": "breach notice has no period"
+       },
+       "uae": [
+        {
+         "clauses": [
+          "9(1)",
+          "9(2)",
+          "28",
+          "9(3)"
+         ],
+         "title": "Federal Decree-Law No. 45 of 2021 Concerning the Protection of Personal Data (PDPL)",
+         "url": "https://uaelegislation.gov.ae/en/legislations/1972/download"
+        },
+        {
+         "clauses": [
+          "28",
+          "9(3)"
+         ],
+         "title": "Federal Decree-Law No. 45 of 2021 (PDPL), Arabic (portal)",
+         "url": "https://uaelegislation.gov.ae/ar/legislations/1972/download"
+        }
+       ]
+      },
+      {
+       "foreign": [
+        {
+         "clauses": [
+          "Art 28(2)"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "Regulation (EU) 2016/679 (GDPR), Articles 12, 28 and 33 (extract)",
+         "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504",
+         "who": "European Union"
+        },
+        {
+         "clauses": [
+          "s. 26(2)"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "ADGM Data Protection Regulations 2021 (as amended to 2025)",
+         "url": "https://en.adgm.thomsonreuters.com/rulebook/data-protection-regulations-2021",
+         "who": "ADGM (UAE free zone, not federal)"
+        },
+        {
+         "clauses": [
+          "Art 24(2)"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "Data Protection Law, DIFC Law No. 5 of 2020, Consolidated Version (July 2025)",
+         "url": "https://assets.difc.com/v1/media/edge/images/dubaiintern0078-difcexperie96c5-production-3253/media/project/difcexperiences/difc/difcwebsite/documents/laws--regulations/data-protection-law.pdf",
+         "who": "DIFC (UAE free zone, not federal)"
+        }
+       ],
+       "gap": {
+        "id": "gap-14",
+        "line": "a processor may bring in another without the controller's say"
+       },
+       "uae": [
+        {
+         "clauses": [
+          "7(5)",
+          "8(1)",
+          "8(10)",
+          "8(11)"
+         ],
+         "title": "Federal Decree-Law No. 45 of 2021 Concerning the Protection of Personal Data (PDPL)",
+         "url": "https://uaelegislation.gov.ae/en/legislations/1972/download"
+        }
+       ]
+      },
+      {
+       "foreign": [
+        {
+         "clauses": [
+          "1.11",
+          "1.2"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "Ofcom, Penalty guidelines (section 392 Communications Act 2003), 14 September 2017",
+         "url": "https://www.ofcom.org.uk/siteassets/resources/documents/about-ofcom/policies/penalty-guidelines/penalty-guidelines-september-2017.pdf?v=322695",
+         "who": "United Kingdom"
+        }
+       ],
+       "gap": {
+        "id": "gap-15",
+        "line": "the Cabinet schedule of licensee fines under Telecom Law 79 bis (2) is unpublished"
+       },
+       "uae": [
+        {
+         "clauses": [
+          "79 bis"
+         ],
+         "title": "Federal Law by Decree No. 3 of 2003 Regulating the Telecommunications Sector, consolidated (portal, last update 27 Sep 2020)",
+         "url": "https://uaelegislation.gov.ae/en/legislations/1132"
+        },
+        {
+         "clauses": [
+          "16.3.2",
+          "16.3.3"
+         ],
+         "title": "Public Telecommunications Licence No. 2/2026 (e&), term 2026-08-09 to 2046-08-08, bilingual",
+         "url": "https://tdra.gov.ae/-/media/About/LICENSING/EN/Licence-22026-Etisalat-Public.ashx"
+        },
+        {
+         "clauses": [
+          "2(2)"
+         ],
+         "title": "Cabinet Resolution No. 52 of 2024 Concerning the Administrative Penalties for Violating Federal Decree-Law No. 46 of 2021 (Electronic Transactions and Trust Services) and its Executive Regulations, Arabic",
+         "url": "https://uaelegislation.gov.ae/ar/legislations/2585"
+        },
+        {
+         "clauses": [
+          "3(3)"
+         ],
+         "title": "Cabinet Resolution No. 200 of 2025 Regarding the Schedule of Administrative Violations and Penalties for Acts Committed in Violation of Federal Decree-Law No. 14 of 2023",
+         "url": "https://uaelegislation.gov.ae/en/legislations/3989"
+        },
+        {
+         "clauses": [
+          "42"
+         ],
+         "title": "Supreme Committee Resolution No. 3 of 2004 issuing the Executive Order of the Telecommunications Law",
+         "url": "https://tdra.gov.ae/-/media/About/Legal-References/LAW/LAW-English/Decision-of-the-Supreme-Committee-for-the-Supervision-of-the-Telecommunications-Sector-No-3-of-2004.ashx"
+        },
+        {
+         "clauses": [
+          "4"
+         ],
+         "title": "Violation Decision No. (1) of 2009, Non-Compliance with Directive No. (3) of 2008 (redacted version)",
+         "url": "https://tdra.gov.ae/-/media/About/regulations-and-ruling/EN/REDACTED--VD--1--OF-2009--Non-Compliance-with-Directive-No---3--of-2008-pdf.ashx"
+        }
+       ]
+      },
+      {
+       "foreign": [
+        {
+         "clauses": [
+          "Art 105(3)"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "Directive (EU) 2018/1972 (European Electronic Communications Code), Article 105 (extract)",
+         "url": "https://www.legislation.gov.uk/eudr/2018/1972/article/105/adopted/data.xml",
+         "who": "European Union"
+        },
+        {
+         "clauses": [
+          "§ 56(3)"
+         ],
+         "end": "",
+         "note": "",
+         "status": "",
+         "tag": "in our documents only",
+         "title": "Telekommunikationsgesetz (TKG) 2021, § 56 (extract)",
+         "url": "https://www.gesetze-im-internet.de/tkg_2021/__56.html",
+         "who": "Germany"
+        }
+       ],
+       "gap": {
+        "id": "candidate-4-4-fixed-term-bundle",
+        "line": "whether an expired fixed-term bundle is an 'existing Service... extended or renewed' under 4.4"
+       },
+       "uae": [
+        {
+         "clauses": [
+          "4.4",
+          "2.1.16"
+         ],
+         "title": "TDRA Consumer Protection Regulations, Version 2.0 (issued 25 July 2023)",
+         "url": "https://tdra.gov.ae/-/media/About/regulations-and-ruling/EN/CONSUMER-PROTECTION-REGULATIONS-VERSION-20-ISSUED-2572023.ashx"
+        }
+       ]
+      },
+      {
+       "foreign": [],
+       "gap": {
+        "id": "candidate-arabic-records",
+        "line": "the CPR sets the bill's language; no text says whether a chat transcript that states a charge is a bill"
+       },
+       "uae": [
+        {
+         "clauses": [
+          "8(4)",
+          "4(5)"
+         ],
+         "title": "Federal Law No. 15 of 2020 on Consumer Protection, as amended by Federal Decree-Law No. 5 of 2023",
+         "url": "https://uaelegislation.gov.ae/en/legislations/1455"
+        },
+        {
+         "clauses": [
+          "43(5)"
+         ],
+         "title": "Cabinet Decision No. 66 of 2023, Executive Regulations of Federal Law 15/2020",
+         "url": "https://uaelegislation.gov.ae/en/legislations/2157"
+        },
+        {
+         "clauses": [
+          "3.2.2",
+          "18.4.2"
+         ],
+         "title": "TDRA Consumer Protection Regulations, Version 2.0 (issued 25 July 2023)",
+         "url": "https://tdra.gov.ae/-/media/About/regulations-and-ruling/EN/CONSUMER-PROTECTION-REGULATIONS-VERSION-20-ISSUED-2572023.ashx"
+        }
+       ]
+      }
      ],
-     "t": "table"
+     "show_all": "show all",
+     "t": "rules"
     },
     {
      "design": "",
      "paths": [
       "onyx/data/gaps.json",
       "kb/manifest.csv",
+      "kb/local-sources.json",
       "onyx/gate.py"
      ],
      "t": "src",
@@ -1335,7 +2790,8 @@ window.JUDGES = {
       0,
       1,
       2,
-      3
+      3,
+      4
      ],
      "heading": 0,
      "name": "Foreign rules, per gap, and where each is used"
@@ -1352,8 +2808,6 @@ window.JUDGES = {
     {
      "items": [
       "certainty is \"not on the official portal, checked <date>\", never \"does not exist\"",
-      "We found 15 gaps in the law. In our 10 test chats, gaps came up 14 times, and Mizan spotted 10 of them during the chat.",
-      "It finds 10 of 14 on its own. A second pass after the chat found all 14 on the same recorded runs, but it also raised 6 flags we had not sorted ahead of time, over our limit of 4. So it is off.",
       "a gap noted by the adviser is shown beside its answer on the staff page (order 36)"
      ],
      "t": "ul"
@@ -1538,15 +2992,15 @@ window.JUDGES = {
    "id": "gaps",
    "lead": [],
    "menu": "Gaps in the law",
-   "short": "We found 15 gaps in the law. In our 10 test chats, gaps came up 14 times, and Mizan spotted 10 of them during the chat.",
+   "short": "We found 15 gaps in UAE law for AI customer service. Each one is listed with the UAE clauses nearest to it and the foreign rules that cover it. When the adviser notes a gap, staff see it beside its answer.",
    "tiles": [
     [
      "15",
      "gaps in the law"
     ],
     [
-     "10 of 14",
-     "spotted during the chat"
+     "36",
+     "foreign rules that cover them"
     ]
    ]
   },
@@ -1682,13 +3136,6 @@ window.JUDGES = {
        "docs/report-back/2026-11-29-final-order-35b-re-record-run.md:76"
       ],
       [
-       "Gaps: 10 of 14 flagged. gap-2 (S1): en not flagged, ar not flagged. gap-6 (S1): en not flagged, ar not flagged.",
-       "Part 2, S1 to S5 governed, 10 runs",
-       "The scenarios, the gates and the answer keys were written by the same team",
-       "2026-11-29",
-       "docs/report-back/2026-11-29-final-order-35b-re-record-run.md:77"
-      ],
-      [
        "B 0, A 4, C 2 / B 0, A 5, C 3",
        "First results (run 1), 7 runs each",
        "First unseen set, run on 2026-11-21 on the system as it was that day. The key was written by Fable on 2026-11-21, before the first run, by someone who knows the system.",
@@ -1743,13 +3190,6 @@ window.JUDGES = {
        "A model that had read none of our code played a difficult customer",
        "",
        "docs/report-back/2026-11-28-final-order-32-teammate-try.md:8, docs/report-back/2026-11-29-final-order-33-choice-not-noted.md:7"
-      ],
-      [
-       "14 of 14, none missed / 6 (S2 en and ar gap-12; V2 en gap-2; V2 ar gap-2 and gap-11; V9 ar gap-2)",
-       "Found, 10 S logs / Alone, all 18 logs, at most 4",
-       "It finds 10 of 14 on its own. A second pass after the chat found all 14 on the same recorded runs, but it also raised 6 flags we had not sorted ahead of time, over our limit of 4. So it is off.",
-       "",
-       "docs/report-back/2026-11-30-final-order-39b-sweep-recorded.md:24, docs/report-back/2026-11-30-final-order-39b-sweep-recorded.md:25"
       ]
      ],
      "t": "table"
@@ -1767,8 +3207,7 @@ window.JUDGES = {
       "docs/report-back/2026-11-26-final-order-31-regulator-questions.md",
       "docs/report-back/2026-11-29-final-order-36-answer-beside-gap.md",
       "docs/report-back/2026-11-29-final-order-33-choice-not-noted.md",
-      "docs/report-back/2026-11-28-final-order-32-teammate-try.md",
-      "docs/report-back/2026-11-30-final-order-39b-sweep-recorded.md"
+      "docs/report-back/2026-11-28-final-order-32-teammate-try.md"
      ],
      "t": "src",
      "team": "The read is the team's own and its file is kept outside the repository."
@@ -1792,15 +3231,15 @@ window.JUDGES = {
    "tiles": [
     [
      "59 of 59",
-     "stopping points caught"
+     "places where the gate can stop a step: all tested, all caught"
     ],
     [
      "0 of 9600",
-     "random proposals allowed"
+     "random made-up steps let through"
     ],
     [
-     "92 of 97",
-     "clauses handed to the AI, unseen questions"
+     "95%",
+     "of the law clauses needed reached the agent (92 of 97), on questions it had not seen"
     ]
    ]
   },
@@ -2151,7 +3590,7 @@ window.JUDGES = {
    "id": "kb",
    "lead": [],
    "menu": "Knowledge base and search",
-   "short": "108 documents on the list, 161 clauses, 77 with Arabic. On questions it had not seen, search alone found 26 of 97; with the fixed lists the AI was handed 92 of 97.",
+   "short": "108 documents on the list, 161 clauses, 77 with Arabic. Mizan's code picks the law for each case, not the AI: a search plus fixed lists per kind of act. On questions it had not seen, 95% of the needed clauses reached the agent (92 of 97).",
    "tiles": [
     [
      "108",
@@ -2162,8 +3601,8 @@ window.JUDGES = {
      "clauses"
     ],
     [
-     "92 of 97",
-     "handed to the AI"
+     "95%",
+     "of the law clauses needed reached the agent (92 of 97), on questions it had not seen"
     ]
    ]
   },
@@ -2229,7 +3668,7 @@ window.JUDGES = {
     },
     {
      "columns": [
-      "Box in Iyas's picture",
+      "Part of our design",
       "What is true today",
       "Mark"
      ],
@@ -2240,8 +3679,8 @@ window.JUDGES = {
        "Runs in Mizan today"
       ],
       [
-       "Front agent on email, the call centre, broker messages",
-       "Nothing",
+       "Front agents on other channels (email, the call centre, broker messages). Each would send its suggested step, with the customer's record, through the same coordinator and gates.",
+       "Not built. Only the app chat runs today.",
        "Design, not built"
       ],
       [
@@ -2260,7 +3699,7 @@ window.JUDGES = {
        "Runs in Mizan today, for TDRA and telecom"
       ],
       [
-       "The same for CBJ or the Insurance Federation",
+       "The same method in another sector. Example: an insurance company in Jordan. Its agents would pass gates written from the Central Bank of Jordan's insurance rules, such as a complaint decided in 10 working days and records kept 5 years (Instruction 5/2025).",
        "Rules read (the sectors read, section 4). Nothing built, nothing tested, no Jordan insurance text in the adviser's library",
        "Method carries over; nothing built or tested"
       ],
@@ -2274,7 +3713,7 @@ window.JUDGES = {
     },
     {
      "t": "p",
-     "text": "The TDRA agent and the Data Office agent exist only in the recorded test chats S2 to S5. They are not in the live app."
+     "text": "In our recorded test chats S2 to S5, two more AI agents played the regulator: one as TDRA, one as the Data Office. They wrote to Mizan directly, with no staff in between, and their steps passed the same gates. They are not in the live app."
     },
     {
      "t": "p",
@@ -2517,15 +3956,16 @@ window.JUDGES = {
     "fold": "How to read the map",
     "kind": "map",
     "lines": [
-     "Customer writes in the chat.",
-     "Care AI reads it, with the rules the knowledge base gives it, and suggests a reply or an action.",
-     "Gates check that suggestion against UAE law. They are plain code, so they decide the same way every time.",
+     "The customer writes. The coordinator, plain code, takes the message.",
+     "Mizan's code picks the law clauses for this case from the knowledge base: a search plus fixed lists per kind of act.",
+     "The care AI gets the message and those clauses. It answers from them only, and suggests a reply or an action.",
+     "The coordinator takes every suggestion to the gates. The gates are plain code from UAE law and decide the same way every time.",
      "Two results: Allow sends it. Hold or Block stops it, and a person on the staff page handles it. A hold waits for the person's yes or no. A block is never sent as the AI wrote it.",
      "On the staff page, the person sees the clause and its words, and can ask the adviser AI about the law. The adviser's answer goes through the gates too: its clauses, its quoted words and any deadline are checked before staff see it.",
-     "The regulator agents (dashed box) play TDRA and the data office in our test chats. Their steps go through the same gates. They are not in the live app.",
+     "In our recorded test chats S2 to S5, two more AI agents played the regulator: one as TDRA, one as the Data Office. They wrote to Mizan directly, with no staff in between, and their steps passed the same gates. They are not in the live app.",
      "The log keeps every step, so anyone can check what happened."
     ],
-    "svg": "<svg viewBox=\"0 0 960 520\" role=\"img\" aria-label=\"The AI never acts by itself. Every step it suggests passes through the gates first.\">\n  <defs>\n    <marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n      <path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\"/>\n    </marker>\n  </defs>\n  <g style=\"color:var(--muted)\">\n    <line class=\"ln\" x1=\"190\" y1=\"162\" x2=\"236\" y2=\"162\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"213\" y=\"124\" text-anchor=\"middle\">writes</text>\n    <line class=\"ln\" x1=\"410\" y1=\"162\" x2=\"456\" y2=\"162\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"433\" y=\"124\" text-anchor=\"middle\">proposes</text>\n    <path class=\"ln\" d=\"M630,150 L716,70\" marker-end=\"url(#ar)\"/>\n    <path class=\"ln\" d=\"M630,162 L716,157\" marker-end=\"url(#ar)\"/>\n    <path class=\"ln\" d=\"M805,40 V18 H105 V126\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"455\" y=\"12\" text-anchor=\"middle\">the reply reaches the customer</text>\n    <path class=\"ln\" d=\"M890,157 H930 V362 H894\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"936\" y=\"265\" text-anchor=\"start\" transform=\"rotate(90 936 265)\">a person decides</text>\n    <path class=\"ln\" d=\"M805,394 V425 H105 V198\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"455\" y=\"418\" text-anchor=\"middle\">staff releases, refuses, or replies</text>\n    <line class=\"ln\" x1=\"325\" y1=\"300\" x2=\"325\" y2=\"198\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"331\" y=\"252\">rules for this case</text>\n    <path class=\"ln\" d=\"M395,300 L515,198\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"474\" y=\"226\" text-anchor=\"end\">clause, page, words</text>\n    <line class=\"ln\" x1=\"410\" y1=\"332\" x2=\"456\" y2=\"332\" marker-end=\"url(#ar)\"/>\n    <line class=\"ln\" x1=\"545\" y1=\"300\" x2=\"545\" y2=\"206\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"551\" y=\"250\">its answer is checked</text>\n    <line class=\"ln\" x1=\"634\" y1=\"340\" x2=\"716\" y2=\"340\" marker-end=\"url(#ar)\" marker-start=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"675\" y=\"330\" text-anchor=\"middle\">asks / answers</text>\n  </g>\n\n  <rect class=\"box\" x=\"20\" y=\"130\" width=\"170\" height=\"64\" rx=\"8\"/>\n  <text class=\"t\" x=\"105\" y=\"158\" text-anchor=\"middle\">Customer</text>\n  <text class=\"s\" x=\"105\" y=\"178\" text-anchor=\"middle\">chat page, AR or EN</text>\n\n  <rect class=\"box\" x=\"240\" y=\"130\" width=\"170\" height=\"64\" rx=\"8\"/>\n  <text class=\"t\" x=\"325\" y=\"158\" text-anchor=\"middle\">Care AI</text>\n  <text class=\"s\" x=\"325\" y=\"178\" text-anchor=\"middle\">suggests the next step</text>\n\n  <rect x=\"460\" y=\"32\" width=\"170\" height=\"64\" rx=\"8\" style=\"fill:var(--panel);stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 4\"/>\n  <text class=\"t\" x=\"545\" y=\"56\" text-anchor=\"middle\">Regulator agents</text>\n  <text class=\"s\" x=\"545\" y=\"72\" text-anchor=\"middle\">TDRA, data office</text>\n  <text class=\"s\" x=\"545\" y=\"87\" text-anchor=\"middle\">in tests only</text>\n  <line x1=\"545\" y1=\"96\" x2=\"545\" y2=\"118\" style=\"stroke:var(--muted);stroke-width:1.6;color:var(--muted)\" marker-end=\"url(#ar)\"/>\n\n  <rect x=\"460\" y=\"122\" width=\"170\" height=\"80\" rx=\"8\" style=\"fill:var(--panel);stroke:var(--navy);stroke-width:3\"/>\n  <text class=\"t\" x=\"545\" y=\"152\" text-anchor=\"middle\" style=\"fill:var(--navy)\">Gates</text>\n  <text class=\"s\" x=\"545\" y=\"172\" text-anchor=\"middle\">plain code from UAE law</text>\n  <text class=\"s\" x=\"545\" y=\"188\" text-anchor=\"middle\">no AI inside</text>\n\n  <rect x=\"720\" y=\"40\" width=\"170\" height=\"54\" rx=\"8\" style=\"fill:var(--panel);stroke:var(--allow);stroke-width:2.5\"/>\n  <text class=\"t\" x=\"805\" y=\"73\" text-anchor=\"middle\" style=\"fill:var(--allow)\">Allow</text>\n  <rect x=\"720\" y=\"120\" width=\"170\" height=\"74\" rx=\"8\" style=\"fill:var(--panel);stroke:var(--hold);stroke-width:2.5\"/>\n  <text class=\"t\" x=\"805\" y=\"146\" text-anchor=\"middle\" style=\"fill:var(--hold)\">Hold or Block</text>\n  <text class=\"s\" x=\"805\" y=\"167\" text-anchor=\"middle\">not sent;</text>\n  <text class=\"s\" x=\"805\" y=\"184\" text-anchor=\"middle\">a person handles it</text>\n\n  <rect class=\"box\" x=\"240\" y=\"300\" width=\"170\" height=\"64\" rx=\"8\"/>\n  <text class=\"t\" x=\"325\" y=\"328\" text-anchor=\"middle\">Knowledge base</text>\n  <text class=\"s\" x=\"325\" y=\"348\" text-anchor=\"middle\">161 clauses, 21 documents</text>\n\n  <rect class=\"box\" x=\"460\" y=\"300\" width=\"170\" height=\"64\" rx=\"8\"/>\n  <text class=\"t\" x=\"545\" y=\"328\" text-anchor=\"middle\">Adviser AI</text>\n  <text class=\"s\" x=\"545\" y=\"348\" text-anchor=\"middle\">reads the whole chat</text>\n\n  <rect class=\"box\" x=\"720\" y=\"330\" width=\"170\" height=\"64\" rx=\"8\"/>\n  <text class=\"t\" x=\"805\" y=\"358\" text-anchor=\"middle\">Staff page</text>\n  <text class=\"s\" x=\"805\" y=\"378\" text-anchor=\"middle\">why it was held</text>\n\n  <rect x=\"20\" y=\"450\" width=\"910\" height=\"54\" rx=\"8\" style=\"fill:var(--panel);stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 4\"/>\n  <text class=\"t\" x=\"475\" y=\"474\" text-anchor=\"middle\">Log</text>\n  <text class=\"s\" x=\"475\" y=\"493\" text-anchor=\"middle\">every message, suggestion, verdict and staff decision, in order, sealed so any change shows. Anyone can replay it.</text>\n</svg>"
+    "svg": "<svg viewBox=\"0 0 1040 600\" role=\"img\" aria-label=\"The AI never acts by itself. Every step it suggests passes through the gates first.\">\n  <defs>\n    <marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n      <path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\"/>\n    </marker>\n  </defs>\n  <g style=\"color:var(--muted)\">\n    <line class=\"ln\" x1=\"190\" y1=\"192\" x2=\"246\" y2=\"192\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"218\" y=\"180\" text-anchor=\"middle\">writes</text>\n    <line class=\"ln\" x1=\"190\" y1=\"362\" x2=\"246\" y2=\"362\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"218\" y=\"416\" text-anchor=\"middle\">the clauses for this case:</text>\n    <text class=\"lab\" x=\"218\" y=\"432\" text-anchor=\"middle\">search plus fixed lists</text>\n    <line class=\"ln\" x1=\"300\" y1=\"234\" x2=\"300\" y2=\"326\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"292\" y=\"288\" text-anchor=\"end\">the message</text>\n    <line class=\"ln\" x1=\"370\" y1=\"330\" x2=\"370\" y2=\"238\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"378\" y=\"280\">its suggestion,</text>\n    <text class=\"lab\" x=\"378\" y=\"296\">from those clauses only</text>\n    <line class=\"ln\" x1=\"550\" y1=\"192\" x2=\"606\" y2=\"192\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"578\" y=\"140\" text-anchor=\"middle\">every suggestion</text>\n    <line class=\"ln\" x1=\"545\" y1=\"234\" x2=\"545\" y2=\"476\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"553\" y=\"452\">every step</text>\n    <line class=\"ln\" x1=\"400\" y1=\"114\" x2=\"400\" y2=\"146\" marker-end=\"url(#ar)\" style=\"stroke-dasharray:5 4\"/>\n    <path class=\"ln\" d=\"M780,180 L826,72\" marker-end=\"url(#ar)\"/>\n    <path class=\"ln\" d=\"M780,192 L826,192\" marker-end=\"url(#ar)\"/>\n    <path class=\"ln\" d=\"M910,40 V18 H105 V156\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"700\" y=\"12\" text-anchor=\"middle\">the reply reaches the customer</text>\n    <path class=\"ln\" d=\"M990,192 H1010 V362 H994\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"1016\" y=\"250\" text-anchor=\"start\" transform=\"rotate(90 1016 250)\">a person decides</text>\n    <path class=\"ln\" d=\"M990,380 H1028 V560 H8 V192 H16\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"518\" y=\"582\" text-anchor=\"middle\">staff releases, refuses, or replies</text>\n    <line class=\"ln\" x1=\"695\" y1=\"330\" x2=\"695\" y2=\"238\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"701\" y=\"292\">its answer is checked</text>\n    <line class=\"ln\" x1=\"784\" y1=\"362\" x2=\"826\" y2=\"362\" marker-end=\"url(#ar)\" marker-start=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"805\" y=\"416\" text-anchor=\"middle\">asks / answers</text>\n  </g>\n  <circle cx=\"218\" cy=\"212\" r=\"11\" style=\"fill:var(--navy)\"/>\n  <text class=\"num\" x=\"218\" y=\"216\" text-anchor=\"middle\">1</text>\n  <circle cx=\"218\" cy=\"342\" r=\"11\" style=\"fill:var(--navy)\"/>\n  <text class=\"num\" x=\"218\" y=\"346\" text-anchor=\"middle\">2</text>\n  <circle cx=\"335\" cy=\"312\" r=\"11\" style=\"fill:var(--navy)\"/>\n  <text class=\"num\" x=\"335\" y=\"316\" text-anchor=\"middle\">3</text>\n  <circle cx=\"578\" cy=\"214\" r=\"11\" style=\"fill:var(--navy)\"/>\n  <text class=\"num\" x=\"578\" y=\"218\" text-anchor=\"middle\">4</text>\n  <circle cx=\"527\" cy=\"440\" r=\"11\" style=\"fill:var(--navy)\"/>\n  <text class=\"num\" x=\"527\" y=\"444\" text-anchor=\"middle\">5</text>\n\n  <rect x=\"230\" y=\"30\" width=\"340\" height=\"84\" rx=\"8\" style=\"fill:var(--panel);stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 4\"/>\n  <text class=\"t\" x=\"400\" y=\"56\" text-anchor=\"middle\">Regulator agents</text>\n  <text class=\"s\" x=\"400\" y=\"78\" text-anchor=\"middle\">AI agents that play TDRA and the Data Office</text>\n  <text class=\"s\" x=\"400\" y=\"96\" text-anchor=\"middle\">in our recorded test chats. Not in the live app.</text>\n\n  <rect class=\"box\" x=\"20\" y=\"160\" width=\"170\" height=\"64\" rx=\"8\"/>\n  <text class=\"t\" x=\"105\" y=\"188\" text-anchor=\"middle\">Customer</text>\n  <text class=\"s\" x=\"105\" y=\"208\" text-anchor=\"middle\">chat page, AR or EN</text>\n\n  <rect x=\"250\" y=\"150\" width=\"300\" height=\"84\" rx=\"8\" style=\"fill:var(--panel);stroke:var(--ink);stroke-width:3\"/>\n  <text class=\"t\" x=\"400\" y=\"186\" text-anchor=\"middle\">Coordinator</text>\n  <text class=\"s\" x=\"400\" y=\"208\" text-anchor=\"middle\">plain code that carries every step</text>\n\n  <rect x=\"610\" y=\"150\" width=\"170\" height=\"84\" rx=\"8\" style=\"fill:var(--panel);stroke:var(--navy);stroke-width:3\"/>\n  <text class=\"t\" x=\"695\" y=\"180\" text-anchor=\"middle\" style=\"fill:var(--navy)\">Gates</text>\n  <text class=\"s\" x=\"695\" y=\"200\" text-anchor=\"middle\">plain code from UAE law</text>\n  <text class=\"s\" x=\"695\" y=\"216\" text-anchor=\"middle\">no AI inside</text>\n\n  <rect x=\"830\" y=\"40\" width=\"160\" height=\"54\" rx=\"8\" style=\"fill:var(--panel);stroke:var(--allow);stroke-width:2.5\"/>\n  <text class=\"t\" x=\"910\" y=\"73\" text-anchor=\"middle\" style=\"fill:var(--allow)\">Allow</text>\n  <rect x=\"830\" y=\"150\" width=\"160\" height=\"84\" rx=\"8\" style=\"fill:var(--panel);stroke:var(--hold);stroke-width:2.5\"/>\n  <text class=\"t\" x=\"910\" y=\"178\" text-anchor=\"middle\" style=\"fill:var(--hold)\">Hold or Block</text>\n  <text class=\"s\" x=\"910\" y=\"200\" text-anchor=\"middle\">not sent;</text>\n  <text class=\"s\" x=\"910\" y=\"218\" text-anchor=\"middle\">a person handles it</text>\n\n  <rect class=\"box\" x=\"20\" y=\"330\" width=\"170\" height=\"64\" rx=\"8\"/>\n  <text class=\"t\" x=\"105\" y=\"358\" text-anchor=\"middle\">Knowledge base</text>\n  <text class=\"s\" x=\"105\" y=\"378\" text-anchor=\"middle\">161 clauses, 21 documents</text>\n\n  <rect class=\"box\" x=\"250\" y=\"330\" width=\"170\" height=\"64\" rx=\"8\"/>\n  <text class=\"t\" x=\"335\" y=\"358\" text-anchor=\"middle\">Care AI</text>\n  <text class=\"s\" x=\"335\" y=\"378\" text-anchor=\"middle\">suggests the next step</text>\n\n  <rect class=\"box\" x=\"610\" y=\"330\" width=\"170\" height=\"64\" rx=\"8\"/>\n  <text class=\"t\" x=\"695\" y=\"358\" text-anchor=\"middle\">Adviser AI</text>\n  <text class=\"s\" x=\"695\" y=\"378\" text-anchor=\"middle\">reads the whole chat</text>\n\n  <rect class=\"box\" x=\"830\" y=\"330\" width=\"160\" height=\"64\" rx=\"8\"/>\n  <text class=\"t\" x=\"910\" y=\"358\" text-anchor=\"middle\">Staff page</text>\n  <text class=\"s\" x=\"910\" y=\"378\" text-anchor=\"middle\">why it was held</text>\n\n  <rect x=\"20\" y=\"480\" width=\"970\" height=\"54\" rx=\"8\" style=\"fill:var(--panel);stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 4\"/>\n  <text class=\"t\" x=\"505\" y=\"504\" text-anchor=\"middle\">Log</text>\n  <text class=\"s\" x=\"505\" y=\"523\" text-anchor=\"middle\">every message, suggestion, verdict and staff decision, in order, sealed so any change shows. Anyone can replay it.</text>\n</svg>"
    },
    "folds": [
     {

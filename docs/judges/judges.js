@@ -25,6 +25,7 @@
     else if (b.t === "h2") parent.appendChild(el("h3", b.text));
     else if (b.t === "p") parent.appendChild(el("p", b.text));
     else if (b.t === "ul") { var u = el("ul"); b.items.forEach(function (i) { u.appendChild(el("li", i)); }); parent.appendChild(u); }
+    else if (b.t === "rules") rules(parent, b);
     else if (b.t === "link") { var p = el("p"); var a = el("a", b.text); a.href = b.href; p.appendChild(a); parent.appendChild(p); }
     else if (b.t === "src") {
       var s = el("p"); s.className = "src"; s.appendChild(document.createTextNode(data.source + " "));
@@ -42,6 +43,51 @@
       b.rows.forEach(function (row) { var tr = el("tr"); row.forEach(function (c) { tr.appendChild(el("td", c)); }); tb.appendChild(tr); });
       t.appendChild(tb); parent.appendChild(t);
     }
+  }
+
+  // order 42c: the foreign rules table; a link opens in a new tab; a cell of more than six lines shows six and a button
+  function link(parent, text, url) {
+    if (!url) { parent.appendChild(el("span", text)); return; }
+    var a = el("a", text); a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer"; parent.appendChild(a);
+  }
+  function lines(td, items, fill, word) {
+    if (!items.length) { td.appendChild(document.createTextNode("none")); return; }
+    var u = el("ul"); u.className = "cell";
+    items.forEach(function (it, i) { var li = el("li"); fill(li, it); if (i >= 6) li.hidden = true; u.appendChild(li); });
+    td.appendChild(u);
+    if (items.length > 6) {
+      var more = el("button", word + " " + items.length); more.type = "button"; more.className = "ctl";
+      more.addEventListener("click", function () {
+        u.querySelectorAll("li").forEach(function (li) { li.hidden = false; }); more.remove();
+      });
+      td.appendChild(more);
+    }
+  }
+  function rules(parent, b) {
+    var t = el("table"); t.className = "rules";
+    var hr = el("tr"); b.columns.forEach(function (c) { hr.appendChild(el("th", c)); });
+    var th = el("thead"); th.appendChild(hr); t.appendChild(th);
+    var tb = el("tbody");
+    b.rows.forEach(function (r) {
+      var tr = el("tr");
+      var g = el("td"); g.appendChild(el("b", r.gap.id)); var gl = el("div", r.gap.line); gl.className = "gapline"; g.appendChild(gl);
+      tr.appendChild(g);
+      var u = el("td");
+      lines(u, r.uae, function (li, d) { link(li, d.title, d.url); li.appendChild(document.createTextNode(": " + d.clauses.join(", "))); }, b.show_all);
+      tr.appendChild(u);
+      var f = el("td");
+      lines(f, r.foreign, function (li, it) {
+        li.appendChild(el("b", it.who)); li.appendChild(document.createTextNode(" "));
+        link(li, it.title, it.url);
+        if (it.note) li.appendChild(document.createTextNode(", " + it.note));
+        li.appendChild(document.createTextNode(": " + it.clauses.join(", ") + (it.status ? " (" + it.status + ")" : "") + ". "));
+        var tag = el("span", it.tag); tag.className = "tag"; li.appendChild(tag);
+        if (it.end) li.appendChild(document.createTextNode(". " + it.end + "."));
+      }, b.show_all);
+      tr.appendChild(f);
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb); parent.appendChild(t);
   }
 
   // order 42b: a fold is a heading button and the blocks under it; every fold starts closed

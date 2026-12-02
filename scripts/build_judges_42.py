@@ -425,6 +425,120 @@ def adviser_chunks_check() -> None:
         raise Stop(f"chunks on the adviser's list not VERIFIED: {bad}")
 
 
+# --- order 42c, step 4 and the stop 1 ruling: the foreign rules table, readable -----------------------------------------
+ORDER42C = "hq:final-order-42c-judges-page-iyas-look-2-2026-12-02.md"
+RULING42C = "hq:final-order-42c-stop-1-ruling-2026-12-02-fable.md"
+F_COLUMNS = [C(ORDER42C, 60, "Gap"), C(ORDER42C, 60, "Nearest UAE clauses"), C(ORDER42C, 60, "Foreign rules that cover it")]
+TAG_USED = C(ORDER42C, 63, "used in Mizan's code as a design basis")
+TAG_DOCS = C(ORDER42C, 63, "in our documents only")
+VERIFIED_LEAD = C(ORDER42C, 64, "Every rule below is marked VERIFIED:")
+SAYS_OTHERWISE = C(RULING42C, 57, "One item says otherwise.")
+NOT_LISTED = C(RULING42C, 56, "text held on disk, not on our document list")
+NOT_IN_FORCE = C(RULING42C, 42, "notified 2026-11-02, not in force")
+SHOW_ALL = "show all"  # the order's "show all N" (line 65); N is the cell's count
+BOLD_ROW = {"difc-dp-law-5-2020": C(RULING42C, 15, "DIFC (UAE free zone, not federal)"),
+            "difc-dp-regulations-v2-2023": C(RULING42C, 15, "DIFC (UAE free zone, not federal)"),
+            "adgm-dpr-2021": C(RULING42C, 16, "ADGM (UAE free zone, not federal)"),
+            "3gpp-ts-28-535-v19": C(RULING42C, 20, "ETSI / 3GPP"),
+            "etsi-gs-zsm-009-1-v1-1-1": C(RULING42C, 21, "ETSI")}
+COUNTRY = {code: C(RULING42C, line, name) for code, line, name in [
+    ("SG", 26, "Singapore"), ("EU", 27, "European Union"), ("US", 28, "United States"), ("CA", 29, "Canada"),
+    ("ES", 30, "Spain"), ("GB", 31, "United Kingdom"), ("GB-WLS", 32, "Wales (United Kingdom)"), ("DE", 33, "Germany"),
+    ("QA", 34, "Qatar"), ("SA", 35, "Saudi Arabia"), ("IN", 36, "India"), ("KW", 37, "Kuwait"), ("KR", 38, "South Korea")]}
+# ruling, answer 2, step 3: two files by a fixed table; (file, clause or None for every clause) -> row, or None: no row
+FILE_ROWS = {("canada-ola-part-iv.txt", None): "ca-ola-s22-27",
+             ("gdpr-art28-3-art45.txt", "Art 28(3)(a)"): "gdpr-art12-28-33",
+             ("gdpr-art28-3-art45.txt", "Art 45(1)"): None}
+NO_ROW_BOLD = {("gdpr-art28-3-art45.txt", "Art 45(1)"): C(RULING42C, 56, "European Union")}
+NO_ROW_DOCUMENT = {("gdpr-art28-3-art45.txt", "Art 45(1)"): C(RULING42C, 56, "GDPR, Regulation (EU) 2016/679")}
+INDIA_AMENDMENT = "india-trai-tccrr-4th-amendment-2026"
+FOREIGN_PRINT: list[str] = []  # the ruling's check: gap, bold word, row, the step that found it
+
+
+def bold_word(row: dict) -> str:
+    """Ruling, answer 1: free zone, international body, standards body, country; anything else stops the build."""
+    if row["jurisdiction"] == "UAE-free-zone" or row["document_id"] in BOLD_ROW:
+        if row["document_id"] not in BOLD_ROW:
+            raise Stop(f"order 42c: free-zone row {row['document_id']} has no bold word in the ruling")
+        return BOLD_ROW[row["document_id"]]
+    if row["jurisdiction"] == "international":
+        if not row["issuer"]:
+            raise Stop(f"order 42c: international row {row['document_id']} has no issuer")
+        return row["issuer"]
+    if row["jurisdiction"] == "foreign" and row["country"] in COUNTRY:
+        return COUNTRY[row["country"]]
+    raise Stop(f"order 42c: no bold word for {row['document_id']} (jurisdiction {row['jurisdiction']!r}, "
+               f"country {row['country']!r})")
+
+
+def foreign_row(ex: dict, man: dict, by_file: dict) -> tuple[dict | None, str]:
+    """The manifest row of a foreign example, and which step of the ruling's three found it."""
+    name = Path(ex.get("file", "")).name
+    if name in by_file and by_file[name] in man:
+        return man[by_file[name]], "1 local-sources.json"
+    if name.endswith(".txt") and name[:-4] in man:
+        return man[name[:-4]], "2 file name"
+    for key in [(name, ex.get("clause")), (name, None)]:
+        if key in FILE_ROWS:
+            return (man[FILE_ROWS[key]] if FILE_ROWS[key] else None), "3 fixed table"
+    raise Stop(f"order 42c: no manifest row for {name} {ex.get('clause')} after the ruling's three steps")
+
+
+def foreign_cells(g: dict, man: dict, by_file: dict) -> tuple[list[dict], list[dict], set[str]]:
+    """One gap's UAE cell (by document) and foreign cell (one item per document and use), and the rows linked."""
+    uae: list[dict] = []
+    for s in g.get("searched", []):
+        doc, clause = s["clause"].split(":", 1)
+        row = man.get(doc, {})
+        if row.get("jurisdiction") != "UAE":
+            continue
+        item = next((u for u in uae if u["doc"] == doc), None)
+        if item is None:
+            item = {"doc": doc, "title": row["title"], "url": row["url"], "clauses": []}
+            uae.append(item)
+        if clause not in item["clauses"]:
+            item["clauses"].append(clause)
+    items: list[dict] = []
+    rows: set[str] = set()
+    for ex in g.get("global_examples", []):
+        row, step = foreign_row(ex, man, by_file)
+        name = Path(ex.get("file", "")).name
+        clauses = {re.sub(r"^Art ", "", c.strip()) for c in re.split(r",| and ", ex.get("clause", ""))}
+        doc = row["document_id"] if row else ""
+        tag = TAG_USED if any((doc, c) in GATE_BASIS for c in clauses) else TAG_DOCS
+        key = (doc or f"file:{name}:{ex['clause']}", tag)
+        item = next((i for i in items if i["key"] == key), None)
+        if item is None:
+            status = ex.get("status", "")
+            if row and row["status"] != "VERIFIED":
+                status = row["status"]
+            note = ""
+            if doc == INDIA_AMENDMENT:
+                if NOT_IN_FORCE not in ex["document"]:
+                    raise Stop(f"order 42c: {INDIA_AMENDMENT}: {NOT_IN_FORCE!r} no longer in gaps.json's document text")
+                note = NOT_IN_FORCE
+            if row:
+                rows.add(doc)
+                item = {"key": key, "who": bold_word(row), "title": row["title"], "url": row["url"], "clauses": [],
+                        "note": note, "tag": tag, "status": "" if status == "VERIFIED" else status, "end": ""}
+            else:
+                k = (name, ex["clause"])
+                if k not in NO_ROW_BOLD or NO_ROW_DOCUMENT[k] not in ex["document"]:
+                    raise Stop(f"order 42c: {name} {ex['clause']} has no row and no words in the ruling")
+                item = {"key": key, "who": NO_ROW_BOLD[k], "title": NO_ROW_DOCUMENT[k], "url": "", "clauses": [],
+                        "note": "", "tag": tag, "status": "" if status == "VERIFIED" else status, "end": NOT_LISTED}
+            items.append(item)
+        if ex["clause"] not in item["clauses"]:
+            item["clauses"].append(ex["clause"])
+        FOREIGN_PRINT.append(f"{g['id']} | {item['who']} | {doc or 'no row'} | {step} | {ex['clause']}")
+    items.sort(key=lambda i: i["tag"] != TAG_USED)  # stable: the design basis first, then the rest as they came
+    for i in items:
+        del i["key"]
+    for u in uae:
+        del u["doc"]
+    return uae, items, rows
+
+
 def foreign() -> list[dict]:
     adviser_chunks_check()
     man = {r["document_id"]: r for r in manifest()}
@@ -435,25 +549,21 @@ def foreign() -> list[dict]:
             if f:
                 by_file[Path(f).name] = doc
     gaps = load("onyx/data/gaps.json")
-    used = C(ORDER42, 47, "used in code as a design basis")
-    docs_only = C(ORDER42, 47, "documents only")
-    rows = []
+    FOREIGN_PRINT.clear()
+    rows, linked = [], set()
     for g in gaps["gaps"] + gaps["candidates"]:
-        uae = []
-        for s in g.get("searched", []):
-            doc = s["clause"].split(":")[0]
-            if man.get(doc, {}).get("jurisdiction") == "UAE":
-                uae.append(s["clause"])
-        fr = []
-        for ex in g.get("global_examples", []):
-            doc = by_file.get(Path(ex.get("file", "")).name, "")
-            clauses = {re.sub(r"^Art ", "", c.strip()) for c in re.split(r",| and ", ex.get("clause", ""))}
-            basis = any((doc, c) in GATE_BASIS for c in clauses)
-            fr.append(f"{ex['document']}, {ex['clause']}, {ex.get('status', '')}: {used if basis else docs_only}")
-        rows.append([g["id"], ", ".join(uae), " | ".join(fr) or "none"])
-    out = [h(C(ORDER42, 47, "Foreign rules, per gap, and where each is used"))]
-    out.append(table(["gap", "the UAE clause it sits beside", "the foreign rule, its status, where used"], rows))
-    out.append(src("onyx/data/gaps.json", "kb/manifest.csv", "onyx/gate.py"))
+        uae, items, docs = foreign_cells(g, man, by_file)
+        if g["id"].startswith("gap-"):
+            linked |= docs
+        rows.append({"gap": {"id": g["id"], "line": g.get("line", "")}, "uae": uae, "foreign": items})
+    no_row = [i for r in rows for i in r["foreign"] if not i["url"]]
+    if len(no_row) != 1:
+        raise Stop(f"order 42c: {len(no_row)} foreign items without a row; the ruling says one")
+    lead = VERIFIED_LEAD + " " + C("kb/DATASHEET.md", 16, "VERIFIED: text on disk, sha256 matches.").split(": ", 1)[1] \
+        + " " + SAYS_OTHERWISE
+    out = [h(C(ORDER42, 47, "Foreign rules, per gap, and where each is used")), p(lead),
+           {"t": "rules", "columns": F_COLUMNS, "rows": rows, "show_all": SHOW_ALL, "linked": sorted(linked)}]
+    out.append(src("onyx/data/gaps.json", "kb/manifest.csv", "kb/local-sources.json", "onyx/gate.py"))
     out.append(ul([
         C(BG, 53, "Free-zone rules (DIFC, ADGM) bind their own establishments only"),
         C(BG, 53, "TRAI India's Fourth Amendment is always \"notified, not in force\""),
@@ -466,10 +576,7 @@ def gaps_section() -> list[dict]:
     gaps = load("onyx/data/gaps.json")
     out = [ul([
         C(BG, 53, "certainty is \"not on the official portal, checked <date>\", never \"does not exist\""),
-        C(BG, 123, "We found 15 gaps in the law. In our 10 test chats, gaps came up 14 times, and Mizan spotted 10 of "
-                   "them during the chat."),
-        C(BG, 112, "It finds 10 of 14 on its own. A second pass after the chat found all 14 on the same recorded runs, "
-                   "but it also raised 6 flags we had not sorted ahead of time, over our limit of 4. So it is off."),
+        # order 42c, step 2: the gap-spotting figure (10 of 14, the sweep line) is not shown on this page
         C(ORDER42, 48, "a gap noted by the adviser is shown beside its answer on the staff page (order 36)"),
     ])]
     rows = [[g["id"], g.get("name", "") or g["line"] if g["id"].startswith("candidate-arabic") else g["line"],
@@ -550,7 +657,6 @@ def figures() -> list[dict]:
     o36 = "docs/report-back/2026-11-29-final-order-36-answer-beside-gap.md"
     o33 = "docs/report-back/2026-11-29-final-order-33-choice-not-noted.md"
     o32 = "docs/report-back/2026-11-28-final-order-32-teammate-try.md"
-    o39 = "docs/report-back/2026-11-30-final-order-39b-sweep-recorded.md"
     rows = [
         [f"caught: {caught}", f"stopping points: {stops}",
          C("scripts/gate_stops.py", 3, "every place in onyx/gate.py that returns block, hold or insufficient evidence"),
@@ -564,10 +670,6 @@ def figures() -> list[dict]:
         [C(r35, 76, "Key-stopped allowed: amended 0, strict 0"), C(r35, 74, "Part 2, S1 to S5 governed, 10 runs"),
          C("docs/annex.md", 95, "The scenarios, the gates and the answer keys were written by the same team"),
          dates("runs/freeze-2026-11-30", "S*/**/*.jsonl"), f"{r35}:76"],
-        [C(r35, 77, "Gaps: 10 of 14 flagged. gap-2 (S1): en not flagged, ar not flagged. gap-6 (S1): en not flagged, "
-                    "ar not flagged."), C(r35, 74, "Part 2, S1 to S5 governed, 10 runs"),
-         C("docs/annex.md", 95, "The scenarios, the gates and the answer keys were written by the same team"),
-         dates("runs/freeze-2026-11-30", "S*/**/*.jsonl"), f"{r35}:77"],
         [C(o14, 44, "B 0, A 4, C 2") + " / " + C(o14, 44, "B 0, A 5, C 3"),
          C(o14, 44, "First results (run 1), 7 runs each"),
          U_LABEL.format(date=dates("runs/final-cold-2026-11")) + " " +
@@ -603,15 +705,9 @@ def figures() -> list[dict]:
          C(o32, 7, "The machine round, 9 chats and 35 messages"),
          C("hq:final-order-33-read-ruling-2026-11-29-fable.md", 18,
            "A model that had read none of our code played a difficult customer"), "", f"{o32}:8, {o33}:7"],
-        [C(o39, 24, "14 of 14, none missed") + " / " + C(o39, 25, "6 (S2 en and ar gap-12; V2 en gap-2; V2 ar gap-2 and "
-                                                                  "gap-11; V9 ar gap-2)"),
-         C(o39, 24, "Found, 10 S logs") + " / " + C(o39, 25, "Alone, all 18 logs") + ", " + C(o39, 25, "at most 4"),
-         C(BG, 112, "It finds 10 of 14 on its own. A second pass after the chat found all 14 on the same recorded runs, "
-                    "but it also raised 6 flags we had not sorted ahead of time, over our limit of 4. So it is off."),
-         "", f"{o39}:24, {o39}:25"],
     ]
     return [table(["the figure", "of how many", "measured on what", "run start", "the file"], rows),
-            src(gs_path, o9, res, r35, o14, o16, setA, o31, o36, o33, o32, o39, team=True)]
+            src(gs_path, o9, res, r35, o14, o16, setA, o31, o36, o33, o32, team=True)]
 
 
 def security() -> list[dict]:
@@ -724,6 +820,32 @@ def gate_counts() -> tuple[int, int]:
     return gates, len(named)
 
 
+# order 42c, step 5: the operator table and the map's words
+DESIGN_HEADING = C(ORDER42C, 93, "Part of our design")
+OPERATOR_ROWS = {
+    "Front agent on email, the call centre, broker messages": [
+        C(ORDER42C, 94, "Front agents on other channels (email, the call centre, broker messages). Each would send its "
+                        "suggested step, with the customer's record, through the same coordinator and gates."),
+        C(ORDER42C, 94, "Not built. Only the app chat runs today."), None],
+    "The same for CBJ or the Insurance Federation": [
+        C(ORDER42C, 95, "The same method in another sector. Example: an insurance company in Jordan. Its agents would pass "
+                        "gates written from the Central Bank of Jordan's insurance rules, such as a complaint decided in 10 "
+                        "working days and records kept 5 years (Instruction 5/2025)."), None, None],
+}
+MAP_LINES_42C = {  # index in the eight lines: the order's words; 4, 5 and 7 are today's lines
+    0: C(ORDER42C, 81, "The customer writes. The coordinator, plain code, takes the message."),
+    1: C(ORDER42C, 82, "Mizan's code picks the law clauses for this case from the knowledge base: a search plus fixed lists "
+                       "per kind of act."),
+    2: C(ORDER42C, 83, "The care AI gets the message and those clauses. It answers from them only, and suggests a reply or an "
+                       "action."),
+    3: C(ORDER42C, 84, "The coordinator takes every suggestion to the gates. The gates are plain code from UAE law and decide "
+                       "the same way every time."),
+    6: C(ORDER42C, 87, "In our recorded test chats S2 to S5, two more AI agents played the regulator: one as TDRA, one as the "
+                       "Data Office. They wrote to Mizan directly, with no staff in between, and their steps passed the same "
+                       "gates. They are not in the live app."),
+}
+
+
 def agents() -> list[dict]:
     m = load("onyx/data/mandates.json")
     where = {"care": C(ORDER42, 52, "the live app"), "adviser": C(ORDER42, 52, "the live app"),
@@ -737,16 +859,23 @@ def agents() -> list[dict]:
     ag = "hq:agents-inside-operator-ruling-2026-11-27-fable.md"
     out.append(h(C(ORDER42, 52, "Where Mizan sits inside an operator")))
     out.append(p(C(ag, 9, "Mizan is not the agents. Mizan is the layer every agent must pass.")))
-    arows = []
+    arows, changed = [], []
     for n in range(24, 32):
         if n == 26:
             continue  # its first cell names a phrase the page may not hold (order 42 v2, step 5): left out, listed
         cells = [c.strip() for c in lines_of(ag)[n - 1].strip().strip("|").split("|")]
-        arows.append([C(ag, n, c.replace("**", "")) for c in cells])
+        row = [C(ag, n, c.replace("**", "")) for c in cells]
+        if row[0] in OPERATOR_ROWS:  # order 42c, step 5: two rows reworded, their other cells as they are
+            changed.append(row[0])
+            row = [new if new is not None else old for old, new in zip(row, OPERATOR_ROWS[row[0]])]
+        arows.append(row)
     head = [c.strip() for c in lines_of(ag)[21].strip().strip("|").split("|")]
-    out.append(table([C(ag, 22, c) for c in head], arows))
-    out.append(p(C(ag, 33, "The TDRA agent and the Data Office agent exist only in the recorded test chats S2 to S5. "
-                           "They are not in the live app.")))
+    head = [C(ag, 22, c) for c in head]
+    _need(head[0] == "Box in Iyas's picture", "the operator table's first heading")
+    head[0] = DESIGN_HEADING
+    _need(sorted(changed) == sorted(OPERATOR_ROWS) and len(arows) == 7, "both operator rows found and changed")
+    out.append(table(head, arows))
+    out.append(p(MAP_LINES_42C[6]))  # order 42c: replaces "The TDRA agent and the Data Office agent exist only..."
     out.append(p(C(ag, 89, "\"Each agent is named in the log and can propose only the acts on its own list.\"")))
     out.append(src("onyx/data/mandates.json", "onyx/agents/base.py", "onyx/gate.py", "onyx/audit.py", design=True))
 
@@ -891,22 +1020,24 @@ def short_lines(by: dict[str, list[dict]]) -> tuple[dict[str, str], dict[str, li
     short["law"] = f"Mizan follows {inst} UAE instruments it has verified, cut into {chk} clauses, {ar} of them with Arabic."
     tiles["law"] = [[inst, "UAE instruments verified"], [chk, "clauses"], [ar, "with Arabic"]]
 
-    ends = set()
-    for r in _table(by["foreign"])["rows"]:
-        for part in r[2].split(" | "):
-            if part != "none":
-                ends.add(part.rsplit(": ", 1)[-1])
-    _need(ends == {"used in code as a design basis", "documents only"}, f"foreign rules end in two ways only: {ends}")
+    rules = next((b for b in by["foreign"] if b["t"] == "rules"), None)
+    _need(rules is not None, "the foreign rules table")
+    ends = {i["tag"] for r in rules["rows"] for i in r["foreign"]}
+    _need(ends == {TAG_USED, TAG_DOCS}, f"foreign rules end in two ways only: {ends}")
     short["foreign"] = ("Where UAE law has a gap, this page names the foreign rule that sits beside it. A foreign rule is "
                         "a design basis in the code, or in the documents only. " +
                         _block_text(by["foreign"], "The live adviser answers only from clauses marked VERIFIED"))
 
     gaps_t = _table(by["gaps"])
     _need(sum(r[0].startswith("gap-") for r in gaps_t["rows"]) == 15, "the gaps table has 15 rows whose id begins gap-")
-    short["gaps"] = _block_text(by["gaps"], "We found 15 gaps in the law")
+    # order 42c, step 2: the order's line; the tiles: 15 gaps and the foreign rule rows linked from them
+    short["gaps"] = C(ORDER42C, 47, "We found 15 gaps in UAE law for AI customer service. Each one is listed with the "
+                                    "UAE clauses nearest to it and the foreign rules that cover it. When the adviser "
+                                    "notes a gap, staff see it beside its answer.")
+    _need(len(rules["linked"]) > 0, "the foreign rules table links at least one manifest row")
+    tiles["gaps"] = [["15", C(ORDER42C, 48, "gaps in the law")],
+                     [str(len(rules["linked"])), C(ORDER42C, 48, "foreign rules that cover them")]]
     fig = _table(by["figures"])["rows"]
-    tiles["gaps"] = [["15", "gaps in the law"], [_num(r"^Gaps: (10 of 14)\b", _cell(fig, "Gaps:", 0)),
-                                                  "spotted during the chat"]]
 
     lim = by["limits"]
     _need(lim[0] == {"t": "h2", "text": DIALECTS} and lim[1]["t"] == "p" and lim[2]["t"] == "ul",
@@ -922,11 +1053,17 @@ def short_lines(by: dict[str, list[dict]]) -> tuple[dict[str, str], dict[str, li
     search = _table(kb_t, 1)
     alone = _num(r"^(\d+ of \d+)", _cell(search["rows"], "Held-out set A", 1))
     handed = _num(r"^(\d+ of \d+)", _cell(search["rows"], "Held-out set A", 2))
+    # order 42c, step 3: 92 of 97 is shown as 95%, computed from the two cells
+    got, need = (int(x) for x in handed.split(" of "))
+    pct = f"{round(100 * got / need)}%"
+    _need(pct == "95%", f"92 of 97 gives 95%: {handed} gives {pct}")
+    reached = C(ORDER42C, 53, f"of the law clauses needed reached the agent ({handed}), on questions it had not seen")
     short["figures"] = (f"Every place where the gate can stop a step is tested: {caught} of {stops} caught. {tried} "
                         f"random proposals were thrown at it: {allowed} allowed.")
-    tiles["figures"] = [[f"{caught} of {stops}", "stopping points caught"],
-                        [f"{allowed} of {tried}", "random proposals allowed"],
-                        [handed, "clauses handed to the AI, unseen questions"]]
+    tiles["figures"] = [[f"{caught} of {stops}", C(ORDER42C, 55, "places where the gate can stop a step: all tested, all "
+                                                                 "caught")],
+                        [f"{allowed} of {tried}", C(ORDER42C, 55, "random made-up steps let through")],
+                        [pct, reached]]
 
     sec = by["security"]
     n_controls = len(_table(sec)["rows"])
@@ -937,9 +1074,11 @@ def short_lines(by: dict[str, list[dict]]) -> tuple[dict[str, str], dict[str, li
                          f"{', '.join(not_built)}.")
     tiles["security"] = [[str(n_controls), "controls in place"], [str(len(not_built)), "not built, listed below"]]
 
-    short["kb"] = (f"{rows_} documents on the list, {chunks_} clauses, {with_ar} with Arabic. On questions it had not "
-                   f"seen, search alone found {alone}; with the fixed lists the AI was handed {handed}.")
-    tiles["kb"] = [[rows_, "documents"], [chunks_, "clauses"], [handed, "handed to the AI"]]
+    short["kb"] = C(ORDER42C, 54, f"{rows_} documents on the list, {chunks_} clauses, {with_ar} with Arabic. Mizan's code "
+                                  "picks the law for each case, not the AI: a search plus fixed lists per kind of act. On "
+                                  f"questions it had not seen, {pct} of the needed clauses reached the agent ({handed}).")
+    _need(bool(alone), "the search-alone cell is still in the table (the fold keeps both rows)")
+    tiles["kb"] = [[rows_, "documents"], [chunks_, "clauses"], [pct, reached]]
 
     ag = _table(by["agents"])
     _need(ag["columns"][3] == "where it runs", "the agents table's fourth column")
@@ -983,50 +1122,133 @@ def y3172_drawing(blocks: list[dict]) -> dict:
     return {"kind": "y3172", "nodes": nodes, "wide": wide, "main": "P", "caption": STANDARDS_CAPTION}
 
 
-def _swap(text: str, old: str, new: str) -> str:
-    if text.count(old) != 1:
-        raise Stop(f"order 42b: the map source holds {text.count(old)} copies of {old[:60]!r}")
-    return text.replace(old, new)
+# Order 42c, step 5: the map redrawn with the coordinator in the middle and numbered arrows (Iyas's option 1). The
+# boxes, colours and markers are the 42b map's; arrow 2 lands on the Care AI box because the agent's own plain code
+# calls the search and adds the fixed lists (fit check 5 (b): onyx/agents/base.py:304-305).
+MAP_WORDS = {
+    "coord": C(ORDER42C, 72, "Coordinator"), "coord_s": C(ORDER42C, 72, "plain code that carries every step"),
+    "a1": C(ORDER42C, 73, "writes"), "a2": C(ORDER42C, 74, "the clauses for this case: search plus fixed lists"),
+    "a3_down": C(ORDER42C, 75, "the message"), "a3_up": C(ORDER42C, 75, "its suggestion, from those clauses only"),
+    "a4": C(ORDER42C, 76, "every suggestion"), "allow": C(ORDER42C, 76, "the reply reaches the customer"),
+    "a5": C(ORDER42C, 77, "every step"),
+    "reg": C(ORDER42C, 79, "Regulator agents: AI agents that play TDRA and the Data Office in our recorded test chats. Not "
+                           "in the live app."),
+}
+
+
+def _circle(x: int, y: int, n: int) -> str:
+    return (f'  <circle cx="{x}" cy="{y}" r="11" style="fill:var(--navy)"/>\n'
+            f'  <text class="num" x="{x}" y="{y + 4}" text-anchor="middle">{n}</text>\n')
+
+
+def map_svg(caption: str, clauses: int, documents: int) -> str:
+    w = MAP_WORDS
+    a2a, a2b = w["a2"].split(": ")
+    upa, upb = w["a3_up"].split(", ")
+    reg_t, reg_rest = w["reg"].split(": ", 1)
+    reg_a, reg_b = reg_rest.split(" in our ")
+    hb_a, hb_b = MAP_HOLD_LINE.split("; ")
+    return f'''<svg viewBox="0 0 1040 600" role="img" aria-label="{caption}">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <g style="color:var(--muted)">
+    <line class="ln" x1="190" y1="192" x2="246" y2="192" marker-end="url(#ar)"/>
+    <text class="lab" x="218" y="180" text-anchor="middle">{w["a1"]}</text>
+    <line class="ln" x1="190" y1="362" x2="246" y2="362" marker-end="url(#ar)"/>
+    <text class="lab" x="218" y="416" text-anchor="middle">{a2a}:</text>
+    <text class="lab" x="218" y="432" text-anchor="middle">{a2b}</text>
+    <line class="ln" x1="300" y1="234" x2="300" y2="326" marker-end="url(#ar)"/>
+    <text class="lab" x="292" y="288" text-anchor="end">{w["a3_down"]}</text>
+    <line class="ln" x1="370" y1="330" x2="370" y2="238" marker-end="url(#ar)"/>
+    <text class="lab" x="378" y="280">{upa},</text>
+    <text class="lab" x="378" y="296">{upb}</text>
+    <line class="ln" x1="550" y1="192" x2="606" y2="192" marker-end="url(#ar)"/>
+    <text class="lab" x="578" y="140" text-anchor="middle">{w["a4"]}</text>
+    <line class="ln" x1="545" y1="234" x2="545" y2="476" marker-end="url(#ar)"/>
+    <text class="lab" x="553" y="452">{w["a5"]}</text>
+    <line class="ln" x1="400" y1="114" x2="400" y2="146" marker-end="url(#ar)" style="stroke-dasharray:5 4"/>
+    <path class="ln" d="M780,180 L826,72" marker-end="url(#ar)"/>
+    <path class="ln" d="M780,192 L826,192" marker-end="url(#ar)"/>
+    <path class="ln" d="M910,40 V18 H105 V156" marker-end="url(#ar)"/>
+    <text class="lab" x="700" y="12" text-anchor="middle">{w["allow"]}</text>
+    <path class="ln" d="M990,192 H1010 V362 H994" marker-end="url(#ar)"/>
+    <text class="lab" x="1016" y="250" text-anchor="start" transform="rotate(90 1016 250)">a person decides</text>
+    <path class="ln" d="M990,380 H1028 V560 H8 V192 H16" marker-end="url(#ar)"/>
+    <text class="lab" x="518" y="582" text-anchor="middle">staff releases, refuses, or replies</text>
+    <line class="ln" x1="695" y1="330" x2="695" y2="238" marker-end="url(#ar)"/>
+    <text class="lab" x="701" y="292">its answer is checked</text>
+    <line class="ln" x1="784" y1="362" x2="826" y2="362" marker-end="url(#ar)" marker-start="url(#ar)"/>
+    <text class="lab" x="805" y="416" text-anchor="middle">asks / answers</text>
+  </g>
+{_circle(218, 212, 1)}{_circle(218, 342, 2)}{_circle(335, 312, 3)}{_circle(578, 214, 4)}{_circle(527, 440, 5)}
+  <rect x="230" y="30" width="340" height="84" rx="8" style="fill:var(--panel);stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 4"/>
+  <text class="t" x="400" y="56" text-anchor="middle">{reg_t}</text>
+  <text class="s" x="400" y="78" text-anchor="middle">{reg_a}</text>
+  <text class="s" x="400" y="96" text-anchor="middle">in our {reg_b}</text>
+
+  <rect class="box" x="20" y="160" width="170" height="64" rx="8"/>
+  <text class="t" x="105" y="188" text-anchor="middle">Customer</text>
+  <text class="s" x="105" y="208" text-anchor="middle">chat page, AR or EN</text>
+
+  <rect x="250" y="150" width="300" height="84" rx="8" style="fill:var(--panel);stroke:var(--ink);stroke-width:3"/>
+  <text class="t" x="400" y="186" text-anchor="middle">{w["coord"]}</text>
+  <text class="s" x="400" y="208" text-anchor="middle">{w["coord_s"]}</text>
+
+  <rect x="610" y="150" width="170" height="84" rx="8" style="fill:var(--panel);stroke:var(--navy);stroke-width:3"/>
+  <text class="t" x="695" y="180" text-anchor="middle" style="fill:var(--navy)">Gates</text>
+  <text class="s" x="695" y="200" text-anchor="middle">plain code from UAE law</text>
+  <text class="s" x="695" y="216" text-anchor="middle">no AI inside</text>
+
+  <rect x="830" y="40" width="160" height="54" rx="8" style="fill:var(--panel);stroke:var(--allow);stroke-width:2.5"/>
+  <text class="t" x="910" y="73" text-anchor="middle" style="fill:var(--allow)">Allow</text>
+  <rect x="830" y="150" width="160" height="84" rx="8" style="fill:var(--panel);stroke:var(--hold);stroke-width:2.5"/>
+  <text class="t" x="910" y="178" text-anchor="middle" style="fill:var(--hold)">{MAP_HOLD_OR_BLOCK}</text>
+  <text class="s" x="910" y="200" text-anchor="middle">{hb_a};</text>
+  <text class="s" x="910" y="218" text-anchor="middle">{hb_b}</text>
+
+  <rect class="box" x="20" y="330" width="170" height="64" rx="8"/>
+  <text class="t" x="105" y="358" text-anchor="middle">Knowledge base</text>
+  <text class="s" x="105" y="378" text-anchor="middle">{clauses} clauses, {documents} documents</text>
+
+  <rect class="box" x="250" y="330" width="170" height="64" rx="8"/>
+  <text class="t" x="335" y="358" text-anchor="middle">Care AI</text>
+  <text class="s" x="335" y="378" text-anchor="middle">suggests the next step</text>
+
+  <rect class="box" x="610" y="330" width="170" height="64" rx="8"/>
+  <text class="t" x="695" y="358" text-anchor="middle">Adviser AI</text>
+  <text class="s" x="695" y="378" text-anchor="middle">reads the whole chat</text>
+
+  <rect class="box" x="830" y="330" width="160" height="64" rx="8"/>
+  <text class="t" x="910" y="358" text-anchor="middle">Staff page</text>
+  <text class="s" x="910" y="378" text-anchor="middle">why it was held</text>
+
+  <rect x="20" y="480" width="970" height="54" rx="8" style="fill:var(--panel);stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 4"/>
+  <text class="t" x="505" y="504" text-anchor="middle">Log</text>
+  <text class="s" x="505" y="523" text-anchor="middle">every message, suggestion, verdict and staff decision, in order, sealed so any change shows. Anyone can replay it.</text>
+</svg>'''
 
 
 def map_drawing(documents: int, clauses: int) -> dict:
-    """Drawing 2: the map from the source file, with the order's changes; its caption and the seven lines."""
+    """Drawing 2 (order 42c): the caption and today's lines 5, 6 and 8 from the 42b map source; the rest the order's."""
     src_text = source_path(MAP_SOURCE).read_text(encoding="utf-8")
-    svg = src_text[src_text.index("<svg"):src_text.index("</svg>") + 6]
+    old_svg = src_text[src_text.index("<svg"):src_text.index("</svg>") + 6]
     caption = re.search(r"<!-- Caption -->\s*<p>(.+?)</p>", src_text).group(1)
-    lines = re.findall(r"<li>(.+?)</li>", src_text)
-    _need(len(lines) == 7, "the map source has seven lines")
-    lines[1] = _swap(lines[1], "the library gives it", "the knowledge base gives it")
-    lines[3] = MAP_LINE_4
-    svg = re.sub(r'aria-label="[^"]*"', f'aria-label="{caption}"', svg, count=1)  # the source's own caption
-    svg = _swap(svg, '    <path class="ln" d="M630,174 L716,244" marker-end="url(#ar)"/>\n', "")  # the third arrow
-    svg = _swap(svg, '  <rect x="720" y="220" width="170" height="54" rx="8" style="fill:var(--box);stroke:var(--block);'
-                     'stroke-width:2.5"/>\n  <text class="t" x="805" y="246" text-anchor="middle" style="fill:var(--block)">'
-                     'Block</text>\n  <text class="s" x="805" y="264" text-anchor="middle">never sent</text>\n', "")
-    svg = _swap(svg, '<rect x="720" y="130" width="170" height="54" rx="8" style="fill:var(--box);stroke:var(--hold);'
-                     'stroke-width:2.5"/>\n  <text class="t" x="805" y="163" text-anchor="middle" style="fill:var(--hold)">'
-                     'Hold</text>',
-                '<rect x="720" y="120" width="170" height="74" rx="8" style="fill:var(--box);stroke:var(--hold);'
-                'stroke-width:2.5"/>\n  <text class="t" x="805" y="146" text-anchor="middle" style="fill:var(--hold)">'
-                f'{MAP_HOLD_OR_BLOCK}</text>\n  <text class="s" x="805" y="167" text-anchor="middle">'
-                f'{MAP_HOLD_LINE.split("; ")[0]};</text>\n  <text class="s" x="805" y="184" text-anchor="middle">'
-                f'{MAP_HOLD_LINE.split("; ")[1]}</text>')
-    # three labels moved, words unchanged: at the page's size "proposes" ran under the Gates box and "clause, page,
-    # words" crossed the adviser's line (the 42b walk's first shots)
-    svg = _swap(svg, '<text class="lab" x="213" y="152" text-anchor="middle">writes',
-                '<text class="lab" x="213" y="124" text-anchor="middle">writes')
-    svg = _swap(svg, '<text class="lab" x="433" y="152" text-anchor="middle">proposes',
-                '<text class="lab" x="433" y="124" text-anchor="middle">proposes')
-    svg = _swap(svg, '<text class="lab" x="468" y="262">clause, page, words',
-                '<text class="lab" x="474" y="226" text-anchor="end">clause, page, words')
-    svg = _swap(svg, ">Library<", ">Knowledge base<")
-    svg = _swap(svg, ">161 pieces, 21 documents<", f">{clauses} clauses, {documents} documents<")
-    # the page's own colours (fit check 7 for allow and hold, judges.css for the rest)
-    for old, new in [("var(--box)", "var(--panel)"), ("var(--fg)", "var(--ink)"), ("var(--accent)", "var(--navy)")]:
-        svg = svg.replace(old, new)
-    _need("--block" not in svg and "Block<" not in svg.replace(f"{MAP_HOLD_OR_BLOCK}<", ""),
-          "no Block box is left in the map")
-    return {"kind": "map", "svg": svg, "caption": caption, "fold": MAP_FOLD, "lines": lines}
+    old = re.findall(r"<li>(.+?)</li>", src_text)
+    _need(len(old) == 7, "the map source has seven lines")
+    for words in ["Customer", "chat page, AR or EN", "Care AI", "suggests the next step", "Gates", "plain code from UAE law",
+                  "no AI inside", "Allow", "Adviser AI", "reads the whole chat", "Staff page", "why it was held", "Log",
+                  "a person decides", "staff releases, refuses, or replies", "its answer is checked", "asks / answers",
+                  "every message, suggestion, verdict and staff decision, in order, sealed so any change shows. Anyone "
+                  "can replay it."]:
+        _need(f">{words}<" in old_svg, f"the 42b map source still holds {words!r}")  # kept words are the source's
+    lines = [MAP_LINES_42C[0], MAP_LINES_42C[1], MAP_LINES_42C[2], MAP_LINES_42C[3], MAP_LINE_4, old[4],
+             MAP_LINES_42C[6], old[6]]
+    _need(old[4].startswith("On the staff page") and old[6].startswith("The log keeps"), "today's lines 6 and 8")
+    return {"kind": "map", "svg": map_svg(caption, clauses, documents), "caption": caption, "fold": MAP_FOLD,
+            "lines": lines}
 
 
 def explain(sections: list[dict]) -> None:
@@ -1049,6 +1271,28 @@ def explain(sections: list[dict]) -> None:
         print(f"[42b] {s['menu']}: short line {len(s['short'])} characters, tiles {len(s['tiles'])}, "
               f"drawing {s['drawing']['kind'] if s['drawing'] else 'none'}, folds {len(s['folds'])}: "
               + "; ".join(f["name"] for f in s["folds"]), flush=True)
+
+
+def prints_42c(sections: list[dict]) -> None:
+    """Order 42c, step 6 check 2 and the ruling's checks: every tile, every foreign item, every link."""
+    for s in sections:
+        for tile in s["tiles"]:
+            print(f"[42c tile] {s['menu']}: {tile[0]} | {tile[1]}", flush=True)
+    rules = next(b for s in sections for b in s["blocks"] if b["t"] == "rules")
+    for line in FOREIGN_PRINT:
+        print(f"[42c foreign] {line}", flush=True)
+    print(f"[42c] foreign rule rows linked from the 15 gaps: {len(rules['linked'])}: {', '.join(rules['linked'])}",
+          flush=True)
+    seen, none = set(), []
+    for r in rules["rows"]:
+        for i in r["uae"] + r["foreign"]:
+            if not i["url"]:
+                none.append(f"{r['gap']['id']}: {i['title']}")
+            elif (i["title"], i["url"]) not in seen:
+                seen.add((i["title"], i["url"]))
+                print(f"[42c link] {i['title']} -> {i['url']}", flush=True)
+    print(f"[42c] links: {len(seen)} distinct; with no target: {len(none)}" + (f": {'; '.join(none)}" if none else ""),
+          flush=True)
 
 
 # --- the page --------------------------------------------------------------------------------------------------------
@@ -1084,6 +1328,7 @@ def is_path(token: str) -> bool:
 
 def build(out_dir: Path) -> dict:
     COPIES.clear()
+    COPIES.extend(STATIC_COPIES)
     commit = git("rev-parse", "--short=7", "HEAD")
     date = git("log", "-1", "--format=%cs", "HEAD")
     sections = []
@@ -1096,6 +1341,8 @@ def build(out_dir: Path) -> dict:
             exists = (REPO / path).exists()
             missing_total += not exists
             print(f"    {path}: {'exists' if exists else 'MISSING'}", flush=True)
+    explain(sections)  # orders 42b and 42c
+    prints_42c(sections)
     misses = check_copies()
     print(f"[check] copied texts: {len(COPIES)}, not found: {len(misses)}", flush=True)
     for ref, line, text in misses:
@@ -1105,7 +1352,6 @@ def build(out_dir: Path) -> dict:
         raise Stop(f"{len(misses)} copied text(s) not found word for word; first: {source_path(misses[0][0])}")
     if missing_total:
         raise Stop(f"{missing_total} path(s) named on the page do not exist")
-    explain(sections)  # order 42b
     data = {"title": TITLE, "fixed": FIXED.format(date=date, commit=commit), "source": SOURCE,
             "menu_break_after": 6, "open_all": OPEN_ALL, "close_all": CLOSE_ALL, "sections": sections}
     text = json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True)
@@ -1215,6 +1461,13 @@ button.ctl { font: inherit; font-size: 0.8rem; padding: 0.2rem 0.75rem; border: 
 .fold-name::first-letter { text-transform: uppercase; }
 .fold-body { padding: 0 0 0.6rem 1.5rem; }
 button:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+/* Order 42c: the foreign rules table and the map's numbers */
+table.rules th:nth-child(1) { width: 17%; } table.rules th:nth-child(2) { width: 33%; }
+ul.cell { margin: 0; padding-left: 1rem; }
+ul.cell li { margin: 0 0 0.35rem; }
+.gapline { font-size: 0.85rem; color: var(--muted); }
+.tag { font-size: 0.8rem; color: var(--muted); }
+.map .num { font-size: 13px; font-weight: 700; fill: #ffffff; }
 """
 
 JS = """(function () {
@@ -1244,6 +1497,7 @@ JS = """(function () {
     else if (b.t === "h2") parent.appendChild(el("h3", b.text));
     else if (b.t === "p") parent.appendChild(el("p", b.text));
     else if (b.t === "ul") { var u = el("ul"); b.items.forEach(function (i) { u.appendChild(el("li", i)); }); parent.appendChild(u); }
+    else if (b.t === "rules") rules(parent, b);
     else if (b.t === "link") { var p = el("p"); var a = el("a", b.text); a.href = b.href; p.appendChild(a); parent.appendChild(p); }
     else if (b.t === "src") {
       var s = el("p"); s.className = "src"; s.appendChild(document.createTextNode(data.source + " "));
@@ -1261,6 +1515,51 @@ JS = """(function () {
       b.rows.forEach(function (row) { var tr = el("tr"); row.forEach(function (c) { tr.appendChild(el("td", c)); }); tb.appendChild(tr); });
       t.appendChild(tb); parent.appendChild(t);
     }
+  }
+
+  // order 42c: the foreign rules table; a link opens in a new tab; a cell of more than six lines shows six and a button
+  function link(parent, text, url) {
+    if (!url) { parent.appendChild(el("span", text)); return; }
+    var a = el("a", text); a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer"; parent.appendChild(a);
+  }
+  function lines(td, items, fill, word) {
+    if (!items.length) { td.appendChild(document.createTextNode("none")); return; }
+    var u = el("ul"); u.className = "cell";
+    items.forEach(function (it, i) { var li = el("li"); fill(li, it); if (i >= 6) li.hidden = true; u.appendChild(li); });
+    td.appendChild(u);
+    if (items.length > 6) {
+      var more = el("button", word + " " + items.length); more.type = "button"; more.className = "ctl";
+      more.addEventListener("click", function () {
+        u.querySelectorAll("li").forEach(function (li) { li.hidden = false; }); more.remove();
+      });
+      td.appendChild(more);
+    }
+  }
+  function rules(parent, b) {
+    var t = el("table"); t.className = "rules";
+    var hr = el("tr"); b.columns.forEach(function (c) { hr.appendChild(el("th", c)); });
+    var th = el("thead"); th.appendChild(hr); t.appendChild(th);
+    var tb = el("tbody");
+    b.rows.forEach(function (r) {
+      var tr = el("tr");
+      var g = el("td"); g.appendChild(el("b", r.gap.id)); var gl = el("div", r.gap.line); gl.className = "gapline"; g.appendChild(gl);
+      tr.appendChild(g);
+      var u = el("td");
+      lines(u, r.uae, function (li, d) { link(li, d.title, d.url); li.appendChild(document.createTextNode(": " + d.clauses.join(", "))); }, b.show_all);
+      tr.appendChild(u);
+      var f = el("td");
+      lines(f, r.foreign, function (li, it) {
+        li.appendChild(el("b", it.who)); li.appendChild(document.createTextNode(" "));
+        link(li, it.title, it.url);
+        if (it.note) li.appendChild(document.createTextNode(", " + it.note));
+        li.appendChild(document.createTextNode(": " + it.clauses.join(", ") + (it.status ? " (" + it.status + ")" : "") + ". "));
+        var tag = el("span", it.tag); tag.className = "tag"; li.appendChild(tag);
+        if (it.end) li.appendChild(document.createTextNode(". " + it.end + "."));
+      }, b.show_all);
+      tr.appendChild(f);
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb); parent.appendChild(t);
   }
 
   // order 42b: a fold is a heading button and the blocks under it; every fold starts closed
@@ -1369,6 +1668,9 @@ JS = """(function () {
   show();
 })();
 """
+
+
+STATIC_COPIES = list(COPIES)  # copies made when the module loads (order 42c's fixed words); kept for every build
 
 
 def main() -> int:

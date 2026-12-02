@@ -142,8 +142,9 @@ def test_the_gaps_table_has_one_row_per_gap_and_candidate():
     assert [r[0] for r in t["rows"]] == [x["id"] for x in g["gaps"] + g["candidates"]]
     ids = [x["id"] for x in g["gaps"] + g["candidates"]]  # one candidate sits in the "gaps" list
     assert (sum(i.startswith("gap-") for i in ids), sum(i.startswith("candidate-") for i in ids)) == (15, 2)
-    [f] = _tables("foreign")
-    assert [r[0] for r in f["rows"]] == [x["id"] for x in g["gaps"] + g["candidates"]]
+    [f] = [b for b in SECTIONS["foreign"]["blocks"] if b["t"] == "rules"]
+    assert [r["gap"]["id"] for r in f["rows"]] == [x["id"] for x in g["gaps"] + g["candidates"]]
+    assert [r["gap"]["line"] for r in f["rows"]] == [x["line"] for x in g["gaps"] + g["candidates"]]
 
 
 def test_the_agents_table_equals_mandates_json():
@@ -257,8 +258,10 @@ def test_no_arabic_is_written_on_the_page():
 # The templates are the order's own words (hq:final-order-42b-...-2026-12-01.md, steps 3 and 4); {} is filled here from
 # the cells the order names, read from the page's tables by this test, not through the script's functions.
 
-BEFORE_42B = "da130bd"  # the head before order 42b: its blocks are the ones that must all still be on the page
+BEFORE_42C = "997df85"  # the head before order 42c (42b's page): its blocks stay, but for the changes order 42c names
 ORDER42B = GEN.HQ / "final-order-42b-judges-page-short-lines-and-drawings-2026-12-01.md"
+ORDER42C = GEN.HQ / "final-order-42c-judges-page-iyas-look-2-2026-12-02.md"
+RULING42C = GEN.HQ / "final-order-42c-stop-1-ruling-2026-12-02-fable.md"
 MAP_SOURCE = GEN.HQ / "judges-map-source-2026-12-01.html"
 SHORT = {
     "standards": "Mizan is mapped node by node to ITU-T Y.3172. {}",
@@ -267,13 +270,15 @@ SHORT = {
     "law": "Mizan follows {} UAE instruments it has verified, cut into {} clauses, {} of them with Arabic.",
     "foreign": "Where UAE law has a gap, this page names the foreign rule that sits beside it. A foreign rule is a design "
                "basis in the code, or in the documents only. {}",
-    "gaps": "{}",
+    "gaps": "We found 15 gaps in UAE law for AI customer service. Each one is listed with the UAE clauses nearest to it "
+            "and the foreign rules that cover it. When the adviser notes a gap, staff see it beside its answer.",
     "limits": "{} {} known limits are listed below.",
     "figures": "Every place where the gate can stop a step is tested: {} of {} caught. {} random proposals were thrown at "
                "it: {} allowed.",
     "security": "{} controls are in place, each named with what the code does. Not built: {}.",
-    "kb": "{} documents on the list, {} clauses, {} with Arabic. On questions it had not seen, search alone found {}; with "
-          "the fixed lists the AI was handed {}.",
+    "kb": "{} documents on the list, {} clauses, {} with Arabic. Mizan's code picks the law for each case, not the AI: a "
+          "search plus fixed lists per kind of act. On questions it had not seen, {} of the needed clauses reached the "
+          "agent ({}).",
     "agents": "{} {} agents run in the live app: {}.",
 }
 FOLD_NAMES = {"gaps": "The gaps, one by one", "limits": "Known limits", "figures": "Every figure, with its file",
@@ -285,6 +290,13 @@ OWN_42B = ["Open all", "Close all", "The table is in the first fold below.", "Ho
            "barred acts allowed, both unseen sets", "UAE instruments verified", "gaps in the law", "spotted during the chat",
            "stopping points caught", "random proposals allowed", "clauses handed to the AI, unseen questions",
            "controls in place", "not built, listed below", "documents", "handed to the AI", *FOLD_NAMES.values()]
+
+
+def _row_of(item: dict) -> str:
+    """The manifest row of a foreign item, by its title and url (read here, not through the script)."""
+    rows = [r["document_id"] for r in _manifest() if r["title"] == item["title"] and r["url"] == item["url"]]
+    assert len(rows) == 1, item["title"]
+    return rows[0]
 
 
 def _texts(blocks: list[dict]) -> list[str]:
@@ -312,29 +324,35 @@ def _want_short_and_tiles() -> tuple[dict[str, str], dict[str, list[list[str]]]]
     caught, stops = fig[0][0].split(": ")[1], fig[0][1].split(": ")[1]
     allowed, tried = re.search(r"allowed (\d+)", fig[1][0]).group(1), re.search(r"tried (\d+)", fig[1][1]).group(1)
     handed = _x_of_y(kb2[2])
+    got, need = map(int, handed.split(" of "))
+    pct = f"{round(100 * got / need)}%"
+    assert pct == "95%" and _x_of_y(kb2[1]) == "26 of 97"  # the fold keeps search alone apart
+    reached = f"of the law clauses needed reached the agent ({handed}), on questions it had not seen"
+    rules = [x for x in b["foreign"] if x["t"] == "rules"][0]
+    linked = sorted({i["url"] and _row_of(i) for r in rules["rows"] if r["gap"]["id"].startswith("gap-")
+                     for i in r["foreign"]} - {"", None})
     w = [re.search(r"W (\d+)", err[1][c]).group(1) for c in (3, 4)]
     short = {
         "standards": SHORT["standards"].format(_one(b["standards"], "Of the 13 Readiness 2.0 dimensions")),
         "errors": SHORT["errors"].format(*w),
         "law": SHORT["law"].format(law[2], law[3], law[4]),
         "foreign": SHORT["foreign"].format(_one(b["foreign"], "The live adviser answers only from clauses marked VERIFIED")),
-        "gaps": SHORT["gaps"].format(_one(b["gaps"], "We found 15 gaps in the law")),
+        "gaps": SHORT["gaps"],
         "limits": SHORT["limits"].format(_one(b["limits"], "The Arabic test lines are Modern Standard Arabic"),
                                          len(b["limits"][2]["items"])),
         "figures": SHORT["figures"].format(caught, stops, tried, allowed),
         "security": SHORT["security"].format(len(tab("security")["rows"]), ", ".join(nb)),
-        "kb": SHORT["kb"].format(kb1[0], kb1[1], kb1[2], _x_of_y(kb2[1]), handed),
+        "kb": SHORT["kb"].format(kb1[0], kb1[1], kb1[2], pct, handed),
         "agents": SHORT["agents"].format(_one(b["agents"], "Mizan is not the agents."), len(live), ", ".join(live)),
     }
-    gaps_row = next(r[0] for r in fig if r[0].startswith("Gaps:"))
     tiles = {
         "errors": [["0", "barred acts allowed, both unseen sets"]],
         "law": [[law[2], "UAE instruments verified"], [law[3], "clauses"], [law[4], "with Arabic"]],
-        "gaps": [["15", "gaps in the law"], [re.match(r"Gaps: (\d+ of \d+)", gaps_row).group(1), "spotted during the chat"]],
-        "figures": [[f"{caught} of {stops}", "stopping points caught"], [f"{allowed} of {tried}", "random proposals allowed"],
-                    [handed, "clauses handed to the AI, unseen questions"]],
+        "gaps": [["15", "gaps in the law"], [str(len(linked)), "foreign rules that cover them"]],
+        "figures": [[f"{caught} of {stops}", "places where the gate can stop a step: all tested, all caught"],
+                    [f"{allowed} of {tried}", "random made-up steps let through"], [pct, reached]],
         "security": [[str(len(tab("security")["rows"])), "controls in place"], [str(len(nb)), "not built, listed below"]],
-        "kb": [[kb1[0], "documents"], [kb1[1], "clauses"], [handed, "handed to the AI"]],
+        "kb": [[kb1[0], "documents"], [kb1[1], "clauses"], [pct, reached]],
     }
     return short, tiles
 
@@ -342,12 +360,31 @@ def _want_short_and_tiles() -> tuple[dict[str, str], dict[str, list[list[str]]]]
 def test_42b_every_block_before_the_order_is_still_there_in_order_inside_a_fold():
     import subprocess
     try:
-        old = subprocess.run(["git", "show", f"{BEFORE_42B}:docs/judges/data.js"], cwd=REPO, capture_output=True,
+        old = subprocess.run(["git", "show", f"{BEFORE_42C}:docs/judges/data.js"], cwd=REPO, capture_output=True,
                              text=True, encoding="utf-8", check=True).stdout
     except (OSError, subprocess.CalledProcessError):
-        pytest.skip(f"commit {BEFORE_42B} not in this clone")
-    before = json.loads(old[len("window.JUDGES = "):-2])
-    assert [s["blocks"] for s in before["sections"]] == [s["blocks"] for s in PAGE["sections"]]
+        pytest.skip(f"commit {BEFORE_42C} not in this clone")
+    before = {s["id"]: s["blocks"] for s in json.loads(old[len("window.JUDGES = "):-2])["sections"]}
+    for sid in ["standards", "errors", "law", "limits", "security", "kb"]:
+        assert before[sid] == SECTIONS[sid]["blocks"], sid
+    # order 42c, step 2: the two gap-figure lines leave the Gaps list, two rows and one source leave Figures
+    gone = [i for i in before["gaps"][0]["items"] if i.startswith(("We found 15 gaps in the law.", "It finds 10 of 14"))]
+    assert len(gone) == 2
+    assert SECTIONS["gaps"]["blocks"] == [{"t": "ul", "items": [i for i in before["gaps"][0]["items"] if i not in gone]},
+                                          *before["gaps"][1:]]
+    fig_before, fig_now = before["figures"], SECTIONS["figures"]["blocks"]
+    left = [r for r in fig_before[0]["rows"] if not r[0].startswith(("Gaps: 10 of 14", "14 of 14"))]
+    assert len(left) == len(fig_before[0]["rows"]) - 2 and fig_now[0] == {**fig_before[0], "rows": left}
+    assert fig_now[1]["paths"] == [x for x in fig_before[1]["paths"] if "39b-sweep" not in x]
+    # step 4: the heading, the source line (plus kb/local-sources.json) and the list stay; the table is new
+    fb, fn = before["foreign"], SECTIONS["foreign"]["blocks"]
+    assert [b["t"] for b in fn] == ["h", "p", "rules", "src", "ul"] and fn[0] == fb[0] and fn[4] == fb[3]
+    assert fn[3]["paths"] == ["onyx/data/gaps.json", "kb/manifest.csv", "kb/local-sources.json", "onyx/gate.py"]
+    # step 5: in Agents and reuse, only the operator table and the paragraph under it change
+    ab, an = before["agents"], SECTIONS["agents"]["blocks"]
+    assert len(ab) == len(an)
+    changed = [i for i, (x, y) in enumerate(zip(ab, an)) if x != y]
+    assert [an[i]["t"] for i in changed] == ["table", "p"] and changed[1] == changed[0] + 1
     for s in PAGE["sections"]:
         folded = [i for f in s["folds"] for i in f["blocks"]]
         assert s["lead"] + folded == list(range(len(s["blocks"]))), s["id"]  # each block once, none moved
@@ -373,7 +410,8 @@ def test_42b_short_lines_and_tiles_equal_the_order_and_their_cells():
 
 @needs_hq
 def test_42b_new_words_are_the_orders():
-    order = re.sub(r"\s+", " ", ORDER42B.read_text(encoding="utf-8"))
+    order = re.sub(r"\s+", " ", ORDER42B.read_text(encoding="utf-8") + " " + ORDER42C.read_text(encoding="utf-8"))
+    order = order.replace("**", "")
     for words in OWN_42B + [p for t in SHORT.values() for p in t.split("{}") if p.strip(" .")]:
         assert words.strip() in order, words
 
@@ -385,10 +423,9 @@ def test_42b_a_false_condition_or_a_missing_cell_stops_the_build():
     breaks = []
     b = copy.deepcopy(base); [x for x in b["errors"] if x["t"] == "table"][0]["rows"][1][3] = "B 1, W 4"; breaks.append(b)
     b = copy.deepcopy(base); [x for x in b["gaps"] if x["t"] == "table"][0]["rows"].pop(0); breaks.append(b)
-    b = copy.deepcopy(base); b["figures"][0]["rows"] = [r for r in b["figures"][0]["rows"] if not r[0].startswith("Gaps:")]
-    breaks.append(b)
+    b = copy.deepcopy(base); [x for x in b["kb"] if x["t"] == "table"][1]["rows"][0][2] = "93 of 97 (0.96)"; breaks.append(b)
     b = copy.deepcopy(base); [x for x in b["kb"] if x["t"] == "table"][1]["rows"][0][0] = "another set"; breaks.append(b)
-    b = copy.deepcopy(base); [x for x in b["foreign"] if x["t"] == "table"][0]["rows"][0][2] += " | x: in the gate"
+    b = copy.deepcopy(base); [x for x in b["foreign"] if x["t"] == "rules"][0]["rows"][0]["foreign"][0]["tag"] = "in the gate"
     breaks.append(b)
     for broken in breaks:
         with pytest.raises(GEN.Stop):
@@ -406,6 +443,11 @@ def test_42b_folds_start_closed_and_open_state_is_not_kept():
 def test_42b_the_page_loads_nothing_from_the_network():
     for name in FILES:
         text = (JUDGES / name).read_text(encoding="utf-8")
+        if name == "data.js":  # order 42c: the foreign rules table links its sources; nothing is loaded from them
+            urls = {i["url"] for r in [b for b in SECTIONS["foreign"]["blocks"] if b["t"] == "rules"][0]["rows"]
+                    for i in r["uae"] + r["foreign"] if i["url"]}
+            text = re.sub(r'"url": "https://[^"]+"', "", text)
+            assert urls and all(u in {r["url"] for r in _manifest()} for u in urls)
         assert not re.search(r"https?:|//[a-z0-9]", text, flags=re.I), name
     assert set(re.findall(r'url\("([^"]+)"\)', (JUDGES / "judges.css").read_text(encoding="utf-8"))) <= {
         f"../site/fonts/IBMPlex{n}.woff2" for n in ["Sans-Regular", "Sans-SemiBold", "Sans-Bold", "Mono-Regular"]}
@@ -418,8 +460,8 @@ def test_42b_the_map_has_two_results_and_the_counted_numbers():
     assert "Hold or Block" in texts and "Block" not in texts and "never sent" not in texts and "Hold" not in texts
     assert "Library" not in texts and "Knowledge base" in texts
     assert f"{len(ch)} clauses, {len({c['document_id'] for c in ch})} documents" in texts
-    assert "var(--block)" not in d["svg"] and d["svg"].count('marker-end="url(#ar)"') == 13
-    assert d["fold"] == "How to read the map" and len(d["lines"]) == 7
+    assert "var(--block)" not in d["svg"] and d["svg"].count('marker-end="url(#ar)"') == 14
+    assert d["fold"] == "How to read the map" and len(d["lines"]) == 8
     css = (JUDGES / "judges.css").read_text(encoding="utf-8")
     assert "--allow: #1a7f37; --hold: #914f2f;" in css  # onyx/pages/page.css's own (fit check 7)
     y = SECTIONS["standards"]["drawing"]
@@ -431,6 +473,7 @@ def test_42b_the_map_has_two_results_and_the_counted_numbers():
 @needs_hq
 def test_42b_the_drawings_hold_no_word_outside_the_order_the_source_and_the_table():
     allowed = " ".join([ORDER42B.read_text(encoding="utf-8"), MAP_SOURCE.read_text(encoding="utf-8"),
+                        ORDER42C.read_text(encoding="utf-8"),
                         json.dumps([b for b in SECTIONS["standards"]["blocks"] if b["t"] == "table"][0]),
                         (REPO / "kb" / "chunks" / "itu-t-y3172.jsonl").read_text(encoding="utf-8")])
     words = lambda t: set(re.findall(r"[A-Za-z][A-Za-z'-]*", t))  # noqa: E731
@@ -440,3 +483,101 @@ def test_42b_the_drawings_hold_no_word_outside_the_order_the_source_and_the_tabl
                      [m["caption"], m["fold"], *m["lines"], y["caption"]] +
                      [v for n in y["nodes"] + [y["wide"]] for v in n.values()])
     assert words(shown) - pool == set()
+
+
+# --- final order 42c: Iyas's second look, and the stop 1 ruling --------------------------------------------------------
+
+def test_42c_no_gap_spotting_figure_and_no_old_heading_is_left():
+    text = "\n".join(p.read_text(encoding="utf-8") for p in JUDGES.iterdir() if p.is_file())
+    for words in ["10 of 14", "14 times", "all 14", "Iyas's picture", "spotted during the chat", "14 of 14"]:
+        assert words not in text, words
+    [t] = _tables("agents", ["Part of our design", "What is true today", "Mark"])
+    first = [r[0] for r in t["rows"]]
+    assert first[1].startswith("Front agents on other channels") and first[5].startswith("The same method in another sector")
+    assert t["rows"][1][1:] == ["Not built. Only the app chat runs today.", "Design, not built"]
+    assert t["rows"][5][2] == "Method carries over; nothing built or tested"
+
+
+def test_42c_the_map_has_the_coordinator_in_the_middle_and_five_numbered_arrows():
+    d = SECTIONS["agents"]["drawing"]
+    texts = re.findall(r">([^<]+)<", d["svg"])
+    assert "Coordinator" in texts and "plain code that carries every step" in texts
+    assert [x for x in texts if x.isdigit()][-5:] == ["1", "2", "3", "4", "5"]
+    for words in ["writes", "every suggestion", "every step", "the message", "the reply reaches the customer"]:
+        assert words in texts, words
+    assert d["lines"][0] == "The customer writes. The coordinator, plain code, takes the message."
+    assert d["lines"][6].startswith("In our recorded test chats S2 to S5, two more AI agents played the regulator")
+    blocks = SECTIONS["agents"]["blocks"]
+    assert {"t": "p", "text": d["lines"][6]} in blocks
+    assert not any(b.get("text", "").startswith("The TDRA agent and the Data Office agent exist only") for b in blocks)
+
+
+def test_42c_every_foreign_item_has_its_bold_word_link_and_tag():
+    [rules] = [b for b in SECTIONS["foreign"]["blocks"] if b["t"] == "rules"]
+    assert rules["columns"] == ["Gap", "Nearest UAE clauses", "Foreign rules that cover it"]
+    man = {r["document_id"]: r for r in _manifest()}
+    names = {"SG": "Singapore", "EU": "European Union", "US": "United States", "CA": "Canada", "ES": "Spain",
+             "GB": "United Kingdom", "GB-WLS": "Wales (United Kingdom)", "DE": "Germany", "QA": "Qatar",
+             "SA": "Saudi Arabia", "IN": "India", "KW": "Kuwait", "KR": "South Korea"}
+    bodies = {"difc-dp-law-5-2020": "DIFC (UAE free zone, not federal)",
+              "difc-dp-regulations-v2-2023": "DIFC (UAE free zone, not federal)",
+              "adgm-dpr-2021": "ADGM (UAE free zone, not federal)", "3gpp-ts-28-535-v19": "ETSI / 3GPP",
+              "etsi-gs-zsm-009-1-v1-1-1": "ETSI"}
+    no_row = []
+    for r in rules["rows"]:
+        tags = [i["tag"] for i in r["foreign"]]
+        assert tags == sorted(tags, key=lambda x: x != "used in Mizan's code as a design basis")
+        for u in r["uae"]:
+            assert man[_row_of(u)]["jurisdiction"] == "UAE" and u["url"]
+        for i in r["foreign"]:
+            assert i["tag"] in ("used in Mizan's code as a design basis", "in our documents only")
+            if not i["url"]:
+                no_row.append(i)
+                continue
+            row = man[_row_of(i)]
+            want = (bodies.get(row["document_id"]) or (row["issuer"] if row["jurisdiction"] == "international"
+                                                       else names[row["country"]]))
+            assert i["who"] == want, row["document_id"]
+            assert i["note"] == ("notified 2026-11-02, not in force" if row["document_id"] ==
+                                 "india-trai-tccrr-4th-amendment-2026" else "")
+    assert [(i["who"], i["title"], i["clauses"], i["end"]) for i in no_row] == [
+        ("European Union", "GDPR, Regulation (EU) 2016/679", ["Art 45(1)"], "text held on disk, not on our document list")]
+    [lead] = [b["text"] for b in SECTIONS["foreign"]["blocks"] if b["t"] == "p"]
+    assert lead == ("Every rule below is marked VERIFIED: text on disk, sha256 matches. One item says otherwise.")
+
+
+def test_42c_an_unknown_code_a_lost_not_in_force_or_a_second_unlisted_item_stops_the_build(monkeypatch):
+    with pytest.raises(GEN.Stop):
+        GEN.bold_word({"document_id": "x", "jurisdiction": "foreign", "country": "FR", "issuer": "France"})
+    with pytest.raises(GEN.Stop):
+        GEN.bold_word({"document_id": "x", "jurisdiction": "UAE-free-zone", "country": "UAE", "issuer": "DMCC"})
+    man = {r["document_id"]: r for r in _manifest()}
+    gap = {"id": "gap-x", "searched": [], "global_examples": [
+        {"document": "India, TRAI Telecom Consumers Complaint Redressal (Fourth Amendment) Regulations 2026",
+         "clause": "new reg 3(9)(d)", "file": "kb/sources/global/india-trai-tccrr-4th-amendment-2026.txt",
+         "status": "VERIFIED"}]}
+    with pytest.raises(GEN.Stop):
+        GEN.foreign_cells(gap, man, {})
+    gap["global_examples"][0]["document"] += ", notified 2026-11-02, not in force"
+    GEN.foreign_cells(gap, man, {})  # with the words: no stop
+    monkeypatch.setitem(GEN.FILE_ROWS, ("gdpr-art28-3-art45.txt", "Art 45(1)"), "gdpr-art12-28-33")
+    with pytest.raises(GEN.Stop):
+        GEN.foreign()  # no item without a row left: "One item says otherwise." would be false
+
+
+def test_42c_the_tile_count_is_the_rows_linked_from_the_15_gaps():
+    [rules] = [b for b in SECTIONS["foreign"]["blocks"] if b["t"] == "rules"]
+    linked = sorted({_row_of(i) for r in rules["rows"] if r["gap"]["id"].startswith("gap-") for i in r["foreign"]
+                     if i["url"]})
+    assert rules["linked"] == linked
+    assert SECTIONS["gaps"]["tiles"][1] == [str(len(linked)), "foreign rules that cover them"]
+
+
+@needs_hq
+def test_42c_new_words_are_the_order_or_the_ruling():
+    words = re.sub(r"\s+", " ", (ORDER42C.read_text(encoding="utf-8") + " " +
+                                 RULING42C.read_text(encoding="utf-8")).replace("**", ""))
+    for w in ["Part of our design", "used in Mizan's code as a design basis", "in our documents only",
+              "text held on disk, not on our document list", "One item says otherwise.", "Wales (United Kingdom)",
+              "foreign rules that cover them", "random made-up steps let through"]:
+        assert w in words, w

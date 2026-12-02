@@ -70,3 +70,10 @@ button.ctl { font: inherit; font-size: 0.8rem; padding: 0.2rem 0.75rem; border: 
 .fold-name::first-letter { text-transform: uppercase; }
 .fold-body { padding: 0 0 0.6rem 1.5rem; }
 button:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+/* Order 42c: the foreign rules table and the map's numbers */
+table.rules th:nth-child(1) { width: 17%; } table.rules th:nth-child(2) { width: 33%; }
+ul.cell { margin: 0; padding-left: 1rem; }
+ul.cell li { margin: 0 0 0.35rem; }
+.gapline { font-size: 0.85rem; color: var(--muted); }
+.tag { font-size: 0.8rem; color: var(--muted); }
+.map .num { font-size: 13px; font-weight: 700; fill: #ffffff; }
