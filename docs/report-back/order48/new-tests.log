@@ -1,0 +1,5 @@
+1. no closed case: {'button': None, 'expanded': None, 'type': None, 'lines': 0, 'visible': []}
+2. one closed case: 'Closed cases: 1', aria-expanded true, line ['C-1, handover: closed by Human agent H-01 (synthetic), 2026-12-02 22:33 UTC. Note: Closed in the order 48 test (synthetic note).']
+3. three closed: 'Closed cases: 3' folded ([]); click: ['C-1, handover: closed by Human agent H-01 (synthetic), 2026-12-02 22:33 UTC. Note: Closed in the order 48 test (synthetic note).', 'C-2, handover: closed by Human agent H-01 (synthetic), 2026-12-02 22:33 UTC. Note: Closed in the order 48 test (synthetic note).', 'C-3, handover: closed by Human agent H-01 (synthetic), 2026-12-02 22:33 UTC. Note: Closed in the order 48 test (synthetic note).']; second click: []
+4. opened, two refreshes: true; redrawn at 3: true; another chat: 'Closed cases: 2' false; back to the first: false
+4 passed in 31.69s

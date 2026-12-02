@@ -86,7 +86,7 @@
  "close_case": {"en": "Close the case"},
  "close_reply_first": {"en": "Reply to the customer first. Then the case can be closed."},
  "case_closed": {"en": "Case closed."},
- "closed_cases_heading": {"en": "Closed cases"},
+ "closed_cases_count": {"en": "Closed cases: {n}"},
  "closed_case_line": {"en": "{id}, {kind}: closed by {person}, {time} UTC. Note: {note}"},
  "note_needed": {"en": "Write a closing note, up to 300 characters."},
  "adviser_nothing": {"en": "The adviser returned nothing usable. Its reply failed the tool check twice and was held. Ask again in other words, or pass the question to the legal team."},
