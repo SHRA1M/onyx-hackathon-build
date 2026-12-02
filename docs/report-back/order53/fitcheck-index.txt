@@ -1,0 +1,25 @@
+## index file list
+167600 ./6c34ac5e-2592-4ec2-87fd-0745acaa8052/data_level0.bin
+100 ./6c34ac5e-2592-4ec2-87fd-0745acaa8052/header.bin
+400 ./6c34ac5e-2592-4ec2-87fd-0745acaa8052/length.bin
+0 ./6c34ac5e-2592-4ec2-87fd-0745acaa8052/link_lists.bin
+423600 ./bge-m3/48f20d95-dd6f-4c97-8546-20854c3a944f/data_level0.bin
+100 ./bge-m3/48f20d95-dd6f-4c97-8546-20854c3a944f/header.bin
+400 ./bge-m3/48f20d95-dd6f-4c97-8546-20854c3a944f/length.bin
+0 ./bge-m3/48f20d95-dd6f-4c97-8546-20854c3a944f/link_lists.bin
+2514944 ./bge-m3/chroma.sqlite3
+1284556 ./bge-m3/meta.json
+2252800 ./chroma.sqlite3
+423600 ./ctx2-bge-m3/03de4e13-6857-4f95-83db-4938841056e8/data_level0.bin
+100 ./ctx2-bge-m3/03de4e13-6857-4f95-83db-4938841056e8/header.bin
+400 ./ctx2-bge-m3/03de4e13-6857-4f95-83db-4938841056e8/length.bin
+0 ./ctx2-bge-m3/03de4e13-6857-4f95-83db-4938841056e8/link_lists.bin
+3043328 ./ctx2-bge-m3/chroma.sqlite3
+1284578 ./ctx2-bge-m3/meta.json
+321200 ./e5-base/ade57056-759a-41ce-9ff3-37a2f78ceebe/data_level0.bin
+100 ./e5-base/ade57056-759a-41ce-9ff3-37a2f78ceebe/header.bin
+400 ./e5-base/ade57056-759a-41ce-9ff3-37a2f78ceebe/length.bin
+0 ./e5-base/ade57056-759a-41ce-9ff3-37a2f78ceebe/link_lists.bin
+2420736 ./e5-base/chroma.sqlite3
+960870 ./e5-base/meta.json
+480956 ./meta.json
