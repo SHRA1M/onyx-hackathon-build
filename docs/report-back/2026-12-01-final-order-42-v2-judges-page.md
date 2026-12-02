@@ -64,9 +64,48 @@ The judges' page is done: `docs/judges/index.html`, one page with ten sections, 
 4. Generator: `[check] copied texts: 332, not found: 0`; `[check] paths named: missing 0`; a second build into another folder: `diff -r` empty. Print: `docs/report-back/order42-suite/build.txt`.
 5. The walk, last line: `[walk] done: 10 sections by click, 18 arrow moves, reload on #gaps kept, console errors 0, problems 0`. Print: `docs/report-back/order42-shots/walk.txt`. Shots, page width / window width: `1920-01-standards.png` to `1920-10-agents.png`, each 1920 / 1920; `1366-standards.png` and `1366-figures.png`, each 1366 / 1366; the right pane never wider than its box. All in `docs/report-back/order42-shots/`. Run with an installed Chromium (`chromium-1243`) because Playwright 1.57.0's own build is not downloaded on this PC.
 6. Full suite: run (no other suite was running on this PC). **2 failed, 3228 passed, 34 skipped, 10 xfailed** in 16 min 58 s. Print: `docs/report-back/order42-suite/full-suite.txt`. The two failures, `tests/test_live_failures_20.py::test_4_the_log_cannot_be_written` and `::test_6_a_restart_keeps_the_old_log`, both stop on "RetrieverRefused: ctx2-bge-m3: index not built". The bge-m3 index is gitignored and built only in the main folder (`kb/index-bilingual`); this worktree has none. This branch changes nothing under `onyx/` and does not touch that test (`git diff final --stat -- onyx tests/test_live_failures_20.py` is empty). Not caused by this order; not re-run with an index built here (that would write under `kb/`).
-7. Branch pushed, PR into `final`: PR_LINE. Not merged.
+7. Branch pushed, PR into `final`: https://github.com/SHRA1M/onyx-hackathon-build/pull/66 (branch `final-judges-page`). Not merged.
 8. This file.
 9. The worktree is kept.
+
+## `git diff final --stat` (before this file's last edit)
+
+```
+ CHANGELOG.md                                       |    4 +
+ README.md                                          |   12 +
+ docs/judges/data.js                                | 2154 ++++++++++++++++++++
+ docs/judges/index.html                             |   18 +
+ docs/judges/judges.css                             |   33 +
+ docs/judges/judges.js                              |   78 +
+ .../2026-11-20-final-order-8-heldout.md            |   37 +
+ ...2-01-final-order-42-v2-judges-page-interim-2.md |   55 +
+ ...-12-01-final-order-42-v2-judges-page-interim.md |   56 +
+ .../2026-12-01-final-order-42-v2-judges-page.md    |  101 +
+ docs/report-back/order42-shots/1366-figures.png    |  Bin 0 -> 107913 bytes
+ docs/report-back/order42-shots/1366-standards.png  |  Bin 0 -> 107546 bytes
+ .../order42-shots/1920-01-standards.png            |  Bin 0 -> 200187 bytes
+ docs/report-back/order42-shots/1920-02-errors.png  |  Bin 0 -> 150357 bytes
+ docs/report-back/order42-shots/1920-03-law.png     |  Bin 0 -> 128367 bytes
+ docs/report-back/order42-shots/1920-04-foreign.png |  Bin 0 -> 230672 bytes
+ docs/report-back/order42-shots/1920-05-gaps.png    |  Bin 0 -> 168610 bytes
+ docs/report-back/order42-shots/1920-06-limits.png  |  Bin 0 -> 219184 bytes
+ docs/report-back/order42-shots/1920-07-figures.png |  Bin 0 -> 198812 bytes
+ .../report-back/order42-shots/1920-08-security.png |  Bin 0 -> 195173 bytes
+ docs/report-back/order42-shots/1920-09-kb.png      |  Bin 0 -> 122168 bytes
+ docs/report-back/order42-shots/1920-10-agents.png  |  Bin 0 -> 165289 bytes
+ docs/report-back/order42-shots/walk.txt            |   51 +
+ docs/report-back/order42-shots/walk_judges_42.py   |  147 ++
+ docs/report-back/order42-suite/build.txt           |  142 ++
+ .../order42-suite/fit-check-5-tests.txt            |  661 ++++++
+ docs/report-back/order42-suite/full-suite.txt      |  527 +++++
+ docs/report-back/order42-suite/gate-stops.txt      |  122 ++
+ scripts/build_judges_42.py                         | 1037 ++++++++++
+ tests/test_gaps.py                                 |    2 +-
+ tests/test_judges_42.py                            |  253 +++
+ tests/test_pages_grounding_readme.py               |    2 +-
+ tests/test_task_51.py                              |    2 +-
+ 33 files changed, 5491 insertions(+), 3 deletions(-)
+```
 
 ## Column names taken from data field names
 
