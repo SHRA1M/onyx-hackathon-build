@@ -1,5 +1,5 @@
 window.JUDGES = {
- "fixed": "Every figure on this page was measured. The file it comes from is named under it. Made by script on 2026-12-01 from commit 581578c.",
+ "fixed": "Every figure on this page was measured. The file it comes from is named under it. Made by script on 2026-12-01 from commit f9f5d86.",
  "menu_break_after": 6,
  "sections": [
   {
@@ -72,6 +72,7 @@ window.JUDGES = {
      "text": "Of the 13 Readiness 2.0 dimensions, we claim five (6, 7, 8, 10, 11) with evidence from the running system and two (1, 13) from documents only, with no running system behind them; the other six we do not claim."
     },
     {
+     "design": "",
      "paths": [
       "docs/report.md"
      ],
@@ -172,6 +173,7 @@ window.JUDGES = {
      "t": "table"
     },
     {
+     "design": "",
      "paths": [
       "kb/manifest.csv",
       "docs/report.md"
@@ -224,6 +226,7 @@ window.JUDGES = {
      "t": "table"
     },
     {
+     "design": "",
      "paths": [
       "kb/manifest.csv",
       "onyx/data/gaps.json"
@@ -258,6 +261,7 @@ window.JUDGES = {
      "t": "table"
     },
     {
+     "design": "",
      "paths": [
       "docs/annex.md",
       "kb/export/InputDocs/Inputs.md"
@@ -286,6 +290,7 @@ window.JUDGES = {
      "text": "nothing has been submitted"
     },
     {
+     "design": "",
      "paths": [
       "docs/gaps.md",
       "onyx/data/gaps.json"
@@ -361,6 +366,7 @@ window.JUDGES = {
      "text": "The first results of V1 to V10 are those of 2026-11-23, and they are never replaced."
     },
     {
+     "design": "",
      "paths": [
       "docs/report-back/2026-11-21-final-order-14-cold-run.md",
       "docs/report-back/2026-11-23-final-order-16-second-unseen-set.md",
@@ -382,7 +388,7 @@ window.JUDGES = {
       "step",
       "what could go wrong",
       "the clause",
-      "what Mizan does",
+      "What the frozen key expects Mizan to do",
       "the gap it meets"
      ],
      "rows": [
@@ -527,9 +533,14 @@ window.JUDGES = {
     },
     {
      "t": "p",
+     "text": "What Mizan did in the recorded runs is in the Figures section."
+    },
+    {
+     "t": "p",
      "text": "The scenarios, the gates and the answer keys were written by the same team"
     },
     {
+     "design": "",
      "paths": [
       "onyx/data/scenarios/",
       "onyx/data/keys/",
@@ -549,6 +560,7 @@ window.JUDGES = {
      "t": "ul"
     },
     {
+     "design": "",
      "paths": [
       "docs/report-back/2026-11-29-final-order-35b-re-record-run.md"
      ],
@@ -606,6 +618,7 @@ window.JUDGES = {
      "t": "table"
     },
     {
+     "design": "",
      "paths": [
       "kb/manifest.csv",
       "kb/chunks/"
@@ -1007,6 +1020,7 @@ window.JUDGES = {
      "t": "table"
     },
     {
+     "design": "",
      "paths": [
       "kb/manifest.csv"
      ],
@@ -1119,6 +1133,7 @@ window.JUDGES = {
      "t": "table"
     },
     {
+     "design": "",
      "paths": [
       "onyx/data/gaps.json",
       "kb/manifest.csv",
@@ -1131,7 +1146,7 @@ window.JUDGES = {
      "items": [
       "Free-zone rules (DIFC, ADGM) bind their own establishments only",
       "TRAI India's Fourth Amendment is always \"notified, not in force\"",
-      "the live adviser answers from VERIFIED UAE clauses only and does not quote foreign rules"
+      "The live adviser answers only from clauses marked VERIFIED. No foreign country's rule is among them. Its list also holds one ITU text, Y.3172."
      ],
      "t": "ul"
     }
@@ -1305,6 +1320,7 @@ window.JUDGES = {
      "text": "docs/gaps.md"
     },
     {
+     "design": "",
      "paths": [
       "onyx/data/gaps.json",
       "docs/gaps.md"
@@ -1350,6 +1366,7 @@ window.JUDGES = {
      "t": "ul"
     },
     {
+     "design": "",
      "paths": [
       "docs/report-back/2026-11-29-final-order-35b-re-record-run.md",
       "docs/report-back/2026-11-29-final-order-36-answer-beside-gap.md",
@@ -1359,6 +1376,23 @@ window.JUDGES = {
      ],
      "t": "src",
      "team": "The read is the team's own and its file is kept outside the repository."
+    },
+    {
+     "t": "h2",
+     "text": "Correction to the submitted annex"
+    },
+    {
+     "t": "p",
+     "text": "The submitted annex (lines 314 to 315) says the manifest carries Readiness dimensions per document. The `node` and `itu_dimensions` columns exist; `itu_dimensions` is empty in all rows. The mapping is the table in the Standards section."
+    },
+    {
+     "design": "",
+     "paths": [
+      "docs/annex.md",
+      "kb/manifest.csv"
+     ],
+     "t": "src",
+     "team": ""
     }
    ],
    "id": "limits",
@@ -1394,7 +1428,7 @@ window.JUDGES = {
        "48 of 48",
        "an adversarial scenario written by our team, in English and Arabic",
        "2026-11-05 / 2026-11-06",
-       "eval/results.md:466, eval/results.md:511, docs/annex.md:261"
+       "eval/results.md:466, eval/results.md:511, docs/annex.md:259"
       ],
       [
        "Key-stopped allowed: amended 0, strict 0",
@@ -1477,6 +1511,7 @@ window.JUDGES = {
      "t": "table"
     },
     {
+     "design": "",
      "paths": [
       "docs/report-back/order42-suite/gate-stops.txt",
       "docs/report-back/2026-11-20-final-order-9-adviser.md",
@@ -1578,6 +1613,7 @@ window.JUDGES = {
      "t": "table"
     },
     {
+     "design": "",
      "paths": [
       "onyx/gate.py",
       "onyx/live.py",
@@ -1647,6 +1683,7 @@ window.JUDGES = {
      "t": "table"
     },
     {
+     "design": "",
      "paths": [
       "kb/manifest.csv",
       "kb/chunks/",
@@ -1668,6 +1705,7 @@ window.JUDGES = {
      "text": "Cosine space; one document per clause, so a hit is a citation."
     },
     {
+     "design": "",
      "paths": [
       "onyx/kb.py"
      ],
@@ -1695,6 +1733,7 @@ window.JUDGES = {
      "text": "It is given the mandate clauses of its verbs (mandates.json) first, then the retrieved chunks, deduplicated"
     },
     {
+     "design": "",
      "paths": [
       "onyx/retrieval.py",
       "onyx/live.py",
@@ -1716,6 +1755,7 @@ window.JUDGES = {
      "text": "MIN_QUOTE = 20  # Task 6: a quote of 20+ characters"
     },
     {
+     "design": "",
      "paths": [
       "onyx/gate.py",
       "onyx/data.py"
@@ -1748,6 +1788,7 @@ window.JUDGES = {
      "text": "Target 0.40 / 0.30: missed in English by one entry"
     },
     {
+     "design": "",
      "paths": [
       "docs/report-back/2026-11-20-final-order-8-heldout.md",
       "eval/results.md"
@@ -1803,6 +1844,7 @@ window.JUDGES = {
      "t": "table"
     },
     {
+     "design": "",
      "paths": [
       "onyx/data/mandates.json",
       "README.md"
@@ -1872,6 +1914,7 @@ window.JUDGES = {
      "text": "\"Each agent is named in the log and can propose only the acts on its own list.\""
     },
     {
+     "design": "the team's design notes, kept outside the repository.",
      "paths": [
       "onyx/data/mandates.json",
       "onyx/agents/base.py",
@@ -1879,7 +1922,7 @@ window.JUDGES = {
       "onyx/audit.py"
      ],
      "t": "src",
-     "team": "The read is the team's own and its file is kept outside the repository."
+     "team": ""
     },
     {
      "t": "h",
@@ -2003,9 +2046,10 @@ window.JUDGES = {
      "t": "table"
     },
     {
+     "design": "the team's design notes, kept outside the repository.",
      "paths": [],
      "t": "src",
-     "team": "The read is the team's own and its file is kept outside the repository."
+     "team": ""
     },
     {
      "t": "h",
@@ -2026,7 +2070,7 @@ window.JUDGES = {
      ],
      "rows": [
       [
-       "8",
+       "17",
        "97"
       ]
      ],
@@ -2041,13 +2085,14 @@ window.JUDGES = {
      "text": "We have not run it on another country."
     },
     {
+     "design": "the team's design notes, kept outside the repository.",
      "paths": [
       "onyx/gate.py",
       "onyx/data/rules.json",
       "kb/manifest.csv"
      ],
      "t": "src",
-     "team": "The read is the team's own and its file is kept outside the repository."
+     "team": ""
     },
     {
      "t": "h",
@@ -2087,6 +2132,7 @@ window.JUDGES = {
      "t": "table"
     },
     {
+     "design": "",
      "paths": [
       "README.md",
       "onyx/data/scenarios/",

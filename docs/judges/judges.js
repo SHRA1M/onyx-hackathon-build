@@ -32,6 +32,7 @@
       else if (b.t === "src") {
         var s = el("p"); s.className = "src"; s.appendChild(document.createTextNode(data.source + " "));
         b.paths.forEach(function (path, i) { if (i) s.appendChild(document.createTextNode(", ")); inline(s, "`" + path + "`"); });
+        if (b.design) s.appendChild(document.createTextNode((b.paths.length ? ", " : "") + b.design));
         if (b.team) s.appendChild(document.createTextNode((b.paths.length ? ". " : "") + b.team));
         pane.appendChild(s);
       } else if (b.t === "table") {
