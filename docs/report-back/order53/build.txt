@@ -320,4 +320,4 @@
 [42c] links: 69 distinct; with no target: 1: gap-5: GDPR, Regulation (EU) 2016/679
 [check] copied texts: 377, not found: 0
 [check] paths named: missing 0
-[done] wrote D:\Projects\engineering\onyx-judges\docs\judges from commit 8adcbc7 (2026-12-02)
+[done] wrote D:\Projects\engineering\onyx-judges\docs\judges from commit 5bc807e (2026-12-02)
