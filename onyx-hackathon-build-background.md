@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-12-02 (wrap of order 47: `final` merged into the adviser desk branches; Iyas merged #63 and #64, `final` head `715f912`).
+Updated 2026-12-02 (wrap of order 48: closed cases as a number, PR #69 into `final`, waits for Iyas's look; `final` head `a5bbcc0`).
 
 ## What this is
 
@@ -101,9 +101,10 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 - Skip lists: every check root from `check-order14j` to `check-order26`, `final-unseen-2-2026-11` (16), `final-2026-11` and `final-2026-11-u-ungoverned` (15), `sandbox-check-order19`, and on `final-reach` `check-reach` and `check-reach-live` (27) are in `scripts/gate_lists.py` `SKIP_ROOTS` and the 14f/14g/14h tests' `FLAG_SKIP` (widen only by an hq order).
 - Merged into `final` (head `715f912`, 2026-12-02): orders 35a to 39b (PRs #52 to #60), 38 and 38b (#61, #62), 40 and 40c (#63, #64, after order 47 took `final` in), 46 (#67). Demo day, by Iyas (ruling 2026-11-30): `serve --live --chat-usd 10 --day-usd 50 --visitor-chats 20`. Live-only switches, on in `live_settings()`, off in `LiveSession`: `one_handover` (38b) and `case_close` (46, refused without `one_handover`); both are set in the server's `_new_chat`, which builds customer and desk chats. `/adviser`: desk chats (`desk-*.jsonl`) take only `ask_adviser`, are not listed or counted in the day's chats. Fable's read of 39b's bar line 3 and hq's sixth key `desk_chats_count_one` (40c) are hq's. Order 40b (a paid ask through the desk) waits for hq. Detail: archive, 2026-11-30 to 2026-12-02.
 - Open PRs into `final`: #65 (order 43 v2, step player, worktree `onyx-player`) and #66 (judges' page, worktree `onyx-judges`); both conflict with `final` in the status files at least.
+- Order 48 (2026-12-02), PR #69 from `final-closed-cases-number` (worktree `onyx-pages`), **not merged: waits for Iyas's look** (the cases, the number, the click). Staff page: closed cases as a button "Closed cases: N" (key `closed_cases_count`; `closed_cases_heading` removed); one case shown, two or more folded until a click; kept across the refresh, reset on another chat. Departure, flagged: `page.css` gives `#closed-cases` its own grid row (`closed`) in the wide staff case view (order 46 gave it none, so at 1366x768 a closed case squeezed the chat and the case details to nothing). Suite 3,271 passed, 0 failed; replay 131 of 131. Report `docs/report-back/2026-12-02-final-order-48-closed-cases-number.md`.
 - Order 45 (2026-12-02): ITU's own ingest ran once, unchanged, on our export in `D:\Projects\engineering\itu-reference-run` (outside every repo): exit 0, 2,591 pieces from 95 of our files, 4 PDFs skipped by ITU's code (no text). Nothing of ours changed. Detail: archive, 2026-12-02. Report `docs/report-back/2026-12-01-final-order-45-itu-reference-run.md` (untracked). hq writes the room line.
 - A worktree branch cut from `origin/final` tracks `origin/final`: push only with an explicit refspec (`git push -u origin <branch>:<branch>`).
 
 ## Next action
 
-The order hq gives next, in a fresh Opus session, cut from `final` (`715f912`). Iyas's look at `/adviser` happens at the demo run. Still open from 25b-1d stop 2 ruling 3: which of the nine red tags Iyas has read.
+Iyas looks at order 48 on PR #69 (start line at the end of its report-back) and merges or asks for a change. Then the order hq gives next, in a fresh Opus session, cut from `final`. Iyas's look at `/adviser` happens at the demo run. Still open from 25b-1d stop 2 ruling 3: which of the nine red tags Iyas has read.
