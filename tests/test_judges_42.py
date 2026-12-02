@@ -365,8 +365,14 @@ def test_42b_every_block_before_the_order_is_still_there_in_order_inside_a_fold(
     except (OSError, subprocess.CalledProcessError):
         pytest.skip(f"commit {BEFORE_42C} not in this clone")
     before = {s["id"]: s["blocks"] for s in json.loads(old[len("window.JUDGES = "):-2])["sections"]}
+    # order 42d: every source line gains the key "run" (empty but one), and the ITU table gains two rows on top
+    before = {sid: [{**x, "run": ""} if x["t"] == "src" else x for x in bl] for sid, bl in before.items()}
+    now = {sid: [{**x, "run": ""} if x["t"] == "src" else x for x in s["blocks"]] for sid, s in SECTIONS.items()}
+    itu = now["standards"].index({"t": "h", "text": "ITU's reference code"})
+    t = next(n for n in range(itu, len(now["standards"])) if now["standards"][n]["t"] == "table")
+    now["standards"][t] = {**now["standards"][t], "rows": now["standards"][t]["rows"][2:]}
     for sid in ["standards", "errors", "law", "limits", "security", "kb"]:
-        assert before[sid] == SECTIONS[sid]["blocks"], sid
+        assert before[sid] == now[sid], sid
     # order 42c, step 2: the two gap-figure lines leave the Gaps list, two rows and one source leave Figures
     gone = [i for i in before["gaps"][0]["items"] if i.startswith(("We found 15 gaps in the law.", "It finds 10 of 14"))]
     assert len(gone) == 2
@@ -581,3 +587,37 @@ def test_42c_new_words_are_the_order_or_the_ruling():
               "text held on disk, not on our document list", "One item says otherwise.", "Wales (United Kingdom)",
               "foreign rules that cover them", "random made-up steps let through"]:
         assert w in words, w
+
+
+# --- order 42d: ITU's reference code was run (stop 1 ruling, way b) -------------------------------------------------
+
+RUN_RECORD = "The run's record is the team's own and is kept outside the repository."
+
+
+def _itu_part() -> list[dict]:
+    blocks = SECTIONS["standards"]["blocks"]
+    i = blocks.index({"t": "h", "text": "ITU's reference code"})
+    return blocks[i + 1:i + 1 + next(n for n, b in enumerate(blocks[i + 1:]) if b["t"] == "h")]
+
+
+def test_itu_part_table_has_the_run_rows_in_order():
+    [t] = [b for b in _itu_part() if b["t"] == "table"]
+    assert t["rows"] == [
+        ["ITU's reference code on our export",
+         "Run once, unchanged, on 2026-12-02. It took 95 of our 100 files and stored 2,591 pieces."],
+        ["Files it did not take",
+         "5: one data file its reader does not take, and four PDFs its PDF reader got no text from."],
+        ["a measured side-by-side with ITU's reference code", "not run"],
+    ]
+    assert [b["t"] for b in _itu_part()] == ["p", "p", "p", "table", "src"]
+
+
+def test_itu_source_line_names_the_run_record_and_no_other_line_does():
+    [s] = [b for b in _itu_part() if b["t"] == "src"]
+    assert s["paths"] == ["docs/annex.md", "kb/export/InputDocs/Inputs.md"]
+    assert s["team"] == "The read is the team's own and its file is kept outside the repository."
+    assert s["run"] == RUN_RECORD
+    srcs = [b for sec in PAGE["sections"] for b in sec["blocks"] if b["t"] == "src"]
+    assert sum(1 for b in srcs if b["run"]) == 1
+    assert {b["run"] for b in srcs} == {"", RUN_RECORD}
+    assert "b.run" in (JUDGES / "judges.js").read_text(encoding="utf-8")

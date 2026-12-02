@@ -32,6 +32,7 @@
       b.paths.forEach(function (path, i) { if (i) s.appendChild(document.createTextNode(", ")); inline(s, "`" + path + "`"); });
       if (b.design) s.appendChild(document.createTextNode((b.paths.length ? ", " : "") + b.design));
       if (b.team) s.appendChild(document.createTextNode((b.paths.length ? ". " : "") + b.team));
+      if (b.run) s.appendChild(document.createTextNode(" " + b.run));
       parent.appendChild(s);
     } else if (b.t === "table") {
       var t = el("table");

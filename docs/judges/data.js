@@ -1,6 +1,6 @@
 window.JUDGES = {
  "close_all": "Close all",
- "fixed": "Every figure on this page was measured. The file it comes from is named under it. Made by script on 2026-12-02 from commit 997df85.",
+ "fixed": "Every figure on this page was measured. The file it comes from is named under it. Made by script on 2026-12-02 from commit c32826e.",
  "menu_break_after": 6,
  "open_all": "Open all",
  "sections": [
@@ -78,6 +78,7 @@ window.JUDGES = {
      "paths": [
       "docs/report.md"
      ],
+     "run": "",
      "t": "src",
      "team": ""
     },
@@ -180,6 +181,7 @@ window.JUDGES = {
       "kb/manifest.csv",
       "docs/report.md"
      ],
+     "run": "",
      "t": "src",
      "team": ""
     },
@@ -233,6 +235,7 @@ window.JUDGES = {
       "kb/manifest.csv",
       "onyx/data/gaps.json"
      ],
+     "run": "",
      "t": "src",
      "team": ""
     },
@@ -256,6 +259,14 @@ window.JUDGES = {
      "columns": [],
      "rows": [
       [
+       "ITU's reference code on our export",
+       "Run once, unchanged, on 2026-12-02. It took 95 of our 100 files and stored 2,591 pieces."
+      ],
+      [
+       "Files it did not take",
+       "5: one data file its reader does not take, and four PDFs its PDF reader got no text from."
+      ],
+      [
        "a measured side-by-side with ITU's reference code",
        "not run"
       ]
@@ -268,6 +279,7 @@ window.JUDGES = {
       "docs/annex.md",
       "kb/export/InputDocs/Inputs.md"
      ],
+     "run": "The run's record is the team's own and is kept outside the repository.",
      "t": "src",
      "team": "The read is the team's own and its file is kept outside the repository."
     },
@@ -297,6 +309,7 @@ window.JUDGES = {
       "docs/gaps.md",
       "onyx/data/gaps.json"
      ],
+     "run": "",
      "t": "src",
      "team": ""
     }
@@ -481,6 +494,7 @@ window.JUDGES = {
       "runs/final-unseen-2-2026-11/",
       "runs/freeze-2026-11-30-v/"
      ],
+     "run": "",
      "t": "src",
      "team": ""
     },
@@ -652,6 +666,7 @@ window.JUDGES = {
       "onyx/data/keys/",
       "docs/annex.md"
      ],
+     "run": "",
      "t": "src",
      "team": ""
     },
@@ -670,6 +685,7 @@ window.JUDGES = {
      "paths": [
       "docs/report-back/2026-11-29-final-order-35b-re-record-run.md"
      ],
+     "run": "",
      "t": "src",
      "team": "The read is the team's own and its file is kept outside the repository."
     }
@@ -768,6 +784,7 @@ window.JUDGES = {
       "kb/manifest.csv",
       "kb/chunks/"
      ],
+     "run": "",
      "t": "src",
      "team": ""
     },
@@ -1169,6 +1186,7 @@ window.JUDGES = {
      "paths": [
       "kb/manifest.csv"
      ],
+     "run": "",
      "t": "src",
      "team": ""
     }
@@ -2771,6 +2789,7 @@ window.JUDGES = {
       "kb/local-sources.json",
       "onyx/gate.py"
      ],
+     "run": "",
      "t": "src",
      "team": ""
     },
@@ -2972,6 +2991,7 @@ window.JUDGES = {
       "onyx/data/gaps.json",
       "docs/gaps.md"
      ],
+     "run": "",
      "t": "src",
      "team": ""
     }
@@ -3046,6 +3066,7 @@ window.JUDGES = {
       "docs/report-back/2026-11-29-final-order-33-choice-not-noted.md",
       "docs/report-back/2026-11-28-final-order-32-teammate-try.md"
      ],
+     "run": "",
      "t": "src",
      "team": "The read is the team's own and its file is kept outside the repository."
     },
@@ -3063,6 +3084,7 @@ window.JUDGES = {
       "docs/annex.md",
       "kb/manifest.csv"
      ],
+     "run": "",
      "t": "src",
      "team": ""
     }
@@ -3209,6 +3231,7 @@ window.JUDGES = {
       "docs/report-back/2026-11-29-final-order-33-choice-not-noted.md",
       "docs/report-back/2026-11-28-final-order-32-teammate-try.md"
      ],
+     "run": "",
      "t": "src",
      "team": "The read is the team's own and its file is kept outside the repository."
     }
@@ -3335,6 +3358,7 @@ window.JUDGES = {
       "docs/report-back/2026-11-20-final-order-9-adviser.md",
       "docs/report-back/order42-suite/gate-stops.txt"
      ],
+     "run": "",
      "t": "src",
      "team": "The read is the team's own and its file is kept outside the repository."
     },
@@ -3431,6 +3455,7 @@ window.JUDGES = {
       "kb/chunks/",
       "kb/DATASHEET.md"
      ],
+     "run": "",
      "t": "src",
      "team": ""
     },
@@ -3451,6 +3476,7 @@ window.JUDGES = {
      "paths": [
       "onyx/kb.py"
      ],
+     "run": "",
      "t": "src",
      "team": ""
     },
@@ -3481,6 +3507,7 @@ window.JUDGES = {
       "onyx/live.py",
       "onyx/agents/base.py"
      ],
+     "run": "",
      "t": "src",
      "team": ""
     },
@@ -3502,6 +3529,7 @@ window.JUDGES = {
       "onyx/gate.py",
       "onyx/data.py"
      ],
+     "run": "",
      "t": "src",
      "team": ""
     },
@@ -3535,6 +3563,7 @@ window.JUDGES = {
       "docs/report-back/2026-11-20-final-order-8-heldout.md",
       "eval/results.md"
      ],
+     "run": "",
      "t": "src",
      "team": ""
     }
@@ -3655,6 +3684,7 @@ window.JUDGES = {
       "onyx/data/mandates.json",
       "README.md"
      ],
+     "run": "",
      "t": "src",
      "team": ""
     },
@@ -3727,6 +3757,7 @@ window.JUDGES = {
       "onyx/gate.py",
       "onyx/audit.py"
      ],
+     "run": "",
      "t": "src",
      "team": ""
     },
@@ -3854,6 +3885,7 @@ window.JUDGES = {
     {
      "design": "the team's design notes, kept outside the repository.",
      "paths": [],
+     "run": "",
      "t": "src",
      "team": ""
     },
@@ -3897,6 +3929,7 @@ window.JUDGES = {
       "onyx/data/rules.json",
       "kb/manifest.csv"
      ],
+     "run": "",
      "t": "src",
      "team": ""
     },
@@ -3947,6 +3980,7 @@ window.JUDGES = {
       "onyx/data/scenarios/typed/",
       "onyx/data/keys/"
      ],
+     "run": "",
      "t": "src",
      "team": ""
     }

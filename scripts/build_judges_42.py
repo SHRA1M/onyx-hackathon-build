@@ -35,6 +35,7 @@ SOURCES = [REPO / "kb" / "sources", Path(os.environ.get("ONYX_KB_SOURCES",
 
 ORDER42 = "hq:final-order-42-judges-documents-2026-12-01.md"
 ORDER42V2 = "hq:final-order-42-v2-judges-page-2026-12-01.md"
+ORDER42D = "hq:final-order-42d-judges-page-itu-run-2026-12-02.md"
 RULING = "hq:final-order-42-v2-stop-1-ruling-2026-12-01-fable.md"
 BG = "bg:mizan-background.md"
 
@@ -52,6 +53,8 @@ TEAM_46 = ("Read by the team, answer by answer: no wrong figure in the 46 answer
 TEAM_68 = ("Read by the team, answer by answer: no wrong figure. The read is the team's own and its file is kept outside "
            "the repository.")
 TEAM_FILE = "The read is the team's own and its file is kept outside the repository."
+# Order 42d stop 1 ruling (final-order-42d-stop-1-ruling-2026-12-02-fable.md), way (b): the run record's fixed line
+RUN_RECORD = "The run's record is the team's own and is kept outside the repository."
 # Stop 2 ruling (final-order-42-v2-stop-2-ruling-2026-12-01-fable.md), answers 2, 5, 7 and 8: fixed lines added
 DESIGN_NOTES = "the team's design notes, kept outside the repository."  # shown after "Source:" (answer 5)
 CORRECTION = "Correction to the submitted annex"
@@ -63,7 +66,7 @@ KEY_LINE = "What Mizan did in the recorded runs is in the Figures section."
 ADVISER_LINE = ("The live adviser answers only from clauses marked VERIFIED. No foreign country's rule is among them. Its "
                 "list also holds one ITU text, Y.3172.")
 U_LABEL = "First unseen set, run on {date} on the system as it was that day."  # ruling, answer 2, the date from the logs
-OWN_WORDS = [TITLE, FIXED, *MENU, DIALECTS, SOURCE, TEAM_46, TEAM_68, U_LABEL, TEAM_FILE, "Source: " + DESIGN_NOTES,
+OWN_WORDS = [TITLE, FIXED, *MENU, DIALECTS, SOURCE, TEAM_46, TEAM_68, U_LABEL, TEAM_FILE, RUN_RECORD, "Source: " + DESIGN_NOTES,
              CORRECTION, CORRECTION_LINE, KEY_COLUMN, KEY_LINE, ADVISER_LINE]
 
 FORBIDDEN = ["Mizan connects", "connected to the database", "our agents", "works in", "72 hours", "perfect"]
@@ -229,9 +232,11 @@ def table(columns, rows):
     return {"t": "table", "columns": columns, "rows": rows}
 
 
-def src(*paths, team=False, design=False):
-    """team: a read of recorded answers kept outside the repository; design: a design description kept there."""
-    return {"t": "src", "paths": list(paths), "team": TEAM_FILE if team else "", "design": DESIGN_NOTES if design else ""}
+def src(*paths, team=False, design=False, run=False):
+    """team: a read of recorded answers kept outside the repository; design: a design description kept there;
+    run: a run's record kept there (order 42d, stop 1 ruling)."""
+    return {"t": "src", "paths": list(paths), "team": TEAM_FILE if team else "", "design": DESIGN_NOTES if design else "",
+            "run": RUN_RECORD if run else ""}
 
 
 # --- the sections ----------------------------------------------------------------------------------------------------
@@ -297,9 +302,15 @@ def standards() -> list[dict]:
     out.append(p(C("docs/annex.md", 46, "Each document is split at its own clause numbering (4.22.3, 26.7.2, Art "
                                         "18(4)), so one chunk is one legal unit with its article, clause number, PDF "
                                         "page and text in each language")))
-    out.append(table([], [[C(ORDER42, 30, "a measured side-by-side with ITU's reference code"),
+    out.append(table([], [[C(ORDER42D, 20, "ITU's reference code on our export"),
+                           C(ORDER42D, 23, "Run once, unchanged, on 2026-12-02. It took 95 of our 100 files and stored "
+                                           "2,591 pieces.")],
+                          [C(ORDER42D, 26, "Files it did not take"),
+                           C(ORDER42D, 29, "5: one data file its reader does not take, and four PDFs its PDF reader got "
+                                           "no text from.")],
+                          [C(ORDER42, 30, "a measured side-by-side with ITU's reference code"),
                            C(ORDER42V2, 94, "not run")]]))
-    out.append(src("docs/annex.md", "kb/export/InputDocs/Inputs.md", team=True))
+    out.append(src("docs/annex.md", "kb/export/InputDocs/Inputs.md", team=True, run=True))
 
     out.append(h(C(ORDER42, 46, "Addressed to ITU")))
     gl = lines_of("docs/gaps.md")
@@ -1504,6 +1515,7 @@ JS = """(function () {
       b.paths.forEach(function (path, i) { if (i) s.appendChild(document.createTextNode(", ")); inline(s, "`" + path + "`"); });
       if (b.design) s.appendChild(document.createTextNode((b.paths.length ? ", " : "") + b.design));
       if (b.team) s.appendChild(document.createTextNode((b.paths.length ? ". " : "") + b.team));
+      if (b.run) s.appendChild(document.createTextNode(" " + b.run));
       parent.appendChild(s);
     } else if (b.t === "table") {
       var t = el("table");
