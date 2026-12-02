@@ -1760,3 +1760,11 @@ Moved from background (merged, no longer open): - Merged into `final` 2026-11-29
 - Fit check passed: head `551a0b3` (42c), clean, 42c report-back present; the table holds one row ("a measured side-by-side..." / "not run"); its source line already carries `team=True` ("The read is the team's own and its file is kept outside the repository.").
 - Stop on "the source line cannot name the record in a way the page already uses": the page's only outside-record wordings are `TEAM_FILE` (a read) and `DESIGN_NOTES`; neither names a run record, and the order 45 report-back is in no repo. Recommended (a) leave the line as is; (b) hq writes one fixed sentence; (c) commit the report-back here. Nothing edited.
 - Interim report `docs/report-back/2026-12-02-final-order-42d-interim-stop-1.md` (commit `dfde934` on `final-judges-page`, pushed).
+
+## 2026-12-02: Order 42d built (judges' page, ITU's reference code run)
+
+- Stop 1 ruled by Fable (`final-order-42d-stop-1-ruling-2026-12-02-fable.md`): way (b), one fixed sentence "The run's record is the team's own and is kept outside the repository."
+- Built in `scripts/build_judges_42.py`: `RUN_RECORD` in `OWN_WORDS`, `src(..., run=False)` with key `run`, the ITU source line `team=True, run=True`, `judges.js` shows `b.run` after `b.team`; two rows copied by `C()` from order 42d lines 20, 23, 26, 29 above the "not run" row.
+- Tests: two new tests; the 42b "every block still there" test now allows exactly the 42d change (empty `run` key, two new rows).
+- Checks: copies 378 found, 0 missing; judges tests 34 passed; suite 3,244 passed, 2 failed (test_live_failures_20, the worktree's missing index); numbers 95, 100, 2,591, 5 equal the order; report, annex, site sha256 unchanged; walk 0 console errors, shot `docs/report-back/order42d/1920-itu-part.png`. The fold heading is the fold's button, so the walk shoots the whole fold.
+- Commit `3382eb9`, pushed; PR #66 comment added. hq (Opus) checked the report-back: passed. Not merged.
