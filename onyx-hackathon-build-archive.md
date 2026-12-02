@@ -1717,3 +1717,15 @@ Moved from background (merged, no longer open): - Merged into `final` 2026-11-29
 - New: `tests/test_one_handover_38b.py` (9 tests), `scripts/shots_handover_38b.py` (12 shots, `docs/report-back/order38b-shots/`). `walk_look_mic` 18 of 26: the 8 misses are A.7d (word order and the added name), accepted by Fable, script unedited.
 - First suite run: 58 failed (freeze chat folders recorded before the switch). Stop ruling (`final-order-38b-stop-ruling-2026-11-30-fable.md`, sections 2 and 5): `scripts/rerecord_order35.py` adds `one_handover` to `RULED_DIFFERENCES`/`LIVE_ONLY` and expects it off in the five freeze chat folders. After: suite 3,241 passed, 0 failed, 5 skipped, 10 xfailed; freeze replay 131 of 131. Logs `docs/report-back/order38b-suite/`.
 - PR #62 open into `final`, not merged; PR #61 not merged. The port-8000 mock server from before the order could not be stopped (permission check); Iyas closes it before looking. Report `docs/report-back/2026-11-30-final-order-38b-handover-one-chat.md`.
+
+## 2026-12-01: Order 42 v2 built (judges' page), stop 2 ruling applied
+
+- Moved from background: Order 37b merged (PR #60, `5e49ae8`): order 36's `freeze-2026-11-30-reask-30-after-36` and `-reask-31-after-36` joined `SKIP_ROOTS`, `FLAG_SKIP` (14f/14g/14h) and the `LIVE_SENT` freeze set. Suite on `final`: 3,232 passed, 0 failed, 5 skipped, 10 xfailed.
+- Built in the worktree `D:\Projects\engineering\onyx-judges` on `final-judges-page` (another session held the main folder). USD 0, no model call, no file under `onyx/`, `kb/`, `runs/`, `docs/player/` changed.
+- Stop 1 and stop 2 answered by Fable (rulings in hq). Stop 2: report, annex and site put back as submitted; the annex correction lives on the page; two source forms (team read, design notes); the error column renamed to what the frozen key expects; adviser line after a printed check (40 documents, 143 chunks, all VERIFIED).
+- Generator faults found and fixed: GATES counted 8 keys, now 17 distinct functions (fit check 4); the forbidden-words check held literal backspace bytes and never matched, now ``.
+- `tests/test_judges_42.py` 18 tests; three README tests take "Start here" first. Walk: 10 sections, 18 arrow moves, 0 console errors, 12 shots. Full suite 3,228 passed, 2 failed (bge-m3 index absent in the worktree, not this order).
+- Trap: hq's `mizan-background.md` moves line numbers; the generator then stops with "not found" and the script's line numbers are moved.
+- PR #66 into `final`, not merged. Report `docs/report-back/2026-12-01-final-order-42-v2-judges-page.md`.
+- Moved from background: Order 37 merged (PR #58, `d88b49e`; report PR #59): `serve --chat-usd N` (default `live.SPEND_CAP_USD` 0.50, refused at 0 or less or over `--day-usd`). Demo day, by Iyas (ruling 2026-11-30): `--chat-usd 10 --day-usd 50 --visitor-chats 20`. The server has no caps request; caps show in the server log's `server_start` entry.
+- Moved from background: Orders 14e to 21 and 26 to 31 merged into `final`; their flags and details: archive (moved 2026-11-27).
