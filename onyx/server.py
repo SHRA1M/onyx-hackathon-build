@@ -64,10 +64,12 @@ SECURITY_HEADERS = [("content-security-policy", "default-src 'self'; frame-ances
 NOTICES = ("not_found", "bad_request", "too_big", "too_long", "forbidden", "not_signed_in", "error", "reason_needed",
            "case_not_open", "chat_closed", "adviser_spend", "sign_in_wrong", "sign_in_wait", "sign_in_no_passcode",
            "sign_in_unknown_name", "cap_visitor_chats", "cap_visitor_messages", "cap_day_chats", "cap_day_usd",
-           "code_wrong", "route_refused")  # final order 25b-1, B.4 and C.2
+           "code_wrong", "route_refused",  # final order 25b-1, B.4 and C.2
+           "note_needed", "case_closed")  # final order 46
 CUSTOMER_CALLS = ("say", "send_otp", "submit_otp", "accept_terms", "file_complaint")
-STAFF_CALLS = ("release", "refuse", "reply", "ask_adviser")
-GATE_REFUSALS = ("override_refused", "staff_reply_refused")
+STAFF_CALLS = ("release", "refuse", "reply", "ask_adviser", "close")  # the last: final order 46
+GATE_REFUSALS = ("override_refused", "staff_reply_refused", "case_close_refused")  # shown with their reason
+NOTE_MAX = 300  # final order 46: a closing note, 1 to 300 characters after trimming
 
 
 def utc_now() -> datetime:
@@ -300,7 +302,8 @@ class App:
                                    self._log_path(subscriber, lang, kind), otp=otp, source="app",
                                    price_as=self.price_as, provider=self.provider,
                                    spend_cap_usd=self.settings.chat_usd,
-                                   one_handover=live.SETTINGS["one_handover"])  # final order 38b: live only
+                                   one_handover=live.SETTINGS["one_handover"],  # final order 38b: live only
+                                   case_close=live.SETTINGS["case_close"])  # final order 46: live only
         chat = Chat(secrets.token_hex(16), owner, visitor, session, phone, desk=kind == "desk")
         self._snap(chat)
         self.chats[chat.id] = chat
@@ -325,7 +328,8 @@ class App:
                          "names": s.line_names(),  # final order 38b, D: beside the lines, never in them
                          "cases": [{**c, **case_controls(c, s)} for c in s.open_cases()],
                          "subscriber": s.subscriber_id, "lang": s.lang, "on_shift": list(s.on_shift()),
-                         "needs": customer_needs(s), "with_staff": s.is_with_staff()}
+                         "needs": customer_needs(s), "with_staff": s.is_with_staff(),
+                         **({"closed_cases": s.closed_cases()} if s.case_close else {})}  # final order 46: staff only
 
     def _run(self, chat: Chat, call: Callable[[], Any]) -> Any:
         """One session call under the chat's lock; the snapshot is renewed when it ends. LogUnwritable closes the
@@ -404,6 +408,19 @@ class App:
             def call() -> list[str]:  # final order 25b-1, C.2: checked under the chat's lock, before the session
                 self._route_check(s, name, case, who)
                 return getattr(s, name)(case, who, reason.strip())
+        elif name == "close":  # final order 46: a person on shift closes a hand-over or complaint case
+            if not s.case_close:
+                raise Refusal(404, "not_found")
+            case, note = body.get("case"), body.get("note")
+            if not isinstance(case, str):
+                raise Refusal(400, "bad_request")
+            if not isinstance(note, str) or not 1 <= len(note.strip()) <= NOTE_MAX:
+                raise Refusal(400, "note_needed")
+            note = note.strip()
+
+            def call() -> list[str]:  # checked under the chat's lock, before the session, as release and refuse
+                self._route_check(s, "close", case, who)
+                return s.close_case(case, who, note)
         elif name == "reply":
             text = body.get("text")
             if not isinstance(text, str) or not text.strip():
@@ -425,6 +442,8 @@ class App:
         except (KeyError, ValueError):  # no such case, or not open: a plain line
             raise Refusal(409, "case_not_open") from None
         refused = [e for e in self._log_since(s, before) if e["action"] in GATE_REFUSALS]
+        if name == "close" and not refused:  # final order 46: the notice after a close
+            return {"shown": shown, "refused": None, "notice": "case_closed"}
         return {"shown": shown, "refused": refused[-1]["reason"] if refused else None}
 
     def _route_check(self, session: live.LiveSession, name: str, case_id: str, who: str) -> None:
@@ -435,8 +454,8 @@ class App:
         case = next((c for c in session.open_cases() if c["id"] == case_id), None)
         if case is None:
             return
-        field_name = "can_release" if name == "release" else "can_refuse"
-        if case_controls(case, session)[field_name]:
+        field_name = {"release": "can_release", "refuse": "can_refuse", "close": "can_close"}[name]  # close: order 46
+        if case_controls(case, session).get(field_name, False):
             return
         self._log("route_refused", {"name": who, "case": case_id, "kind": case["kind"], "verb": case["verb"],
                                     "verdict": case["verdict"], "call": name, "log": session.log_path.name},
@@ -483,6 +502,7 @@ class App:
     def staff_view(self, chat: Chat) -> dict[str, Any]:
         snap = chat.snapshot
         return {"id": chat.id, "lines": snap["lines"], **self._names(snap), "cases": snap["cases"],
+                **({"closed_cases": snap["closed_cases"]} if "closed_cases" in snap else {}),  # final order 46
                 "subscriber": snap["subscriber"],
                 "lang": snap["lang"], "on_shift": snap["on_shift"], "busy": chat.busy, "closed": chat.closed}
 
@@ -662,7 +682,16 @@ def case_controls(case: dict[str, Any], session: live.LiveSession) -> dict[str, 
     - kind block, or verdict block: neither (ruling 10);
     - a hold on propose_sale that still waits for the customer's own code or acceptance: refuse only (ruling 9). A
       release would carry the sale out with no passcode (CPR 4.10), so any such wait counts, also beside another;
-    - every other hold: both."""
+    - every other hold: both.
+    Final order 46, only when the session's case_close is on: can_close, true for a hand-over or complaint once a person
+    has replied in the chat, false on every other case."""
+    if session.case_close:
+        closable = case["kind"] in {"handover", "complaint"} and session.staff_has_chat is not None
+        return {**_controls(case, session), "can_close": closable}
+    return _controls(case, session)
+
+
+def _controls(case: dict[str, Any], session: live.LiveSession) -> dict[str, bool]:
     if case["kind"] in {"handover", "complaint"} or case["kind"] == "block" or case["verdict"] == "block":
         return {"can_release": False, "can_refuse": False}
     needs = session.sale_needs(case["id"]) if case["verb"] == "propose_sale" else {}
