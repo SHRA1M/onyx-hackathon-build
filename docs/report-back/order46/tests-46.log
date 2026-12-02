@@ -1,0 +1,26 @@
+
+1. switch off: close_case refused before the log, no event; C-1 open
+..
+1. switch off on the server: no can_close, no closed_cases, close answers 404
+.
+2. refused before a reply ('no person has replied to the customer in this chat'); after the reply: C-1 closed, reference SAH-C-2026-0001 (synthetic), at 2026-12-02T13:56:01.648+00:00; open list []
+.
+3. not on shift: 'Human agent H-09 (synthetic) is not among the people on shift'; C-1 still open
+.
+3. hold and block: no close, refused before the session [('S1', 'hold', 403), ('D1', 'block', 403)]
+.
+4. note '', spaces, 301 chars, not text: 400 note_needed, log 26 -> 26 events; 300: closed
+.
+5. second close: ValueError in the session, 409 case_not_open on the server
+.
+6. after the close: shown [], model calls 1 -> 1, new case C-2 (handover, 'the customer wrote after the case was closed')
+.
+7. replay: cases [('C-1', 'complaint', 'closed'), ('C-2', 'handover', 'open')], decisions equal (3)
+.
+8. 3 model requests, the note in 0 of them and not in the conversation
+.
+server: refused before reply (403), closed by Human agent H-01 (synthetic), open list empty, closed_cases [{'id': 'C-1', 'kind': 'complaint', 'person': 'Human agent H-01 (synthetic)', 'time': '2026-12-02T13:56:05.617+00:00', 'note': 'Refund of 45 AED agreed with the customer, premium content removed (synthetic note 46).'}]
+.
+session refusal shown: 'Human agent H-01 (synthetic) is not among the people on shift'
+.
+13 passed in 5.57s

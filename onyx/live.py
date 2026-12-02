@@ -65,6 +65,8 @@ COUNTER_LOCK = "complaint-counter.lock"
 LOCK_WAIT_S = 10.0
 # Final order 25b-1 (Fable, 2026-11-26), under the flag agreed_sentences: the agreed customer sentences.
 REFUSED_BY_STAFF = "staff refused the request"  # args.reason of the hand-over a refusal opens (ruling 6)
+AFTER_CLOSE = "the customer wrote after the case was closed"  # final order 46: the hand-over a message after a close opens
+NO_REPLY_YET = "no person has replied to the customer in this chat"  # final order 46: a close refused for it
 NO_REPLY_TO_SHOW = "no reply to show"  # the hand-over behind sentence 9 when nothing was shown (order 25b-1b, B)
 V2_NAMES = {"spend_cap": "limit", "no_act_cap": "limit"}  # old sentence name: its agreed sentence (the rest keep theirs)
 OTP_WAIT, TERMS_WAIT = "an OTP completed", "acceptance of the terms"  # the consent gate's hold texts (fit check 3)
@@ -86,7 +88,8 @@ def live_settings() -> dict[str, Any]:
     deadline_rule_resolve on in live only (every recorded run and earlier log was made without it). Final order 33:
     care prompt v6.8 in live only (every recorded run was made on v6.6 or earlier). Final order 36: answer_beside_gap
     on in live only (every recorded run and earlier log was made without it). Final order 38b: one_handover on in live
-    only (every recorded run and earlier log was made without it)."""
+    only (every recorded run and earlier log was made without it). Final order 46: case_close on in live only, and
+    only beside one_handover (every recorded run and earlier log was made without it)."""
     return {"retriever": "ctx2-bge-m3", "prompt": PROMPT_V6_8, "acts_record": True,
             "adviser_reads_all": True, "adviser_reads_reasons": True,
             "dates_by_code": True, "facts_by_code": True, "message_by_code": True, "notice_by_code": True,
@@ -97,7 +100,8 @@ def live_settings() -> dict[str, Any]:
             "reply_follows_message": True, "lead_in": True, "adviser_channel": True, "deadline_rule_resolve": True,
             "agreed_sentences": True,  # final order 25b-1, ruling 1: live only
             "answer_beside_gap": True,  # final order 36: live only
-            "one_handover": True}  # final order 38b: live only (LiveSession's own default is off)
+            "one_handover": True,  # final order 38b: live only (LiveSession's own default is off)
+            "case_close": True}  # final order 46: live only, needs one_handover (LiveSession's own default is off)
 
 
 SETTINGS = live_settings()
@@ -109,6 +113,7 @@ RULED_DIFFERENT = ("authority_hold", "sent_by_code", "gap_sweep", "reply_follows
                    "agreed_sentences",  # final order 25b-1
                    "answer_beside_gap",  # final order 36
                    "one_handover",  # final order 38b
+                   "case_close",  # final order 46
                    "prompt",  # final orders 25e, 33: live on care v6.8, every recorded run on v6.6 or earlier
                    "source", "session", "subscriber", "spend_cap_usd", "max_chars", "no_act_cap", "conversation_cap",
                    "provider", "run")
@@ -377,7 +382,7 @@ class Case:
     request_id: str
     release: Any = None  # the coordinator's Release the act answered (to send it to the gate again)
     given: list[str] = field(default_factory=list)  # the clauses the agent was given (what the gate counts)
-    status: str = "open"  # open, released, refused, carried_out, superseded, withdrawn
+    status: str = "open"  # open, released, refused, carried_out, superseded, withdrawn, closed (final order 46)
 
 
 class LiveSession:
@@ -403,12 +408,15 @@ class LiveSession:
                  deadline_rule_resolve: bool = SETTINGS["deadline_rule_resolve"],
                  agreed_sentences: bool = SETTINGS["agreed_sentences"],
                  answer_beside_gap: bool = SETTINGS["answer_beside_gap"],
-                 one_handover: bool = False) -> None:
+                 one_handover: bool = False, case_close: bool = False) -> None:
         """Final order 24, A: the defaults are live_settings(). adviser_reads_reasons follows adviser_reads_all and
         acts_record follows the v6.6 prompt when not set, as before. retriever_name is written on run_start as a
         recorded run writes it (None: not written, for the replay of an older log). provider (B): the Sandbox road; the
         USD guard is not run (order 19 stop 1 answer) and a folder holding logs of another provider is refused."""
         # final order 21: on with care prompt v6.6 (the default) unless set; a mismatch is refused before the log opens
+        if case_close and not one_handover:  # final order 46, step 2: refused before the log opens
+            raise ValueError("case_close needs one_handover: a case is closed only after a person has the chat; "
+                             "nothing written")
         acts_record = prompt in ACTS_PROMPTS if acts_record is None else acts_record  # v6.7 as v6.6 (order 25e)
         check_acts_pair(True, prompt, acts_record)
         demo = tools.demo()
@@ -429,6 +437,7 @@ class LiveSession:
         self.one_handover = one_handover  # final order 38b: one hand-over per chat, a person's reply takes the chat
         self.staff_names: dict[int, str] = {}  # final order 38b, D: a staff line's display name, beside the chat
         self.staff_has_chat: str | None = None  # final order 38b, B: the person whose reply took the chat
+        self.case_close = case_close  # final order 46: a person on shift closes a hand-over or complaint case
         self.preferred_language = record["subscriber"].get("preferred_language")
         self.recorded_languages: list[dict[str, Any]] | None = None  # final order 26, C: set by replay_session only
         self.notes: list[str] = []  # the guard's estimate lines
@@ -483,6 +492,7 @@ class LiveSession:
                                **({"adviser_channel": True} if adviser_channel else {}),  # final order 29
                                **({"agreed_sentences": True} if agreed_sentences else {}),  # final order 25b-1
                                **({"one_handover": True} if one_handover else {}),  # final order 38b
+                               **({"case_close": True} if case_close else {}),  # final order 46
                                **({"provider": provider} if provider is not None else {}))
         self._open()
 
@@ -644,6 +654,9 @@ class LiveSession:
         self.conversation.append({"from": "customer", "text": text})
         if self.with_staff:
             if self.one_handover:  # final order 38b, C: said once, when the chat went to staff; now taken silently
+                if self.case_close and self._after_close():  # final order 46: a new case for a person, nothing said
+                    handed = self.coordinator.hand_over(self._step("care", "after_close", ""), AFTER_CLOSE)
+                    self._case("handover", *handed.pending, f"{handed.inject}-coordinator")
                 return []
             return [self._say(self._sentence("with_staff"))]
         hits = terms.complaint_hits(text, complaint_forms())
@@ -953,6 +966,51 @@ class LiveSession:
             self.with_staff = True
         return [self._say(self._sentence("refused"))]
 
+    def close_case(self, case_id: str, approver: str, note: str) -> list[str]:
+        """Final order 46, step 3: a person on shift closes a hand-over or complaint case after a person has replied in
+        this chat. A record by a person: no model is called, the gate is not asked, nothing is said to the customer and
+        the note goes nowhere a model reads. A name not on shift, or no reply yet: `case_close_refused`, nothing else
+        changes. No such case: KeyError; not open, or not a hand-over or complaint: ValueError. Returns no line."""
+        if not self.case_close:
+            raise ValueError("case_close is off in this session: no case is closed here")
+        self._call("close_case", case=case_id, approver=approver, note=note)
+        refused = {"actor": approver, "action": "case_close_refused", "entity_type": "case", "entity_id": case_id,
+                   "new_value": {"name": approver, "case": case_id}, "source": "onyx/live.py close_case"}
+        if approver not in self.on_shift():
+            self.log.append({**refused, "reason": f"{approver} is not among the people on shift"})
+            return []
+        case = self._find(case_id)
+        if case.status != "open":
+            raise ValueError(f"{case_id} is {case.status}, not open")
+        if case.kind not in {"handover", "complaint"}:
+            raise ValueError(f"{case_id} is a {case.kind}: only a hand-over or a complaint is closed here")
+        if self.staff_has_chat is None:
+            self.log.append({**refused, "reason": NO_REPLY_YET})
+            return []
+        case.status = "closed"
+        reference = self.coordinator.facts.get("complaint_reference") if case.kind == "complaint" else None
+        self.log.append({"actor": approver, "action": "case_closed", "entity_type": "case", "entity_id": case.id,
+                         "new_value": {"case": case.id, "kind": case.kind, "person": approver, "note": note,
+                                       "reference": reference},
+                         "source": "onyx/live.py close_case",
+                         "reason": "a person on shift closed the case after a person replied in the chat (final order "
+                                   "46); nothing is said to the customer"})
+        return []
+
+    def _after_close(self) -> bool:
+        """Final order 46: this chat has no open hand-over or complaint case and at least one closed one."""
+        mine = [c for c in self.cases if c.kind in {"handover", "complaint"}]
+        return (not any(c.status == "open" for c in mine)) and any(c.status == "closed" for c in mine)
+
+    def closed_cases(self) -> list[dict[str, Any]]:
+        """Final order 46: each closed case, its id, kind, the person, the time (the case_closed event's own) and the
+        note, from the session's own log. [] with the switch off. Reads only."""
+        if not self.case_close:
+            return []
+        return [{"id": e["entity_id"], "kind": e["new_value"]["kind"], "person": e["new_value"]["person"],
+                 "time": e["ts"], "note": e["new_value"]["note"]}
+                for e in self._events() if e["action"] == "case_closed"]
+
     def staff_reply(self, approver: str, text: str) -> list[str]:
         """E.4: a message from a named person on shift; the log's actor is the person."""
         self._call("staff_reply", approver=approver, text=text)
@@ -1032,7 +1090,7 @@ class LiveSession:
 # --- replay (done-means 10) ---------------------------------------------------------------------------------------
 
 REPLAYED = ("say", "send_otp", "submit_otp", "accept_terms", "file_complaint", "release", "refuse", "staff_reply",
-            "ask_adviser")
+            "ask_adviser", "close_case")  # the last: final order 46
 
 
 def replay(path: str | Path) -> tuple[list[tuple[Any, ...]], list[tuple[Any, ...]]]:
@@ -1097,6 +1155,7 @@ def replay_session(path: str | Path, into: str | Path, facts_by_code: bool | Non
                           agreed_sentences=bool(config.get("agreed_sentences")),  # final order 25b-1
                           answer_beside_gap=bool(config.get("answer_beside_gap")),  # final order 36
                           one_handover=bool(config.get("one_handover")),  # final order 38b
+                          case_close=bool(config.get("case_close")),  # final order 46
                           **runs.recorded_care_prompt(config, "prompt_version"))
     session.recorded_references = [e["entity_id"] for e in events if e["action"] == "complaint_reference_issued"]
     if session.reply_follows_message:  # final order 26, C: each turn's language from the log, never the masked text
@@ -1116,6 +1175,11 @@ def replay_session(path: str | Path, into: str | Path, facts_by_code: bool | Non
             getattr(session, name)(call["case"], call["approver"], call["reason"])
         elif name == "staff_reply":
             session.staff_reply(call["approver"], call["text"])
+        elif name == "close_case":  # final order 46: a close that raised when recorded raises again; it changed nothing
+            try:
+                session.close_case(call["case"], call["approver"], call["note"])
+            except (KeyError, ValueError):
+                pass
         elif name == "ask_adviser":
             session.ask_adviser(call["text"], call.get("masked"))
         else:

@@ -40,6 +40,44 @@
     return form;
   }
 
+  // Final order 46: a person on shift closes a hand-over or complaint case, with a closing note (1 to 300 characters).
+  function closeForm(caseId) {
+    const form = el("form", "close-form");
+    const label = el("label", "", Onyx.T("close_note_label"));
+    const input = el("input");
+    input.required = true;
+    input.maxLength = 300;
+    label.append(" ", input);
+    form.append(label, el("button", "", Onyx.T("close_case")));
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const note = input.value.trim();
+      if (!note || note.length > 300) {
+        Onyx.notice($("notice"), {notice: "note_needed"});
+        return;
+      }
+      await outcome(await Onyx.call("POST", "/staff/api/chat/" + chatId + "/close", {case: caseId, note: note}));
+    });
+    return form;
+  }
+
+  function closedLine(c) {  // every value as text, never as page code
+    const time = new Date(c.time).toISOString().slice(0, 16).replace("T", " ");
+    const values = {id: c.id, kind: c.kind, person: c.person, time: time, note: c.note};
+    const line = Onyx.T("closed_case_line").replace(/\{(id|kind|person|time|note)\}/g, (_, k) => values[k]);
+    const item = el("li", "", line);
+    item.dir = "auto";
+    return item;
+  }
+
+  function renderClosed(list) {
+    const box = $("closed-cases");
+    if (!list || !list.length) return box.replaceChildren();
+    const items = el("ul", "closed");
+    list.forEach((c) => items.append(closedLine(c)));
+    box.replaceChildren(el("h3", "", Onyx.T("closed_cases_heading")), items);
+  }
+
   function caseBlock(c) {
     const box = el("article", "case verdict-" + c.verdict);  // 25b-2: the verdict colour
     box.append(el("h3", "", c.id));
@@ -54,6 +92,10 @@
     if (c.can_release) box.append(reasonForm("release", c.id));
     if (c.can_refuse) box.append(reasonForm("refuse", c.id));
     if (!c.can_release) box.append(el("p", "", Onyx.T(noDecisionLine(c))));
+    if (c.can_close) box.append(closeForm(c.id));  // final order 46
+    else if (c.can_close === false && (c.kind === "handover" || c.kind === "complaint")) {
+      box.append(el("p", "", Onyx.T("close_reply_first")));
+    }
     return box;
   }
 
@@ -64,10 +106,11 @@
   }
 
   function renderChat(view) {
-    const key = JSON.stringify(view.cases);
+    const key = JSON.stringify([view.cases, view.closed_cases || []]);
     if (key !== casesKey) {
       casesKey = key;
       $("case-details").replaceChildren(...view.cases.map(caseBlock));
+      renderClosed(view.closed_cases);  // final order 46
     }
     if (view.lines.length !== shown) {
       $("staff-lines").replaceChildren(...view.lines.map((entry, i) => Onyx.line(entry, (view.names || {})[i])));  // 38b
