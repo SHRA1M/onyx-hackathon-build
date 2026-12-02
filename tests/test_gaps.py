@@ -113,7 +113,7 @@ def test_readme_leads_with_the_register():
     assert table in readme, "README register table is stale: run python -m onyx gaps"
     headings = re.findall(r"^## (.+)$", readme, re.MULTILINE)
     # order Task 51 D (was Task 16 item 3 and Task 18 item 5)
-    assert headings[:5] == ["For the reviewer", "Three things to look at first", "What Mizan is", "Why", "Gap register"]
+    assert headings[:6] == ["Start here (final, 9 December 2026)", "For the reviewer", "Three things to look at first", "What Mizan is", "Why", "Gap register"]  # order 42 v2
     assert table.count("\n| ") == len(ROWS) + 1  # the separator row plus one row per gap
 
 

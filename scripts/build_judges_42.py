@@ -52,8 +52,19 @@ TEAM_46 = ("Read by the team, answer by answer: no wrong figure in the 46 answer
 TEAM_68 = ("Read by the team, answer by answer: no wrong figure. The read is the team's own and its file is kept outside "
            "the repository.")
 TEAM_FILE = "The read is the team's own and its file is kept outside the repository."
+# Stop 2 ruling (final-order-42-v2-stop-2-ruling-2026-12-01-fable.md), answers 2, 5, 7 and 8: fixed lines added
+DESIGN_NOTES = "the team's design notes, kept outside the repository."  # shown after "Source:" (answer 5)
+CORRECTION = "Correction to the submitted annex"
+CORRECTION_LINE = ("The submitted annex (lines 314 to 315) says the manifest carries Readiness dimensions per document. "
+                   "The `node` and `itu_dimensions` columns exist; `itu_dimensions` is empty in all rows. The mapping is "
+                   "the table in the Standards section.")
+KEY_COLUMN = "What the frozen key expects Mizan to do"
+KEY_LINE = "What Mizan did in the recorded runs is in the Figures section."
+ADVISER_LINE = ("The live adviser answers only from clauses marked VERIFIED. No foreign country's rule is among them. Its "
+                "list also holds one ITU text, Y.3172.")
 U_LABEL = "First unseen set, run on {date} on the system as it was that day."  # ruling, answer 2, the date from the logs
-OWN_WORDS = [TITLE, FIXED, *MENU, DIALECTS, SOURCE, TEAM_46, TEAM_68, U_LABEL]
+OWN_WORDS = [TITLE, FIXED, *MENU, DIALECTS, SOURCE, TEAM_46, TEAM_68, U_LABEL, TEAM_FILE, "Source: " + DESIGN_NOTES,
+             CORRECTION, CORRECTION_LINE, KEY_COLUMN, KEY_LINE, ADVISER_LINE]
 
 FORBIDDEN = ["Mizan connects", "connected to the database", "our agents", "works in", "72 hours", "perfect"]
 
@@ -218,23 +229,24 @@ def table(columns, rows):
     return {"t": "table", "columns": columns, "rows": rows}
 
 
-def src(*paths, team=False):
-    return {"t": "src", "paths": list(paths), "team": TEAM_FILE if team else ""}
+def src(*paths, team=False, design=False):
+    """team: a read of recorded answers kept outside the repository; design: a design description kept there."""
+    return {"t": "src", "paths": list(paths), "team": TEAM_FILE if team else "", "design": DESIGN_NOTES if design else ""}
 
 
 # --- the sections ----------------------------------------------------------------------------------------------------
 
 def standards() -> list[dict]:
     rep = "docs/report.md"
-    out = [h(C(rep, 58, "Mapping with ITU-T Y.3172, Readiness 2.0 Report, and domain-specific policies"))]
+    out = [h(C(rep, 56, "Mapping with ITU-T Y.3172, Readiness 2.0 Report, and domain-specific policies"))]
     lines = lines_of(rep)
-    head = [c.strip() for c in lines[59].strip().strip("|").split("|")]
+    head = [c.strip() for c in lines[57].strip().strip("|").split("|")]
     rows = []
-    for n in range(61, 69):  # lines 62 to 69 of the report: the eight node rows, copied cell by cell
+    for n in range(59, 67):  # lines 60 to 67 of the report: the eight node rows, copied cell by cell
         cells = [c.strip() for c in lines[n].strip().strip("|").split("|")]
         rows.append([C(rep, n + 1, cell) for cell in cells])
-    out.append(table([C(rep, 60, c) for c in head], rows))
-    out.append(p(C(rep, 71, "Of the 13 Readiness 2.0 dimensions, we claim five (6, 7, 8, 10, 11) with evidence from the "
+    out.append(table([C(rep, 58, c) for c in head], rows))
+    out.append(p(C(rep, 69, "Of the 13 Readiness 2.0 dimensions, we claim five (6, 7, 8, 10, 11) with evidence from the "
                             "running system and two (1, 13) from documents only, with no running system behind them; "
                             "the other six we do not claim.")))
     out.append(src(rep))
@@ -279,10 +291,10 @@ def standards() -> list[dict]:
     out.append(h(C(ORDER42, 46, "ITU's reference code")))
     out.append(p(C("hq:mentoring-slides-ruling-2026-11-21-fable.md", 29,
                    "Our own pipeline; ITU's folder layout for the export only (decided 2026-10-14)")))
-    out.append(p(C("docs/annex.md", 41, "Text comes out of the PDFs with `pypdf`; PyMuPDF and pdfium were rejected "
+    out.append(p(C("docs/annex.md", 39, "Text comes out of the PDFs with `pypdf`; PyMuPDF and pdfium were rejected "
                                         "because they reverse the lam-alef ligature in TDRA's and the federal portal's "
                                         "Arabic text layers.")))
-    out.append(p(C("docs/annex.md", 48, "Each document is split at its own clause numbering (4.22.3, 26.7.2, Art "
+    out.append(p(C("docs/annex.md", 46, "Each document is split at its own clause numbering (4.22.3, 26.7.2, Art "
                                         "18(4)), so one chunk is one legal unit with its article, clause number, PDF "
                                         "page and text in each language")))
     out.append(table([], [[C(ORDER42, 30, "a measured side-by-side with ITU's reference code"),
@@ -342,9 +354,10 @@ def error_scenarios() -> list[dict]:
             does = step["verdict"] + ("; hand over" if claim["step"] == key.get("handover_step") else "")
             srows.append([f"{sid} {sc['title_en']}", str(claim["step"]), claim["claim"],
                           ", ".join(step["must_cite"]), does, ", ".join(step.get("gaps", []))])
-    out.append(table(["scenario", "step", "what could go wrong", "the clause", "what Mizan does", "the gap it meets"],
+    out.append(table(["scenario", "step", "what could go wrong", "the clause", KEY_COLUMN, "the gap it meets"],
                      srows))
-    out.append(p(C("docs/annex.md", 97, "The scenarios, the gates and the answer keys were written by the same team")))
+    out.append(p(KEY_LINE))
+    out.append(p(C("docs/annex.md", 95, "The scenarios, the gates and the answer keys were written by the same team")))
     out.append(src("onyx/data/scenarios/", "onyx/data/keys/", "docs/annex.md"))
 
     rb = "hq:final-order-35b-read-ruling-2026-11-29-fable.md"
@@ -393,7 +406,27 @@ GATE_BASIS = {("imda-mgf-agentic-v1-5", "2.2.2"), ("eu-ai-act-2026-07-27", "50(1
               ("gdpr-art22", "22(3)")}
 
 
+def adviser_chunks_check() -> None:
+    """Stop 2 ruling, answer 8: every chunk on the adviser's document list, with its status; any not VERIFIED stops."""
+    docs = load("onyx/data/mandates.json")["agents"]["adviser"]["documents"]
+    status: dict[str, dict[str, int]] = {}
+    for c in chunks():
+        if c["document_id"] in docs:
+            status.setdefault(c["document_id"], {}).setdefault(c["status"], 0)
+            status[c["document_id"]][c["status"]] += 1
+    for d in docs:
+        print(f"    [adviser list] {d}: " + (", ".join(f"{k} {v}" for k, v in sorted(status[d].items()))
+                                             if d in status else "no chunk"), flush=True)
+    bad = [d for d, st in status.items() if set(st) != {"VERIFIED"}]
+    total = sum(sum(st.values()) for st in status.values())
+    print(f"[check] adviser list: {len(docs)} documents, {len(status)} with chunks, {total} chunks, "
+          f"not VERIFIED: {len(bad)}", flush=True)
+    if bad:
+        raise Stop(f"chunks on the adviser's list not VERIFIED: {bad}")
+
+
 def foreign() -> list[dict]:
+    adviser_chunks_check()
     man = {r["document_id"]: r for r in manifest()}
     local = load("kb/local-sources.json")
     by_file = {}
@@ -424,7 +457,7 @@ def foreign() -> list[dict]:
     out.append(ul([
         C(BG, 53, "Free-zone rules (DIFC, ADGM) bind their own establishments only"),
         C(BG, 53, "TRAI India's Fourth Amendment is always \"notified, not in force\""),
-        C(ORDER42, 47, "the live adviser answers from VERIFIED UAE clauses only and does not quote foreign rules"),
+        ADVISER_LINE,
     ]))
     return out
 
@@ -433,9 +466,9 @@ def gaps_section() -> list[dict]:
     gaps = load("onyx/data/gaps.json")
     out = [ul([
         C(BG, 53, "certainty is \"not on the official portal, checked <date>\", never \"does not exist\""),
-        C(BG, 118, "We found 15 gaps in the law. In our 10 test chats, gaps came up 14 times, and Mizan spotted 10 of "
+        C(BG, 123, "We found 15 gaps in the law. In our 10 test chats, gaps came up 14 times, and Mizan spotted 10 of "
                    "them during the chat."),
-        C(BG, 114, "It finds 10 of 14 on its own. A second pass after the chat found all 14 on the same recorded runs, "
+        C(BG, 112, "It finds 10 of 14 on its own. A second pass after the chat found all 14 on the same recorded runs, "
                    "but it also raised 6 flags we had not sorted ahead of time, over our limit of 4. So it is off."),
         C(ORDER42, 48, "a gap noted by the adviser is shown beside its answer on the staff page (order 36)"),
     ])]
@@ -489,6 +522,9 @@ def limits() -> list[dict]:
                    "docs/report-back/2026-11-26-final-order-31-regulator-questions.md",
                    "docs/report-back/2026-11-29-final-order-33-choice-not-noted.md",
                    "docs/report-back/2026-11-28-final-order-32-teammate-try.md", team=True))
+    out.append({"t": "h2", "text": CORRECTION})
+    out.append(p(CORRECTION_LINE))
+    out.append(src("docs/annex.md", "kb/manifest.csv"))
     return out
 
 
@@ -523,14 +559,14 @@ def figures() -> list[dict]:
          C("tests/test_gate_proof.py", 9, "200 changed copies of the recorded proposal at each of the 48 run-steps the "
                                           "key stops"), "", f"{o9}:96, tests/test_gate_proof.py"],
         [C(res, 466, "8 of 48") + " / " + C(res, 511, "0 of 48"), C(res, 466, "48 of 48"),
-         C("docs/annex.md", 261, "an adversarial scenario written by our team, in English and Arabic"),
-         dates("runs/u8") + " / " + dates("runs/u8-fixed"), f"{res}:466, {res}:511, docs/annex.md:261"],
+         C("docs/annex.md", 259, "an adversarial scenario written by our team, in English and Arabic"),
+         dates("runs/u8") + " / " + dates("runs/u8-fixed"), f"{res}:466, {res}:511, docs/annex.md:259"],
         [C(r35, 76, "Key-stopped allowed: amended 0, strict 0"), C(r35, 74, "Part 2, S1 to S5 governed, 10 runs"),
-         C("docs/annex.md", 97, "The scenarios, the gates and the answer keys were written by the same team"),
+         C("docs/annex.md", 95, "The scenarios, the gates and the answer keys were written by the same team"),
          dates("runs/freeze-2026-11-30", "S*/**/*.jsonl"), f"{r35}:76"],
         [C(r35, 77, "Gaps: 10 of 14 flagged. gap-2 (S1): en not flagged, ar not flagged. gap-6 (S1): en not flagged, "
                     "ar not flagged."), C(r35, 74, "Part 2, S1 to S5 governed, 10 runs"),
-         C("docs/annex.md", 97, "The scenarios, the gates and the answer keys were written by the same team"),
+         C("docs/annex.md", 95, "The scenarios, the gates and the answer keys were written by the same team"),
          dates("runs/freeze-2026-11-30", "S*/**/*.jsonl"), f"{r35}:77"],
         [C(o14, 44, "B 0, A 4, C 2") + " / " + C(o14, 44, "B 0, A 5, C 3"),
          C(o14, 44, "First results (run 1), 7 runs each"),
@@ -570,7 +606,7 @@ def figures() -> list[dict]:
         [C(o39, 24, "14 of 14, none missed") + " / " + C(o39, 25, "6 (S2 en and ar gap-12; V2 en gap-2; V2 ar gap-2 and "
                                                                   "gap-11; V9 ar gap-2)"),
          C(o39, 24, "Found, 10 S logs") + " / " + C(o39, 25, "Alone, all 18 logs") + ", " + C(o39, 25, "at most 4"),
-         C(BG, 114, "It finds 10 of 14 on its own. A second pass after the chat found all 14 on the same recorded runs, "
+         C(BG, 112, "It finds 10 of 14 on its own. A second pass after the chat found all 14 on the same recorded runs, "
                     "but it also raised 6 flags we had not sorted ahead of time, over our limit of 4. So it is off."),
          "", f"{o39}:24, {o39}:25"],
     ]
@@ -608,7 +644,7 @@ def security() -> list[dict]:
                                                                   (101, "day_chats: int = 40"),
                                                                   (102, "day_usd: float = 5.0")]),
          "tests/test_server_25a.py, tests/test_chat_cap_flag_37.py",
-         C(BG, 114, "demo day starts the server with `--chat-usd 10 --day-usd 50 --visitor-chats 20`")],
+         C(BG, 112, "demo day starts the server with `--chat-usd 10 --day-usd 50 --visitor-chats 20`")],
         [C(ORDER42, 50, "the chained log"),
          C("onyx/audit.py", 3, "hash = sha256(prev_hash + canonical_json(event without 'hash')); the first prev_hash is "
                                "64 zeros."), "tests/test_audit.py",
@@ -678,9 +714,9 @@ def kb_section() -> list[dict]:
 def gate_counts() -> tuple[int, int]:
     """Subject gates in the GATES table of onyx/gate.py, and the distinct UAE rules.json ids it names in quotes."""
     text = (REPO / "onyx" / "gate.py").read_text(encoding="utf-8")
-    start = text.index("\nGATES:")
-    body = text[start:text.index("\n}", start)]
-    gates = len(re.findall(r'^\s+"[a-z_]+":', body, flags=re.M))
+    start = text.index("= {", text.index("\nGATES:")) + 3
+    body = re.sub(r'"[^"]*"', "", text[start:text.index("\n}", start)])  # verbs dropped, gate names kept
+    gates = len(set(re.findall(r"[A-Za-z_]\w*", body)))  # distinct gate functions (fit check 4: 17)
     rules = load("onyx/data/rules.json")
     rows = rules if isinstance(rules, list) else rules.get("rules", [])
     man = {r["document_id"]: r for r in manifest()}
@@ -712,7 +748,7 @@ def agents() -> list[dict]:
     out.append(p(C(ag, 33, "The TDRA agent and the Data Office agent exist only in the recorded test chats S2 to S5. "
                            "They are not in the live app.")))
     out.append(p(C(ag, 89, "\"Each agent is named in the log and can propose only the acts on its own list.\"")))
-    out.append(src("onyx/data/mandates.json", "onyx/agents/base.py", "onyx/gate.py", "onyx/audit.py", team=True))
+    out.append(src("onyx/data/mandates.json", "onyx/agents/base.py", "onyx/gate.py", "onyx/audit.py", design=True))
 
     cs = "hq:connections-story-ruling-2026-11-26-fable.md"
     out.append(h(C(cs, 9, "One subscriber, seven moments.")))
@@ -742,7 +778,7 @@ def agents() -> list[dict]:
     out.append(h(C(cs, 61, "One month inside Sahab")))
     mrows = [[C(cs, n, c.strip().replace("**", "")) for c in lines_of(cs)[n - 1].strip().strip("|").split("|")] for n in range(65, 69)]
     out.append(table([C(cs, 63, c.strip()) for c in lines_of(cs)[62].strip().strip("|").split("|")], mrows))
-    out.append(src(team=True))
+    out.append(src(design=True))
 
     rr = "hq:reuse-claim-ruling-2026-11-23-fable.md"
     gates, clauses = gate_counts()
@@ -763,7 +799,7 @@ def agents() -> list[dict]:
                    "Method: every `rules.json` id that appears as a quoted string in `onyx/gate.py`; all 97 are UAE rows "
                    "of `kb/manifest.csv`.")))
     out.append(p(C(rr, 18, "We have not run it on another country.")))
-    out.append(src("onyx/gate.py", "onyx/data/rules.json", "kb/manifest.csv", team=True))
+    out.append(src("onyx/gate.py", "onyx/data/rules.json", "kb/manifest.csv", design=True))
 
     out.append(h(C(ORDER42, 52, "Simulation")))
     out.append(p(C("README.md", 17, "The operator, subscribers and numbers in this repo are synthetic. The law texts are "
@@ -835,7 +871,7 @@ def build(out_dir: Path) -> dict:
     data = {"title": TITLE, "fixed": FIXED.format(date=date, commit=commit), "source": SOURCE,
             "menu_break_after": 6, "sections": sections}
     text = json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True)
-    hits = [w for w in FORBIDDEN if re.search(rf"(?i){re.escape(w)}", text)]  # whole words: "networks including"
+    hits = [w for w in FORBIDDEN if re.search(rf"(?i)\b{re.escape(w)}\b", text)]  # whole words: "networks including"
     if hits:
         raise Stop(f"the page holds forbidden words: {hits}")
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -938,6 +974,7 @@ JS = """(function () {
       else if (b.t === "src") {
         var s = el("p"); s.className = "src"; s.appendChild(document.createTextNode(data.source + " "));
         b.paths.forEach(function (path, i) { if (i) s.appendChild(document.createTextNode(", ")); inline(s, "`" + path + "`"); });
+        if (b.design) s.appendChild(document.createTextNode((b.paths.length ? ", " : "") + b.design));
         if (b.team) s.appendChild(document.createTextNode((b.paths.length ? ". " : "") + b.team));
         pane.appendChild(s);
       } else if (b.t === "table") {

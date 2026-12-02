@@ -2,7 +2,7 @@
 
 Mizan is a consumer-care AI for a phone company, tested on written scenarios with a fictional UAE operator, not on live customers. The AI proposes each step of a conversation; code written from binding UAE law (the gates) allows it, holds it for a staff member or blocks it, in Arabic and English, and every step goes into a log that anyone can replay.
 
-The entry as submitted on 2026-11-10 is tag `submission-2026-11-10` (branch `main`). Everything since is on this branch.
+The entry as submitted on 2026-11-10 is tag `submission-2026-11-10` (branch `main`); its report, annex and site are unchanged. Everything since is on this branch.
 
 [For the judges](docs/judges/index.html): `docs/judges/index.html`. In the live demo it is the Judges tab.
 

@@ -222,7 +222,7 @@ def test_readme_three_things_and_the_c5_figures():
 
 def test_readme_headings_in_the_orders_order():
     headings = re.findall(r"^## (.+)$", README, re.MULTILINE)
-    assert headings[:5] == ["For the reviewer", "Three things to look at first", "What Mizan is", "Why",
+    assert headings[:6] == ["Start here (final, 9 December 2026)", "For the reviewer", "Three things to look at first", "What Mizan is", "Why",
                             "Gap register"]  # Task 51 D
     assert "Two-minute check" not in headings and "Limits" not in headings
     assert [l for l in _section("What we do not claim").splitlines() if l.startswith("- ")][-1] == LAST_LIMIT
