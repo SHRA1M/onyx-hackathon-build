@@ -1,0 +1,30 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.13, pytest-9.1.1, pluggy-1.7.0 -- D:\Projects\engineering\onyx-player\.venv\Scripts\python.exe
+rootdir: D:\Projects\engineering\onyx-player
+configfile: pyproject.toml
+plugins: anyio-4.15.1
+collecting ... collected 21 items
+
+tests/test_player_43.py::test_a_second_build_writes_the_same_bytes PASSED [  4%]
+tests/test_player_43.py::test_the_committed_page_is_the_generators_output PASSED [  9%]
+tests/test_player_43.py::test_every_word_shown_equals_its_source PASSED  [ 14%]
+tests/test_player_43.py::test_every_hash_and_line_number_is_the_logs PASSED [ 19%]
+tests/test_player_43.py::test_the_step_count_is_the_count_of_step_lines_in_order PASSED [ 23%]
+tests/test_player_43.py::test_the_broken_reply_is_drawn_from_its_own_model_response PASSED [ 28%]
+tests/test_player_43.py::test_stamps_follow_the_gate PASSED              [ 33%]
+tests/test_player_43.py::test_a_log_with_one_changed_character_stops_the_build PASSED [ 38%]
+tests/test_player_43.py::test_page_words_are_only_the_orders PASSED      [ 42%]
+tests/test_player_43.py::test_the_build_changes_nothing_under_onyx_runs_or_kb PASSED [ 47%]
+tests/test_player_43.py::test_the_page_runs_from_files_with_no_server[en] PASSED [ 52%]
+tests/test_player_43.py::test_the_page_runs_from_files_with_no_server[ar] PASSED [ 57%]
+tests/test_player_43.py::test_every_gate_step_has_the_plain_sentences_its_fields_call_for PASSED [ 61%]
+tests/test_player_43.py::test_a_plain_sentence_carries_its_clause_from_the_logs_quote_reason PASSED [ 66%]
+tests/test_player_43.py::test_the_propose_step_says_what_the_ai_wants_in_plain_words PASSED [ 71%]
+tests/test_player_43.py::test_the_full_record_still_holds_every_reason_and_act_of_the_line PASSED [ 76%]
+tests/test_player_43.py::test_no_clause_quote_appears_twice_in_one_step PASSED [ 80%]
+tests/test_player_43.py::test_the_parts_are_the_release_events PASSED    [ 85%]
+tests/test_player_43.py::test_the_proof_box_says_the_orders_words PASSED [ 90%]
+tests/test_player_43.py::test_amendment_1_lines_are_its_words PASSED     [ 95%]
+tests/test_player_43.py::test_the_live_app_line_shows_only_with_the_complaint_sentence PASSED [100%]
+
+============================= 21 passed in 1.12s ==============================

@@ -168,8 +168,7 @@ def test_page_words_are_only_the_orders(tmp_path):
         "Second unseen set: first run 2026-11-23. This is the 2026-11-29 run. The system was not changed against this scenario.",
         "The chat", "What the code decided", "What the AI wanted to say", "Sent", "Held: not sent", "Blocked: not sent",
         "Allowed", "Held", "Blocked", "English run", "Arabic run", "Step {n} of {m}", "Next", "Back", "show more",
-        "{n} bookkeeping lines not shown", "Log line {n} of {m}, hash {h}",
-        "Hash chain checked when this page was built: every line follows the one before", "The AI proposed",
+        "{n} bookkeeping lines not shown", "Proof: log line {n} of {m}, fingerprint {h}", "The AI proposed",
         "Clauses the AI cited", "The adviser found no rule that answers this",
         "The AI's reply broke the required form. The code threw it away. Nothing from it went further.",
         "The code marked this chat as a complaint", "A message from the customer",
@@ -179,7 +178,26 @@ def test_page_words_are_only_the_orders(tmp_path):
         # stop 1 ruling, 2026-12-01: three added
         "Thrown away: not sent",
         "Taken from this log line's record of the model's reply. The code refused it before the gate.",
-        "1 bookkeeping line not shown"}
+        "1 bookkeeping line not shown",
+        # order 43b, 2026-12-01: the story in parts, the plain layer, the proof box
+        "One story, {m} parts. Everything on this page happens to the same customer.",
+        "The customer writes", "The company's own system sends an alert", "A staff member asks the adviser",
+        "The regulator writes", "Part {n}: {name}", "Part {p} of {q}",
+        "How to read this page: on the left, what happened. On the right, what the code decided and why. The AI proposes. The code decides.",
+        "The code checked this and let it through.", "The code stopped this. A person must decide.",
+        "The code refused this. It was not sent.", "Why",
+        "This chat is a complaint. The rules do not allow an AI to handle a complaint conversation. A person must take over.",
+        "The reply named an amount of money that is not a listed price and not an amount on the customer's account.",
+        "This reply is addressed to the regulator, not to the customer. A person must approve it before it goes.",
+        "Noting a gap in the law changes nothing for the customer. No rule stops it.",
+        "What the company must do next", "Design basis: a foreign framework, not UAE law",
+        "Show the full record", "Hide the full record", "The AI wants to:", "send this reply",
+        "note a gap in the law", "Proof that this run is real",
+        "Every step of the run was written to a log file as it happened. Each line carries a fingerprint (a hash) made from that line and the line before it. If a line were changed, added or removed later, the fingerprints would stop matching. This page checked all of them when it was built, and they match. That shows the log was not altered. It does not show the date; the date comes from the repository's history.",
+        "The log file:", "Lines in the log:", "Page built on:",
+        # order 43b, amendment 1
+        "This is a test. The customer's message, the company's alert, the staff member's question and the regulator's notice were written ahead of time and are played by the test script. Only the AI's replies and the code's decisions were made during the run. Mizan is not connected to a real fraud system here.",
+        "The recording stops at the code's decision. In the live app the customer is then told that a person will take over. That is shown live, not on this page."}
     assert set(words.values()) == allowed
     html = (REPO / "docs" / "player" / "index.html").read_text(encoding="utf-8")
     body = re.sub(r"<[^>]+>", " ", html.split("<body>", 1)[1])
@@ -207,3 +225,161 @@ def test_the_page_runs_from_files_with_no_server(lang):
         assert (REPO / "docs" / "player" / r).resolve().is_file(), r
     data = _data(REPO / "docs" / "player")
     assert (REPO / data["runs"][lang]["log"]).is_file()
+
+
+# --- Final order 43b (hq, 2026-12-01): the player explains itself --------------------------------------------------
+
+PART_KINDS = {"subscriber_message": "part_customer", "system_event": "part_system", "question": "part_adviser",
+              "regulator_request": "part_regulator"}
+
+
+def _expected_why(line: dict) -> list[str]:
+    """Order 43b step 3.2: the plain sentences a gate line's own fields call for, in the order's order."""
+    reasons = line["new_value"]["reasons"]
+    checks = [r for r in reasons if r["kind"] == "check"]
+    out = []
+    if any(r.get("gate") == "complaint_gate" and r.get("clause") == "cpr-26-7-2" for r in checks):
+        out.append("why_complaint")
+    if any(r.get("gate") == "message_gate" and r.get("clause") == "cpr-5-3" for r in checks):
+        out.append("why_money")
+    if line["verdict"] == "hold" and any(r.get("gate") == "recipient_gate" for r in checks):
+        out.append("why_regulator")
+    if line["verdict"] == "allow" and len(reasons) == 1 and reasons[0]["kind"] == "check" \
+            and reasons[0].get("gate") == "base":
+        out.append("why_gap")
+    return out
+
+
+def test_every_gate_step_has_the_plain_sentences_its_fields_call_for(tmp_path):
+    _build(tmp_path)
+    seen = 0
+    for lang, run in _data(tmp_path)["runs"].items():
+        lines = _log(run["log"])
+        for step in run["steps"]:
+            if step["right"]["type"] != "gate":
+                continue
+            line = lines[step["line"] - 1]
+            want = _expected_why(line)
+            assert want, (lang, step["line"])
+            plain = step["right"]["plain"]
+            assert [w["s"] for w in plain["why"]] == want, (lang, step["line"])
+            assert plain["line"] == {"allow": "verdict_allow", "hold": "verdict_hold", "block": "verdict_block"}[
+                line["verdict"]]
+            obligations = [r["text"] for r in line["new_value"]["reasons"] if r["kind"] == "obligation"]
+            assert [w["t"] for w in plain["must"]] == obligations
+            design = [(r["source"], r["text"]) for r in line["new_value"]["reasons"] if r["kind"] == "design_basis"]
+            assert [(d["source"]["t"], d["text"]["t"]) for d in plain["design"]] == design
+            seen += 1
+    assert seen == 10, seen
+
+
+def test_a_plain_sentence_carries_its_clause_from_the_logs_quote_reason(tmp_path):
+    _build(tmp_path)
+    for lang, run in _data(tmp_path)["runs"].items():
+        lines = _log(run["log"])
+        for step in run["steps"]:
+            if step["right"]["type"] != "gate":
+                continue
+            reasons = lines[step["line"] - 1]["new_value"]["reasons"]
+            for w in step["right"]["plain"]["why"]:
+                clause = {"why_complaint": "cpr-26-7-2", "why_money": "cpr-5-3"}.get(w["s"])
+                if clause is None:
+                    assert "label" not in w and "quote" not in w
+                    continue
+                quotes = [i for i, r in enumerate(reasons) if r["kind"] == "quote" and r.get("clause") == clause]
+                if quotes:   # the log's own quote reason for that clause
+                    assert w["quote"]["p"] == f"{step['line']}:new_value/reasons/{quotes[0]}/en"
+                else:        # none in the log (cpr-5-3): the clause's words in rules.json, as the page showed them
+                    assert w["quote"]["p"] == f"rules:{clause}/quote"
+
+
+def test_the_propose_step_says_what_the_ai_wants_in_plain_words(tmp_path):
+    _build(tmp_path)
+    for run in _data(tmp_path)["runs"].values():
+        for step in run["steps"]:
+            if step["right"]["type"] == "proposal":
+                for act in step["right"]["acts"]:
+                    assert act["plain"] == {"draft_reply": "verb_reply", "flag_gap": "verb_gap"}.get(act["verb"]["t"])
+
+
+def test_the_full_record_still_holds_every_reason_and_act_of_the_line(tmp_path):
+    _build(tmp_path)
+    for lang, run in _data(tmp_path)["runs"].items():
+        lines = _log(run["log"])
+        for step in run["steps"]:
+            r, n = step["right"], step["line"]
+            line = lines[n - 1]
+            if r["type"] == "gate":
+                reasons = line["new_value"]["reasons"]
+                assert len(r["reasons"]) == len(reasons)
+                for i, (shown, logged) in enumerate(zip(r["reasons"], reasons)):
+                    main = shown.get("text") or shown.get("quote")
+                    key = "en" if logged["kind"] == "quote" else "text"
+                    assert main["p"] == f"{n}:new_value/reasons/{i}/{key}" and main["t"] == logged[key]
+                assert r["acts"][0]["verb"]["t"] == line["old_value"]["verb"]
+                assert [c["t"] for c in r["acts"][0]["clauses"]] == line["old_value"].get("clause_ids", [])
+            elif r["type"] == "proposal" and line["new_value"]["proposals"]:
+                assert [a["verb"]["t"] for a in r["acts"]] == [p["verb"] for p in line["new_value"]["proposals"]]
+
+
+def test_no_clause_quote_appears_twice_in_one_step(tmp_path):
+    """Order 43b: in the plain layer and in the full record, each clause's quoted words show once per step."""
+    _build(tmp_path)
+    for run in _data(tmp_path)["runs"].values():
+        for step in run["steps"]:
+            r = step["right"]
+            if r["type"] != "gate":
+                continue
+            record = [x["quote"]["t"] for x in r["reasons"] if "quote" in x]
+            plain = [w["quote"]["t"] for w in r["plain"]["why"] if "quote" in w]
+            assert len(record) == len(set(record)), step["line"]
+            assert len(plain) == len(set(plain)), step["line"]
+
+
+def test_the_parts_are_the_release_events(tmp_path):
+    _build(tmp_path)
+    for lang, run in _data(tmp_path)["runs"].items():
+        lines = _log(run["log"])
+        releases = [(i, l["new_value"]["kind"]) for i, l in enumerate(lines, start=1) if l["action"] == "release_event"]
+        assert len(run["parts"]) == len(releases) == 4
+        assert [p["name"] for p in run["parts"]] == [PART_KINDS[k] for _, k in releases]
+        for p, (line_no, _) in zip(run["parts"], releases):
+            assert run["steps"][p["first"]]["line"] == line_no
+        current = 0
+        for i, step in enumerate(run["steps"]):
+            if lines[step["line"] - 1]["action"] == "release_event":
+                current += 1
+            assert step["part"] == current, (lang, step["line"])
+
+
+def test_the_proof_box_says_the_orders_words():
+    js = (REPO / "docs" / "player" / "player.js").read_text(encoding="utf-8")
+    assert ('"Every step of the run was written to a log file as it happened. Each line carries a fingerprint (a hash) '
+            'made from that line and the line before it. If a line were changed, added or removed later, the '
+            'fingerprints would stop matching. This page checked all of them when it was built, and they match. '
+            'That shows the log was not altered. It does not show the date; the date comes from the repository\'s '
+            'history."') in js
+    assert '"Proof that this run is real"' in js
+    assert "Hash chain checked when this page was built" not in js
+
+
+AMEND_TEST = ("This is a test. The customer's message, the company's alert, the staff member's question and the "
+              "regulator's notice were written ahead of time and are played by the test script. Only the AI's replies "
+              "and the code's decisions were made during the run. Mizan is not connected to a real fraud system here.")
+AMEND_LIVE = ("The recording stops at the code's decision. In the live app the customer is then told that a person will "
+              "take over. That is shown live, not on this page.")
+
+
+def test_amendment_1_lines_are_its_words():
+    js = (REPO / "docs" / "player" / "player.js").read_text(encoding="utf-8")
+    assert f'"{AMEND_TEST}"' in js and f'"{AMEND_LIVE}"' in js
+
+
+def test_the_live_app_line_shows_only_with_the_complaint_sentence(tmp_path):
+    """Amendment 1, line 2: on a gate step that shows the complaint sentence, and on no other."""
+    _build(tmp_path)
+    for run in _data(tmp_path)["runs"].values():
+        for step in run["steps"]:
+            if step["right"]["type"] == "gate":
+                plain = step["right"]["plain"]
+                assert plain["live"] == ("why_complaint" in [w["s"] for w in plain["why"]]), step["line"]

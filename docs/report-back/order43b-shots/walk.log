@@ -1,0 +1,23 @@
+en: part button 1 -> 'Step 1 of 17', 'Part 1 of 4', caption 'A message from the customer', marked 'Part 1: The customer writes'
+en: part button 2 -> 'Step 5 of 17', 'Part 2 of 4', caption 'An alert from the company's own system', marked 'Part 2: The company's own system sends an alert'
+en: part button 3 -> 'Step 10 of 17', 'Part 3 of 4', caption 'A staff member asks the adviser', marked 'Part 3: A staff member asks the adviser'
+en: part button 4 -> 'Step 15 of 17', 'Part 4 of 4', caption 'A notice from the regulator', marked 'Part 4: The regulator writes'
+en: full record opened at proposal step (Proof: log line 4 of 19, fingerprint eb1415edcb44): visible True, control 'Hide the full record'
+en: full record opened at gate step (Proof: log line 6 of 19, fingerprint cfd1740c9041): visible True, control 'Hide the full record'
+en: 17 steps walked to 'Step 17 of 17', 'Part 4 of 4'; last 'Proof: log line 19 of 19, fingerprint a89bee52a8bc'
+ar: part button 1 -> 'Step 1 of 17', 'Part 1 of 4', caption 'A message from the customer', marked 'Part 1: The customer writes'
+ar: part button 2 -> 'Step 5 of 17', 'Part 2 of 4', caption 'An alert from the company's own system', marked 'Part 2: The company's own system sends an alert'
+ar: part button 3 -> 'Step 8 of 17', 'Part 3 of 4', caption 'A staff member asks the adviser', marked 'Part 3: A staff member asks the adviser'
+ar: part button 4 -> 'Step 13 of 17', 'Part 4 of 4', caption 'A notice from the regulator', marked 'Part 4: The regulator writes'
+ar: full record opened at proposal step (Proof: log line 3 of 18, fingerprint 8e3a9537a494): visible True, control 'Hide the full record'
+ar: full record opened at gate step (Proof: log line 5 of 18, fingerprint 9a085c4225aa): visible True, control 'Hide the full record'
+ar: 17 steps walked to 'Step 17 of 17', 'Part 4 of 4'; last 'Proof: log line 18 of 18, fingerprint 7b7667d095a0'
+1366 x 768: steps with sideways scroll (record closed or open): 0
+shot docs/report-back/order43b-shots/en-first-block-closed.png (1920 x 1080, Proof: log line 6 of 19, fingerprint cfd1740c9041; Plex loaded: True)
+shot docs/report-back/order43b-shots/en-first-block-open.png (1920 x 1080, Proof: log line 6 of 19, fingerprint cfd1740c9041; Plex loaded: True)
+shot docs/report-back/order43b-shots/en-adviser.png (1920 x 1080, Proof: log line 16 of 19, fingerprint 344bde73014d; Plex loaded: True)
+shot docs/report-back/order43b-shots/en-held.png (1920 x 1080, Proof: log line 19 of 19, fingerprint a89bee52a8bc; Plex loaded: True)
+shot docs/report-back/order43b-shots/en-proof-box.png (1920 x 1080, Proof: log line 19 of 19, fingerprint a89bee52a8bc; Plex loaded: True)
+shot docs/report-back/order43b-shots/ar-first-block.png (1920 x 1080, Proof: log line 5 of 18, fingerprint 9a085c4225aa; Plex loaded: True)
+shot docs/report-back/order43b-shots/en-first-block-1366.png (1366 x 768, Proof: log line 6 of 19, fingerprint cfd1740c9041; Plex loaded: True)
+walk done: 0 problems (console errors, failed loads, sideways scroll, parts, full record)

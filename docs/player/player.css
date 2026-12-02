@@ -76,3 +76,19 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--navy); outline-
   font-size: 0.85rem; overflow-wrap: anywhere; }
 .foot p { margin: 0.15rem 0; }
 a { color: var(--navy); }
+/* order 43b: the story strip, the plain layer, the full record, the proof box */
+.story { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 0.4rem 0.75rem;
+  margin-bottom: 0.5rem; }
+.story p { margin: 0 0 0.2rem; font-weight: 600; color: var(--navy); }
+#parts button[aria-current="false"] { background: var(--panel); color: var(--navy); border: 1px solid var(--line); }
+.verdict-line { font-size: 1.15rem; font-weight: 600; margin: 0 0 0.8rem; }
+.why { margin: 0 0 0.75rem; }
+.why .said-plain { margin: 0; font-size: 1.1rem; }
+.why .clause { margin: 0.2rem 0 0; padding-inline-start: 0.75rem; border-inline-start: 3px solid var(--line); }
+ul.must { margin: 0 0 0.8rem; padding-inline-start: 1.2rem; }
+ul.must li { padding: 0.15rem 0; overflow-wrap: anywhere; }
+.record { border-top: 1px solid var(--line); margin-top: 0.6rem; padding-top: 0.6rem; }
+.proofbox { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 0.75rem 1rem;
+  color: var(--ink); font-size: 0.9rem; }
+.proofbox h2 { font-size: 1rem; }
+.proofbox .k { font-weight: 600; color: var(--navy); }

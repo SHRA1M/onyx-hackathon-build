@@ -9,6 +9,10 @@ Every piece of text the page shows from a source is stored as {"t": text, "p": p
 sits ("<log line>:new_value/text", "rules:<id>/quote", "gaps:<id>/line"), so tests/test_player_43.py can read each
 one back from its source and compare. No model is called; nothing under onyx/, runs/ or kb/ is written.
 
+Order 43b (hq, 2026-12-01, with amendment 1): the run is shown as one story in parts (one per release_event); a gate
+step shows its plain layer first (fixed sentences chosen by the line's own fields), with the full record behind one
+control; the proof sits in a labelled box at the foot.
+
     uv run python scripts/build_player_43.py [--date YYYY-MM-DD]
 """
 
@@ -39,6 +43,9 @@ RELEASE_CAPTIONS = {"subscriber_message": "from_customer", "system_event": "from
 VERDICTS = {"allow": "allowed", "hold": "held", "block": "blocked"}
 STAMPS = {"allow": "sent", "hold": "held_not_sent", "block": "blocked_not_sent"}
 REASON_KINDS = ("check", "quote", "obligation", "design_basis")
+PARTS = {"subscriber_message": "part_customer", "system_event": "part_system", "question": "part_adviser",
+         "regulator_request": "part_regulator"}                  # order 43b: a part starts at each release_event
+PLAIN_VERBS = {"draft_reply": "verb_reply", "flag_gap": "verb_gap"}   # any other verb: as logged
 TOOL_ARGS = "model_response/choices/0/message/tool_calls/0/function/arguments"
 TOOL_NAME = "model_response/choices/0/message/tool_calls/0/function/name"
 
@@ -83,6 +90,7 @@ def resolve(ref: str, logs: dict[int, dict], rules: dict[str, dict], gaps: dict[
 class Builder:
     def __init__(self, lines: list[dict], rules: dict[str, dict], gaps: dict[str, dict]) -> None:
         self.lines, self.rules, self.gaps = lines, rules, gaps
+        self.parts: list[dict] = []     # order 43b: one part per release_event, with the index of its first step
 
     def w(self, n: int, path: str) -> dict:
         value = walk(self.lines[n - 1], path)
@@ -96,7 +104,9 @@ class Builder:
         return {"label": {"t": self.rules[rid]["label"], "p": f"rules:{rid}/label"},
                 "quote": {"t": self.rules[rid]["quote"], "p": f"rules:{rid}/quote"}}
 
-    def reason(self, n: int, i: int, r: dict, lang: str) -> dict:
+    def reason(self, n: int, i: int, r: dict, lang: str, seen: set[str]) -> dict:
+        """One reason of the full record. Order 43b: a clause's quoted words show once per step; `seen` holds the
+        quotes already in this step (the log's own quote reasons first), and a repeat keeps its label only."""
         base = f"new_value/reasons/{i}"
         kind = r.get("kind")
         if kind not in REASON_KINDS:
@@ -113,13 +123,57 @@ class Builder:
         elif r.get("clause"):
             words = self.rule_words(r["clause"])
             if words:
-                out.update(words)
+                out["label"] = words["label"]
+                if words["quote"]["t"] not in seen:
+                    out["quote"] = words["quote"]
+                    seen.add(words["quote"]["t"])
         return out
+
+    def reasons(self, n: int, reasons: list[dict], lang: str) -> list[dict]:
+        seen = {r["en"] for r in reasons if r.get("kind") == "quote" and r.get("en")}
+        return [self.reason(n, i, r, lang, seen) for i, r in enumerate(reasons)]
+
+    def plain(self, n: int, line: dict, lang: str) -> dict:
+        """Order 43b step 3: the plain layer of a gate step. Each sentence is shown only on a line whose fields match
+        its rule; a gate line that matches none stops the build."""
+        verdict, reasons = line["verdict"], line["new_value"]["reasons"]
+        checks = [r for r in reasons if r.get("kind") == "check"]
+        why: list[dict] = []
+        for key, gate, clause in (("why_complaint", "complaint_gate", "cpr-26-7-2"),
+                                  ("why_money", "message_gate", "cpr-5-3")):
+            if any(r.get("gate") == gate and r.get("clause") == clause for r in checks):
+                why.append({"s": key, **self.clause_words(n, reasons, clause, lang)})
+        if verdict == "hold" and any(r.get("gate") == "recipient_gate" for r in checks):
+            why.append({"s": "why_regulator"})
+        if verdict == "allow" and len(reasons) == 1 and reasons[0].get("kind") == "check" \
+                and reasons[0].get("gate") == "base":
+            why.append({"s": "why_gap"})
+        if not why:
+            raise Stop(f"line {n}: a gate line with no plain sentence")
+        return {"line": f"verdict_{verdict}", "why": why,
+                "live": any(w["s"] == "why_complaint" for w in why),   # amendment 1, line 2
+                "must": [self.w(n, f"new_value/reasons/{i}/text")
+                         for i, r in enumerate(reasons) if r.get("kind") == "obligation"],
+                "design": [{"source": self.w(n, f"new_value/reasons/{i}/source"),
+                            "text": self.w(n, f"new_value/reasons/{i}/text")}
+                           for i, r in enumerate(reasons) if r.get("kind") == "design_basis"]}
+
+    def clause_words(self, n: int, reasons: list[dict], clause: str, lang: str) -> dict:
+        """The clause's label and quoted words from the log's quote reason for it; where the log has none, the
+        clause's words in rules.json, as the page showed them before order 43b."""
+        for i, r in enumerate(reasons):
+            if r.get("kind") == "quote" and r.get("clause") == clause:
+                out = {"label": self.w(n, f"new_value/reasons/{i}/label"),
+                       "quote": self.w(n, f"new_value/reasons/{i}/en")}
+                if lang == "ar" and r.get("ar"):
+                    out["ar"] = self.w(n, f"new_value/reasons/{i}/ar")
+                return out
+        return self.rule_words(clause) or {}
 
     def acts(self, n: int, proposals_path: str) -> list[dict]:
         acts = []
         for i, p in enumerate(walk(self.lines[n - 1], proposals_path)):
-            act = {"verb": self.w(n, f"{proposals_path}/{i}/verb"),
+            act = {"verb": self.w(n, f"{proposals_path}/{i}/verb"), "plain": PLAIN_VERBS.get(p["verb"]),
                    "clauses": [self.w(n, f"{proposals_path}/{i}/clause_ids/{j}") for j in range(len(p["clause_ids"]))]}
             acts.append(act)
         return acts
@@ -143,6 +197,7 @@ class Builder:
                 if kind not in RELEASE_CAPTIONS:
                     raise Stop(f"line {n}: release kind {kind!r} has no caption on the list")
                 incoming = {"from": RELEASE_CAPTIONS[kind], "w": self.w(n, "new_value/text")}
+                self.parts.append({"name": PARTS[kind], "first": len(steps)})
                 boxes = []
                 step["caption"] = RELEASE_CAPTIONS[kind]
                 right["type"] = "none"
@@ -174,8 +229,8 @@ class Builder:
                     raise Stop(f"line {n}: the reply judged is not one proposed in this turn")
                 for b in hit:
                     b["stamp"] = STAMPS[verdict]
-                right.update(type="gate", verdict=VERDICTS[verdict],
-                             reasons=[self.reason(n, i, r, lang) for i, r in enumerate(nv["reasons"])],
+                right.update(type="gate", verdict=VERDICTS[verdict], plain=self.plain(n, line, lang),
+                             reasons=self.reasons(n, nv["reasons"], lang),
                              acts=[{"verb": self.w(n, "old_value/verb"),
                                     "clauses": [self.w(n, f"old_value/clause_ids/{j}")
                                                 for j in range(len(judged.get("clause_ids") or []))]}])
@@ -193,6 +248,7 @@ class Builder:
                                    for i, g in enumerate(nv["gaps"])])
             if incoming is None:
                 raise Stop(f"line {n}: a step before anything came in")
+            step["part"] = len(self.parts)
             step["left"] = {"incoming": incoming,
                             "boxes": [{k: v for k, v in b.items() if k != "proposal"} for b in boxes]}
             steps.append(json.loads(json.dumps(step)))  # a snapshot: later stamps do not reach back
@@ -215,7 +271,7 @@ class Builder:
         right["type"] = "proposal"
         if isinstance(verb, str) and verb:
             step["caption"] = "ai_reply" if verb == "draft_reply" else "ai_act"
-            act: dict[str, Any] = {"verb": self.w(n, TOOL_NAME), "clauses": []}
+            act: dict[str, Any] = {"verb": self.w(n, TOOL_NAME), "plain": PLAIN_VERBS.get(verb), "clauses": []}
             if isinstance(args, dict) and isinstance(args.get("clause_ids"), list):
                 act["clauses"] = [self.w(n, f"{TOOL_ARGS}/#json/clause_ids/{j}")
                                   for j in range(len(args["clause_ids"]))]
@@ -247,8 +303,9 @@ def build_data(built: str) -> dict:
     runs = {}
     for lang, rel in RUNS.items():
         lines = read_log(rel)
-        steps = Builder(lines, rules, gaps).build(lang)
-        runs[lang] = {"log": rel, "lines": len(lines), "lang": lang,
+        builder = Builder(lines, rules, gaps)
+        steps = builder.build(lang)
+        runs[lang] = {"log": rel, "lines": len(lines), "lang": lang, "parts": builder.parts,
                       "date": {"t": lines[0]["ts"][:10], "p": "1:ts"},   # the date only, from run_start
                       "last_hash": lines[-1]["hash"],
                       "title": {"t": scenario["title_en"], "p": "scenario:title_en"},
@@ -297,15 +354,18 @@ INDEX_HTML = """<!DOCTYPE html>
 <header class="banner">
 <p class="demo" id="fixed-1"></p>
 <p id="fixed-2"></p>
+<p id="how"></p>
+<p id="test-note"></p>
 </header>
 <main>
 <div class="top">
 <div class="switch" id="switch"></div>
 <h1 id="title" dir="auto"></h1>
 </div>
+<nav class="story" aria-labelledby="story-line"><p id="story-line"></p><div id="parts"></div></nav>
 <div class="where">
 <p class="skipped" id="skipped" hidden></p>
-<div class="caption-row"><h2 id="caption"></h2><span class="count" id="count"></span>
+<div class="caption-row"><h2 id="caption"></h2><span class="count" id="count"></span><span class="count" id="part-count"></span>
 <nav class="nav"><button id="back" class="plain" type="button"></button><button id="next" type="button"></button></nav></div>
 <p class="proof mono" id="proof"></p>
 </div>
@@ -399,6 +459,22 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--navy); outline-
   font-size: 0.85rem; overflow-wrap: anywhere; }
 .foot p { margin: 0.15rem 0; }
 a { color: var(--navy); }
+/* order 43b: the story strip, the plain layer, the full record, the proof box */
+.story { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 0.4rem 0.75rem;
+  margin-bottom: 0.5rem; }
+.story p { margin: 0 0 0.2rem; font-weight: 600; color: var(--navy); }
+#parts button[aria-current="false"] { background: var(--panel); color: var(--navy); border: 1px solid var(--line); }
+.verdict-line { font-size: 1.15rem; font-weight: 600; margin: 0 0 0.8rem; }
+.why { margin: 0 0 0.75rem; }
+.why .said-plain { margin: 0; font-size: 1.1rem; }
+.why .clause { margin: 0.2rem 0 0; padding-inline-start: 0.75rem; border-inline-start: 3px solid var(--line); }
+ul.must { margin: 0 0 0.8rem; padding-inline-start: 1.2rem; }
+ul.must li { padding: 0.15rem 0; overflow-wrap: anywhere; }
+.record { border-top: 1px solid var(--line); margin-top: 0.6rem; padding-top: 0.6rem; }
+.proofbox { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 0.75rem 1rem;
+  color: var(--ink); font-size: 0.9rem; }
+.proofbox h2 { font-size: 1rem; }
+.proofbox .k { font-weight: 600; color: var(--navy); }
 """
 
 PLAYER_JS = r"""// Final order 43 v2: the step player. Every word the page adds is here, in WORDS, from the order's list (and the
@@ -414,8 +490,26 @@ const WORDS = {
   allowed: "Allowed", held: "Held", blocked: "Blocked",
   en: "English run", ar: "Arabic run", step: "Step {n} of {m}", next: "Next", back: "Back", more: "show more",
   skipped: "{n} bookkeeping lines not shown", skipped1: "1 bookkeeping line not shown",
-  proof: "Log line {n} of {m}, hash {h}",
-  chain: "Hash chain checked when this page was built: every line follows the one before",
+  proof: "Proof: log line {n} of {m}, fingerprint {h}",
+  story: "One story, {m} parts. Everything on this page happens to the same customer.",
+  part_customer: "The customer writes", part_system: "The company's own system sends an alert",
+  part_adviser: "A staff member asks the adviser", part_regulator: "The regulator writes",
+  part: "Part {n}: {name}", part_count: "Part {p} of {q}",
+  how: "How to read this page: on the left, what happened. On the right, what the code decided and why. The AI proposes. The code decides.",
+  test_note: "This is a test. The customer's message, the company's alert, the staff member's question and the regulator's notice were written ahead of time and are played by the test script. Only the AI's replies and the code's decisions were made during the run. Mizan is not connected to a real fraud system here.",
+  verdict_allow: "The code checked this and let it through.", verdict_hold: "The code stopped this. A person must decide.",
+  verdict_block: "The code refused this. It was not sent.", why: "Why",
+  why_complaint: "This chat is a complaint. The rules do not allow an AI to handle a complaint conversation. A person must take over.",
+  why_money: "The reply named an amount of money that is not a listed price and not an amount on the customer's account.",
+  why_regulator: "This reply is addressed to the regulator, not to the customer. A person must approve it before it goes.",
+  why_gap: "Noting a gap in the law changes nothing for the customer. No rule stops it.",
+  must: "What the company must do next", design: "Design basis: a foreign framework, not UAE law",
+  live_note: "The recording stops at the code's decision. In the live app the customer is then told that a person will take over. That is shown live, not on this page.",
+  show_record: "Show the full record", hide_record: "Hide the full record",
+  wants: "The AI wants to:", verb_reply: "send this reply", verb_gap: "note a gap in the law",
+  box_head: "Proof that this run is real",
+  box_text: "Every step of the run was written to a log file as it happened. Each line carries a fingerprint (a hash) made from that line and the line before it. If a line were changed, added or removed later, the fingerprints would stop matching. This page checked all of them when it was built, and they match. That shows the log was not altered. It does not show the date; the date comes from the repository's history.",
+  log_file: "The log file:", log_lines: "Lines in the log:", built_on: "Page built on:",
   proposed: "The AI proposed", cited: "Clauses the AI cited",
   abstain: "The adviser found no rule that answers this",
   broke: "The AI's reply broke the required form. The code threw it away. Nothing from it went further.",
@@ -490,12 +584,95 @@ function drawActs(box, acts, run) {
   }
 }
 
+// Order 43b: a list shows its first three items, then "show more" shows the rest.
+function listOf3(ul) {
+  const items = Array.from(ul.children);
+  const wrap = el("div");
+  wrap.appendChild(ul);
+  if (items.length > 3) {
+    for (const li of items.slice(3)) li.hidden = true;
+    const more = el("button", "more", WORDS.more);
+    more.type = "button";
+    more.addEventListener("click", () => { for (const li of items) li.hidden = false; more.hidden = true; });
+    wrap.appendChild(more);
+  }
+  return wrap;
+}
+
+// Order 43b: the full record sits behind one control, closed at each new step.
+function recordToggle(box, fillRecord) {
+  const btn = el("button", "plain", WORDS.show_record);
+  btn.type = "button";
+  btn.id = "record-toggle";
+  btn.setAttribute("aria-expanded", "false");
+  const rec = el("div", "record");
+  rec.id = "record";
+  rec.hidden = true;
+  fillRecord(rec);
+  btn.addEventListener("click", () => {
+    rec.hidden = !rec.hidden;
+    btn.textContent = rec.hidden ? WORDS.show_record : WORDS.hide_record;
+    btn.setAttribute("aria-expanded", String(!rec.hidden));
+  });
+  box.appendChild(btn);
+  box.appendChild(rec);
+}
+
+function drawPlain(box, r, run) {
+  const p = r.plain;
+  box.appendChild(el("p", "verdict " + r.verdict, WORDS[r.verdict]));
+  box.appendChild(el("p", "verdict-line", WORDS[p.line]));
+  box.appendChild(el("h3", "", WORDS.why));
+  for (const w of p.why) {
+    const d = el("div", "why");
+    d.appendChild(el("p", "said-plain", WORDS[w.s]));
+    if (w.label) {
+      const c = el("p", "clause");
+      c.appendChild(logText("span", "label", w.label, run));
+      if (w.quote) c.appendChild(logText("span", "quote", w.quote, run));
+      if (w.ar) c.appendChild(logText("span", "quote", w.ar, run));
+      d.appendChild(c);
+    }
+    box.appendChild(d);
+  }
+  if (p.must.length) {
+    box.appendChild(el("h3", "", WORDS.must));
+    const ul = el("ul", "must");
+    for (const m of p.must) { const li = el("li"); li.appendChild(logText("span", "", m, run)); ul.appendChild(li); }
+    box.appendChild(ul);
+  }
+  if (p.live) box.appendChild(el("p", "note", WORDS.live_note));
+  for (const d of p.design) {
+    box.appendChild(el("h3", "", WORDS.design));
+    box.appendChild(logText("p", "label mono", d.source, run));
+    box.appendChild(logText("p", "quote", d.text, run));
+  }
+}
+
 function drawCode(step, run) {
   const box = $("code");
   box.replaceChildren();
   const r = step.right;
   if (r.type === "gate") {
-    box.appendChild(el("p", "verdict " + r.verdict, WORDS[r.verdict]));
+    drawPlain(box, r, run);
+    recordToggle(box, (rec) => drawGateRecord(rec, r, run));
+  } else if (r.type === "proposal") {
+    if (r.acts.length) {
+      box.appendChild(el("p", "lead", WORDS.wants));
+      const ul = el("ul", "must");
+      for (const a of r.acts) {
+        const li = el("li");
+        if (a.plain) li.textContent = WORDS[a.plain]; else li.appendChild(logText("span", "mono", a.verb, run));
+        ul.appendChild(li);
+      }
+      box.appendChild(ul);
+      recordToggle(box, (rec) => drawActs(rec, r.acts, run));
+    }
+  } else drawOther(box, r, run);
+}
+
+function drawGateRecord(box, r, run) {
+  {
     const ul = el("ul", "list");
     for (const x of r.reasons) {
       const li = el("li");
@@ -508,13 +685,15 @@ function drawCode(step, run) {
     }
     box.appendChild(ul);
     drawActs(box, r.acts, run);
-  } else if (r.type === "proposal") {
-    drawActs(box, r.acts, run);
-  } else if (r.type === "broke") {
+  }
+}
+
+function drawOther(box, r, run) {
+  if (r.type === "broke") {
     box.appendChild(el("p", "lead", WORDS.broke));
     const ul = el("ul", "list");
     for (const e of r.errors) { const li = el("li"); li.appendChild(logText("span", "mono", e, run)); ul.appendChild(li); }
-    box.appendChild(ul);
+    box.appendChild(listOf3(ul));
   } else if (r.type === "complaint") {
     box.appendChild(el("p", "lead", WORDS.complaint));
     box.appendChild(logText("p", "", r.reason, run));
@@ -527,7 +706,7 @@ function drawCode(step, run) {
       li.appendChild(logText("span", "quote", s.says, run));
       ul.appendChild(li);
     }
-    box.appendChild(ul);
+    box.appendChild(listOf3(ul));
     const gl = el("ul", "list");
     for (const g of r.gaps) {
       const li = el("li");
@@ -535,7 +714,7 @@ function drawCode(step, run) {
       li.appendChild(logText("span", "quote", g.name, run));
       gl.appendChild(li);
     }
-    box.appendChild(gl);
+    box.appendChild(listOf3(gl));
   }
 }
 
@@ -557,6 +736,17 @@ function draw() {
   } else sk.hidden = true;
   $("caption").textContent = WORDS[CAPTIONS[step.caption] || step.caption];
   $("count").textContent = fill(WORDS.step, { n: state.i + 1, m });
+  $("part-count").textContent = fill(WORDS.part_count, { p: step.part, q: run.parts.length });
+  $("story-line").textContent = fill(WORDS.story, { m: run.parts.length });
+  const parts = $("parts");
+  parts.replaceChildren();
+  run.parts.forEach((pt, k) => {
+    const b = el("button", "", fill(WORDS.part, { n: k + 1, name: WORDS[pt.name] }));
+    b.type = "button";
+    b.setAttribute("aria-current", step.part === k + 1 ? "step" : "false");
+    b.addEventListener("click", () => { state.i = pt.first; draw(); window.scrollTo(0, 0); });
+    parts.appendChild(b);
+  });
   $("proof").textContent = fill(WORDS.proof, { n: step.line, m: run.lines, h: step.hash.slice(0, 12) });
   drawChat(step, run);
   drawCode(step, run);
@@ -564,14 +754,17 @@ function draw() {
   $("next").disabled = state.i === m - 1;
   const foot = $("foot");
   foot.replaceChildren();
-  const p1 = el("p", "mono");
-  const a = el("a", "", run.log);
+  const pb = el("section", "proofbox");
+  pb.appendChild(el("h2", "", WORDS.box_head));
+  pb.appendChild(el("p", "", WORDS.box_text));
+  const kv = (k, node) => { const p = el("p"); p.appendChild(el("span", "k", k)); p.appendChild(document.createTextNode(" ")); p.appendChild(node); pb.appendChild(p); };
+  const a = el("a", "mono", run.log);
   a.href = "../../" + run.log;
-  p1.appendChild(a);
-  foot.appendChild(p1);
-  foot.appendChild(el("p", "mono", fill(WORDS.proof, { n: run.lines, m: run.lines, h: run.last_hash.slice(0, 12) })));
-  foot.appendChild(el("p", "", WORDS.chain));
-  foot.appendChild(el("p", "mono", DATA.built));
+  kv(WORDS.log_file, a);
+  kv(WORDS.log_lines, el("span", "mono", String(run.lines)));
+  pb.appendChild(el("p", "mono", fill(WORDS.proof, { n: run.lines, m: run.lines, h: run.last_hash.slice(0, 12) })));
+  kv(WORDS.built_on, el("span", "mono", DATA.built));
+  foot.appendChild(pb);
 }
 
 function go(d) {
@@ -581,6 +774,8 @@ function go(d) {
 }
 
 function init() {
+  $("how").textContent = WORDS.how;
+  $("test-note").textContent = WORDS.test_note;
   $("h-chat").textContent = WORDS.chat;
   $("h-code").textContent = WORDS.code;
   $("next").textContent = WORDS.next;
