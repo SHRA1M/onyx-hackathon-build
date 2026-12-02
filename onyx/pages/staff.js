@@ -71,12 +71,35 @@
     return item;
   }
 
+  // Final order 48: the closed cases as a button that carries their number. One case: its line shows. Two or more:
+  // folded until a click. A click opens or folds; that choice is kept across the page's refresh and dropped when
+  // another chat is opened (closedOpen null means "not clicked": open for one case, folded for more).
+  let closedOpen = null;
+  let closedChat = null;
+
   function renderClosed(list) {
     const box = $("closed-cases");
+    if (closedChat !== chatId) {
+      closedChat = chatId;
+      closedOpen = null;
+    }
     if (!list || !list.length) return box.replaceChildren();
     const items = el("ul", "closed");
+    items.id = "closed-list";
     list.forEach((c) => items.append(closedLine(c)));
-    box.replaceChildren(el("h3", "", Onyx.T("closed_cases_heading")), items);
+    const button = el("button", "plain", Onyx.T("closed_cases_count").replace("{n}", String(list.length)));
+    button.type = "button";
+    button.setAttribute("aria-controls", items.id);
+    const show = () => {
+      items.hidden = !(closedOpen === null ? list.length === 1 : closedOpen);
+      button.setAttribute("aria-expanded", String(!items.hidden));
+    };
+    button.addEventListener("click", () => {
+      closedOpen = items.hidden;
+      show();
+    });
+    show();
+    box.replaceChildren(button, items);
   }
 
   function caseBlock(c) {
