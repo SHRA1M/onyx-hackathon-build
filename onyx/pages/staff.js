@@ -160,8 +160,8 @@
     await poll();
   }
 
-  function adviser(data) {
-    const box = $("adviser-answer");
+  // Final order 40: the one drawing of an adviser answer, into the box given; the adviser desk page draws with it too.
+  function drawAdviser(box, data) {
     box.replaceChildren();
     if (data.notice) return Onyx.notice(box, data);
     const a = data.adviser;
@@ -263,7 +263,7 @@
       const text = $("adviser-text").value;
       if (!text.trim() || !chatId) return;
       const r = await Onyx.call("POST", "/staff/api/chat/" + chatId + "/ask_adviser", {text: text});
-      adviser(r.data);
+      drawAdviser($("adviser-answer"), r.data);
     });
     // Final order 38b, point 5: Enter alone sends, through each form's own submit, as its button does; Shift and Enter
     // is a new line. The same key checks as the customer page (final order 34): nothing while a word is being composed,
@@ -282,5 +282,6 @@
     else signedOut();
   }
 
-  document.addEventListener("DOMContentLoaded", init);
+  Onyx.drawAdviser = drawAdviser;  // final order 40: shared with the adviser desk, not written twice
+  document.addEventListener("DOMContentLoaded", () => { if ($("case-view")) init(); });  // the staff page only
 })();
