@@ -1,3 +1,5 @@
+This is the entry as submitted on 2026-11-10. Current figures: `docs/judges/`.
+
 # AI for Good Sandbox Hackathon – Onyx – Mizan
 
 **Team leader:** Iyas Shraim (BAU Faculty of Artificial Intelligence)

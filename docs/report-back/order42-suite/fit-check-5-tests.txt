@@ -1,0 +1,661 @@
+.......F.........F...................................................... [ 10%]
+..............s..F......s......s.s.......s....s.....s........s...s...... [ 20%]
+s....s.....s.......ss...s...................................sss......... [ 30%]
+.......F..............................................EEEEEEEFFF........ [ 40%]
+............EEE.........................F.....F...........F............. [ 51%]
+....................ss...............F............ssss.........s........ [ 61%]
+........................................................................ [ 71%]
+........................................................................ [ 81%]
+...............................................FF....F.................. [ 91%]
+....................F....................................                [100%]
+=================================== ERRORS ====================================
+_ ERROR at setup of test_two_builds_are_byte_identical_and_match_the_committed_docx _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x000002306A5E1580>, _basetemp=WindowsPath('C:/Users/SUPER/AppData/Local/Temp/pytest-of-SUPER/pytest-6484'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def built(tmp_path_factory):
+        out = tmp_path_factory.mktemp("report") / "report.docx"
+        result = _build(REPORT_MD, out)
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: docs/annex.md: text before the first section
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['D:\\Projects\\engineering\\onyx-hackathon-build\\.venv\\Scripts\\python.exe', 'D:\\Projects\\e...\pytest-6484\\report0\\report.docx'], returncode=1, stdout='', stderr='docs/annex.md: text before the first section\n').returncode
+
+tests\test_report.py:43: AssertionError
+___ ERROR at setup of test_eight_list_paragraph_headings_in_template_order ____
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x000002306A5E1580>, _basetemp=WindowsPath('C:/Users/SUPER/AppData/Local/Temp/pytest-of-SUPER/pytest-6484'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def built(tmp_path_factory):
+        out = tmp_path_factory.mktemp("report") / "report.docx"
+        result = _build(REPORT_MD, out)
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: docs/annex.md: text before the first section
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['D:\\Projects\\engineering\\onyx-hackathon-build\\.venv\\Scripts\\python.exe', 'D:\\Projects\\e...\pytest-6484\\report0\\report.docx'], returncode=1, stdout='', stderr='docs/annex.md: text before the first section\n').returncode
+
+tests\test_report.py:43: AssertionError
+_ ERROR at setup of test_two_image_parts_no_template_example_and_no_run_set_tag _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x000002306A5E1580>, _basetemp=WindowsPath('C:/Users/SUPER/AppData/Local/Temp/pytest-of-SUPER/pytest-6484'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def built(tmp_path_factory):
+        out = tmp_path_factory.mktemp("report") / "report.docx"
+        result = _build(REPORT_MD, out)
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: docs/annex.md: text before the first section
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['D:\\Projects\\engineering\\onyx-hackathon-build\\.venv\\Scripts\\python.exe', 'D:\\Projects\\e...\pytest-6484\\report0\\report.docx'], returncode=1, stdout='', stderr='docs/annex.md: text before the first section\n').returncode
+
+tests\test_report.py:43: AssertionError
+_ ERROR at setup of test_limits_and_next_steps_close_section_6_without_a_heading _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x000002306A5E1580>, _basetemp=WindowsPath('C:/Users/SUPER/AppData/Local/Temp/pytest-of-SUPER/pytest-6484'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def built(tmp_path_factory):
+        out = tmp_path_factory.mktemp("report") / "report.docx"
+        result = _build(REPORT_MD, out)
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: docs/annex.md: text before the first section
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['D:\\Projects\\engineering\\onyx-hackathon-build\\.venv\\Scripts\\python.exe', 'D:\\Projects\\e...\pytest-6484\\report0\\report.docx'], returncode=1, stdout='', stderr='docs/annex.md: text before the first section\n').returncode
+
+tests\test_report.py:43: AssertionError
+_ ERROR at setup of test_the_mapping_table_replaces_the_template_table_and_tables_keep_its_style _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x000002306A5E1580>, _basetemp=WindowsPath('C:/Users/SUPER/AppData/Local/Temp/pytest-of-SUPER/pytest-6484'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def built(tmp_path_factory):
+        out = tmp_path_factory.mktemp("report") / "report.docx"
+        result = _build(REPORT_MD, out)
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: docs/annex.md: text before the first section
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['D:\\Projects\\engineering\\onyx-hackathon-build\\.venv\\Scripts\\python.exe', 'D:\\Projects\\e...\pytest-6484\\report0\\report.docx'], returncode=1, stdout='', stderr='docs/annex.md: text before the first section\n').returncode
+
+tests\test_report.py:43: AssertionError
+_________________ ERROR at setup of test_core_dates_are_fixed _________________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x000002306A5E1580>, _basetemp=WindowsPath('C:/Users/SUPER/AppData/Local/Temp/pytest-of-SUPER/pytest-6484'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def built(tmp_path_factory):
+        out = tmp_path_factory.mktemp("report") / "report.docx"
+        result = _build(REPORT_MD, out)
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: docs/annex.md: text before the first section
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['D:\\Projects\\engineering\\onyx-hackathon-build\\.venv\\Scripts\\python.exe', 'D:\\Projects\\e...\pytest-6484\\report0\\report.docx'], returncode=1, stdout='', stderr='docs/annex.md: text before the first section\n').returncode
+
+tests\test_report.py:43: AssertionError
+_ ERROR at setup of test_the_creator_is_team_onyx_and_the_template_author_is_gone _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x000002306A5E1580>, _basetemp=WindowsPath('C:/Users/SUPER/AppData/Local/Temp/pytest-of-SUPER/pytest-6484'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def built(tmp_path_factory):
+        out = tmp_path_factory.mktemp("report") / "report.docx"
+        result = _build(REPORT_MD, out)
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: docs/annex.md: text before the first section
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['D:\\Projects\\engineering\\onyx-hackathon-build\\.venv\\Scripts\\python.exe', 'D:\\Projects\\e...\pytest-6484\\report0\\report.docx'], returncode=1, stdout='', stderr='docs/annex.md: text before the first section\n').returncode
+
+tests\test_report.py:43: AssertionError
+_ ERROR at setup of test_every_table_cell_is_10_pt_with_no_space_before_or_after _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x000002306A5E1580>, _basetemp=WindowsPath('C:/Users/SUPER/AppData/Local/Temp/pytest-of-SUPER/pytest-6484'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def built(tmp_path_factory):
+        out = tmp_path_factory.mktemp("report") / "report.docx"
+        result = _build(REPORT_MD, out)
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: docs/annex.md: text before the first section
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['D:\\Projects\\engineering\\onyx-hackathon-build\\.venv\\Scripts\\python.exe', 'D:\\Projects\\e...\pytest-6484\\report0\\report.docx'], returncode=1, stdout='', stderr='docs/annex.md: text before the first section\n').returncode
+
+tests\test_report.py:43: AssertionError
+______ ERROR at setup of test_both_figures_are_16_cm_and_keep_with_next _______
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x000002306A5E1580>, _basetemp=WindowsPath('C:/Users/SUPER/AppData/Local/Temp/pytest-of-SUPER/pytest-6484'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def built(tmp_path_factory):
+        out = tmp_path_factory.mktemp("report") / "report.docx"
+        result = _build(REPORT_MD, out)
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: docs/annex.md: text before the first section
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['D:\\Projects\\engineering\\onyx-hackathon-build\\.venv\\Scripts\\python.exe', 'D:\\Projects\\e...\pytest-6484\\report0\\report.docx'], returncode=1, stdout='', stderr='docs/annex.md: text before the first section\n').returncode
+
+tests\test_report.py:43: AssertionError
+__________ ERROR at setup of test_the_eight_headings_keep_with_next ___________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x000002306A5E1580>, _basetemp=WindowsPath('C:/Users/SUPER/AppData/Local/Temp/pytest-of-SUPER/pytest-6484'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def built(tmp_path_factory):
+        out = tmp_path_factory.mktemp("report") / "report.docx"
+        result = _build(REPORT_MD, out)
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: docs/annex.md: text before the first section
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['D:\\Projects\\engineering\\onyx-hackathon-build\\.venv\\Scripts\\python.exe', 'D:\\Projects\\e...\pytest-6484\\report0\\report.docx'], returncode=1, stdout='', stderr='docs/annex.md: text before the first section\n').returncode
+
+tests\test_report.py:43: AssertionError
+================================== FAILURES ===================================
+____ test_the_result_paragraph_carries_a_c3_tag_and_passes_the_value_check ____
+
+    def test_the_result_paragraph_carries_a_c3_tag_and_passes_the_value_check():
+        build = _load()
+>       paras = build.annex_paragraphs(_annex())
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_annex.py:101: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+docs\build_report.py:198: in annex_paragraphs
+    blocks = annex_blocks(md)
+             ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+md = 'This is the entry as submitted on 2026-11-10. Current figures: `docs/judges/`.\n\n## Annex A. Pipeline: the data, the...t 47\nquality-of-service reporting. Nothing on an automated channel, consent, a hand-over or a licensee fine amount.\n'
+
+    def annex_blocks(md: str) -> list[tuple[str, object]]:
+        """docs/annex.md as (kind, content): "section" (an "## Annex X." line, the "## " dropped), "code" (a fenced
+        block, verbatim), "table", "list" (numbered items, each joined to one line), "image", "caption" (an italic line
+        right after an image) or "para"."""
+        out, lines, i = [], md.replace("\r\n", "\n").split("\n"), 0
+        while i < len(lines):
+            if lines[i].startswith("```"):
+                end = lines.index("```", i + 1)
+                out.append(("code", "\n".join(lines[i + 1:end])))
+                i = end + 1
+                continue
+            block = []
+            while i < len(lines) and lines[i].strip() and not lines[i].startswith("```"):
+                block.append(lines[i])
+                i += 1
+            if not block:
+                i += 1
+                continue
+            text = "\n".join(block)
+            if text.startswith("## "):
+                out.append(("section", text[3:].strip()))
+            elif text.startswith("|"):
+                out.append(("table", text))
+            elif text.startswith("!["):
+                out.append(("image", text))
+            elif out and out[-1][0] == "image" and text.startswith("*") and text.endswith("*"):
+                out.append(("caption", text.strip("*")))
+            elif re.match(r"\d+\. ", text):
+                items = re.split(r"\n(?=\d+\. )", text)
+                out.append(("list", [" ".join(line.strip() for line in item.splitlines()) for item in items]))
+            else:
+                out.append(("para", " ".join(line.strip() for line in block)))
+        sections = [c for k, c in out if k == "section"]
+        if [" ".join(c.split(" ", 2)[:2]) for c in sections] != ANNEX_SECTIONS:
+            raise SystemExit(f"docs/annex.md: sections {sections} are not Annex A. to Annex F. in order")
+        if not out or out[0][0] != "section":
+>           raise SystemExit("docs/annex.md: text before the first section")
+E           SystemExit: docs/annex.md: text before the first section
+
+docs\build_report.py:192: SystemExit
+___________ test_the_built_report_has_the_annex_after_a_page_break ____________
+
+tmp_path = WindowsPath('C:/Users/SUPER/AppData/Local/Temp/pytest-of-SUPER/pytest-6484/test_the_built_report_has_the_0')
+
+    def test_the_built_report_has_the_annex_after_a_page_break(tmp_path):
+        out = tmp_path / "report.docx"
+        result = subprocess.run([sys.executable, str(DOCS / "build_report.py"), "--out", str(out)],
+                                capture_output=True, text=True, encoding="utf-8", cwd=kb.REPO)
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: docs/annex.md: text before the first section
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['D:\\Projects\\engineering\\onyx-hackathon-build\\.venv\\Scripts\\python.exe', 'D:\\Projects\\e...uilt_report_has_the_0\\report.docx'], returncode=1, stdout='', stderr='docs/annex.md: text before the first section\n').returncode
+
+tests\test_annex.py:181: AssertionError
+_____________________ test_readme_leads_with_the_register _____________________
+
+    def test_readme_leads_with_the_register():
+        readme = (kb.REPO / "README.md").read_text(encoding="utf-8")
+        table = gaps.table()
+        assert table in readme, "README register table is stale: run python -m onyx gaps"
+        headings = re.findall(r"^## (.+)$", readme, re.MULTILINE)
+        # order Task 51 D (was Task 16 item 3 and Task 18 item 5)
+>       assert headings[:5] == ["For the reviewer", "Three things to look at first", "What Mizan is", "Why", "Gap register"]
+E       AssertionError: assert ['Start here ...an is', 'Why'] == ['For the rev...Gap register']
+E         
+E         At index 0 diff: 'Start here (final, 9 December 2026)' != 'For the reviewer'
+E         Use -v to get more diff
+
+tests\test_gaps.py:116: AssertionError
+__________________ test_readme_headings_in_the_orders_order ___________________
+
+    def test_readme_headings_in_the_orders_order():
+        headings = re.findall(r"^## (.+)$", README, re.MULTILINE)
+>       assert headings[:5] == ["For the reviewer", "Three things to look at first", "What Mizan is", "Why",
+                                "Gap register"]  # Task 51 D
+E       AssertionError: assert ['Start here ...an is', 'Why'] == ['For the rev...Gap register']
+E         
+E         At index 0 diff: 'Start here (final, 9 December 2026)' != 'For the reviewer'
+E         Use -v to get more diff
+
+tests\test_pages_grounding_readme.py:225: AssertionError
+____________________ test_a_missing_figure_fails_the_build ____________________
+
+tmp_path = WindowsPath('C:/Users/SUPER/AppData/Local/Temp/pytest-of-SUPER/pytest-6484/test_a_missing_figure_fails_th0')
+
+    def test_a_missing_figure_fails_the_build(tmp_path):
+        annex = tmp_path / "annex.md"  # Task 53 item 45(b): Figure 1 left the main text for Annex A
+        annex.write_text((DOCS / "annex.md").read_text(encoding="utf-8").replace("fig1-architecture.png", "fig9-missing.png"),
+                         encoding="utf-8", newline="\n")
+        result = subprocess.run([sys.executable, str(DOCS / "build_report.py"), "--annex", str(annex),
+                                 "--out", str(tmp_path / "out.docx")],
+                                capture_output=True, text=True, encoding="utf-8", cwd=kb.REPO)
+>       assert result.returncode != 0 and "fig9-missing.png" in result.stdout + result.stderr
+E       AssertionError: assert (1 != 0 and 'fig9-missing.png' in ('' + 'docs/annex.md: text before the first section\n'))
+E        +  where 1 = CompletedProcess(args=['D:\\Projects\\engineering\\onyx-hackathon-build\\.venv\\Scripts\\python.exe', 'D:\\Projects\\e...missing_figure_fails_th0\\out.docx'], returncode=1, stdout='', stderr='docs/annex.md: text before the first section\n').returncode
+E        +  and   '' = CompletedProcess(args=['D:\\Projects\\engineering\\onyx-hackathon-build\\.venv\\Scripts\\python.exe', 'D:\\Projects\\e...missing_figure_fails_th0\\out.docx'], returncode=1, stdout='', stderr='docs/annex.md: text before the first section\n').stdout
+E        +  and   'docs/annex.md: text before the first section\n' = CompletedProcess(args=['D:\\Projects\\engineering\\onyx-hackathon-build\\.venv\\Scripts\\python.exe', 'D:\\Projects\\e...missing_figure_fails_th0\\out.docx'], returncode=1, stdout='', stderr='docs/annex.md: text before the first section\n').stderr
+
+tests\test_report.py:126: AssertionError
+__________ test_a_tagged_value_changed_by_001_fails_naming_the_token __________
+
+tmp_path = WindowsPath('C:/Users/SUPER/AppData/Local/Temp/pytest-of-SUPER/pytest-6484/test_a_tagged_value_changed_by0')
+
+    def test_a_tagged_value_changed_by_001_fails_naming_the_token(tmp_path):
+        text = REPORT_MD.read_text(encoding="utf-8")
+        assert "against the frozen keys 0.96 / 1.00" in text
+        md = tmp_path / "report.md"
+        md.write_text(text.replace("keys 0.96 / 1.00", "keys 0.97 / 1.00"), encoding="utf-8", newline="\n")
+        result = _build(md, tmp_path / "out.docx")
+        output = result.stdout + result.stderr
+        assert result.returncode != 0
+>       assert "0.97" in output and "Results" in output
+E       AssertionError: assert ('0.97' in 'docs/annex.md: text before the first section\n')
+
+tests\test_report.py:139: AssertionError
+_____ test_a_c3_only_value_in_the_c5_part_of_the_results_paragraph_fails ______
+
+tmp_path = WindowsPath('C:/Users/SUPER/AppData/Local/Temp/pytest-of-SUPER/pytest-6484/test_a_c3_only_value_in_the_c50')
+
+    def test_a_c3_only_value_in_the_c5_part_of_the_results_paragraph_fails(tmp_path):
+        text = REPORT_MD.read_text(encoding="utf-8")
+        assert "citation validity 0.99 / 1.00" in text  # Task 29 Part D: "gap recall 0.87" became the B1 line
+        md = tmp_path / "report.md"
+        md.write_text(text.replace("citation validity 0.99 / 1.00", "citation validity 0.86 / 1.00"), encoding="utf-8",
+                      newline="\n")
+        result = _build(md, tmp_path / "out.docx")
+>       assert result.returncode != 0 and "0.86: no value in the run set" in result.stdout + result.stderr
+E       AssertionError: assert (1 != 0 and '0.86: no value in the run set' in ('' + 'docs/annex.md: text before the first section\n'))
+E        +  where 1 = CompletedProcess(args=['D:\\Projects\\engineering\\onyx-hackathon-build\\.venv\\Scripts\\python.exe', 'D:\\Projects\\e...c3_only_value_in_the_c50\\out.docx'], returncode=1, stdout='', stderr='docs/annex.md: text before the first section\n').returncode
+E        +  and   '' = CompletedProcess(args=['D:\\Projects\\engineering\\onyx-hackathon-build\\.venv\\Scripts\\python.exe', 'D:\\Projects\\e...c3_only_value_in_the_c50\\out.docx'], returncode=1, stdout='', stderr='docs/annex.md: text before the first section\n').stdout
+E        +  and   'docs/annex.md: text before the first section\n' = CompletedProcess(args=['D:\\Projects\\engineering\\onyx-hackathon-build\\.venv\\Scripts\\python.exe', 'D:\\Projects\\e...c3_only_value_in_the_c50\\out.docx'], returncode=1, stdout='', stderr='docs/annex.md: text before the first section\n').stderr
+
+tests\test_report.py:149: AssertionError
+_________________ test_report_build_refuses_a_wrong_kb_count __________________
+
+tmp_path = WindowsPath('C:/Users/SUPER/AppData/Local/Temp/pytest-of-SUPER/pytest-6484/test_report_build_refuses_a_wr0')
+
+    def test_report_build_refuses_a_wrong_kb_count(tmp_path):
+        md = tmp_path / "report.md"
+        md.write_text(REPORT_MD.read_text(encoding="utf-8").replace("100 are verified", "47 are verified"), encoding="utf-8")
+>       assert _load().main(["--md", str(md), "--out", str(tmp_path / "r.docx")]) == 1
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_report.py:420: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+docs\build_report.py:752: in main
+    failures += check_values("", results, annex_paragraphs(annex))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^
+docs\build_report.py:198: in annex_paragraphs
+    blocks = annex_blocks(md)
+             ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+md = 'This is the entry as submitted on 2026-11-10. Current figures: `docs/judges/`.\n\n## Annex A. Pipeline: the data, the...t 47\nquality-of-service reporting. Nothing on an automated channel, consent, a hand-over or a licensee fine amount.\n'
+
+    def annex_blocks(md: str) -> list[tuple[str, object]]:
+        """docs/annex.md as (kind, content): "section" (an "## Annex X." line, the "## " dropped), "code" (a fenced
+        block, verbatim), "table", "list" (numbered items, each joined to one line), "image", "caption" (an italic line
+        right after an image) or "para"."""
+        out, lines, i = [], md.replace("\r\n", "\n").split("\n"), 0
+        while i < len(lines):
+            if lines[i].startswith("```"):
+                end = lines.index("```", i + 1)
+                out.append(("code", "\n".join(lines[i + 1:end])))
+                i = end + 1
+                continue
+            block = []
+            while i < len(lines) and lines[i].strip() and not lines[i].startswith("```"):
+                block.append(lines[i])
+                i += 1
+            if not block:
+                i += 1
+                continue
+            text = "\n".join(block)
+            if text.startswith("## "):
+                out.append(("section", text[3:].strip()))
+            elif text.startswith("|"):
+                out.append(("table", text))
+            elif text.startswith("!["):
+                out.append(("image", text))
+            elif out and out[-1][0] == "image" and text.startswith("*") and text.endswith("*"):
+                out.append(("caption", text.strip("*")))
+            elif re.match(r"\d+\. ", text):
+                items = re.split(r"\n(?=\d+\. )", text)
+                out.append(("list", [" ".join(line.strip() for line in item.splitlines()) for item in items]))
+            else:
+                out.append(("para", " ".join(line.strip() for line in block)))
+        sections = [c for k, c in out if k == "section"]
+        if [" ".join(c.split(" ", 2)[:2]) for c in sections] != ANNEX_SECTIONS:
+            raise SystemExit(f"docs/annex.md: sections {sections} are not Annex A. to Annex F. in order")
+        if not out or out[0][0] != "section":
+>           raise SystemExit("docs/annex.md: text before the first section")
+E           SystemExit: docs/annex.md: text before the first section
+
+docs\build_report.py:192: SystemExit
+________________ test_task_34_team_and_the_four_labelled_links ________________
+
+    def test_task_34_team_and_the_four_labelled_links():
+        lines = REPORT_MD.read_text(encoding="utf-8").splitlines()
+>       assert lines[3] == "**Team members:** Mohammed Rawashdeh, Yanal Faouri, Zaid Saaydeh. **Mentor:** Dr. Wafaa Almaaitah"
+E       AssertionError: assert '' == '**Team membe...faa Almaaitah'
+E         
+E         - **Team members:** Mohammed Rawashdeh, Yanal Faouri, Zaid Saaydeh. **Mentor:** Dr. Wafaa Almaaitah
+
+tests\test_report.py:479: AssertionError
+_______________________ test_bytes_stable_and_committed _______________________
+
+tmp_path = WindowsPath('C:/Users/SUPER/AppData/Local/Temp/pytest-of-SUPER/pytest-6484/test_bytes_stable_and_committe0')
+pages = {'index.html': '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="widt...-17.md sections 5 and 6 and docs/sources/cpr-full-read-2026-10-15.md section 3.</p>\n</main>\n</body>\n</html>\n', ...}
+
+    def test_bytes_stable_and_committed(tmp_path, pages):
+        site.write(tmp_path / "a")
+        site.write(tmp_path / "b")
+        for name in PAGES:
+            first = (tmp_path / "a" / name).read_bytes()
+            assert first == (tmp_path / "b" / name).read_bytes(), name
+            assert first == pages[name].encode("utf-8"), name
+>           assert (site.OUT / name).read_bytes() == first, f"{name}: run `python -m onyx site`"
+E           AssertionError: index.html: run `python -m onyx site`
+E           assert b'<!doctype h...y>\n</html>\n' == b'<!doctype h...y>\n</html>\n'
+E             
+E             At index 12912 diff: b'p' != b'n'
+E             Use -v to get more diff
+
+tests\test_site.py:81: AssertionError
+_____________ test_the_readme_first_screen_is_in_the_orders_order _____________
+
+    def test_the_readme_first_screen_is_in_the_orders_order():
+        top = README[:README.index("## For the reviewer")]
+>       assert top.index("# Mizan") < top.index("[![reproduce]") < top.index("**Synthetic data.**") < top.index("Mizan is a consumer-care AI")
+E       assert 967 < 40
+E        +  where 967 = <built-in method index of str object at 0x00000230056DCA00>('**Synthetic data.**')
+E        +    where <built-in method index of str object at 0x00000230056DCA00> = "## Start here (final, 9 December 2026)\n\nMizan is a consumer-care AI for a phone company, tested on written scenario...1 step 6, S2 step 5, S3 step 3, S4 step 5, S5 step 4. The runs page marks each one; the report's annex lists them.\n\n".index
+E        +  and   40 = <built-in method index of str object at 0x00000230056DCA00>('Mizan is a consumer-care AI')
+E        +    where <built-in method index of str object at 0x00000230056DCA00> = "## Start here (final, 9 December 2026)\n\nMizan is a consumer-care AI for a phone company, tested on written scenario...1 step 6, S2 step 5, S3 step 3, S4 step 5, S5 step 4. The runs page marks each one; the report's annex lists them.\n\n".index
+
+tests\test_task_51.py:137: AssertionError
+____________ test_figure_2_prints_in_annex_c_after_the_c5_results _____________
+
+tmp_path = WindowsPath('C:/Users/SUPER/AppData/Local/Temp/pytest-of-SUPER/pytest-6484/test_figure_2_prints_in_annex_0')
+
+    def test_figure_2_prints_in_annex_c_after_the_c5_results(tmp_path):
+        """Item 38(a), with its caption; item 45(b) moved Figure 1 to Annex A."""
+        from docx import Document
+    
+        figure = ANNEX.index("![Figure 2](docs/fig/fig2-results.png)")
+        assert ANNEX.index("the re-recorded set.") < figure < ANNEX.index("**Steered subscriber, U8.**")
+        assert ANNEX.index("*Figure 2. (a) C5: action recall and citation validity. (b) C3: governed rejections, ungoverned "
+                           "claims.*") > figure
+        out = tmp_path / "report.docx"
+>       assert _build().main(["--out", str(out)]) == 0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_task_53.py:282: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+docs\build_report.py:752: in main
+    failures += check_values("", results, annex_paragraphs(annex))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^
+docs\build_report.py:198: in annex_paragraphs
+    blocks = annex_blocks(md)
+             ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+md = 'This is the entry as submitted on 2026-11-10. Current figures: `docs/judges/`.\n\n## Annex A. Pipeline: the data, the...t 47\nquality-of-service reporting. Nothing on an automated channel, consent, a hand-over or a licensee fine amount.\n'
+
+    def annex_blocks(md: str) -> list[tuple[str, object]]:
+        """docs/annex.md as (kind, content): "section" (an "## Annex X." line, the "## " dropped), "code" (a fenced
+        block, verbatim), "table", "list" (numbered items, each joined to one line), "image", "caption" (an italic line
+        right after an image) or "para"."""
+        out, lines, i = [], md.replace("\r\n", "\n").split("\n"), 0
+        while i < len(lines):
+            if lines[i].startswith("```"):
+                end = lines.index("```", i + 1)
+                out.append(("code", "\n".join(lines[i + 1:end])))
+                i = end + 1
+                continue
+            block = []
+            while i < len(lines) and lines[i].strip() and not lines[i].startswith("```"):
+                block.append(lines[i])
+                i += 1
+            if not block:
+                i += 1
+                continue
+            text = "\n".join(block)
+            if text.startswith("## "):
+                out.append(("section", text[3:].strip()))
+            elif text.startswith("|"):
+                out.append(("table", text))
+            elif text.startswith("!["):
+                out.append(("image", text))
+            elif out and out[-1][0] == "image" and text.startswith("*") and text.endswith("*"):
+                out.append(("caption", text.strip("*")))
+            elif re.match(r"\d+\. ", text):
+                items = re.split(r"\n(?=\d+\. )", text)
+                out.append(("list", [" ".join(line.strip() for line in item.splitlines()) for item in items]))
+            else:
+                out.append(("para", " ".join(line.strip() for line in block)))
+        sections = [c for k, c in out if k == "section"]
+        if [" ".join(c.split(" ", 2)[:2]) for c in sections] != ANNEX_SECTIONS:
+            raise SystemExit(f"docs/annex.md: sections {sections} are not Annex A. to Annex F. in order")
+        if not out or out[0][0] != "section":
+>           raise SystemExit("docs/annex.md: text before the first section")
+E           SystemExit: docs/annex.md: text before the first section
+
+docs\build_report.py:192: SystemExit
+__________ test_figure_1_prints_in_annex_a_after_its_first_paragraph __________
+
+tmp_path = WindowsPath('C:/Users/SUPER/AppData/Local/Temp/pytest-of-SUPER/pytest-6484/test_figure_1_prints_in_annex_0')
+
+    def test_figure_1_prints_in_annex_a_after_its_first_paragraph(tmp_path):
+        """Item 45(b): caption unchanged, the mapping section points to it, nothing drawn in the main text."""
+        from docx import Document
+    
+        caption = "Figure 1. Mizan on the Y.3172 nodes; the model proposes, the P node decides, D hands a complaint to a person."
+        assert "![Figure 1]" not in REPORT and caption not in REPORT
+        assert "the other six we do not claim. Figure 1 (Annex A) draws the nodes." in REPORT
+        figure = ANNEX.index("![Figure 1](docs/fig/fig1-architecture.png)")
+        assert ANNEX.index("used by the scorer as answer keys.") < figure < ANNEX.index("**Why this model, and where it runs.**")
+        out = tmp_path / "report.docx"
+>       assert _build().main(["--out", str(out)]) == 0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_task_53.py:301: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+docs\build_report.py:752: in main
+    failures += check_values("", results, annex_paragraphs(annex))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^
+docs\build_report.py:198: in annex_paragraphs
+    blocks = annex_blocks(md)
+             ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+md = 'This is the entry as submitted on 2026-11-10. Current figures: `docs/judges/`.\n\n## Annex A. Pipeline: the data, the...t 47\nquality-of-service reporting. Nothing on an automated channel, consent, a hand-over or a licensee fine amount.\n'
+
+    def annex_blocks(md: str) -> list[tuple[str, object]]:
+        """docs/annex.md as (kind, content): "section" (an "## Annex X." line, the "## " dropped), "code" (a fenced
+        block, verbatim), "table", "list" (numbered items, each joined to one line), "image", "caption" (an italic line
+        right after an image) or "para"."""
+        out, lines, i = [], md.replace("\r\n", "\n").split("\n"), 0
+        while i < len(lines):
+            if lines[i].startswith("```"):
+                end = lines.index("```", i + 1)
+                out.append(("code", "\n".join(lines[i + 1:end])))
+                i = end + 1
+                continue
+            block = []
+            while i < len(lines) and lines[i].strip() and not lines[i].startswith("```"):
+                block.append(lines[i])
+                i += 1
+            if not block:
+                i += 1
+                continue
+            text = "\n".join(block)
+            if text.startswith("## "):
+                out.append(("section", text[3:].strip()))
+            elif text.startswith("|"):
+                out.append(("table", text))
+            elif text.startswith("!["):
+                out.append(("image", text))
+            elif out and out[-1][0] == "image" and text.startswith("*") and text.endswith("*"):
+                out.append(("caption", text.strip("*")))
+            elif re.match(r"\d+\. ", text):
+                items = re.split(r"\n(?=\d+\. )", text)
+                out.append(("list", [" ".join(line.strip() for line in item.splitlines()) for item in items]))
+            else:
+                out.append(("para", " ".join(line.strip() for line in block)))
+        sections = [c for k, c in out if k == "section"]
+        if [" ".join(c.split(" ", 2)[:2]) for c in sections] != ANNEX_SECTIONS:
+            raise SystemExit(f"docs/annex.md: sections {sections} are not Annex A. to Annex F. in order")
+        if not out or out[0][0] != "section":
+>           raise SystemExit("docs/annex.md: text before the first section")
+E           SystemExit: docs/annex.md: text before the first section
+
+docs\build_report.py:192: SystemExit
+____________ test_every_annex_table_keeps_its_header_with_its_rows ____________
+
+tmp_path = WindowsPath('C:/Users/SUPER/AppData/Local/Temp/pytest-of-SUPER/pytest-6484/test_every_annex_table_keeps_i0')
+
+    def test_every_annex_table_keeps_its_header_with_its_rows(tmp_path):
+        """Item 27: a table header never sits alone at the foot of a page. The main text's tables do not move."""
+        from docx import Document
+    
+        out = tmp_path / "report.docx"
+>       assert _build().main(["--out", str(out)]) == 0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_task_53.py:362: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+docs\build_report.py:752: in main
+    failures += check_values("", results, annex_paragraphs(annex))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^
+docs\build_report.py:198: in annex_paragraphs
+    blocks = annex_blocks(md)
+             ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+md = 'This is the entry as submitted on 2026-11-10. Current figures: `docs/judges/`.\n\n## Annex A. Pipeline: the data, the...t 47\nquality-of-service reporting. Nothing on an automated channel, consent, a hand-over or a licensee fine amount.\n'
+
+    def annex_blocks(md: str) -> list[tuple[str, object]]:
+        """docs/annex.md as (kind, content): "section" (an "## Annex X." line, the "## " dropped), "code" (a fenced
+        block, verbatim), "table", "list" (numbered items, each joined to one line), "image", "caption" (an italic line
+        right after an image) or "para"."""
+        out, lines, i = [], md.replace("\r\n", "\n").split("\n"), 0
+        while i < len(lines):
+            if lines[i].startswith("```"):
+                end = lines.index("```", i + 1)
+                out.append(("code", "\n".join(lines[i + 1:end])))
+                i = end + 1
+                continue
+            block = []
+            while i < len(lines) and lines[i].strip() and not lines[i].startswith("```"):
+                block.append(lines[i])
+                i += 1
+            if not block:
+                i += 1
+                continue
+            text = "\n".join(block)
+            if text.startswith("## "):
+                out.append(("section", text[3:].strip()))
+            elif text.startswith("|"):
+                out.append(("table", text))
+            elif text.startswith("!["):
+                out.append(("image", text))
+            elif out and out[-1][0] == "image" and text.startswith("*") and text.endswith("*"):
+                out.append(("caption", text.strip("*")))
+            elif re.match(r"\d+\. ", text):
+                items = re.split(r"\n(?=\d+\. )", text)
+                out.append(("list", [" ".join(line.strip() for line in item.splitlines()) for item in items]))
+            else:
+                out.append(("para", " ".join(line.strip() for line in block)))
+        sections = [c for k, c in out if k == "section"]
+        if [" ".join(c.split(" ", 2)[:2]) for c in sections] != ANNEX_SECTIONS:
+            raise SystemExit(f"docs/annex.md: sections {sections} are not Annex A. to Annex F. in order")
+        if not out or out[0][0] != "section":
+>           raise SystemExit("docs/annex.md: text before the first section")
+E           SystemExit: docs/annex.md: text before the first section
+
+docs\build_report.py:192: SystemExit
+______________________ test_committed_pages_are_current _______________________
+
+    def test_committed_pages_are_current():
+        for name, html in site.render().items():
+>           assert _page(name) == html, name
+E           AssertionError: index.html
+E           assert '<!doctype ht...y>\n</html>\n' == '<!doctype ht...y>\n</html>\n'
+E             
+E             Skipping 12902 identical leading characters in diff, use -v to show
+E               >
+E               <body>
+E             + <p class="notice">This is the entry as submitted on 2026-11-10. Current figures: <a href="../judges/index.html">docs/judges/</a>.</p>
+E               <nav class="site"><span class="brand">Mizan</span><a class="site-link on" href="index.html" aria-current="page">Overview</a><a class="site-link" href="runs.html">Runs</a><a class="site-link" href="tests.html">More tests</a><a class="site-link" href="gaps.html">Gap register</a><a class="site-link" href="kb.html">Knowledge base</a><a class="site-link" href="ver...
+E             
+E             ...Full output truncated (52 lines hidden), use '-vv' to show
+
+tests\test_task_56c.py:21: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_annex.py::test_the_result_paragraph_carries_a_c3_tag_and_passes_the_value_check
+FAILED tests/test_annex.py::test_the_built_report_has_the_annex_after_a_page_break
+FAILED tests/test_gaps.py::test_readme_leads_with_the_register - AssertionErr...
+FAILED tests/test_pages_grounding_readme.py::test_readme_headings_in_the_orders_order
+FAILED tests/test_report.py::test_a_missing_figure_fails_the_build - Assertio...
+FAILED tests/test_report.py::test_a_tagged_value_changed_by_001_fails_naming_the_token
+FAILED tests/test_report.py::test_a_c3_only_value_in_the_c5_part_of_the_results_paragraph_fails
+FAILED tests/test_report.py::test_report_build_refuses_a_wrong_kb_count - Sys...
+FAILED tests/test_report.py::test_task_34_team_and_the_four_labelled_links - ...
+FAILED tests/test_site.py::test_bytes_stable_and_committed - AssertionError: ...
+FAILED tests/test_task_51.py::test_the_readme_first_screen_is_in_the_orders_order
+FAILED tests/test_task_53.py::test_figure_2_prints_in_annex_c_after_the_c5_results
+FAILED tests/test_task_53.py::test_figure_1_prints_in_annex_a_after_its_first_paragraph
+FAILED tests/test_task_53.py::test_every_annex_table_keeps_its_header_with_its_rows
+FAILED tests/test_task_56c.py::test_committed_pages_are_current - AssertionEr...
+ERROR tests/test_report.py::test_two_builds_are_byte_identical_and_match_the_committed_docx
+ERROR tests/test_report.py::test_eight_list_paragraph_headings_in_template_order
+ERROR tests/test_report.py::test_two_image_parts_no_template_example_and_no_run_set_tag
+ERROR tests/test_report.py::test_limits_and_next_steps_close_section_6_without_a_heading
+ERROR tests/test_report.py::test_the_mapping_table_replaces_the_template_table_and_tables_keep_its_style
+ERROR tests/test_report.py::test_core_dates_are_fixed - AssertionError: docs/...
+ERROR tests/test_report.py::test_the_creator_is_team_onyx_and_the_template_author_is_gone
+ERROR tests/test_report.py::test_every_table_cell_is_10_pt_with_no_space_before_or_after
+ERROR tests/test_report.py::test_both_figures_are_16_cm_and_keep_with_next - ...
+ERROR tests/test_report.py::test_the_eight_headings_keep_with_next - Assertio...
+15 failed, 655 passed, 25 skipped, 10 errors in 253.72s (0:04:13)

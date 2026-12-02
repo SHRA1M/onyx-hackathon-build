@@ -1,3 +1,5 @@
+This is the entry as submitted on 2026-11-10. Current figures: `docs/judges/`.
+
 ## Annex A. Pipeline: the data, the model and the route to the subscriber
 
 **No model was trained.** Mizan uses one hosted general model, `claude-sonnet-5-5`, unchanged, through an
@@ -311,8 +313,8 @@ Capacity Building Week (page on file, read 2026-10-18):
    runs with their logs, so an Arabic agent can be scored against binding Arabic law without new annotation.
    The chunk format carries no telecom-specific field (document, article, clause, page, text in both languages, status, retention class, Y.3172 node): another sector's texts chunked the same way serve the same retrieval, hash-chained log and replay. A swap is not free of code: the gates name CPR clauses by design; the adviser's sales-channel table (`onyx/agents/adviser.py`), the care agent's hand-over line and the coordinator's TDRA role name the same regulation; the replay page highlights two telecom hand-over quotes. Each would be rewritten for that sector. We state the cost of a swap rather than claim a generic framework.
 2. **For the call for domain-specific open knowledge bases:** `kb/manifest.csv` with its 23-column schema (issuer, URL,
-   fetch date, HTTP status, SHA-256, pages, language, official-translation flag, binding status, Y.3172 node and
-   Readiness dimensions per document), the 108 records, the datasheet and `kb/export/InputDocs/Inputs.md` in ITU's
+   fetch date, HTTP status, SHA-256, pages, language, official-translation flag, binding status, Y.3172 node; the `node` and `itu_dimensions` columns exist; `itu_dimensions` is empty in all
+   rows; the mapping is the table in the Standards section of `docs/judges/`), the 108 records, the datasheet and `kb/export/InputDocs/Inputs.md` in ITU's
    layout. Sources are fetched from the issuer and verified by hash, not redistributed where rights are unconfirmed.
 3. **For the global open repository of AI agents and metadata:** the five manifests (four model-backed agents and the coordinator, which is code) in `mandates.json` (verbs,
    documents, clauses), the gate interface (`decide(proposal, state, knowledge) -> verdict`) and the log schema, which
