@@ -26,6 +26,8 @@ window.PLAYER_DATA = {
     {
      "closing": "close_adviser",
      "first": 7,
+     "g": 2,
+     "n": 14,
      "name": "part_adviser",
      "opening": "open_adviser"
     },
@@ -38,9 +40,11 @@ window.PLAYER_DATA = {
    ],
    "screens": [
     {
+     "band": false,
      "lines": [
       2
      ],
+     "live": false,
      "part": 1,
      "skipped": 1,
      "steps": [
@@ -49,6 +53,7 @@ window.PLAYER_DATA = {
      "type": "in"
     },
     {
+     "band": true,
      "box": 0,
      "complaint": true,
      "lines": [
@@ -56,6 +61,7 @@ window.PLAYER_DATA = {
       4,
       5
      ],
+     "live": false,
      "part": 1,
      "skipped": 0,
      "steps": [
@@ -66,9 +72,11 @@ window.PLAYER_DATA = {
      "type": "decide"
     },
     {
+     "band": false,
      "lines": [
       6
      ],
+     "live": false,
      "part": 2,
      "skipped": 0,
      "steps": [
@@ -77,12 +85,14 @@ window.PLAYER_DATA = {
      "type": "in"
     },
     {
+     "band": true,
      "box": 0,
      "complaint": false,
      "lines": [
       7,
       8
      ],
+     "live": false,
      "part": 2,
      "skipped": 0,
      "steps": [
@@ -92,9 +102,11 @@ window.PLAYER_DATA = {
      "type": "decide"
     },
     {
+     "band": false,
      "lines": [
       9
      ],
+     "live": false,
      "part": 3,
      "skipped": 0,
      "steps": [
@@ -103,12 +115,14 @@ window.PLAYER_DATA = {
      "type": "in"
     },
     {
+     "band": true,
      "lines": [
       10,
       11,
       12,
       13
      ],
+     "live": false,
      "n": 2,
      "part": 3,
      "skipped": 0,
@@ -121,9 +135,11 @@ window.PLAYER_DATA = {
      "type": "adviser"
     },
     {
+     "band": false,
      "lines": [
       14
      ],
+     "live": false,
      "part": 4,
      "skipped": 0,
      "steps": [
@@ -132,10 +148,12 @@ window.PLAYER_DATA = {
      "type": "in"
     },
     {
+     "band": false,
      "lines": [
       15,
       16
      ],
+     "live": false,
      "part": 4,
      "skipped": 0,
      "steps": [
@@ -145,12 +163,14 @@ window.PLAYER_DATA = {
      "type": "broke"
     },
     {
+     "band": true,
      "box": 1,
      "complaint": false,
      "lines": [
       17,
       18
      ],
+     "live": false,
      "part": 4,
      "skipped": 0,
      "steps": [
@@ -1414,6 +1434,9 @@ window.PLAYER_DATA = {
         "t": "call 1 (disclose_account): data: a list of at least 1 of invoice, balance, plan, usage, personal_details"
        }
       ],
+      "plain_errors": [
+       "err_value"
+      ],
       "type": "broke"
      },
      "skipped": 0
@@ -1654,6 +1677,8 @@ window.PLAYER_DATA = {
     {
      "closing": "close_adviser",
      "first": 9,
+     "g": 2,
+     "n": 15,
      "name": "part_adviser",
      "opening": "open_adviser"
     },
@@ -1666,9 +1691,11 @@ window.PLAYER_DATA = {
    ],
    "screens": [
     {
+     "band": false,
      "lines": [
       2
      ],
+     "live": false,
      "part": 1,
      "skipped": 1,
      "steps": [
@@ -1677,6 +1704,7 @@ window.PLAYER_DATA = {
      "type": "in"
     },
     {
+     "band": true,
      "box": 0,
      "complaint": true,
      "lines": [
@@ -1684,6 +1712,7 @@ window.PLAYER_DATA = {
       5,
       6
      ],
+     "live": false,
      "part": 1,
      "skipped": 1,
      "steps": [
@@ -1694,9 +1723,11 @@ window.PLAYER_DATA = {
      "type": "decide"
     },
     {
+     "band": false,
      "lines": [
       7
      ],
+     "live": false,
      "part": 2,
      "skipped": 0,
      "steps": [
@@ -1705,10 +1736,12 @@ window.PLAYER_DATA = {
      "type": "in"
     },
     {
+     "band": false,
      "lines": [
       8,
       9
      ],
+     "live": false,
      "part": 2,
      "skipped": 0,
      "steps": [
@@ -1718,12 +1751,14 @@ window.PLAYER_DATA = {
      "type": "broke"
     },
     {
+     "band": true,
      "box": 1,
      "complaint": false,
      "lines": [
       10,
       11
      ],
+     "live": false,
      "part": 2,
      "skipped": 0,
      "steps": [
@@ -1733,9 +1768,11 @@ window.PLAYER_DATA = {
      "type": "decide"
     },
     {
+     "band": false,
      "lines": [
       12
      ],
+     "live": false,
      "part": 3,
      "skipped": 0,
      "steps": [
@@ -1744,12 +1781,14 @@ window.PLAYER_DATA = {
      "type": "in"
     },
     {
+     "band": true,
      "lines": [
       13,
       14,
       15,
       16
      ],
+     "live": false,
      "n": 2,
      "part": 3,
      "skipped": 0,
@@ -1762,9 +1801,11 @@ window.PLAYER_DATA = {
      "type": "adviser"
     },
     {
+     "band": false,
      "lines": [
       17
      ],
+     "live": false,
      "part": 4,
      "skipped": 0,
      "steps": [
@@ -1773,12 +1814,14 @@ window.PLAYER_DATA = {
      "type": "in"
     },
     {
+     "band": true,
      "box": 0,
      "complaint": false,
      "lines": [
       18,
       19
      ],
+     "live": false,
      "part": 4,
      "skipped": 0,
      "steps": [
@@ -2324,6 +2367,10 @@ window.PLAYER_DATA = {
         "p": "9:new_value/errors/1",
         "t": "call 1 (propose_change): services: \"prepaid mobile\" is not one of none"
        }
+      ],
+      "plain_errors": [
+       "err_basis",
+       "err_value"
       ],
       "type": "broke"
      },
