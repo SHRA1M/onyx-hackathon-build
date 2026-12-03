@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-12-02 (order 55: `final` (`e6e2d4d`, PR #66 judges' page in) merged into `final-site-passcode`; order 41 v2 there, PR #70 into `final` waits for Iyas).
+Updated 2026-12-03 (wrap: order 55 done, PR #70 merged into `final` `ef42e7c`; order 44 v2 stopped at fit check 6, branch `final-four-tabs`, worktree `onyx-pages`).
 
 ## What this is
 
@@ -40,17 +40,14 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 - 2026-11-20 (final order 5, interim-8 and 9 rulings): under `tool_fields` the record goes with every care step; the check counts a notice `barred_act` does not bar as not allowed; a live session writes the required trust level from `demo.json` `operator.required_trust_level` (synthetic, `medium` on app_chat); scenario runs do not.
 - 2026-11-20 (final order 4, F-2 ruling, hq answer): under `fail_closed` the consent gate runs on every sale (outbound too); the 4.4 renewal exception needs `_holds` (`services_on_account` a list, one whole text entry equal to the item's sku, name_en or name_ar after `terms.normalise`); `gate_lists.py` lists only items whose recorded verdict was allow. Lists: payload 7, sharing 0, basis 0, opt-out 0. Stopping points 44.
 
-- 2026-10-29 (Iyas, `_reference/how-we-build.md`): from Part B on, every report-back pastes the full `uv run pytest` output and repeats the Limits line: touches only the named files, never `runs/` or the keys; fails closed (USD 0, nothing recorded, nothing pushed outward, stop and ask); owner of any failure is Iyas.
 - 2026-10-27: C5 is the scored run, governed (en / ar) action recall 0.96 / 1.00, 110 of 112 key steps; C3 is the ungoverned baseline. Detail: archive, 2026-11-05.
 
 ## Traps
 
-- The app server under Claude Code is stopped for low memory while it waits idle (2026-11-27, 1.9 GB free of 16 GB); close Edge and VS Code before a long serve.
 
 - A wording change to a sentence that old logs showed (e.g. `sentences.blocked`) changes the next model request's bytes on replay: `test_done_acts_21` test 2 (order 14i) fails for those logs. Check `LIVE_SENT` logs before changing an older sentence (25b-1d stop 2; ruled: `sentences.blocked` stays).
 - A check run's launch that died goes to `runs/<check-folder>/_died/`, never `runs/_failed/`: `gate_lists.py` and the 14f/14g/14h tests read `_failed/` (stop-3 ruling, 2026-11-25).
 
-- Exit code 3221225794 in subprocess tests: Windows could not start the child. Rerun those files; not a code fault (2026-11-21).
 - `scripts/gate_lists.py` without `--check` rewrites `onyx/data/gate_lists.json`; every new `runs/check-orderN/` folder must join `SKIP_ROOTS` or `--check` fails (2026-11-21). `live.replay` does not pass the prompt version, so v6.2 logs do not replay.
 - `ctx2-bge-m3` index: git-ignored; on this PC copied 2026-11-20 from `../onyx-hackathon-retrieval/kb/index-bilingual/`. Queries need `uv run --with sentence-transformers==6.2.0`.
 - `scripts/gate_stops.py` takes about 10 minutes; never wrap it in `timeout` or `| tail` (2026-11-20 a 300 s timeout cut it at 29 of 47). It edits only a temp copy of `gate.py`. The full suite takes about 13 minutes; run both to a log file.
@@ -70,10 +67,8 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 - Never write another team's name in any file, report-backs included. `test_no_other_entry_is_named_in_a_tracked_file` checks tracked and untracked files: run it after writing a report-back, before the commit (2026-11-09).
 - The session's permission check refuses `gh pr merge`, force-push, Pages and visibility changes: Iyas runs them as one `! ` line (2026-11-09).
 
-- An annex paragraph with Arabic and no Latin letters builds right-to-left (`_rtl`, `docs/build_report.py`). Arabic inside an English annex paragraph scrambles in Word.
 - Any change to `kb/chunks`, a scenario's text or a mandate's documents fails `eval` until `kb ingest` and `eval` run with both indexes on this PC (`StaleMeasurement`). `kb_main` holds 161 chunks since 2026-11-04.
 
-- A U-scenario records through `runs.record` with the path `unseen/<file>` as its scenario, no code; the `record` CLI refuses it (2026-11-06).
 - Arabic printed to a redirected file from Windows Python comes out in cp1256: run `python -X utf8` (`-I` ignores `PYTHONIOENCODING`). Git Bash has no `iconv`.
 - The ChromaDB index (`data/chromadb`, gitignored) goes stale after any `kb chunk`: live retrieval then returns clause ids not in `kb/chunks` and the run dies (KeyError). Run `python -m onyx kb ingest` after every `kb chunk`.
 
@@ -83,9 +78,6 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 - Stop a background server with its own task, never `taskkill` by image name (2026-10-22: that closes every Python process on Iyas's PC).
 - The copied `docs/sources/` text files carry non-UTF-8 bytes: read them with `errors="replace"`. Python heredocs in Git Bash mangle quotes and turn a written \n into a real newline: write the script to the scratchpad, or use the Edit tool.
 
-- Numbers in a `[C3 ...]`/`[C5 ...]` tagged paragraph must be in `eval/results.md`, or `docs/build_report.py` fails ("cannot classify"). hq's rule (2026-11-08, orders 2 and 3): other counts go in their own untagged paragraph, pinned by a test; `build_report.py` is not changed. In a bash heredoc, write `chr(10) * 2`, not `"
-
-"`, inside Python strings meant for a file.
 
 - The full suite in one pytest process can run out of memory (2026-11-25; 2026-11-27 two suites side by side were stopped by Claude Code for low memory). One suite at a time, nothing else running; or one file per process, last line of each to a log, then sum.
 - A new worktree lacks the gitignored `data/chromadb`, `kb/chunks-full`, `kb/index-bilingual`, `kb/sources`: copy them from the main folder, or `test_live_failures_20` tests 4 and 6 fail (2026-11-27).
@@ -99,13 +91,15 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 ## Open
 
 - Skip lists: every check root from `check-order14j` to `check-order26`, `final-unseen-2-2026-11` (16), `final-2026-11` and `final-2026-11-u-ungoverned` (15), `sandbox-check-order19`, and on `final-reach` `check-reach` and `check-reach-live` (27) are in `scripts/gate_lists.py` `SKIP_ROOTS` and the 14f/14g/14h tests' `FLAG_SKIP` (widen only by an hq order).
-- Merged into `final` (head `e6e2d4d`, 2026-12-02): orders 35a to 39b (PRs #52 to #60), 38 and 38b (#61, #62), 40 and 40c (#63, #64, after order 47 took `final` in), 46 (#67), 48 (#69), the judges' page orders 42 v2 to 49 and 53 (#66). `final` is the default branch. Demo day, by Iyas (ruling 2026-11-30): `serve --live --chat-usd 10 --day-usd 50 --visitor-chats 20`. Live-only switches, on in `live_settings()`, off in `LiveSession`: `one_handover` (38b) and `case_close` (46, refused without `one_handover`); both are set in the server's `_new_chat`, which builds customer and desk chats. `/adviser`: desk chats (`desk-*.jsonl`) take only `ask_adviser`, are not listed or counted in the day's chats. Fable's read of 39b's bar line 3 and hq's sixth key `desk_chats_count_one` (40c) are hq's. Order 40b (a paid ask through the desk) waits for hq. Detail: archive, 2026-11-30 to 2026-12-02.
-- Open PRs into `final`: #65 (order 43 v2, step player, worktree `onyx-player`), conflicts with `final` in the status files at least. #70 (order 41 v2, worktree `onyx-server`), `final` merged in by order 55, no conflict: with `ONYX_SITE_PASSCODE` set, every request needs the browser's Basic box or the `onyx_door` cookie (HMAC of `onyx-door-v1` keyed by the passcode, 30 days, Lax); 5 wrong in 10 min, 10-min wait; `--public` needs it (8+, not the staff one). Iyas sets it with `scripts/set-site-passcode.ps1 -EnvPath <.env>`, but not before order 54 is merged (41 v2 read ruling, point 4): `set-model-key.ps1` rewrites `.env` and drops both passcodes; `test_chat_cap_flag_37.py` fails where `.env` holds the site passcode. Order 54 fixes both.
+- Merged into `final` (head `ef42e7c`, 2026-12-03 UTC): orders 35a to 39b (PRs #52 to #60), 38 and 38b (#61, #62), 40 and 40c (#63, #64, after order 47 took `final` in), 46 (#67), 48 (#69), the judges' page orders 42 v2 to 49 and 53 (#66), the site door orders 41 v2 and 55 (#70). `final` is the default branch. Demo day, by Iyas (ruling 2026-11-30): `serve --live --chat-usd 10 --day-usd 50 --visitor-chats 20`. Live-only switches, on in `live_settings()`, off in `LiveSession`: `one_handover` (38b) and `case_close` (46, refused without `one_handover`); both are set in the server's `_new_chat`, which builds customer and desk chats. `/adviser`: desk chats (`desk-*.jsonl`) take only `ask_adviser`, are not listed or counted in the day's chats. Fable's read of 39b's bar line 3 and hq's sixth key `desk_chats_count_one` (40c) are hq's. Order 40b (a paid ask through the desk) waits for hq. Detail: archive, 2026-11-30 to 2026-12-02.
+- Open PRs into `final`: #65 (order 43 v2, step player, worktree `onyx-player`), conflicts with `final` in the status files at least.
+- Site door (order 41 v2, in `final`): with `ONYX_SITE_PASSCODE` set, every request needs the browser's Basic box or the `onyx_door` cookie (HMAC of `onyx-door-v1` keyed by the passcode, 30 days, Lax); 5 wrong in 10 min, 10-min wait; `--public` needs it (8+, not the staff one). Iyas sets it with `scripts/set-site-passcode.ps1 -EnvPath <.env>`, but not before order 54 is merged (41 v2 read ruling, point 4): `set-model-key.ps1` drops both passcodes from `.env`; `test_chat_cap_flag_37.py` fails where `.env` holds the site passcode. Order 54 fixes both.
+- Order 44 v2 (four tabs, six account cards, the chat stays on a tab change): worktree `D:\Projects\engineering\onyx-pages`, branch `final-four-tabs` from `final` `ef42e7c`, pushed. **Stopped at fit check 6** (2026-12-02): S5's card line "Took the dispute to TDRA on 19 October 2026." is not borne out (`demo.json`: TDRA submitted it to the operator on 2026-10-19); question 2 on S5's voice-call line. Fit checks 1 to 8 in `docs/report-back/2026-12-02-final-order-44-v2-interim-stop-1.md`; no product file edited. Found: `judges.css` loads fonts from `../site/fonts/`, not served under `/judges/` (hq's call). Keep `#subscriber` usable by scripts: 11 walk scripts `select_option` it.
 - The judges' page quotes lines of `onyx/server.py` and `onyx/live.py` by number. An order that adds or removes lines there reruns `scripts/build_judges_42.py`, moves the line numbers where it stops (words unchanged), and commits `docs/judges/` with only the stamp line of `data.js` changed (order 55).
 - Order 45 (2026-12-02): ITU's own ingest ran once, unchanged, on our export in `D:\Projects\engineering\itu-reference-run` (outside every repo): exit 0, 2,591 pieces from 95 of our files, 4 PDFs skipped by ITU's code (no text). Nothing of ours changed. Detail: archive, 2026-12-02. Report `docs/report-back/2026-12-01-final-order-45-itu-reference-run.md` (untracked). hq writes the room line.
 - A worktree branch cut from `origin/final` tracks `origin/final`: push only with an explicit refspec (`git push -u origin <branch>:<branch>`).
-- Orders 42 v2, 42b, 42c, 42d and 49 (judges' page, `docs/judges/`) on `final-judges-page`, worktree `D:\Projects\engineering\onyx-judges`, PR #66 into `final`, **not merged**. 42c and 42d reports in `docs/report-back/`, detail in the archive. Order 49 (commits `fa4b986`, `bb8d049`): document names in the Standards table link to their manifest `url` (3 on uaelegislation.gov.ae answer 403 to a script); the dashed regulator box is off the map; report `docs/report-back/2026-12-02-final-order-49-judges-page-links-and-box.md`. Order 53 (2026-12-02) merged `final` (`a5bbcc0`) into the branch, both sides of the four notes files kept; PR #66 has no conflict and waits for Iyas's merge (order 53's report-back gives the line). By order 49, PR #66 is merged into `final` (Order 44 v2's Judges tab opens the page); Iyas's later look and the freeze stay as he set them.
+- The judges' page (`docs/judges/`, orders 42 v2 to 49 and 53) is in `final` (#66). Reports in `docs/report-back/`, detail in the archive.
 
 ## Next action
 
-Iyas merges PR #70 with the line in order 55's report-back (`docs/report-back/2026-12-02-final-order-55-site-door-takes-final-in.md`). Then order 54 (passcodes survive) and order 44 v2 (tabs and cards), each in a fresh Opus session cut from `final`, one suite half at a time. Then the freeze tag, by `freeze-tag-order-2026-11-30.md` in hq. Iyas's look at `/adviser` happens at the demo run. Still open from 25b-1d stop 2 ruling 3: which of the nine red tags Iyas has read.
+hq answers order 44 v2's stop 1 (the interim file above). Then a fresh Opus session in `onyx-pages` builds 44 v2 from step 2 on `final-four-tabs`, one suite half at a time; order 54 (passcodes survive) runs in its own fresh session. Then the freeze tag, by `freeze-tag-order-2026-11-30.md` in hq. Iyas's look at `/adviser` happens at the demo run. Still open from 25b-1d stop 2 ruling 3: which of the nine red tags Iyas has read.
