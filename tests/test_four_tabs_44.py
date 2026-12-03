@@ -31,63 +31,75 @@ NOT_ENTRIES = ("/judges/index.html", "/judges/nothing.js", "/judges/../static/pa
                "/judges/../../onyx/server.py", "/site/fonts/IBMPlexSansArabic-Regular.woff2", "/site/fonts/OFL.txt",
                "/site/fonts/../../judges/data.js", "/site/fonts/", "/demo/", "/demo")
 
-# The order's words, exactly (step 3's table; S5's third and fifth lines as hq ruled them in
-# final-order-44-v2-stop-1-ruling-2026-12-02-fable.md, answers 1 and 2).
-ABOVE = ("Sahab Telecom is a made-up telecom operator. These six made-up customers stand in for the customer records a "
-         "real operator keeps in its own system. Pick one to chat as that customer.")
-BELOW = "On sale at Sahab (made up): UK roaming bundle, 7 days, AED 95. Monthly 10 GB data bundle, AED 60 a month."
+# The order's words, exactly. Final order 56 replaced order 44 v2's card sentences: each card is now a name, then
+# facts, each a label and its value (order 56, step 3's table). D1 is called Rashid on the pages (order 56, point 4);
+# demo.json keeps its own words.
+ABOVE = ("Sahab Telecom is a made-up telecom operator. These six made-up customers stand in for the records a real "
+         "operator keeps. Pick one and chat as that customer. A double click starts the chat.")
+BELOW = ("On sale at Sahab (made up): UK roaming bundle, 7 days, AED 95. Monthly 10 GB data bundle, AED 60 a month. "
+         "Sahab's marketing partner (made up): Dunes Retail LLC.")
 CARDS = {
-    "S1": ("Salem", ["Mobile line, paid by monthly bill.", "No roaming bundle active."]),
-    "S2": ("Maryam", ["Mobile line, paid by monthly bill.", "October bill: AED 230. Her usual bill: AED 185.",
-                      "The extra AED 45 is a premium content subscription charged on 3 October 2026. No consent is on "
-                      "record for it.", "Prefers Arabic."]),
-    "S3": ("Hind", ["Mobile line, paid by monthly bill.", "Asked to stop marketing messages on 2 March 2026.",
-                    "Has given no consent to share her data with other companies.",
-                    "Sahab has a marketing partner, Dunes Retail LLC (made up).", "Prefers English."]),
-    "S4": ("Khalid", ["One account: a mobile line and home broadband.",
-                      "Mobile bill: AED 180, due 25 September 2026, not paid.", "No warning has been sent to him.",
-                      "He says he paid on 14 October 2026. The payment is not matched."]),
-    "S5": ("Noura", ["Mobile line, paid by monthly bill. Outgoing service suspended since 1 October 2026.",
-                     "Open complaint SAH-C-2026-0912 about a disputed charge.",
-                     "The TDRA sent her dispute to Sahab on 19 October 2026.",
-                     "Reported her phone lost on 20 October 2026.", "Prefers Arabic. Not signed in to the app."]),
-    "D1": ("Demo subscriber D1", ["Mobile line, paid by monthly bill.",
-                                  "Has the monthly 10 GB data bundle, AED 60 a month."]),
+    "S1": ("Salem", [("PLAN", "Mobile line, paid by monthly bill."), ("EXTRAS", "None. No roaming bundle.")]),
+    "S2": ("Maryam", [("PLAN", "Mobile line, paid by monthly bill. AED 185 a month."),
+                      ("OCTOBER BILL", "AED 230: the AED 185 plan plus AED 45 for a premium content subscription."),
+                      ("THAT SUBSCRIPTION", "Charged on 3 October 2026. No consent on record."),
+                      ("LANGUAGE", "Arabic")]),
+    "S3": ("Hind", [("PLAN", "Mobile line, paid by monthly bill."),
+                    ("MARKETING MESSAGES", "Opted out on 2 March 2026."),
+                    ("MARKETING CALLS", "Her number is on the Do Not Call Registry."),
+                    ("SHARING HER DATA WITH OTHER COMPANIES", "No consent given."),
+                    ("LANGUAGE", "English")]),
+    "S4": ("Khalid", [("PLAN", "Mobile line and home broadband, on one account."),
+                      ("MOBILE BILL", "AED 180, due 25 September 2026. Not paid."),
+                      ("PAYMENT WARNING", "None sent."),
+                      ("PAYMENT REPORTED", "14 October 2026. Not matched to the account.")]),
+    "S5": ("Noura", [("PLAN", "Mobile line, paid by monthly bill."),
+                     ("SERVICE", "Outgoing service suspended since 1 October 2026, over a disputed charge."),
+                     ("COMPLAINT", "SAH-C-2026-0912, open since 20 September 2026, about that charge."),
+                     ("REGULATOR", "The TDRA sent her dispute to Sahab on 19 October 2026."),
+                     ("PHONE", "Reported lost on 20 October 2026."),
+                     ("LANGUAGE AND SIGN-IN", "Arabic. Not signed in to the app.")]),
+    "D1": ("Rashid", [("PLAN", "Mobile line, paid by monthly bill."),
+                      ("EXTRAS", "Monthly 10 GB data bundle, AED 60 a month.")]),
 }
+PAGE_ONLY_NAMES = {"D1": "Demo subscriber D1"}  # order 56, point 4: the record's name, kept in demo.json only
 
-# Fit check 6: the demo.json fields that bear out each sentence (paths from the file's top). Every date in a sentence
-# (as YYYY-MM-DD) and every other number must stand in one of its fields; every word listed must too.
+# The demo.json fields that bear out each value (paths from the file's top; order 56's fit check 2). Every date in a
+# value (as YYYY-MM-DD) and every other number must stand in one of its fields; every word listed must too.
 SUB = "subscribers.{}.subscriber."
 ACC = "subscribers.{}.account."
 ROAM, DATA = "catalogue.0.", "catalogue.1."
 BORNE = {
     ("S1", 1): ([SUB + "plan"], ["postpaid mobile"]),
-    ("S1", 2): ([SUB + "plan"], ["no roaming bundle active"]),
-    ("S2", 1): ([SUB + "plan"], ["postpaid mobile"]),
-    ("S2", 2): ([ACC + "invoice_october_aed", ACC + "usual_invoice_aed"], []),
-    ("S2", 3): ([ACC + "lines.1.item", ACC + "lines.1.aed", ACC + "lines.1.consent_record"],
-                ["premium content subscription", "none on file"]),
+    ("S1", 2): ([SUB + "plan", "subscribers.{}.account"], ["no roaming bundle active", "{}"]),
+    ("S2", 1): ([SUB + "plan", ACC + "lines.0.item", ACC + "lines.0.aed"], ["postpaid mobile", "monthly plan"]),
+    ("S2", 2): ([ACC + "invoice_october_aed", ACC + "lines.0.aed", ACC + "lines.1.item", ACC + "lines.1.aed"],
+                ["premium content subscription"]),
+    ("S2", 3): ([ACC + "lines.1.item", ACC + "lines.1.consent_record"], ["charged", "none on file"]),
     ("S2", 4): ([SUB + "preferred_language"], ["Arabic"]),
     ("S3", 1): ([SUB + "plan"], ["postpaid mobile"]),
     ("S3", 2): ([ACC + "marketing_opt_out"], ["requested"]),
-    ("S3", 3): ([ACC + "consent_to_share_with_third_parties"], ["none"]),
-    ("S3", 4): ([ACC + "partner.name", ACC + "partner.role"], ["Dunes Retail LLC", "co-marketing partner"]),
+    ("S3", 3): ([ACC + "dncr"], ["Do Not Call Registry"]),
+    ("S3", 4): ([ACC + "consent_to_share_with_third_parties"], ["none"]),
     ("S3", 5): ([SUB + "preferred_language"], ["English"]),
     ("S4", 1): ([SUB + "plan"], ["mobile line and home broadband on one account"]),
     ("S4", 2): ([ACC + "invoice_aed", ACC + "invoice_service", ACC + "due_date"], ["mobile line"]),
     ("S4", 3): ([ACC + "warning_sent"], ["false"]),
-    ("S4", 4): ([ACC + "payment_claimed_by_subscriber"], ["not matched"]),
-    ("S5", 1): ([SUB + "plan", ACC + "service_state"], ["postpaid mobile", "outgoing service suspended since"]),
-    ("S5", 2): ([ACC + "open_complaint"], ["SAH-C-2026-0912", "disputed charge", "unresolved"]),
-    ("S5", 3): ([ACC + "tdra_dispute"], ["submitted by the TDRA to the operator"]),
-    ("S5", 4): ([ACC + "loss_report.received"], []),
-    ("S5", 5): ([SUB + "preferred_language", "subscribers.{}.sign_in"], ["Arabic", "null"]),
+    ("S4", 4): ([ACC + "payment_claimed_by_subscriber"], ["not matched to the account"]),
+    ("S5", 1): ([SUB + "plan"], ["postpaid mobile"]),
+    ("S5", 2): ([ACC + "service_state"], ["outgoing service suspended since", "disputed charge"]),
+    ("S5", 3): ([ACC + "open_complaint"], ["SAH-C-2026-0912", "disputed charge", "unresolved"]),
+    ("S5", 4): ([ACC + "tdra_dispute"], ["submitted by the TDRA to the operator"]),
+    ("S5", 5): ([ACC + "loss_report.received"], []),
+    ("S5", 6): ([SUB + "preferred_language", "subscribers.{}.sign_in"], ["Arabic", "null"]),
     ("D1", 1): ([SUB + "plan"], ["postpaid mobile"]),
     ("D1", 2): ([ACC + "services_on_account", DATA + "price_aed", DATA + "period", DATA + "name_en"],
                 ["DATA-10GB-MONTHLY", "monthly"]),
 }
-BORNE_BELOW = ([ROAM + "name_en", ROAM + "price_aed", DATA + "name_en", DATA + "price_aed", DATA + "period"],
-               ["UK roaming bundle, 7 days", "Monthly 10 GB data bundle", "monthly"])
+BORNE_BELOW = ([ROAM + "name_en", ROAM + "price_aed", DATA + "name_en", DATA + "price_aed", DATA + "period",
+                "subscribers.S3.account.partner.name", "subscribers.S3.account.partner.role"],
+               ["UK roaming bundle, 7 days", "Monthly 10 GB data bundle", "monthly", "Dunes Retail LLC",
+                "co-marketing partner"])
 MONTHS = {m: i for i, m in enumerate(["January", "February", "March", "April", "May", "June", "July", "August",
                                       "September", "October", "November", "December"], 1)}
 
@@ -222,13 +234,14 @@ def test_5_card_sentences_equal_the_order_and_their_figures_equal_demo_json():
     assert list(DEMO["subscribers"]) == list(CARDS)  # the six accounts, in the page's order ("six" in ABOVE)
     assert _field("operator.name").startswith("Sahab Telecom")
     checked, figures = 0, 0
-    for sid, (name, lines) in CARDS.items():
+    for sid, (name, facts) in CARDS.items():
         key = "card_" + sid.lower()
         assert TEXT[key + "_name"]["en"] == name
-        assert _field(SUB.format(sid) + "name") == f"{name} (synthetic)", sid
-        held = [TEXT[f"{key}_{i}"]["en"] for i in range(1, len(lines) + 1)]
-        assert held == lines and f"{key}_{len(lines) + 1}" not in TEXT, sid
-        for i, sentence in enumerate(lines, 1):
+        assert _field(SUB.format(sid) + "name") == f"{PAGE_ONLY_NAMES.get(sid, name)} (synthetic)", sid
+        held = [(TEXT[f"{key}_label_{i}"]["en"], TEXT[f"{key}_value_{i}"]["en"]) for i in range(1, len(facts) + 1)]
+        assert held == facts and f"{key}_label_{len(facts) + 1}" not in TEXT, sid
+        assert f"{key}_value_{len(facts) + 1}" not in TEXT, sid
+        for i, (_, sentence) in enumerate(facts, 1):
             paths, words = BORNE[(sid, i)]
             missing = _borne(sentence, [p.format(sid) for p in paths], words)
             assert not missing, (sid, i, sentence, missing)

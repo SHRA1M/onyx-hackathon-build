@@ -1,0 +1,19 @@
+1 / at 1920 x 1080, measured: {"window": "1920x1080", "main_content_w": 1880, "grid_w": 1838, "form_w": 1880, "columns": 3, "rows": 2, "grid_bottom": 975, "bottom_row_top": 991, "gap_px": 16, "form_bottom": 1068, "window_h": 1080, "page_scrolls": false, "sideways_px": 0, "cards_scrolling_inside": ["S5"]}
+2 double click on Maryam: chat 95ac3b43 opened; top right line 'Maryam · Account S2 · made-up customer' (bold 'Maryam'); placed {"row_right": 1900, "whose_right": 1900, "whose_left": 1519, "change_right": 211, "same_line": true}
+3 Staff and back: chat 95ac3b43 is there; the line reads 'Maryam · Account S2 · made-up customer'
+4 Change customer: 6 cards ['S1', 'S2', 'S3', 'S4', 'S5', 'D1']; the line is empty
+5 one click on Rashid: picked (D1 marked), no chat started
+6 Start the chat: chat 0a7782b0 opened on D1; the line reads 'Rashid · Account D1 · made-up customer'
+7 Change customer, Enter on Salem's card: chat fdca6dcd opened; the line reads 'Salem · Account S1 · made-up customer'
+shot docs/report-back/order56-shots/customer-cards-en-1920x1080.png: {"sideways_px": 0, "page_scrolls": false, "page_h": 1080, "window_h": 1080, "dir": "", "cards_dir": "ltr", "cards_scrolling_inside": ["S5"]}
+shot docs/report-back/order56-shots/customer-cards-ar-1920x1080.png: {"sideways_px": 0, "page_scrolls": false, "page_h": 1080, "window_h": 1080, "dir": "rtl", "cards_dir": "ltr", "cards_scrolling_inside": ["S5"]}
+shot docs/report-back/order56-shots/customer-chat-1920x1080.png: {"sideways_px": 0, "page_scrolls": false, "page_h": 1080, "window_h": 1080, "dir": "ltr", "cards_dir": "ltr"}
+shot docs/report-back/order56-shots/customer-cards-en-1366x768.png: {"sideways_px": 0, "page_scrolls": false, "page_h": 768, "window_h": 768, "dir": "", "cards_dir": "ltr", "cards_scrolling_inside": ["S2", "S3", "S4", "S5", "D1"]}
+shot docs/report-back/order56-shots/customer-cards-ar-1366x768.png: {"sideways_px": 0, "page_scrolls": false, "page_h": 768, "window_h": 768, "dir": "rtl", "cards_dir": "ltr", "cards_scrolling_inside": ["S2", "S3", "S4", "S5", "D1"]}
+shot docs/report-back/order56-shots/customer-chat-1366x768.png: {"sideways_px": 0, "page_scrolls": false, "page_h": 768, "window_h": 768, "dir": "ltr", "cards_dir": "ltr"}
+shot docs/report-back/order56-shots/customer-cards-en-390x844.png: {"sideways_px": 0, "page_scrolls": true, "page_h": 3205, "window_h": 844, "dir": "", "cards_dir": "ltr", "cards_scrolling_inside": []}
+shot docs/report-back/order56-shots/customer-cards-ar-390x844.png: {"sideways_px": 0, "page_scrolls": true, "page_h": 3175, "window_h": 844, "dir": "rtl", "cards_dir": "ltr", "cards_scrolling_inside": []}
+shot docs/report-back/order56-shots/customer-chat-390x844.png: {"sideways_px": 0, "page_scrolls": false, "page_h": 844, "window_h": 844, "dir": "ltr", "cards_dir": "ltr"}
+failed loads: ['401 /staff/api/me'] (1 in all)
+console errors: 2; excused by order 44 v2's stop 2 ruling 2 (['/favicon.ico', '/staff/api/me']); any other: 0 []
+done: order 56 walk passed; 9 shots in docs/report-back/order56-shots

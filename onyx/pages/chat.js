@@ -78,8 +78,18 @@
     try { sessionStorage.removeItem(KEPT); } catch (e) { /* storage refused */ }
   }
 
+  // Final order 56: beside "Change customer", whose chat this is: "Maryam · Account S2 · made-up customer". The id is
+  // the one the chat's own view carries (a kept chat's too); the words are the cards' keys, in English.
+  function whose(id) {
+    const key = "card_" + String(id || "").toLowerCase() + "_name";
+    $("whose-name").textContent = id && Onyx.has(key) ? en(key) : "";
+    $("whose-rest").textContent = id && Onyx.has(key)
+      ? " · " + en("card_account") + " " + id + " · " + en("chat_whose_suffix") : "";
+  }
+
   function showChat(view) {
     maxChars = view.max_chars || maxChars;
+    whose(view.subscriber);
     $("start-form").hidden = true;
     $("chat").hidden = false;
     $("change-row").hidden = false;
@@ -127,6 +137,7 @@
     $("notice").replaceChildren();
     $("chat").hidden = true;
     $("change-row").hidden = true;
+    whose(null);
     $("lang").value = Onyx.lang();
     $("start-form").hidden = false;
   }
@@ -143,6 +154,19 @@
     });
   }
 
+  // Final order 56: a card is the name and "Account S2" on top, then the record's facts, each a grey label with its
+  // value under it. One click picks; a double click, or Enter while the card has the focus, picks and starts the chat
+  // through the form's own submit, as "Start the chat" does.
+  function pick(id) {
+    $("subscriber").value = id;
+    mark();
+  }
+
+  function go(id) {
+    pick(id);
+    if (!$("start-form").hidden) $("start-form").requestSubmit();
+  }
+
   function cards(ids) {
     $("cards-above").textContent = en("cards_above");
     $("cards-below").textContent = en("cards_below");
@@ -151,13 +175,20 @@
       const card = Onyx.el("button", "card");
       card.type = "button";
       card.dataset.id = id;
-      card.append(Onyx.el("span", "card-name", en(key + "_name")),
+      const head = Onyx.el("span", "card-head");
+      head.append(Onyx.el("span", "card-name", en(key + "_name")),
                   Onyx.el("span", "card-account", en("card_account") + " " + id));
-      for (let i = 1; Onyx.has(key + "_" + i); i++) card.append(Onyx.el("span", "card-line", en(key + "_" + i)));
-      card.addEventListener("click", () => {
-        $("subscriber").value = id;
-        mark();
-      });
+      card.append(head);
+      for (let i = 1; Onyx.has(key + "_label_" + i); i++) {
+        const fact = Onyx.el("span", "card-fact");
+        fact.append(Onyx.el("span", "card-label", en(key + "_label_" + i)),
+                    Onyx.el("span", "card-value", en(key + "_value_" + i)));
+        card.append(fact);
+      }
+      // A press of Enter (or Space) on the focused card reaches the page as a click with no mouse count (detail 0):
+      // it starts the chat. A mouse click only picks. No keydown handler here: order 34 keeps the one on the message box.
+      card.addEventListener("click", (event) => (event.detail === 0 ? go(id) : pick(id)));
+      card.addEventListener("dblclick", () => go(id));
       return card;
     }));
     $("subscriber").addEventListener("change", mark);
