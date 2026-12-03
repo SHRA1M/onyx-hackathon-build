@@ -166,7 +166,7 @@ def test_3_staff_address_with_a_listed_chat_opens_it_and_the_fragment_is_removed
     page.wait_for_function("() => document.querySelectorAll('#case-details article').length > 0", timeout=5000)
     shown = page.evaluate("""() => ({hash: location.hash, href: location.href,
       cases: [...document.querySelectorAll('#case-details h3')].map((e) => e.textContent)})""")
-    expected = [c["id"] for c in app.chats[chat].snapshot["cases"]]
+    expected = ["Case " + str(c["number"]) for c in app.chats[chat].snapshot["cases"]]  # final order 63
     assert shown["hash"] == "" and "#" not in shown["href"] and shown["cases"] == expected
     print(f"\n/staff#chat={chat}: case view open with {shown['cases']}; address now {shown['href']}")
     ctx.close()

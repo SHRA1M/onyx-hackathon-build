@@ -57,11 +57,11 @@ def test_2_a_handover_tile_shows_three_lines_and_the_box_leads_with_why_and_the_
     assert case["kind"] == "handover" and case["clause_ids"], case
     tile = page.evaluate("""() => [...document.querySelectorAll('#cases li')].map((e) =>
       [...e.children].map((c) => c.textContent))""")
-    lines = next(t for t in tile if t[2] == word("case_number").replace("{id}", case["id"]))
+    lines = next(t for t in tile if t[2] == word("case_number").replace("{n}", str(case["number"])))  # order 63
     assert lines[0] == "Maryam · Account S2 · English"
     assert lines[1] == word("case_why_handover") == ("Handed to a person. The AI has stopped; the customer is waiting "
                                                       "for you.")
-    assert lines[2] == "Case " + case["id"] and lines[3] == word("open_case")
+    assert lines[2] == "Case " + str(case["number"]) and lines[3] == word("open_case")  # order 63
     assert "S2 en," not in " ".join(lines)  # the old code line is gone
 
     page.locator("#cases li button").last.click()

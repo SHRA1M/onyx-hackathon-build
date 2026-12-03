@@ -1,0 +1,20 @@
+Final order 63, step 1 fit check, 2026-12-03T21:54Z
+1. branch head c3d8e26306b7124bc52df38a21b383a8fba5e81b (final-staff-adviser-layout); origin/final e029271a5ead04fd1f98fd3913df459c12a8e7d5; PR #75 OPEN head c3d8e26306b7124bc52df38a21b383a8fba5e81b; git status: 0 changed paths (clean)
+2. sha256 before: docs/report-back/order63/sha256-before.txt
+3. _snap: onyx/server.py:384. Called from _new_chat (server.py:367, under App.create_lock, the chat not yet listed) and from _run's finally (server.py:407, under that chat's own chat.lock). Two different chats hold two different locks, so two chats CAN run _snap at the same time; no shared lock covers it. The counter gets its own small lock.
+4. Chats do not survive a restart: server.py:227 '        self.chats: dict[str, Chat] = {}' in App.__init__; no code reads chats back from disk (grep 'self.chats\[' finds only the line that adds one, server.py:368).
+5. Case id shown to staff:
+   - tile: onyx/pages/staff.js:201 Onyx.T("case_number").replace("{id}", c.id)  (page_text.json:132 "Case {id}")
+   - case box heading: onyx/pages/staff.js:135 box.append(el("h3", "", c.id))
+   - closed-case line: onyx/pages/staff.js:67-68 {id} in closed_case_line (page_text.json:90 "{id}, {kind}: closed by ...")
+   - outcome / notice after release, refuse, close: staff.js:252-261 shows done, case_closed ('Case closed.'), or the gate's reason; none draws the case id
+   - adviser desk: adviser.js:19 draws its rows with Onyx.caseRow (staff.js:198), the same tile; adviser.js and common.js draw no case id of their own
+6. Customer page: grep 'case|C-' in customer.html and chat.js: no line. The customer page shows no case id.
+7. Tests and walks that pin the shown case text:
+   - tests/test_staff_plain_61.py:60 and :64 (tile reads 'Case ' + case id)
+   - tests/test_adviser_desk_chats_40c.py:168-170 (case box h3 texts == the snapshot's case ids)
+   - tests/test_closed_cases_number_48.py:123-124, :162, :179 (closed line starts with the case id)
+   - scripts/walk_adviser_desk_chats_40c.py:54, scripts/shots_close_case_46.py:40, scripts/shots_closed_cases_48.py: read h3 / closed lines but only print them, assert no id text; not run by this order
+   - case_number: only test_staff_plain_61.py; closed_case_line: no test names the key
+   - 'C-1' sent in request bodies (test_server_25a, test_words_buttons_25b1, test_adviser_desk_40, ...): requests keep the session id, unchanged
+8. scripts/build_judges_42.py quotes onyx/server.py lines 44, 139, 140, 141, 142 (build_judges_42.py:785-792). All are above App (server.py:205); the change is below them.

@@ -62,10 +62,15 @@
     return form;
   }
 
+  // Final order 63: the case's running number across all chats, from the server ("Case 2"). Display only.
+  function caseNumber(c) {
+    return Onyx.T("case_number").replace("{n}", String(c.number));
+  }
+
   function closedLine(c) {  // every value as text, never as page code
     const time = new Date(c.time).toISOString().slice(0, 16).replace("T", " ");
-    const values = {id: c.id, kind: c.kind, person: c.person, time: time, note: c.note};
-    const line = Onyx.T("closed_case_line").replace(/\{(id|kind|person|time|note)\}/g, (_, k) => values[k]);
+    const values = {n: String(c.number), kind: c.kind, person: c.person, time: time, note: c.note};  // order 63
+    const line = Onyx.T("closed_case_line").replace(/\{(n|kind|person|time|note)\}/g, (_, k) => values[k]);
     const item = el("li", "", line);
     item.dir = "auto";
     return item;
@@ -132,7 +137,7 @@
 
   function caseBlock(c) {
     const box = el("article", "case verdict-" + c.verdict);  // 25b-2: the verdict colour
-    box.append(el("h3", "", c.id));
+    box.append(el("h3", "", caseNumber(c)));  // final order 63: the staff number; requests below keep c.id
     // Final order 61: first why the case is here, then the law behind it (each clause a link to its source), then the
     // fields as before, then the code's own reasons, word for word, in a fold that starts closed.
     const why = el("div", "case-why");
@@ -150,7 +155,9 @@
     const reasons = el("ul");
     c.reasons.forEach((r) => { const li = el("li", "", r); li.dir = "auto"; reasons.append(li); });
     const fold = el("details", "code-reasons");
-    fold.append(el("summary", "", Onyx.T("case_code_reasons")), reasons);
+    // Final order 63: the fold's first line names the case's id in the chat's log, so "Case 2" traces to its record.
+    fold.append(el("summary", "", Onyx.T("case_code_reasons")),
+                el("p", "case-log-id", Onyx.T("case_log_id").replace("{id}", c.id)), reasons);
     box.append(why, law, dl([["field_kind", c.kind], ["field_act", c.verb + " " + c.target],
                              ["field_verdict", c.verdict], ["field_proposal_quote", c.proposal_quote || ""]]), fold);
     // Final order 25b-1, C.1: a button only when the server's field is true; otherwise the matching line.
@@ -198,7 +205,7 @@
   function caseRow(c, onOpen) {
     const item = el("li");
     item.append(el("strong", "case-who", whoLine(c)), el("span", "case-why-line", plainLine(c)),
-                el("span", "case-number", Onyx.T("case_number").replace("{id}", c.id)));
+                el("span", "case-number", caseNumber(c)));
     const open = el("button", "plain", Onyx.T("open_case"));  // final order 25b-2: class names only
     open.type = "button";
     open.addEventListener("click", () => onOpen(c));

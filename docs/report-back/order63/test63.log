@@ -1,0 +1,8 @@
+tests/test_case_numbers_63.py | 1 failed, 6 passed in 18.49s
+tests/test_staff_plain_61.py | 11 passed in 18.39s
+tests/test_adviser_desk_chats_40c.py | 6 passed in 20.73s
+tests/test_closed_cases_number_48.py | 4 passed in 33.47s
+CHUNK DONE
+--- re-run after fixing test 2's own check (chat 1's bill answer is an act by care) ---
+tests/test_case_numbers_63.py | 7 passed in 29.16s
+CHUNK DONE
