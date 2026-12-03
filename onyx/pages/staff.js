@@ -142,9 +142,21 @@
     }
   }
 
+  // Final order 57: the bold line that leads a case tile: the customer's name from the account card's key (as the
+  // customer page reads it), the account and the chat's language. No name key for the account: the name is left out.
+  function whoLine(c) {
+    const key = "card_" + String(c.subscriber).toLowerCase() + "_name";
+    const parts = [Onyx.T("card_account") + " " + c.subscriber, Onyx.T(c.lang === "ar" ? "case_lang_ar" : "lang_en")];
+    if (Onyx.has(key)) parts.unshift(Onyx.T(key));
+    return parts.join(" · ");
+  }
+
   // Final order 40c: the one drawing of a case row, used by this page and the adviser desk; `onOpen` is what "Open" does.
+  // Final order 57: a tile, led by the bold line; under it the row's line as it was, then "Open".
   function caseRow(c, onOpen) {
-    const item = el("li", "", c.subscriber + " " + c.lang + ", " + c.id + ": " + c.kind + ", " + c.verb + " ");
+    const item = el("li");
+    item.append(el("strong", "case-who", whoLine(c)),
+                c.subscriber + " " + c.lang + ", " + c.id + ": " + c.kind + ", " + c.verb + " ");
     const open = el("button", "plain", Onyx.T("open_case"));  // final order 25b-2: class names only
     open.type = "button";
     open.addEventListener("click", () => onOpen(c));
@@ -297,6 +309,12 @@
     $("sign-out").addEventListener("click", async () => {
       await Onyx.call("POST", "/staff/api/sign_out", {});
       signedOut();
+    });
+    // Final order 57: "All cases" hides the case view and shows the full grid. It sends nothing; the case stays open on
+    // the server, and opening a tile shows it again.
+    $("all-cases").addEventListener("click", () => {
+      chatId = null;
+      $("case-view").hidden = true;
     });
     $("reply-form").addEventListener("submit", async (event) => {
       event.preventDefault();

@@ -47,8 +47,8 @@ DESK_CHECK = """() => {
           sideways: document.documentElement.scrollWidth > document.documentElement.clientWidth};
 }"""
 
-STAFF_CHECK = """() => ({link: [document.querySelector('.page-link a').textContent,
-                         document.querySelector('.page-link a').getAttribute('href')],
+STAFF_CHECK = """() => ({link: document.querySelector('.page-link a') ? [document.querySelector('.page-link a').textContent,
+                         document.querySelector('.page-link a').getAttribute('href')] : null,  // final order 57: gone
   desk_shown: !document.querySelector('#desk').hidden,
   cases_listed: document.querySelectorAll('#cases li').length,
   page_taller_than_window: document.documentElement.scrollHeight > innerHeight,
