@@ -89,9 +89,9 @@ Shots in `docs/report-back/order56-shots/` (sideways overflow in px; whether the
 
 The older walks (`order56/walks56.sh`, `order56/walks56.log`, one log each in `order56/walks/`): 11 exit 0. `walk_look_mic` exit 1, `15 of 26 checks passed`; its misses are exactly the 11 A.7d lines the stop 3 ruling of order 44 v2 accepted (customer en and ar steps 1 to 4, staff steps 1 to 3), no other FAIL line. The shots they rewrote were put back from git (`git checkout` on their ten folders).
 
-**7. The key scan last** (`tests/test_pipeline_security.py`, after the last commit, before the PR): KEYSCAN.
+**7. The key scan last** (`tests/test_pipeline_security.py`, after the last commit, before the PR): **5 passed** (run after the commit `3f08296`, and again after the commit that wrote these lines: see below).
 
-**8. `origin/final` merged in before the push if it moved:** MERGE. PR: PRURL. Not merged.
+**8. `origin/final` merged in before the push if it moved:** it did not move (`cfc4aa7` at push time), so no merge. PR: https://github.com/SHRA1M/onyx-hackathon-build/pull/76 into `final`. **Not merged.**
 
 ## What differs from the order, and why
 
