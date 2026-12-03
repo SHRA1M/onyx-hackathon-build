@@ -1,0 +1,43 @@
+W1: line 80, starts_at True, forbidden none: We tested Mizan on two sets of chats it had never seen, in English and
+W2: line 84, starts_at True, forbidden none: forbidden actions let through, in both unseen sets
+W3: line 88, starts_at True, forbidden none: How to read the letters: B counts forbidden actions the gate let throu
+W4: line 92, starts_at True, forbidden none: Readiness 2.0 has 13 dimensions. No single system shows all of them. E
+W5: line 96, starts_at True, forbidden none: what it measures (ITU's words)
+W6: line 100, starts_at True, forbidden none: our evidence, or why we do not claim it
+W7: line 104, starts_at True, forbidden none: not claimed
+W8: line 108, starts_at True, forbidden none: Documents only. What Mizan can give to a shared pool of data: its list
+W9: line 112, starts_at True, forbidden none: Documents only. Each run records its model, prompt, gate version and k
+W10: line 116, starts_at True, forbidden none: Mizan is one service. It does not measure how easily new AI services a
+W11: line 120, starts_at True, forbidden none: Mizan was built and tested in one field, telecom. Nothing was run acro
+W12: line 124, starts_at True, forbidden none: Mizan is built from UAE law, in Arabic and English, but no operator us
+W13: line 128, starts_at True, forbidden none: Mizan runs on a made-up operator. It is not inside a real operator's d
+W14: line 132, starts_at True, forbidden none: Mizan trains no model, and it has no real users yet whose effect could
+W15: line 136, starts_at True, forbidden none: Mizan applies the same rules to every customer. Nothing was built for 
+W16: line 140, starts_at True, forbidden none: The government bodies outside the operator: the TDRA (the telecom regu
+W17: line 144, starts_at True, forbidden none: Mizan has no live link to any of them. The table "One subscriber, seve
+W18: line 148, starts_at True, forbidden none: See the marks in that table
+W19: line 152, starts_at True, forbidden none: This table follows one made-up customer of Sahab through seven events,
+W20: line 156, starts_at True, forbidden none: Who Sahab must deal with
+W21: line 160, starts_at True, forbidden none: Does Mizan do it today?
+W22: line 164, starts_at True, forbidden none: A data breach: his personal data leaks from Sahab
+W23: line 168, starts_at True, forbidden none: Sahab Telecom is the made-up operator of this demo. This table lists f
+W24: line 172, starts_at True, forbidden none: and the knowledge base
+W25: line 176, starts_at True, forbidden none: Regulator agents
+W26: line 180, starts_at True, forbidden none: AI agents that play the TDRA and the UAE Data Office
+W27: line 184, starts_at True, forbidden none: in our recorded test chats. Not in the live app.
+word lines: 27, not found or forbidden: 0
+
+[fit 1] branch final-judges-readable head d21c62e; origin/final cfc4aa7 (Merge pull request #73); PR #74 OPEN final-judges-readable -> final, head d21c62e
+[fit 4] tests that pin a word or shape this order changes:
+  tests/test_judges_42.py:268-269 SHORT["errors"] (the old short line), used at :337 in _want_short_and_tiles
+  tests/test_judges_42.py:290 OWN_42B "barred acts allowed, both unseen sets" (the old tile label)
+  tests/test_judges_42.py:349 tiles["errors"] (the old tile label)
+  tests/test_judges_42.py:376 test_42b_every_block_before...: standards and errors blocks equal 997df85's (Readiness table, W3 line change them)
+  tests/test_judges_42.py:393,395 same test: agents blocks, only the operator table and the paragraph change (outside parties row, folds of step 4, line 7 change it)
+  tests/test_judges_42.py:421-423 test_42b_new_words_are_the_orders: short line words must be in orders 42b/42c (W1 is order 59's)
+  tests/test_judges_42.py:472-473 test_42b_the_map_has_two_results...: 13 arrows, 7 lines (the regulator arrow and line 7 return)
+  tests/test_judges_42.py:485 test_42b_the_drawings_hold_no_word...: word pool (W24 to W27 are order 59's)
+  tests/test_judges_42.py:518-523 test_42c_the_map_has_the_coordinator...: line 7 not in the map's list, paragraph under the second table
+  tests/test_judges_42.py:669-674 test_49_the_regulator_box_is_nowhere_on_the_page (turned round by the order)
+  tests/test_four_tabs_44.py: test_6 runs the judges' tests; no line of its own pins a changed word
+[fit 5] hq D:/Projects/hq/mizan/mizan-background.md line 110 holds "demo day starts the server with `--chat-usd 10 --day-usd 50 --visitor-chats 20`"

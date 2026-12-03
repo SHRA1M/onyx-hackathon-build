@@ -105,6 +105,8 @@ ul.cell li { margin: 0 0 0.35rem; }
 .map .box.allow { stroke: var(--allow); stroke-width: 2.5; }
 .map .box.hold { stroke: var(--hold); stroke-width: 2.5; }
 .map .box.log { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.map .box.reg { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.map .ln.dash { stroke-dasharray: 5 4; }
 .map .t.gates { fill: var(--navy); }
 .map .t.allow { fill: var(--allow); }
 .map .t.hold { fill: var(--hold); }
@@ -122,4 +124,10 @@ h2 { font-size: 1.3rem; }
   #menu ul { display: flex; padding: 0; white-space: nowrap; }
   #menu li.break { border-top: 0; border-left: 1px solid var(--line); margin: 0.4rem 0.2rem; height: auto; }
   main { padding: 0.8rem 0.8rem 2rem; }
+}
+/* Final order 59, step 6: on a phone the row of seven Y.3172 boxes is not squeezed; each box keeps 7rem and the row
+   scrolls sideways inside its own frame, so the page itself does not. */
+@media (max-width: 48rem) {
+  .y3172 { overflow-x: auto; padding-bottom: 0.3rem; }
+  .y3172 .node { flex: 0 0 7rem; min-width: 7rem; }
 }

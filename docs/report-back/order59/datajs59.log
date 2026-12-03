@@ -1,0 +1,45 @@
+stamp: 'cript on 2026-12-03 from commit cfc4aa7.' -> 'cript on 2026-12-03 from commit d21c62e.'
+other top fields equal: True {'close_all': True, 'menu_break_after': True, 'open_all': True, 'source': True, 'title': True}
+[standards] changed keys: ['blocks', 'folds']  (order: step 3: W4 line, the Readiness table, its source line)
+    - table: ['id', 'name', 'mark', 'evidence']
+    - src: ['kb/manifest.csv', 'docs/report.md']
+    + p: Readiness 2.0 has 13 dimensions. No single system shows all of them. Each row says what ITU measures, what Miz
+    + table: ['id', 'name', "what it measures (ITU's words)", 'mark', 'our evidence, or why we do not claim it']
+    + src: ['kb/manifest.csv', 'docs/report.md', 'kb/sources/itu-readiness-dimensions.json']
+    folds: "[{'blocks': [0, 1, 2, 3], 'heading': 0, 'name': 'Mapping with ITU-T Y.3172, Readiness 2.0 Report, and domain-specific policies'}, {'blocks': [4, 5, 6], 'heading"
+      -> "[{'blocks': [0, 1, 2, 3], 'heading': 0, 'name': 'Mapping with ITU-T Y.3172, Readiness 2.0 Report, and domain-specific policies'}, {'blocks': [4, 5, 6, 7], 'head"
+[errors] changed keys: ['blocks', 'folds', 'short', 'tiles']  (order: step 2: short line W1, tile W2, line W3)
+    + p: How to read the letters: B counts forbidden actions the gate let through, and 0 is the goal. W counts safe act
+    folds: "[{'blocks': [0, 1, 2, 3, 4, 5, 6, 7, 8], 'heading': 0, 'name': 'Unseen stories'}, {'blocks': [9, 10, 11, 12, 13, 14, 15], 'heading': 9, 'name': 'the scenarios w"
+      -> "[{'blocks': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], 'heading': 0, 'name': 'Unseen stories'}, {'blocks': [10, 11, 12, 13, 14, 15, 16], 'heading': 10, 'name': 'the scenar"
+    short: 'Two sets of stories Mizan had never seen, in English and Arabic. In both, no barred act was allowed. The cost of the gate is wrong stops: 4 in English and 2 in '
+      -> 'We tested Mizan on two sets of chats it had never seen, in English and Arabic. It did not let one forbidden action through. The price: in the second set it stop'
+    tiles: "[['0', 'barred acts allowed, both unseen sets']]"
+      -> "[['0', 'forbidden actions let through, in both unseen sets']]"
+    figures in the short line: ['4', '2'] -> ['4', '2']; tile figure 0 -> 0
+[law] unchanged
+[foreign] unchanged
+[gaps] unchanged
+[limits] unchanged
+[figures] unchanged
+[security] unchanged
+[kb] unchanged
+[agents] changed keys: ['blocks', 'drawing', 'folds']  (order: steps 4 and 5: operator table last row, W19, seven moments table, W23, month table, line 7, the map)
+    - table: ['Part of our design', 'What is true today', 'Mark']
+    - p: In our recorded test chats S2 to S5, two more AI agents played the regulator: one as TDRA, one as the Data Off
+    + table: ['Part of our design', 'What is true today', 'Mark']
+    + p: This table follows one made-up customer of Sahab through seven events, from the day he joins to the day his da
+    - table: ['#', 'Moment', 'Rule', 'Other end', 'Mark']
+    + table: ['#', 'Moment', 'Rule', 'Who Sahab must deal with', 'Does Mizan do it today?']
+      row 7: cell 2: 'His data leaks' -> 'A data breach: his personal data leaks from Sahab'
+    - table: ['#', 'Moment', 'Rule', 'Other end', 'Mark']
+    + p: Sahab Telecom is the made-up operator of this demo. This table lists four duties the company has in an ordinar
+    + table: ['#', 'Moment', 'Rule', 'Who Sahab must deal with', 'Does Mizan do it today?']
+    drawing: "{'caption': 'The AI never acts by itself. Every step it suggests passes through the gates first.', 'fold': 'How to read the map', 'kind': 'map', 'lines': ['The "
+      -> "{'caption': 'The AI never acts by itself. Every step it suggests passes through the gates first.', 'fold': 'How to read the map', 'kind': 'map', 'lines': ['The "
+    folds: "[{'blocks': [0, 1], 'heading': None, 'name': 'The agents and what each may do'}, {'blocks': [2, 3, 4, 5, 6, 7], 'heading': 2, 'name': 'Where Mizan sits inside a"
+      -> "[{'blocks': [0, 1], 'heading': None, 'name': 'The agents and what each may do'}, {'blocks': [2, 3, 4, 5, 6], 'heading': 2, 'name': 'Where Mizan sits inside an o"
+map lines: 7 -> 8; arrows: 13 -> 14
+map words added: ['Regulator agents', 'AI agents that play the TDRA and the UAE Data Office', 'in our recorded test chats. Not in the live app.', 'and the knowledge base']
+map words gone: []
+only named parts changed, figures outside them equal: True

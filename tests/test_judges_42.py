@@ -263,10 +263,30 @@ ORDER42B = GEN.HQ / "final-order-42b-judges-page-short-lines-and-drawings-2026-1
 ORDER42C = GEN.HQ / "final-order-42c-judges-page-iyas-look-2-2026-12-02.md"
 RULING42C = GEN.HQ / "final-order-42c-stop-1-ruling-2026-12-02-fable.md"
 MAP_SOURCE = GEN.HQ / "judges-map-source-2026-12-01.html"
+ORDER59 = GEN.HQ / "final-order-59-judges-page-plain-words-2026-12-03.md"
+
+
+def _w59() -> dict[int, str]:
+    """Final order 59's "The words": the line after each "Wn:" heading, read from the order here, not through the script
+    (where the hq folder is absent, the script's own table stands in)."""
+    if not ORDER59.exists():
+        return {n: t for n, (_, t) in GEN._W59.items()}
+    lines = ORDER59.read_text(encoding="utf-8").splitlines()
+    out = {}
+    for i, line in enumerate(lines):
+        m = re.match(r"^W(\d+)", line)
+        if m:
+            out[int(m.group(1))] = next(x for x in lines[i + 1:] if x.strip()).strip()
+    assert sorted(out) == list(range(1, 28))
+    return out
+
+
+W59 = _w59()
 SHORT = {
     "standards": "Mizan is mapped node by node to ITU-T Y.3172. {}",
-    "errors": "Two sets of stories Mizan had never seen, in English and Arabic. In both, no barred act was allowed. The "
-              "cost of the gate is wrong stops: {} in English and {} in Arabic, in the second set.",
+    "errors": "We tested Mizan on two sets of chats it had never seen, in English and Arabic. It did not let one forbidden "
+              "action through. The price: in the second set it stopped a safe action by mistake {} times in English and "
+              "{} times in Arabic.",  # final order 59, W1
     "law": "Mizan follows {} UAE instruments it has verified, cut into {} clauses, {} of them with Arabic.",
     "foreign": "Where UAE law has a gap, this page names the foreign rule that sits beside it. A foreign rule is a design "
                "basis in the code, or in the documents only. {}",
@@ -287,7 +307,7 @@ OWN_42B = ["Open all", "Close all", "The table is in the first fold below.", "Ho
            "not sent; a person handles it",
            "Two results: Allow sends it. Hold or Block stops it, and a person on the staff page handles it. A hold waits "
            "for the person's yes or no. A block is never sent as the AI wrote it.",
-           "barred acts allowed, both unseen sets", "UAE instruments verified", "gaps in the law", "spotted during the chat",
+           "forbidden actions let through, in both unseen sets", "UAE instruments verified", "gaps in the law", "spotted during the chat",
            "stopping points caught", "random proposals allowed", "clauses handed to the AI, unseen questions",
            "controls in place", "not built, listed below", "documents", "handed to the AI", *FOLD_NAMES.values()]
 
@@ -346,7 +366,7 @@ def _want_short_and_tiles() -> tuple[dict[str, str], dict[str, list[list[str]]]]
         "agents": SHORT["agents"].format(_one(b["agents"], "Mizan is not the agents."), len(live), ", ".join(live)),
     }
     tiles = {
-        "errors": [["0", "barred acts allowed, both unseen sets"]],
+        "errors": [["0", "forbidden actions let through, in both unseen sets"]],  # final order 59, W2
         "law": [[law[2], "UAE instruments verified"], [law[3], "clauses"], [law[4], "with Arabic"]],
         "gaps": [["15", "gaps in the law"], [str(len(linked)), "foreign rules that cover them"]],
         "figures": [[f"{caught} of {stops}", "places where the gate can stop a step: all tested, all caught"],
@@ -373,6 +393,13 @@ def test_42b_every_block_before_the_order_is_still_there_in_order_inside_a_fold(
     itu = now["standards"].index({"t": "h", "text": "ITU's reference code"})
     t = next(n for n in range(itu, len(now["standards"])) if now["standards"][n]["t"] == "table")
     now["standards"][t] = {**now["standards"][t], "rows": now["standards"][t]["rows"][2:]}
+    # final order 59, steps 2 and 3: W3 and W4 are new lines; the Readiness table and its source line are rewritten
+    # (pinned by test_59_...); everything else in the two sections stays as before
+    now = {sid: [x for x in bl if not (x["t"] == "p" and x["text"] in (W59[3], W59[4]))] for sid, bl in now.items()}
+    r13 = now["standards"].index({"t": "h", "text": "All 13 Readiness 2.0 dimensions"})
+    assert before["standards"][r13] == now["standards"][r13]
+    assert now["standards"][r13 + 1]["columns"] == ["id", "name", W59[5], "mark", W59[6]]
+    now["standards"][r13 + 1:r13 + 3] = before["standards"][r13 + 1:r13 + 3]
     for sid in ["standards", "errors", "law", "limits", "security", "kb"]:
         assert before[sid] == now[sid], sid
     # order 42c, step 2: the two gap-figure lines leave the Gaps list, two rows and one source leave Figures
@@ -389,10 +416,15 @@ def test_42b_every_block_before_the_order_is_still_there_in_order_inside_a_fold(
     assert [b["t"] for b in fn] == ["h", "p", "rules", "src", "ul"] and fn[0] == fb[0] and fn[4] == fb[3]
     assert fn[3]["paths"] == ["onyx/data/gaps.json", "kb/manifest.csv", "kb/local-sources.json", "onyx/gate.py"]
     # step 5: in Agents and reuse, only the operator table and the paragraph under it change
+    # final order 59, steps 4 and 5: the paragraph under it leaves (line 7 is back in the map's list), W19 and W23 are
+    # new lines, and the seven moments' and the month's tables change their headings (and row 7's event)
     ab, an = before["agents"], SECTIONS["agents"]["blocks"]
+    an = [x for x in an if not (x["t"] == "p" and x["text"] in (W59[19], W59[23]))]
+    [gone_p] = [i for i, x in enumerate(ab) if x["t"] == "p" and x["text"].startswith("The TDRA agent and the Data Office")]
+    ab = ab[:gone_p] + ab[gone_p + 1:]
     assert len(ab) == len(an)
     changed = [i for i, (x, y) in enumerate(zip(ab, an)) if x != y]
-    assert [an[i]["t"] for i in changed] == ["table", "p"] and changed[1] == changed[0] + 1
+    assert [an[i]["t"] for i in changed] == ["table", "table", "table"] and changed[0] == gone_p - 1
     for s in PAGE["sections"]:
         folded = [i for f in s["folds"] for i in f["blocks"]]
         assert s["lead"] + folded == list(range(len(s["blocks"]))), s["id"]  # each block once, none moved
@@ -418,7 +450,8 @@ def test_42b_short_lines_and_tiles_equal_the_order_and_their_cells():
 
 @needs_hq
 def test_42b_new_words_are_the_orders():
-    order = re.sub(r"\s+", " ", ORDER42B.read_text(encoding="utf-8") + " " + ORDER42C.read_text(encoding="utf-8"))
+    order = re.sub(r"\s+", " ", ORDER42B.read_text(encoding="utf-8") + " " + ORDER42C.read_text(encoding="utf-8") + " " +
+                   ORDER59.read_text(encoding="utf-8"))  # final order 59: W1 and W2 replace two of 42b's texts
     order = order.replace("**", "")
     for words in OWN_42B + [p for t in SHORT.values() for p in t.split("{}") if p.strip(" .")]:
         assert words.strip() in order, words
@@ -468,9 +501,9 @@ def test_42b_the_map_has_two_results_and_the_counted_numbers():
     assert "Hold or Block" in texts and "Block" not in texts and "never sent" not in texts and "Hold" not in texts
     assert "Library" not in texts and "Knowledge base" in texts
     assert f"{len(ch)} clauses, {len({c['document_id'] for c in ch})} documents" in texts
-    # final order 49: the dashed regulator box's arrow is off the map (14 arrows before), and line 7 of the 8
-    assert "var(--block)" not in d["svg"] and d["svg"].count('marker-end="url(#ar)"') == 13
-    assert d["fold"] == "How to read the map" and len(d["lines"]) == 7
+    # final order 59: the dashed regulator box's arrow is back on the map (13 without it), and line 7 of the 8
+    assert "var(--block)" not in d["svg"] and d["svg"].count('marker-end="url(#ar)"') == 14
+    assert d["fold"] == "How to read the map" and len(d["lines"]) == 8
     css = (JUDGES / "judges.css").read_text(encoding="utf-8")
     assert "--allow: #1a7f37; --hold: #914f2f;" in css  # onyx/pages/page.css's own (fit check 7)
     y = SECTIONS["standards"]["drawing"]
@@ -516,11 +549,10 @@ def test_42c_the_map_has_the_coordinator_in_the_middle_and_five_numbered_arrows(
         assert words in texts, words
     assert d["lines"][0] == "The customer writes. The coordinator, plain code, takes the message."
     blocks = SECTIONS["agents"]["blocks"]
-    # final order 49: line 7 is off the map's list; its sentence stays once, as the paragraph under the second table
+    # final order 59: line 7 is back in the map's list, the seventh of eight, and is not shown a second time
     line7 = [b["text"] for b in blocks if b["t"] == "p" and b["text"].startswith(REGULATOR_LINE[:60])]
-    assert line7 == [REGULATOR_LINE] and not any(x.startswith(REGULATOR_LINE[:60]) for x in d["lines"])
-    tables = [i for i, b in enumerate(blocks) if b["t"] == "table"]
-    assert blocks[tables[1] + 1] == {"t": "p", "text": REGULATOR_LINE}
+    assert line7 == [] and [x for x in d["lines"] if x.startswith(REGULATOR_LINE[:60])] == [REGULATOR_LINE]
+    assert d["lines"][6] == REGULATOR_LINE
     assert not any(b.get("text", "").startswith("The TDRA agent and the Data Office agent exist only") for b in blocks)
 
 
@@ -666,16 +698,22 @@ def test_49_every_document_name_links_to_its_manifest_url_and_the_two_plain_entr
     assert 'a.target = "_blank"; a.rel = "noopener noreferrer"' in js
 
 
-def test_49_the_regulator_box_is_nowhere_on_the_page():
+def test_49_the_regulator_box_is_back_on_the_map():
+    # final order 59, step 5 (Iyas, 2026-12-03, reversing order 49): the dashed box, its dashed arrow and its words return
     for f in JUDGES.iterdir():
         if f.is_file():
-            assert "Regulator agents:" not in f.read_text(encoding="utf-8"), f.name
+            assert "Regulator agents:" not in f.read_text(encoding="utf-8"), f.name  # the old one-line wording stays gone
     svg = SECTIONS["agents"]["drawing"]["svg"]
-    assert "Regulator agents" not in svg and "play TDRA" not in svg and "stroke-dasharray:5 4" not in svg
-    # final order 58: the dash moved from the shape's style to the class "log" in judges.css; one dashed box, the Log
+    texts = re.findall(r">([^<]+)<", svg)
+    assert texts.count(W59[25]) == 1 and texts.count(W59[26]) == 1 and texts.count(W59[27]) == 1
+    assert svg.count('<rect class="box reg" x="210" y="30" width="380" height="84"') == 1
+    assert svg.count('<line class="ln dash" x1="400" y1="114" x2="400" y2="146" marker-end="url(#ar)"/>') == 1
+    css = (JUDGES / "judges.css").read_text(encoding="utf-8")
+    assert ".map .box.reg { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 6 4; }" in css
+    assert ".map .ln.dash { stroke-dasharray: 5 4; }" in css
+    # final order 58: the dash moved from the shape's style to the class "log" in judges.css; the Log's outline stays
     assert svg.count('class="box log"') == 1 and '<rect class="box log" x="20" y="480" width="970"' in svg and \
-        ".map .box.log { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 6 4; }" in \
-        (JUDGES / "judges.css").read_text(encoding="utf-8")  # the Log's dashed outline stays
+        ".map .box.log { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 6 4; }" in css
 
 
 # --- final order 58: no style is written on an element (the server's content security header refuses those) ---------
@@ -692,3 +730,85 @@ def test_58_no_style_on_an_element_and_a_second_run_is_the_same(builds):
     css = (JUDGES / "judges.css").read_text(encoding="utf-8")
     for cls in ["coord", "gates", "allow", "hold", "log"]:  # the five boxes that showed black when served
         assert f'class="box {cls}"' in SECTIONS["agents"]["drawing"]["svg"] and f".map .box.{cls} {{" in css, cls
+
+
+# --- final order 59: the judges' page says its hard parts in plain words ---------------------------------------------
+
+def test_59_every_new_text_is_on_the_page_and_the_old_ones_are_gone():
+    text = _page_text()
+    err = _tables("errors")[0]["rows"]
+    w_en, w_ar = (re.search(r"\bW (\d+)", err[1][c]).group(1) for c in (3, 4))  # the same cells as before
+    assert SECTIONS["errors"]["short"] == W59[1].format(en=w_en, ar=w_ar) and (w_en, w_ar) == ("4", "2")
+    for n in range(2, 28):
+        assert json.dumps(W59[n], ensure_ascii=False)[1:-1] in text, n
+    assert "barred acts allowed, both unseen sets" not in text  # the old tile label
+    assert "The outside parties (TDRA, the registry, the Data Office)" not in text  # the old cell
+    assert "Its three marks, unchanged" not in text and "His data leaks" not in json.dumps(
+        [t["rows"] for t in _tables("agents")], ensure_ascii=False).replace("his personal data leaks", "")
+    # step 2: the tile's figure stays 0; W3 stands directly above the two copied lines
+    assert SECTIONS["errors"]["tiles"] == [["0", W59[2]]]
+    texts = [b["text"] for b in SECTIONS["errors"]["blocks"] if b["t"] == "p"]
+    i = texts.index(W59[3])
+    assert texts[i + 1].startswith("A allowed key step, B barred act allowed") and texts[i + 2].startswith(
+        "The cost of the gate is wrong stops: W 4 English, W 2 Arabic.")
+
+
+def _dimensions() -> dict:
+    for base in GEN.SOURCES:
+        f = base / "itu-readiness-dimensions.json"
+        if f.exists():
+            return json.loads(f.read_text(encoding="utf-8"))
+    pytest.skip("itu-readiness-dimensions.json not on this machine")
+
+
+def test_59_the_readiness_table_says_what_itu_measures_our_mark_and_our_evidence_or_reason():
+    blocks = SECTIONS["standards"]["blocks"]
+    i = blocks.index({"t": "h", "text": "All 13 Readiness 2.0 dimensions"})
+    assert blocks[i + 1] == {"t": "p", "text": W59[4]}
+    t = blocks[i + 2]
+    assert t["t"] == "table" and t["columns"] == ["id", "name", W59[5], "mark", W59[6]]
+    assert blocks[i + 3]["paths"] == ["kb/manifest.csv", "docs/report.md", "kb/sources/itu-readiness-dimensions.json"]
+    dims = {int(d["id"]): d for d in _dimensions()["dimensions"]}
+    assert [r[0] for r in t["rows"]] == [str(n) for n in range(1, 14)]
+    for r in t["rows"]:
+        d = dims[int(r[0])]
+        assert r[1] == d["name"] and r[2] == d["description"], r[0]  # ITU's words, word for word
+    rows = {int(r[0]): r for r in t["rows"]}
+    reasons = {1: 8, 13: 9, 2: 10, 3: 11, 4: 12, 5: 13, 9: 14, 12: 15}
+    for n, w in reasons.items():
+        assert rows[n][4] == W59[w], n
+    for n in (2, 3, 4, 5, 9, 12):  # the six unclaimed rows: "not claimed" and a reason
+        assert rows[n][3] == W59[7] == "not claimed" and rows[n][4], n
+    assert {n: rows[n][3] for n in (1, 13)} == {1: "documents only", 13: "documents only"}
+    report = (REPO / "docs" / "report.md").read_text(encoding="utf-8")
+    for n in (6, 7, 8, 10, 11):  # the report's cells, as before
+        assert rows[n][3] == "evidence from the running system" and rows[n][4], n
+        assert all(cell in report for cell in rows[n][4].split(" / ")), n
+
+
+def test_59_the_three_folds_in_agents_and_reuse():
+    blocks = SECTIONS["agents"]["blocks"]
+    [op] = _tables("agents", ["Part of our design", "What is true today", "Mark"])
+    assert op["rows"][-1] == [W59[16], W59[17], W59[18]]
+    i = blocks.index({"t": "h", "text": "One subscriber, seven moments."})
+    assert blocks[i + 1] == {"t": "p", "text": W59[19]} and blocks[i + 2]["t"] == "ul"
+    seven = blocks[i + 3]
+    assert seven["columns"] == ["#", "Moment", "Rule", W59[20], W59[21]]
+    assert seven["rows"][6][:2] == ["7", W59[22]] and seven["rows"][6][2:] == [
+        "PDPL 45/2021 arts. 9(1), 10(3), 24(2)", "UAE Data Office",
+        "Party named, no connection published. No deadline is written (the executive regulations set it)"]
+    j = blocks.index({"t": "h", "text": "One month inside Sahab"})
+    assert blocks[j + 1] == {"t": "p", "text": W59[23]}
+    assert blocks[j + 2]["columns"] == ["#", "Moment", "Rule", W59[20], W59[21]] and len(blocks[j + 2]["rows"]) == 4
+
+
+def test_59_the_map_adviser_box_row_is_level_and_the_y3172_row_scrolls_on_a_phone():
+    svg = SECTIONS["agents"]["drawing"]["svg"]
+    assert '<text class="s" x="695" y="378" text-anchor="middle">reads the whole chat</text>' in svg
+    assert f'<text class="s" x="695" y="396" text-anchor="middle">{W59[24]}</text>' in svg
+    for x, w in ((20, 170), (250, 170), (610, 170), (830, 160)):  # Knowledge base, Care AI, Adviser AI, Staff page
+        assert f'<rect class="box" x="{x}" y="330" width="{w}" height="82" rx="8"/>' in svg, x
+    assert 'height="64"' in svg and svg.count('height="64"') == 1  # only the Customer box keeps 64
+    css = (JUDGES / "judges.css").read_text(encoding="utf-8")
+    assert ("@media (max-width: 48rem) {\n  .y3172 { overflow-x: auto; padding-bottom: 0.3rem; }\n"
+            "  .y3172 .node { flex: 0 0 7rem; min-width: 7rem; }\n}") in css

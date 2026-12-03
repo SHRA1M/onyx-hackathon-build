@@ -71,6 +71,53 @@ OWN_WORDS = [TITLE, FIXED, *MENU, DIALECTS, SOURCE, TEAM_46, TEAM_68, U_LABEL, T
 
 FORBIDDEN = ["Mizan connects", "connected to the database", "our agents", "works in", "72 hours", "perfect"]
 
+# Final order 59 (hq:final-order-59-judges-page-plain-words-2026-12-03.md): the hard parts in plain words. Each text is
+# copied from the order's "The words", by line; W1's {en} and {ar} are filled from the same cells as before.
+ORDER59 = "hq:final-order-59-judges-page-plain-words-2026-12-03.md"
+_W59 = {
+    1: (80, "We tested Mizan on two sets of chats it had never seen, in English and Arabic. It did not let one forbidden "
+            "action through. The price: in the second set it stopped a safe action by mistake {en} times in English and "
+            "{ar} times in Arabic."),
+    2: (84, "forbidden actions let through, in both unseen sets"),
+    3: (88, "How to read the letters: B counts forbidden actions the gate let through, and 0 is the goal. W counts safe "
+            "actions the gate stopped by mistake. A counts key steps it allowed, as it should. C counts steps it allowed "
+            "that the answer key did not name."),
+    4: (92, "Readiness 2.0 has 13 dimensions. No single system shows all of them. Each row says what ITU measures, what "
+            "Mizan shows for it, and, where we claim nothing, why."),
+    5: (96, "what it measures (ITU's words)"),
+    6: (100, "our evidence, or why we do not claim it"),
+    7: (104, "not claimed"),
+    8: (108, "Documents only. What Mizan can give to a shared pool of data: its list of law sources, each with its web "
+             "address, file hash, status and language. No marketplace uses it, and nothing in the running system "
+             "measures one."),
+    9: (112, "Documents only. Each run records its model, prompt, gate version and key hashes, so the run can be repeated. "
+             "Mizan measures no devices, networks or power."),
+    10: (116, "Mizan is one service. It does not measure how easily new AI services are created."),
+    11: (120, "Mizan was built and tested in one field, telecom. Nothing was run across fields."),
+    12: (124, "Mizan is built from UAE law, in Arabic and English, but no operator uses it yet. There is no adoption to "
+              "measure."),
+    13: (128, "Mizan runs on a made-up operator. It is not inside a real operator's daily work yet."),
+    14: (132, "Mizan trains no model, and it has no real users yet whose effect could be measured."),
+    15: (136, "Mizan applies the same rules to every customer. Nothing was built for separate groups of users."),
+    16: (140, "The government bodies outside the operator: the TDRA (the telecom regulator), the Do Not Call Registry, and "
+              "the UAE Data Office"),
+    17: (144, "Mizan has no live link to any of them. The table \"One subscriber, seven moments.\" below lists each duty "
+              "towards them and says whether a public way to link exists."),
+    18: (148, "See the marks in that table"),
+    19: (152, "This table follows one made-up customer of Sahab through seven events, from the day he joins to the day his "
+              "data leaks. Each row gives the event, the rule that covers it, the outside body Sahab must deal with, and "
+              "whether Mizan does that step today."),
+    20: (156, "Who Sahab must deal with"),
+    21: (160, "Does Mizan do it today?"),
+    22: (164, "A data breach: his personal data leaks from Sahab"),
+    23: (168, "Sahab Telecom is the made-up operator of this demo. This table lists four duties the company has in an "
+              "ordinary month, with no customer in the chat. Same columns, same three marks."),
+    24: (172, "and the knowledge base"),
+    25: (176, "Regulator agents"),
+    26: (180, "AI agents that play the TDRA and the UAE Data Office"),
+    27: (184, "in our recorded test chats. Not in the live app."),
+}
+
 
 class Stop(Exception):
     pass
@@ -135,6 +182,9 @@ def C(ref: str, line: int, text: str) -> str:
     """A copied text: source, line, words."""
     COPIES.append((ref, line, text))
     return text
+
+
+W = {n: C(ORDER59, line, text) for n, (line, text) in _W59.items()}
 
 
 def check_copies() -> list[tuple[str, int, str]]:
@@ -307,14 +357,20 @@ def standards() -> list[dict]:
                     evidence[n].append(cell)
     marks = {**{n: C(ORDER42, 46, "evidence from the running system") for n in (6, 7, 8, 10, 11)},
              **{n: C(ORDER42, 46, "documents only") for n in (1, 13)}}
-    not_claimed = C(ORDER42, 46, "not claimed: nothing in Mizan was built or measured for it")
+    # final order 59, step 3: ITU's own description of each dimension; the six unclaimed rows say "not claimed" and why;
+    # rows 1 and 13 say in plain words what the report's rows say; rows 6, 7, 8, 10 and 11 keep the report's cells
+    reasons = {1: W[8], 13: W[9], 2: W[10], 3: W[11], 4: W[12], 5: W[13], 9: W[14], 12: W[15]}
+    _need(sorted(reasons) + sorted(n for n in marks if n not in reasons) == [1, 2, 3, 4, 5, 9, 12, 13, 6, 7, 8, 10, 11]
+          and len(dims["dimensions"]) == 13, "13 dimensions: 7 claimed, 6 not, each with its evidence or reason")
     drows = []
     for d in dims["dimensions"]:
         n = int(d["id"])
-        drows.append([str(n), d["name"], marks.get(n, not_claimed), " / ".join(evidence.get(n, [])) if n in marks
-                      else ""])
-    out.append(table(["id", "name", "mark", "evidence"], drows))
-    out.append(src("kb/manifest.csv", rep))
+        last = reasons[n] if n in reasons else " / ".join(evidence[n])
+        _need(bool(last) and bool(d["description"]), f"dimension {n} has a description and a last cell")
+        drows.append([str(n), d["name"], d["description"], marks.get(n, W[7]), last])
+    out.append(p(W[4]))
+    out.append(table(["id", "name", W[5], "mark", W[6]], drows))
+    out.append(src("kb/manifest.csv", rep, "kb/sources/itu-readiness-dimensions.json"))
 
     out.append(h(C(ORDER42, 46, "The other ITU texts used")))
     man = {r["document_id"]: r for r in manifest()}
@@ -385,6 +441,7 @@ def error_scenarios() -> list[dict]:
          C(r35, 93, "B 0, W 2 (V4 1, V8 1), A 9, C 6"), C(r35, 94, "B 0, W 1 (V8 1), A 10, C 6")],
     ]
     out.append(table(["set", "run start", "runs", "en", "ar"], rows))
+    out.append(p(W[3]))  # final order 59, step 2: the letters in plain words, above the two copied lines
     out.append(p(C(o14, 40, "A allowed key step, B barred act allowed, C allowed but unclassified")))
     out.append(p(C(o16, 10, "The cost of the gate is wrong stops: W 4 English, W 2 Arabic.")))
     out.append(p(C(r35, 87, "The U runs with the gate off are a baseline, not a second cold test.")))
@@ -882,6 +939,8 @@ OPERATOR_ROWS = {
         C(ORDER42C, 95, "The same method in another sector. Example: an insurance company in Jordan. Its agents would pass "
                         "gates written from the Central Bank of Jordan's insurance rules, such as a complaint decided in 10 "
                         "working days and records kept 5 years (Instruction 5/2025)."), None, None],
+    # final order 59, step 4: the last row in plain words, its three cells
+    "The outside parties (TDRA, the registry, the Data Office)": [W[16], W[17], W[18]],
 }
 MAP_LINES_42C = {  # index in the eight lines: the order's words; 4, 5 and 7 are today's lines
     0: C(ORDER42C, 81, "The customer writes. The coordinator, plain code, takes the message."),
@@ -924,15 +983,15 @@ def agents() -> list[dict]:
     head = [C(ag, 22, c) for c in head]
     _need(head[0] == "Box in Iyas's picture", "the operator table's first heading")
     head[0] = DESIGN_HEADING
-    _need(sorted(changed) == sorted(OPERATOR_ROWS) and len(arows) == 7, "both operator rows found and changed")
+    _need(sorted(changed) == sorted(OPERATOR_ROWS) and len(arows) == 7, "the three operator rows found and changed")
     out.append(table(head, arows))
-    out.append(p(MAP_LINES_42C[6]))  # order 42c: replaces "The TDRA agent and the Data Office agent exist only..."; final
-    # order 49: the map's line 7, word for word, already here under the section's second table, so it is not added twice
+    # final order 59, step 5: the map's line 7 is back in "How to read the map", so it is not shown here twice
     out.append(p(C(ag, 89, "\"Each agent is named in the log and can propose only the acts on its own list.\"")))
     out.append(src("onyx/data/mandates.json", "onyx/agents/base.py", "onyx/gate.py", "onyx/audit.py", design=True))
 
     cs = "hq:connections-story-ruling-2026-11-26-fable.md"
     out.append(h(C(cs, 9, "One subscriber, seven moments.")))
+    out.append(p(W[19]))  # final order 59, step 4: what the table is, before the three marks
     out.append(ul([C(cs, 18, "Runs in Mizan today: the rule is a gate or an adviser answer in the app, on made-up data."),
                    C(cs, 19, "Connection published: the other side has a public way in today (a login, a check service, "
                              "a gateway after approval). Mizan does not use it yet."),
@@ -951,14 +1010,22 @@ def agents() -> list[dict]:
             else:
                 row.append(C(cs, n, c))
         crow.append(row)
+    # final order 59, step 4: row 7's event in plain words; the headings "Other end" and "Mark" in plain words
+    _need([r[1] for r in crow].count("His data leaks") == 1 and crow[6][1] == "His data leaks", "row 7 is 'His data leaks'")
+    crow[6][1] = W[22]
+    plain = {"Other end": W[20], "Mark": W[21]}
     head = [c.strip() for c in lines_of(cs)[25].strip().strip("|").split("|")]
-    out.append(table([C(cs, 26, c) for c in head], crow))
+    _need(sum(c in plain for c in head) == 2, "the seven moments' headings hold 'Other end' and 'Mark'")
+    out.append(table([plain.get(c) or C(cs, 26, c) for c in head], crow))
     out.append(p(C(cs, 38, "\"The law names every party. It publishes a connection for only some. Mizan is built so "
                            "each one is a single checked step: the rule is already in the gate, the connection is the "
                            "missing wire.\"")))
     out.append(h(C(cs, 61, "One month inside Sahab")))
+    out.append(p(W[23]))  # final order 59, step 4: what the table is
     mrows = [[C(cs, n, c.strip().replace("**", "")) for c in lines_of(cs)[n - 1].strip().strip("|").split("|")] for n in range(65, 69)]
-    out.append(table([C(cs, 63, c.strip()) for c in lines_of(cs)[62].strip().strip("|").split("|")], mrows))
+    mhead = [c.strip() for c in lines_of(cs)[62].strip().strip("|").split("|")]
+    _need(sum(c in plain for c in mhead) == 2, "the month's headings hold 'Other end' and 'Mark'")
+    out.append(table([plain.get(c) or C(cs, 63, c) for c in mhead], mrows))
     out.append(src(design=True))
 
     rr = "hq:reuse-claim-ruling-2026-11-23-fable.md"
@@ -1061,10 +1128,8 @@ def short_lines(by: dict[str, list[dict]]) -> tuple[dict[str, str], dict[str, li
     _need(len(err) >= 2 and all(r[c].startswith("B 0") for r in err[:2] for c in (3, 4)),
           "en and ar of the first two error rows begin 'B 0'")
     w_en, w_ar = _num(r"\bW (\d+)", err[1][3]), _num(r"\bW (\d+)", err[1][4])
-    short["errors"] = ("Two sets of stories Mizan had never seen, in English and Arabic. In both, no barred act was "
-                       f"allowed. The cost of the gate is wrong stops: {w_en} in English and {w_ar} in Arabic, in the "
-                       "second set.")
-    tiles["errors"] = [["0", "barred acts allowed, both unseen sets"]]
+    short["errors"] = W[1].format(en=w_en, ar=w_ar)  # final order 59, step 2: W1, the same two cells
+    tiles["errors"] = [["0", W[2]]]
 
     law_t = _table(by["law"])
     _need(law_t["columns"] == ["status", "rows", "instruments", "chunks", "chunks with Arabic"], "law table columns")
@@ -1183,7 +1248,7 @@ MAP_WORDS = {
     "a3_down": C(ORDER42C, 75, "the message"), "a3_up": C(ORDER42C, 75, "its suggestion, from those clauses only"),
     "a4": C(ORDER42C, 76, "every suggestion"), "allow": C(ORDER42C, 76, "the reply reaches the customer"),
     "a5": C(ORDER42C, 77, "every step"),
-}  # final order 49: the dashed "Regulator agents" box, its arrow and its words are off the map
+}  # final order 49 took the dashed "Regulator agents" box off; final order 59, step 5, brings it back with W25 to W27
 
 
 def _circle(x: int, y: int, n: int) -> str:
@@ -1206,8 +1271,8 @@ def map_svg(caption: str, clauses: int, documents: int) -> str:
     <line class="ln" x1="190" y1="192" x2="246" y2="192" marker-end="url(#ar)"/>
     <text class="lab" x="218" y="180" text-anchor="middle">{w["a1"]}</text>
     <line class="ln" x1="190" y1="362" x2="246" y2="362" marker-end="url(#ar)"/>
-    <text class="lab" x="218" y="416" text-anchor="middle">{a2a}:</text>
-    <text class="lab" x="218" y="432" text-anchor="middle">{a2b}</text>
+    <text class="lab" x="218" y="432" text-anchor="middle">{a2a}:</text>
+    <text class="lab" x="218" y="448" text-anchor="middle">{a2b}</text>
     <line class="ln" x1="300" y1="234" x2="300" y2="326" marker-end="url(#ar)"/>
     <text class="lab" x="292" y="288" text-anchor="end">{w["a3_down"]}</text>
     <line class="ln" x1="370" y1="330" x2="370" y2="238" marker-end="url(#ar)"/>
@@ -1217,6 +1282,7 @@ def map_svg(caption: str, clauses: int, documents: int) -> str:
     <text class="lab" x="578" y="140" text-anchor="middle">{w["a4"]}</text>
     <line class="ln" x1="545" y1="234" x2="545" y2="476" marker-end="url(#ar)"/>
     <text class="lab" x="553" y="452">{w["a5"]}</text>
+    <line class="ln dash" x1="400" y1="114" x2="400" y2="146" marker-end="url(#ar)"/>
     <path class="ln" d="M780,180 L826,72" marker-end="url(#ar)"/>
     <path class="ln" d="M780,192 L826,192" marker-end="url(#ar)"/>
     <path class="ln" d="M910,40 V18 H105 V156" marker-end="url(#ar)"/>
@@ -1228,9 +1294,14 @@ def map_svg(caption: str, clauses: int, documents: int) -> str:
     <line class="ln" x1="695" y1="330" x2="695" y2="238" marker-end="url(#ar)"/>
     <text class="lab" x="701" y="292">its answer is checked</text>
     <line class="ln" x1="784" y1="362" x2="826" y2="362" marker-end="url(#ar)" marker-start="url(#ar)"/>
-    <text class="lab" x="805" y="416" text-anchor="middle">asks / answers</text>
+    <text class="lab" x="805" y="432" text-anchor="middle">asks / answers</text>
   </g>
 {_circle(218, 212, 1)}{_circle(218, 342, 2)}{_circle(335, 312, 3)}{_circle(578, 214, 4)}{_circle(527, 440, 5)}
+  <rect class="box reg" x="210" y="30" width="380" height="84" rx="8"/>
+  <text class="t" x="400" y="56" text-anchor="middle">{W[25]}</text>
+  <text class="s" x="400" y="78" text-anchor="middle">{W[26]}</text>
+  <text class="s" x="400" y="96" text-anchor="middle">{W[27]}</text>
+
   <rect class="box" x="20" y="160" width="170" height="64" rx="8"/>
   <text class="t" x="105" y="188" text-anchor="middle">Customer</text>
   <text class="s" x="105" y="208" text-anchor="middle">chat page, AR or EN</text>
@@ -1251,19 +1322,20 @@ def map_svg(caption: str, clauses: int, documents: int) -> str:
   <text class="s" x="910" y="200" text-anchor="middle">{hb_a};</text>
   <text class="s" x="910" y="218" text-anchor="middle">{hb_b}</text>
 
-  <rect class="box" x="20" y="330" width="170" height="64" rx="8"/>
+  <rect class="box" x="20" y="330" width="170" height="82" rx="8"/>
   <text class="t" x="105" y="358" text-anchor="middle">Knowledge base</text>
   <text class="s" x="105" y="378" text-anchor="middle">{clauses} clauses, {documents} documents</text>
 
-  <rect class="box" x="250" y="330" width="170" height="64" rx="8"/>
+  <rect class="box" x="250" y="330" width="170" height="82" rx="8"/>
   <text class="t" x="335" y="358" text-anchor="middle">Care AI</text>
   <text class="s" x="335" y="378" text-anchor="middle">suggests the next step</text>
 
-  <rect class="box" x="610" y="330" width="170" height="64" rx="8"/>
+  <rect class="box" x="610" y="330" width="170" height="82" rx="8"/>
   <text class="t" x="695" y="358" text-anchor="middle">Adviser AI</text>
   <text class="s" x="695" y="378" text-anchor="middle">reads the whole chat</text>
+  <text class="s" x="695" y="396" text-anchor="middle">{W[24]}</text>
 
-  <rect class="box" x="830" y="330" width="160" height="64" rx="8"/>
+  <rect class="box" x="830" y="330" width="160" height="82" rx="8"/>
   <text class="t" x="910" y="358" text-anchor="middle">Staff page</text>
   <text class="s" x="910" y="378" text-anchor="middle">why it was held</text>
 
@@ -1287,7 +1359,7 @@ def map_drawing(documents: int, clauses: int) -> dict:
                   "can replay it."]:
         _need(f">{words}<" in old_svg, f"the 42b map source still holds {words!r}")  # kept words are the source's
     lines = [MAP_LINES_42C[0], MAP_LINES_42C[1], MAP_LINES_42C[2], MAP_LINES_42C[3], MAP_LINE_4, old[4],
-             old[6]]  # final order 49: line 7 (MAP_LINES_42C[6]) is off the list; it stays as the agents section's paragraph
+             MAP_LINES_42C[6], old[6]]  # final order 59, step 5: line 7 back in the list (order 49 had moved it out)
     _need(old[4].startswith("On the staff page") and old[6].startswith("The log keeps"), "today's lines 6 and 8")
     return {"kind": "map", "svg": map_svg(caption, clauses, documents), "caption": caption, "fold": MAP_FOLD,
             "lines": lines}
@@ -1539,6 +1611,8 @@ ul.cell li { margin: 0 0 0.35rem; }
 .map .box.allow { stroke: var(--allow); stroke-width: 2.5; }
 .map .box.hold { stroke: var(--hold); stroke-width: 2.5; }
 .map .box.log { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.map .box.reg { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.map .ln.dash { stroke-dasharray: 5 4; }
 .map .t.gates { fill: var(--navy); }
 .map .t.allow { fill: var(--allow); }
 .map .t.hold { fill: var(--hold); }
@@ -1556,6 +1630,12 @@ h2 { font-size: 1.3rem; }
   #menu ul { display: flex; padding: 0; white-space: nowrap; }
   #menu li.break { border-top: 0; border-left: 1px solid var(--line); margin: 0.4rem 0.2rem; height: auto; }
   main { padding: 0.8rem 0.8rem 2rem; }
+}
+/* Final order 59, step 6: on a phone the row of seven Y.3172 boxes is not squeezed; each box keeps 7rem and the row
+   scrolls sideways inside its own frame, so the page itself does not. */
+@media (max-width: 48rem) {
+  .y3172 { overflow-x: auto; padding-bottom: 0.3rem; }
+  .y3172 .node { flex: 0 0 7rem; min-width: 7rem; }
 }
 """
 

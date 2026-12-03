@@ -1,0 +1,25 @@
+1920x1080 standards-top: sideways overflow page 0 px, body 0 px, pane 0 px, shot standards-top-1920x1080.png; Y.3172 boxes min 202 px (7rem = 140 px), row scrolls in its frame False (visible)
+1920x1080 standards-13-rows: sideways overflow page 0 px, body 0 px, pane 0 px, shot standards-13-rows-1920x1080.png
+1920x1080 errors-top: sideways overflow page 0 px, body 0 px, pane 0 px, shot errors-top-1920x1080.png
+1920x1080 errors-letters: sideways overflow page 0 px, body 0 px, pane 0 px, shot errors-letters-1920x1080.png
+1920x1080 agents-map: sideways overflow page 0 px, body 0 px, pane 0 px, shot agents-map-1920x1080.png; map texts outside their box: 0; arrows through a box: 0; regulator box dash/fill ['6px, 4px', 'rgb(255, 255, 255)']; row of four heights [82, 82, 82, 82]
+1920x1080 agents-operator: sideways overflow page 0 px, body 0 px, pane 0 px, shot agents-operator-1920x1080.png
+1920x1080 agents-seven-moments: sideways overflow page 0 px, body 0 px, pane 0 px, shot agents-seven-moments-1920x1080.png
+1920x1080 agents-one-month: sideways overflow page 0 px, body 0 px, pane 0 px, shot agents-one-month-1920x1080.png
+1366x768 standards-top: sideways overflow page 0 px, body 0 px, pane 0 px, shot standards-top-1366x768.png; Y.3172 boxes min 122 px (7rem = 140 px), row scrolls in its frame False (visible)
+1366x768 standards-13-rows: sideways overflow page 0 px, body 0 px, pane 0 px, shot standards-13-rows-1366x768.png
+1366x768 errors-top: sideways overflow page 0 px, body 0 px, pane 0 px, shot errors-top-1366x768.png
+1366x768 errors-letters: sideways overflow page 0 px, body 0 px, pane 0 px, shot errors-letters-1366x768.png
+1366x768 agents-map: sideways overflow page 0 px, body 0 px, pane 0 px, shot agents-map-1366x768.png; map texts outside their box: 0; arrows through a box: 0; regulator box dash/fill ['6px, 4px', 'rgb(255, 255, 255)']; row of four heights [82, 82, 82, 82]
+1366x768 agents-operator: sideways overflow page 0 px, body 0 px, pane 0 px, shot agents-operator-1366x768.png
+1366x768 agents-seven-moments: sideways overflow page 0 px, body 0 px, pane 0 px, shot agents-seven-moments-1366x768.png
+1366x768 agents-one-month: sideways overflow page 0 px, body 0 px, pane 0 px, shot agents-one-month-1366x768.png
+390x844 standards-top: sideways overflow page 0 px, body 0 px, pane 0 px, shot standards-top-390x844.png; Y.3172 boxes min 158 px (7rem = 140 px), row scrolls in its frame True (auto)
+390x844 standards-13-rows: sideways overflow page 0 px, body 0 px, pane 0 px, shot standards-13-rows-390x844.png
+390x844 errors-top: sideways overflow page 0 px, body 0 px, pane 0 px, shot errors-top-390x844.png
+390x844 errors-letters: sideways overflow page 0 px, body 0 px, pane 0 px, shot errors-letters-390x844.png
+390x844 agents-map: sideways overflow page 0 px, body 0 px, pane 0 px, shot agents-map-390x844.png; map texts outside their box: ['161 clauses, 21 documents [21,363,164,17]']; arrows through a box: 0; regulator box dash/fill ['6px, 4px', 'rgb(255, 255, 255)']; row of four heights [82, 82, 82, 82]
+390x844 agents-operator: sideways overflow page 0 px, body 0 px, pane 0 px, shot agents-operator-390x844.png
+390x844 agents-seven-moments: sideways overflow page 0 px, body 0 px, pane 0 px, shot agents-seven-moments-390x844.png
+390x844 agents-one-month: sideways overflow page 0 px, body 0 px, pane 0 px, shot agents-one-month-390x844.png
+console errors and warnings: 0
