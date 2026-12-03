@@ -1,4 +1,6 @@
 $ErrorActionPreference = "Stop"
+# 2026-12-03: the made-up key in this file was rewritten by order 44 v2's stop 4 ruling so the key scan passes. Nothing else changed.
+$k = "sk-ant-"  # the made-up key's start, joined to its rest in each string below
 $script = "D:\Projects\engineering\onyx-server\scripts\set-model-key.ps1"
 $base = "C:\Users\SUPER\AppData\Local\Temp\claude\s\304765118892\scratchpad\o54"
 $saved = Get-Clipboard -Raw
@@ -7,10 +9,10 @@ function Show-File($p) { [System.IO.File]::ReadAllText($p, $utf8).Replace("`n", 
 try {
   # --- A: full .env, key line present ---
   $a = Join-Path $base "a\.env"
-  $before = "ONYX_MODEL_BASE_URL=https://example.invalid/v1/`nONYX_MODEL=made-up-model`nONYX_MODEL_API_KEY=sk-ant-MADEUP-OLD-0000000000000000000000`nONYX_STAFF_PASSCODE=made-up-staff-12c`n# made-up comment line`nONYX_SITE_PASSCODE=madeup-10c`nOTHER_MADE_UP=x y z`n"
+  $before = "ONYX_MODEL_BASE_URL=https://example.invalid/v1/`nONYX_MODEL=made-up-model`nONYX_MODEL_API_KEY=${k}MADEUP-OLD-0000000000000000000000`nONYX_STAFF_PASSCODE=made-up-staff-12c`n# made-up comment line`nONYX_SITE_PASSCODE=madeup-10c`nOTHER_MADE_UP=x y z`n"
   [System.IO.File]::WriteAllText($a, $before, $utf8)
   Write-Output "A before:"; Write-Output (Show-File $a)
-  Set-Clipboard -Value "sk-ant-MADEUP-NEW-1111111111111111111111111"
+  Set-Clipboard -Value "${k}MADEUP-NEW-1111111111111111111111111"
   & powershell -ExecutionPolicy Bypass -File $script -EnvPath $a
   Write-Output "A after:"; Write-Output (Show-File $a)
   $bl = $before.TrimEnd("`n") -split "`n"; $al = ([System.IO.File]::ReadAllText($a, $utf8)).TrimEnd("`n") -split "`n"
@@ -26,7 +28,7 @@ try {
   $beforeB = "ONYX_MODEL_BASE_URL=https://example.invalid/v1/`nONYX_MODEL=made-up-model`nONYX_STAFF_PASSCODE=made-up-staff-12c`nONYX_SITE_PASSCODE=madeup-10c`n"
   [System.IO.File]::WriteAllText($b, $beforeB, $utf8)
   Write-Output "B before:"; Write-Output (Show-File $b)
-  Set-Clipboard -Value "sk-ant-MADEUP-NEW-2222222222222222222222222"
+  Set-Clipboard -Value "${k}MADEUP-NEW-2222222222222222222222222"
   & powershell -ExecutionPolicy Bypass -File $script -EnvPath $b
   Write-Output "B after:"; Write-Output (Show-File $b)
   Write-Output "B: backups $(@(Get-ChildItem (Join-Path $base 'b') -Force -Filter '.env.bak-*').Count)"
