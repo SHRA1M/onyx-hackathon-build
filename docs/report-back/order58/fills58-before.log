@@ -1,0 +1,41 @@
+== served: http://127.0.0.1:8058/judges/#agents
+  Customer         fill=rgb(255, 255, 255) stroke=rgb(21, 27, 36)    sw=1.5px  dash=none       title=rgb(21, 27, 36)    contrast=17.30
+  Coordinator      fill=rgb(0, 0, 0)       stroke=none               sw=1px    dash=none       title=rgb(21, 27, 36)    contrast=1.21
+  Gates            fill=rgb(0, 0, 0)       stroke=none               sw=1px    dash=none       title=rgb(21, 27, 36)    contrast=1.21
+  Allow            fill=rgb(0, 0, 0)       stroke=none               sw=1px    dash=none       title=rgb(21, 27, 36)    contrast=1.21
+  Hold or Block    fill=rgb(0, 0, 0)       stroke=none               sw=1px    dash=none       title=rgb(21, 27, 36)    contrast=1.21
+  Knowledge base   fill=rgb(255, 255, 255) stroke=rgb(21, 27, 36)    sw=1.5px  dash=none       title=rgb(21, 27, 36)    contrast=17.30
+  Care AI          fill=rgb(255, 255, 255) stroke=rgb(21, 27, 36)    sw=1.5px  dash=none       title=rgb(21, 27, 36)    contrast=17.30
+  Adviser AI       fill=rgb(255, 255, 255) stroke=rgb(21, 27, 36)    sw=1.5px  dash=none       title=rgb(21, 27, 36)    contrast=17.30
+  Staff page       fill=rgb(255, 255, 255) stroke=rgb(21, 27, 36)    sw=1.5px  dash=none       title=rgb(21, 27, 36)    contrast=17.30
+  Log              fill=rgb(0, 0, 0)       stroke=none               sw=1px    dash=none       title=rgb(21, 27, 36)    contrast=1.21
+  boxes: 10; titles under 4.5 to 1: 5
+  console (14):
+    error: Applying inline style violates the following Content Security Policy directive 'default-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-6sdpQHJUULwU1oAw2/HBheAL3AdPcdRX4eP1h3Z6+98='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not app
+    error: Applying inline style violates the following Content Security Policy directive 'default-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-f3HbybLms6X/K+rlTHMp48Rl3nFGOPfr8V1XYDwy6Aw='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not app
+    error: Applying inline style violates the following Content Security Policy directive 'default-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-f3HbybLms6X/K+rlTHMp48Rl3nFGOPfr8V1XYDwy6Aw='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not app
+    error: Applying inline style violates the following Content Security Policy directive 'default-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-f3HbybLms6X/K+rlTHMp48Rl3nFGOPfr8V1XYDwy6Aw='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not app
+    error: Applying inline style violates the following Content Security Policy directive 'default-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-f3HbybLms6X/K+rlTHMp48Rl3nFGOPfr8V1XYDwy6Aw='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not app
+    error: Applying inline style violates the following Content Security Policy directive 'default-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-f3HbybLms6X/K+rlTHMp48Rl3nFGOPfr8V1XYDwy6Aw='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not app
+    error: Applying inline style violates the following Content Security Policy directive 'default-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-Aq3OTkLxRLkfiTfIVmrIQUvruVEikVAZ1AuFVNrqkX0='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not app
+    error: Applying inline style violates the following Content Security Policy directive 'default-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-wMEGmIJI6VszVVR5z0RVzMoyFhLO9YtscaLBo2aMNTo='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not app
+    error: Applying inline style violates the following Content Security Policy directive 'default-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-f3HbybLms6X/K+rlTHMp48Rl3nFGOPfr8V1XYDwy6Aw='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not app
+    error: Applying inline style violates the following Content Security Policy directive 'default-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-0zjmOdfUA10uFLMmxBr6hgKULRTN08Ghe/yyAztIY7g='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not app
+    error: Applying inline style violates the following Content Security Policy directive 'default-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-QfHJqyuKffPXsUY/BO3F0qCPmh8c2dMllNNjCGyPMcs='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not app
+    error: Applying inline style violates the following Content Security Policy directive 'default-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-7dWINJp7pnhqw0OXN/VzTawd71o1h5AReuKg+jfa7M8='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not app
+    error: Applying inline style violates the following Content Security Policy directive 'default-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-6p1irJ+bproaULKRFZxnFHBKU8FsONYS0kn0ucxd+Sc='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not app
+    error: Applying inline style violates the following Content Security Policy directive 'default-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-vWv70ZupZWQaHQnoXO43CF7/BygfVz95vCFpzR7CyHM='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not app
+== disk: file:///D:/Projects/engineering/onyx-judges/docs/judges/index.html#agents
+  Customer         fill=rgb(255, 255, 255) stroke=rgb(21, 27, 36)    sw=1.5px  dash=none       title=rgb(21, 27, 36)    contrast=17.30
+  Coordinator      fill=rgb(255, 255, 255) stroke=rgb(21, 27, 36)    sw=3px    dash=none       title=rgb(21, 27, 36)    contrast=17.30
+  Gates            fill=rgb(255, 255, 255) stroke=rgb(23, 40, 70)    sw=3px    dash=none       title=rgb(23, 40, 70)    contrast=14.70
+  Allow            fill=rgb(255, 255, 255) stroke=rgb(26, 127, 55)   sw=2.5px  dash=none       title=rgb(26, 127, 55)   contrast=5.08
+  Hold or Block    fill=rgb(255, 255, 255) stroke=rgb(145, 79, 47)   sw=2.5px  dash=none       title=rgb(145, 79, 47)   contrast=6.24
+  Knowledge base   fill=rgb(255, 255, 255) stroke=rgb(21, 27, 36)    sw=1.5px  dash=none       title=rgb(21, 27, 36)    contrast=17.30
+  Care AI          fill=rgb(255, 255, 255) stroke=rgb(21, 27, 36)    sw=1.5px  dash=none       title=rgb(21, 27, 36)    contrast=17.30
+  Adviser AI       fill=rgb(255, 255, 255) stroke=rgb(21, 27, 36)    sw=1.5px  dash=none       title=rgb(21, 27, 36)    contrast=17.30
+  Staff page       fill=rgb(255, 255, 255) stroke=rgb(21, 27, 36)    sw=1.5px  dash=none       title=rgb(21, 27, 36)    contrast=17.30
+  Log              fill=rgb(255, 255, 255) stroke=rgb(21, 27, 36)    sw=1.5px  dash=6px, 4px   title=rgb(21, 27, 36)    contrast=17.30
+  boxes: 10; titles under 4.5 to 1: 0
+  console (0):
+served == disk for every box: False

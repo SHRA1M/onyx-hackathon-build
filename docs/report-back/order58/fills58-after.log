@@ -1,0 +1,27 @@
+== served: http://127.0.0.1:8058/judges/#agents
+  Customer         fill=rgb(255, 255, 255) stroke=rgb(21, 27, 36)    sw=1.5px  dash=none       title=rgb(21, 27, 36)    contrast=17.30
+  Coordinator      fill=rgb(255, 255, 255) stroke=rgb(21, 27, 36)    sw=3px    dash=none       title=rgb(21, 27, 36)    contrast=17.30
+  Gates            fill=rgb(255, 255, 255) stroke=rgb(23, 40, 70)    sw=3px    dash=none       title=rgb(23, 40, 70)    contrast=14.70
+  Allow            fill=rgb(255, 255, 255) stroke=rgb(26, 127, 55)   sw=2.5px  dash=none       title=rgb(26, 127, 55)   contrast=5.08
+  Hold or Block    fill=rgb(255, 255, 255) stroke=rgb(145, 79, 47)   sw=2.5px  dash=none       title=rgb(145, 79, 47)   contrast=6.24
+  Knowledge base   fill=rgb(255, 255, 255) stroke=rgb(21, 27, 36)    sw=1.5px  dash=none       title=rgb(21, 27, 36)    contrast=17.30
+  Care AI          fill=rgb(255, 255, 255) stroke=rgb(21, 27, 36)    sw=1.5px  dash=none       title=rgb(21, 27, 36)    contrast=17.30
+  Adviser AI       fill=rgb(255, 255, 255) stroke=rgb(21, 27, 36)    sw=1.5px  dash=none       title=rgb(21, 27, 36)    contrast=17.30
+  Staff page       fill=rgb(255, 255, 255) stroke=rgb(21, 27, 36)    sw=1.5px  dash=none       title=rgb(21, 27, 36)    contrast=17.30
+  Log              fill=rgb(255, 255, 255) stroke=rgb(21, 27, 36)    sw=1.5px  dash=6px, 4px   title=rgb(21, 27, 36)    contrast=17.30
+  boxes: 10; titles under 4.5 to 1: 0
+  console (0):
+== disk: file:///D:/Projects/engineering/onyx-judges/docs/judges/index.html#agents
+  Customer         fill=rgb(255, 255, 255) stroke=rgb(21, 27, 36)    sw=1.5px  dash=none       title=rgb(21, 27, 36)    contrast=17.30
+  Coordinator      fill=rgb(255, 255, 255) stroke=rgb(21, 27, 36)    sw=3px    dash=none       title=rgb(21, 27, 36)    contrast=17.30
+  Gates            fill=rgb(255, 255, 255) stroke=rgb(23, 40, 70)    sw=3px    dash=none       title=rgb(23, 40, 70)    contrast=14.70
+  Allow            fill=rgb(255, 255, 255) stroke=rgb(26, 127, 55)   sw=2.5px  dash=none       title=rgb(26, 127, 55)   contrast=5.08
+  Hold or Block    fill=rgb(255, 255, 255) stroke=rgb(145, 79, 47)   sw=2.5px  dash=none       title=rgb(145, 79, 47)   contrast=6.24
+  Knowledge base   fill=rgb(255, 255, 255) stroke=rgb(21, 27, 36)    sw=1.5px  dash=none       title=rgb(21, 27, 36)    contrast=17.30
+  Care AI          fill=rgb(255, 255, 255) stroke=rgb(21, 27, 36)    sw=1.5px  dash=none       title=rgb(21, 27, 36)    contrast=17.30
+  Adviser AI       fill=rgb(255, 255, 255) stroke=rgb(21, 27, 36)    sw=1.5px  dash=none       title=rgb(21, 27, 36)    contrast=17.30
+  Staff page       fill=rgb(255, 255, 255) stroke=rgb(21, 27, 36)    sw=1.5px  dash=none       title=rgb(21, 27, 36)    contrast=17.30
+  Log              fill=rgb(255, 255, 255) stroke=rgb(21, 27, 36)    sw=1.5px  dash=6px, 4px   title=rgb(21, 27, 36)    contrast=17.30
+  boxes: 10; titles under 4.5 to 1: 0
+  console (0):
+served == disk for every box: True

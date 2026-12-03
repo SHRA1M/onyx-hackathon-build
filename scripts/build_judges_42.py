@@ -1187,7 +1187,7 @@ MAP_WORDS = {
 
 
 def _circle(x: int, y: int, n: int) -> str:
-    return (f'  <circle cx="{x}" cy="{y}" r="11" style="fill:var(--navy)"/>\n'
+    return (f'  <circle cx="{x}" cy="{y}" r="11" class="dot"/>\n'
             f'  <text class="num" x="{x}" y="{y + 4}" text-anchor="middle">{n}</text>\n')
 
 
@@ -1199,10 +1199,10 @@ def map_svg(caption: str, clauses: int, documents: int) -> str:
     return f'''<svg viewBox="0 0 1040 600" role="img" aria-label="{caption}">
   <defs>
     <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+      <path class="head" d="M0,0 L10,5 L0,10 z"/>
     </marker>
   </defs>
-  <g style="color:var(--muted)">
+  <g class="arrows">
     <line class="ln" x1="190" y1="192" x2="246" y2="192" marker-end="url(#ar)"/>
     <text class="lab" x="218" y="180" text-anchor="middle">{w["a1"]}</text>
     <line class="ln" x1="190" y1="362" x2="246" y2="362" marker-end="url(#ar)"/>
@@ -1235,19 +1235,19 @@ def map_svg(caption: str, clauses: int, documents: int) -> str:
   <text class="t" x="105" y="188" text-anchor="middle">Customer</text>
   <text class="s" x="105" y="208" text-anchor="middle">chat page, AR or EN</text>
 
-  <rect x="250" y="150" width="300" height="84" rx="8" style="fill:var(--panel);stroke:var(--ink);stroke-width:3"/>
+  <rect class="box coord" x="250" y="150" width="300" height="84" rx="8"/>
   <text class="t" x="400" y="186" text-anchor="middle">{w["coord"]}</text>
   <text class="s" x="400" y="208" text-anchor="middle">{w["coord_s"]}</text>
 
-  <rect x="610" y="150" width="170" height="84" rx="8" style="fill:var(--panel);stroke:var(--navy);stroke-width:3"/>
-  <text class="t" x="695" y="180" text-anchor="middle" style="fill:var(--navy)">Gates</text>
+  <rect class="box gates" x="610" y="150" width="170" height="84" rx="8"/>
+  <text class="t gates" x="695" y="180" text-anchor="middle">Gates</text>
   <text class="s" x="695" y="200" text-anchor="middle">plain code from UAE law</text>
   <text class="s" x="695" y="216" text-anchor="middle">no AI inside</text>
 
-  <rect x="830" y="40" width="160" height="54" rx="8" style="fill:var(--panel);stroke:var(--allow);stroke-width:2.5"/>
-  <text class="t" x="910" y="73" text-anchor="middle" style="fill:var(--allow)">Allow</text>
-  <rect x="830" y="150" width="160" height="84" rx="8" style="fill:var(--panel);stroke:var(--hold);stroke-width:2.5"/>
-  <text class="t" x="910" y="178" text-anchor="middle" style="fill:var(--hold)">{MAP_HOLD_OR_BLOCK}</text>
+  <rect class="box allow" x="830" y="40" width="160" height="54" rx="8"/>
+  <text class="t allow" x="910" y="73" text-anchor="middle">Allow</text>
+  <rect class="box hold" x="830" y="150" width="160" height="84" rx="8"/>
+  <text class="t hold" x="910" y="178" text-anchor="middle">{MAP_HOLD_OR_BLOCK}</text>
   <text class="s" x="910" y="200" text-anchor="middle">{hb_a};</text>
   <text class="s" x="910" y="218" text-anchor="middle">{hb_b}</text>
 
@@ -1267,7 +1267,7 @@ def map_svg(caption: str, clauses: int, documents: int) -> str:
   <text class="t" x="910" y="358" text-anchor="middle">Staff page</text>
   <text class="s" x="910" y="378" text-anchor="middle">why it was held</text>
 
-  <rect x="20" y="480" width="970" height="54" rx="8" style="fill:var(--panel);stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 4"/>
+  <rect class="box log" x="20" y="480" width="970" height="54" rx="8"/>
   <text class="t" x="505" y="504" text-anchor="middle">Log</text>
   <text class="s" x="505" y="523" text-anchor="middle">every message, suggestion, verdict and staff decision, in order, sealed so any change shows. Anyone can replay it.</text>
 </svg>'''
@@ -1526,6 +1526,37 @@ ul.cell li { margin: 0 0 0.35rem; }
   .tabs a { padding: 0; }
 }
 .tabs a:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+/* Final order 58: no style is written on an element (the server's content security header refuses those), so the
+   map's shapes take classes with the values they had; the lead line and the figures read from the back of a room;
+   under 48rem the side menu is one row across the top. */
+.drawing { margin: 0; }
+.lead { font-weight: 600; }
+.map .arrows { color: var(--muted); }
+.map .head { fill: var(--ink); }
+.map .dot { fill: var(--navy); }
+.map .box.coord { stroke: var(--ink); stroke-width: 3; }
+.map .box.gates { stroke: var(--navy); stroke-width: 3; }
+.map .box.allow { stroke: var(--allow); stroke-width: 2.5; }
+.map .box.hold { stroke: var(--hold); stroke-width: 2.5; }
+.map .box.log { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.map .t.gates { fill: var(--navy); }
+.map .t.allow { fill: var(--allow); }
+.map .t.hold { fill: var(--hold); }
+h2 { font-size: 1.3rem; }
+.short { font-size: 1.45rem; font-weight: 600; color: var(--navy); line-height: 1.4; max-width: 70rem; }
+.short b { font-weight: 700; }
+.tile { min-width: 11rem; }
+.tile b { font-size: 3.2rem; }
+.tile span { font-size: 1rem; color: var(--ink); }
+.node b { font-size: 1.5rem; }
+.node .nm, .node .tx { font-size: 0.85rem; }
+@media (max-width: 48rem) {  /* a phone: the sections are one row at the top that scrolls sideways; the text takes the width */
+  .layout { flex-direction: column; }
+  #menu { width: auto; overflow-x: auto; overflow-y: hidden; border-right: 0; border-bottom: 1px solid var(--line); }
+  #menu ul { display: flex; padding: 0; white-space: nowrap; }
+  #menu li.break { border-top: 0; border-left: 1px solid var(--line); margin: 0.4rem 0.2rem; height: auto; }
+  main { padding: 0.8rem 0.8rem 2rem; }
+}
 """
 
 JS = """(function () {
@@ -1658,7 +1689,7 @@ JS = """(function () {
     var dr = section.drawing;
     if (!dr) return;
     if (dr.kind === "y3172") {
-      var fig = el("figure"); fig.className = "drawing"; fig.style.margin = "0";
+      var fig = el("figure"); fig.className = "drawing";
       var row = el("div"); row.className = "y3172";
       dr.nodes.forEach(function (n, i) {
         if (i) { var a = el("span", "\\u2192"); a.className = "arrow"; a.setAttribute("aria-hidden", "true"); row.appendChild(a); }
@@ -1668,14 +1699,25 @@ JS = """(function () {
       var cap = el("figcaption", dr.caption); cap.className = "caption"; fig.appendChild(cap);
       pane.appendChild(fig);
     } else if (dr.kind === "map") {
-      var m = el("figure"); m.className = "drawing map"; m.style.margin = "0";
+      var m = el("figure"); m.className = "drawing map";
       m.innerHTML = dr.svg; // made by the build from the map source file; no outside input
       var c = el("figcaption", dr.caption); c.className = "caption"; m.appendChild(c);
       pane.appendChild(m);
-      fold(pane, "fold-" + section.id + "-map", dr.fold, function (body) {
-        var ol = el("ol"); dr.lines.forEach(function (l) { ol.appendChild(el("li", l)); }); body.appendChild(ol);
-      });
     }
+  }
+
+  // order 58: every run of digits in the short line, with its "%" when it has one, is bold; no word or figure changes
+  function numbers(p) {
+    Array.prototype.slice.call(p.childNodes).forEach(function (n) {
+      if (n.nodeType !== 3) return;
+      var parts = n.data.split(/(\\d+%?)/);
+      if (parts.length < 2) return;
+      var f = document.createDocumentFragment();
+      parts.forEach(function (part, i) {
+        if (part) f.appendChild(i % 2 ? el("b", part) : document.createTextNode(part));
+      });
+      p.replaceChild(f, n);
+    });
   }
 
   function render(section) {
@@ -1683,9 +1725,9 @@ JS = """(function () {
     pane.appendChild(el("h2", section.menu));
     section.lead.forEach(function (i) {
       var b = section.blocks[i];
-      if (b.t === "h" || b.t === "h2") { var l = el("p", b.text); l.className = "lead"; l.style.fontWeight = "600"; pane.appendChild(l); }
+      if (b.t === "h" || b.t === "h2") { var l = el("p", b.text); l.className = "lead"; pane.appendChild(l); }
     });
-    var sh = el("p", section.short); sh.className = "short"; pane.appendChild(sh);
+    var sh = el("p", section.short); sh.className = "short"; numbers(sh); pane.appendChild(sh);
     if (section.tiles.length) {
       var tl = el("ul"); tl.className = "tiles";
       section.tiles.forEach(function (t) {
@@ -1701,6 +1743,12 @@ JS = """(function () {
       ctl.appendChild(b);
     });
     pane.appendChild(ctl);
+    var dr = section.drawing;  // order 58: the buttons sit above the first fold, so above the map's fold too
+    if (dr && dr.kind === "map") {
+      fold(pane, "fold-" + section.id + "-map", dr.fold, function (body) {
+        var ol = el("ol"); dr.lines.forEach(function (l) { ol.appendChild(el("li", l)); }); body.appendChild(ol);
+      });
+    }
     section.folds.forEach(function (f, n) {
       fold(pane, "fold-" + section.id + "-" + n, f.name, function (body) {
         f.blocks.forEach(function (i) { if (i !== f.heading) block(body, section.blocks[i]); });

@@ -672,4 +672,23 @@ def test_49_the_regulator_box_is_nowhere_on_the_page():
             assert "Regulator agents:" not in f.read_text(encoding="utf-8"), f.name
     svg = SECTIONS["agents"]["drawing"]["svg"]
     assert "Regulator agents" not in svg and "play TDRA" not in svg and "stroke-dasharray:5 4" not in svg
-    assert svg.count("stroke-dasharray:6 4") == 1 and 'y="480" width="970"' in svg  # the Log's dashed outline stays
+    # final order 58: the dash moved from the shape's style to the class "log" in judges.css; one dashed box, the Log
+    assert svg.count('class="box log"') == 1 and '<rect class="box log" x="20" y="480" width="970"' in svg and \
+        ".map .box.log { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 6 4; }" in \
+        (JUDGES / "judges.css").read_text(encoding="utf-8")  # the Log's dashed outline stays
+
+
+# --- final order 58: no style is written on an element (the server's content security header refuses those) ---------
+
+@needs_hq
+def test_58_no_style_on_an_element_and_a_second_run_is_the_same(builds):
+    a, b, _, _ = builds
+    for d in (JUDGES, a):  # the committed page and the script's fresh output
+        for name in FILES:
+            text = (d / name).read_text(encoding="utf-8")
+            assert 'style="' not in text and 'style=\\"' not in text and ".style." not in text, (d, name)
+    for name in FILES:
+        assert (a / name).read_bytes() == (b / name).read_bytes(), name
+    css = (JUDGES / "judges.css").read_text(encoding="utf-8")
+    for cls in ["coord", "gates", "allow", "hold", "log"]:  # the five boxes that showed black when served
+        assert f'class="box {cls}"' in SECTIONS["agents"]["drawing"]["svg"] and f".map .box.{cls} {{" in css, cls

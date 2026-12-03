@@ -92,3 +92,34 @@ ul.cell li { margin: 0 0 0.35rem; }
   .tabs a { padding: 0; }
 }
 .tabs a:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+/* Final order 58: no style is written on an element (the server's content security header refuses those), so the
+   map's shapes take classes with the values they had; the lead line and the figures read from the back of a room;
+   under 48rem the side menu is one row across the top. */
+.drawing { margin: 0; }
+.lead { font-weight: 600; }
+.map .arrows { color: var(--muted); }
+.map .head { fill: var(--ink); }
+.map .dot { fill: var(--navy); }
+.map .box.coord { stroke: var(--ink); stroke-width: 3; }
+.map .box.gates { stroke: var(--navy); stroke-width: 3; }
+.map .box.allow { stroke: var(--allow); stroke-width: 2.5; }
+.map .box.hold { stroke: var(--hold); stroke-width: 2.5; }
+.map .box.log { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.map .t.gates { fill: var(--navy); }
+.map .t.allow { fill: var(--allow); }
+.map .t.hold { fill: var(--hold); }
+h2 { font-size: 1.3rem; }
+.short { font-size: 1.45rem; font-weight: 600; color: var(--navy); line-height: 1.4; max-width: 70rem; }
+.short b { font-weight: 700; }
+.tile { min-width: 11rem; }
+.tile b { font-size: 3.2rem; }
+.tile span { font-size: 1rem; color: var(--ink); }
+.node b { font-size: 1.5rem; }
+.node .nm, .node .tx { font-size: 0.85rem; }
+@media (max-width: 48rem) {  /* a phone: the sections are one row at the top that scrolls sideways; the text takes the width */
+  .layout { flex-direction: column; }
+  #menu { width: auto; overflow-x: auto; overflow-y: hidden; border-right: 0; border-bottom: 1px solid var(--line); }
+  #menu ul { display: flex; padding: 0; white-space: nowrap; }
+  #menu li.break { border-top: 0; border-left: 1px solid var(--line); margin: 0.4rem 0.2rem; height: auto; }
+  main { padding: 0.8rem 0.8rem 2rem; }
+}
