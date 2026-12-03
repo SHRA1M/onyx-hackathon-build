@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-12-02 (wrap of order 47: `final` merged into the adviser desk branches; Iyas merged #63 and #64, `final` head `715f912`).
+Updated 2026-12-02 (wrap of order 41 v2: site passcode and 30-day door pass, PR #70 into `final` waits for Iyas; `final` head `7d1c87a`).
 
 ## What this is
 
@@ -99,11 +99,10 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 ## Open
 
 - Skip lists: every check root from `check-order14j` to `check-order26`, `final-unseen-2-2026-11` (16), `final-2026-11` and `final-2026-11-u-ungoverned` (15), `sandbox-check-order19`, and on `final-reach` `check-reach` and `check-reach-live` (27) are in `scripts/gate_lists.py` `SKIP_ROOTS` and the 14f/14g/14h tests' `FLAG_SKIP` (widen only by an hq order).
-- Merged into `final` (head `715f912`, 2026-12-02): orders 35a to 39b (PRs #52 to #60), 38 and 38b (#61, #62), 40 and 40c (#63, #64, after order 47 took `final` in), 46 (#67). Demo day, by Iyas (ruling 2026-11-30): `serve --live --chat-usd 10 --day-usd 50 --visitor-chats 20`. Live-only switches, on in `live_settings()`, off in `LiveSession`: `one_handover` (38b) and `case_close` (46, refused without `one_handover`); both are set in the server's `_new_chat`, which builds customer and desk chats. `/adviser`: desk chats (`desk-*.jsonl`) take only `ask_adviser`, are not listed or counted in the day's chats. Fable's read of 39b's bar line 3 and hq's sixth key `desk_chats_count_one` (40c) are hq's. Order 40b (a paid ask through the desk) waits for hq. Detail: archive, 2026-11-30 to 2026-12-02.
-- Open PRs into `final`: #65 (order 43 v2, step player, worktree `onyx-player`) and #66 (judges' page, worktree `onyx-judges`); both conflict with `final` in the status files at least.
-- Order 45 (2026-12-02): ITU's own ingest ran once, unchanged, on our export in `D:\Projects\engineering\itu-reference-run` (outside every repo): exit 0, 2,591 pieces from 95 of our files, 4 PDFs skipped by ITU's code (no text). Nothing of ours changed. Detail: archive, 2026-12-02. Report `docs/report-back/2026-12-01-final-order-45-itu-reference-run.md` (untracked). hq writes the room line.
+- Merged into `final` (head `7d1c87a`, 2026-12-02; order 48 #69 too): orders 35a to 39b (PRs #52 to #60), 38 and 38b (#61, #62), 40 and 40c (#63, #64, after order 47 took `final` in), 46 (#67). Demo day, by Iyas (ruling 2026-11-30): `serve --live --chat-usd 10 --day-usd 50 --visitor-chats 20`. Live-only switches, on in `live_settings()`, off in `LiveSession`: `one_handover` (38b) and `case_close` (46, refused without `one_handover`); both are set in the server's `_new_chat`, which builds customer and desk chats. `/adviser`: desk chats (`desk-*.jsonl`) take only `ask_adviser`, are not listed or counted in the day's chats. Fable's read of 39b's bar line 3 and hq's sixth key `desk_chats_count_one` (40c) are hq's. Order 40b (a paid ask through the desk) waits for hq. Detail: archive, 2026-11-30 to 2026-12-02.
+- Open PRs into `final`: #65 (order 43 v2, step player, worktree `onyx-player`) and #66 (judges' page, worktree `onyx-judges`); both conflict with `final` in the status files at least. #70 (order 41 v2, worktree `onyx-server`): with `ONYX_SITE_PASSCODE` set, every request needs the browser's Basic box or the `onyx_door` cookie (HMAC of `onyx-door-v1` keyed by the passcode, 30 days, Lax); 5 wrong in 10 min, 10-min wait; `--public` needs it (8+, not the staff one). Iyas sets it with `scripts/set-site-passcode.ps1 -EnvPath <.env>`. Open for hq: `set-model-key.ps1` rewrites `.env` and drops both passcodes; `test_chat_cap_flag_37.py` fails where `.env` holds the site passcode.
 - A worktree branch cut from `origin/final` tracks `origin/final`: push only with an explicit refspec (`git push -u origin <branch>:<branch>`).
 
 ## Next action
 
-The order hq gives next, in a fresh Opus session, cut from `final` (`715f912`). Iyas's look at `/adviser` happens at the demo run. Still open from 25b-1d stop 2 ruling 3: which of the nine red tags Iyas has read.
+Iyas merges PR #70 and runs `set-site-passcode.ps1`; order 41 v2's report-back goes to hq. Then the order hq gives next, in a fresh Opus session, cut from `final`. Iyas's look at `/adviser` happens at the demo run. Still open from 25b-1d stop 2 ruling 3: which of the nine red tags Iyas has read.
