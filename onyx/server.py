@@ -835,7 +835,8 @@ def adviser_view(result: Any) -> dict[str, Any]:
                                          "quote": p.quote, "rationale": p.rationale,
                                          "message": str(p.args.get("message", "") or ""),
                                          "verdict": v.verdict, "verdict_clause_ids": v.clause_ids,
-                                         "reasons": [str(r.get("text", "")) for r in v.reasons]}
+                                         "reasons": [str(r.get("text", "")) for r in v.reasons],
+                                         "sources": live.sources_for(p.clause_ids)}  # final order 61
                                         for p, v in result.verdicts],
             "held_for_a_person": result.pending is not None}
 

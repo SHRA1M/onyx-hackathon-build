@@ -228,6 +228,16 @@ body.customer { height: 100vh; height: 100dvh; display: flex; flex-direction: co
 .staff #desk:has(> #case-view[hidden]) #cases { grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr)); }
 .staff #cases li { border: 1px solid var(--line); border-radius: 6px; padding: 0.55rem 0.75rem; }
 .staff #cases .case-who { display: block; }
+/* Final order 61: the tile's plain line, then the case number in small grey; the case box's "why" and "law" headings
+   and the closed fold that holds the code's full reasons. No new colour or font. */
+.staff #cases .case-why-line, .staff #cases .case-number { display: block; }
+.staff #cases .case-number, .adviser-desk #desk-cases .case-number { color: var(--muted); font-size: 0.85rem; }
+.staff #case-details .case h4 { font-size: 1rem; margin: 0.45rem 0 0.1rem; color: var(--navy); }
+.staff #case-details .case-why p { margin: 0; }
+.staff #case-details .case-law { margin: 0.1rem 0; padding-inline-start: 1.2rem; }
+.staff #case-details .code-reasons { margin: 0.2rem 0 0.6rem; }
+.staff #case-details .code-reasons summary { cursor: pointer; font-weight: 600; color: var(--navy); }
+.staff #case-details .code-reasons ul { margin: 0.1rem 0; padding-inline-start: 1.2rem; }
 .staff #no-cases { text-align: center; }
 .staff #no-cases:not([hidden]) + #cases { display: none; }
 .staff #chat-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; }
@@ -284,6 +294,7 @@ body.customer { height: 100vh; height: 100dvh; display: flex; flex-direction: co
    column, and both take the height left under the banner. */
 .adviser-desk #desk-chats p { margin: 0 0 0.5rem; }
 .adviser-desk #desk-cases .case-who { display: block; }  /* final order 57: the tile's bold line */
+.adviser-desk #desk-cases .case-why-line, .adviser-desk #desk-cases .case-number { display: block; }  /* order 61 */
 .adviser-desk #desk-chats-note { color: var(--muted); margin: 0.5rem 0 0; }
 @media (min-width: 64rem) {
   body.adviser-desk { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }

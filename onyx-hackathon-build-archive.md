@@ -1880,3 +1880,10 @@ Moved from background (merged, no longer open): - Merged into `final` 2026-11-29
 - Moved from background (done, no longer open):
   - Order 45 (2026-12-02): ITU's own ingest ran once, unchanged, on our export in `D:\Projects\engineering\itu-reference-run` (outside every repo): exit 0, 2,591 pieces from 95 of our files, 4 PDFs skipped by ITU's code (no text). Nothing of ours changed. Detail: archive, 2026-12-02. Report `docs/report-back/2026-12-01-final-order-45-itu-reference-run.md` (untracked). hq writes the room line.
   - The judges' page (`docs/judges/`, orders 42 v2 to 49 and 53) is in `final` (#66). Reports in `docs/report-back/`, detail in the archive.
+
+## 2026-12-03: Order 61 built, interim (staff plain line, clause links)
+
+- Built in `onyx-server` on `final-staff-adviser-layout`: tile who / plain line / case number; case box why, law (links), fields, closed fold of the gate's reasons; adviser clause links. `live.clause_source_check` and `sources_for`; `server.adviser_view` sends `sources`.
+- Clause check 252/252; 9 chunks differ from `kb/chunks-full/` only by text-layer spaces inside words (quote audit 2026-10-21 joined them). uaelegislation.gov.ae answers 403 to scripts.
+- Judges generator: no line moved. Replay 131/131. Test run stopped by Claude Code for low memory at 40 of 63 files (all passed). Wrapped at 215k.
+- Moved from background: - Order 44 v2 (four tabs, six account cards, the chat stays on a tab change): done 2026-12-03, branch `final-four-tabs` `bdaabcc`, PR #73, not merged (one round: Iyas looks). Four stops, each a Fable ruling in hq. Stop 2: staff case column layout at 80rem+ (details 12rem, closed cases own height, answer 8rem, column scrolls). Stop 3: `walk_look_mic` exit 1 accepted, exactly 11 A.7d misses (customer en/ar 1-4, staff 1-3); any other miss is a real failure. Stop 4: order 54's made-up key rewritten in its four files. Suite 117/117, replay 131/131. Report `docs/report-back/2026-12-02-final-order-44-v2-four-tabs.md`. Adviser desk and judges' page do not fit a phone (order 50's ruling).

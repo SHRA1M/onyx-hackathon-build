@@ -147,6 +147,32 @@ def walk(logs: Path) -> list[str]:
         say(f"3 opened the case: three parts left to right (left x, width): cases {parts['cases']}, chat {parts['chat']}, "
             f"reasons and adviser {parts['reasons']}")
 
+        # Final order 61: click a clause link. The new tab's request is read and stopped (no outside site is loaded);
+        # the staff page does not leave /staff.
+        outside: list[str] = []
+
+        def stop_outside(route):
+            if route.request.url.startswith(base):
+                return route.continue_()
+            outside.append(route.request.url)
+            return route.abort()
+
+        ctx.route("**/*", stop_outside)
+        link = page.locator("#case-details .case-law a").first
+        link.scroll_into_view_if_needed()
+        got = link.evaluate("(a) => ({href: a.getAttribute('href'), title: a.title, target: a.target, rel: a.rel})")
+        with ctx.expect_page() as opened:
+            link.click()
+        tab_opened = opened.value
+        tab_opened.wait_for_timeout(500)
+        tab_opened.close()
+        ctx.unroute("**/*")
+        assert got["href"].startswith("https://") and got["target"] == "_blank", got
+        assert outside and outside[0] == got["href"].split("#")[0], (outside, got)
+        assert page.evaluate("() => location.pathname") == "/staff", page.url
+        say(f"3b clicked the clause link {link.text_content()!r} ({got['title']}): a new tab asked for {outside[0]} "
+            f"(address {got['href']}, rel {got['rel']!r}); stopped there; the staff page stayed on /staff")
+
         page.click("#all-cases")
         page.wait_for_selector("#case-view", state="hidden")
         m = page.evaluate(MEASURE)

@@ -96,6 +96,6 @@ def test_4_the_tile_bold_line_comes_from_the_card_name_key(base, browser):
     assert got[1][0] == dot.join([word("card_s5_name"), word("card_account") + " S5", word("case_lang_ar")])
     assert got[1][0] == "Noura · Account S5 · Arabic"
     assert got[2][0] == "Account X9 · English"  # no card_x9_name key: the name is left out
-    assert got[0][1] == "S2 en, C1: handover, draft_reply "  # the row's line of today, unchanged
+    assert got[0][1] == word("case_why_handover")  # final order 61: the plain line replaced the code line
     print(f"\nbold lines: {[g[0] for g in got]}; the line under S2's: {got[0][1]!r}")
     ctx.close()
