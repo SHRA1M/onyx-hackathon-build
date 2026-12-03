@@ -20,13 +20,17 @@
     <div class="cards-frame" dir="ltr" lang="en">
       <p id="cards-above" class="cards-note"></p>
       <div id="cards" class="cards"></div>
-      <p id="cards-below" class="cards-note"></p>
     </div>
-    <label class="follows-cards"><span data-text="pick_subscriber"></span> <select id="subscriber" tabindex="-1" aria-hidden="true"></select></label>
-    <label><span data-text="pick_lang"></span> <select id="lang"></select></label>
-    <button type="submit" data-text="start"></button>
+    <div class="start-row" dir="ltr">
+      <p id="cards-below" class="cards-note" lang="en"></p>
+      <label class="follows-cards"><span data-text="pick_subscriber"></span> <select id="subscriber" tabindex="-1" aria-hidden="true"></select></label>
+      <div class="start-go">
+        <label><span data-text="pick_lang"></span> <select id="lang"></select></label>
+        <button type="submit" data-text="start"></button>
+      </div>
+    </div>
   </form>
-  <p id="change-row" class="change-row" dir="ltr" lang="en" hidden><button type="button" id="change" class="plain"></button></p>
+  <p id="change-row" class="change-row" dir="ltr" lang="en" hidden><button type="button" id="change" class="plain"></button><span id="whose" class="whose"><strong id="whose-name"></strong><span id="whose-rest"></span></span></p>
   <section id="chat" class="panel" hidden>
     <ol id="lines" class="lines" aria-live="polite"></ol>
     <p id="busy" class="busy" data-text="busy" hidden></p>
