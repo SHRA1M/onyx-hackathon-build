@@ -69,7 +69,7 @@ Console errors and warnings, served: 0. The map, regulator box and folds were lo
 
 ### 7. Key scan, last
 
-Run after this file's commit, before the push: see the PR's last comment line below. (Filled in by the push step: `tests/test_pipeline_security.py` 5 passed.)
+`tests/test_pipeline_security.py` after this file's first commit (`2f1e5ae`), before the push: **5 passed**. Run again after this line's commit, the last one, before the push: 5 passed.
 
 ### 8. `origin/final` and PR #74
 
