@@ -5,6 +5,8 @@
   let chatId = null;
   let maxChars = 1000;
   let shown = -1;
+  let timer = null;
+  const KEPT = "onyx_chat";  // final order 44 v2: the open chat's id and language, in this browser tab only
 
   function count() {
     $("counter").textContent = $("message").value.length + " / " + maxChars;
@@ -57,6 +59,35 @@
     await poll();
   }
 
+  // Final order 44 v2, step 4: the open chat is kept in the tab's own storage (sessionStorage), its id and language
+  // only, so a change of tab and back shows it again. "Change customer" forgets it; nothing is sent by that.
+  function keep(id, lang) {
+    try { sessionStorage.setItem(KEPT, JSON.stringify({id: id, lang: lang})); } catch (e) { /* storage refused */ }
+  }
+
+  function kept() {
+    try {
+      const value = JSON.parse(sessionStorage.getItem(KEPT) || "null");
+      return value && typeof value.id === "string" ? value : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function forget() {
+    try { sessionStorage.removeItem(KEPT); } catch (e) { /* storage refused */ }
+  }
+
+  function showChat(view) {
+    maxChars = view.max_chars || maxChars;
+    $("start-form").hidden = true;
+    $("chat").hidden = false;
+    $("change-row").hidden = false;
+    count();
+    render(view);
+    if (!timer) timer = setInterval(poll, 1500);
+  }
+
   async function start(event) {
     event.preventDefault();
     const r = await Onyx.call("POST", "/api/chat", {subscriber: $("subscriber").value, lang: $("lang").value});
@@ -65,12 +96,72 @@
       return;
     }
     chatId = r.data.id;
-    maxChars = r.data.max_chars;
-    $("start-form").hidden = true;
-    $("chat").hidden = false;
-    count();
-    render(r.data);
-    setInterval(poll, 1500);
+    keep(chatId, r.data.lang || $("lang").value);
+    showChat(r.data);
+  }
+
+  // The page opens with a kept chat: it asks the server for it. Its owner gets it back as it stands; any other
+  // answer forgets the kept id and the cards are shown.
+  async function resume() {
+    const saved = kept();
+    if (!saved) return;
+    const r = await Onyx.call("GET", "/api/chat/" + encodeURIComponent(saved.id));
+    if (r.status !== 200 || !r.data || !Array.isArray(r.data.lines)) {
+      forget();
+      return;
+    }
+    chatId = saved.id;
+    if (r.data.lang) $("lang").value = r.data.lang;
+    showChat(r.data);
+  }
+
+  function change() {
+    forget();
+    if (timer) clearInterval(timer);
+    timer = null;
+    chatId = null;
+    shown = -1;
+    if (recognition) recognition.stop();
+    $("lines").replaceChildren();
+    $("message").value = "";
+    $("notice").replaceChildren();
+    $("chat").hidden = true;
+    $("change-row").hidden = true;
+    $("lang").value = Onyx.lang();
+    $("start-form").hidden = false;
+  }
+
+  // Final order 44 v2, step 3: the six account cards, English and left to right in both page languages. A card is a
+  // button; picking it sets the hidden list (#subscriber), which the walk scripts still use, and the list marks the card.
+  function en(key) {
+    return Onyx.TL(key, "en");
+  }
+
+  function mark() {
+    document.querySelectorAll("#cards .card").forEach((card) => {
+      card.setAttribute("aria-pressed", String(card.dataset.id === $("subscriber").value));
+    });
+  }
+
+  function cards(ids) {
+    $("cards-above").textContent = en("cards_above");
+    $("cards-below").textContent = en("cards_below");
+    $("cards").replaceChildren(...ids.map((id) => {
+      const key = "card_" + id.toLowerCase();
+      const card = Onyx.el("button", "card");
+      card.type = "button";
+      card.dataset.id = id;
+      card.append(Onyx.el("span", "card-name", en(key + "_name")),
+                  Onyx.el("span", "card-account", en("card_account") + " " + id));
+      for (let i = 1; Onyx.has(key + "_" + i); i++) card.append(Onyx.el("span", "card-line", en(key + "_" + i)));
+      card.addEventListener("click", () => {
+        $("subscriber").value = id;
+        mark();
+      });
+      return card;
+    }));
+    $("subscriber").addEventListener("change", mark);
+    mark();
   }
 
   async function say(event) {
@@ -186,6 +277,9 @@
       document.title = Onyx.T("customer_title");
     });
     maxChars = r.data.max_chars || maxChars;
+    cards(r.data.subscribers || []);
+    $("change").textContent = en("change_customer");
+    $("change").addEventListener("click", change);
     $("start-form").addEventListener("submit", start);
     $("say-form").addEventListener("submit", say);
     $("message").addEventListener("input", count);
@@ -208,6 +302,7 @@
     $("accept").addEventListener("click", () => act("accept_terms", {}));
     $("complain").addEventListener("click", () => act("file_complaint", {}));
     micSetup();
+    await resume();
   }
 
   document.addEventListener("DOMContentLoaded", init);

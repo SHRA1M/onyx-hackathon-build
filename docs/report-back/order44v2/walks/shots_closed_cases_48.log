@@ -1,0 +1,5 @@
+shot docs/report-back/order48-shots/1-one-closed-case-line-shown.png: {"button": "Closed cases: 1", "aria_expanded": "true", "lines_drawn": 1, "lines_visible": ["C-1, handover: closed by Human agent H-01 (synthetic), 2026-12-03 14:15 UTC. Note: Refund of 45 AED agreed with the customer; premium content removed (synthetic)."]}
+shot docs/report-back/order48-shots/2-two-closed-cases-folded.png: {"button": "Closed cases: 2", "aria_expanded": "false", "lines_drawn": 2, "lines_visible": []}
+shot docs/report-back/order48-shots/3-two-closed-cases-after-click.png: {"button": "Closed cases: 2", "aria_expanded": "true", "lines_drawn": 2, "lines_visible": ["C-1, handover: closed by Human agent H-01 (synthetic), 2026-12-03 14:15 UTC. Note: Refund of 45 AED agreed with the customer; premium content removed (synthetic).", "C-2, handover: closed by Human agent H-01 (synthetic), 2026-12-03 14:15 UTC. Note: Roaming pack restarted, one day credited (synthetic)."]}
+console errors and page errors: 0 []
+done: 3 shots in docs/report-back/order48-shots

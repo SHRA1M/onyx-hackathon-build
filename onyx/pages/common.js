@@ -16,6 +16,11 @@ const Onyx = (() => {
     return (words[key] && (words[key][inLang] || words[key].en)) || key;
   }
 
+  // Final order 44 v2: whether a label exists (the account cards read their lines until one is missing).
+  function has(key) {
+    return Boolean(words[key]);
+  }
+
   function relabel() {
     document.querySelectorAll("[data-text]").forEach((node) => { node.textContent = T(node.dataset.text); });
   }
@@ -93,6 +98,6 @@ const Onyx = (() => {
     return item;
   }
 
-  return {T: T, TL: TL, loadText: loadText, setLang: setLang, lang: () => lang, call: call, el: el, notice: notice,
+  return {T: T, TL: TL, has: has, loadText: loadText, setLang: setLang, lang: () => lang, call: call, el: el, notice: notice,
           line: line};
 })();

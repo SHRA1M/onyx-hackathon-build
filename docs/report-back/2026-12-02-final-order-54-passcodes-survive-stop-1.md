@@ -56,7 +56,7 @@ The key script: the key still comes from the clipboard only (unchanged). It read
 
 **Check 1, key script on throwaway `.env` files: run, passed.** Scratchpad files, made-up values only; the harness saved the clipboard text and put it back (`order54/check1-key-script.ps1`, print `check1-key-script.txt`).
 ```
-A: lines before 7, after 7; unchanged 6; changed: line 3: ONYX_MODEL_API_KEY=sk-ant-MADEUP-NEW-1111111111111111111111111
+A: lines before 7, after 7; unchanged 6; changed: line 3: ONYX_MODEL_API_KEY=sk-ant-MADEUP-[rest removed]
 A: bytes before 244, after 247; CR bytes after 0; ends with LF True
 A: backups 1; backup equals before: True
 Keys now: ONYX_MODEL_BASE_URL, ONYX_MODEL, ONYX_MODEL_API_KEY, ONYX_STAFF_PASSCODE, ONYX_SITE_PASSCODE, OTHER_MADE_UP. Added: none.
@@ -88,3 +88,5 @@ This interim file stands in until stop 1 is answered.
 ## Limits kept
 
 No model call, USD 0. Nothing under `onyx/`. No page or words changed. The real `.env`: key names and the two non-secret values read, nothing written. One stub line in one test.
+
+2026-12-03: the made-up key in this file was rewritten by order 44 v2's stop 4 ruling so the key scan passes. Nothing else changed.

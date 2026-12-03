@@ -786,12 +786,12 @@ def security() -> list[dict]:
                                  "minutes: a 10-minute wait (B.6)"), "tests/test_server_25a.py", ""],
         [C(ORDER42, 50, "the caps (defaults, and that the room starts with other values by flag)"),
          C("onyx/live.py", 45, "SPEND_CAP_USD = 0.50  # per session, checked before every model call (part G.2)") +
-         " | " + " ".join(C("onyx/server.py", n, t) for n, t in [(130, "visitor_chats: int = 3"),
-                                                                  (131, "visitor_messages: int = 30"),
-                                                                  (132, "day_chats: int = 40"),
-                                                                  (133, "day_usd: float = 5.0")]),
+         " | " + " ".join(C("onyx/server.py", n, t) for n, t in [(139, "visitor_chats: int = 3"),
+                                                                  (140, "visitor_messages: int = 30"),
+                                                                  (141, "day_chats: int = 40"),
+                                                                  (142, "day_usd: float = 5.0")]),
          "tests/test_server_25a.py, tests/test_chat_cap_flag_37.py",
-         C(BG, 112, "demo day starts the server with `--chat-usd 10 --day-usd 50 --visitor-chats 20`")],
+         C(BG, 110, "demo day starts the server with `--chat-usd 10 --day-usd 50 --visitor-chats 20`")],
         [C(ORDER42, 50, "the chained log"),
          C("onyx/audit.py", 3, "hash = sha256(prev_hash + canonical_json(event without 'hash')); the first prev_hash is "
                                "64 zeros."), "tests/test_audit.py",
@@ -1418,6 +1418,7 @@ INDEX = """<!DOCTYPE html>
 <link rel="stylesheet" href="judges.css">
 </head>
 <body>
+<nav class="tabs" dir="ltr"><span class="tabs-name">Mizan</span><a href="/">Customer</a><a href="/staff">Staff</a><a href="/adviser">Adviser desk</a><a href="/judges/" aria-current="page">Judges</a></nav>
 <header class="banner"><h1 id="title"></h1><p id="fixed"></p></header>
 <div class="layout">
 <nav id="menu" aria-label="Sections"><ul id="items"></ul></nav>
@@ -1510,6 +1511,21 @@ ul.cell li { margin: 0 0 0.35rem; }
 .gapline { font-size: 0.85rem; color: var(--muted); }
 .tag { font-size: 0.8rem; color: var(--muted); }
 .map .num { font-size: 13px; font-weight: 700; fill: #ffffff; }
+/* Final order 44 v2: the bar of four tabs, the same rules as onyx/pages/page.css. */
+.tabs { flex: none; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 1.1rem; row-gap: 0;
+  width: auto; overflow: visible; margin: 0; padding: 0.2rem 1rem; box-sizing: border-box; background: var(--panel);
+  border: none; border-bottom: 1px solid var(--line); font-size: 0.9rem; line-height: 1.55; direction: ltr;
+  text-align: left; }
+.tabs .tabs-name { font-weight: 600; color: var(--navy); margin-inline-end: 0.3rem; }
+.tabs a { display: inline-block; padding: 0.1rem 0; border: none; border-bottom: 3px solid transparent;
+  background: none; color: var(--navy); text-decoration: none; font-weight: 400; }
+.tabs a:hover { border-bottom-color: var(--line); }
+.tabs a[aria-current="page"] { border-bottom-color: var(--gold); font-weight: 600; }
+@media (max-width: 30rem) {  /* a phone: the bar takes two lines; less padding keeps the customer chat in the window */
+  .tabs { padding: 0.1rem 0.75rem; }
+  .tabs a { padding: 0; }
+}
+.tabs a:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
 """
 
 JS = """(function () {

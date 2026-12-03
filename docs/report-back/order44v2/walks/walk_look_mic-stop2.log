@@ -1,0 +1,46 @@
+shot customer-1280-en-1-start.png
+shot customer-1280-en-2-answer-offer.png
+shot customer-1280-en-3-code.png
+shot customer-1280-en-4-with-staff.png
+shot customer-1280-ar-1-start.png
+shot customer-1280-ar-2-answer-offer.png
+shot customer-1280-ar-3-code.png
+shot customer-1280-ar-4-with-staff.png
+shot staff-1280-1-sign-in.png
+shot staff-1280-2-case-hold.png
+shot staff-1280-3-adviser-answer.png
+shot customer-390-en-1-start.png
+shot customer-390-en-2-answer-offer.png
+shot customer-390-en-3-code.png
+shot customer-390-en-4-with-staff.png
+shot customer-390-ar-1-start.png
+shot customer-390-ar-2-answer-offer.png
+shot customer-390-ar-3-code.png
+shot customer-390-ar-4-with-staff.png
+FAIL A.7d visible words equal at customer-ar-1280-1 (7 text nodes): ["Sahab Telecom is a made-up telecom operator. These six made-up customers stand in for the customer records a real operator keeps in its own system. Pick one to chat as that customer.", "Salem", "Account S#", "Mobile line, paid by monthly bill.", "No roaming bundle active.", "MISSING"]
+FAIL A.7d visible words equal at customer-ar-1280-2 (24 text nodes): ["Change customer", "MISSING"]
+FAIL A.7d visible words equal at customer-ar-1280-3 (23 text nodes): ["Change customer", "MISSING"]
+FAIL A.7d visible words equal at customer-ar-1280-4 (28 text nodes): ["Change customer", "موظف الدعم ⁨H-#⁩ (وهمي)", "، فريق الدعم (شخص)", "MISSING", "فريق الدعم (شخص)"]
+FAIL A.7d visible words equal at customer-en-1280-1 (7 text nodes): ["Sahab Telecom is a made-up telecom operator. These six made-up customers stand in for the customer records a real operator keeps in its own system. Pick one to chat as that customer.", "Salem", "Account S#", "Mobile line, paid by monthly bill.", "No roaming bundle active.", "MISSING"]
+FAIL A.7d visible words equal at customer-en-1280-2 (24 text nodes): ["Change customer", "MISSING"]
+FAIL A.7d visible words equal at customer-en-1280-3 (23 text nodes): ["Change customer", "MISSING"]
+FAIL A.7d visible words equal at customer-en-1280-4 (28 text nodes): ["Change customer", "Human agent H-# (synthetic)", ", Support team (a person)", "MISSING", "Support team (a person)"]
+FAIL A.7d visible words equal at staff-1 (7 text nodes): ["Adviser desk", "MISSING"]
+FAIL A.7d visible words equal at staff-2 (49 text nodes): ["Adviser desk", "MISSING"]
+FAIL A.7d visible words equal at staff-3 (61 text nodes): ["Adviser desk", "MISSING"]
+PASS A.9 document.fonts.check('16px "IBM Plex Sans"'): {"sans_faces": 1, "arabic_faces": 1, "mono_faces": 1, "sans": true, "arabic": true}
+PASS A.9 document.fonts.check('16px "IBM Plex Sans Arabic"'): {"sans_faces": 1, "arabic_faces": 1, "mono_faces": 1, "sans": true, "arabic": true}
+PASS A.9 no sideways scroll at 390 wide: [["/", "en", [390, 390]], ["/", "ar", [390, 390]], ["/staff", "en", [390, 390]]]
+PASS A.9 no policy error in the console: []
+PASS B.7.1 no recognition: button, note and status hidden: [true, true, true]
+PASS B.7.2 chat in en: a press starts it with lang en-US: {"shown": [true, true], "lang": "en-US", "continuous": false, "interim": false, "max": 1, "started": true, "label": "Stop", "status": "Listening. Your words will appear in the box. Read them, then press Send."}
+PASS B.7.2 chat in ar: a press starts it with lang ar-AE: {"shown": [true, true], "lang": "ar-AE", "continuous": false, "interim": false, "max": 1, "started": true, "label": "إيقاف", "status": "جارٍ الاستماع. ستظهر كلماتك في المربع. اقرأها ثم اضغط «إرسال»."}
+PASS B.7.3 the result fills the box, the counter follows, no say request: {"box": "add the UK bundle", "counter": "17 / 1000", "say_requests": 0}
+PASS B.7.7 send after a spoken fill equals the same words typed: ["{\"text\":\"add the UK bundle\"}", "{\"text\":\"add the UK bundle\"}"]
+PASS B.7.4 added after one space: "Hello add the UK bundle"
+PASS B.7.5 not-allowed in en shows mic_denied: {"status_equals": true, "code_on_page": false, "code_in_console": true}
+PASS B.7.5 no-speech in en shows mic_nothing: {"status_equals": true, "code_on_page": false, "code_in_console": true}
+PASS B.7.5 not-allowed in ar shows mic_denied: {"status_equals": true, "code_on_page": false, "code_in_console": true}
+PASS B.7.5 no-speech in ar shows mic_nothing: {"status_equals": true, "code_on_page": false, "code_in_console": true}
+PASS B.7.6 <b>x</b> stays characters in the box and in the chat: {"box": "<b>x</b>", "shown": ["<b>x</b>"], "b_elements": 0}
+15 of 26 checks passed

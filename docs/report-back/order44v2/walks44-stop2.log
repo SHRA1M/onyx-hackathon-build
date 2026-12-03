@@ -1,0 +1,13 @@
+shots_adviser_desk_40 exit 0 (18 s): done: 8 shots in docs/report-back/order40-shots
+shots_bigger_pages_38 exit 0 (97 s): done: 14 shots in docs/report-back/order38-shots
+shots_close_case_46 exit 0 (20 s): done: 4 shots in docs/report-back/order46-shots
+shots_closed_cases_48 exit 0 (25 s): done: 3 shots in docs/report-back/order48-shots
+shots_handover_38b exit 0 (56 s): done: 12 shots in docs/report-back/order38b-shots
+walk_adviser_desk_chats_40c exit 0 (19 s): done: 6 shots in docs/report-back/order40c-shots, walk passed at both sizes
+walk_beside_gap_36 exit 0 (14 s): shot docs/report-back/order36-shots/staff-adviser-gap-beside-ar.png
+walk_held_answer_36 exit 0 (10 s): shot docs/report-back/order36-shots/staff-adviser-held-en.png
+walk_look_mic exit 1 (133 s): 15 of 26 checks passed
+walk_site_door_41 exit 0 (7 s): WALK DONE: step 2 replies ['200 /', '200 /api/options', '200 /api/roster', '200 /page_text.json', '200 /staff', '200 /staff/api/cases', '200 /staff/api/chat/f7bd7dfc6fcbeb731e1dec2941a98250', '200 /staff/api/sign_in', '200 /static/chat.js', '200 /static/common.js', '200 /static/fonts/IBMPlexMono-Reg
+walk_words_buttons exit 0 (53 s): 14 screenshots in docs/report-back/order25b1-shots
+walk_four_tabs_44 exit 0 (28 s): done: the walk passed through the four tabs; the chat stayed; 18 shots in docs/report-back/order44v2-shots
+all walks done
