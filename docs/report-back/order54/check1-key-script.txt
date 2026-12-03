@@ -1,0 +1,45 @@
+A before:
+ONYX_MODEL_BASE_URL=https://example.invalid/v1/\n
+ONYX_MODEL=made-up-model\n
+ONYX_MODEL_API_KEY=sk-ant-MADEUP-OLD-0000000000000000000000\n
+ONYX_STAFF_PASSCODE=made-up-staff-12c\n
+# made-up comment line\n
+ONYX_SITE_PASSCODE=madeup-10c\n
+OTHER_MADE_UP=x y z\n
+
+Backed up the old .env to .env.bak-20261203-032000
+DONE: .env written, 7 lines, key length 43 characters. Clipboard cleared.
+Keys now: ONYX_MODEL_BASE_URL, ONYX_MODEL, ONYX_MODEL_API_KEY, ONYX_STAFF_PASSCODE, ONYX_SITE_PASSCODE, OTHER_MADE_UP. Added: none.
+Check: one key line, the new one, every other line kept = True; .env ignored by git = True
+A after:
+ONYX_MODEL_BASE_URL=https://example.invalid/v1/\n
+ONYX_MODEL=made-up-model\n
+ONYX_MODEL_API_KEY=sk-ant-MADEUP-NEW-1111111111111111111111111\n
+ONYX_STAFF_PASSCODE=made-up-staff-12c\n
+# made-up comment line\n
+ONYX_SITE_PASSCODE=madeup-10c\n
+OTHER_MADE_UP=x y z\n
+
+A: lines before 7, after 7; unchanged 6; changed: line 3: ONYX_MODEL_API_KEY=sk-ant-MADEUP-NEW-1111111111111111111111111
+A: bytes before 244, after 247; CR bytes after 0; ends with LF True
+A: backups 1; backup equals before: True
+A: clipboard after the script: [ ]
+B before:
+ONYX_MODEL_BASE_URL=https://example.invalid/v1/\n
+ONYX_MODEL=made-up-model\n
+ONYX_STAFF_PASSCODE=made-up-staff-12c\n
+ONYX_SITE_PASSCODE=madeup-10c\n
+
+Backed up the old .env to .env.bak-20261203-032000
+DONE: .env written, 5 lines, key length 43 characters. Clipboard cleared.
+Keys now: ONYX_MODEL_BASE_URL, ONYX_MODEL, ONYX_STAFF_PASSCODE, ONYX_SITE_PASSCODE, ONYX_MODEL_API_KEY. Added: ONYX_MODEL_API_KEY.
+Check: one key line, the new one, every other line kept = True; .env ignored by git = True
+B after:
+ONYX_MODEL_BASE_URL=https://example.invalid/v1/\n
+ONYX_MODEL=made-up-model\n
+ONYX_STAFF_PASSCODE=made-up-staff-12c\n
+ONYX_SITE_PASSCODE=madeup-10c\n
+ONYX_MODEL_API_KEY=sk-ant-MADEUP-NEW-2222222222222222222222222\n
+
+B: backups 1
+clipboard restored (143 characters)

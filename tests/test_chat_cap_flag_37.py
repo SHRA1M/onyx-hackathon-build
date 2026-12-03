@@ -26,6 +26,7 @@ def _serve(tmp_path, monkeypatch, *flags):
 
     monkeypatch.setattr(server, "App", app)
     monkeypatch.setattr(server, "staff_passcode", lambda: t25.PASS)
+    monkeypatch.setattr(server, "site_passcode", lambda: None)
     monkeypatch.setattr(server, "run_server", lambda *a, **k: None)
     args = build_parser().parse_args(["serve", "--out", str(tmp_path / "app"), *flags])
     return args.func(args), built.get("app")
