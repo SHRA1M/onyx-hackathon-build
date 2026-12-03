@@ -1,0 +1,25 @@
+adviser reply: chat-S1-en-20261129T141057Z-2cffceef.jsonl chat-S1-2-adviser: ['cite', 'flag_gap']
+1 Customer: picked Maryam (S2), started, sent one message (handed to a person)
+2 Staff, signed in, no case open: the cases panel 1326 px wide, main 1326 px; tiles ['Maryam · Account S2 · English']
+3 opened the case: three parts left to right (left x, width): cases [20, 440], chat [501, 395], reasons and adviser [916, 395]
+3b clicked the clause link 'licence-9-1' (Public Telecommunications Licence No. 2/2026 (e&), term 2026-08-09 to 2046-08-08, bilingual): a new tab asked for https://tdra.gov.ae/-/media/About/LICENSING/EN/Licence-22026-Etisalat-Public.ashx (address https://tdra.gov.ae/-/media/About/LICENSING/EN/Licence-22026-Etisalat-Public.ashx#page=22, rel 'noopener noreferrer'); stopped there; the staff page stayed on /staff
+4 "All cases": the case view hidden, the grid 1326 px wide again (main 1326)
+5 opened it again: the case view and its chat are back
+6 the person replied; at 1366 x 768 "Close the case" is reachable {'in_window': True, 'on_top': True, 'thread_px': 240, 'sideways_px': 0}
+7 Adviser desk: the two lines shown, the box out of sight ([1, 1] px, value S1); asked G1: one answer, verdict lines ['Checked by code: the clause, its quoted words and any deadline.']
+8 the desk's "Open" landed on /staff with the case open
+shot docs/report-back/order57-shots/staff-no-case-1920x1080.png: {"window": "1920x1080", "sideways_px": 0, "page_h": 1080, "main_inner_w": 1880, "cases_panel_w": 1880, "tiles_across": 3, "staff_thread_px": 0, "desk_thread_px": 0, "desk_chats_w": 0, "ask_w": 0}
+shot docs/report-back/order57-shots/staff-case-open-1920x1080.png: {"window": "1920x1080", "sideways_px": 0, "page_h": 1080, "main_inner_w": 1880, "cases_panel_w": 440, "tiles_across": 1, "staff_thread_px": 560, "desk_thread_px": 0, "desk_chats_w": 0, "ask_w": 0}
+shot docs/report-back/order57-shots/adviser-empty-1920x1080.png: {"window": "1920x1080", "sideways_px": 0, "page_h": 1080, "main_inner_w": 1880, "cases_panel_w": 0, "tiles_across": 0, "staff_thread_px": 0, "desk_thread_px": 448, "desk_chats_w": 480, "ask_w": 1380}
+shot docs/report-back/order57-shots/adviser-answer-1920x1080.png: {"window": "1920x1080", "sideways_px": 0, "page_h": 1080, "main_inner_w": 1880, "cases_panel_w": 0, "tiles_across": 0, "staff_thread_px": 0, "desk_thread_px": 489, "desk_chats_w": 480, "ask_w": 1380}
+shot docs/report-back/order57-shots/staff-no-case-1366x768.png: {"window": "1366x768", "sideways_px": 0, "page_h": 768, "main_inner_w": 1326, "cases_panel_w": 1326, "tiles_across": 3, "staff_thread_px": 0, "desk_thread_px": 0, "desk_chats_w": 0, "ask_w": 0}
+shot docs/report-back/order57-shots/staff-case-open-1366x768.png: {"window": "1366x768", "sideways_px": 0, "page_h": 768, "main_inner_w": 1326, "cases_panel_w": 440, "tiles_across": 1, "staff_thread_px": 240, "desk_thread_px": 0, "desk_chats_w": 0, "ask_w": 0}
+shot docs/report-back/order57-shots/adviser-empty-1366x768.png: {"window": "1366x768", "sideways_px": 0, "page_h": 768, "main_inner_w": 1326, "cases_panel_w": 0, "tiles_across": 0, "staff_thread_px": 0, "desk_thread_px": 120, "desk_chats_w": 480, "ask_w": 826}
+shot docs/report-back/order57-shots/adviser-answer-1366x768.png: {"window": "1366x768", "sideways_px": 0, "page_h": 768, "main_inner_w": 1326, "cases_panel_w": 0, "tiles_across": 0, "staff_thread_px": 0, "desk_thread_px": 146, "desk_chats_w": 480, "ask_w": 826}
+shot docs/report-back/order57-shots/staff-no-case-390x844.png: {"window": "390x844", "sideways_px": 0, "page_h": 954, "main_inner_w": 345, "cases_panel_w": 345, "tiles_across": 1, "staff_thread_px": 0, "desk_thread_px": 0, "desk_chats_w": 0, "ask_w": 0}
+shot docs/report-back/order57-shots/staff-case-open-390x844.png: {"window": "390x844", "sideways_px": 0, "page_h": 3139, "main_inner_w": 345, "cases_panel_w": 345, "tiles_across": 1, "staff_thread_px": 422, "desk_thread_px": 0, "desk_chats_w": 0, "ask_w": 0}
+shot docs/report-back/order57-shots/adviser-empty-390x844.png: {"window": "390x844", "sideways_px": 0, "page_h": 2867, "main_inner_w": 335, "cases_panel_w": 0, "tiles_across": 0, "staff_thread_px": 0, "desk_thread_px": 120, "desk_chats_w": 335, "ask_w": 335}
+shot docs/report-back/order57-shots/adviser-answer-390x844.png: {"window": "390x844", "sideways_px": 0, "page_h": 3181, "main_inner_w": 335, "cases_panel_w": 0, "tiles_across": 0, "staff_thread_px": 0, "desk_thread_px": 506, "desk_chats_w": 335, "ask_w": 335}
+failed loads: ['401 /staff/api/me'] (4 in all)
+console errors: 5; excused 5 (['/favicon.ico', '/staff/api/me']); any other: 0 []
+done: the walk passed; 12 shots in docs/report-back/order57-shots

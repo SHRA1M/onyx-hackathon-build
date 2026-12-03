@@ -1,0 +1,12 @@
+tests/test_one_handover_38b.py
+tests/test_price_reask_line_17e.py
+tests/test_prompt_v6_3.py
+tests/test_prompt_v6_4.py
+tests/test_prompt_v6_5.py
+tests/test_prompt_v6_6.py
+tests/test_prompt_v6_7.py
+tests/test_prompt_v6_8.py
+tests/test_record_every_step.py
+tests/test_regulator_31.py
+tests/test_reply_language_26.py
+tests/test_reply_price_17c.py
