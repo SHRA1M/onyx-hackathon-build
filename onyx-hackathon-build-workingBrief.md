@@ -1,10 +1,10 @@
 # Working brief: onyx-hackathon-build
 
-Updated 2026-12-02 (Opus, order 53, on `final-judges-page`, worktree `D:\Projects\engineering\onyx-judges`; `final` `a5bbcc0` merged in). Handover for the next session.
+Updated 2026-12-02 (Opus, wrap of order 53, branch `final-wrap-order-53` from `final` `e6e2d4d`). Handover for the next session.
 
 ## Objective
 
-Order 53 merged `final` (orders 40, 40c, 46 and 47's wrap) into `final-judges-page`, so PR #66 (the judges' page, orders 42 v2 to 49) merges into `final` with no conflict. Iyas merges it with the line in `docs/report-back/2026-12-02-final-order-53-judges-page-takes-final-in.md`, then sets `final` as the default branch. The next session takes the next order hq gives.
+Order 53 is done and PR #66 (the judges' page, orders 42 v2 to 53) is merged into `final` (`e6e2d4d`); `final` is the default branch. The next session takes the next order hq gives.
 
 ## Open questions
 
@@ -17,20 +17,22 @@ Order 53 merged `final` (orders 40, 40c, 46 and 47's wrap) into `final-judges-pa
 7. Order 45's report-back goes to hq; hq writes the room line and the judges' page paragraph.
 8. hq confirms order 40c's sixth key `desk_chats_count_one`. Fable's read of 39b's bar line 3: hq's.
 9. PR #65 (step player) still waits for Iyas; it needs `final` taken in first.
+10. PR #70 (order 41 v2, another session) is CONFLICTING with `final` after #66's merge: its own session takes `final` in.
+11. For Iyas's look at the judges' page after order 50: its security table copies the demo-day line `--chat-usd 10 --day-usd 50 --visitor-chats 20`; the builds plan ruling set other limits for order 50 (order 53 ruling, seen not ruled).
 
 ## Next moves
 
-1. Iyas merges PR #66, then sets `final` as the default branch (the two lines at the end of order 53's report-back).
-2. Hand order 53's report-back to hq. Also order 45's: `docs/report-back/2026-12-01-final-order-45-itu-reference-run.md`.
+1. Iyas merges the wrap PR from `final-wrap-order-53` (status files only).
+2. Hand order 53's report-back to hq: `docs/report-back/2026-12-02-final-order-53-judges-page-takes-final-in.md`. Also order 45's: `docs/report-back/2026-12-01-final-order-45-itu-reference-run.md`.
 3. Next session (fresh, Opus): the order hq gives, cut from `final`. Iyas's later look at the judges' page and the freeze stay as he set them; a change he asks for is its own order.
 
 ## Notes
 
-- Judges' page build: `PYTHONPATH=. <repo .venv python> -X utf8 scripts/build_judges_42.py` (set `PYTHONIOENCODING=utf-8`, or the print of a link with "ó" fails on cp1256); a second build writes the same bytes.
+- Judges' page build: `PYTHONPATH=. <repo .venv python> -X utf8 scripts/build_judges_42.py` (set `PYTHONIOENCODING=utf-8`, or the print of a link with "ó" fails on cp1256); a second build writes the same bytes. A merge that moves lines in `onyx/` stops it with "not found": move the line numbers, words unchanged; a rebuild changes only the stamp line.
 - Walk: `CHROMIUM=<ms-playwright chromium-1243 chrome.exe> uv run --no-project --with playwright==1.57.0 python -X utf8 docs/report-back/order42d/walk_judges_42d.py`.
 - `python` is not on PATH in Git Bash here; use the main folder's `.venv/Scripts/python.exe` by full path, with `PYTHONPATH` set to the worktree.
 - Search index in a worktree: `kb/index-bilingual/` is gitignored and built only in the main folder; copy it into the worktree before the suite (order 53), or `test_live_failures_20.py` fails tests 4 and 6.
-- Suite: one pytest process per file. On a branch with order 40c, `docs/report-back/order40c-suite/chunk.sh` (playwright on the path); the plain `order37-suite/chunk.sh` skips `test_adviser_desk_chats_40c.py`. In a worktree: `docs/report-back/order46/chunk46.sh <worktree> <out> <first> <last>`, two halves in parallel.
+- Suite: one pytest process per file. On a branch with order 40c, `docs/report-back/order40c-suite/chunk.sh` (playwright on the path); the plain `order37-suite/chunk.sh` skips `test_adviser_desk_chats_40c.py`. In a worktree: `docs/report-back/order53/chunk53.sh <worktree> <out> <first> <last>` (repo Python with Playwright layered on). Run the halves one after the other: two at once were stopped for low memory on 2026-12-02.
 - Demo day start: `serve --live --chat-usd 10 --day-usd 50 --visitor-chats 20` (Iyas, 2026-11-30 ruling). Sign in as H-01 for S2: S2's account names H-01 alone on shift.
 - Before any paid part, print free memory; this PC sits near 2,400 to 4,900 MB free.
 - The live server needs `uv run --with sentence-transformers==6.2.0`.
