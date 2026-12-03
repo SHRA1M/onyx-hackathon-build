@@ -1,0 +1,14 @@
+[shot] 1920-agents-map.png
+[gaps] short line: We found 15 gaps in UAE law for AI customer service. Each one is listed with the UAE clauses nearest to it and the foreign rules that cover it. When the adviser notes a gap, staff see it beside its answer.
+[gaps] tiles: ['15 | gaps in the law', '36 | foreign rules that cover them']
+[shot] 1920-gaps-top.png
+[kb] short line: 108 documents on the list, 161 clauses, 77 with Arabic. Mizan's code picks the law for each case, not the AI: a search plus fixed lists per kind of act. On questions it had not seen, 95% of the needed clauses reached the agent (92 of 97).
+[shot] 1920-kb-top.png
+[foreign] {'head': ['Gap', 'Nearest UAE clauses', 'Foreign rules that cover it'], 'rows': 17, 'links': 134, 'blank': 134, 'buttons': ['show all 9', 'show all 7', 'show all 7', 'show all 7', 'show all 10', 'show all 7', 'show all 14'], 'row1_hidden': 4, 'lead': 'Every rule below is marked VERIFIED: text on disk, sha256 matches. One item says otherwise.'}
+[foreign] gap-1 buttons: ['show all 9', 'show all 7']
+[foreign] after 'show all': hidden lines in gap-1: 0
+[shot] 1920-foreign-gap-1.png, 1920-foreign-gap-1-all.png
+[shot] 1366-agents-map.png
+[network] requests 40, not a file on disk: 0
+[console] errors and warnings: 0
+[walk] problems: 0

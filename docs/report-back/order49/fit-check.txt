@@ -1,0 +1,55 @@
+[fit 1] head 39dcce014e1a2bc295bc3b85ae5e689dc19dce1c branch final-judges-page
+[fit 1] tracked changes: none
+[fit 1] sha256 72d5faf09d7ea5f4e38b922ceb064e3ecf98cd3a2a58a67a105355896a41dbf6 docs/report.md
+[fit 1] sha256 ebe215dbed7728c51b35686fd128544f587314a86f9e52b1025662404c1cf3f4 docs/annex.md
+[fit 1] sha256 4f8cc694a0b2c7937ce1524a52f236bc12ef22c377f3f82cbfc30411bb119e96 docs/site/index.html
+[fit 2] report.md:60 | CPR v2.0 EN and AR; Telecom Law 3/2003
+[fit 2] report.md:61 | Licence 2/2026 (9.1, 9.2.4); PDPL
+[fit 2] report.md:62 | all KB rows; `kb/export/`
+[fit 2] report.md:63 | PDPL 7(5), 8(1), 13(2), 22, 23; licence 3.4.1
+[fit 2] report.md:64 | CPR 4.3, 4.10, 4.11, 22.1, 24.6, 24.10, 26.7.2; Cabinet 56/2024; PDPL 18(4)
+[fit 2] report.md:65 | CPR 26.13.2, 26.13.3; QoS v3.0 T1(2a)
+[fit 2] report.md:66 | Y.3172; Readiness 2.0; IMDA, EU AI Act, GDPR, COPPA
+[fit 2] report.md:67 | Y.3172 (both); Readiness 2.0
+[fit 3] CPR v2.0 EN -> tdra-cpr-v2-en | TDRA Consumer Protection Regulations, Version 2.0 (issued 25 July 2023) | VERIFIED | https://tdra.gov.ae/-/media/About/regulations-and-ruling/EN/CONSUMER-PROTECTION-REGULATIONS-VERSION-20-ISSUED-2572023.ashx
+[fit 3] AR -> tdra-cpr-v2-ar | TDRA Consumer Protection Regulations, Version 2.0, Arabic | VERIFIED | https://tdra.gov.ae/-/media/About/regulations-and-ruling/AR/CONSUMER-PROTECTION-REGULATIONS-VERSION-20-ISSUED-2572023-Ar.ashx
+[fit 3] Telecom Law 3/2003 -> telecom-law-3-2003-en | Federal Law by Decree No. 3 of 2003 Regulating the Telecommunications Sector, consolidated (portal, last update 27 Sep 2020) | VERIFIED | https://uaelegislation.gov.ae/en/legislations/1132
+[fit 3] Licence 2/2026 -> licence-2-2026 | Public Telecommunications Licence No. 2/2026 (e&), term 2026-08-09 to 2046-08-08, bilingual | VERIFIED | https://tdra.gov.ae/-/media/About/LICENSING/EN/Licence-22026-Etisalat-Public.ashx
+[fit 3] PDPL -> pdpl-45-2021-en | Federal Decree-Law No. 45 of 2021 Concerning the Protection of Personal Data (PDPL) | VERIFIED | https://uaelegislation.gov.ae/en/legislations/1972/download
+[fit 3] licence -> licence-2-2026 | Public Telecommunications Licence No. 2/2026 (e&), term 2026-08-09 to 2046-08-08, bilingual | VERIFIED | https://tdra.gov.ae/-/media/About/LICENSING/EN/Licence-22026-Etisalat-Public.ashx
+[fit 3] CPR -> tdra-cpr-v2-en | TDRA Consumer Protection Regulations, Version 2.0 (issued 25 July 2023) | VERIFIED | https://tdra.gov.ae/-/media/About/regulations-and-ruling/EN/CONSUMER-PROTECTION-REGULATIONS-VERSION-20-ISSUED-2572023.ashx
+[fit 3] Cabinet 56/2024 -> cabinet-56-2024-en | Cabinet Resolution No. 56 of 2024 Concerning the Telemarketing Regulations | VERIFIED | https://uaelegislation.gov.ae/en/legislations/2519
+[fit 3] QoS v3.0 -> qos-v3-en | TDRA Quality of Service Policy, Version 3.0 (issued 2024-07-11) | VERIFIED | https://tdra.gov.ae/-/media/About/regulations-and-ruling/Updated-regulations-and-ruling/QoS-Policy-V-30-2-1.ashx
+[fit 3] Y.3172 -> itu-t-y3172 | ITU-T Y.3172 (06/2019) Architectural framework for machine learning in future networks including IMT-2020 | VERIFIED | https://www.itu.int/rec/T-REC-Y.3172/en
+[fit 3] Readiness 2.0 -> itu-readiness-2-0 | ITU AI Ready: Analysis Towards a Standardized Readiness Framework, Report 2.0 (January 2026) | VERIFIED | https://www.itu.int/dms_pub/itu-t/opb/ai4g/T-AI4G-AI4GOOD-2025-6-PDF-E.pdf
+[fit 3] IMDA -> imda-mgf-agentic-v1-5 | IMDA Model AI Governance Framework for Agentic AI, Version 1.5 (published 20 May 2026, updated 5 June 2026) | VERIFIED | https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf
+[fit 3] EU AI Act -> eu-ai-act-2026-07-27 | Regulation (EU) 2024/1689 (AI Act), consolidated 2026-07-27, Articles 50 and 113 (extract) | VERIFIED | https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727
+[fit 3] GDPR -> gdpr-art22 | Regulation (EU) 2016/679 (GDPR), Article 22 (extract) | VERIFIED | https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504
+[fit 3] COPPA -> coppa-16cfr312-5 | 16 CFR 312.5, Children's Online Privacy Protection Rule, Parental consent (extract) | VERIFIED | https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-312/section-312.5
+[fit 3] all KB rows: no link (order, ruling 3); in cells: 1
+[fit 3] `kb/export/`: no link (order, ruling 3); in cells: 1
+[fit 3] no stop
+[fit 4] scripts/build_judges_42.py:854 6: C(ORDER42C, 87, "In our recorded test chats S2 to S5, two more AI agents played the regulator: one as TDRA, one as the "
+[fit 4] scripts/build_judges_42.py:935 C(rr, 16, "Also the regulator agent (`onyx/agents/tdra.py`) and the prompts' local wording."),
+[fit 4] scripts/build_judges_42.py:1145 "reg": C(ORDER42C, 79, "Regulator agents: AI agents that play TDRA and the Data Office in our recorded test chats. Not "
+[fit 4] docs/judges/data.js:3727 "Staff tell the adviser what the regulator sent",
+[fit 4] docs/judges/data.js:3746 "text": "In our recorded test chats S2 to S5, two more AI agents played the regulator: one as TDRA, one as the Data Office. They wrote to Mizan directly, with no staff in between, and their steps passed the same gates. They are not in the live app."
+[fit 4] docs/judges/data.js:3900 "Rewritten as code. The subject gates. Also the regulator agent (`onyx/agents/tdra.py`) and the prompts' local wording."
+[fit 4] docs/judges/data.js:3999 "In our recorded test chats S2 to S5, two more AI agents played the regulator: one as TDRA, one as the Data Office. They wrote to Mizan directly, with no staff in between, and their steps passed the same gates. They are not in the live app.",
+[fit 4] docs/judges/data.js:4002 (map svg) <line class=\"ln\" x1=\"400\" y1=\"114\" x2=\"400\" y2=\"146\" marker-end=\"url(#ar)\" style=\"stroke-dasharray:5 4\"/>
+[fit 4] docs/judges/data.js:4002 (map svg) <rect x=\"230\" y=\"30\" width=\"340\" height=\"84\" rx=\"8\" style=\"fill:var(--panel);stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 4\"/>
+[fit 4] docs/judges/data.js:4002 (map svg) <text class=\"t\" x=\"400\" y=\"56\" text-anchor=\"middle\">Regulator agents</text>
+[fit 4] docs/judges/data.js:4002 (map svg) <text class=\"s\" x=\"400\" y=\"78\" text-anchor=\"middle\">AI agents that play TDRA and the Data Office</text>
+[fit 4] docs/judges/data.js:4002 (map svg) <text class=\"s\" x=\"400\" y=\"96\" text-anchor=\"middle\">in our recorded test chats. Not in the live app.</text>
+[fit 5] test_a_second_run_writes_the_same_bytes
+[fit 5] test_the_committed_page_is_what_the_script_writes
+[fit 5] test_the_annex_correction_is_on_the_page_and_the_submitted_files_are_unchanged
+[fit 5] test_no_arabic_is_written_on_the_page
+[fit 5] test_42b_every_block_before_the_order_is_still_there_in_order_inside_a_fold
+[fit 5] test_42b_new_words_are_the_orders
+[fit 5] test_42b_a_false_condition_or_a_missing_cell_stops_the_build
+[fit 5] test_42b_the_map_has_two_results_and_the_counted_numbers
+[fit 5] test_42b_the_drawings_hold_no_word_outside_the_order_the_source_and_the_table
+[fit 5] test_42c_the_map_has_the_coordinator_in_the_middle_and_five_numbered_arrows
+[fit 5] test_42c_an_unknown_code_a_lost_not_in_force_or_a_second_unlisted_item_stops_the_build
+[fit 5] test_42c_new_words_are_the_order_or_the_ruling

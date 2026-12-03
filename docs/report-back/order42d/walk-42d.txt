@@ -1,0 +1,9 @@
+[lang] en
+[heading] ITU's reference code
+[shot] 1920-itu-part.png
+[row] ITU's reference code on our export | Run once, unchanged, on 2026-12-02. It took 95 of our 100 files and stored 2,591 pieces.
+[row] Files it did not take | 5: one data file its reader does not take, and four PDFs its PDF reader got no text from.
+[row] a measured side-by-side with ITU's reference code | not run
+[source] Source: docs/annex.md, kb/export/InputDocs/Inputs.md. The read is the team's own and its file is kept outside the repository. The run's record is the team's own and is kept outside the repository.
+[console] errors or warnings: 0
+[requests] not a file on disk: 0

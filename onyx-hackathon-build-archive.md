@@ -1718,6 +1718,19 @@ Moved from background (merged, no longer open): - Merged into `final` 2026-11-29
 - First suite run: 58 failed (freeze chat folders recorded before the switch). Stop ruling (`final-order-38b-stop-ruling-2026-11-30-fable.md`, sections 2 and 5): `scripts/rerecord_order35.py` adds `one_handover` to `RULED_DIFFERENCES`/`LIVE_ONLY` and expects it off in the five freeze chat folders. After: suite 3,241 passed, 0 failed, 5 skipped, 10 xfailed; freeze replay 131 of 131. Logs `docs/report-back/order38b-suite/`.
 - PR #62 open into `final`, not merged; PR #61 not merged. The port-8000 mock server from before the order could not be stopped (permission check); Iyas closes it before looking. Report `docs/report-back/2026-11-30-final-order-38b-handover-one-chat.md`.
 
+## 2026-12-01: Order 42 v2 built (judges' page), stop 2 ruling applied
+
+- Moved from background: Order 37b merged (PR #60, `5e49ae8`): order 36's `freeze-2026-11-30-reask-30-after-36` and `-reask-31-after-36` joined `SKIP_ROOTS`, `FLAG_SKIP` (14f/14g/14h) and the `LIVE_SENT` freeze set. Suite on `final`: 3,232 passed, 0 failed, 5 skipped, 10 xfailed.
+- Built in the worktree `D:\Projects\engineering\onyx-judges` on `final-judges-page` (another session held the main folder). USD 0, no model call, no file under `onyx/`, `kb/`, `runs/`, `docs/player/` changed.
+- Stop 1 and stop 2 answered by Fable (rulings in hq). Stop 2: report, annex and site put back as submitted; the annex correction lives on the page; two source forms (team read, design notes); the error column renamed to what the frozen key expects; adviser line after a printed check (40 documents, 143 chunks, all VERIFIED).
+- Generator faults found and fixed: GATES counted 8 keys, now 17 distinct functions (fit check 4); the forbidden-words check held literal backspace bytes and never matched, now ``.
+- `tests/test_judges_42.py` 18 tests; three README tests take "Start here" first. Walk: 10 sections, 18 arrow moves, 0 console errors, 12 shots. Full suite 3,228 passed, 2 failed (bge-m3 index absent in the worktree, not this order).
+- Trap: hq's `mizan-background.md` moves line numbers; the generator then stops with "not found" and the script's line numbers are moved.
+- PR #66 into `final`, not merged. Report `docs/report-back/2026-12-01-final-order-42-v2-judges-page.md`.
+- Moved from background: Order 37 merged (PR #58, `d88b49e`; report PR #59): `serve --chat-usd N` (default `live.SPEND_CAP_USD` 0.50, refused at 0 or less or over `--day-usd`). Demo day, by Iyas (ruling 2026-11-30): `--chat-usd 10 --day-usd 50 --visitor-chats 20`. The server has no caps request; caps show in the server log's `server_start` entry.
+- Moved from background: Orders 14e to 21 and 26 to 31 merged into `final`; their flags and details: archive (moved 2026-11-27).
+- Moved from background: Orders 35a, 35b, 36 (PRs #52 to #55), 39a and 39b (PRs #56, #57) merged into `final`; details: archive, 2026-11-30. Fable's read of 39b's bar line 3 (the 6 alone flags, the V flags) is hq's.
+
 ## 2026-12-01: Order 40, the adviser desk (PR #63)
 
 - Built final order 40 (Fable, 2026-12-01) on `final-adviser-desk`, cut from `final-handover-one-chat` `07d370f` (PRs #61, #62 unmerged), PR #63 stacked on #62, not merged.
@@ -1737,6 +1750,54 @@ Moved from background (merged, no longer open): - Merged into `final` 2026-11-29
 - Checks: 6 playwright tests on a real mock server (`tests/test_adviser_desk_chats_40c.py`; a plain `uv run pytest` skips that file, so `order40c-suite/chunk.sh` runs every file with `--with playwright==1.57.0`). Walk `scripts/walk_adviser_desk_chats_40c.py`, 6 shots, page never taller than the window. Earlier walks equal to order 40 (look_mic 17 of 26, same PASS/FAIL lines). Suite 112 files, 3,254 passed, 0 failed, 5 skipped, 10 xfailed; replay 131 of 131. No existing test edited; no stop raised.
 - Trap met: a test going from `/staff` to `/staff#chat=...` does not reload the page (fragment-only navigation); the tests go through `about:blank` first. The monitor's grep for "failed" also matched "xfailed".
 - Moved from the background at this wrap: order 38b's stop ruling (`scripts/rerecord_order35.py` expects `one_handover` off in the freeze chat folders); order 40's `staff.js` starts its own page only where `#case-view` exists, and desk chats are kept out of the visitor and day counts by `_session_logs(chats_only=True)`; orders 37 and 37b and the earlier merged-order lines folded into one line. Demo day start (by Iyas, 2026-11-30): `--chat-usd 10 --day-usd 50 --visitor-chats 20`.
+
+## 2026-12-02: Order 42b built (the judges' page explains itself)
+
+- Built in the worktree `D:\Projects\engineering\onyx-judges` on `final-judges-page`, commit `32d9bab`, pushed to PR #66 (not merged). USD 0, no model call; nothing under `onyx/`, `kb/`, `runs/`, `docs/player/` changed; report, annex and site byte for byte the same.
+- Each of the ten sections opens with one short line (fixed words, numbers from table cells) and one thing to see: number tiles in six sections, a Y.3172 node row in Standards, the redrawn system map (Allow, "Hold or Block") in Agents and reuse. Every old block unchanged, in order, inside folds that start closed, with "Open all" and "Close all".
+- Fit check: map claims (a) to (i) all yes against the code; Y.3172 SINK has no full name in `kb/chunks/itu-t-y3172.jsonl:2`.
+- Checks: 332 copied texts found, 0 paths missing; `tests/test_judges_42.py` 26 passed (8 new); walk 0 problems, 0 console errors, 0 requests off disk; map whole at 1366 x 768. Full suite not run (no code outside the page changed, as the order says).
+- Build-time decision for hq: "the sentence beginning X, copied whole" read as the whole paragraph or list line, so the Foreign rules, Gaps and Dialect short lines carry two or three sentences.
+- Report `docs/report-back/2026-12-01-final-order-42b-judges-page-explains-itself.md`; script, walk, shots in `docs/report-back/order42b-shots/`.
+
+## 2026-12-02: Order 42c stopped at its fit check (judges' page, Iyas's second look)
+
+- Moved from the background (settled): Order 37 merged (PR #58, `d88b49e`): `serve --chat-usd N` (detail: archive, 2026-12-01). Demo day: `--chat-usd 10 --day-usd 50 --visitor-chats 20`. Order 37b merged (PR #60, `5e49ae8`): order 36's two after-36 folders joined the skip lists (detail: archive, 2026-12-01). Suite on `final`: 3,232 passed, 0 failed.
+- Order 42c (`final-order-42c-judges-page-iyas-look-2-2026-12-02.md` in hq): step 1 only, head `0582634`, nothing edited. Stop on "anything here disagrees with the repo": (1) `kb/manifest.csv` `jurisdiction` holds only UAE, UAE-free-zone, foreign, international; the country is a code in `country`; (2) 27 foreign items (10 files) find no row through `kb/local-sources.json`: 8 match `document_id` by file name, `canada-ola-part-iv.txt` matches `ca-ola-s22-27` by url, `gdpr-art28-3-art45.txt` has no row.
+- Map fit check: (a), (c), (d), (e) yes; (b) the agent's own plain code calls the search and the fixed lists (`onyx/agents/base.py:304-305`), so arrow 2 lands on Care AI; the search ranks with the embedding model ctx2-bge-m3, no chat-model call. No code change since `32d9bab`.
+- Interim report `docs/report-back/2026-12-02-final-order-42c-interim-stop-1.md`; fit check print `docs/report-back/order42c/fit-check-1-to-4.txt`.
+
+## 2026-12-02: Order 42c built (judges' page, Iyas's second look)
+
+- Stop 1 ruled by Fable (`final-order-42c-stop-1-ruling-2026-12-02-fable.md`): bold word by free zone, ITU issuer, standards body, then 13 country names; rows linked by local-sources, file name, then a fixed table of two files; GDPR Art 45(1) has no row and is the one item that "says otherwise".
+- Built in `scripts/build_judges_42.py`: gap figure and sweep line off the page (two Gaps lines, two Figures rows), 95% tiles and library line, the map drawn new in the script (coordinator in the middle, arrows 1 to 5, 14 arrows), the foreign rules table as a new block type `rules` (links in a new tab, show all N past six lines), operator table heading and two rows, paragraph replaced by map line 7. Copies are now checked after the short lines are made.
+- Checks: 374 copies found; judges tests 32 passed; suite 3,242 passed, 2 failed (test_live_failures_20, the worktree's missing index); walk 0 errors; report, annex, site sha256 unchanged. Tile "36" = foreign rule rows linked from the 15 gaps.
+- Report `docs/report-back/2026-12-02-final-order-42c-judges-page-iyas-look-2.md`; prints and shots in `docs/report-back/order42c/`.
+
+## 2026-12-02: Order 42d stopped at its source line (judges' page, ITU's reference code run)
+
+- Order 42d (`final-order-42d-judges-page-itu-run-2026-12-02.md` in hq): add two rows to the table under "ITU's reference code" (95 of 100 files, 2,591 pieces; 5 not taken) and name order 45's run record in the source line.
+- Fit check passed: head `551a0b3` (42c), clean, 42c report-back present; the table holds one row ("a measured side-by-side..." / "not run"); its source line already carries `team=True` ("The read is the team's own and its file is kept outside the repository.").
+- Stop on "the source line cannot name the record in a way the page already uses": the page's only outside-record wordings are `TEAM_FILE` (a read) and `DESIGN_NOTES`; neither names a run record, and the order 45 report-back is in no repo. Recommended (a) leave the line as is; (b) hq writes one fixed sentence; (c) commit the report-back here. Nothing edited.
+- Interim report `docs/report-back/2026-12-02-final-order-42d-interim-stop-1.md` (commit `dfde934` on `final-judges-page`, pushed).
+
+## 2026-12-02: Order 42d built (judges' page, ITU's reference code run)
+
+- Stop 1 ruled by Fable (`final-order-42d-stop-1-ruling-2026-12-02-fable.md`): way (b), one fixed sentence "The run's record is the team's own and is kept outside the repository."
+- Built in `scripts/build_judges_42.py`: `RUN_RECORD` in `OWN_WORDS`, `src(..., run=False)` with key `run`, the ITU source line `team=True, run=True`, `judges.js` shows `b.run` after `b.team`; two rows copied by `C()` from order 42d lines 20, 23, 26, 29 above the "not run" row.
+- Tests: two new tests; the 42b "every block still there" test now allows exactly the 42d change (empty `run` key, two new rows).
+- Checks: copies 378 found, 0 missing; judges tests 34 passed; suite 3,244 passed, 2 failed (test_live_failures_20, the worktree's missing index); numbers 95, 100, 2,591, 5 equal the order; report, annex, site sha256 unchanged; walk 0 console errors, shot `docs/report-back/order42d/1920-itu-part.png`. The fold heading is the fold's button, so the walk shoots the whole fold.
+- Commit `3382eb9`, pushed; PR #66 comment added. hq (Opus) checked the report-back: passed. Not merged.
+
+## 2026-12-02: Order 49 built (judges' page: document links, regulator box off)
+
+- Order 49 (`final-order-49-judges-page-document-links-and-box-2026-12-02.md` in hq, Fable; Iyas's items 4, 5, 9): fit check passed with no stop (`docs/report-back/order49/fit-check.txt`). Readings taken from the order's own words: "AR" in "CPR v2.0 EN and AR" links to `tdra-cpr-v2-ar`; line 7's sentence was already the paragraph under the agents section's second table (42c), so it was not added twice.
+- Built in `scripts/build_judges_42.py`: `DOC_NAMES`, `doc_parts()`, `doc_links()`; the Standards table keeps its copied `rows` and gains `links` (column and parts); the build stops if a part list does not join back to its cell or a row lacks a url or VERIFIED. `judges.js` draws link parts with `link(...)`. Map: `MAP_WORDS["reg"]`, the dashed box and its arrow removed; map lines 8 to 7. The top edge was not pulled up: the "reply reaches the customer" arrow runs along it.
+- Checks: copies 377 found; second build same bytes; three submitted files' sha256 equal; judges tests 36 passed (3 updated, 2 new, written after the code); suite 3,246 passed, 2 failed (test_live_failures_20, the worktree's missing bge-m3 index, as in 42d); links: 10 of 13 addresses opened, 3 on uaelegislation.gov.ae answer 403 to a script (kept, listed); walk: 0 console errors, 0 network requests.
+- Commits `fa4b986`, `bb8d049`, pushed; PR #66 comment. Not merged: `git merge-tree` shows conflicts with `final` in CHANGELOG and the three wrap files; merging `final` in brings order 46's `onyx/` code, outside order 49, so it waits for Iyas's go.
+- Moved from the background (both PRs now merged into `final`, `75db888` and `e07999d`):
+  - Order 38 on `final-bigger-pages`, PR #61, **not merged: waits for Iyas's look**. `page.css` only: bigger text, chat fills the window, staff page full width. Detail: archive, 2026-11-30. Report `docs/report-back/2026-11-30-final-order-38-bigger-pages.md`.
+  - Order 38b on `final-handover-one-chat`, PR #62 (stacked on #61, merge #61 first), **not merged: waits for Iyas's look**. Live-only switch `one_handover` (on in `live_settings()`, in `RULED_DIFFERENCES`, off in `LiveSession`): one hand-over case per chat, a person's reply takes the chat, names on staff lines, layout and Enter changes (detail: archive). Stop ruling: `scripts/rerecord_order35.py` expects `one_handover` off in the freeze chat folders. Suite 3,241 passed, 0 failed; replay 131 of 131. Close any old mock server on port 8000 before looking. Report `docs/report-back/2026-11-30-final-order-38b-handover-one-chat.md`.
 
 ## 2026-12-02: Order 45, ITU's reference code run once; order 46 started
 

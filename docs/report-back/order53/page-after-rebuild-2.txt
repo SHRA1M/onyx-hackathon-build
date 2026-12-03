@@ -1,0 +1,33 @@
+## second merge: git diff edebbcc -- docs/judges/
+diff --git a/docs/judges/data.js b/docs/judges/data.js
+index d99ef24..4b1f3be 100644
+--- a/docs/judges/data.js
++++ b/docs/judges/data.js
+@@ -1,6 +1,6 @@
+ window.JUDGES = {
+  "close_all": "Close all",
+- "fixed": "Every figure on this page was measured. The file it comes from is named under it. Made by script on 2026-12-02 from commit 39dcce0.",
++ "fixed": "Every figure on this page was measured. The file it comes from is named under it. Made by script on 2026-12-02 from commit 3af8221.",
+  "menu_break_after": 6,
+  "open_all": "Open all",
+  "sections": [
+1	1	docs/judges/data.js
+EQUAL docs/judges/index.html
+EQUAL docs/judges/judges.css
+EQUAL docs/judges/judges.js
+EQUAL docs/report.md
+EQUAL docs/annex.md
+EQUAL docs/site/index.html
+## guarded vs 7d1c87a
+EQUAL onyx/live.py
+EQUAL onyx/gate.py
+EQUAL onyx/agents/__init__.py
+EQUAL onyx/agents/adviser.py
+EQUAL onyx/agents/base.py
+EQUAL onyx/agents/care.py
+EQUAL onyx/agents/coordinator.py
+EQUAL onyx/agents/data_office.py
+EQUAL onyx/agents/tdra.py
+EQUAL onyx/data/rules.json
+EQUAL onyx/data/gate_lists.json
+EQUAL onyx/data/mandates.json
