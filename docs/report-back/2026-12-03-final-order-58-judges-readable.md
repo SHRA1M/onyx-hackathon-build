@@ -1,7 +1,7 @@
 # Report-back: final order 58, the judges' page readable (Opus, 2026-12-03)
 
 Order: `D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-58-judges-page-readable-2026-12-03.md`.
-Worktree `D:\Projects\engineering\onyx-judges`, branch `final-judges-readable`, cut from `origin/final` `cfc4aa7` (the merge of PR #73). PR: see the end.
+Worktree `D:\Projects\engineering\onyx-judges`, branch `final-judges-readable`, cut from `origin/final` `cfc4aa7` (the merge of PR #73). PR #74 into `final`, not merged.
 
 ## What changed, in five plain lines
 
@@ -34,7 +34,7 @@ Worktree `D:\Projects\engineering\onyx-judges`, branch `final-judges-readable`, 
 
 ### 2. `git diff origin/final --stat`
 
-See the PR's last commit; printed in the session before the push. Files: `scripts/build_judges_42.py`, `docs/judges/data.js`, `docs/judges/judges.css`, `docs/judges/judges.js`, `tests/test_judges_42.py`, `CHANGELOG.md` (the fix's entry, by the engineering rule), and the report-back files (`this file`, `docs/report-back/order58/`, `docs/report-back/order58-shots/`). No file under `onyx/`.
+Printed after commit `3e09090`, before the push (`origin/final` still `cfc4aa7`, so nothing to merge in): 28 files, 1180 insertions, 28 deletions. Files: `scripts/build_judges_42.py`, `docs/judges/data.js`, `docs/judges/judges.css`, `docs/judges/judges.js`, `tests/test_judges_42.py`, `CHANGELOG.md` (the fix's entry, by the engineering rule), and the report-back files (`this file`, `docs/report-back/order58/`, `docs/report-back/order58-shots/`). No file under `onyx/`.
 
 ### 3. Fills and contrasts, served and from disk (after; `order58/fills58-after.log`)
 
@@ -84,7 +84,7 @@ Section order after (`order58/parts-after.log`): Agents and reuse is heading > s
 
 ### 7. Key scan, last
 
-`tests/test_pipeline_security.py` after the last commit: see the end.
+`tests/test_pipeline_security.py` after commit `3e09090`, before the PR: **5 passed**. Run again after this file's last commit: 5 passed (see the PR's last commit).
 
 ## Open questions for hq
 
@@ -92,3 +92,13 @@ Section order after (`order58/parts-after.log`): Agents and reuse is heading > s
 2. Departure C: Coordinator border ink (as the shape had) or navy (as the ruling's sentence says)?
 3. Phone: the Standards Y.3172 row is unreadable at 390 px wide; a later order may let it wrap or scroll.
 4. Departures D and E are for Iyas's look.
+
+## PR and how to look
+
+PR #74 (`final-judges-readable` into `final`): https://github.com/SHRA1M/onyx-hackathon-build/pull/74 . Not merged; it waits for Iyas's look. One round: nothing more changes until then.
+
+Start the mock in PowerShell, then open http://127.0.0.1:8000/judges/ (if another server already holds port 8000, close that window first):
+
+//
+cd D:\Projects\engineering\onyx-judges; $env:PYTHONPATH="D:\Projects\engineering\onyx-judges"; uv run --no-project --python D:\Projects\engineering\onyx-hackathon-build\.venv\Scripts\python.exe --with sentence-transformers==6.2.0 python -m onyx serve --visitor-chats 999 --visitor-messages 9999 --day-chats 9999
+//
