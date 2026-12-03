@@ -1,0 +1,32 @@
+ CHANGELOG.md                                       |   1 +
+ docs/judges/data.js                                |   2 +-
+ .../order63-shots/1-staff-two-cases-1366x768.png   | Bin 0 -> 44838 bytes
+ .../order63-shots/1-staff-two-cases-1920x1080.png  | Bin 0 -> 54808 bytes
+ .../2-case-2-open-fold-open-1366x768.png           | Bin 0 -> 118339 bytes
+ .../2-case-2-open-fold-open-1920x1080.png          | Bin 0 -> 151947 bytes
+ .../order63-shots/3-closed-case-line-1366x768.png  | Bin 0 -> 97666 bytes
+ .../order63-shots/3-closed-case-line-1920x1080.png | Bin 0 -> 131095 bytes
+ docs/report-back/order63/edited-tests.txt          |  16 +
+ docs/report-back/order63/files-to-run.txt          |  36 +++
+ docs/report-back/order63/fit-check.txt             |  20 ++
+ docs/report-back/order63/judges-build.log          | 323 +++++++++++++++++++++
+ docs/report-back/order63/new-and-edited.txt        |   4 +
+ docs/report-back/order63/part1.txt                 |  12 +
+ docs/report-back/order63/part2.txt                 |  12 +
+ docs/report-back/order63/part3.txt                 |  12 +
+ docs/report-back/order63/sha256-after.txt          |  12 +
+ docs/report-back/order63/sha256-before.txt         |  12 +
+ docs/report-back/order63/shots.log                 |  10 +
+ docs/report-back/order63/test63-red.log            | 121 ++++++++
+ docs/report-back/order63/test63.log                |   8 +
+ docs/report-back/order63/tests.log                 |  46 +++
+ docs/report-back/order63/walk.log                  |  25 ++
+ onyx/data/page_text.json                           |   5 +-
+ onyx/pages/staff.js                                |  17 +-
+ onyx/server.py                                     |  22 +-
+ scripts/shots_case_numbers_63.py                   | 154 ++++++++++
+ tests/test_adviser_desk_chats_40c.py               |   2 +-
+ tests/test_case_numbers_63.py                      | 192 ++++++++++++
+ tests/test_closed_cases_number_48.py               |   5 +-
+ tests/test_staff_plain_61.py                       |   4 +-
+ 31 files changed, 1058 insertions(+), 15 deletions(-)
