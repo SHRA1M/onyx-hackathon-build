@@ -1,0 +1,12 @@
+shots_adviser_desk_40 exit 0 (17 s): done: 8 shots in docs/report-back/order40-shots
+shots_bigger_pages_38 exit 0 (105 s): done: 14 shots in docs/report-back/order38-shots
+shots_close_case_46 exit 0 (31 s): done: 4 shots in docs/report-back/order46-shots
+shots_closed_cases_48 exit 1 (52 s):     - waiting 500ms
+shots_handover_38b exit 0 (62 s): done: 12 shots in docs/report-back/order38b-shots
+walk_adviser_desk_chats_40c exit 0 (26 s): done: 6 shots in docs/report-back/order40c-shots, walk passed at both sizes
+walk_beside_gap_36 exit 0 (18 s): shot docs/report-back/order36-shots/staff-adviser-gap-beside-ar.png
+walk_held_answer_36 exit 0 (13 s): shot docs/report-back/order36-shots/staff-adviser-held-en.png
+walk_look_mic exit 1 (153 s):        - waiting 500ms
+walk_site_door_41 exit 0 (20 s): WALK DONE: step 2 replies ['200 /', '200 /api/options', '200 /api/roster', '200 /page_text.json', '200 /staff', '200 /staff/api/cases', '200 /staff/api/chat/66ffae4195820abc8036f202a0922ea8', '200 /staff/api/sign_in', '200 /static/chat.js', '200 /static/common.js', '200 /static/fonts/IBMPlexSans-Bol
+walk_words_buttons exit 0 (63 s): 14 screenshots in docs/report-back/order25b1-shots
+all walks done

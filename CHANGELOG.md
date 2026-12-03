@@ -2,6 +2,10 @@
 
 One entry per fix: date, what broke, what changed.
 
+## 2026-12-03
+
+- Final order 44 v2 with its stop 1 ruling (Fable, 2026-12-02; decided by Iyas, items 13, 16, 18, 21): the four pages had no common way between them; the customer page showed a bare list of ids, and lost its chat when the browser left it for another page. Every page (customer, staff, adviser desk, judges) now opens with one bar, "Mizan" and the tabs Customer, Staff, Adviser desk, Judges, left to right in both languages, its own tab marked (`aria-current="page"`); the judges' page gets it through `scripts/build_judges_42.py`. The customer page's start form shows six account cards (English, left to right, the order's words with S5's two lines as ruled; 32 new English-only keys in `page_text.json`, read with `Onyx.TL(key, "en")`), with the old list kept out of sight for the walk scripts. The open chat's id and language are kept in the browser tab's `sessionStorage` and shown again on return if the server gives it back to its owner; "Change customer" forgets it and shows the cards. The server serves `/judges/` and its three files by fixed entries, the four fonts its style names at `/site/fonts/`, and redirects `/judges` to `/judges/` (behind the site's door). Below 30rem the bar takes less padding so the customer chat still fits a phone. Five line numbers moved in the generator (four of `onyx/server.py`, one of hq's `mizan-background.md`), words unchanged. New: `tests/test_four_tabs_44.py`, `scripts/walk_four_tabs_44.py`.
+
 ## 2026-12-02
 
 - Final order 55 (Fable, 2026-12-02): PR #70 (the site door) could not merge; it clashed with `final` in `CHANGELOG.md` and two notes files, and the door had added lines above six lines of `onyx/server.py` that the judges' page quotes by number. `final` (`e6e2d4d`) merged into `final-site-passcode`, both sides of each file kept. Six line numbers moved in `scripts/build_judges_42.py` (`onyx/server.py` 42 to 44, 103-106 to 130-133), words unchanged. `docs/judges/` rebuilt: the only changed line is the stamp naming the commit it was built from.

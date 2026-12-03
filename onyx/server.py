@@ -63,7 +63,16 @@ STATIC = {"/": ("customer.html", "text/html; charset=utf-8"),
           **{f"/static/fonts/{name}.woff2": (f"../../docs/site/fonts/{name}.woff2", "font/woff2")
              for name in ("IBMPlexSans-Regular", "IBMPlexSans-SemiBold", "IBMPlexSans-Bold",
                           "IBMPlexSansArabic-Regular", "IBMPlexSansArabic-SemiBold", "IBMPlexSansArabic-Bold",
-                          "IBMPlexMono-Regular")}}
+                          "IBMPlexMono-Regular")},
+          # final order 44 v2: the judges' page, one fixed entry per file, and the four fonts its style names
+          # (../site/fonts/ seen from /judges/), from the same copy in docs/site/fonts/
+          "/judges/": ("../../docs/judges/index.html", "text/html; charset=utf-8"),
+          "/judges/judges.css": ("../../docs/judges/judges.css", "text/css; charset=utf-8"),
+          "/judges/data.js": ("../../docs/judges/data.js", "text/javascript; charset=utf-8"),
+          "/judges/judges.js": ("../../docs/judges/judges.js", "text/javascript; charset=utf-8"),
+          **{f"/site/fonts/{name}.woff2": (f"../../docs/site/fonts/{name}.woff2", "font/woff2")
+             for name in ("IBMPlexSans-Regular", "IBMPlexSans-SemiBold", "IBMPlexSans-Bold", "IBMPlexMono-Regular")}}
+MOVED = {"/judges": "/judges/"}  # final order 44 v2: the one redirect, after the door
 SECURITY_HEADERS = [("content-security-policy", "default-src 'self'; frame-ancestors 'none'"),
                     ("x-frame-options", "DENY"), ("x-content-type-options", "nosniff"),
                     ("referrer-policy", "no-referrer"), ("x-robots-tag", "noindex, nofollow"),
@@ -183,6 +192,14 @@ class DoorClosed(Exception):
     def __init__(self, status: int) -> None:
         super().__init__(status)
         self.status = status
+
+
+class Moved(Exception):
+    """Final order 44 v2: a fixed redirect (MOVED), answered with an empty body and its Location."""
+
+    def __init__(self, location: str) -> None:
+        super().__init__(location)
+        self.location = location
 
 
 class App:
@@ -656,6 +673,9 @@ class App:
             status, ctype, body = closed.status, "text/plain; charset=utf-8", DOOR_LINES[closed.status]
             if closed.status == 401:
                 extra.append(("www-authenticate", DOOR_REALM))
+        except Moved as moved:  # final order 44 v2: /judges to /judges/
+            status, ctype, body = 301, "text/plain; charset=utf-8", b""
+            extra.append(("location", moved.location))
         except Refusal as refusal:
             status, ctype = refusal.status, "application/json; charset=utf-8"
             body = json.dumps({"notice": refusal.notice, **refusal.extra}, ensure_ascii=False).encode("utf-8")
@@ -686,6 +706,8 @@ class App:
             if path in STATIC:
                 name, ctype = STATIC[path]
                 return 200, ctype, (PAGES / name).read_bytes()
+            if path in MOVED:
+                raise Moved(MOVED[path])
             if path == "/page_text.json":
                 return 200, "application/json; charset=utf-8", PAGE_TEXT.read_bytes()
         if method == "POST":

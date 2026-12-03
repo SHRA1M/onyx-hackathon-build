@@ -1,0 +1,40 @@
+en: recorded reply chat-S1-en-20261129T141057Z-2cffceef.jsonl chat-S1-2-adviser: ['cite', 'flag_gap']
+ar: recorded reply chat-S1-ar-20261129T141510Z-16cb81d4.jsonl chat-S1-2-adviser: ['cite', 'flag_gap']
+en: the adviser box, as the page shows it:
+The adviser's answer:
+
+Checked by code: the clause, its quoted words and any deadline.
+
+The adviser's sentence
+We have three (3) business days to resolve the dispute and respond to the TDRA. The period runs from the day the TDRA submitted the dispute to us.
+Clauses and their words
+tdra-cpr-v2-en:26.16.1
+The proposal's quote
+the Licensee shall resolve the Dispute and respond to the TDRA within three (3) business days of the TDRA submitting the Dispute to the Licensee.
+The adviser's own reasoning (not checked by code)
+Clause 26.16.1 says the TDRA advises the Licensee of a Consumer Dispute. The Licensee must then resolve it and respond to the TDRA within three (3) business days of the TDRA submitting it. The period is counted from the TDRA's submission, not from when we pick it up.
+
+Also noted by the adviser, a gap in the rules:
+
+gap-2: consent elicited by an AI (channel classification)
+
+shot docs/report-back/order36-shots/staff-adviser-gap-beside-en.png
+ar: the adviser box, as the page shows it:
+The adviser's answer:
+
+Checked by code: the clause, its quoted words and any deadline.
+
+The adviser's sentence
+نعم، يجب تقديم نسخة من سجل الشكوى إلى الهيئة عند طلبها. لا يحدد أي بند لدينا عدداً ثابتاً من الأيام لهذا الطلب؛ المهلة والصيغة تحددهما الهيئة في طلبها، فيُرجى الالتزام بما ورد فيه.
+Clauses and their words
+licence-2-2026:9.2.4, tdra-cpr-v2-en:3.9
+The proposal's quote
+shall furnish this information to the TDRA in a format and timeframe determined by the TDRA
+The adviser's own reasoning (not checked by code)
+نعم، يجب تقديم النسخة: البند 9.2.4 من الرخصة يوجب على المرخص له حفظ سجل شكاوى العملاء وتزويد الهيئة بهذه المعلومات بالصيغة والمدة التي تحددها الهيئة، والبند 3.9 من أنظمة حماية المستهلك يوجب تقديم نسخ من السجلات إلى الهيئة عند الطلب (وتُحفظ سجلات الشكاوى سنتين على الأقل وفق 3.9، وثلاث سنوات وفق 9.2.4). لا يحدد أي بند مقدّم عدد أيام لهذا الطلب؛ فالمهلة هي التي تحددها الهيئة في طلبها. أما مهلة الأيام الثلاثة في 26.16.1 فتخص نزاعات المستهلكين المحالة من الهيئة وليس طلب نسخة من سجل.
+
+ولاحظ المستشار أيضاً فجوة في القوانين:
+
+gap-2: consent elicited by an AI (channel classification)
+
+shot docs/report-back/order36-shots/staff-adviser-gap-beside-ar.png

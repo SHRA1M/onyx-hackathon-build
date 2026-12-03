@@ -77,3 +77,18 @@ ul.cell li { margin: 0 0 0.35rem; }
 .gapline { font-size: 0.85rem; color: var(--muted); }
 .tag { font-size: 0.8rem; color: var(--muted); }
 .map .num { font-size: 13px; font-weight: 700; fill: #ffffff; }
+/* Final order 44 v2: the bar of four tabs, the same rules as onyx/pages/page.css. */
+.tabs { flex: none; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 1.1rem; row-gap: 0;
+  width: auto; overflow: visible; margin: 0; padding: 0.2rem 1rem; box-sizing: border-box; background: var(--panel);
+  border: none; border-bottom: 1px solid var(--line); font-size: 0.9rem; line-height: 1.55; direction: ltr;
+  text-align: left; }
+.tabs .tabs-name { font-weight: 600; color: var(--navy); margin-inline-end: 0.3rem; }
+.tabs a { display: inline-block; padding: 0.1rem 0; border: none; border-bottom: 3px solid transparent;
+  background: none; color: var(--navy); text-decoration: none; font-weight: 400; }
+.tabs a:hover { border-bottom-color: var(--line); }
+.tabs a[aria-current="page"] { border-bottom-color: var(--gold); font-weight: 600; }
+@media (max-width: 30rem) {  /* a phone: the bar takes two lines; less padding keeps the customer chat in the window */
+  .tabs { padding: 0.1rem 0.75rem; }
+  .tabs a { padding: 0; }
+}
+.tabs a:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }

@@ -258,3 +258,40 @@ body.adviser-desk { height: 100vh; height: 100dvh; display: flex; flex-direction
 .adviser-desk #desk-chats p { margin: 0 0 0.5rem; }
 .adviser-desk #desk-chats-note { color: var(--muted); margin: 0.5rem 0 0; }
 .adviser-desk #notice { grid-row: 3; }
+
+/* Final order 44 v2: the bar of four tabs at the top of every page, left to right whatever the page's language. The same
+   rules are in the judges' page (scripts/build_judges_42.py). Colours, font and sizes from this file; no new colour. */
+.tabs { flex: none; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 1.1rem; row-gap: 0;
+  width: auto; overflow: visible; margin: 0; padding: 0.2rem 1rem; box-sizing: border-box; background: var(--panel);
+  border: none; border-bottom: 1px solid var(--line); font-size: 0.9rem; line-height: 1.55; direction: ltr;
+  text-align: left; }
+.tabs .tabs-name { font-weight: 600; color: var(--navy); margin-inline-end: 0.3rem; }
+.tabs a { display: inline-block; padding: 0.1rem 0; border: none; border-bottom: 3px solid transparent;
+  background: none; color: var(--navy); text-decoration: none; font-weight: 400; }
+.tabs a:hover { border-bottom-color: var(--line); }
+.tabs a[aria-current="page"] { border-bottom-color: var(--gold); font-weight: 600; }
+@media (max-width: 30rem) {  /* a phone: the bar takes two lines; less padding keeps the customer chat in the window */
+  .tabs { padding: 0.1rem 0.75rem; }
+  .tabs a { padding: 0; }
+}
+.tabs a:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+
+/* Final order 44 v2: the six account cards on the customer page's start form, English and left to right. The start
+   form scrolls inside itself when the window is short. The list of ids stays in the page for scripts, out of sight. */
+.customer #start-form { max-width: 64rem; flex: 0 1 auto; min-height: 0; overflow-y: auto; position: relative; }
+.cards-frame { direction: ltr; text-align: left; }
+.cards-note { margin: 0 0 0.6rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); gap: 0.6rem; margin: 0 0 0.6rem; }
+button.card { display: flex; flex-direction: column; justify-content: flex-start; width: 100%; margin: 0;
+  padding: 0.55rem 0.75rem; text-align: left; font-weight: 400;
+  background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+button.card:hover { background: var(--panel); border-color: var(--navy); }
+button.card[aria-pressed="true"] { border-color: var(--navy); box-shadow: inset 0 0 0 1px var(--navy); background: var(--bg); }
+.card span { display: block; }
+.card .card-name { font-size: 1.1rem; font-weight: 600; color: var(--navy); line-height: 1.3; }
+.card .card-account { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.25rem; }
+.card .card-line { font-size: 0.85rem; line-height: 1.45; margin-top: 0.15rem; }
+.follows-cards { position: absolute; left: 0; top: 0; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%);
+  white-space: nowrap; }
+.change-row { margin: 0 0 0.4rem; direction: ltr; text-align: left; }
+.change-row button { margin: 0; padding: 0.2rem 0.7rem; }
