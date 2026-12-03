@@ -111,7 +111,7 @@ FAIL A.7d visible words equal at staff-3 (61 text nodes)
 
 Not fixed here (order 7 of the ruling); the phone ruling comes with order 50.
 
-**8. `origin/final` merged before the push** (`98ddbc7`, `095576e`; one clash in `CHANGELOG.md`, both sides kept). PR into `final`: see the end. Not merged.
+**8. `origin/final` merged before the push** (`98ddbc7`, `095576e`; one clash in `CHANGELOG.md`, both sides kept); it had not moved again at the push. **PR #73** into `final`, https://github.com/SHRA1M/onyx-hackathon-build/pull/73, OPEN, MERGEABLE. Not merged.
 
 **9. This file.**
 
@@ -125,7 +125,7 @@ Not fixed here (order 7 of the ruling); the phone ruling comes with order 50.
 
 ## Key scan last
 
-After the last commit of this branch and before the PR, `tests/test_pipeline_security.py` ran once more: result in the PR's own check line below.
+After the last code commit (`d1af8b4`) and before the PR, `tests/test_pipeline_security.py` ran once more: `5 passed in 14.53s`. It ran again after this file got its PR line (same result, in the session report).
 
 ## Decisions taken by the builder
 
