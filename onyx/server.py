@@ -19,6 +19,8 @@ the gate gets for a staff action is the one in the server's sign-in record, neve
 from __future__ import annotations
 
 import asyncio
+import base64
+import binascii
 import hashlib
 import hmac
 import json
@@ -41,6 +43,12 @@ BODY_MAX = 8 * 1024  # bytes, refused before the body is read as JSON (part C)
 STAFF_SECONDS = 8 * 3600  # a staff sign-in ends after 8 hours (B.3)
 WRONG_MAX, WRONG_WINDOW_S, WAIT_S = 5, 600, 600  # five wrong passcodes inside 10 minutes: a 10-minute wait (B.6)
 PASSCODE_MIN = 12  # --public needs a staff passcode at least this long
+# final order 41 v2: the site's door, the browser's own passcode box (HTTP Basic), and a 30-day door pass after it
+SITE_PASSCODE_MIN = 8  # --public needs a site passcode at least this long, not the staff one
+DOOR_COOKIE, DOOR_SECONDS, DOOR_MESSAGE = "onyx_door", 30 * 24 * 3600, b"onyx-door-v1"
+DOOR_REALM = 'Basic realm="Mizan demo", charset="UTF-8"'
+DOOR_LINES = {401: b"This demo site needs its passcode.\n",
+              429: b"Too many wrong passcodes from this address: wait 10 minutes.\n"}
 PRICE_MOCK = "claude-sonnet-5-5"  # the mock's calls are priced as onyx chat prices them (no usage: USD 0)
 PROBE = ("warm-up search", ["tdra-cpr-v2-en"], 1)  # the one search run at start (A.2)
 STATIC = {"/": ("customer.html", "text/html; charset=utf-8"),
@@ -82,6 +90,25 @@ def staff_passcode() -> str | None:
 
     value = os.environ.get("ONYX_STAFF_PASSCODE") or model_mod.read_env(".env").get("ONYX_STAFF_PASSCODE")
     return value or None
+
+
+def site_passcode() -> str | None:
+    """Final order 41: ONYX_SITE_PASSCODE, read as the staff one is. Never a default, never printed, never logged."""
+    from onyx import model as model_mod
+
+    value = os.environ.get("ONYX_SITE_PASSCODE") or model_mod.read_env(".env").get("ONYX_SITE_PASSCODE")
+    return value or None
+
+
+def door_pass(passcode: str) -> str:
+    """Final order 41 v2: the door pass is made from the passcode itself, so the server keeps no list, a restart locks
+    nobody out, and a new passcode ends every pass at once."""
+    return hmac.new(passcode.encode("utf-8"), DOOR_MESSAGE, hashlib.sha256).hexdigest()
+
+
+def _same(given: bytes, right: bytes) -> bool:
+    """The same time whether right or wrong: both sides hashed to one length, then compare_digest."""
+    return hmac.compare_digest(hashlib.sha256(given).digest(), hashlib.sha256(right).digest())
 
 
 def roster() -> list[str]:
@@ -150,16 +177,30 @@ class Refusal(Exception):
         self.status, self.notice, self.extra = status, notice, extra
 
 
+class DoorClosed(Exception):
+    """Final order 41: the site's door said no. A plain one-line reply, never a page; 401 names the browser's box."""
+
+    def __init__(self, status: int) -> None:
+        super().__init__(status)
+        self.status = status
+
+
 class App:
     """The ASGI program. Built once at start: the warm-up runs here, before any request is taken."""
 
     def __init__(self, settings: Settings, model_factory: Callable[[], Any] | None = None,
                  build_retriever: Callable[[], Any] = live.live_retriever, passcode: str | None = None,
-                 clock: Callable[[], datetime] = utc_now, echo: Callable[[str], None] = lambda line: None) -> None:
+                 clock: Callable[[], datetime] = utc_now, echo: Callable[[str], None] = lambda line: None,
+                 site_passcode: str | None = None) -> None:
         from onyx import model as model_mod
 
         self.settings, self.clock, self.echo = settings, clock, echo
         self.passcode = passcode
+        self.site_passcode = site_passcode  # final order 41: the door; None leaves the site as before
+        self.door = door_pass(site_passcode) if site_passcode is not None else None
+        self.site_wrong: dict[str, list[float]] = {}  # hashed address: times of wrong site passcodes (clock seconds)
+        self.site_waiting: dict[str, float] = {}  # hashed address: the door's wait ends at
+        self.site_entered: set[tuple[str, str]] = set()  # (hashed address, UTC day): logged once
         self.provider = model_mod.SANDBOX_PROVIDER if settings.mode == "sandbox" else None
         self.price_as = PRICE_MOCK if settings.mode == "mock" else None
         self.model_factory = model_factory or {"mock": model_mod.MockModel, "live": live.live_model,
@@ -179,6 +220,7 @@ class App:
         self._log("server_start", {"model": model_name, "provider": self.provider or "our key" if settings.mode != "mock"
                                    else "none (mock)", "mode": settings.mode, "caps": settings.caps(),
                                    "public": settings.public, "staff_passcode_set": passcode is not None,
+                                   "site_passcode_set": site_passcode is not None,
                                    "runs_link": settings.runs_link},
                   "final order 25a: the server started")
         started = time.perf_counter()
@@ -555,6 +597,44 @@ class App:
         name, _ = self.staff.pop(token)
         self._log("sign_out", {"name": name, "visitor": visitor}, "a staff member signed out", actor=name)
 
+    # --- the site's door (final orders 41 and 41 v2) ------------------------------------------------------------
+
+    def _door(self, headers: dict[str, str], jar: dict[str, str], visitor: str, cookies: list[str]) -> None:
+        """Every request, before anything else. A valid door pass opens it; else the browser's passcode box (Basic).
+        A request with no header, or with a bad or stale pass, is no wrong try: it gets the box. Five wrong passcodes
+        inside 10 minutes from one address: a 10-minute wait. The passcode, the header and the pass are never logged."""
+        if self.site_passcode is None:
+            return
+        if _same(jar.get(DOOR_COOKIE, "").encode("latin-1"), self.door.encode("ascii")):
+            self._entered(visitor, "pass")
+            return
+        now = self.clock().timestamp()
+        if self.site_waiting.get(visitor, 0) > now:
+            self._log("site_refused", {"why": "waiting", "visitor": visitor},
+                      "five wrong site passcodes inside 10 minutes from this address: it waits 10 minutes")
+            raise DoorClosed(429)
+        given = headers.get("authorization")
+        if not given:
+            raise DoorClosed(401)
+        if _same(_basic_password(given), self.site_passcode.encode("utf-8")):
+            self.site_wrong.pop(visitor, None)
+            self._entered(visitor, "passcode")
+            cookies.append(self._cookie(DOOR_COOKIE, self.door, DOOR_SECONDS, same_site="Lax"))
+            return
+        recent = [t for t in self.site_wrong.get(visitor, []) if now - t < WRONG_WINDOW_S] + [now]
+        self.site_wrong[visitor] = recent
+        self._log("site_refused", {"why": "wrong", "visitor": visitor}, "a wrong site passcode")
+        if len(recent) >= WRONG_MAX:
+            self.site_waiting[visitor], self.site_wrong[visitor] = now + WAIT_S, []
+        raise DoorClosed(401)
+
+    def _entered(self, visitor: str, by: str) -> None:
+        key = (visitor, self._day())
+        if key not in self.site_entered:
+            self.site_entered.add(key)
+            self._log("site_entered", {"visitor": visitor, "by": by},
+                      "a visitor passed the site's door (once per address per day)")
+
     # --- ASGI --------------------------------------------------------------------------------------------------
 
     async def __call__(self, scope: dict[str, Any], receive: Callable, send: Callable) -> None:
@@ -569,8 +649,13 @@ class App:
         if scope["type"] != "http":
             return
         cookies: list[str] = []
+        extra: list[tuple[str, str]] = []
         try:
             status, ctype, body = await self._handle(scope, receive, cookies)
+        except DoorClosed as closed:  # final order 41: plain text; 401 asks the browser for the passcode
+            status, ctype, body = closed.status, "text/plain; charset=utf-8", DOOR_LINES[closed.status]
+            if closed.status == 401:
+                extra.append(("www-authenticate", DOOR_REALM))
         except Refusal as refusal:
             status, ctype = refusal.status, "application/json; charset=utf-8"
             body = json.dumps({"notice": refusal.notice, **refusal.extra}, ensure_ascii=False).encode("utf-8")
@@ -578,13 +663,13 @@ class App:
             self._log("server_error", {"error": type(error).__name__, "where": live._where(error)})
             status, ctype, body = 500, "application/json; charset=utf-8", b'{"notice": "error"}'
         headers = [(b"content-type", ctype.encode()), (b"content-length", str(len(body)).encode())]
-        headers += [(k.encode(), v.encode()) for k, v in SECURITY_HEADERS]
+        headers += [(k.encode(), v.encode()) for k, v in SECURITY_HEADERS + extra]
         headers += [(b"set-cookie", c.encode()) for c in cookies]
         await send({"type": "http.response.start", "status": status, "headers": headers})
         await send({"type": "http.response.body", "body": body})
 
-    def _cookie(self, name: str, value: str, max_age: int | None = None) -> str:
-        parts = [f"{name}={value}", "Path=/", "HttpOnly", "SameSite=Strict"]
+    def _cookie(self, name: str, value: str, max_age: int | None = None, same_site: str = "Strict") -> str:
+        parts = [f"{name}={value}", "Path=/", "HttpOnly", f"SameSite={same_site}"]  # Lax: the door pass only
         if max_age is not None:
             parts.append(f"Max-Age={max_age}")
         if self.settings.public:
@@ -596,6 +681,7 @@ class App:
         headers = {k.decode("latin-1").lower(): v.decode("latin-1") for k, v in scope.get("headers", [])}
         jar = _cookies(headers.get("cookie", ""))
         visitor = self._visitor(scope, headers)
+        self._door(headers, jar, visitor, cookies)  # final order 41: before everything, static files included
         if method == "GET":
             if path in STATIC:
                 name, ctype = STATIC[path]
@@ -741,6 +827,18 @@ def _cookies(header: str) -> dict[str, str]:
     return jar
 
 
+def _basic_password(header: str) -> bytes:
+    """The password of an `Authorization: Basic` header (any user name); b"" when the header is not one."""
+    scheme, _, token = header.strip().partition(" ")
+    if scheme.lower() != "basic":
+        return b""
+    try:
+        decoded = base64.b64decode(token.strip(), validate=True)
+    except (ValueError, binascii.Error):
+        return b""
+    return decoded.partition(b":")[2]
+
+
 def _json(value: Any) -> tuple[int, str, bytes]:
     return 200, "application/json; charset=utf-8", json.dumps(value, ensure_ascii=False).encode("utf-8")
 
@@ -801,6 +899,13 @@ def _cli(args) -> int:
     if public and (passcode is None or len(passcode) < PASSCODE_MIN):
         print(f"--public needs ONYX_STAFF_PASSCODE set ({PASSCODE_MIN} characters or more); not started")
         return 2
+    site = site_passcode()  # final order 41: the door in front of the whole site
+    if public and (site is None or len(site) < SITE_PASSCODE_MIN):
+        print(f"--public needs ONYX_SITE_PASSCODE set ({SITE_PASSCODE_MIN} characters or more); not started")
+        return 2
+    if public and site == passcode:
+        print("--public needs ONYX_SITE_PASSCODE different from ONYX_STAFF_PASSCODE; not started")
+        return 2
     chat_usd = float(getattr(args, "chat_usd", live.SPEND_CAP_USD))
     if not 0 < chat_usd <= args.day_usd:
         print(f"--chat-usd must be more than 0 and at most --day-usd ({args.day_usd:g}); not started")
@@ -816,7 +921,7 @@ def _cli(args) -> int:
               "not started")
         return 2
     try:
-        app = App(settings, passcode=passcode, echo=print)
+        app = App(settings, passcode=passcode, echo=print, site_passcode=site)
     except model_mod.MissingModelKey as missing:
         print(missing)
         return 2
@@ -839,7 +944,8 @@ def register(subparsers) -> None:
     parser.add_argument("--out", help="the log folder (default runs/local/app/)")
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--public", action="store_true",
-                        help="listen on every address (needs a staff passcode of 12+ characters; not on the Sandbox)")
+                        help="listen on every address (needs a staff passcode of 12+ characters and a different site "
+                             "passcode of 8+; not on the Sandbox)")
     parser.add_argument("--visitor-chats", type=int, default=3, help="new chats per visitor per UTC day")
     parser.add_argument("--visitor-messages", type=int, default=30, help="messages per visitor per UTC day")
     parser.add_argument("--day-chats", type=int, default=40, help="new chats per UTC day, whole server")

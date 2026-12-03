@@ -1,0 +1,16 @@
+unset: / 200, /api/options 200, no door cookie, server_start site_passcode_set False
+set, no header: {'/': 401, '/staff': 401, '/static/page.css': 401, '/api/options': 401, '/staff/api/me': 401}, each with Basic realm="Mizan demo", charset="UTF-8"
+right passcode with names ['judge', '', 'anyone at all']: 200 each; wrong: 401; site_entered 1, site_refused ['wrong']
+five wrong [401, 401, 401, 401, 401]; right passcode during the wait 429, at 599 s 429, after 601 s 200; another address 200; site_refused ['wrong', 'wrong', 'wrong', 'wrong', 'wrong', 'waiting', 'waiting']
+site passcode unset: --public needs ONYX_SITE_PASSCODE set (8 characters or more); not started
+site passcode 7 characters: --public needs ONYX_SITE_PASSCODE set (8 characters or more); not started
+site passcode 20 characters: --public needs ONYX_SITE_PASSCODE different from ONYX_STAFF_PASSCODE; not started
+server log server-20261202T100000Z.jsonl: 9 lines; the passcode, a wrong one and the Basic header: in none
+past the door, signed in: /staff/api/me 'Human agent H-01 (synthetic)'; staff cookie dropped: 401 {'notice': 'not_signed_in'}
+public False: onyx_door=<pass>; Path=/; HttpOnly; SameSite=Lax; Max-Age=2592000; set once
+public True: onyx_door=<pass>; Path=/; HttpOnly; SameSite=Lax; Max-Age=2592000; Secure; set once
+pass, no header: {'/': 200, '/static/page.css': 200, '/api/options': 200}; /staff/api/me 401 {'notice': 'not_signed_in'}; a chat started (32 chars id)
+bad passes ['another passcode', 'empty', 'cut'], twice each: [401, 401, 401, 401, 401, 401]; none counted as a wrong try; the passcode then 200
+restart, same passcode: 200; restart, new passcode: 401
+server log: 3 lines, the pass in none; site_entered once: passcode
+15 passed in 0.36s
