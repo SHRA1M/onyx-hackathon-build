@@ -17,58 +17,30 @@ shot customer-390-ar-1-start.png
 shot customer-390-ar-2-answer-offer.png
 shot customer-390-ar-3-code.png
 shot customer-390-ar-4-with-staff.png
-FAIL A.7d visible words equal at customer-ar-1280-1 (7 text nodes): ["Mizan", "Customer", "Staff", "Adviser desk", "Judges", "MISSING"]
-FAIL A.7d visible words equal at customer-ar-1280-2 (24 text nodes): ["Mizan", "Customer", "Staff", "Adviser desk", "Judges", "MISSING"]
-FAIL A.7d visible words equal at customer-ar-1280-3 (23 text nodes): ["Mizan", "Customer", "Staff", "Adviser desk", "Judges", "MISSING"]
-FAIL A.7d visible words equal at customer-ar-1280-4 (28 text nodes): ["Mizan", "Customer", "Staff", "Adviser desk", "Judges", "MISSING", "فريق الدعم (شخص)"]
-FAIL A.7d visible words equal at customer-en-1280-1 (7 text nodes): ["Mizan", "Customer", "Staff", "Adviser desk", "Judges", "MISSING"]
-FAIL A.7d visible words equal at customer-en-1280-2 (24 text nodes): ["Mizan", "Customer", "Staff", "Adviser desk", "Judges", "MISSING"]
-FAIL A.7d visible words equal at customer-en-1280-3 (23 text nodes): ["Mizan", "Customer", "Staff", "Adviser desk", "Judges", "MISSING"]
-FAIL A.7d visible words equal at customer-en-1280-4 (28 text nodes): ["Mizan", "Customer", "Staff", "Adviser desk", "Judges", "MISSING", "Support team (a person)"]
-FAIL A.7d visible words equal at staff-1 (7 text nodes): ["Mizan", "Customer", "Staff", "Adviser desk", "Judges", "MISSING"]
-FAIL A.7d visible words equal at staff-2 (49 text nodes): ["Mizan", "Customer", "Staff", "Adviser desk", "Judges", "MISSING"]
-FAIL A.7d visible words equal at staff-3 (61 text nodes): ["Mizan", "Customer", "Staff", "Adviser desk", "Judges", "MISSING"]
+FAIL A.7d visible words equal at customer-ar-1280-1 (7 text nodes): ["Sahab Telecom is a made-up telecom operator. These six made-up customers stand in for the customer records a real operator keeps in its own system. Pick one to chat as that customer.", "Salem", "Account S#", "Mobile line, paid by monthly bill.", "No roaming bundle active.", "MISSING"]
+FAIL A.7d visible words equal at customer-ar-1280-2 (24 text nodes): ["Change customer", "MISSING"]
+FAIL A.7d visible words equal at customer-ar-1280-3 (23 text nodes): ["Change customer", "MISSING"]
+FAIL A.7d visible words equal at customer-ar-1280-4 (28 text nodes): ["Change customer", "موظف الدعم ⁨H-#⁩ (وهمي)", "، فريق الدعم (شخص)", "MISSING", "فريق الدعم (شخص)"]
+FAIL A.7d visible words equal at customer-en-1280-1 (7 text nodes): ["Sahab Telecom is a made-up telecom operator. These six made-up customers stand in for the customer records a real operator keeps in its own system. Pick one to chat as that customer.", "Salem", "Account S#", "Mobile line, paid by monthly bill.", "No roaming bundle active.", "MISSING"]
+FAIL A.7d visible words equal at customer-en-1280-2 (24 text nodes): ["Change customer", "MISSING"]
+FAIL A.7d visible words equal at customer-en-1280-3 (23 text nodes): ["Change customer", "MISSING"]
+FAIL A.7d visible words equal at customer-en-1280-4 (28 text nodes): ["Change customer", "Human agent H-# (synthetic)", ", Support team (a person)", "MISSING", "Support team (a person)"]
+FAIL A.7d visible words equal at staff-1 (7 text nodes): ["Adviser desk", "MISSING"]
+FAIL A.7d visible words equal at staff-2 (49 text nodes): ["Adviser desk", "MISSING"]
+FAIL A.7d visible words equal at staff-3 (61 text nodes): ["Adviser desk", "MISSING"]
 PASS A.9 document.fonts.check('16px "IBM Plex Sans"'): {"sans_faces": 1, "arabic_faces": 1, "mono_faces": 1, "sans": true, "arabic": true}
 PASS A.9 document.fonts.check('16px "IBM Plex Sans Arabic"'): {"sans_faces": 1, "arabic_faces": 1, "mono_faces": 1, "sans": true, "arabic": true}
-Traceback (most recent call last):
-  File "D:\Projects\engineering\onyx-pages\scripts\walk_look_mic.py", line 437, in <module>
-    sys.exit(main())
-             ^^^^^^
-  File "D:\Projects\engineering\onyx-pages\scripts\walk_look_mic.py", line 427, in main
-    part_a(browser, args.logs)
-  File "D:\Projects\engineering\onyx-pages\scripts\walk_look_mic.py", line 283, in part_a
-    page.select_option("#lang", lang)
-  File "C:\Users\SUPER\AppData\Local\uv\cache\archive-v0\mZjsNoaxqB6n6tygSOn76\Lib\site-packages\playwright\sync_api\_generated.py", line 11137, in select_option
-    self._sync(
-  File "C:\Users\SUPER\AppData\Local\uv\cache\archive-v0\mZjsNoaxqB6n6tygSOn76\Lib\site-packages\playwright\_impl\_sync_base.py", line 115, in _sync
-    return task.result()
-           ^^^^^^^^^^^^^
-  File "C:\Users\SUPER\AppData\Local\uv\cache\archive-v0\mZjsNoaxqB6n6tygSOn76\Lib\site-packages\playwright\_impl\_page.py", line 1034, in select_option
-    return await self._main_frame.select_option(**params)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\SUPER\AppData\Local\uv\cache\archive-v0\mZjsNoaxqB6n6tygSOn76\Lib\site-packages\playwright\_impl\_frame.py", line 781, in select_option
-    return await self._channel.send("selectOption", self._timeout, params)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\SUPER\AppData\Local\uv\cache\archive-v0\mZjsNoaxqB6n6tygSOn76\Lib\site-packages\playwright\_impl\_connection.py", line 69, in send
-    return await self._connection.wrap_api_call(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\SUPER\AppData\Local\uv\cache\archive-v0\mZjsNoaxqB6n6tygSOn76\Lib\site-packages\playwright\_impl\_connection.py", line 559, in wrap_api_call
-    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
-playwright._impl._errors.TimeoutError: Page.select_option: Timeout 30000ms exceeded.
-Call log:
-  - waiting for locator("#lang")
-    - locator resolved to <select id="lang">…</select>
-  - attempting select option action
-    2 × waiting for element to be visible and enabled
-      - element is not visible
-    - retrying select option action
-    - waiting 20ms
-    2 × waiting for element to be visible and enabled
-      - element is not visible
-    - retrying select option action
-      - waiting 100ms
-    59 × waiting for element to be visible and enabled
-       - element is not visible
-     - retrying select option action
-       - waiting 500ms
-
+PASS A.9 no sideways scroll at 390 wide: [["/", "en", [390, 390]], ["/", "ar", [390, 390]], ["/staff", "en", [390, 390]]]
+PASS A.9 no policy error in the console: []
+PASS B.7.1 no recognition: button, note and status hidden: [true, true, true]
+PASS B.7.2 chat in en: a press starts it with lang en-US: {"shown": [true, true], "lang": "en-US", "continuous": false, "interim": false, "max": 1, "started": true, "label": "Stop", "status": "Listening. Your words will appear in the box. Read them, then press Send."}
+PASS B.7.2 chat in ar: a press starts it with lang ar-AE: {"shown": [true, true], "lang": "ar-AE", "continuous": false, "interim": false, "max": 1, "started": true, "label": "إيقاف", "status": "جارٍ الاستماع. ستظهر كلماتك في المربع. اقرأها ثم اضغط «إرسال»."}
+PASS B.7.3 the result fills the box, the counter follows, no say request: {"box": "add the UK bundle", "counter": "17 / 1000", "say_requests": 0}
+PASS B.7.7 send after a spoken fill equals the same words typed: ["{\"text\":\"add the UK bundle\"}", "{\"text\":\"add the UK bundle\"}"]
+PASS B.7.4 added after one space: "Hello add the UK bundle"
+PASS B.7.5 not-allowed in en shows mic_denied: {"status_equals": true, "code_on_page": false, "code_in_console": true}
+PASS B.7.5 no-speech in en shows mic_nothing: {"status_equals": true, "code_on_page": false, "code_in_console": true}
+PASS B.7.5 not-allowed in ar shows mic_denied: {"status_equals": true, "code_on_page": false, "code_in_console": true}
+PASS B.7.5 no-speech in ar shows mic_nothing: {"status_equals": true, "code_on_page": false, "code_in_console": true}
+PASS B.7.6 <b>x</b> stays characters in the box and in the chat: {"box": "<b>x</b>", "shown": ["<b>x</b>"], "b_elements": 0}
+15 of 26 checks passed

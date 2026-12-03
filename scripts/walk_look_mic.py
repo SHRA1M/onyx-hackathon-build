@@ -36,6 +36,7 @@ PASS = w.PASS
 H01, H04 = w.H01, w.H04
 HANDOVER = [False]  # the walk sets it before a message the mock should answer with a hand-over
 MIC_IDS = ("mic", "mic-note", "mic-status")
+BAR_WORDS = ["Mizan", "Customer", "Staff", "Adviser desk", "Judges"]  # final order 44 v2: the bar on every page
 CHECKS: list[tuple[str, bool, str]] = []
 
 FAKE = """
@@ -247,11 +248,13 @@ def part_a(browser, logs: Path) -> None:
         walk_customer(browser, base, 390, lang, True, words, "after", console_after)
 
     # A.7 (d): the visible words, before and after, at the same steps (the mic's three nodes left out).
+    # Final order 44 v2 (stop 2 ruling): the after pages open with the bar's five words; they are left out here.
     for key in sorted(k for k in words if k.startswith("before-")):
         after = key.replace("before-", "after-", 1)
-        same = words[key] == words[after]
-        diff = "" if same else json.dumps([x for x in words[after] if x not in words[key]][:5] +
-                                          ["MISSING"] + [x for x in words[key] if x not in words[after]][:5],
+        seen = words[after][len(BAR_WORDS):] if words[after][:len(BAR_WORDS)] == BAR_WORDS else words[after]
+        same = words[key] == seen
+        diff = "" if same else json.dumps([x for x in seen if x not in words[key]][:5] +
+                                          ["MISSING"] + [x for x in words[key] if x not in seen][:5],
                                           ensure_ascii=False)
         check(f"A.7d visible words equal at {key[7:]} ({len(words[key])} text nodes)", same, diff)
     (logs / "visible-words.json").write_text(json.dumps(words, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -280,6 +283,9 @@ def part_a(browser, logs: Path) -> None:
         page.goto(base + path)
         page.wait_for_timeout(800)
         if path == "/":
+            if lang == "ar":  # final order 44 v2: the English chat is kept and comes back; a person changes customer
+                page.click("#change")  # waits for "Change customer" to show
+                page.wait_for_selector("#start-form:not([hidden])")
             page.select_option("#lang", lang)
             page.select_option("#subscriber", "S1")
             page.click("#start-form button[type=submit]")
