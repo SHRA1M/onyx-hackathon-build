@@ -1,0 +1,5 @@
+== fit-check 4 (docs/judges on origin/final)
+c3f807165b1f1054ab1de9748f64f086e4ca31c1a4678d10165476c662e2c11b  docs/judges/data.js
+278eeb70e919af577f90d9ac730ac0b309191d11f4460eb4225379e640f9bf0c  docs/judges/index.html
+a594f1f5442551d1ee6612684ea75556731f018275fba9284d8357a2c7d6728c  docs/judges/judges.css
+a5aeec86255fd453be95a10486904f9697c3ca2ad570c66a2b7c09ec39453dd3  docs/judges/judges.js

@@ -1,0 +1,10 @@
+file | number on final | words | ok on final | line(s) on door branch
+onyx/live.py | 818 | C.5: OTP and terms are calls on the session, never chat text | True | [818]
+onyx/server.py | 42 | WRONG_MAX, WRONG_WINDOW_S, WAIT_S = 5, 600, 600  # five wrong passcodes inside 10 minutes: a 10-minute wait (B.6) | True | [44]
+onyx/live.py | 45 | SPEND_CAP_USD = 0.50  # per session, checked before every model call (part G.2) | True | [45]
+onyx/server.py | 103 | visitor_chats: int = 3 | True | [130]
+onyx/server.py | 104 | visitor_messages: int = 30 | True | [131]
+onyx/server.py | 105 | day_chats: int = 40 | True | [132]
+onyx/server.py | 106 | day_usd: float = 5.0 | True | [133]
+onyx/live.py | 48 | DIGITS = re.compile(r"\d{7,}")  # \d is any Unicode digit, so Arabic-Indic runs are caught too | True | [48]
+onyx/live.py | 93 | "retriever": "ctx2-bge-m3" | True | [93]
