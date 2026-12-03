@@ -1,0 +1,29 @@
+Final order 54, step 1 fit checks (printed before any edit), 2026-12-03
+
+1. Head of origin/final after fetch: ef42e7c "Merge pull request #70 from SHRA1M/final-site-passcode".
+   gh pr view 70: state MERGED, mergedAt 2026-12-03T05:03:35Z, mergeCommit ef42e7ce07cf099df7f71be2c67dc64f03400422.
+   Branch final-passcodes-survive cut from it.
+
+2. scripts/set-model-key.ps1 (before): reads the key from the clipboard (must start sk-ant-), backs up .env,
+   then WriteAllLines of three fixed lines: ONYX_MODEL_BASE_URL=https://api.anthropic.com/v1/,
+   ONYX_MODEL=claude-opus-5-5, ONYX_MODEL_API_KEY=<key>. Every other line is dropped. Clears the clipboard.
+   scripts/set-site-passcode.ps1, the part that keeps the other lines (lines 57, 63-67): ReadAllLines, backup,
+   keep every line not like ONYX_SITE_PASSCODE=*, append the new one, WriteAllLines.
+
+3. Main folder .env key names (values not shown): ONYX_MODEL_BASE_URL, ONYX_MODEL, ONYX_MODEL_API_KEY, ONYX_STAFF_PASSCODE.
+   Non-secret values: ONYX_MODEL_BASE_URL=https://api.anthropic.com/v1/  ONYX_MODEL=claude-sonnet-5-5
+   Line endings: LF (0 CR bytes).
+
+4. site_passcode() is called in one place only: onyx/server.py:902, inside _cli.
+   Tests that reach _cli:
+     tests/test_chat_cap_flag_37.py _serve (serve parser -> args.func -> _cli): stubs staff only; READS THE REAL site passcode -> stub added.
+     tests/test_site_passcode_41.py test_5: stubs site_passcode (line 148); the others build App(site_passcode=...) directly.
+     tests/test_server_25a.py test_11: stubs staff only, but all three cases return before line 902 (staff unset/short, or sandbox).
+     tests/test_live_failures_20.py, tests/test_live_settings_24.py: call live._cli, not server._cli.
+     tests/test_cli.py, tests/test_selftest.py: subprocess, no serve.
+   Scripts (not in the suite, not edited by this order): adviser_channel_order29, check_order25a, check_words_buttons,
+     deadline_rule_order30, lead_in_order28, reach_order27, regulator_order31, rerecord_order35 start `serve` in a
+     subprocess without a site stub; walk_site_door_41 sets its own made-up site passcode.
+
+Test first: tests/test_chat_cap_flag_37.py with ONYX_SITE_PASSCODE=<made-up 10 chars> before the stub: 2 failed, 4 passed.
+After the stub: 6 passed.

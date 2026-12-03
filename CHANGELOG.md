@@ -2,6 +2,10 @@
 
 One entry per fix: date, what broke, what changed.
 
+## 2026-12-03
+
+- Final order 54 (Fable, 2026-12-02): `scripts/set-model-key.ps1` rewrote `.env` to three lines, so run after the passcodes were set it dropped `ONYX_STAFF_PASSCODE` and `ONYX_SITE_PASSCODE` and wrote `ONYX_MODEL=claude-opus-5-5`; and `tests/test_chat_cap_flag_37.py` read the real site passcode, so with one in `.env` its requests got 401. The key script now changes the `ONYX_MODEL_API_KEY` line only (adds it if missing), keeps every other line byte for byte and in order, adds `ONYX_MODEL` (`claude-sonnet-5-5`) or `ONYX_MODEL_BASE_URL` only when missing, backs up first, prints key names and the key's length only; new `-EnvPath` for its own test. The test's `_serve` stubs `server.site_passcode` to `None`, one line. Nothing under `onyx/` changed.
+
 ## 2026-12-02
 
 - Final order 55 (Fable, 2026-12-02): PR #70 (the site door) could not merge; it clashed with `final` in `CHANGELOG.md` and two notes files, and the door had added lines above six lines of `onyx/server.py` that the judges' page quotes by number. `final` (`e6e2d4d`) merged into `final-site-passcode`, both sides of each file kept. Six line numbers moved in `scripts/build_judges_42.py` (`onyx/server.py` 42 to 44, 103-106 to 130-133), words unchanged. `docs/judges/` rebuilt: the only changed line is the stamp naming the commit it was built from.
