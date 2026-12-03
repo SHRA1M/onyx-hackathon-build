@@ -1,10 +1,10 @@
 # Working brief: onyx-hackathon-build
 
-Updated 2026-12-02 (Opus, wrap of order 53, on `final-judges-page`, worktree `D:\Projects\engineering\onyx-judges`; `final` `7d1c87a` merged in). Handover for the next session.
+Updated 2026-12-02 (Opus, wrap of order 53, branch `final-wrap-order-53` from `final` `e6e2d4d`). Handover for the next session.
 
 ## Objective
 
-Order 53 is done: `final` (orders 40, 40c, 46, 47's wrap and 48) is merged into `final-judges-page`, and PR #66 (the judges' page, orders 42 v2 to 49) shows MERGEABLE at head `c6a493b`; suite 0 failed, replay 131/131. Iyas merges it with the line in `docs/report-back/2026-12-02-final-order-53-judges-page-takes-final-in.md`, then sets `final` as the default branch. The next session takes the next order hq gives.
+Order 53 is done and PR #66 (the judges' page, orders 42 v2 to 53) is merged into `final` (`e6e2d4d`); `final` is the default branch. The next session takes the next order hq gives.
 
 ## Open questions
 
@@ -17,13 +17,13 @@ Order 53 is done: `final` (orders 40, 40c, 46, 47's wrap and 48) is merged into 
 7. Order 45's report-back goes to hq; hq writes the room line and the judges' page paragraph.
 8. hq confirms order 40c's sixth key `desk_chats_count_one`. Fable's read of 39b's bar line 3: hq's.
 9. PR #65 (step player) still waits for Iyas; it needs `final` taken in first.
-10. PR #70 (order 41 v2, another session) is also open into `final`: merged before #66, it may bring a `CHANGELOG.md` clash back to #66.
+10. PR #70 (order 41 v2, another session) is CONFLICTING with `final` after #66's merge: its own session takes `final` in.
 11. For Iyas's look at the judges' page after order 50: its security table copies the demo-day line `--chat-usd 10 --day-usd 50 --visitor-chats 20`; the builds plan ruling set other limits for order 50 (order 53 ruling, seen not ruled).
 
 ## Next moves
 
-1. Iyas merges PR #66, then sets `final` as the default branch (the two lines at the end of order 53's report-back).
-2. Hand order 53's report-back to hq. Also order 45's: `docs/report-back/2026-12-01-final-order-45-itu-reference-run.md`.
+1. Iyas merges the wrap PR from `final-wrap-order-53` (status files only).
+2. Hand order 53's report-back to hq: `docs/report-back/2026-12-02-final-order-53-judges-page-takes-final-in.md`. Also order 45's: `docs/report-back/2026-12-01-final-order-45-itu-reference-run.md`.
 3. Next session (fresh, Opus): the order hq gives, cut from `final`. Iyas's later look at the judges' page and the freeze stay as he set them; a change he asks for is its own order.
 
 ## Notes
