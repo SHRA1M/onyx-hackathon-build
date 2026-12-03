@@ -154,7 +154,7 @@
     });
   }
 
-  // Final order 56: a card is the name and "Account S2" on top, then the record's facts, each a grey label with its
+  // Final order 56: a card is the name and "Account S2" on top, then (order 60) its three labelled parts, each a grey label with its
   // value under it. One click picks; a double click, or Enter while the card has the focus, picks and starts the chat
   // through the form's own submit, as "Start the chat" does.
   function pick(id) {
@@ -179,10 +179,13 @@
       head.append(Onyx.el("span", "card-name", en(key + "_name")),
                   Onyx.el("span", "card-account", en("card_account") + " " + id));
       card.append(head);
-      for (let i = 1; Onyx.has(key + "_label_" + i); i++) {
-        const fact = Onyx.el("span", "card-fact");
-        fact.append(Onyx.el("span", "card-label", en(key + "_label_" + i)),
-                    Onyx.el("span", "card-value", en(key + "_value_" + i)));
+      // Final order 60: three parts, each a grey label and its words: PLAN, THE SITUATION, TRY ASKING. The line to
+      // try is shown in quotation marks, slanted; it is text only, not a button.
+      for (const part of ["plan", "situation", "try"]) {
+        const fact = Onyx.el("span", "card-fact card-" + part);
+        const words = en(key + "_" + part);
+        fact.append(Onyx.el("span", "card-label", en("card_label_" + part)),
+                    Onyx.el("span", "card-value", part === "try" ? "“" + words + "”" : words));
         card.append(fact);
       }
       // A press of Enter (or Space) on the focused card reaches the page as a click with no mouse count (detail 0):

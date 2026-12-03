@@ -203,11 +203,15 @@ def walk(logs: Path) -> list[str]:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--logs", required=True, help="a folder outside the repo")
+    parser.add_argument("--shots", help="the shots' folder in the repo (order 60: docs/report-back/order60-shots)")
     args = parser.parse_args(argv)
     logs = Path(args.logs).resolve()
     if REPO in logs.parents or logs == REPO:
         print("--logs must be outside the repo; nothing run")
         return 2
+    if args.shots:  # final order 60: same steps, its own shots folder
+        global SHOTS
+        SHOTS = (REPO / args.shots).resolve()
     walk(logs)
     print(f"done: order 56 walk passed; 9 shots in {SHOTS.relative_to(REPO).as_posix()}", flush=True)
     return 0

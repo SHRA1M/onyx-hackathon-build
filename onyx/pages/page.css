@@ -311,6 +311,7 @@ button.card[aria-pressed="true"]:hover { border-color: var(--ink); background: v
 .card .card-fact + .card-fact { margin-top: 0.7rem; }
 .card .card-label { font-size: 0.8rem; color: var(--muted); line-height: 1.25; letter-spacing: 0.03em; }
 .card .card-value { font-size: 1rem; line-height: 1.35; }
+.card .card-try .card-value { font-style: italic; }  /* final order 60: the line to try, slanted */
 .follows-cards { position: absolute; left: 0; top: 0; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%);
   white-space: nowrap; }
 @media (min-width: 64rem) {
@@ -320,6 +321,7 @@ button.card[aria-pressed="true"]:hover { border-color: var(--ink); background: v
   .cards-frame .cards { flex: 1 1 auto; min-height: 0; grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-template-rows: repeat(2, minmax(0, 1fr)); }
   .cards-frame button.card { min-height: 0; overflow-y: auto; }
+  .cards-frame .card .card-value { font-size: 0.95rem; }  /* final order 60: so Noura's card fits at 1920 x 1080 */
 }
 @media (width < 64rem) {  /* narrower: the start view is as long as its cards and the page scrolls */
   body.customer:has(#start-form:not([hidden])) { height: auto; overflow: visible; }
@@ -332,7 +334,7 @@ button.card[aria-pressed="true"]:hover { border-color: var(--ink); background: v
 .change-row .whose { text-align: right; }
 .change-row .whose strong { font-weight: 700; }
 @media (max-width: 30rem) {  /* a phone: the line beside the button, smaller, so the chat keeps its room */
-  .change-row { flex-wrap: nowrap; }
-  .change-row button { flex: none; font-size: 0.8rem; }
+  .change-row { flex-wrap: nowrap; column-gap: 0.5rem; }  /* order 60: room for the arrow */
+  .change-row button { flex: none; font-size: 0.8rem; padding: 0.2rem 0.45rem; }
   .change-row .whose { flex: 1 1 auto; min-width: 0; font-size: 0.8rem; line-height: 1.3; }
 }
