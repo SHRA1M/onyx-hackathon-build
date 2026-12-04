@@ -147,10 +147,8 @@ def test_1_each_page_has_the_bar_with_its_tab_marked(tmp_path):
         assert re.findall(r'<a href="([^"]+)"', bar) == [h for h, _ in TABS], href
         assert re.findall(r">([^<]+)</a>", bar) == ["Mizan"] + [t for _, t in TABS], href
         assert re.findall(r'<a href="([^"]+)" aria-current="page">', bar) == [href], href
-        # final order 69 (Iyas, 2026-12-04, stop 2): the Mizan icon sits in the name link, the one image allowed
-        icon = '<img class="tabs-icon" src="/static/mizan-icon.svg" alt="">'
-        assert 'dir="ltr"' in bar and f'<a class="tabs-name" href="/mizan">{icon}Mizan</a>' in bar, href
-        assert "<img" not in bar.replace(icon, "", 1), href
+        # Iyas's look, 2026-12-04: the Mizan icon is in the browser tab only, so the bar has no image again
+        assert 'dir="ltr"' in bar and '<a class="tabs-name" href="/mizan">Mizan</a>' in bar and "<img" not in bar, href
         bars[href] = bar.replace(' aria-current="page"', "")
     assert len(set(bars.values())) == 1  # one drawing: the same markup on the four pages, only the marked tab differs
     css = (server.PAGES / "page.css").read_text(encoding="utf-8")

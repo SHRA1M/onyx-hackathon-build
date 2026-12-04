@@ -2,7 +2,7 @@
 
 ## In plain words
 
-- The site has its icon now: the amber scale of dots and lines sits just before the word "Mizan" in the top bar of all five pages, and in the browser tab.
+- The site has its icon now, in the browser tab only. Iyas looked at the build and ruled the icon out of the top bar (section 9): the bar says "Mizan" in plain text again on all five pages, and the phone gap between tabs is back to what it was.
 - The Evidence page's browser tab says "Evidence". Its heading on the page still says "For the judges" (the order changed only the tab).
 - The plain address now opens the Mizan page. The Customer page lives at `/customer`, and "Customer" in every bar goes there.
 - Three stops on the way, each answered by Iyas in the build window: the redirect code (303), the old "no image" tests (the icon is the one image allowed), and the phone bar (a slightly smaller gap between tabs, so it stays one line on an iPhone).
@@ -149,6 +149,56 @@ No real-browser shot (a headless shot has no tab strip). The test line above sho
 ### 8. PR
 
 PR #86, `final-icon-landing` into `final`: https://github.com/SHRA1M/onyx-hackathon-build/pull/86
+
+## 9. Iyas's look (2026-12-04): the icon only in the browser tab
+
+Iyas looked at PR #86 and ruled: the icon belongs only in the browser tab, not in the top bar. This undoes stop 2 and stop 3 above; sections 3 to 5 describe the build before this change.
+
+**What changed.**
+
+- The `<img class="tabs-icon">` is gone from the bar on all five pages (`onyx/pages/` four pages; the judges' page through `scripts/build_judges_42.py`, then `docs/judges/` rebuilt, `data.js` stamp line only).
+- The rule `.tabs .tabs-icon` is gone from `page.css` and the judges' style.
+- The phone gap between tabs is back to `0.9rem` (stop 3 set `0.6rem` only for the icon).
+- `git diff 8b5b652` (the `final` this branch started from) on `onyx/pages/page.css` and `docs/judges/judges.css`: empty. Both style sheets are byte for byte as before order 69.
+- Kept: the icon link in the head of all five pages, `/static/mizan-icon.svg`, `/favicon.ico`, the "Evidence" tab title, `/` to `/mizan` (303), `/customer`.
+
+**Tests that pinned the bar icon, now pinning its absence.**
+
+| line | was | now |
+|---|---|---|
+| `tests/test_icon_landing_69.py` test 5 | icon inside the `tabs-name` link | the link is plain `Mizan`, no `<img` in the bar, no `tabs-icon` on the page |
+| `tests/test_icon_landing_69.py` test 6 | icon rule in both style sheets | no `tabs-icon` and phone gap `0.9rem` in `page.css`, the judges' style and the build script (3 cases) |
+| `tests/test_four_tabs_44.py:151` | bar may hold the icon | back to order 44 v2's line: plain name link, no `<img` in the bar |
+| `tests/test_mizan_page_62.py:81` | page may hold the icon | back to order 62's line: no `<img`, no `<image` |
+| `tests/test_mizan_page_62.py:133` | name link with the icon | back to `<a class="tabs-name" href="/mizan" aria-current="page">Mizan</a>` |
+
+Test first: with the tests changed and the pages not yet, 11 failed, 11 passed. After the change, all pass.
+
+**Tests run (the 16 test files that read the touched pages, style sheets or build script).**
+
+- Part 1 (`test_adviser_desk_40`, `test_adviser_desk_chats_40c`, `test_case_numbers_63`, `test_closed_cases_number_48`, `test_customer_cards_56`, `test_fit_screens_65`, `test_four_tabs_44`, `test_icon_landing_69`): 30 passed, 4 skipped (browser tests: Playwright is not in this environment, run below).
+- Part 2 (`test_judges_42`, `test_judges_link_50`, `test_look_mic_25b2`, `test_mizan_page_62`, `test_server_25a`, `test_site_passcode_41`, `test_staff_adviser_layout_57`, `test_staff_plain_61`): 117 passed, 2 skipped.
+- The browser tests, with Playwright 1.57.0 (`test_fit_screens_65`, `test_adviser_desk_chats_40c`): 14 passed, 1 failed: `test_8`, `assert 20 == 19` at line 404, the same failure as on `final` before this order (question 1).
+- `test_icon_landing_69` printed lines now:
+
+```
+/customer: icon link in head, plain Mizan in the bar, Customer -> /customer
+/staff: icon link in head, plain Mizan in the bar, Customer -> /customer
+/adviser: icon link in head, plain Mizan in the bar, Customer -> /customer
+/mizan: icon link in head, plain Mizan in the bar, Customer -> /customer
+/judges/: icon link in head, plain Mizan in the bar, Customer -> /customer
+14 passed
+```
+
+**The bar, measured on the mock (mock model, no spend), shots in `docs/report-back/order69-no-bar-icon-shots/`.**
+
+| size | bar on all five pages | gap between tabs | image in the bar |
+|---|---|---|---|
+| 1920 x 1080 (PC) | 44 px, one line | 22 px | none |
+| 390 x 844 (iPhone 12 to 16, touch) | 41 px, one line | 15.3 px (0.9rem) | none |
+| 360 x 740 (narrower phone, touch) | 81 px, two lines | 15.3 px (0.9rem) | none |
+
+Sideways overflow 0 px in all 15. The two lines at 360 px come with the `0.9rem` gap Iyas asked back; the bar and both style sheets are the same as before order 69, so that page width wrapped before order 69 too (follows from the identical files; not run on `final` separately). Every page still names the icon in its head; the Evidence tab title is "Evidence". The older shots in `order69-shots/` show the bar icon and are kept as the record of the first build.
 
 ## Questions for hq
 

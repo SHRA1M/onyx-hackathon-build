@@ -1907,7 +1907,7 @@ INDEX = """<!DOCTYPE html>
 <link rel="icon" type="image/svg+xml" href="/static/mizan-icon.svg">
 </head>
 <body>
-<nav class="tabs" dir="ltr"><a class="tabs-name" href="/mizan"><img class="tabs-icon" src="/static/mizan-icon.svg" alt="">Mizan</a><a href="/customer">Customer</a><a href="/staff">Staff</a><a href="/adviser">Adviser desk</a><a href="/judges/" aria-current="page">Evidence</a></nav>
+<nav class="tabs" dir="ltr"><a class="tabs-name" href="/mizan">Mizan</a><a href="/customer">Customer</a><a href="/staff">Staff</a><a href="/adviser">Adviser desk</a><a href="/judges/" aria-current="page">Evidence</a></nav>
 <header class="banner"><h1 id="title"></h1><p id="fixed"></p></header>
 <div class="layout">
 <nav id="menu" aria-label="Sections"><ul id="items"></ul></nav>
@@ -2010,13 +2010,12 @@ ul.cell li { margin: 0 0 0.35rem; }
   border: none; border-bottom: 1px solid var(--line); font-size: 0.9rem; line-height: 1.55; direction: ltr;
   text-align: left; }
 .tabs .tabs-name { font-weight: 600; color: var(--navy); margin-inline-end: 0.3rem; }
-.tabs .tabs-icon { width: 1.1em; height: 1.1em; margin-inline-end: 0.35em; vertical-align: -0.2em; }  /* final order 69: the Mizan icon */
 .tabs a { display: inline-block; padding: 0.1rem 0; border: none; border-bottom: 3px solid transparent;
   background: none; color: var(--navy); text-decoration: none; font-weight: 400; }
 .tabs a:hover { border-bottom-color: var(--line); }
 .tabs a[aria-current="page"] { border-bottom-color: var(--gold); font-weight: 600; }
 @media (max-width: 30rem) {  /* a phone: the bar takes two lines; less padding keeps the customer chat in the window */
-  .tabs { padding: 0 0.75rem; column-gap: 0.6rem; align-items: stretch; }  /* final order 69: 0.6rem, one line at 390 px */
+  .tabs { padding: 0 0.75rem; column-gap: 0.9rem; align-items: stretch; }
   .tabs a { padding: 0; display: inline-flex; align-items: center; min-height: 40px; box-sizing: border-box; }
 }
 .tabs a:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }

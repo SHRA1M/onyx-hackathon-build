@@ -315,13 +315,12 @@ body.customer { height: 100vh; height: 100dvh; display: flex; flex-direction: co
   border: none; border-bottom: 1px solid var(--line); font-size: 0.9rem; line-height: 1.55; direction: ltr;
   text-align: left; }
 .tabs .tabs-name { font-weight: 600; color: var(--navy); margin-inline-end: 0.3rem; }
-.tabs .tabs-icon { width: 1.1em; height: 1.1em; margin-inline-end: 0.35em; vertical-align: -0.2em; }  /* final order 69: the Mizan icon */
 .tabs a { display: inline-block; padding: 0.1rem 0; border: none; border-bottom: 3px solid transparent;
   background: none; color: var(--navy); text-decoration: none; font-weight: 400; }
 .tabs a:hover { border-bottom-color: var(--line); }
 .tabs a[aria-current="page"] { border-bottom-color: var(--gold); font-weight: 600; }
 @media (max-width: 30rem) {  /* a phone: the bar takes two lines; less padding keeps the customer chat in the window */
-  .tabs { padding: 0 0.75rem; column-gap: 0.6rem; align-items: stretch; }  /* final order 69: 0.6rem, one line at 390 px */
+  .tabs { padding: 0 0.75rem; column-gap: 0.9rem; align-items: stretch; }
   .tabs a { padding: 0; display: inline-flex; align-items: center; min-height: 40px; box-sizing: border-box; }
 }
 .tabs a:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }

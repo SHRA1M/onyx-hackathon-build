@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ICON = ROOT / "onyx" / "pages" / "mizan-icon.svg"
 ICON_SHA = "9f73dc22014b8a508d5864487f1a46ad9abf1de92a585a7dd278e82f408aed76"
 HEAD_LINK = '<link rel="icon" type="image/svg+xml" href="/static/mizan-icon.svg">'
-BAR_ICON = '<img class="tabs-icon" src="/static/mizan-icon.svg" alt="">Mizan</a>'
+BAR_NAME = re.compile(r'^<a class="tabs-name" href="/mizan"(?: aria-current="page")?>Mizan</a>$')
 PAGES = ["/customer", "/staff", "/adviser", "/mizan", "/judges/"]
 
 
@@ -65,7 +65,7 @@ def test_4_the_icon_is_served_byte_for_byte(tmp_path, path):
 
 
 @pytest.mark.parametrize("path", PAGES)
-def test_5_each_page_has_the_icon_in_head_and_bar_and_customer_link(tmp_path, path):
+def test_5_each_page_has_the_icon_in_head_only_and_the_customer_link(tmp_path, path):
     r = _client(tmp_path)("GET", path)
     assert r.status == 200
     page = r.text
@@ -73,17 +73,22 @@ def test_5_each_page_has_the_icon_in_head_and_bar_and_customer_link(tmp_path, pa
     assert head.count(HEAD_LINK) == 1
     bar = re.search(r'<nav class="tabs" dir="ltr">(.*?)</nav>', page, flags=re.S).group(1)
     name = re.search(r'<a class="tabs-name"[^>]*>(.*?)</a>', bar, flags=re.S).group(0)
-    assert name.endswith(BAR_ICON) and name.count("<img") == 1
+    # Iyas's look, 2026-12-04: the icon belongs only in the browser tab, never in the bar
+    assert BAR_NAME.match(name), name
+    assert "<img" not in bar and "tabs-icon" not in page
     customer = re.findall(r'<a href="([^"]*)"(?: aria-current="page")?>Customer</a>', bar)
     assert customer == ["/customer"]
     assert 'href="/"' not in page
-    print(f"\n{path}: icon link in head, icon in tabs-name, Customer -> /customer")
+    print(f"\n{path}: icon link in head, plain Mizan in the bar, Customer -> /customer")
 
 
-def test_6_the_icon_rule_is_in_both_style_sheets():
-    rule = ".tabs .tabs-icon { width: 1.1em; height: 1.1em;"
-    assert rule in (ROOT / "onyx" / "pages" / "page.css").read_text(encoding="utf-8")
-    assert rule in (ROOT / "docs" / "judges" / "judges.css").read_text(encoding="utf-8")
+@pytest.mark.parametrize("sheet", ["onyx/pages/page.css", "docs/judges/judges.css", "scripts/build_judges_42.py"])
+def test_6_no_bar_icon_rule_and_the_phone_gap_is_back(sheet):
+    # Iyas's look, 2026-12-04: the bar icon's rule goes, and the phone tab gap returns to 0.9rem
+    text = (ROOT / sheet).read_text(encoding="utf-8")
+    assert "tabs-icon" not in text
+    assert "  .tabs { padding: 0 0.75rem; column-gap: 0.9rem; align-items: stretch; }" in text
+    assert "column-gap: 0.6rem" not in text
 
 
 def test_7_the_judges_page_tab_title_is_evidence(tmp_path):
