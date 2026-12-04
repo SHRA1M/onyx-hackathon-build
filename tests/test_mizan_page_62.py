@@ -122,3 +122,21 @@ def test_5_its_own_bar(tmp_path):
     assert re.findall(r'<a [^>]*href="([^"]+)"[^>]*aria-current="page"', bar) == ["/mizan"]
     assert '<a class="tabs-name" href="/mizan" aria-current="page">Mizan</a>' in bar  # the name keeps its look
     print("\n/mizan bar: " + ", ".join(t for _, t in BAR) + "; Mizan marked aria-current=page")
+
+
+def test_6_the_bar_on_all_five_pages(tmp_path):
+    c = t25.Client(t25._app(tmp_path))
+    bars = {}
+    for href, _ in BAR:
+        r = c("GET", href)
+        assert r.status == 200, (href, r.status)
+        found = re.findall(r'<nav class="tabs"[^>]*>.*?</nav>', r.text, flags=re.S)
+        assert len(found) == 1, href
+        bar = found[0]
+        assert re.findall(r'<a [^>]*href="([^"]+)"', bar) == [h for h, _ in BAR], href
+        assert re.findall(r">([^<]+)</a>", bar) == [t for _, t in BAR], href
+        assert re.findall(r'<a [^>]*href="([^"]+)"[^>]*aria-current="page"', bar) == [href], href
+        assert ">Judges<" not in bar, href  # the last tab is "Evidence"; its address stays /judges/
+        bars[href] = bar.replace(' aria-current="page"', "")
+    assert len(set(bars.values())) == 1  # the same bar on the five pages, only the marked tab differs
+    print("\n5 pages carry one bar (" + ", ".join(t for _, t in BAR) + "), each with its own tab marked")
