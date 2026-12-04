@@ -1,0 +1,37 @@
+data.js lines old/new: 4193 4252
+top-level keys that differ: ['fixed']
+section standards: keys that differ ['blocks', 'folds']
+  fold names the same: True
+  drawing the same: True | short line the same: True
+section errors: keys that differ ['blocks', 'folds', 'short', 'tiles']
+  fold names the same: True
+  drawing the same: True | short line the same: False
+section agents: keys that differ ['blocks', 'drawing', 'folds']
+  fold names the same: True
+  drawing the same: False | short line the same: True
+standards blocks old/new: 22 25
+   0 h     same  Mapping with ITU-T Y.3172, Readiness 2.0 Report, and domain-
+   1 p     NEW/CHANGED  ITU's standard Y.3172 describes an AI system as a chain of s
+   2 table NEW/CHANGED  ['Step (ITU Y.3172)', 'What Mizan does at this step', 'Readiness 2.0 item this shows', 'Rules and standards that apply at this step']
+   3 p     NEW/CHANGED  The submitted report holds this table in its original short 
+   4 p     same  Of the 13 Readiness 2.0 dimensions, we claim five (6, 7, 8, 
+   5 src   same  src
+   6 h     same  All 13 Readiness 2.0 dimensions
+   7 p     NEW/CHANGED  Readiness 2.0 has 13 dimensions. No single system shows all 
+   8 table NEW/CHANGED  ['id', 'name', "what it measures (ITU's words)", 'where Mizan stands today', 'what you can see, or why we do not claim it']
+   9 src   NEW/CHANGED  src
+  10 h     same  The other ITU texts used
+  11 table same  ['document_id', 'title', 'status', 'gaps', 'in onyx/ (not gaps.json)']
+  12 src   same  src
+  13 h     same  ITU's reference code
+  14 p     same  Our own pipeline; ITU's folder layout for the export only (d
+  15 p     same  Text comes out of the PDFs with `pypdf`; PyMuPDF and pdfium 
+  16 p     same  Each document is split at its own clause numbering (4.22.3, 
+  17 table same  []
+  18 src   same  src
+  19 h     same  Addressed to ITU
+  20 p     same  Standards gap, addressed to ITU: Y.3172 has no node outcome 
+  21 p     same  ITU-T to add a policy-node outcome that withholds the model'
+  22 p     same  ITU-T to add to Y.3173 a fallback dimension in the SAE sense
+  23 p     same  nothing has been submitted
+  24 src   same  src

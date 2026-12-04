@@ -48,6 +48,9 @@
             var td = el("td");
             b.links.rows[ri].forEach(function (part) { if (typeof part === "string") inline(td, part); else link(td, part.text, part.url); });
             tr.appendChild(td);
+          } else if (b.notes && ci === b.notes.col && b.notes.rows[ri]) {  // final order 64: who ITU's report names
+            var tn = el("td", c); var who = el("span", b.notes.rows[ri]); who.className = "who"; tn.appendChild(who);
+            tr.appendChild(tn);
           } else tr.appendChild(el("td", c));
         });
         tb.appendChild(tr);
@@ -128,7 +131,7 @@
     var dr = section.drawing;
     if (!dr) return;
     if (dr.kind === "y3172") {
-      var fig = el("figure"); fig.className = "drawing"; fig.style.margin = "0";
+      var fig = el("figure"); fig.className = "drawing";
       var row = el("div"); row.className = "y3172";
       dr.nodes.forEach(function (n, i) {
         if (i) { var a = el("span", "\u2192"); a.className = "arrow"; a.setAttribute("aria-hidden", "true"); row.appendChild(a); }
@@ -138,14 +141,25 @@
       var cap = el("figcaption", dr.caption); cap.className = "caption"; fig.appendChild(cap);
       pane.appendChild(fig);
     } else if (dr.kind === "map") {
-      var m = el("figure"); m.className = "drawing map"; m.style.margin = "0";
+      var m = el("figure"); m.className = "drawing map";
       m.innerHTML = dr.svg; // made by the build from the map source file; no outside input
       var c = el("figcaption", dr.caption); c.className = "caption"; m.appendChild(c);
       pane.appendChild(m);
-      fold(pane, "fold-" + section.id + "-map", dr.fold, function (body) {
-        var ol = el("ol"); dr.lines.forEach(function (l) { ol.appendChild(el("li", l)); }); body.appendChild(ol);
-      });
     }
+  }
+
+  // order 58: every run of digits in the short line, with its "%" when it has one, is bold; no word or figure changes
+  function numbers(p) {
+    Array.prototype.slice.call(p.childNodes).forEach(function (n) {
+      if (n.nodeType !== 3) return;
+      var parts = n.data.split(/(\d+%?)/);
+      if (parts.length < 2) return;
+      var f = document.createDocumentFragment();
+      parts.forEach(function (part, i) {
+        if (part) f.appendChild(i % 2 ? el("b", part) : document.createTextNode(part));
+      });
+      p.replaceChild(f, n);
+    });
   }
 
   function render(section) {
@@ -153,9 +167,9 @@
     pane.appendChild(el("h2", section.menu));
     section.lead.forEach(function (i) {
       var b = section.blocks[i];
-      if (b.t === "h" || b.t === "h2") { var l = el("p", b.text); l.className = "lead"; l.style.fontWeight = "600"; pane.appendChild(l); }
+      if (b.t === "h" || b.t === "h2") { var l = el("p", b.text); l.className = "lead"; pane.appendChild(l); }
     });
-    var sh = el("p", section.short); sh.className = "short"; pane.appendChild(sh);
+    var sh = el("p", section.short); sh.className = "short"; numbers(sh); pane.appendChild(sh);
     if (section.tiles.length) {
       var tl = el("ul"); tl.className = "tiles";
       section.tiles.forEach(function (t) {
@@ -171,6 +185,12 @@
       ctl.appendChild(b);
     });
     pane.appendChild(ctl);
+    var dr = section.drawing;  // order 58: the buttons sit above the first fold, so above the map's fold too
+    if (dr && dr.kind === "map") {
+      fold(pane, "fold-" + section.id + "-map", dr.fold, function (body) {
+        var ol = el("ol"); dr.lines.forEach(function (l) { ol.appendChild(el("li", l)); }); body.appendChild(ol);
+      });
+    }
     section.folds.forEach(function (f, n) {
       fold(pane, "fold-" + section.id + "-" + n, f.name, function (body) {
         f.blocks.forEach(function (i) { if (i !== f.heading) block(body, section.blocks[i]); });
