@@ -51,11 +51,14 @@ DOOR_LINES = {401: b"This demo site needs its passcode.\n",
               429: b"Too many wrong passcodes from this address: wait 10 minutes.\n"}
 PRICE_MOCK = "claude-sonnet-5-5"  # the mock's calls are priced as onyx chat prices them (no usage: USD 0)
 PROBE = ("warm-up search", ["tdra-cpr-v2-en"], 1)  # the one search run at start (A.2)
-STATIC = {"/": ("customer.html", "text/html; charset=utf-8"),
+STATIC = {"/customer": ("customer.html", "text/html; charset=utf-8"),  # final order 69: was "/"
           "/staff": ("staff.html", "text/html; charset=utf-8"),
           "/adviser": ("adviser.html", "text/html; charset=utf-8"),  # final order 40: the adviser desk
           "/mizan": ("mizan.html", "text/html; charset=utf-8"),  # final order 62: Mizan inside a telecom operator
           "/static/page.css": ("page.css", "text/css; charset=utf-8"),
+          # final order 69: the Mizan icon, byte for byte, for the bar and the browser tab
+          "/static/mizan-icon.svg": ("mizan-icon.svg", "image/svg+xml"),
+          "/favicon.ico": ("mizan-icon.svg", "image/svg+xml"),
           "/static/common.js": ("common.js", "text/javascript; charset=utf-8"),
           "/static/chat.js": ("chat.js", "text/javascript; charset=utf-8"),
           "/static/staff.js": ("staff.js", "text/javascript; charset=utf-8"),
@@ -73,7 +76,9 @@ STATIC = {"/": ("customer.html", "text/html; charset=utf-8"),
           "/judges/judges.js": ("../../docs/judges/judges.js", "text/javascript; charset=utf-8"),
           **{f"/site/fonts/{name}.woff2": (f"../../docs/site/fonts/{name}.woff2", "font/woff2")
              for name in ("IBMPlexSans-Regular", "IBMPlexSans-SemiBold", "IBMPlexSans-Bold", "IBMPlexMono-Regular")}}
-MOVED = {"/judges": "/judges/"}  # final order 44 v2: the one redirect, after the door
+# final order 44 v2: the fixed redirects, after the door, each with its status. Final order 69: the plain address
+# lands on /mizan with 303 (Iyas, 2026-12-04, stop 1), so no browser keeps it for good; /judges keeps its 301
+MOVED = {"/judges": ("/judges/", 301), "/": ("/mizan", 303)}
 # final order 50 v2: the judges' link. GET /j/<ONYX_JUDGE_KEY> signs a phone in as "Judge N" and lands it on /mizan
 JUDGE_KEY_MIN, JUDGES_MAX = 24, 30
 JUDGE_NAME = "Judge {}"
@@ -816,7 +821,7 @@ class App:
                 name, ctype = STATIC[path]
                 return 200, ctype, (PAGES / name).read_bytes()
             if path in MOVED:
-                raise Moved(MOVED[path])
+                raise Moved(*MOVED[path])
             if path == "/page_text.json":
                 return 200, "application/json; charset=utf-8", PAGE_TEXT.read_bytes()
         if method == "POST":

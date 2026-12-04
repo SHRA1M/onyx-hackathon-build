@@ -72,7 +72,7 @@ def walk(logs: Path, app: server.App) -> str:
                                                        http_credentials={"username": "judge", "password": SITE})
         watch(context, 1)
         page = context.new_page()
-        first = page.goto(BASE + "/")
+        first = page.goto(BASE + "/customer")
         page.wait_for_selector("#subscriber option", state="attached")
         page.select_option("#subscriber", "S2")
         page.select_option("#lang", "en")
@@ -95,7 +95,7 @@ def walk(logs: Path, app: server.App) -> str:
         context = p.chromium.launch_persistent_context(str(profile), executable_path=str(w.CHROME))
         watch(context, 2)
         page = context.new_page()
-        again = page.goto(BASE + "/")
+        again = page.goto(BASE + "/customer")
         assert again.status == 200, again.status
         page.wait_for_selector("#subscriber option", state="attached")
         options = page.eval_on_selector_all("#subscriber option", "els => els.length")

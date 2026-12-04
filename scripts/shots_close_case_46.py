@@ -82,7 +82,7 @@ def walk() -> list[str]:
         staff.wait_for_selector("#desk:not([hidden])")
         page = browser.new_context(viewport=viewport).new_page()
         watch(page, "customer")
-        page.goto(b36.BASE + "/")
+        page.goto(b36.BASE + "/customer")
         page.wait_for_selector("#subscriber option", state="attached")
         page.select_option("#subscriber", "S2")
         page.select_option("#lang", "en")

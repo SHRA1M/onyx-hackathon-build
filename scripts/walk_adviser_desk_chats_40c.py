@@ -95,7 +95,7 @@ def walk(logs: Path) -> tuple[list[str], list[str]]:
             shot(page, f"desk-no-chats-{size}", DESK)
 
             customer = browser.new_context(viewport={"width": 1280, "height": 900}).new_page()
-            customer.goto(b36.BASE + "/")
+            customer.goto(b36.BASE + "/customer")
             customer.wait_for_selector("#subscriber option", state="attached")
             customer.select_option("#subscriber", "S2")
             customer.select_option("#lang", "en")

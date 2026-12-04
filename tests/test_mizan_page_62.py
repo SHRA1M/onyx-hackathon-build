@@ -48,7 +48,7 @@ LABELS = ["TDRA", "the telecom", "regulator", "regulations,", "letters, disputes
           "Allow, hold for a person, or block.", "Care AI", "Staff on shift", "Sealed log: every step, in order",
           "Customers", "the app chat,", "Arabic or English", "held", "released or answered", "1", "2", "3", "4", "4",
           "5"]  # final order 66: "released or answered", the return arrow
-BAR = [("/mizan", "Mizan"), ("/", "Customer"), ("/staff", "Staff"), ("/adviser", "Adviser desk"),
+BAR = [("/mizan", "Mizan"), ("/customer", "Customer"), ("/staff", "Staff"), ("/adviser", "Adviser desk"),
        ("/judges/", "Evidence")]
 
 
@@ -77,6 +77,7 @@ def test_2_no_style_on_an_element_and_no_script(tmp_path):
     assert 'style="' not in page and "<style" not in page
     assert "<script" not in page
     assert not re.search(r"\son[a-z]+\s*=", page)  # no inline handler either
+    # Iyas's look, 2026-12-04: the icon is in the browser tab only, so the page has no image again
     assert "<img" not in page and "<image" not in page  # no photo, no picture file
     # only the arrowheads, in page; final order 65: the phone's upright drawing has its own two
     assert set(re.findall(r"url\(([^)]*)\)", page)) == {"#mz-head", "#mz-head-hold", "#mz-tall-head",
@@ -129,7 +130,7 @@ def test_5_its_own_bar(tmp_path):
     assert re.findall(r'<a [^>]*href="([^"]+)"', bar) == [h for h, _ in BAR]
     assert re.findall(r">([^<]+)</a>", bar) == [t for _, t in BAR]
     assert re.findall(r'<a [^>]*href="([^"]+)"[^>]*aria-current="page"', bar) == ["/mizan"]
-    assert '<a class="tabs-name" href="/mizan" aria-current="page">Mizan</a>' in bar  # the name keeps its look
+    assert '<a class="tabs-name" href="/mizan" aria-current="page">Mizan</a>' in bar  # the name keeps its look, no icon
     print("\n/mizan bar: " + ", ".join(t for _, t in BAR) + "; Mizan marked aria-current=page")
 
 

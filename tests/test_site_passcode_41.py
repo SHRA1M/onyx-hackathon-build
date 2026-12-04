@@ -20,7 +20,7 @@ from onyx.model import MockModel
 
 SITE = "site-pass-0123"  # made for the tests; 14 characters
 REALM = 'Basic realm="Mizan demo", charset="UTF-8"'
-PATHS = ("/", "/staff", "/static/page.css", "/api/options", "/staff/api/me")
+PATHS = ("/customer", "/staff", "/static/page.css", "/api/options", "/staff/api/me")
 
 
 def _basic(passcode, user="judge"):
@@ -57,7 +57,7 @@ def _actions(app, action):
 
 def _door(client, passcode=SITE):
     """One request with the passcode: the reply sets the pass, kept in the client's jar."""
-    r = client("GET", "/", headers=[_basic(passcode)])
+    r = client("GET", "/customer", headers=[_basic(passcode)])
     assert r.status == 200, r.text
     return r
 
@@ -67,7 +67,7 @@ def _door(client, passcode=SITE):
 def test_1_unset_and_not_public_every_path_as_today(tmp_path):
     app = _app(tmp_path, site=None)
     c = t25.Client(app)
-    page, api = c("GET", "/"), c("GET", "/api/options")
+    page, api = c("GET", "/customer"), c("GET", "/api/options")
     assert page.status == 200 and "<html" in page.text.lower()
     assert api.status == 200 and "subscribers" in api.json()
     assert "onyx_door" not in c.cookies and "www-authenticate" not in page.headers
@@ -120,16 +120,16 @@ def test_4_five_wrong_then_a_wait_then_the_door_opens_again(tmp_path):
     statuses = []
     for _ in range(5):
         clock.now += timedelta(seconds=30)
-        statuses.append(c("GET", "/", headers=[_basic("wrong-passcode")]).status)
+        statuses.append(c("GET", "/customer", headers=[_basic("wrong-passcode")]).status)
     assert statuses == [401] * 5
-    during = c("GET", "/", headers=[_basic(SITE)])
+    during = c("GET", "/customer", headers=[_basic(SITE)])
     assert during.status == 429 and during.headers["content-type"].startswith("text/plain")
-    other = t25.Client(app, "127.0.0.4")("GET", "/", headers=[_basic(SITE)])
+    other = t25.Client(app, "127.0.0.4")("GET", "/customer", headers=[_basic(SITE)])
     assert other.status == 200  # the wait is per address
     clock.now += timedelta(seconds=599)
-    assert c("GET", "/", headers=[_basic(SITE)]).status == 429
+    assert c("GET", "/customer", headers=[_basic(SITE)]).status == 429
     clock.now += timedelta(seconds=2)
-    after = c("GET", "/", headers=[_basic(SITE)])
+    after = c("GET", "/customer", headers=[_basic(SITE)])
     assert after.status == 200
     whys = [x["why"] for x in _actions(app, "site_refused")]
     assert whys == ["wrong"] * 5 + ["waiting"] * 2
@@ -210,7 +210,7 @@ def test_9_the_pass_alone_opens_the_door_but_is_no_staff_sign_in(tmp_path):
     app = _app(tmp_path)
     c = t25.Client(app)
     c.cookies["onyx_door"] = _pass_for(SITE)
-    got = {path: c("GET", path).status for path in ("/", "/static/page.css", "/api/options")}
+    got = {path: c("GET", path).status for path in ("/customer", "/static/page.css", "/api/options")}
     assert set(got.values()) == {200}
     me = c("GET", "/staff/api/me")
     assert me.status == 401 and me.json() == {"notice": "not_signed_in"}
@@ -229,13 +229,13 @@ def test_10_a_bad_pass_is_401_and_never_a_wrong_try(tmp_path):
     for _ in range(2):
         for value in bad.values():
             c.cookies["onyx_door"] = value
-            r = c("GET", "/")
+            r = c("GET", "/customer")
             assert r.headers.get("www-authenticate") == REALM
             statuses.append(r.status)
     assert statuses == [401] * 6  # the sixth is still 401, not 429
     assert _actions(app, "site_refused") == []
     c.cookies.pop("onyx_door")
-    assert c("GET", "/", headers=[_basic(SITE)]).status == 200
+    assert c("GET", "/customer", headers=[_basic(SITE)]).status == 200
     print(f"\nbad passes {list(bad)}, twice each: {statuses}; none counted as a wrong try; the passcode then 200")
 
 
@@ -266,7 +266,7 @@ def test_12_the_pass_is_in_no_log(tmp_path):
     for path in PATHS:
         c("GET", path)
     c.cookies["onyx_door"] = value[:40]
-    c("GET", "/")
+    c("GET", "/customer")
     text = _log_text(app)
     assert value not in text and value[:40] not in text
     entered = _actions(app, "site_entered")

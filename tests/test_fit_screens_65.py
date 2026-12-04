@@ -23,7 +23,7 @@ CHROME = Path.home() / "AppData/Local/ms-playwright/chromium-1243/chrome-win64/c
 WORDS = json.loads(server.PAGE_TEXT.read_text(encoding="utf-8"))
 SAY = "I want to talk to a person"  # any text: the mock care step returns nothing, so the chat is handed to a person
 PHONES = ((390, 844), (360, 740))
-PAGES = ("/mizan", "/", "/staff", "/adviser", "/judges/")
+PAGES = ("/mizan", "/customer", "/staff", "/adviser", "/judges/")
 
 
 def reply(request_id: str, messages, tools=None):
@@ -174,7 +174,7 @@ def test_2_mizan_on_a_phone_the_upright_drawing(browser, base):
 
 def _cards(page):
     """Customer page, the cards. A chat already open stays open (order 44 v2): "Change customer" goes back."""
-    _open(page, "/")
+    _open(page, "/customer")
     page.wait_for_function("() => !document.querySelector('#chat').hidden || "
                            "document.querySelectorAll('#cards .card').length === 6")
     if not page.evaluate("() => document.querySelector('#chat').hidden"):
@@ -298,7 +298,7 @@ START = """() => { const b = document.querySelector('#start-form button[type=sub
 
 def test_5_cards_on_a_phone_start_stays_in_the_window_and_a_tap_then_the_button_starts(browser, base):
     ctx, page = _page(browser, base, 390, 844, touch=True)
-    _open(page, "/")
+    _open(page, "/customer")
     page.wait_for_selector("#cards .card")
     top = page.evaluate(START)
     page.evaluate("window.scrollTo(0, document.documentElement.scrollHeight)")
@@ -421,7 +421,7 @@ def test_9_every_button_and_bar_link_is_40_px_tall_on_a_phone(browser, base):
     seen = {}
     _open(page, "/mizan")
     seen["/mizan"] = page.evaluate(TALL_ENOUGH)
-    _open(page, "/")
+    _open(page, "/customer")
     page.wait_for_selector("#cards .card")
     seen["/ cards"] = page.evaluate(TALL_ENOUGH)
     _chat(page)

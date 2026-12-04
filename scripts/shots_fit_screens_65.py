@@ -80,7 +80,7 @@ def main(argv=None) -> int:
             print(f"shot {path.name}: {json.dumps(pg.evaluate(MEASURE))}", flush=True)
 
         def chat(pg, lang="en"):
-            pg.goto(base + "/")
+            pg.goto(base + "/customer")
             pg.wait_for_selector("#cards .card")
             if lang != "en":
                 pg.select_option("#lang", lang)
@@ -124,7 +124,7 @@ def main(argv=None) -> int:
                 size = f"{width}x{height}"
                 ctx, pg = context(width, height)
                 watch(pg)
-                pg.goto(base + "/")
+                pg.goto(base + "/customer")
                 pg.wait_for_selector("#cards .card")
                 shot(pg, "cards", size)
                 chat(pg)
@@ -152,7 +152,7 @@ def main(argv=None) -> int:
             size = f"{width}x{height}"
             ctx, pg = context(width, height)
             watch(pg)
-            pg.goto(base + "/")
+            pg.goto(base + "/customer")
             pg.wait_for_selector("#cards .card")
             shot(pg, "cards-top", size)
             pg.evaluate("window.scrollTo(0, document.documentElement.scrollHeight)")

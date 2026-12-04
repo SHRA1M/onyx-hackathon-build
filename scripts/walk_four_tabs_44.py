@@ -90,7 +90,7 @@ def walk(logs: Path) -> list[str]:
             page.click(f"nav.tabs a:text-is('{label}')")
             page.wait_for_selector(ready, state="attached")
 
-        page.goto(base + "/")
+        page.goto(base + "/customer")
         page.wait_for_selector("#cards .card")
         got = page.evaluate(CUSTOMER)
         assert [c[0] for c in got["cards"]] == ["S1", "S2", "S3", "S4", "S5", "D1"] and got["cards"][0][1] == "true", got
@@ -174,7 +174,7 @@ def walk(logs: Path) -> list[str]:
                 extra = f" {json.dumps(pg.evaluate(check), ensure_ascii=False)}" if check else ""
                 say(f"shot {path.relative_to(REPO).as_posix()}: measured {json.dumps(pg.evaluate(MEASURE))}{extra}")
 
-            pg.goto(base + "/")
+            pg.goto(base + "/customer")
             pg.wait_for_selector("#cards .card")
             shot("customer-cards-en")
             pg.select_option("#lang", "ar")

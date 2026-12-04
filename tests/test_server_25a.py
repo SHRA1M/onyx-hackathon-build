@@ -391,7 +391,7 @@ def test_9_script_comes_back_as_text_and_the_headers_are_on_every_route(tmp_path
         code = js.read_text(encoding="utf-8")
         assert "innerHTML" not in code and "insertAdjacentHTML" not in code and "eval(" not in code, js.name
         assert not re.search(r"https?://", code), js.name
-    routes = [("GET", "/"), ("GET", "/staff"), ("GET", "/static/page.css"), ("GET", "/static/chat.js"),
+    routes = [("GET", "/customer"), ("GET", "/staff"), ("GET", "/static/page.css"), ("GET", "/static/chat.js"),
               ("GET", "/static/staff.js"), ("GET", "/static/common.js"), ("GET", "/page_text.json"),
               ("GET", "/api/options"), ("GET", "/api/roster"), ("GET", f"/api/chat/{chat}"),
               ("GET", "/staff/api/cases"), ("GET", "/nowhere"), ("POST", f"/api/chat/{chat}/say")]

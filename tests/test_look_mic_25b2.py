@@ -54,7 +54,7 @@ def test_a7a_each_font_route_answers_woff2_and_other_paths_as_before(tmp_path):
 def test_a7b_the_security_headers_are_equal_to_before_compared_whole(tmp_path):
     assert server.SECURITY_HEADERS == HEADERS_BEFORE
     c = Client(_app(tmp_path))
-    for path in ("/", "/staff", "/static/page.css", "/static/fonts/IBMPlexSans-Regular.woff2", "/nowhere"):
+    for path in ("/customer", "/staff", "/static/page.css", "/static/fonts/IBMPlexSans-Regular.woff2", "/nowhere"):
         got = [(k, v) for k, v in c("GET", path).headers.items() if k in dict(HEADERS_BEFORE)]
         assert sorted(got) == sorted(HEADERS_BEFORE), path
     print(f"\nsecurity headers equal to {BEFORE}'s, whole, on 5 routes")

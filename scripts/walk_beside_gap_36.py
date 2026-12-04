@@ -80,7 +80,7 @@ def walk() -> list[str]:
             NOW[0] = lang
             q, _ = RECORDED[lang]
             page = customer.new_page()
-            page.goto(BASE + "/")
+            page.goto(BASE + "/customer")
             page.wait_for_selector("#subscriber option", state="attached")
             page.select_option("#subscriber", "S1")
             page.select_option("#lang", lang)

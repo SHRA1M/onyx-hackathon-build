@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Mizan">
+  <g fill="none" stroke="#f1a716" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 12V54"/>
+    <path d="M10 18L32 12L54 18"/>
+    <path d="M10 18V38M54 18V38"/>
+  </g>
+  <g fill="#f1a716">
+    <circle cx="32" cy="11" r="6"/>
+    <circle cx="10" cy="18" r="4.5"/>
+    <circle cx="54" cy="18" r="4.5"/>
+    <circle cx="10" cy="42" r="8.5"/>
+    <circle cx="54" cy="42" r="8.5"/>
+    <circle cx="32" cy="55" r="5"/>
+  </g>
+</svg>

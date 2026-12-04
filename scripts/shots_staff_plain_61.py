@@ -77,7 +77,7 @@ def shots(logs: Path) -> None:
 
             for subscriber in ("S2", "S4"):  # two chats handed to a person, through the customer page
                 c = ctx.new_page()
-                c.goto(base + "/")
+                c.goto(base + "/customer")
                 c.wait_for_selector("#cards .card")
                 c.click(f"#cards .card[data-id={subscriber}]")
                 c.click("#start-form button[type=submit]")
