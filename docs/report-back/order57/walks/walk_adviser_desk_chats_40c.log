@@ -1,0 +1,20 @@
+adviser reply: chat-S1-en-20261129T141057Z-2cffceef.jsonl chat-S1-2-adviser: ['cite', 'flag_gap']
+--- 1920x1080, port 8785
+1 signed in on /adviser as Human agent H-01 (synthetic)
+shot docs/report-back/order40c-shots/desk-no-chats-1920x1080.png: {"count": null, "none": "No customer chat is waiting.", "rows": [], "answers": 0, "customer_messages": 0} measured {"window_h": 1080, "page_h": 1080, "page_taller_than_window": false, "sideways": false, "thread_px": 448, "chats_px": 890, "staff_lines_px": 0}
+2 a customer chat on S2 sent order 27's UK_FIRST; care returned nothing, so it is handed to a person
+3 /adviser shows 'You have 1 open customer chat.' and the row ['Maryam · Account S2 · English']
+shot docs/report-back/order40c-shots/desk-one-row-1920x1080.png: {"count": "You have 1 open customer chat.", "none": null, "rows": ["Maryam · Account S2 · English"], "answers": 0, "customer_messages": 0} measured {"window_h": 1080, "page_h": 1080, "page_taller_than_window": false, "sideways": false, "thread_px": 448, "chats_px": 890, "staff_lines_px": 0}
+4 Open landed on /staff with the case view open, cases ['C-1']
+shot docs/report-back/order40c-shots/staff-from-open-1920x1080.png: {"address": "/staff", "case_view": true, "cases": ["C-1"], "customer_lines": ["You are chatting with an automated system of Sahab", "Add the UK bundle.", "Dear customer, the automated system could not answ"]} measured {"window_h": 1080, "page_h": 1080, "page_taller_than_window": false, "sideways": false, "thread_px": 0, "chats_px": 0, "staff_lines_px": 560}
+5 back on /adviser: two questions with no case, 2 answers; the list still 'You have 1 open customer chat.'
+--- 1366x768, port 8786
+1 signed in on /adviser as Human agent H-01 (synthetic)
+shot docs/report-back/order40c-shots/desk-no-chats-1366x768.png: {"count": null, "none": "No customer chat is waiting.", "rows": [], "answers": 0, "customer_messages": 0} measured {"window_h": 768, "page_h": 768, "page_taller_than_window": false, "sideways": false, "thread_px": 120, "chats_px": 578, "staff_lines_px": 0}
+2 a customer chat on S2 sent order 27's UK_FIRST; care returned nothing, so it is handed to a person
+3 /adviser shows 'You have 1 open customer chat.' and the row ['Maryam · Account S2 · English']
+shot docs/report-back/order40c-shots/desk-one-row-1366x768.png: {"count": "You have 1 open customer chat.", "none": null, "rows": ["Maryam · Account S2 · English"], "answers": 0, "customer_messages": 0} measured {"window_h": 768, "page_h": 768, "page_taller_than_window": false, "sideways": false, "thread_px": 120, "chats_px": 578, "staff_lines_px": 0}
+4 Open landed on /staff with the case view open, cases ['C-1']
+shot docs/report-back/order40c-shots/staff-from-open-1366x768.png: {"address": "/staff", "case_view": true, "cases": ["C-1"], "customer_lines": ["You are chatting with an automated system of Sahab", "Add the UK bundle.", "Dear customer, the automated system could not answ"]} measured {"window_h": 768, "page_h": 768, "page_taller_than_window": false, "sideways": false, "thread_px": 0, "chats_px": 0, "staff_lines_px": 240}
+5 back on /adviser: two questions with no case, 2 answers; the list still 'You have 1 open customer chat.'
+done: 6 shots in docs/report-back/order40c-shots, walk passed at both sizes

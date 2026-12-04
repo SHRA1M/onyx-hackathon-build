@@ -1,0 +1,25 @@
+
+252 ids with a source, 0 failing; every rules.json id's url is its manifest row's
+.
+tile ['Maryam · Account S2 · English', 'Handed to a person. The AI has stopped; the customer is waiting for you.', 'Case C-1']; box heads ['Why this case is here', 'The law behind it']; links [('licence-9-1', 'https://tdra.gov.ae/-/media/About/LICENSING/EN/Licence-22026-Etisalat-Public.ashx#page=22'), ('cpr-26-7-2', 'https://tdra.gov.ae/-/media/About/regulations-and-ruling/EN/CONSUMER-PROTECTION-REGULATIONS-VERSION-20-ISSUED-2572023.ashx#page=65')]; fold closed with 3 reasons equal to the server's
+.
+licence-9-1 without a source: plain text 'licence-9-1: The Licensee shall maintain'; the others links
+.
+adviser clauses 'tdra-cpr-v2-en:3.2.2, no-such-doc:1'; link https://tdra.gov.ae/-/media/About/regulations-and-ruling/EN/CONSUMER-PROTECTION-REGULATIONS-VERSION-20-ISSUED-2572023.ashx#page=10
+.
+hold propose_sale: 'A sale is waiting for your approval.'
+.
+hold propose_change: 'A step is waiting for your approval: change or cancel a service.'
+.
+hold disclose_account: 'A step is waiting for your approval: show account information.'
+.
+block draft_reply: 'The code blocked a step: send a reply. It cannot be released.'
+.
+block escalate_to_human: 'The code blocked a step: hand the chat to a person. It cannot be released.'
+.
+block route: 'The code blocked a step: route. It cannot be released.'
+.
+complaint draft_reply: 'The customer made a complaint. A person must handle it.'
+.
+11 passed in 27.16s
+exit 0

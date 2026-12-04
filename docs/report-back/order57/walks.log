@@ -1,0 +1,13 @@
+=== shots_close_case_46 start 17:51:44
+=== shots_close_case_46 exit 0 17:52:06; last line: done: 4 shots in docs/report-back/order46-shots
+=== shots_closed_cases_48 start 17:52:09
+=== shots_closed_cases_48 exit 0 17:52:40; last line: done: 3 shots in docs/report-back/order48-shots
+=== walk_four_tabs_44 start 17:52:40
+=== walk_four_tabs_44 exit 0 17:53:17; last line: done: the walk passed through the four tabs; the chat stayed; 18 shots in docs/report-back/order44v2-shots
+=== walk_adviser_desk_chats_40c start 17:53:20
+=== walk_adviser_desk_chats_40c exit 0 17:53:46; last line: done: 6 shots in docs/report-back/order40c-shots, walk passed at both sizes
+=== shots_adviser_desk_40 start 17:53:46
+=== shots_adviser_desk_40 exit 0 17:54:08; last line: done: 8 shots in docs/report-back/order40-shots
+=== walk_look_mic start 17:54:09
+=== walk_look_mic exit 1 17:56:41; last line: 16 of 26 checks passed
+ALL DONE

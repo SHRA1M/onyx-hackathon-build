@@ -18,7 +18,6 @@
     <button type="button" id="sign-out" data-text="sign_out"></button></p>
 </header>
 <main>
-  <p class="page-link"><a href="/staff" data-text="link_cases"></a></p>
   <form id="sign-in-form" class="panel" hidden>
     <h1 data-text="sign_in_heading"></h1>
     <label><span data-text="name_label"></span> <select id="name"></select></label>
@@ -33,11 +32,11 @@
     <p id="desk-chats-note" data-text="desk_chats_note"></p>
   </section>
   <section id="desk-chat" class="panel" hidden>
-    <h1 data-text="adviser_desk_heading"></h1>
-    <div class="send-row">
-      <label><span data-text="adviser_desk_file"></span> <select id="subscriber"></select></label>
-      <button type="button" id="new-chat" class="plain" data-text="adviser_desk_new"></button>
-    </div>
+    <div class="head-row"><h1 data-text="adviser_desk_heading"></h1>
+      <button type="button" id="new-chat" class="plain" data-text="adviser_desk_new"></button></div>
+    <p id="desk-about" data-text="adviser_desk_about"></p>
+    <label class="desk-file"><span data-text="adviser_desk_file"></span> <select id="subscriber" tabindex="-1" aria-hidden="true"></select></label>
+    <p id="desk-empty" data-text="adviser_desk_empty"></p>
     <ol id="thread" class="lines" aria-live="polite"></ol>
     <p id="busy" class="busy" data-text="busy" hidden></p>
     <form id="ask-form">

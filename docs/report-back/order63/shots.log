@@ -1,0 +1,10 @@
+shot docs/report-back/order63-shots/1-staff-two-cases-1920x1080.png: {"window": "1920x1080", "sideways_px": 0, "tiles": ["Case 1", "Case 2"], "box": null, "fold_open": null, "fold_first": null, "closed": []}
+shot docs/report-back/order63-shots/2-case-2-open-fold-open-1920x1080.png: {"window": "1920x1080", "sideways_px": 0, "tiles": ["Case 1", "Case 2"], "box": "Case 2", "fold_open": true, "fold_first": "In this chat's log this case is C-1.", "closed": []}
+shot docs/report-back/order63-shots/1-staff-two-cases-1366x768.png: {"window": "1366x768", "sideways_px": 0, "tiles": ["Case 1", "Case 2"], "box": null, "fold_open": null, "fold_first": null, "closed": []}
+shot docs/report-back/order63-shots/2-case-2-open-fold-open-1366x768.png: {"window": "1366x768", "sideways_px": 0, "tiles": ["Case 1", "Case 2"], "box": "Case 2", "fold_open": true, "fold_first": "In this chat's log this case is C-1.", "closed": []}
+closing: chat 33b40f88..., case C-1, shown as Case 1
+close request body: {"case":"C-1","note":"Customer called back; the UK bundle question is answered (synthetic note 63)."}
+shot docs/report-back/order63-shots/3-closed-case-line-1920x1080.png: {"window": "1920x1080", "sideways_px": 0, "tiles": ["Case 2"], "box": null, "fold_open": null, "fold_first": null, "closed": ["Case 1, handover: closed by Human agent H-01 (synthetic), 2026-12-03 22:17 UTC. Note: Customer called back; the UK bundle question is answered (synthetic note 63)."]}
+shot docs/report-back/order63-shots/3-closed-case-line-1366x768.png: {"window": "1366x768", "sideways_px": 0, "tiles": ["Case 2"], "box": null, "fold_open": null, "fold_first": null, "closed": ["Case 1, handover: closed by Human agent H-01 (synthetic), 2026-12-03 22:17 UTC. Note: Customer called back; the UK bundle question is answered (synthetic note 63)."]}
+console errors: 6; 401/404 (excused) 6; any other: 0 []
+done: shots in docs/report-back/order63-shots

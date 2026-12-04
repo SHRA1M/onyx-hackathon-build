@@ -36,7 +36,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from onyx import audit, cost, gate, identifiers, terms, tools
+from onyx import audit, cost, data, gate, identifiers, kb, terms, tools
 from onyx.agents.base import ACTS_PROMPTS, CONVERSATION_CAP, PROMPT_V6_8, Proposal
 from onyx.coordinator import (REASK_SUFFIX, WITHDRAWN_SCOPE, Coordinator, StepResult, check_acts_pair,
                               live_text)
@@ -1060,7 +1060,7 @@ class LiveSession:
                  "verdict": c.verdict.verdict, "reasons": [r.get("text", "") for r in c.verdict.reasons],
                  "clause_ids": c.verdict.clause_ids,
                  "quotes": {r: rules[r]["quote"] for r in c.verdict.clause_ids if r in rules},
-                 "proposal_quote": c.proposal.quote}
+                 "proposal_quote": c.proposal.quote, "sources": sources_for(c.verdict.clause_ids)}  # final order 61
                 for c in self.cases if c.status == "open"]
 
     # --- final order 25b-1, A.8: two read-only helpers for the pages (not behind the flag) -----------------------------
@@ -1302,3 +1302,81 @@ def register(subparsers) -> None:
     parser.add_argument("--out", help="session log path (default runs/local/chat-<subscriber>-<lang>.jsonl)")
     parser.set_defaults(func=_cli)
 
+
+# --- Final order 61: each clause shown to staff carries its document's title, web address and page ------------------
+
+def clause_source_check() -> tuple[dict[str, dict[str, Any]], dict[str, str]]:
+    """Every clause id staff can be shown: every rules.json id (a case's clauses) and every committed chunk of a
+    document in the adviser's mandate (an adviser answer's clauses). An id passes when its document is a VERIFIED
+    kb/manifest.csv row whose url begins https://, its chunk is in kb/chunks/, and each quote its rules.json row holds
+    stands word for word in that chunk (the Arabic one there or in kb/extracts/). Returns (sources, failures):
+    sources maps each passing id to {"title", "url", "page"}, read from the manifest and the chunk only; url is the
+    manifest's own, page an int only for a PDF with a known page (kb.page_link), else None. failures: id -> why."""
+    manifest = kb.manifest_by_id()
+    sources: dict[str, dict[str, Any]] = {}
+    failures: dict[str, str] = {}
+
+    def chunk_of(document_id: str, clause: str) -> dict[str, Any] | None:
+        try:
+            return kb.get_chunk(document_id, clause)
+        except KeyError:
+            return None
+
+    def source(document_id: str, clause: str) -> tuple[dict[str, Any] | None, str]:
+        row = manifest.get(document_id)
+        if row is None:
+            return None, f"{document_id} is not in kb/manifest.csv"
+        if row["status"] != "VERIFIED":
+            return None, f"{document_id} has status {row['status']}"
+        if not row["url"].startswith("https://"):
+            return None, f"{document_id} url does not begin https://: {row['url']!r}"
+        page = kb.page_of(document_id, clause)
+        return {"title": row["title"], "url": row["url"],
+                "page": page if kb.page_link(document_id, page) else None}, ""
+
+    def has(quote: str, texts: list[str]) -> bool:
+        want = gate._normalize(quote)
+        return bool(want) and any(want in gate._normalize(t) for t in texts if t)
+
+    for rule in data.load_rules():
+        found, why = source(rule["document_id"], rule["chunk"])
+        chunk = chunk_of(rule["document_id"], rule["chunk"])
+        if found is not None and chunk is None:
+            why = f"chunk {rule['document_id']}:{rule['chunk']} is not in kb/chunks/"
+        elif found is not None and not has(rule["quote"], [chunk.get("text_en", ""), chunk.get("text_ar", "")]):
+            why = "the quote is not word for word in its chunk"
+        elif found is not None and rule.get("quote_ar"):
+            extract = kb.find_extract(rule["document_id"]) or {"clauses": {}}
+            if not has(rule["quote_ar"], [chunk.get("text_ar", ""), chunk.get("text_en", ""),
+                                          extract["clauses"].get(rule["chunk"], "")]):
+                why = "the Arabic quote is not word for word in its chunk or extract"
+        if why:
+            failures[rule["id"]] = why
+        else:
+            sources[rule["id"]] = found
+    documents = set(data.load_mandates()["adviser"]["documents"])
+    for chunk in kb.iter_chunks():
+        if chunk["document_id"] not in documents:
+            continue
+        cid = f"{chunk['document_id']}:{chunk['clause']}"
+        found, why = source(chunk["document_id"], chunk["clause"])
+        if not why and chunk.get("status") != "VERIFIED":
+            why = f"chunk status {chunk.get('status')}"
+        if why:
+            failures[cid] = why
+        else:
+            sources[cid] = found
+    return sources, failures
+
+
+_SOURCES: dict[str, dict[str, Any]] | None = None
+
+
+def sources_for(clause_ids: list[str]) -> dict[str, dict[str, Any]]:
+    """Final order 61: the passing ids among `clause_ids`, each with its source; built once, on first use."""
+    global _SOURCES
+    if _SOURCES is None:
+        _SOURCES = clause_source_check()[0]
+    if not isinstance(clause_ids, list):  # a model's malformed field: no link, never an error
+        return {}
+    return {c: _SOURCES[c] for c in clause_ids if isinstance(c, str) and c in _SOURCES}

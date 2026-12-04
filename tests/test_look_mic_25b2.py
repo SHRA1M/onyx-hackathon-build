@@ -66,7 +66,7 @@ def test_a7c_every_id_and_data_text_key_before_is_present_after(name):
     ids_after, keys_after = _ids_and_keys((server.PAGES / name).read_text(encoding="utf-8"))
     assert ids_before <= ids_after, sorted(ids_before - ids_after)
     assert keys_before <= keys_after, sorted(keys_before - keys_after)
-    extra = set(MIC_KEYS) if name == "customer.html" else {"link_adviser_desk"}  # final order 40: the link to /adviser
+    extra = set(MIC_KEYS) if name == "customer.html" else {"all_cases"}  # final order 57: "All cases"; order 40's link gone
     assert keys_after - keys_before <= extra, sorted(keys_after - keys_before)
     print(f"\n{name}: {len(ids_before)} ids and {len(keys_before)} data-text keys of {BEFORE} all present; "
           f"new keys {sorted(keys_after - keys_before)}")
