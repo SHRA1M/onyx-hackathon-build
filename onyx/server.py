@@ -54,6 +54,7 @@ PROBE = ("warm-up search", ["tdra-cpr-v2-en"], 1)  # the one search run at start
 STATIC = {"/": ("customer.html", "text/html; charset=utf-8"),
           "/staff": ("staff.html", "text/html; charset=utf-8"),
           "/adviser": ("adviser.html", "text/html; charset=utf-8"),  # final order 40: the adviser desk
+          "/mizan": ("mizan.html", "text/html; charset=utf-8"),  # final order 62: Mizan inside a telecom operator
           "/static/page.css": ("page.css", "text/css; charset=utf-8"),
           "/static/common.js": ("common.js", "text/javascript; charset=utf-8"),
           "/static/chat.js": ("chat.js", "text/javascript; charset=utf-8"),
