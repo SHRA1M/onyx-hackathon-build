@@ -66,7 +66,9 @@ Touched: `scripts/build_judges_42.py`, `docs/judges/data.js` (rebuilt), `tests/t
 
 ## Key scan and PR
 
-(filled after the PR is opened)
+- PR #88, `final-evidence-first-grade` into `final`: https://github.com/SHRA1M/onyx-hackathon-build/pull/88 . Not merged; it waits for Iyas's look. One round.
+- Key scan (`tests/test_pipeline_security.py`): run after this file's last commit, before the last push. Its output is in `docs/report-back/order70/keyscan70.md`, committed beside this file, so the scanned commit is the one before it.
+- Pushed once before the scan: the build and this report's first version went up to open the PR (commit 77e04c1). The scan runs over every branch and all history, so it covers that push too.
 
 ## Iyas's look
 
