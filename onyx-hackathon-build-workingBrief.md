@@ -4,7 +4,7 @@ Updated 2026-12-04 (Opus, order 69 bar icon removed; worktree `D:\Projects\engin
 
 ## Objective
 
-Order 69 is built and Iyas's look is applied: the Mizan icon is in the browser tab only, the bar says plain "Mizan", phone tab gap 0.9rem. PR #86 into `final` (head 31c67e5) waits for Iyas. Report `docs/report-back/2026-12-04-final-order-69-icon-tab-title-landing.md` (section 9 is the look).
+Order 69 is built and Iyas's look is applied: the Mizan icon is in the browser tab only, the bar says plain "Mizan", phone tab gap 0.9rem. PR #86 merged into `final` (0f67444) on 2026-12-04; this wrap is in PR #87. Report `docs/report-back/2026-12-04-final-order-69-icon-tab-title-landing.md` (section 9 is the look).
 
 ## Open questions (for hq)
 
@@ -13,8 +13,8 @@ Order 69 is built and Iyas's look is applied: the Mizan icon is in the browser t
 
 ## Next moves
 
-1. Iyas merges PR #86 (and #85, order 68's wrap) into `final`.
-2. Deploy: `bash deploy.sh <merge commit>` in `mizan-demo-host`, then Iyas checks the tab icon, the landing and Customer on PC and iPhone.
+1. Iyas merges wrap PRs #87 (this one) and #85 (order 68's) into `final`.
+2. Deploy: `bash deploy.sh <final head>` in `mizan-demo-host`, then Iyas checks the tab icon, the landing and Customer on PC and iPhone.
 3. Next session: Iyas's next change, with an order from hq `mizan` unless he says otherwise.
 
 ## Notes
