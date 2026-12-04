@@ -164,7 +164,7 @@ def test_2_mizan_on_a_phone_the_upright_drawing(browser, base):
               f"{tall['width']} px wide, {len(tall['words'])} labels, smallest {tall['smallest_px']} px, "
               f"least gap {tall['least_gap_px']} px, touches {tall['touches']}")
         assert not wide["shown"] and tall["shown"]
-        assert len(tall["words"]) == 23 and sorted(tall["words"]) == sorted(wide["words"])
+        assert len(tall["words"]) == 24 and sorted(tall["words"]) == sorted(wide["words"])
         assert tall["smallest_px"] >= least, tall
         assert not tall["touches"], tall["touches"]
         assert tall["sideways"] == 0

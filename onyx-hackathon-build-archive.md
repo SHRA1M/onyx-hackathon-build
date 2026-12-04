@@ -1943,6 +1943,13 @@ The interim build had stopped at 40 of 63 affected test files (low memory). This
 - Key scan `tests/test_pipeline_security.py` on 670d9ad: 5 passed.
 - Pushed; PR #80 into `final`, not merged. Report-back turned final (2cf76bd).
 
+## 2026-12-04: Order 66 (return arrow on /mizan)
+
+- Moved from background: Order 65 (pages fit their screens; Fable 2026-12-04): DONE 2026-12-04, worktree `onyx-pages`, branch `final-fit-screens` (cut from `origin/final-mizan-page`, `origin/final` merged in), PR #80 into `final`, not merged. Built: `/mizan` wide (drawing to the first view, text in 2 or 3 columns) and an upright phone drawing (`svg.mz-tall`, markers `#mz-tall-head*`); phone rules at the end of `page.css` (17 px base, 40 px buttons and bar, sticky `.start-go`, chat room); Evidence tables `table.cols` with `data-col` cells, map in `.map-frame`, hint `map_hint` copied from order 65 line 87; walk scripts say Evidence. New test 9 passed; 17 affected files 210 passed 0 skipped; PC shots equal except the Evidence stamp; 18 phone shots in `docs/report-back/order65-shots/`, 0 px sideways; key scan 5 passed. Report `docs/report-back/2026-12-04-final-order-65-pages-fit-their-screens.md`. iPhone look needs `--public`, which needs `ONYX_SITE_PASSCODE` (not in this worktree's `.env`); address http://192.168.100.18:8000/mizan.
+- Branch `final-return-arrow` from `origin/final` 6091fd1 (PR #80 merged). Fit check: code lines as ruled (`server.py:88-89`, `live.py:940`); before figures 23 labels, wide 3 old touches, upright none.
+- Stopped at the fit check (65749a3): on the phone drawing "or answered" (97.6 units) had 70 to 80 free beside the person and 38 units above the head. Fable's stop-1 ruling: words kept; lower rows down up to 70, person sideways up to 15, arrow 5 up to 12. Used 20, 10 left, 12 right; viewBox 410 x 934.
+- PC drawing: "held" down at x 314 left of the person, new arrow up at x 366, two tspans at x 380. Phone: "held" at x 80, new arrow at x 100, label at x 109 above head height. No CSS rule needed.
+- Tests: `test_mizan_page_62.py` 7 passed (LABELS 24, new test 7); `test_fit_screens_65.py` 9 passed with Playwright; after-measure: wide same 3 old touches, upright none. sha256 of server, live, gate equal. Key scan 5 passed twice. Shots `docs/report-back/order66-shots/`. PR #81 into `final`, not merged.
 ## 2026-12-04: Order 50 v2, judges' QR link (interim)
 
 - Moved from background: order 62 as changed by 62b DONE 2026-12-04, PR #79 merged into `final` (b1a4bd8); page `/mizan`, the bar's last tab "Evidence" at `/judges/`.
