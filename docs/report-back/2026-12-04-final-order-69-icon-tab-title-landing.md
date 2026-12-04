@@ -8,7 +8,7 @@
 - Three stops on the way, each answered by Iyas in the build window: the redirect code (303), the old "no image" tests (the icon is the one image allowed), and the phone bar (a slightly smaller gap between tabs, so it stays one line on an iPhone).
 - One test was already failing on `final` before this order and still fails: it counts 19 wide tables on the Evidence page, and order 68 made it 20. Not touched here (outside this order's limits). Question 1 below.
 
-Branch `final-icon-landing`, from `origin/final` 8b5b652. Build commit ff95210. PR into `final`: see the end.
+Branch `final-icon-landing`, from `origin/final` 8b5b652. Build commit ff95210. PR #86 into `final`, waits for Iyas.
 
 ## Stops and answers
 
@@ -144,7 +144,11 @@ No real-browser shot (a headless shot has no tab strip). The test line above sho
 
 ### 7. Key scan
 
-See the PR section below.
+`uv run pytest tests/test_pipeline_security.py`: 5 passed, run after commit 50c7d4a (the report-back), before the PR.
+
+### 8. PR
+
+PR #86, `final-icon-landing` into `final`: https://github.com/SHRA1M/onyx-hackathon-build/pull/86
 
 ## Questions for hq
 
