@@ -1958,3 +1958,8 @@ The interim build had stopped at 40 of 63 affected test files (low memory). This
 - Replay before the edit 131 of 131; gate stops 59; sha256 of 24 protected files equal; 47 affected files 860 passed, 6 Playwright files skipped; phone walk 9 stops, one known `/favicon.ico` 404.
 - Stopped at the context line before the replay after the edit, the Playwright files, the rebuild, key scan and PR. Prints kept in `docs/report-back/order50/prints.md` (`*.log`, `*.txt` are gitignored).
 
+## 2026-12-04: Order 50 v2, judges' QR link (done)
+
+- Finished from the interim list: 6 Playwright page files 41 passed; freeze replay after the edit 131 of 131; `origin/final` e0fe136 (order 66) merged as 8c842f7, conflicts only in the four wrap files, both sides kept; after the merge `test_judges_link_50` 14, `test_mizan_page_62` 7, `test_fit_screens_65` 9 passed.
+- `docs/judges/` rebuilt on 8c842f7 (stamp line only, d55f591); the build needs `PYTHONIOENCODING=utf-8` on this console. Key scan 5 passed. PR #82 into `final`, mergeable, not merged.
+- Final report `docs/report-back/2026-12-04-final-order-50-v2-judges-qr.md`; for hq: complaint sentence names H-01, favicon 404, QR must run in the serving folder.
