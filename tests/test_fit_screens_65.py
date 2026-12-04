@@ -108,3 +108,63 @@ def test_1_mizan_on_a_pc_the_drawing_grows_and_the_text_takes_columns(browser, b
         assert m["columns"] == cols, m
         assert m["longest_line_px"] < m["cap_px"], m
         assert m["sideways"] == 0, m
+
+
+# --- 2: /mizan on a phone: the upright drawing -------------------------------------------------------------------------
+
+# Each label (an SVG <text>) against every other label, arrow and shape, in screen pixels. A shape whose box holds the
+# label whole is the label's own (the TDRA building, the Sahab box, the band, a number's circle): not counted. An arrow
+# is sampled every 2 units along its length; its stroke's half width is added to the 2 px. A number's gold circle is
+# drawn over its own arrow: the part of the arrow under that circle is hidden, and not counted.
+TALL = """(sel) => {
+  const svg = document.querySelector(sel), shown = getComputedStyle(svg).display !== 'none';
+  const k = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+  const texts = [...svg.querySelectorAll('text')];
+  const words = texts.map((t) => t.textContent.replace(/\s+/g, ' ').trim());
+  const sizes = texts.map((t) => parseFloat(getComputedStyle(t).fontSize) * k);
+  const box = (e) => e.getBoundingClientRect();
+  const gap = (a, b) => Math.max(b.left - a.right, a.left - b.right, b.top - a.bottom, a.top - b.bottom);
+  const inside = (a, b) => a.left >= b.left && a.right <= b.right && a.top >= b.top && a.bottom <= b.bottom;
+  const shapes = [...svg.querySelectorAll('rect, circle, polygon, g.mz-person path, line.mz-paper-line')];
+  const arrows = [...svg.querySelectorAll('.mz-arrow')];
+  const touches = [];
+  let least = Infinity;
+  texts.forEach((t, i) => {
+    const a = box(t);
+    texts.forEach((u, j) => { if (j > i) { const g = gap(a, box(u)); least = Math.min(least, g);
+      if (g < 2) touches.push(words[i] + ' / ' + words[j] + ' ' + g.toFixed(1)); } });
+    shapes.forEach((s) => { const b = box(s); if (inside(a, b)) return; const g = gap(a, b); least = Math.min(least, g);
+      if (g < 2) touches.push(words[i] + ' / ' + s.tagName + '.' + (s.getAttribute('class') || s.parentNode.getAttribute('class')) + ' ' + g.toFixed(1)); });
+    const own = [...svg.querySelectorAll('.mz-num circle')].map(box).find((c) => inside(a, c));  // a number's circle
+    arrows.forEach((s) => {
+      const m = s.getScreenCTM(), half = parseFloat(getComputedStyle(s).strokeWidth) * k / 2, n = s.getTotalLength();
+      for (let d = 0; d <= n; d += 2) {
+        const p = s.getPointAtLength(d), x = m.a * p.x + m.c * p.y + m.e, y = m.b * p.x + m.d * p.y + m.f;
+        if (own && x >= own.left && x <= own.right && y >= own.top && y <= own.bottom) continue;  // under the gold circle
+        const g = Math.max(a.left - x, x - a.right, a.top - y, y - a.bottom) - half;
+        least = Math.min(least, g);
+        if (g < 2) { touches.push(words[i] + ' / arrow ' + (s.getAttribute('d') || s.getAttribute('x1')) + ' ' + g.toFixed(1)); break; }
+      }
+    });
+  });
+  return {shown, width: Math.round(svg.getBoundingClientRect().width), words, smallest_px: Math.round(Math.min(...sizes) * 10) / 10,
+          least_gap_px: Math.round(least * 10) / 10, touches,
+          sideways: Math.max(0, document.documentElement.scrollWidth - innerWidth)};
+}"""
+
+
+def test_2_mizan_on_a_phone_the_upright_drawing(browser, base):
+    for (width, height), least in zip(PHONES, (12, 11)):
+        ctx, page = _page(browser, base, width, height)
+        _open(page, "/mizan")
+        wide = page.evaluate(TALL, "svg.mz-draw:not(.mz-tall)")
+        tall = page.evaluate(TALL, "svg.mz-tall")
+        ctx.close()
+        print(f"\n/mizan {width}x{height}: wide drawing shown {wide['shown']}; upright shown {tall['shown']}, "
+              f"{tall['width']} px wide, {len(tall['words'])} labels, smallest {tall['smallest_px']} px, "
+              f"least gap {tall['least_gap_px']} px, touches {tall['touches']}")
+        assert not wide["shown"] and tall["shown"]
+        assert len(tall["words"]) == 23 and sorted(tall["words"]) == sorted(wide["words"])
+        assert tall["smallest_px"] >= least, tall
+        assert not tall["touches"], tall["touches"]
+        assert tall["sideways"] == 0

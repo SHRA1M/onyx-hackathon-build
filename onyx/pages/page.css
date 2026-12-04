@@ -421,8 +421,12 @@ button.card[aria-pressed="true"]:hover { border-color: var(--ink); background: v
 .mz-draw .mz-num text { fill: var(--navy); font-weight: 700; font-size: 16px; }
 .mz-steps li, .mz-list li { margin-bottom: 0.45rem; }
 .mz-last a { color: var(--navy); font-weight: 600; }
-@media (max-width: 30rem) {  /* a phone: one column, the drawing as wide as the screen, the text at full size */
-  .mz-draw { max-height: none; min-height: 0; }
+/* Final order 65, step 3: a phone gets the drawing a second time, upright (.mz-tall), with the same labels and arrows;
+   scaled down, the wide one's labels were about 5 px. Each is shown only where it fits. */
+.mz-draw.mz-tall { display: none; }
+@media (max-width: 30rem) {  /* a phone: one column, the upright drawing as wide as the screen, the text at full size */
+  .mz-draw:not(.mz-tall) { display: none; }
+  .mz-draw.mz-tall { display: block; width: 100%; min-height: 0; }
   .mizan .mz-steps, .mizan .mz-list { padding-inline-start: 1.3rem; }
 }
 
