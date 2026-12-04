@@ -1,19 +1,25 @@
 # Working brief: onyx-hackathon-build
 
-Updated 2026-12-04 (Opus, order 50 v2 done; worktree `D:\Projects\engineering\onyx-server`, branch `final-judges-link`).
+Updated 2026-12-04 (Opus, order 67 stopped; worktree `D:\Projects\engineering\onyx-judges`, branch `final-evidence-plain`).
 
 ## Objective
 
-None in this worktree. Order 50 v2 is done: PR #82 into `final` waits for Iyas. Report `docs/report-back/2026-12-04-final-order-50-v2-judges-qr.md`.
+Order 67 (Evidence page plain words), stopped at its fit check. Waits for Fable's answers to two questions in `docs/report-back/2026-12-04-final-order-67-evidence-plain-words-interim.md`.
+
+## Open questions (for hq)
+
+1. W77: new words for the `unseen` folder (34 stories, not only U1 to U7).
+2. W56: "clause heading" or "the heading of the article it sits in".
 
 ## Next moves
 
-1. hq reads the order 50 v2 report-back (three questions for hq in it).
-2. Iyas merges PR #82; then makes the QR and starts the server with `--judges 12` (the two lines at the end of the report).
+1. Fable writes the ruling in `D:\Projects\hq\mizan\ai-for-good-hackathon\`.
+2. A fresh Opus session here, branch `final-evidence-plain`, builds order 67 with it: re-run fit check item 1 only; the test lines to edit are in the interim (item 5).
 3. Then one session on `final` runs the full suite and the freeze-log replay.
 
 ## Notes
 
-- Python: `D:\Projects\engineering\onyx-hackathon-build\.venv\Scripts\python.exe` by full path, `PYTHONPATH` the worktree. Playwright: `uv run --no-project --python <that python> --with playwright==1.57.0`.
-- `scripts/build_judges_42.py` needs `PYTHONIOENCODING=utf-8` on this console.
+- Python: `D:\Projects\engineering\onyx-hackathon-build\.venv\Scripts\python.exe` by full path, `PYTHONPATH` the worktree.
+- `scripts/build_judges_42.py` needs `PYTHONIOENCODING=utf-8` on this console. Words are copied with `C(ref, line, text)` by line from the order file.
 - `*.log` and `*.txt` are gitignored: kept prints go into `.md`.
+- Push by explicit refspec: the branch tracks `origin/final`.
