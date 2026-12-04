@@ -159,8 +159,11 @@ def main(argv=None) -> int:
             shot(pg, "cards-end", size)
             chat(pg)
             shot(pg, "chat-en", size)
-            chat(pg, "ar")
-            shot(pg, "chat-ar", size)
+            ar = ctx.new_page()  # a tab keeps its open chat, so the Arabic chat gets its own tab
+            watch(ar)
+            chat(ar, "ar")
+            shot(ar, "chat-ar", size)
+            ar.close()
             staff_case(ctx, pg)
             shot(pg, "staff-case-open", size)
             adviser(pg)
