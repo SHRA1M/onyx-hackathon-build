@@ -1,19 +1,19 @@
 # Working brief: onyx-hackathon-build
 
-Updated 2026-12-04 (Opus, order 68 stopped; worktree `D:\Projects\engineering\onyx-judges`, branch `final-frameworks-table`).
+Updated 2026-12-04 (Opus, order 68 built; worktree `D:\Projects\engineering\onyx-judges`, branch `final-frameworks-table`).
 
 ## Objective
 
-Order 68 (three global frameworks table in Foreign rules) waits for a ruling on one stop. Nothing is edited yet.
+Order 68 is built: PR #84 into `final` waits for Iyas's look. Report `docs/report-back/2026-12-04-final-order-68-frameworks-table.md`.
 
 ## Open questions (for hq)
 
-1. L8 says Mizan sets no storage period; `onyx/gate.py` 1056 to 1080 (`records`) names keeping periods for some records. L8 as is, or reworded? Interim: `docs/report-back/2026-12-04-final-order-68-frameworks-table-interim.md`.
+None from order 68.
 
 ## Next moves
 
-1. Fable in hq `mizan` rules on Q1.
-2. Fresh Opus session here: re-run the fit check, build from step 2 (test lines to edit: `test_judges_42.py` 560, 733, 1022).
+1. Iyas looks at the Evidence page, section "Foreign rules", and merges PR #84 or asks for changes.
+2. hq `mizan` reads the report-back.
 
 ## Notes
 

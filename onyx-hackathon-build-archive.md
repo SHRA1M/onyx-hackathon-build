@@ -1988,3 +1988,10 @@ The interim build had stopped at 40 of 63 affected test files (low memory). This
 - Noted, not a stop: the adviser's document list in `mandates.json` holds the three framework rows, with no clause pieces in `kb/chunks/`. Test lines to edit at the build: `test_judges_42.py` 560, 733, 1022.
 - Interim report committed c201072. USD 0, no model call.
 - Moved from the background (size): Order 50 v2 (judges' QR link): merged into `final` by PR #82 on 2026-12-04 (head `e8759a8`). Report `docs/report-back/2026-12-04-final-order-50-v2-judges-qr.md`; detail in the archive, 2026-12-04.
+
+## 2026-12-04: Order 68 built (three global AI frameworks table)
+
+- Stop 1 answered by hq `final-order-68-stop-1-ruling-2026-12-04-fable.md`: L8 reads "no storage period for its log"; fit check 5i narrowed to the log, the `records` lines in `onyx/gate.py` 1057 to 1081 marked "not a miss".
+- Fit check re-run: 60 word lines, quotes 9 of 9; 5i: nothing under `onyx/` keeps or deletes the log by date (each delete or file-date line judged: local scripted output, `keep_old_log` rename, clause files, index, lock file).
+- Built: `scripts/build_judges_42.py` (`_W68` copied by line, `frameworks()`, `fill_68`, `quotes_68`, a `quotes` option in the page script, `.quote`/`.plain` classes); `docs/judges/` rebuilt; `tests/test_judges_42.py` lines 560, 733, 1022 edited through `_without_68`, six new tests.
+- Checks: copy 590, 0 misses; tests 58 passed (two named files), 17 passed 1 skipped (other three page files, Playwright absent); data.js diff stamp, P0 and the fold only; shots 0 px overflow; key scan 5 passed. Commit 164d761, PR #84. Trap met: a `` in a non-raw Python string written by a heredoc became a backspace (chr 8).
