@@ -1192,6 +1192,9 @@ SECTIONS = [standards, error_scenarios, law, foreign, gaps_section, limits, figu
 ORDER42B = "hq:final-order-42b-judges-page-short-lines-and-drawings-2026-12-01.md"
 MAP_SOURCE = "hq:judges-map-source-2026-12-01.html"
 OPEN_ALL, CLOSE_ALL = "Open all", "Close all"
+# Final order 65: the one new line, shown above the map on a phone only; copied from the order by line.
+ORDER65 = "hq:final-order-65-pages-fit-their-screens-2026-12-04.md"
+MAP_HINT = C(ORDER65, 87, "Swipe sideways to see the whole drawing.")
 FOLD_NAMES = {"gaps": "The gaps, one by one", "limits": "Known limits", "figures": "Every figure, with its file",
               "security": "The controls, one by one", "agents": "The agents and what each may do"}
 STANDARDS_CAPTION = "The table is in the first fold below."
@@ -1590,7 +1593,8 @@ def build(out_dir: Path) -> dict:
     if missing_total:
         raise Stop(f"{missing_total} path(s) named on the page do not exist")
     data = {"title": TITLE, "fixed": FIXED.format(date=date, commit=commit), "source": SOURCE,
-            "menu_break_after": 6, "open_all": OPEN_ALL, "close_all": CLOSE_ALL, "sections": sections}
+            "menu_break_after": 6, "open_all": OPEN_ALL, "close_all": CLOSE_ALL, "sections": sections,
+            "map_hint": MAP_HINT}
     text = json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True)
     hits = [w for w in FORBIDDEN if re.search(rf"(?i)\b{re.escape(w)}\b", text)]  # whole words: "networks including"
     if hits:
@@ -1718,8 +1722,8 @@ ul.cell li { margin: 0 0 0.35rem; }
 .tabs a:hover { border-bottom-color: var(--line); }
 .tabs a[aria-current="page"] { border-bottom-color: var(--gold); font-weight: 600; }
 @media (max-width: 30rem) {  /* a phone: the bar takes two lines; less padding keeps the customer chat in the window */
-  .tabs { padding: 0.1rem 0.75rem; }
-  .tabs a { padding: 0; }
+  .tabs { padding: 0 0.75rem; column-gap: 0.9rem; align-items: stretch; }
+  .tabs a { padding: 0; display: inline-flex; align-items: center; min-height: 40px; box-sizing: border-box; }
 }
 .tabs a:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
 /* Final order 58: no style is written on an element (the server's content security header refuses those), so the
@@ -1761,6 +1765,26 @@ h2 { font-size: 1.3rem; }
   .y3172 { overflow-x: auto; padding-bottom: 0.3rem; }
   .y3172 .node { flex: 0 0 7rem; min-width: 7rem; }
 }
+/* Final order 65: a phone (max-width 30rem). Text is 17 px, not the room's 20 px. A table of three columns or more
+   becomes one bordered block per row, each cell on its own line under its column's name (the head row is out of sight,
+   still read by a screen reader); no word breaks in the middle. The map is drawn 900 px wide in a box that slides
+   sideways, with one line above it. No new colour or font. */
+.map-hint { display: none; }
+@media (max-width: 30rem) {
+  html { font-size: 106.25%; }
+  table.cols, table.cols tbody, table.cols tr, table.cols td { display: block; width: auto; }
+  table.cols { border: 0; background: none; }
+  table.cols thead { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%);
+    white-space: nowrap; }
+  table.cols tr { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 0.35rem 0.6rem;
+    margin: 0 0 0.6rem; }
+  table.cols td { border: 0; padding: 0.2rem 0; overflow-wrap: break-word; }
+  table.cols td::before { content: attr(data-col); display: block; font-size: 0.8rem; color: var(--muted); }
+  .map-hint { display: block; font-size: 0.8rem; color: var(--muted); margin: 0 0 0.3rem; }
+  .fold-btn, button.ctl { min-height: 40px; }  /* every button at least 40 px tall to the finger */
+  .map-frame { overflow-x: auto; }
+  .map .map-frame svg { width: 900px; max-width: none; max-height: none; }
+}
 """
 
 JS = """(function () {
@@ -1801,6 +1825,7 @@ JS = """(function () {
       parent.appendChild(s);
     } else if (b.t === "table") {
       var t = el("table");
+      if (b.columns.length >= 3) t.className = "cols";  // final order 65: one block per row on a phone
       if (b.columns.length) {
         var hr = el("tr"); b.columns.forEach(function (c) { hr.appendChild(el("th", c)); });
         var th = el("thead"); th.appendChild(hr); t.appendChild(th);
@@ -1817,6 +1842,7 @@ JS = """(function () {
             var tn = el("td", c); var who = el("span", b.notes.rows[ri]); who.className = "who"; tn.appendChild(who);
             tr.appendChild(tn);
           } else tr.appendChild(el("td", c));
+          if (b.columns.length) tr.lastChild.setAttribute("data-col", b.columns[ci]);  // final order 65
         });
         tb.appendChild(tr);
       });
@@ -1843,7 +1869,7 @@ JS = """(function () {
     }
   }
   function rules(parent, b) {
-    var t = el("table"); t.className = "rules";
+    var t = el("table"); t.className = "rules cols";  // final order 65: one block per row on a phone
     var hr = el("tr"); b.columns.forEach(function (c) { hr.appendChild(el("th", c)); });
     var th = el("thead"); th.appendChild(hr); t.appendChild(th);
     var tb = el("tbody");
@@ -1864,6 +1890,7 @@ JS = """(function () {
         if (it.end) li.appendChild(document.createTextNode(". " + it.end + "."));
       }, b.show_all);
       tr.appendChild(f);
+      [g, u, f].forEach(function (td, ci) { td.setAttribute("data-col", b.columns[ci]); });  // final order 65
       tb.appendChild(tr);
     });
     t.appendChild(tb); parent.appendChild(t);
@@ -1907,7 +1934,9 @@ JS = """(function () {
       pane.appendChild(fig);
     } else if (dr.kind === "map") {
       var m = el("figure"); m.className = "drawing map";
-      m.innerHTML = dr.svg; // made by the build from the map source file; no outside input
+      var hint = el("p", data.map_hint); hint.className = "map-hint"; m.appendChild(hint);  // final order 65: a phone
+      var frame = el("div"); frame.className = "map-frame"; m.appendChild(frame);
+      frame.innerHTML = dr.svg; // made by the build from the map source file; no outside input
       var c = el("figcaption", dr.caption); c.className = "caption"; m.appendChild(c);
       pane.appendChild(m);
     }

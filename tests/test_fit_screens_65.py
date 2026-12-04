@@ -168,3 +168,280 @@ def test_2_mizan_on_a_phone_the_upright_drawing(browser, base):
         assert tall["smallest_px"] >= least, tall
         assert not tall["touches"], tall["touches"]
         assert tall["sideways"] == 0
+
+
+# --- helpers for the five pages ---------------------------------------------------------------------------------------
+
+def _cards(page):
+    """Customer page, the cards. A chat already open stays open (order 44 v2): "Change customer" goes back."""
+    _open(page, "/")
+    page.wait_for_function("() => !document.querySelector('#chat').hidden || "
+                           "document.querySelectorAll('#cards .card').length === 6")
+    if not page.evaluate("() => document.querySelector('#chat').hidden"):
+        page.click("#change")
+    page.wait_for_selector("#cards .card")
+
+
+def _chat(page, lang="en"):
+    """Customer page: Maryam's card, the language, "Start the chat", one message and its answer."""
+    _cards(page)
+    if lang != "en":
+        page.select_option("#lang", lang)
+    page.click("#cards .card[data-id=S2]")
+    page.click("#start-form button[type=submit]")
+    page.wait_for_selector("#chat:not([hidden])")
+    page.fill("#message", SAY)
+    page.click("#send")
+    page.wait_for_function("() => document.querySelectorAll('#lines li').length >= 2 && "
+                           "document.querySelector('#busy').hidden")
+
+
+def _staff(page, open_case=True):
+    _open(page, "/staff")
+    page.wait_for_function("() => !document.querySelector('#who').hidden || "
+                           "document.querySelectorAll('#name option').length > 0")
+    if page.evaluate("() => document.querySelector('#who').hidden"):  # not signed in yet
+        page.select_option("#name", t25a.H01)
+        page.fill("#passcode", t25a.PASS)
+        page.click("#sign-in-form button[type=submit]")
+    page.wait_for_selector("#who:not([hidden])")
+    if open_case:
+        page.wait_for_selector("#cases li button")
+        page.locator("#cases li button").last.click()
+        page.wait_for_selector("#staff-lines li")
+        page.evaluate("() => document.querySelectorAll('#case-details details').forEach((d) => { d.open = true; })")
+
+
+def _adviser(page, ask=True):
+    page.click("nav.tabs a:text-is('Adviser desk')")
+    page.wait_for_selector("#desk-chat:not([hidden])")
+    if ask:
+        page.fill("#question", SAY)
+        page.click("#ask")
+        page.wait_for_selector("#thread .desk-answer")
+        page.wait_for_timeout(200)
+
+
+def _judges_sections(page):
+    _open(page, "/judges/")
+    return page.evaluate("() => window.JUDGES.sections.map((s) => s.id)")
+
+
+def _judges(page, sid):
+    page.evaluate(f"() => {{ location.hash = '{sid}'; }}")
+    page.wait_for_function(f"() => document.querySelector('#items a[data-id={sid}]').getAttribute('aria-current') === 'true'")
+    page.click("#pane button.ctl >> nth=0")  # "Open all": every fold open, every table shown
+
+
+# --- 3: no sideways scroll on a phone ---------------------------------------------------------------------------------
+
+def test_3_no_page_scrolls_sideways_on_a_phone(browser, base):
+    for width, height in PHONES:
+        seen = {}
+        ctx, page = _page(browser, base, width, height)
+        _open(page, "/mizan")
+        seen["/mizan"] = page.evaluate(SIDEWAYS)
+        for lang in ("en", "ar"):
+            _cards(page)
+            if lang != "en":
+                page.select_option("#lang", lang)
+                page.wait_for_function("() => document.documentElement.lang === 'ar'")
+            seen[f"/ cards {lang}"] = page.evaluate(SIDEWAYS)
+            _chat(page, lang)
+            seen[f"/ chat {lang}"] = page.evaluate(SIDEWAYS)
+        _staff(page, open_case=False)
+        seen["/staff no case"] = page.evaluate(SIDEWAYS)
+        _staff(page)
+        seen["/staff case open, fold open"] = page.evaluate(SIDEWAYS)
+        _adviser(page, ask=False)
+        seen["/adviser empty"] = page.evaluate(SIDEWAYS)
+        _adviser(page)
+        seen["/adviser answer"] = page.evaluate(SIDEWAYS)
+        for sid in _judges_sections(page):
+            _judges(page, sid)
+            seen[f"/judges/#{sid}"] = page.evaluate(SIDEWAYS)
+        ctx.close()
+        print(f"\n{width}x{height} sideways px: {seen}")
+        assert set(seen.values()) == {0}, seen
+        assert len(seen) == 9 + 10
+
+
+# --- 4: text sizes -----------------------------------------------------------------------------------------------------
+
+SIZES = """() => ({base: parseFloat(getComputedStyle(document.documentElement).fontSize),
+  fields: [...document.querySelectorAll('textarea, input:not([type=hidden]), select')].map((e) => parseFloat(getComputedStyle(e).fontSize))})"""
+
+
+def test_4_base_text_17_px_on_a_phone_20_px_on_a_pc_no_field_under_16(browser, base):
+    for width, height, want in ((390, 844, 17), (360, 740, 17), (1366, 768, 20)):
+        got = {}
+        ctx, page = _page(browser, base, width, height)
+        for path in PAGES:
+            _open(page, path)
+            got[path] = page.evaluate(SIZES)
+        ctx.close()
+        smallest = min(f for g in got.values() for f in g["fields"])
+        print(f"\n{width}x{height}: base px {[g['base'] for g in got.values()]}, fields {sum(len(g['fields']) for g in got.values())}, smallest field {smallest} px")
+        assert all(g["base"] == want for g in got.values()), got
+        assert smallest >= 16, got
+
+
+# --- 5: the cards on a phone: the Start row at the foot of the window; a tap picks, the button starts ---------------
+
+START = """() => { const b = document.querySelector('#start-form button[type=submit]').getBoundingClientRect();
+  const strip = document.querySelector('.start-go').getBoundingClientRect();
+  const cards = [...document.querySelectorAll('#cards .card')], last = cards[cards.length - 1].getBoundingClientRect();
+  return {button_top: Math.round(b.top), button_bottom: Math.round(b.bottom), window_h: innerHeight,
+          strip_top: Math.round(strip.top), strip_h: Math.round(strip.height), last_card_bottom: Math.round(last.bottom),
+          scroll: Math.round(scrollY), page_h: document.documentElement.scrollHeight}; }"""
+
+
+def test_5_cards_on_a_phone_start_stays_in_the_window_and_a_tap_then_the_button_starts(browser, base):
+    ctx, page = _page(browser, base, 390, 844, touch=True)
+    _open(page, "/")
+    page.wait_for_selector("#cards .card")
+    top = page.evaluate(START)
+    page.evaluate("window.scrollTo(0, document.documentElement.scrollHeight)")
+    page.wait_for_timeout(200)
+    end = page.evaluate(START)
+    page.evaluate("window.scrollTo(0, 0)")
+    page.tap("#cards .card[data-id=S2]")
+    picked = page.evaluate("() => [document.querySelector('#chat').hidden, "
+                           "document.querySelector('#cards .card[data-id=S2]').getAttribute('aria-pressed')]")
+    page.tap("#start-form button[type=submit]")
+    page.wait_for_selector("#chat:not([hidden])")
+    whose = page.inner_text("#whose-name")
+    ctx.close()
+    print(f"\ncards 390x844: before scroll {top}; at the end {end}; after a tap on Maryam: chat hidden, pressed = "
+          f"{picked}; after the tap on Start: chat of {whose}")
+    for m in (top, end):
+        assert 0 <= m["button_top"] and m["button_bottom"] <= m["window_h"], m
+    assert top["strip_h"] <= 96, top
+    assert end["last_card_bottom"] <= end["strip_top"], end  # the last card is not under the strip
+    assert picked == [True, "true"] and whose == "Maryam"
+
+
+# --- 6: the chat on a phone: the conversation gets the window --------------------------------------------------------
+
+CHAT = """() => ({lines_h: Math.round(document.querySelector('#lines').getBoundingClientRect().height),
+  page_h: document.documentElement.scrollHeight, window_h: innerHeight,
+  buttons_rows: new Set([...document.querySelectorAll('.send-row button:not([hidden])')].map((b) => Math.round(b.getBoundingClientRect().top))).size})"""
+
+
+def test_6_chat_on_a_phone_the_conversation_gets_the_window(browser, base):
+    for (width, height), least in (((390, 844), 380), ((390, 664), 230), ((360, 740), 0)):
+        for lang in ("en", "ar"):
+            ctx, page = _page(browser, base, width, height)
+            _chat(page, lang)
+            m = page.evaluate(CHAT)
+            m["sideways"] = page.evaluate(SIDEWAYS)
+            ctx.close()
+            print(f"\nchat {lang} {width}x{height}: {m}")
+            assert m["lines_h"] >= least, m
+            assert m["page_h"] == m["window_h"] and m["sideways"] == 0, m
+            if width == 360:
+                assert m["buttons_rows"] in (1, 2), m
+
+
+# --- 7: the adviser desk on a phone ----------------------------------------------------------------------------------
+
+def test_7_adviser_on_a_phone_the_answers_get_most_of_the_window(browser, base):
+    ctx, page = _page(browser, base, 390, 844)
+    _staff(page, open_case=False)
+    _adviser(page)
+    m = page.evaluate("""() => { const t = document.querySelector('#thread').getBoundingClientRect(),
+      q = document.querySelector('#question').getBoundingClientRect(), c = document.querySelector('#desk-chats').getBoundingClientRect();
+      return {thread_h: Math.round(t.height), window_h: innerHeight, share: Math.round(t.height / innerHeight * 100) / 100,
+              box_h: Math.round(q.height), chats_under: c.top >= t.bottom}; }""")
+    ctx.close()
+    print(f"\nadviser 390x844 after an answer: {m}")
+    assert m["share"] >= 0.55 and m["chats_under"], m
+
+
+# --- 8: the Evidence page on a phone and on a PC ---------------------------------------------------------------------
+
+EVIDENCE = """() => {
+  const cells = [], bad = [];
+  document.querySelectorAll('#pane table.cols').forEach((t) => {
+    const heads = [...t.querySelectorAll('thead th')].map((h) => h.textContent);
+    t.querySelectorAll('tbody tr').forEach((tr) => [...tr.children].forEach((td, i) => {
+      const w = td.getBoundingClientRect().width; cells.push(w);
+      if (td.getAttribute('data-col') !== heads[i]) bad.push(heads[i]); }));
+  });
+  const all = [...document.querySelectorAll('#pane table')];
+  const hint = document.querySelector('#pane .map-hint'), svg = document.querySelector('#pane .map svg'),
+        frame = document.querySelector('#pane .map-frame');
+  return {tables: all.length, cols_tables: document.querySelectorAll('#pane table.cols').length,
+          table_display: [...new Set(all.map((t) => getComputedStyle(t).display))],
+          narrowest_cell: cells.length ? Math.round(Math.min(...cells)) : null, cells: cells.length, misnamed: bad,
+          hint: hint ? [hint.textContent, getComputedStyle(hint).display !== 'none'] : null,
+          map_w: svg ? Math.round(svg.getBoundingClientRect().width) : null,
+          frame_w: frame ? Math.round(frame.getBoundingClientRect().width) : null, window_w: innerWidth};
+}"""
+
+
+def test_8_evidence_tables_become_blocks_and_the_map_slides_on_a_phone(browser, base):
+    for width, height in ((390, 844), (1366, 768)):
+        ctx, page = _page(browser, base, width, height)
+        rows, n_cols, n_cells = {}, 0, 0
+        for sid in _judges_sections(page):
+            _judges(page, sid)
+            m = page.evaluate(EVIDENCE)
+            rows[sid] = m
+            n_cols += m["cols_tables"]
+            n_cells += m["cells"]
+            assert not m["misnamed"], (sid, m)
+            if width == 390:
+                assert m["narrowest_cell"] is None or m["narrowest_cell"] >= 280, (sid, m)
+                assert m["table_display"] in ([], ["block"], ["block", "table"], ["table", "block"]), (sid, m)
+            else:
+                assert m["table_display"] in ([], ["table"]), (sid, m)
+        ctx.close()
+        a = rows["agents"]
+        print(f"\nEvidence {width}x{height}: {n_cols} tables of three columns or more, {n_cells} cells, narrowest "
+              f"{min((r['narrowest_cell'] for r in rows.values() if r['narrowest_cell']), default=None)} px; hint "
+              f"{a['hint']}; map {a['map_w']} px in a box {a['frame_w']} px, window {a['window_w']}")
+        assert n_cols == 19
+        if width == 390:
+            assert a["hint"] == ["Swipe sideways to see the whole drawing.", True]
+            assert a["map_w"] == 900 and a["frame_w"] <= a["window_w"]
+        else:
+            assert a["hint"][1] is False and a["map_w"] <= a["frame_w"]
+
+
+# --- 9: every button and bar link at least 40 px tall on a phone ------------------------------------------------------
+
+TALL_ENOUGH = """() => [...document.querySelectorAll('button, nav.tabs a')].filter((e) => e.offsetParent !== null
+  && getComputedStyle(e).visibility !== 'hidden' && e.getBoundingClientRect().width > 1)
+  .map((e) => [(e.id || e.className || e.tagName) + ':' + e.textContent.trim().slice(0, 24), Math.round(e.getBoundingClientRect().height * 10) / 10])"""
+
+
+def test_9_every_button_and_bar_link_is_40_px_tall_on_a_phone(browser, base):
+    ctx, page = _page(browser, base, 390, 844)
+    seen = {}
+    _open(page, "/mizan")
+    seen["/mizan"] = page.evaluate(TALL_ENOUGH)
+    _open(page, "/")
+    page.wait_for_selector("#cards .card")
+    seen["/ cards"] = page.evaluate(TALL_ENOUGH)
+    _chat(page)
+    seen["/ chat"] = page.evaluate(TALL_ENOUGH)
+    _staff(page)
+    seen["/staff"] = page.evaluate(TALL_ENOUGH)
+    _adviser(page)
+    seen["/adviser"] = page.evaluate(TALL_ENOUGH)
+    _judges_sections(page)
+    _judges(page, "agents")
+    seen["/judges/"] = page.evaluate(TALL_ENOUGH)
+    ctx.close()
+    ctx, page = _page(browser, base, 360, 740)
+    _open(page, "/mizan")
+    lines = page.evaluate("() => new Set([...document.querySelectorAll('nav.tabs a')].map((a) => Math.round(a.getBoundingClientRect().top))).size")
+    ctx.close()
+    print(f"\nthe bar at 360 x 740: {lines} lines")
+    assert lines <= 2
+    short = {k: [b for b in v if b[1] < 40] for k, v in seen.items()}
+    least = min(h for v in seen.values() for _, h in v)
+    print(f"\n390x844: {sum(len(v) for v in seen.values())} buttons and bar links on 6 views, shortest {least} px; "
+          f"under 40: {short}")
+    assert not any(short.values()), short

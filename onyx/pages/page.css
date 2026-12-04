@@ -320,8 +320,8 @@ body.customer { height: 100vh; height: 100dvh; display: flex; flex-direction: co
 .tabs a:hover { border-bottom-color: var(--line); }
 .tabs a[aria-current="page"] { border-bottom-color: var(--gold); font-weight: 600; }
 @media (max-width: 30rem) {  /* a phone: the bar takes two lines; less padding keeps the customer chat in the window */
-  .tabs { padding: 0.1rem 0.75rem; }
-  .tabs a { padding: 0; }
+  .tabs { padding: 0 0.75rem; column-gap: 0.9rem; align-items: stretch; }
+  .tabs a { padding: 0; display: inline-flex; align-items: center; min-height: 40px; box-sizing: border-box; }
 }
 .tabs a:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
 
@@ -445,4 +445,35 @@ button.card[aria-pressed="true"]:hover { border-color: var(--ink); background: v
   .mz-cols > .mz-steps { grid-row: 1; }
   .mz-cols > .mz-col { grid-column: auto; grid-row: 1; }
   .mz-cols .mz-col h2 { margin-top: 0; }
+}
+
+/* Final order 65, step 4: a phone (max-width 30rem, the rule this file already uses). Text is 17 px, not the room's
+   20 px; no field under 16 px (an iPhone zooms the page on a smaller field); buttons and cards do not zoom on a double
+   tap. The PC sizes do not change. Layout and sizes only: no new colour, font or word. */
+button, a, .card, textarea, input, select { touch-action: manipulation; }
+@media (max-width: 30rem) {
+  html { font-size: 106.25%; }
+  textarea, input, select { font-size: max(1rem, 16px); }
+  button { padding: 0.45rem 0.7rem; min-height: 40px; }  /* every button at least 40 px tall to the finger */
+  /* the cards: the Start row (language, "Start the chat") stays at the foot of the window while the cards scroll under
+     it; the sentence about what can be bought stays in the page above it */
+  .start-row { display: contents; }
+  .start-row .cards-note { display: block; margin: 0 0 0.6rem; }
+  .start-go { position: sticky; bottom: 0; z-index: 1; background: var(--panel); border-top: 1px solid var(--line);
+    margin: 0 -0.8rem -0.8rem; padding: 0.25rem 0.8rem; gap: 0.2rem 0.6rem; }
+  .start-go button { flex: 1 0 100%; }  /* the language on one line, "Start the chat" the width of the strip under it */
+  /* the chat: the conversation gets the window */
+  .customer .banner { padding: 0.3rem 0.75rem; font-size: 0.8rem; line-height: 1.4; }
+  .customer .banner p { margin: 0.05rem 0; }
+  .customer main { padding: 0.4rem 0.75rem; }
+  .customer #chat.panel { padding: 0.5rem 0.6rem; margin-bottom: 0; }
+  .customer #say-form { margin-top: 0.35rem; }
+  .customer #say-form label { margin: 0 0 0.15rem; font-size: 0.85rem; }
+  .customer #message, .adviser-desk #question { height: calc(3.1em + 0.8rem + 2px); }
+  .customer .counter { margin: 0.1rem 0; font-size: 0.75rem; }
+  .send-row { gap: 0.3rem; }
+  .customer .mic-note, .customer .mic-status { font-size: 0.75rem; margin-top: 0.2rem; line-height: 1.35; }
+  .change-row { margin-bottom: 0.3rem; }
+  /* the adviser desk: the answers get most of the window; "Customer chats" stays under them */
+  .adviser-desk #thread:has(> *) { height: 58vh; max-height: none; }
 }
