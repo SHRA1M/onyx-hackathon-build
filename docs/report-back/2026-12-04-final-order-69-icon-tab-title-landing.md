@@ -198,6 +198,8 @@ Test first: with the tests changed and the pages not yet, 11 failed, 11 passed. 
 | 390 x 844 (iPhone 12 to 16, touch) | 41 px, one line | 15.3 px (0.9rem) | none |
 | 360 x 740 (narrower phone, touch) | 81 px, two lines | 15.3 px (0.9rem) | none |
 
+Key scan after commit b4d09b8: `uv run pytest tests/test_pipeline_security.py`, 5 passed. Pushed to PR #86, not merged.
+
 Sideways overflow 0 px in all 15. The two lines at 360 px come with the `0.9rem` gap Iyas asked back; the bar and both style sheets are the same as before order 69, so that page width wrapped before order 69 too (follows from the identical files; not run on `final` separately). Every page still names the icon in its head; the Evidence tab title is "Evidence". The older shots in `order69-shots/` show the bar icon and are kept as the record of the first build.
 
 ## Questions for hq
