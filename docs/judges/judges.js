@@ -36,6 +36,7 @@
       parent.appendChild(s);
     } else if (b.t === "table") {
       var t = el("table");
+      if (b.columns.length >= 3) t.className = "cols";  // final order 65: one block per row on a phone
       if (b.columns.length) {
         var hr = el("tr"); b.columns.forEach(function (c) { hr.appendChild(el("th", c)); });
         var th = el("thead"); th.appendChild(hr); t.appendChild(th);
@@ -52,6 +53,7 @@
             var tn = el("td", c); var who = el("span", b.notes.rows[ri]); who.className = "who"; tn.appendChild(who);
             tr.appendChild(tn);
           } else tr.appendChild(el("td", c));
+          if (b.columns.length) tr.lastChild.setAttribute("data-col", b.columns[ci]);  // final order 65
         });
         tb.appendChild(tr);
       });
@@ -78,7 +80,7 @@
     }
   }
   function rules(parent, b) {
-    var t = el("table"); t.className = "rules";
+    var t = el("table"); t.className = "rules cols";  // final order 65: one block per row on a phone
     var hr = el("tr"); b.columns.forEach(function (c) { hr.appendChild(el("th", c)); });
     var th = el("thead"); th.appendChild(hr); t.appendChild(th);
     var tb = el("tbody");
@@ -99,6 +101,7 @@
         if (it.end) li.appendChild(document.createTextNode(". " + it.end + "."));
       }, b.show_all);
       tr.appendChild(f);
+      [g, u, f].forEach(function (td, ci) { td.setAttribute("data-col", b.columns[ci]); });  // final order 65
       tb.appendChild(tr);
     });
     t.appendChild(tb); parent.appendChild(t);
@@ -142,7 +145,9 @@
       pane.appendChild(fig);
     } else if (dr.kind === "map") {
       var m = el("figure"); m.className = "drawing map";
-      m.innerHTML = dr.svg; // made by the build from the map source file; no outside input
+      var hint = el("p", data.map_hint); hint.className = "map-hint"; m.appendChild(hint);  // final order 65: a phone
+      var frame = el("div"); frame.className = "map-frame"; m.appendChild(frame);
+      frame.innerHTML = dr.svg; // made by the build from the map source file; no outside input
       var c = el("figcaption", dr.caption); c.className = "caption"; m.appendChild(c);
       pane.appendChild(m);
     }
