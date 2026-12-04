@@ -955,7 +955,7 @@ def security() -> list[dict]:
          C("onyx/gate.py", 1122, "anyone else it is held, deny by default"),
          "tests/test_gate.py", C("eval/results.md", 466, "8 of 48") + " / " + C("eval/results.md", 511, "0 of 48")],
         [C(ORDER42, 50, "the sale passcode and acceptance"),
-         C("onyx/live.py", 818, "C.5: OTP and terms are calls on the session, never chat text"),
+         C("onyx/live.py", 822, "C.5: OTP and terms are calls on the session, never chat text"),
          "tests/test_live_session.py, tests/test_server_25a.py",
          C("hq:final-order-35b-read-ruling-2026-11-29-fable.md", 27,
            "held 6 of 6 by the gate's own verdict; the check script prints 0 of 6 because it looks for a sentence order "
@@ -965,10 +965,10 @@ def security() -> list[dict]:
                                  "minutes: a 10-minute wait (B.6)"), "tests/test_server_25a.py", ""],
         [C(ORDER42, 50, "the caps (defaults, and that the room starts with other values by flag)"),
          C("onyx/live.py", 45, "SPEND_CAP_USD = 0.50  # per session, checked before every model call (part G.2)") +
-         " | " + " ".join(C("onyx/server.py", n, t) for n, t in [(140, "visitor_chats: int = 3"),
-                                                                  (141, "visitor_messages: int = 30"),
-                                                                  (142, "day_chats: int = 40"),
-                                                                  (143, "day_usd: float = 5.0")]),
+         " | " + " ".join(C("onyx/server.py", n, t) for n, t in [(168, "visitor_chats: int = 3"),
+                                                                  (169, "visitor_messages: int = 30"),
+                                                                  (170, "day_chats: int = 40"),
+                                                                  (171, "day_usd: float = 5.0")]),
          "tests/test_server_25a.py, tests/test_chat_cap_flag_37.py",
          C(BG, 110, "demo day starts the server with `--chat-usd 10 --day-usd 50 --visitor-chats 20`")],
         [C(ORDER42, 50, "the chained log"),

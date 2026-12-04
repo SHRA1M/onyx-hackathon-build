@@ -1942,3 +1942,12 @@ The interim build had stopped at 40 of 63 affected test files (low memory). This
 - Step 6: 18 shots into `docs/report-back/order65-shots/` on the mock, 0 px sideways in all, console errors only the 2 known ones. First run stopped at the Arabic chat: a tab keeps its open chat, so the cards were hidden; the Arabic chat now opens its own tab (670d9ad, script only).
 - Key scan `tests/test_pipeline_security.py` on 670d9ad: 5 passed.
 - Pushed; PR #80 into `final`, not merged. Report-back turned final (2cf76bd).
+
+## 2026-12-04: Order 50 v2, judges' QR link (interim)
+
+- Moved from background: order 62 as changed by 62b DONE 2026-12-04, PR #79 merged into `final` (b1a4bd8); page `/mizan`, the bar's last tab "Evidence" at `/judges/`.
+- Branch `final-judges-link` from `origin/final` 6091fd1. Fit check written before any edit (`docs/report-back/order50/fit-check.md`): the on-shift list reaches no model.
+- Built `onyx/server.py` (judge key, `--judges`, `/j/<key>` before the door, wrong keys in the door's counter), `onyx/live.py` (`guest_staff`), `scripts/make_judge_qr.py`, `tests/test_judges_link_50.py` (14 passed), CHANGELOG and `docs/serve.md` lines, five line numbers in `scripts/build_judges_42.py`.
+- Replay before the edit 131 of 131; gate stops 59; sha256 of 24 protected files equal; 47 affected files 860 passed, 6 Playwright files skipped; phone walk 9 stops, one known `/favicon.ico` 404.
+- Stopped at the context line before the replay after the edit, the Playwright files, the rebuild, key scan and PR. Prints kept in `docs/report-back/order50/prints.md` (`*.log`, `*.txt` are gitignored).
+
