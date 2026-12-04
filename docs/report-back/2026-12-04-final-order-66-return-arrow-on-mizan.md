@@ -90,7 +90,12 @@ equal to before. Upright: no touches.
 - `mizan-1920x1080.png`, `mizan-1366x768.png`, `mizan-390x844.png`, `mizan-360x740.png`: `/mizan` top.
 - `mizan-390x844-upright-drawing-whole.png`: the upright drawing whole at 390 x 844, staff row included.
 
-**8. Key scan, 9. merge and PR:** at the end of this file, run after the last code commit.
+**8. Key scan:** `tests/test_pipeline_security.py`, `5 passed in 215.90s`, after the report-back commit and before
+the PR; run once more after this last edit (see the PR's last commit).
+
+**9. Merge and PR:** `git fetch` before the push: `origin/final` still `6091fd1`, so no merge was needed. Branch pushed
+by explicit refspec. PR #81 into `final`: https://github.com/SHRA1M/onyx-hackathon-build/pull/81. **Not merged.**
+One CHANGELOG entry (2026-12-04).
 
 ## Edits to existing tests, old and new
 
