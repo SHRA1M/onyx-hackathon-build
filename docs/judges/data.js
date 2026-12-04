@@ -1,6 +1,6 @@
 window.JUDGES = {
  "close_all": "Close all",
- "fixed": "Every figure on this page was measured. The file it comes from is named under it. Made by script on 2026-12-03 from commit d21c62e.",
+ "fixed": "Every figure on this page was measured. The file it comes from is named under it. Made by script on 2026-12-03 from commit 97ba90c.",
  "menu_break_after": 6,
  "open_all": "Open all",
  "sections": [
@@ -11,11 +11,15 @@ window.JUDGES = {
      "text": "Mapping with ITU-T Y.3172, Readiness 2.0 Report, and domain-specific policies"
     },
     {
+     "t": "p",
+     "text": "ITU's standard Y.3172 describes an AI system as a chain of seven steps, from where the data comes in to where the result goes out, plus a part that manages the steps and a safe place to test them. Each row below is one step: what Mizan does there, which Readiness 2.0 item that shows, and which rules apply at that step."
+    },
+    {
      "columns": [
-      "Node",
-      "Mizan (requirement)",
-      "Readiness 2.0 dimension or factor; its metric; evidence in the running system",
-      "Documents"
+      "Step (ITU Y.3172)",
+      "What Mizan does at this step",
+      "Readiness 2.0 item this shows",
+      "Rules and standards that apply at this step"
      ],
      "links": {
       "col": 3,
@@ -48,7 +52,7 @@ window.JUDGES = {
         }
        ],
        [
-        "all KB rows; `kb/export/`"
+        "every document in the knowledge base (listed in the section \"Knowledge base and search\")"
        ],
        [
         {
@@ -137,55 +141,59 @@ window.JUDGES = {
      },
      "rows": [
       [
-       "SRC",
-       "injects; manifest with URL, hash, status, language (SRC-1, SRC-2)",
-       "11 AI for Inclusion: every clause in Arabic where published; Arabic runs scored; and 1 Data/model Marketplace, on documents only",
+       "SRC (source): where the data comes from",
+       "Two kinds of data come in: the law documents, and the events of each test story. Example: the TDRA Consumer Protection Regulations, in English and Arabic. Every document is on a list with its web address, a fingerprint of its file (its hash), its status and its language. A test story's events carry facts, never answers. (SRC-1, SRC-2)",
+       "11 AI for Inclusion: the rules are held in Arabic wherever an Arabic text is published, and the Arabic chats are tested and scored. Also 1 Data/Model Marketplace, in documents only.",
        "CPR v2.0 EN and AR; Telecom Law 3/2003"
       ],
       [
-       "C",
-       "per-agent inbox, staged release (C-1)",
-       "7 Strategy Alignment: operator, regulator and Data Office as separate agents (S5)",
+       "C (collector): gathers the data",
+       "Each AI agent has its own inbox. An agent sees a step only when that step is released to it, so no agent reads what was not meant for it. (C-1)",
+       "7 Strategy Alignment: the operator, the regulator and the Data Office are separate agents in one recorded test story (S5).",
        "Licence 2/2026 (9.1, 9.2.4); PDPL"
       ],
       [
-       "PP",
-       "clause chunks; retrieval limited by role (PP-1)",
-       "10 AI & Policies: the policy text is the retrieval unit",
-       "all KB rows; `kb/export/`"
+       "PP (preprocessor): gets the data ready for the model",
+       "The law documents are cut into clauses, one piece per clause. Each agent can search only the documents its role allows. Example: if the model cites a clause it was not given, the citation is not accepted. (PP-1)",
+       "10 AI & Policies: what Mizan searches is the rule's own text, clause by clause.",
+       "every document in the knowledge base (listed in the section \"Knowledge base and search\")"
       ],
       [
-       "M",
-       "one adapter, any OpenAI-compatible model (M-1)",
-       "6 Human Interface: drafts in both languages; the gate between draft and subscriber",
+       "M (model): the AI model",
+       "The AI model reads the customer's words in Arabic or English, proposes one action with the clause it rests on, and drafts the reply in both languages. The model sits behind one adapter, so it can be swapped for another model. The model never decides. (M-1)",
+       "6 Human Interface: replies drafted in both languages, and a check between the draft and the customer.",
        "PDPL 7(5), 8(1), 13(2), 22, 23; licence 3.4.1"
       ],
       [
-       "P",
-       "plain-code gates reading JSON clause rows (`rules.json`: id, document_id, clause, chunk, quote, quote_ar); four verdicts (P-1, P-2)",
-       "8 Collaboration with AI: the governed-against-ungoverned run",
+       "P (policy): the rules applied to what the model produced",
+       "Checks written in plain code read the model's proposal against the rule clauses and give one of four verdicts: allow, hold until a named person acts, block, or not enough evidence. Example: a consumer complaint is held for a person (CPR 26.7.2). Every verdict names the clause it relied on, in English and Arabic. (P-1, P-2)",
+       "8 Collaboration with AI: the same test stories run with the checks on and with the checks off.",
        "CPR 4.3, 4.10, 4.11, 22.1, 24.6, 24.10, 26.7.2; Cabinet 56/2024; PDPL 18(4)"
       ],
       [
-       "D",
-       "hand-over; deadlines; routing not built (D-1, D-2)",
-       "6 Human Interface: hand-over with both quotes; no Y.3172 node outcome for it (gap 8)",
+       "D (distributor): sends the result where it must go",
+       "When a verdict needs a person, Mizan hands the case to a named staff member, with the deadline the rule sets. Sending a step the test story did not name to the right desk is not built. (D-1, D-2)",
+       "6 Human Interface: the staff member receives the case with the rule quoted in both languages. Y.3172 has no outcome for handing a case to a person (gap 8).",
        "CPR 26.13.2, 26.13.3; QoS v3.0 T1(2a)"
       ],
       [
-       "SINK",
-       "log; replay; gap register (SINK-1)",
-       "10 AI & Policies: the gap register is a policy input",
+       "SINK: where the result lands and is acted on",
+       "Every step is written to a log that anyone can replay later, without a key. Where no rule covers a step, Mizan adds the case to its list of gaps in the rules. (SINK-1)",
+       "10 AI & Policies: the list of gaps is an input for the people who write the rules.",
        "Y.3172; Readiness 2.0; IMDA, EU AI Act, GDPR, COPPA"
       ],
       [
-       "MLFO; ML sandbox",
-       "staged release; model, prompt, gate version and key hashes per run (MLFO-1); selftest and suite in CI; the governed-against-ungoverned pair (SB-1)",
-       "Standards factor: configuration recorded and replayable; and 13 Digital Infrastructure, on documents only; Sandbox factor: same scenarios with and without gates, same model",
+       "MLFO and ML sandbox: the part that manages the steps, and the safe place to test them",
+       "Steps are released to the agents one stage at a time. Every run writes down the AI model, the instructions given to it and the version of the checks, so the run can be repeated. The safe place to test: the same test stories run with the checks on and with the checks off, on the same model, and the tests run again on every change to the code. (MLFO-1, SB-1)",
+       "Readiness 2.0's Standards factor: each run's setup is written down and can be repeated. Its Sandbox factor: the same test stories with and without the checks, on the same model. Also 13 Digital Infrastructure, in documents only.",
        "Y.3172 (both); Readiness 2.0"
       ]
      ],
      "t": "table"
+    },
+    {
+     "t": "p",
+     "text": "The submitted report holds this table in its original short wording."
     },
     {
      "t": "p",
@@ -206,107 +214,125 @@ window.JUDGES = {
     },
     {
      "t": "p",
-     "text": "Readiness 2.0 has 13 dimensions. No single system shows all of them. Each row says what ITU measures, what Mizan shows for it, and, where we claim nothing, why."
+     "text": "Readiness 2.0 has 13 dimensions. No single system shows all of them. Each row says what ITU measures and where Mizan stands today. Where ITU's report names who carries a dimension, the row says so in the report's own words. Where we claim nothing, the row says why."
     },
     {
      "columns": [
       "id",
       "name",
       "what it measures (ITU's words)",
-      "mark",
-      "our evidence, or why we do not claim it"
+      "where Mizan stands today",
+      "what you can see, or why we do not claim it"
      ],
+     "notes": {
+      "col": 2,
+      "rows": [
+       "Who ITU's report names: \"startups, business-to-business, or other types of value-providers\" (page 18) and \"data producers, data consumers\" (page 19).",
+       "",
+       "",
+       "Who ITU's report names: \"local industry and researchers\" (page 22) and \"communities and the region\" (page 21).",
+       "",
+       "",
+       "Who ITU's report names: \"stakeholders such as industry, academia, and government entities\" (page 24).",
+       "",
+       "Who ITU's report names: \"AI experts, domain experts, and general users\" (page 26).",
+       "Who ITU's report names: \"decision makers\" and \"policymakers and regulators\" (page 28).",
+       "Who ITU's report names: \"Researchers and scientists\" (page 29).",
+       "Who ITU's report names: \"whoever designs and aims to integrate AI techniques\" (page 32) and \"countries or companies\" (page 37).",
+       ""
+      ]
+     },
      "rows": [
       [
        "1",
        "Data/Model Marketplace",
        "Measures the creation of an ecosystem for startups, B2B, or other value-providers to create services from (un)structured data, expert knowledge base, and general platform, and monetize them.",
-       "documents only",
-       "Documents only. What Mizan can give to a shared pool of data: its list of law sources, each with its web address, file hash, status and language. No marketplace uses it, and nothing in the running system measures one."
+       "Shown in documents only",
+       "Mizan keeps a list of every law document it uses, with its web address, a fingerprint of its file (its hash), its status and its language. Another team could reuse that list. No marketplace uses it, and nothing in the running system measures one. (kb/manifest.csv; SRC-2)"
       ],
       [
        "2",
        "Generated Content Marketplace",
        "Measures the ease of creation of new services using AI, including new datasets/models generated for new AI services.",
-       "not claimed",
+       "Not claimed",
        "Mizan is one service. It does not measure how easily new AI services are created."
       ],
       [
        "3",
        "Cross-Domain Correlation Analysis",
        "Measures cross-domain correlation in integrating AI, finding similarities and patterns in different domain workflows and opportunities for AI integration.",
-       "not claimed",
+       "Not claimed",
        "Mizan was built and tested in one field, telecom. Nothing was run across fields."
       ],
       [
        "4",
        "Contextualization and Regional Impact",
        "Handles indigenous solutions, contextualization with regional inputs for maximizing community impact, and adoption level of regional solutions at larger scale.",
-       "not claimed",
+       "Not claimed",
        "Mizan is built from UAE law, in Arabic and English, but no operator uses it yet. There is no adoption to measure."
       ],
       [
        "5",
        "Level of Integration of AI in Workflows",
        "Measures how well AI is integrated into domain workflows and how many benefits it provides. AI is seen as a tool to optimize different domain workflows.",
-       "not claimed",
+       "Not claimed",
        "Mizan runs on a made-up operator. It is not inside a real operator's daily work yet."
       ],
       [
        "6",
        "Human Interface",
        "Measures the use of AI for ease of human interaction with systems/workflows across various devices.",
-       "evidence from the running system",
-       "6 Human Interface: drafts in both languages; the gate between draft and subscriber / 6 Human Interface: hand-over with both quotes; no Y.3172 node outcome for it (gap 8)"
+       "Shown in the running system",
+       "A customer can write in Arabic or English, and Mizan drafts its reply in both languages. A check written in plain code stands between the draft and the customer. When a case goes to a staff member, the rule that sent it is quoted in English and Arabic. See the Customer page and the Staff page. (M-1, D-1)"
       ],
       [
        "7",
        "Strategy Alignment",
        "Describes the overall gains of coordination for AI integration strategies across distributed entities including stakeholders and domains.",
-       "evidence from the running system",
-       "7 Strategy Alignment: operator, regulator and Data Office as separate agents (S5)"
+       "Shown in the running system",
+       "In one recorded test story, the operator, the telecom regulator (TDRA) and the UAE Data Office are played by separate AI agents, and each sees only the steps released to it. This is in the recorded test chats, not in the live app. (C-1; story S5)"
       ],
       [
        "8",
        "Collaboration with AI",
        "Measures the level of collaboration between humans and AI in various workflows, including dynamic interaction and shaping of AI output.",
-       "evidence from the running system",
-       "8 Collaboration with AI: the governed-against-ungoverned run"
+       "Shown in the running system",
+       "We ran the same test stories twice on the same AI model, once with Mizan's checks on and once with them off. With the checks off, actions went through that should have been stopped or handed to a person. With the checks on, the AI drafts, the code checks, and a person takes the cases the rules keep for a person. The numbers are in the submitted report, under \"What is different\". (P-1, SB-1)"
       ],
       [
        "9",
        "Impacts of Humans in AI Integration",
        "Measures the impact of humans (AI experts, domain experts, general users) on AI integration through modeling, training, fine-tuning, and adoption.",
-       "not claimed",
+       "Not claimed",
        "Mizan trains no model, and it has no real users yet whose effect could be measured."
       ],
       [
        "10",
        "AI & Policies",
        "Two-fold: measures ability to use AI for policy experimentation and extrapolation, and readiness of policies to enable smooth AI integration.",
-       "evidence from the running system",
-       "10 AI & Policies: the policy text is the retrieval unit / 10 AI & Policies: the gap register is a policy input"
+       "Shown in the running system",
+       "Mizan searches the rules clause by clause, so every answer rests on a rule's own words. Where no rule covers a step, the case goes on a list of gaps, written for the people who make the rules. See the section \"Gaps in the law\". (PP-1, SINK-1)"
       ],
       [
        "11",
        "AI for Inclusion",
        "Studies bridging divides in society using AI including accessibility, gender divide, and other forms of inclusion across simulation, edge AI, and GenAI.",
-       "evidence from the running system",
-       "11 AI for Inclusion: every clause in Arabic where published; Arabic runs scored; and 1 Data/model Marketplace, on documents only"
+       "Shown in the running system",
+       "Every rule is held in Arabic wherever an Arabic text is published. The Arabic chats are tested and scored as their own runs, not as translations of the English ones. See the section \"Dialect and limits\". (SRC-2)"
       ],
       [
        "12",
        "Granular Priorities",
        "Measures the availability of granular priorities in adapting AI-based solutions to subsets of users, considering local needs and context.",
-       "not claimed",
+       "Not claimed",
        "Mizan applies the same rules to every customer. Nothing was built for separate groups of users."
       ],
       [
        "13",
        "Digital Infrastructure",
        "Measures the availability of digital infrastructure including devices, computing capability, connectivity, and energy for AI deployment.",
-       "documents only",
-       "Documents only. Each run records its model, prompt, gate version and key hashes, so the run can be repeated. Mizan measures no devices, networks or power."
+       "Shown in documents only",
+       "Every run writes down the AI model, the instructions given to it and the version of the checks, so the run can be repeated. Mizan measures no devices, networks or power. (MLFO-1)"
       ]
      ],
      "t": "table"
@@ -504,52 +530,54 @@ window.JUDGES = {
       0,
       1,
       2,
-      3
+      3,
+      4,
+      5
      ],
      "heading": 0,
      "name": "Mapping with ITU-T Y.3172, Readiness 2.0 Report, and domain-specific policies"
     },
     {
      "blocks": [
-      4,
-      5,
       6,
-      7
+      7,
+      8,
+      9
      ],
-     "heading": 4,
+     "heading": 6,
      "name": "All 13 Readiness 2.0 dimensions"
     },
     {
      "blocks": [
-      8,
-      9,
-      10
+      10,
+      11,
+      12
      ],
-     "heading": 8,
+     "heading": 10,
      "name": "The other ITU texts used"
     },
     {
      "blocks": [
-      11,
-      12,
       13,
       14,
       15,
-      16
+      16,
+      17,
+      18
      ],
-     "heading": 11,
+     "heading": 13,
      "name": "ITU's reference code"
     },
     {
      "blocks": [
-      17,
-      18,
       19,
       20,
       21,
-      22
+      22,
+      23,
+      24
      ],
-     "heading": 17,
+     "heading": 19,
      "name": "Addressed to ITU"
     }
    ],

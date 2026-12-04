@@ -48,6 +48,9 @@
             var td = el("td");
             b.links.rows[ri].forEach(function (part) { if (typeof part === "string") inline(td, part); else link(td, part.text, part.url); });
             tr.appendChild(td);
+          } else if (b.notes && ci === b.notes.col && b.notes.rows[ri]) {  // final order 64: who ITU's report names
+            var tn = el("td", c); var who = el("span", b.notes.rows[ri]); who.className = "who"; tn.appendChild(who);
+            tr.appendChild(tn);
           } else tr.appendChild(el("td", c));
         });
         tb.appendChild(tr);

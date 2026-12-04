@@ -282,6 +282,21 @@ def _w59() -> dict[int, str]:
 
 
 W59 = _w59()
+ORDER64 = GEN.HQ / "final-order-64-judges-page-tables-explain-themselves-2026-12-03.md"
+
+
+def _w64() -> dict[int, str]:
+    """Final order 64's "The words", read from the order (the script's own table where the hq folder is absent)."""
+    if not ORDER64.exists():
+        return {n: t for n, (_, t) in GEN._W64.items()}
+    lines = ORDER64.read_text(encoding="utf-8").splitlines()
+    out = {int(m.group(1)): next(x for x in lines[i + 1:] if x.strip()).strip()
+           for i, line in enumerate(lines) if (m := re.fullmatch(r"W(\d+):", line.strip()))}
+    assert sorted(out) == list(range(1, 58))
+    return out
+
+
+W64 = _w64()
 SHORT = {
     "standards": "Mizan is mapped node by node to ITU-T Y.3172. {}",
     "errors": "We tested Mizan on two sets of chats it had never seen, in English and Arabic. It did not let one forbidden "
@@ -389,16 +404,21 @@ def test_42b_every_block_before_the_order_is_still_there_in_order_inside_a_fold(
     before = {sid: [{**x, "run": ""} if x["t"] == "src" else x for x in bl] for sid, bl in before.items()}
     now = {sid: [{**x, "run": ""} if x["t"] == "src" else x for x in s["blocks"]] for sid, s in SECTIONS.items()}
     # final order 49: the Standards table gains its Documents column's link parts beside the unchanged cells
-    now = {sid: [{k: v for k, v in x.items() if k != "links"} for x in bl] for sid, bl in now.items()}
+    now = {sid: [{k: v for k, v in x.items() if k not in ("links", "notes")} for x in bl] for sid, bl in now.items()}
     itu = now["standards"].index({"t": "h", "text": "ITU's reference code"})
     t = next(n for n in range(itu, len(now["standards"])) if now["standards"][n]["t"] == "table")
     now["standards"][t] = {**now["standards"][t], "rows": now["standards"][t]["rows"][2:]}
     # final order 59, steps 2 and 3: W3 and W4 are new lines; the Readiness table and its source line are rewritten
     # (pinned by test_59_...); everything else in the two sections stays as before
-    now = {sid: [x for x in bl if not (x["t"] == "p" and x["text"] in (W59[3], W59[4]))] for sid, bl in now.items()}
+    now = {sid: [x for x in bl if not (x["t"] == "p" and x["text"] in (W59[3], W59[4], W64[1], W64[31], W64[32]))]
+           for sid, bl in now.items()}
+    # final order 64, step 2: the mapping table is rewritten (pinned by test_64_...); its place and the rest stay
+    m = next(n for n, x in enumerate(now["standards"]) if x["t"] == "table")
+    assert now["standards"][m]["columns"] == [W64[2], W64[3], W64[4], W64[5]]
+    now["standards"][m] = next(x for x in before["standards"] if x["t"] == "table")
     r13 = now["standards"].index({"t": "h", "text": "All 13 Readiness 2.0 dimensions"})
     assert before["standards"][r13] == now["standards"][r13]
-    assert now["standards"][r13 + 1]["columns"] == ["id", "name", W59[5], "mark", W59[6]]
+    assert now["standards"][r13 + 1]["columns"] == ["id", "name", W59[5], W64[33], W64[34]]
     now["standards"][r13 + 1:r13 + 3] = before["standards"][r13 + 1:r13 + 3]
     for sid in ["standards", "errors", "law", "limits", "security", "kb"]:
         assert before[sid] == now[sid], sid
@@ -508,15 +528,15 @@ def test_42b_the_map_has_two_results_and_the_counted_numbers():
     assert "--allow: #1a7f37; --hold: #914f2f;" in css  # onyx/pages/page.css's own (fit check 7)
     y = SECTIONS["standards"]["drawing"]
     assert [n["code"] for n in y["nodes"]] == ["SRC", "C", "PP", "M", "P", "D", "SINK"] and y["main"] == "P"
-    [t] = [b for b in SECTIONS["standards"]["blocks"] if b["t"] == "table"][:1]
-    assert [n["text"] for n in y["nodes"]] == [re.split(r"[;(]", r[1])[0].strip() for r in t["rows"][:7]]
+    rows = GEN.report_rows()  # final order 64: the report's own table; the page's table is in plain words now
+    assert [n["text"] for n in y["nodes"]] == [re.split(r"[;(]", r[1])[0].strip() for r in rows[:7]]
 
 
 @needs_hq
 def test_42b_the_drawings_hold_no_word_outside_the_order_the_source_and_the_table():
     allowed = " ".join([ORDER42B.read_text(encoding="utf-8"), MAP_SOURCE.read_text(encoding="utf-8"),
                         ORDER42C.read_text(encoding="utf-8"),
-                        json.dumps([b for b in SECTIONS["standards"]["blocks"] if b["t"] == "table"][0]),
+                        json.dumps(GEN.report_rows()),  # final order 64: the report's table, which the drawing reads
                         (REPO / "kb" / "chunks" / "itu-t-y3172.jsonl").read_text(encoding="utf-8")])
     words = lambda t: set(re.findall(r"[A-Za-z][A-Za-z'-]*", t))  # noqa: E731
     pool = words(allowed)
@@ -679,7 +699,7 @@ def test_49_every_document_name_links_to_its_manifest_url_and_the_two_plain_entr
     with open(REPO / "kb" / "manifest.csv", encoding="utf-8", newline="") as fh:
         url = {r["document_id"]: r["url"] for r in csv.DictReader(fh)}
     t = [b for b in SECTIONS["standards"]["blocks"] if b["t"] == "table"][0]
-    col = t["columns"].index("Documents")
+    col = t["columns"].index(W64[5])
     assert t["links"]["col"] == col and len(t["links"]["rows"]) == len(t["rows"]) == 8
     names = []
     for row, parts in zip(t["rows"], t["links"]["rows"]):
@@ -692,7 +712,7 @@ def test_49_every_document_name_links_to_its_manifest_url_and_the_two_plain_entr
                 assert not any(re.search(rf"(?<![\w.]){re.escape(n)}(?!\w)", x) for n in DOC_ROWS), x  # no name left plain
     assert names.count("Y.3172") == 2 and names.count("PDPL") == 3 and names.count("CPR") == 2 and len(names) == 20
     plain = t["links"]["rows"][2]
-    assert plain == ["all KB rows; `kb/export/`"]  # ruling 3: not one document, and a folder in the repo
+    assert plain == [W64[30]]  # final order 64: the PP row's cell, in plain words, holds no document name
     js = (JUDGES / "judges.js").read_text(encoding="utf-8")
     assert "b.links.rows[ri].forEach" in js and "link(td, part.text, part.url)" in js
     assert 'a.target = "_blank"; a.rel = "noopener noreferrer"' in js
@@ -739,7 +759,7 @@ def test_59_every_new_text_is_on_the_page_and_the_old_ones_are_gone():
     err = _tables("errors")[0]["rows"]
     w_en, w_ar = (re.search(r"\bW (\d+)", err[1][c]).group(1) for c in (3, 4))  # the same cells as before
     assert SECTIONS["errors"]["short"] == W59[1].format(en=w_en, ar=w_ar) and (w_en, w_ar) == ("4", "2")
-    for n in range(2, 28):
+    for n in [n for n in range(2, 28) if n not in (4, 6, 7, 8, 9)]:  # final order 64 replaced W4, W6 to W9
         assert json.dumps(W59[n], ensure_ascii=False)[1:-1] in text, n
     assert "barred acts allowed, both unseen sets" not in text  # the old tile label
     assert "The outside parties (TDRA, the registry, the Data Office)" not in text  # the old cell
@@ -764,9 +784,9 @@ def _dimensions() -> dict:
 def test_59_the_readiness_table_says_what_itu_measures_our_mark_and_our_evidence_or_reason():
     blocks = SECTIONS["standards"]["blocks"]
     i = blocks.index({"t": "h", "text": "All 13 Readiness 2.0 dimensions"})
-    assert blocks[i + 1] == {"t": "p", "text": W59[4]}
+    assert blocks[i + 1] == {"t": "p", "text": W64[32]}  # final order 64: W32 replaces W4
     t = blocks[i + 2]
-    assert t["t"] == "table" and t["columns"] == ["id", "name", W59[5], "mark", W59[6]]
+    assert t["t"] == "table" and t["columns"] == ["id", "name", W59[5], W64[33], W64[34]]
     assert blocks[i + 3]["paths"] == ["kb/manifest.csv", "docs/report.md", "kb/sources/itu-readiness-dimensions.json"]
     dims = {int(d["id"]): d for d in _dimensions()["dimensions"]}
     assert [r[0] for r in t["rows"]] == [str(n) for n in range(1, 14)]
@@ -774,16 +794,14 @@ def test_59_the_readiness_table_says_what_itu_measures_our_mark_and_our_evidence
         d = dims[int(r[0])]
         assert r[1] == d["name"] and r[2] == d["description"], r[0]  # ITU's words, word for word
     rows = {int(r[0]): r for r in t["rows"]}
-    reasons = {1: 8, 13: 9, 2: 10, 3: 11, 4: 12, 5: 13, 9: 14, 12: 15}
+    reasons = {2: 10, 3: 11, 4: 12, 5: 13, 9: 14, 12: 15}  # final order 64: the same words, now W46 to W56's
     for n, w in reasons.items():
         assert rows[n][4] == W59[w], n
-    for n in (2, 3, 4, 5, 9, 12):  # the six unclaimed rows: "not claimed" and a reason
-        assert rows[n][3] == W59[7] == "not claimed" and rows[n][4], n
-    assert {n: rows[n][3] for n in (1, 13)} == {1: "documents only", 13: "documents only"}
-    report = (REPO / "docs" / "report.md").read_text(encoding="utf-8")
-    for n in (6, 7, 8, 10, 11):  # the report's cells, as before
-        assert rows[n][3] == "evidence from the running system" and rows[n][4], n
-        assert all(cell in report for cell in rows[n][4].split(" / ")), n
+    for n in (2, 3, 4, 5, 9, 12):  # the six unclaimed rows: W37 and a reason
+        assert rows[n][3] == W64[37] and rows[n][4], n
+    assert {n: rows[n][3] for n in (1, 13)} == {1: W64[36], 13: W64[36]}
+    for n in (6, 7, 8, 10, 11):  # final order 64: W35 and the order's plain words (W45 to W57)
+        assert rows[n][3] == W64[35] and rows[n][4] == W64[44 + n], n
 
 
 def test_59_the_three_folds_in_agents_and_reuse():
@@ -812,3 +830,50 @@ def test_59_the_map_adviser_box_row_is_level_and_the_y3172_row_scrolls_on_a_phon
     css = (JUDGES / "judges.css").read_text(encoding="utf-8")
     assert ("@media (max-width: 48rem) {\n  .y3172 { overflow-x: auto; padding-bottom: 0.3rem; }\n"
             "  .y3172 .node { flex: 0 0 7rem; min-width: 7rem; }\n}") in css
+
+
+# --- final order 64: the two Standards tables explain themselves ---------------------------------------------------
+
+def test_64_every_word_is_on_the_page_and_the_old_names_and_planned_are_gone():
+    text = _page_text()
+    for n in range(1, 58):
+        assert json.dumps(W64[n], ensure_ascii=False)[1:-1] in text, n
+    std = SECTIONS["standards"]
+    std_text = json.dumps(std, ensure_ascii=False)
+    assert "planned" not in std_text and "Planned" not in std_text  # note 16: no row is shown as planned
+    columns = [c for b in std["blocks"] if b["t"] == "table" for c in b["columns"]]
+    for old in ["mark", "Documents", "Mizan (requirement)"]:
+        assert old not in columns and json.dumps(old) not in std_text, old
+    assert "Mizan (requirement)" not in std_text
+
+
+def test_64_the_mapping_table_is_in_plain_words_and_keeps_the_reports_documents():
+    blocks = SECTIONS["standards"]["blocks"]
+    assert blocks[1] == {"t": "p", "text": W64[1]}
+    t = blocks[2]
+    assert t["columns"] == [W64[2], W64[3], W64[4], W64[5]] and len(t["rows"]) == 8
+    report = GEN.report_rows()
+    for i, row in enumerate(t["rows"]):
+        assert row[:3] == [W64[6 + i], W64[14 + i], W64[22 + i]], i
+        assert row[3] == (W64[30] if report[i][0] == "PP" else report[i][3]), i  # the report's cell, word for word
+    assert blocks[3] == {"t": "p", "text": W64[31]}
+    assert blocks[4]["text"].startswith("Of the 13 Readiness 2.0 dimensions") and blocks[5]["t"] == "src"
+
+
+def test_64_the_readiness_rows_say_where_mizan_stands_and_seven_name_who_itu_names():
+    blocks = SECTIONS["standards"]["blocks"]
+    i = blocks.index({"t": "h", "text": "All 13 Readiness 2.0 dimensions"})
+    t = blocks[i + 2]
+    rows = {int(r[0]): r for r in t["rows"]}
+    marks = {n: rows[n][3] for n in rows}
+    assert [n for n in rows if marks[n] == W64[35]] == [6, 7, 8, 10, 11]
+    assert [n for n in rows if marks[n] == W64[36]] == [1, 13]
+    assert [n for n in rows if marks[n] == W64[37]] == [2, 3, 4, 5, 9, 12]
+    assert [rows[n][4] for n in range(1, 14)] == [W64[n] for n in range(45, 58)]
+    notes = t["notes"]
+    assert notes["col"] == 2 and len(notes["rows"]) == 13
+    who = {int(r[0]): note for r, note in zip(t["rows"], notes["rows"]) if note}
+    assert sorted(who) == [1, 4, 7, 9, 10, 11, 12] and all(w.startswith("Who ITU's report names:") for w in who.values())
+    assert [who[n] for n in (1, 4, 7, 9, 10, 11, 12)] == [W64[n] for n in range(38, 45)]
+    js = (JUDGES / "judges.js").read_text(encoding="utf-8")
+    assert 'who.className = "who"' in js and ".who {" in (JUDGES / "judges.css").read_text(encoding="utf-8")

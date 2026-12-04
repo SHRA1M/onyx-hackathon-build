@@ -75,6 +75,7 @@ table.rules th:nth-child(1) { width: 17%; } table.rules th:nth-child(2) { width:
 ul.cell { margin: 0; padding-left: 1rem; }
 ul.cell li { margin: 0 0 0.35rem; }
 .gapline { font-size: 0.85rem; color: var(--muted); }
+.who { display: block; margin-top: 0.35rem; font-size: 0.85rem; color: var(--muted); }  /* final order 64 */
 .tag { font-size: 0.8rem; color: var(--muted); }
 .map .num { font-size: 13px; font-weight: 700; fill: #ffffff; }
 /* Final order 44 v2: the bar of four tabs, the same rules as onyx/pages/page.css. */

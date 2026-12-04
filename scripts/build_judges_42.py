@@ -186,6 +186,117 @@ def C(ref: str, line: int, text: str) -> str:
 
 W = {n: C(ORDER59, line, text) for n, (line, text) in _W59.items()}
 
+# Final order 64 (hq:final-order-64-judges-page-tables-explain-themselves-2026-12-03.md): the two Standards tables
+# explain themselves. Each text is copied from the order's "The words", by line.
+ORDER64 = "hq:final-order-64-judges-page-tables-explain-themselves-2026-12-03.md"
+_W64 = {
+    1: (76, "ITU's standard Y.3172 describes an AI system as a chain of seven steps, from where the data comes in"
+            ' to where the result goes out, plus a part that manages the steps and a safe place to test them. '
+            'Each row below is one step: what Mizan does there, which Readiness 2.0 item that shows, and which '
+            'rules apply at that step.'),
+    2: (80, 'Step (ITU Y.3172)'),
+    3: (84, 'What Mizan does at this step'),
+    4: (88, 'Readiness 2.0 item this shows'),
+    5: (92, 'Rules and standards that apply at this step'),
+    6: (96, 'SRC (source): where the data comes from'),
+    7: (100, 'C (collector): gathers the data'),
+    8: (104, 'PP (preprocessor): gets the data ready for the model'),
+    9: (108, 'M (model): the AI model'),
+    10: (112, 'P (policy): the rules applied to what the model produced'),
+    11: (116, 'D (distributor): sends the result where it must go'),
+    12: (120, 'SINK: where the result lands and is acted on'),
+    13: (124, 'MLFO and ML sandbox: the part that manages the steps, and the safe place to test them'),
+    14: (128, 'Two kinds of data come in: the law documents, and the events of each test story. Example: the TDRA '
+              'Consumer Protection Regulations, in English and Arabic. Every document is on a list with its web '
+              "address, a fingerprint of its file (its hash), its status and its language. A test story's events "
+              'carry facts, never answers. (SRC-1, SRC-2)'),
+    15: (132, 'Each AI agent has its own inbox. An agent sees a step only when that step is released to it, so no '
+              'agent reads what was not meant for it. (C-1)'),
+    16: (136, 'The law documents are cut into clauses, one piece per clause. Each agent can search only the '
+              'documents its role allows. Example: if the model cites a clause it was not given, the citation is '
+              'not accepted. (PP-1)'),
+    17: (140, "The AI model reads the customer's words in Arabic or English, proposes one action with the clause it"
+              ' rests on, and drafts the reply in both languages. The model sits behind one adapter, so it can be '
+              'swapped for another model. The model never decides. (M-1)'),
+    18: (144, "Checks written in plain code read the model's proposal against the rule clauses and give one of four"
+              ' verdicts: allow, hold until a named person acts, block, or not enough evidence. Example: a consumer'
+              ' complaint is held for a person (CPR 26.7.2). Every verdict names the clause it relied on, in '
+              'English and Arabic. (P-1, P-2)'),
+    19: (148, 'When a verdict needs a person, Mizan hands the case to a named staff member, with the deadline the '
+              'rule sets. Sending a step the test story did not name to the right desk is not built. (D-1, D-2)'),
+    20: (152, 'Every step is written to a log that anyone can replay later, without a key. Where no rule covers a '
+              'step, Mizan adds the case to its list of gaps in the rules. (SINK-1)'),
+    21: (156, 'Steps are released to the agents one stage at a time. Every run writes down the AI model, the '
+              'instructions given to it and the version of the checks, so the run can be repeated. The safe place '
+              'to test: the same test stories run with the checks on and with the checks off, on the same model, '
+              'and the tests run again on every change to the code. (MLFO-1, SB-1)'),
+    22: (160, '11 AI for Inclusion: the rules are held in Arabic wherever an Arabic text is published, and the '
+              'Arabic chats are tested and scored. Also 1 Data/Model Marketplace, in documents only.'),
+    23: (164, '7 Strategy Alignment: the operator, the regulator and the Data Office are separate agents in one '
+              'recorded test story (S5).'),
+    24: (168, "10 AI & Policies: what Mizan searches is the rule's own text, clause by clause."),
+    25: (172, '6 Human Interface: replies drafted in both languages, and a check between the draft and the '
+              'customer.'),
+    26: (176, '8 Collaboration with AI: the same test stories run with the checks on and with the checks off.'),
+    27: (180, '6 Human Interface: the staff member receives the case with the rule quoted in both languages. Y.3172'
+              ' has no outcome for handing a case to a person (gap 8).'),
+    28: (184, '10 AI & Policies: the list of gaps is an input for the people who write the rules.'),
+    29: (188, "Readiness 2.0's Standards factor: each run's setup is written down and can be repeated. Its Sandbox "
+              'factor: the same test stories with and without the checks, on the same model. Also 13 Digital '
+              'Infrastructure, in documents only.'),
+    30: (192, 'every document in the knowledge base (listed in the section "Knowledge base and search")'),
+    31: (196, 'The submitted report holds this table in its original short wording.'),
+    32: (200, 'Readiness 2.0 has 13 dimensions. No single system shows all of them. Each row says what ITU measures'
+              " and where Mizan stands today. Where ITU's report names who carries a dimension, the row says so in "
+              "the report's own words. Where we claim nothing, the row says why."),
+    33: (204, 'where Mizan stands today'),
+    34: (208, 'what you can see, or why we do not claim it'),
+    35: (212, 'Shown in the running system'),
+    36: (216, 'Shown in documents only'),
+    37: (220, 'Not claimed'),
+    38: (224, 'Who ITU\'s report names: "startups, business-to-business, or other types of value-providers" (page '
+              '18) and "data producers, data consumers" (page 19).'),
+    39: (228, 'Who ITU\'s report names: "local industry and researchers" (page 22) and "communities and the region" '
+              '(page 21).'),
+    40: (232, 'Who ITU\'s report names: "stakeholders such as industry, academia, and government entities" (page '
+              '24).'),
+    41: (236, 'Who ITU\'s report names: "AI experts, domain experts, and general users" (page 26).'),
+    42: (240, 'Who ITU\'s report names: "decision makers" and "policymakers and regulators" (page 28).'),
+    43: (244, 'Who ITU\'s report names: "Researchers and scientists" (page 29).'),
+    44: (248, 'Who ITU\'s report names: "whoever designs and aims to integrate AI techniques" (page 32) and '
+              '"countries or companies" (page 37).'),
+    45: (252, 'Mizan keeps a list of every law document it uses, with its web address, a fingerprint of its file '
+              '(its hash), its status and its language. Another team could reuse that list. No marketplace uses it,'
+              ' and nothing in the running system measures one. (kb/manifest.csv; SRC-2)'),
+    46: (256, 'Mizan is one service. It does not measure how easily new AI services are created.'),
+    47: (260, 'Mizan was built and tested in one field, telecom. Nothing was run across fields.'),
+    48: (264, 'Mizan is built from UAE law, in Arabic and English, but no operator uses it yet. There is no '
+              'adoption to measure.'),
+    49: (268, "Mizan runs on a made-up operator. It is not inside a real operator's daily work yet."),
+    50: (272, 'A customer can write in Arabic or English, and Mizan drafts its reply in both languages. A check '
+              'written in plain code stands between the draft and the customer. When a case goes to a staff member,'
+              ' the rule that sent it is quoted in English and Arabic. See the Customer page and the Staff page. '
+              '(M-1, D-1)'),
+    51: (276, 'In one recorded test story, the operator, the telecom regulator (TDRA) and the UAE Data Office are '
+              'played by separate AI agents, and each sees only the steps released to it. This is in the recorded '
+              'test chats, not in the live app. (C-1; story S5)'),
+    52: (280, "We ran the same test stories twice on the same AI model, once with Mizan's checks on and once with "
+              'them off. With the checks off, actions went through that should have been stopped or handed to a '
+              'person. With the checks on, the AI drafts, the code checks, and a person takes the cases the rules '
+              'keep for a person. The numbers are in the submitted report, under "What is different". (P-1, SB-1)'),
+    53: (284, 'Mizan trains no model, and it has no real users yet whose effect could be measured.'),
+    54: (288, "Mizan searches the rules clause by clause, so every answer rests on a rule's own words. Where no "
+              'rule covers a step, the case goes on a list of gaps, written for the people who make the rules. See '
+              'the section "Gaps in the law". (PP-1, SINK-1)'),
+    55: (292, 'Every rule is held in Arabic wherever an Arabic text is published. The Arabic chats are tested and '
+              'scored as their own runs, not as translations of the English ones. See the section "Dialect and '
+              'limits". (SRC-2)'),
+    56: (296, 'Mizan applies the same rules to every customer. Nothing was built for separate groups of users.'),
+    57: (300, 'Every run writes down the AI model, the instructions given to it and the version of the checks, so '
+              'the run can be repeated. Mizan measures no devices, networks or power. (MLFO-1)'),
+}
+W64 = {n: C(ORDER64, line, text) for n, (line, text) in _W64.items()}
+
 
 def check_copies() -> list[tuple[str, int, str]]:
     """Every copied text found word for word on its line. Returns the misses."""
@@ -298,7 +409,7 @@ DOC_NAMES = {"CPR v2.0 EN": "tdra-cpr-v2-en", "AR": "tdra-cpr-v2-ar", "CPR": "td
              "QoS v3.0": "qos-v3-en", "Y.3172": "itu-t-y3172", "Readiness 2.0": "itu-readiness-2-0",
              "IMDA": "imda-mgf-agentic-v1-5", "EU AI Act": "eu-ai-act-2026-07-27", "GDPR": "gdpr-art22",
              "COPPA": "coppa-16cfr312-5"}
-DOC_COLUMN = "Documents"
+DOC_COLUMN = W64[5]  # final order 64: the column's new name; the links stay as order 49 made them
 DOC_RE = re.compile(r"(?<![\w.])(" + "|".join(re.escape(n) for n in sorted(DOC_NAMES, key=len, reverse=True))
                     + r")(?![\w])")
 
@@ -331,16 +442,29 @@ def doc_links(t: dict) -> dict:
 
 # --- the sections ----------------------------------------------------------------------------------------------------
 
+def report_rows() -> list[list[str]]:
+    """The report's own mapping table (docs/report.md lines 60 to 67), copied cell by cell. The page's table is
+    rewritten in plain words (final order 64); the Y.3172 drawing still reads its node words from these rows."""
+    rep = "docs/report.md"
+    lines = lines_of(rep)
+    rows = []
+    for n in range(59, 67):  # lines 60 to 67 of the report: the eight node rows
+        cells = [c.strip() for c in lines[n].strip().strip("|").split("|")]
+        rows.append([C(rep, n + 1, cell) for cell in cells])
+    return rows
+
+
 def standards() -> list[dict]:
     rep = "docs/report.md"
     out = [h(C(rep, 56, "Mapping with ITU-T Y.3172, Readiness 2.0 Report, and domain-specific policies"))]
-    lines = lines_of(rep)
-    head = [c.strip() for c in lines[57].strip().strip("|").split("|")]
-    rows = []
-    for n in range(59, 67):  # lines 60 to 67 of the report: the eight node rows, copied cell by cell
-        cells = [c.strip() for c in lines[n].strip().strip("|").split("|")]
-        rows.append([C(rep, n + 1, cell) for cell in cells])
-    out.append(doc_links(table([C(rep, 58, c) for c in head], rows)))
+    # final order 64, step 2: W1 under the heading; columns W2 to W5; columns 1 to 3 are W6 to W29, row by row; column 4
+    # keeps the report's cell word for word (with order 49's links), except the PP row's, which becomes W30
+    rep_rows = report_rows()
+    _need([r[0] for r in rep_rows] == NODES + ["MLFO; ML sandbox"], "the report's eight node rows, in order")
+    rows = [[W64[6 + i], W64[14 + i], W64[22 + i], W64[30] if r[0] == "PP" else r[3]] for i, r in enumerate(rep_rows)]
+    out.append(p(W64[1]))
+    out.append(doc_links(table([W64[2], W64[3], W64[4], W64[5]], rows)))
+    out.append(p(W64[31]))
     out.append(p(C(rep, 69, "Of the 13 Readiness 2.0 dimensions, we claim five (6, 7, 8, 10, 11) with evidence from the "
                             "running system and two (1, 13) from documents only, with no running system behind them; "
                             "the other six we do not claim.")))
@@ -348,28 +472,26 @@ def standards() -> list[dict]:
 
     out.append(h(C(ORDER42, 46, "All 13 Readiness 2.0 dimensions")))
     dims, _ = readiness_file()
-    evidence = {6: [], 7: [], 8: [], 10: [], 11: [], 1: [], 13: []}
-    for row in rows:
-        cell = row[2]
-        for n in evidence:
-            if re.search(rf"(^|; and |; ){n} [A-Z]", cell) or (n == 13 and "and 13 Digital" in cell):
-                if cell not in evidence[n]:
-                    evidence[n].append(cell)
-    marks = {**{n: C(ORDER42, 46, "evidence from the running system") for n in (6, 7, 8, 10, 11)},
-             **{n: C(ORDER42, 46, "documents only") for n in (1, 13)}}
-    # final order 59, step 3: ITU's own description of each dimension; the six unclaimed rows say "not claimed" and why;
-    # rows 1 and 13 say in plain words what the report's rows say; rows 6, 7, 8, 10 and 11 keep the report's cells
-    reasons = {1: W[8], 13: W[9], 2: W[10], 3: W[11], 4: W[12], 5: W[13], 9: W[14], 12: W[15]}
-    _need(sorted(reasons) + sorted(n for n in marks if n not in reasons) == [1, 2, 3, 4, 5, 9, 12, 13, 6, 7, 8, 10, 11]
-          and len(dims["dimensions"]) == 13, "13 dimensions: 7 claimed, 6 not, each with its evidence or reason")
-    drows = []
+    # final order 64, step 3: where Mizan stands today (W35, W36, W37); what you can see, or why not (W45 to W57, by
+    # row); seven rows carry a line under ITU's description naming who ITU's report names (W38 to W44)
+    marks = {**{n: W64[35] for n in (6, 7, 8, 10, 11)}, **{n: W64[36] for n in (1, 13)},
+             **{n: W64[37] for n in (2, 3, 4, 5, 9, 12)}}
+    whos = dict(zip((1, 4, 7, 9, 10, 11, 12), (W64[n] for n in range(38, 45))))
+    _need(sorted(marks) == list(range(1, 14)) and len(dims["dimensions"]) == 13
+          and sum(1 for m in marks.values() if m in (W64[35], W64[36])) == 7
+          and sum(1 for m in marks.values() if m == W64[37]) == 6,
+          "13 dimensions: 7 with W35 or W36, 6 with W37")
+    drows, notes = [], []
     for d in dims["dimensions"]:
         n = int(d["id"])
-        last = reasons[n] if n in reasons else " / ".join(evidence[n])
+        last = W64[44 + n]
         _need(bool(last) and bool(d["description"]), f"dimension {n} has a description and a last cell")
-        drows.append([str(n), d["name"], d["description"], marks.get(n, W[7]), last])
-    out.append(p(W[4]))
-    out.append(table(["id", "name", W[5], "mark", W[6]], drows))
+        drows.append([str(n), d["name"], d["description"], marks[n], last])
+        notes.append(whos.get(n, ""))
+    out.append(p(W64[32]))
+    t = table(["id", "name", W[5], W64[33], W64[34]], drows)
+    t["notes"] = {"col": 2, "rows": notes}  # drawn as its own small line inside the cell (judges.js, class "who")
+    out.append(t)
     out.append(src("kb/manifest.csv", rep, "kb/sources/itu-readiness-dimensions.json"))
 
     out.append(h(C(ORDER42, 46, "The other ITU texts used")))
@@ -1225,9 +1347,10 @@ def folds(sid: str, blocks: list[dict], lead: list[int]) -> list[dict]:
 
 
 def y3172_drawing(blocks: list[dict]) -> dict:
-    """Drawing 1: the seven nodes from the Standards table, column 1 and the start of column 2; the full name from the
-    Y.3172 clause file where fit check 6 found one (SINK has none there)."""
-    rows = _table(blocks)["rows"]
+    """Drawing 1: the seven nodes from the report's mapping table, column 1 and the start of column 2; the full name
+    from the Y.3172 clause file where fit check 6 found one (SINK has none there). Final order 64: the page's table is
+    in plain words now, so the drawing reads the report's own rows, and does not change."""
+    rows = report_rows()
     text = json.loads((REPO / Y3172).read_text(encoding="utf-8").splitlines()[1])["text_en"]
     names = dict(re.findall(r"• (\w+) \(([a-z ]+)\)", text))
 
@@ -1581,6 +1704,7 @@ table.rules th:nth-child(1) { width: 17%; } table.rules th:nth-child(2) { width:
 ul.cell { margin: 0; padding-left: 1rem; }
 ul.cell li { margin: 0 0 0.35rem; }
 .gapline { font-size: 0.85rem; color: var(--muted); }
+.who { display: block; margin-top: 0.35rem; font-size: 0.85rem; color: var(--muted); }  /* final order 64 */
 .tag { font-size: 0.8rem; color: var(--muted); }
 .map .num { font-size: 13px; font-weight: 700; fill: #ffffff; }
 /* Final order 44 v2: the bar of four tabs, the same rules as onyx/pages/page.css. */
@@ -1689,6 +1813,9 @@ JS = """(function () {
             var td = el("td");
             b.links.rows[ri].forEach(function (part) { if (typeof part === "string") inline(td, part); else link(td, part.text, part.url); });
             tr.appendChild(td);
+          } else if (b.notes && ci === b.notes.col && b.notes.rows[ri]) {  // final order 64: who ITU's report names
+            var tn = el("td", c); var who = el("span", b.notes.rows[ri]); who.className = "who"; tn.appendChild(who);
+            tr.appendChild(tn);
           } else tr.appendChild(el("td", c));
         });
         tb.appendChild(tr);
