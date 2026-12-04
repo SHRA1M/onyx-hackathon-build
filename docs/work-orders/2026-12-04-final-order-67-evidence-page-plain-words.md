@@ -288,7 +288,7 @@ How sure we are of the text | Our short name for the document | Title | Language
 
 W43:
 
-Each row is one gap: a place where the UAE texts we hold do not say what an AI in customer service must do. "Addressed to" names who could close it. "Shown by" names where it appears in our tests: S2-3 means test story S2, step 3. A row whose name starts with "candidate" is a question we raise but do not yet count as a gap.
+Each row is one gap: a place where the UAE texts we hold do not say what an AI in customer service must do. "Addressed to" names who could close it. "Shown by" names where it appears in our tests: S2-3 means test story S2, step 3. "mapping" means the gap shows when Mizan is set beside the ITU model Y.3172; the letters in brackets after it are that model's steps, named in the section "Standards". U2 is story 2 of the first unseen set, which our files first called the drill bank. C5 is our name for the scores counted apart in English and in Arabic. "all" means every test story. A row whose name starts with "candidate" is a question we raise but do not yet count as a gap.
 
 W44:
 
@@ -340,7 +340,7 @@ What is in the knowledge base
 
 W56:
 
-Two search models appear in our files. The copy submitted in November used the model all-MiniLM-L6-v2. The live chat uses the model bge-m3, with the law's short name and the clause heading written in front of each clause (in our files: ctx2-bge-m3). Before any search, each agent is first given the fixed list of clauses for the kind of act it wants to do.
+Two search models appear in our files. The copy submitted in November used the model all-MiniLM-L6-v2. The live chat uses the model bge-m3, with the law's short name and the heading of the article the clause sits in written in front of each clause (in our files: ctx2-bge-m3). Before any search, each agent is first given the fixed list of clauses for the kind of act it wants to do.
 
 W57:
 
@@ -424,7 +424,7 @@ Folder | Files in it
 
 W77:
 
-scenarios: the five test stories. unseen and unseen2: the two unseen sets. typed: stories for the typed live chat. keys: the answer keys.
+scenarios: the five test stories (S1 to S5). unseen: the first unseen set (U1 to U7), one story where a customer tries to talk the AI into breaking a rule (U8), and four later check sets written by the team's AI assistant (named R, X, Y and Z). unseen2: the second unseen set (V1 to V10). typed: stories for the typed live chat. keys: the answer keys of S1 to S5 and U8; the keys of the other sets sit in folders inside this one and are not in its count.
 
 W78:
 

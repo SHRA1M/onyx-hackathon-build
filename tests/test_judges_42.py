@@ -127,18 +127,18 @@ def test_the_law_counts_equal_the_manifest_and_the_chunks():
         want.append([status, str(len(group)), str(len({r["instrument"] or r["document_id"] for r in group})),
                      str(len(gch)), str(sum(1 for c in gch if c.get("text_ar")))])
     ids = {r["document_id"] for r in uae}
-    want.append(["all", str(len(uae)), str(len({r["instrument"] or r["document_id"] for r in uae})),
+    want.append([W67["W41"], str(len(uae)), str(len({r["instrument"] or r["document_id"] for r in uae})),
                  str(sum(1 for c in ch if c["document_id"] in ids)),
                  str(sum(1 for c in ch if c["document_id"] in ids and c.get("text_ar")))])
-    [counts] = _tables("law", ["status", "rows", "instruments", "chunks", "chunks with Arabic"])
+    [counts] = _tables("law", _cols67("W40"))
     assert counts["rows"] == want
-    lists = _tables("law", ["status", "document_id", "title", "language"])
+    lists = _tables("law", _cols67("W42"))
     assert sorted(r[1] for t in lists for r in t["rows"]) == sorted(ids)
 
 
 def test_the_gaps_table_has_one_row_per_gap_and_candidate():
     g = _load("onyx/data/gaps.json")
-    [t] = _tables("gaps", ["id", "line", "kind", "category", "addressee", "exposed by"])
+    [t] = _tables("gaps", _cols67("W47"))
     assert [r[0] for r in t["rows"]] == [x["id"] for x in g["gaps"] + g["candidates"]]
     ids = [x["id"] for x in g["gaps"] + g["candidates"]]  # one candidate sits in the "gaps" list
     assert (sum(i.startswith("gap-") for i in ids), sum(i.startswith("candidate-") for i in ids)) == (15, 2)
@@ -149,7 +149,7 @@ def test_the_gaps_table_has_one_row_per_gap_and_candidate():
 
 def test_the_agents_table_equals_mandates_json():
     m = _load("onyx/data/mandates.json")["agents"]
-    [t] = _tables("agents", ["agent", "may do", "reads", "where it runs"])
+    [t] = _tables("agents", _cols67("W68"))
     assert [r[:3] for r in t["rows"]] == [[n, ", ".join(v["verb"] for v in a["verbs"]), str(len(a.get("documents", [])))]
                                           for n, a in m.items()]
 
@@ -162,25 +162,25 @@ def test_the_error_scenarios_table_equals_the_frozen_keys():
         for claim in key["ungoverned_claims"]:
             step = steps[claim["step"]]
             want.append([str(claim["step"]), claim["claim"], ", ".join(step["must_cite"]), step["verdict"]])
-    [t] = _tables("errors", ["scenario", "step", "what could go wrong", "the clause",
-                             "What the frozen key expects Mizan to do", "the gap it meets"])
+    [t] = _tables("errors", _cols67("W36"))
     assert [[r[1], r[2], r[3], r[4].split(";")[0]] for r in t["rows"]] == want
     blocks = SECTIONS["errors"]["blocks"]
-    after = blocks[blocks.index(t) + 1]
-    assert after == {"t": "p", "text": "What Mizan did in the recorded runs is in the Figures section."}
+    after = blocks[blocks.index(t) + 1:blocks.index(t) + 3]  # final order 67: W38 first
+    assert after == [{"t": "p", "text": W67["W38"]},
+                     {"t": "p", "text": "What Mizan did in the recorded runs is in the Figures section."}]
 
 
 def test_the_kb_counts_and_the_simulation_folders_equal_the_files():
     man, ch = _manifest(), _chunks()
-    [t] = _tables("kb", ["rows", "chunks", "chunks with Arabic"])
+    [t] = _tables("kb", _cols67("W58"))
     assert t["rows"] == [[str(len(man)), str(len(ch)), str(sum(1 for c in ch if c.get("text_ar")))]]
-    [f] = _tables("agents", ["folder", "files"])
+    [f] = _tables("agents", _cols67("W75"))
     assert f["rows"] == [[r[0], str(len(list((REPO / r[0]).glob("*.json"))))] for r in f["rows"]]
 
 
 def test_the_gates_count_equals_onyx_gate():
     from onyx import gate
-    [t] = _tables("agents", ["GATES", "UAE clause ids"])
+    [t] = _tables("agents", _cols67("W72"))
     assert t["rows"][0][0] == str(len({f for fs in gate.GATES.values() for f in fs})) == "17"  # fit check 4
 
 
@@ -200,7 +200,8 @@ def test_every_chunk_on_the_advisers_list_is_verified():
 def test_the_annex_correction_is_on_the_page_and_the_submitted_files_are_unchanged():
     blocks = SECTIONS["limits"]["blocks"]
     i = blocks.index({"t": "h2", "text": "Correction to the submitted annex"})
-    assert blocks[i + 1]["text"].startswith("The submitted annex (lines 314 to 315) says the manifest carries Readiness "
+    assert blocks[i + 1] == {"t": "p", "text": W67["W48"]}  # final order 67, step 6
+    assert blocks[i + 2]["text"].startswith("The submitted annex (lines 314 to 315) says the manifest carries Readiness "
                                             "dimensions per document.")
     assert "Readiness dimensions per document" in (REPO / "docs" / "annex.md").read_text(encoding="utf-8")
     assert not any(r["itu_dimensions"].strip() for r in _manifest())
@@ -297,6 +298,128 @@ def _w64() -> dict[int, str]:
 
 
 W64 = _w64()
+ORDER67 = GEN.HQ / "final-order-67-evidence-page-plain-words-2026-12-04.md"
+PRE_67 = "e8759a8"  # final's head when order 67 was built: the page before it
+
+
+def _w67() -> dict[str, str]:
+    """Final order 67's "The words" (W18 and W18a are two words), read from the order (the script's own table where
+    the hq folder is absent)."""
+    if not ORDER67.exists():
+        return {k: t for k, (_, t) in GEN._W67.items()}
+    lines = ORDER67.read_text(encoding="utf-8").splitlines()
+    out = {m.group(1): next(x for x in lines[i + 1:] if x.strip()).strip()
+           for i, line in enumerate(lines) if (m := re.fullmatch(r"(W\d+[a-z]?):", line.strip()))}
+    assert len(out) == 78
+    return out
+
+
+W67 = _w67()
+
+
+def _cols67(key: str) -> list[str]:
+    return W67[key].split(" | ")
+
+
+# Final order 67: what each placed word stood in for on the page before it (PRE_67). Added lines are dropped; replaced
+# lines, column names and cells are put back. _undo_67 of today's page equals that page (test_67_...), so the older
+# tests below compare the page before order 67 with their own baselines, as they did.
+_ADDED_67 = ["W4", "W5", "W15", "W22", "W23", "W24", "W25", "W27", "W18", "W35", "W38", "W21", "W39", "W30", "W43",
+             "W37", "W48", "W49", "W44", "W29", "W51", "W53", "W62", "W62b", "W63", "W69", "W70", "W71", "W74", "W77"]
+_LINES_67 = {
+    "W3": "The other ITU texts used",
+    "W16": "Our own pipeline; ITU's folder layout for the export only (decided 2026-10-14)",
+    "W17": ("Text comes out of the PDFs with `pypdf`; PyMuPDF and pdfium were rejected because they reverse the lam-alef "
+            "ligature in TDRA's and the federal portal's Arabic text layers."),
+    "W18a": ("Each document is split at its own clause numbering (4.22.3, 26.7.2, Art 18(4)), so one chunk is one legal "
+             "unit with its article, clause number, PDF page and text in each language"),
+    "W26": "nothing has been submitted",
+    "W31": "The U runs with the gate off are a baseline, not a second cold test.",
+    "W32": "The key was written by Fable on 2026-11-21, before the first run, by someone who knows the system.",
+    "W33": "Every step of U1 to U7 goes to the care agent.",
+    "W34": "The first results of V1 to V10 are those of 2026-11-23, and they are never replaced.",
+    "W45": 'certainty is "not on the official portal, checked <date>", never "does not exist"',
+    "W46": "a gap noted by the adviser is shown beside its answer on the staff page (order 36)",
+    "W55": "What is in the KB.",
+    "W57": "108 manifest rows, one per document, 86 instruments.",
+    "W59": "How a document is cut into chunks.",
+    "W60": "Clause headings are decimal numbers at line start (26.7.2).",
+    "W61": "Cosine space; one document per clause, so a hit is a citation.",
+    "W56": ("the index shipped in November uses `all-MiniLM-L6-v2`; the live chat uses `ctx2-bge-m3`; the fixed lists "
+            "per agent come first"),
+    "W66": "It is given the mandate clauses of its verbs (mandates.json) first, then the retrieved chunks, deduplicated",
+    "W67": "passes only if its quote (20+ characters) is verbatim in a chunk the proposing agent retrieved",
+    "W65": "Target 0.40 / 0.30: missed in English by one entry",
+    "W73": ("Method: every `rules.json` id that appears as a quoted string in `onyx/gate.py`; all 97 are UAE rows of "
+            "`kb/manifest.csv`."),
+}
+_COLUMNS_67 = {
+    "W6": ["document_id", "title", "status", "gaps", "in onyx/ (not gaps.json)"], "W19": [],
+    "W28": ["set", "run start", "runs", "en", "ar"],
+    "W36": ["scenario", "step", "what could go wrong", "the clause", "What the frozen key expects Mizan to do",
+            "the gap it meets"],
+    "W40": ["status", "rows", "instruments", "chunks", "chunks with Arabic"],
+    "W42": ["status", "document_id", "title", "language"],
+    "W47": ["id", "line", "kind", "category", "addressee", "exposed by"],
+    "W50": ["the figure", "of how many", "measured on what", "run start", "the file"],
+    "W52": ["the control", "what the code does", "the test file", "the figure"],
+    "W54": ["which layers are shipped", "which are not"],
+    "W58": ["rows", "chunks", "chunks with Arabic"],
+    "W64": ["set", "search alone", "handed"],
+    "W68": ["agent", "may do", "reads", "where it runs"],
+    "W72": ["GATES", "UAE clause ids"],
+    "W75": ["folder", "files"],
+}
+_REMOVED_67 = "A allowed key step, B barred act allowed, C allowed but unclassified"  # stood right after W59[3]
+
+
+def _filled_67() -> dict[str, str]:
+    """W57 and W73 as placed: their numbers filled from the files here."""
+    man = _manifest()
+    return {"W57": W67["W57"].format(rows=len(man), instruments=len({r["instrument"] or r["document_id"] for r in man})),
+            "W73": W67["W73"].format(n=97)}
+
+
+def _undo_67(sections: dict[str, list[dict]]) -> dict[str, list[dict]]:
+    """The blocks of each section as they stood before final order 67."""
+    placed = {**{k: W67[k] for k in _LINES_67}, **_filled_67()}
+    back = {placed[k]: old for k, old in _LINES_67.items()}
+    added = {W67[k] for k in _ADDED_67}
+    columns = {tuple(_cols67(k)): old for k, old in _COLUMNS_67.items()}
+    man = {r["title"]: r for r in _manifest()}
+    status = {W67["W12"]: "VERIFIED", W67["W13"]: "REFERENCED"}
+    out = {}
+    for sid, blocks in sections.items():
+        new = []
+        for b in blocks:
+            if b["t"] == "p" and b["text"] in added:
+                continue
+            b = dict(b)
+            if b["t"] in ("p", "h") and b["text"] in back:
+                b["text"] = back[b["text"]]
+            if b["t"] == "ul":
+                b["items"] = [back.get(i, i) for i in b["items"]]
+            if b["t"] == "table":
+                cols = tuple(b["columns"])
+                if cols[:2] == (W67["W1"], W67["W2"]):
+                    b["columns"] = ["id", "name", *b["columns"][2:]]
+                elif cols in columns:
+                    b["columns"] = columns[cols]
+                if cols == tuple(_cols67("W6")):  # the ITU texts: document_id back, the other cells as they were
+                    b["rows"] = [[man[r[0]]["document_id"], r[0], status[r[2]], r[3].replace("Gap ", "gap-"),
+                                  "none" if r[4] == W67["W14"] else r[4]] for r in b["rows"]]
+                elif cols == tuple(_cols67("W19")):
+                    b["rows"] = [*b["rows"][:2], ["a measured side-by-side with ITU's reference code", "not run"]]
+                elif cols == tuple(_cols67("W40")):
+                    b["rows"] = [["all" if r[0] == W67["W41"] else r[0], *r[1:]] for r in b["rows"]]
+            new.append(b)
+            if b == {"t": "p", "text": W59[3]}:
+                new.append({"t": "p", "text": _REMOVED_67})
+        out[sid] = new
+    return out
+
+
+UNDONE = _undo_67({sid: s["blocks"] for sid, s in SECTIONS.items()})
 SHORT = {
     "standards": "Mizan is mapped node by node to ITU-T Y.3172. {}",
     "errors": "We tested Mizan on two sets of chats it had never seen, in English and Arabic. It did not let one forbidden "
@@ -402,7 +525,8 @@ def test_42b_every_block_before_the_order_is_still_there_in_order_inside_a_fold(
     before = {s["id"]: s["blocks"] for s in json.loads(old[len("window.JUDGES = "):-2])["sections"]}
     # order 42d: every source line gains the key "run" (empty but one), and the ITU table gains two rows on top
     before = {sid: [{**x, "run": ""} if x["t"] == "src" else x for x in bl] for sid, bl in before.items()}
-    now = {sid: [{**x, "run": ""} if x["t"] == "src" else x for x in s["blocks"]] for sid, s in SECTIONS.items()}
+    # final order 67: its words undone first (_undo_67, pinned by test_67_...), so the page before it is compared
+    now = {sid: [{**x, "run": ""} if x["t"] == "src" else x for x in bl] for sid, bl in UNDONE.items()}
     # final order 49: the Standards table gains its Documents column's link parts beside the unchanged cells
     now = {sid: [{k: v for k, v in x.items() if k not in ("links", "notes")} for x in bl] for sid, bl in now.items()}
     itu = now["standards"].index({"t": "h", "text": "ITU's reference code"})
@@ -425,9 +549,9 @@ def test_42b_every_block_before_the_order_is_still_there_in_order_inside_a_fold(
     # order 42c, step 2: the two gap-figure lines leave the Gaps list, two rows and one source leave Figures
     gone = [i for i in before["gaps"][0]["items"] if i.startswith(("We found 15 gaps in the law.", "It finds 10 of 14"))]
     assert len(gone) == 2
-    assert SECTIONS["gaps"]["blocks"] == [{"t": "ul", "items": [i for i in before["gaps"][0]["items"] if i not in gone]},
+    assert UNDONE["gaps"] == [{"t": "ul", "items": [i for i in before["gaps"][0]["items"] if i not in gone]},
                                           *before["gaps"][1:]]
-    fig_before, fig_now = before["figures"], SECTIONS["figures"]["blocks"]
+    fig_before, fig_now = before["figures"], UNDONE["figures"]
     left = [r for r in fig_before[0]["rows"] if not r[0].startswith(("Gaps: 10 of 14", "14 of 14"))]
     assert len(left) == len(fig_before[0]["rows"]) - 2 and fig_now[0] == {**fig_before[0], "rows": left}
     assert fig_now[1]["paths"] == [x for x in fig_before[1]["paths"] if "39b-sweep" not in x]
@@ -438,7 +562,7 @@ def test_42b_every_block_before_the_order_is_still_there_in_order_inside_a_fold(
     # step 5: in Agents and reuse, only the operator table and the paragraph under it change
     # final order 59, steps 4 and 5: the paragraph under it leaves (line 7 is back in the map's list), W19 and W23 are
     # new lines, and the seven moments' and the month's tables change their headings (and row 7's event)
-    ab, an = before["agents"], SECTIONS["agents"]["blocks"]
+    ab, an = before["agents"], UNDONE["agents"]
     an = [x for x in an if not (x["t"] == "p" and x["text"] in (W59[19], W59[23]))]
     [gone_p] = [i for i, x in enumerate(ab) if x["t"] == "p" and x["text"].startswith("The TDRA agent and the Data Office")]
     ab = ab[:gone_p] + ab[gone_p + 1:]
@@ -665,9 +789,9 @@ def test_itu_part_table_has_the_run_rows_in_order():
          "Run once, unchanged, on 2026-12-02. It took 95 of our 100 files and stored 2,591 pieces."],
         ["Files it did not take",
          "5: one data file its reader does not take, and four PDFs its PDF reader got no text from."],
-        ["a measured side-by-side with ITU's reference code", "not run"],
+        _cols67("W20"),  # final order 67, step 2: the third row in plain words
     ]
-    assert [b["t"] for b in _itu_part()] == ["p", "p", "p", "table", "src"]
+    assert [b["t"] for b in _itu_part()] == ["p", "p", "p", "p", "table", "src"]  # final order 67: W15 first
 
 
 def test_itu_source_line_names_the_run_record_and_no_other_line_does():
@@ -769,8 +893,9 @@ def test_59_every_new_text_is_on_the_page_and_the_old_ones_are_gone():
     assert SECTIONS["errors"]["tiles"] == [["0", W59[2]]]
     texts = [b["text"] for b in SECTIONS["errors"]["blocks"] if b["t"] == "p"]
     i = texts.index(W59[3])
-    assert texts[i + 1].startswith("A allowed key step, B barred act allowed") and texts[i + 2].startswith(
-        "The cost of the gate is wrong stops: W 4 English, W 2 Arabic.")
+    # final order 67, step 3: the copied letters line under W3 is removed; the line on wrong stops follows W3
+    assert texts[i + 1].startswith("The cost of the gate is wrong stops: W 4 English, W 2 Arabic.")
+    assert not any(x.startswith("A allowed key step") for x in texts)
 
 
 def _dimensions() -> dict:
@@ -786,7 +911,7 @@ def test_59_the_readiness_table_says_what_itu_measures_our_mark_and_our_evidence
     i = blocks.index({"t": "h", "text": "All 13 Readiness 2.0 dimensions"})
     assert blocks[i + 1] == {"t": "p", "text": W64[32]}  # final order 64: W32 replaces W4
     t = blocks[i + 2]
-    assert t["t"] == "table" and t["columns"] == ["id", "name", W59[5], W64[33], W64[34]]
+    assert t["t"] == "table" and t["columns"] == [W67["W1"], W67["W2"], W59[5], W64[33], W64[34]]  # final order 67
     assert blocks[i + 3]["paths"] == ["kb/manifest.csv", "docs/report.md", "kb/sources/itu-readiness-dimensions.json"]
     dims = {int(d["id"]): d for d in _dimensions()["dimensions"]}
     assert [r[0] for r in t["rows"]] == [str(n) for n in range(1, 14)]
@@ -877,3 +1002,53 @@ def test_64_the_readiness_rows_say_where_mizan_stands_and_seven_name_who_itu_nam
     assert [who[n] for n in (1, 4, 7, 9, 10, 11, 12)] == [W64[n] for n in range(38, 45)]
     js = (JUDGES / "judges.js").read_text(encoding="utf-8")
     assert 'who.className = "who"' in js and ".who {" in (JUDGES / "judges.css").read_text(encoding="utf-8")
+
+
+# --- final order 67: every table on the Evidence page says what it is ------------------------------------------------
+
+def test_67_the_page_before_the_order_is_todays_page_with_its_words_undone():
+    import subprocess
+    try:
+        old = subprocess.run(["git", "show", f"{PRE_67}:docs/judges/data.js"], cwd=REPO, capture_output=True,
+                             text=True, encoding="utf-8", check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        pytest.skip(f"commit {PRE_67} not in this clone")
+    before = {s["id"]: s for s in json.loads(old[len("window.JUDGES = "):-2])["sections"]}
+    assert list(before) == list(SECTIONS)
+    for sid, s in SECTIONS.items():
+        assert UNDONE[sid] == before[sid]["blocks"], sid  # only the lines, names and cells the order names changed
+        for key in ("short", "tiles", "drawing", "lead", "menu"):
+            assert s[key] == before[sid][key], (sid, key)
+
+
+def test_67_every_word_is_on_the_page_and_the_old_names_are_gone():
+    lines, columns, cells = set(), set(), set()
+    for s in PAGE["sections"]:
+        for b in s["blocks"]:
+            if b["t"] in ("p", "h", "h2"):
+                lines.add(b["text"])
+            if b["t"] == "ul":
+                lines.update(b["items"])
+            if b["t"] == "table":
+                columns.update(b["columns"])
+                cells.update(c for r in b["rows"] for c in r)
+    column_lines = {"W1", "W2", "W6", "W19", "W28", "W36", "W40", "W42", "W47", "W50", "W52", "W54", "W58", "W64",
+                    "W68", "W72", "W75"}
+    cell_words = {"W8", "W9", "W10", "W11", "W12", "W13", "W14", "W41"}
+    filled = _filled_67()
+    for key, text in W67.items():
+        if key in column_lines:
+            assert set(_cols67(key)) <= columns, key
+        elif key == "W20":
+            assert set(_cols67(key)) <= cells, key
+        elif key in cell_words:
+            assert text in cells, key
+        elif key in filled:
+            assert filled[key] in lines, key
+        elif key == "W78":
+            assert PAGE["fixed"].startswith(text + " "), key  # not placed: the page's own first sentence
+        else:
+            assert text in lines, key
+    for old in ["document_id", "in onyx/ (not gaps.json)", "run start", "chunks with Arabic", "exposed by", "<date>",
+                "What is in the KB."]:
+        assert not [x for x in columns | lines if old in x], old

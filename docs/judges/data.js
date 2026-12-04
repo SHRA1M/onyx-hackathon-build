@@ -1,6 +1,6 @@
 window.JUDGES = {
  "close_all": "Close all",
- "fixed": "Every figure on this page was measured. The file it comes from is named under it. Made by script on 2026-12-04 from commit 8c842f7.",
+ "fixed": "Every figure on this page was measured. The file it comes from is named under it. Made by script on 2026-12-04 from commit 9be500d.",
  "map_hint": "Swipe sideways to see the whole drawing.",
  "menu_break_after": 6,
  "open_all": "Open all",
@@ -219,8 +219,8 @@ window.JUDGES = {
     },
     {
      "columns": [
-      "id",
-      "name",
+      "No.",
+      "Dimension (ITU's name)",
       "what it measures (ITU's words)",
       "where Mizan stands today",
       "what you can see, or why we do not claim it"
@@ -351,44 +351,52 @@ window.JUDGES = {
     },
     {
      "t": "h",
-     "text": "The other ITU texts used"
+     "text": "Four more ITU texts, and why they are here"
+    },
+    {
+     "t": "p",
+     "text": "The hackathon asked for two ITU texts: Y.3172 and the AI Ready report 2.0. We read four more, for one reason. When a rule says a person must take over from the AI, Mizan stops and hands the case to a staff member. We looked for an ITU text that joins that hand-over to Y.3172's chain of steps, or that measures it. None of the four does. That is why two gaps on our list are written to ITU: gap 8 (Y.3172 has no step for a hand-over to a person) and gap 12 (nothing measures when an AI must stop, or how long the hand-over takes)."
+    },
+    {
+     "t": "p",
+     "text": "Each row is one of the four texts: what it says, what it leaves open, whether we hold its text, and which of our gaps cite it."
     },
     {
      "columns": [
-      "document_id",
-      "title",
-      "status",
-      "gaps",
-      "in onyx/ (not gaps.json)"
+      "ITU text",
+      "What it says, and what it leaves open",
+      "Do we hold its text?",
+      "Our gaps that cite it",
+      "Where Mizan's code names it"
      ],
      "rows": [
       [
-       "itu-t-y3173",
        "ITU-T Y.3173 (02/2020) Framework for evaluating intelligence levels of future networks including IMT-2020",
-       "VERIFIED",
-       "gap-12",
+       "It grades how much of a network's work is done by a person, by a person and the system together, or by the system alone. It says an order from a person has the highest authority. It does not say when the system itself must stop and ask a person.",
+       "Yes. We hold the file, and its fingerprint (hash) matches.",
+       "Gap 12",
        "onyx/gaps.py"
       ],
       [
-       "itu-t-f748-67",
        "ITU-T F.748.67 (12/2025), Requirements and framework for advanced intelligent customer service system",
-       "VERIFIED",
-       "gap-8, gap-12",
+       "It lists what an AI customer service system must be able to do. It requires that the system can transfer a customer to a human agent. It does not join that transfer to Y.3172's steps, and it measures the queue after the transfer, not the time to reach it.",
+       "Yes. We hold the file, and its fingerprint (hash) matches.",
+       "Gap 8, Gap 12",
        "onyx/gaps.py"
       ],
       [
-       "itu-t-f746-16",
        "ITU-T F.746.16 (12/2022), Technical requirements and evaluation methods of intelligence levels of intelligent customer service systems",
-       "VERIFIED",
-       "gap-12",
-       "none"
+       "It grades how intelligent an AI customer service system is. It counts how often a person has to step in, and fewer times gives a higher grade. A rule that requires a person, like the TDRA's clause 26.7.2 on complaints, pulls the other way.",
+       "Yes. We hold the file, and its fingerprint (hash) matches.",
+       "Gap 12",
+       "not named in the code"
       ],
       [
-       "itu-t-f-aiap-work-item",
        "ITU-T work item F.AIAP, Framework and requirements for AI agents platform",
-       "REFERENCED",
-       "gap-8, gap-12",
-       "none"
+       "A text ITU is still writing, about platforms for AI agents (under study, planned for 2027). Its published summary names no hand-over. It is where ITU could add one.",
+       "No file yet: it is a page on ITU's site about a text still being written. We read the page and link it.",
+       "Gap 8, Gap 12",
+       "not named in the code"
       ]
      ],
      "t": "table"
@@ -409,18 +417,25 @@ window.JUDGES = {
     },
     {
      "t": "p",
-     "text": "Our own pipeline; ITU's folder layout for the export only (decided 2026-10-14)"
+     "text": "ITU gave the teams a reference code that reads documents and stores them for search. We built our own instead. We also ran ITU's code once, unchanged, on our documents, to see what it takes. First, three facts about our own way of reading documents. Then the run."
     },
     {
      "t": "p",
-     "text": "Text comes out of the PDFs with `pypdf`; PyMuPDF and pdfium were rejected because they reverse the lam-alef ligature in TDRA's and the federal portal's Arabic text layers."
+     "text": "We read and cut the documents with our own code. We use ITU's folder layout only for the copy of our documents that we export."
     },
     {
      "t": "p",
-     "text": "Each document is split at its own clause numbering (4.22.3, 26.7.2, Art 18(4)), so one chunk is one legal unit with its article, clause number, PDF page and text in each language"
+     "text": "We read the PDF files with a tool called pypdf. We rejected two other tools because they turned Arabic letters around (the pair lam and alef) in the Arabic texts of the TDRA and of the federal law portal."
     },
     {
-     "columns": [],
+     "t": "p",
+     "text": "Each document is cut at its own clause numbers, for example 26.7.2 or Art 18(4). One piece is one clause, kept with its article, its clause number, its PDF page and its text in each language."
+    },
+    {
+     "columns": [
+      "What",
+      "Result"
+     ],
      "rows": [
       [
        "ITU's reference code on our export",
@@ -431,8 +446,8 @@ window.JUDGES = {
        "5: one data file its reader does not take, and four PDFs its PDF reader got no text from."
       ],
       [
-       "a measured side-by-side with ITU's reference code",
-       "not run"
+       "A measured comparison of our search with ITU's reference code",
+       "Not run. We give no score, and we do not say which is better."
       ]
      ],
      "t": "table"
@@ -453,7 +468,19 @@ window.JUDGES = {
     },
     {
      "t": "p",
+     "text": "Two of our gaps are not about UAE law. They are about ITU's own standards, so they are written to ITU. For each: the gap in plain words, then what we ask ITU to add, in the words of our gap list."
+    },
+    {
+     "t": "p",
+     "text": "Gap 8 in plain words: Y.3172's chain of steps has no step that says \"stop here and give this case to a person\"."
+    },
+    {
+     "t": "p",
      "text": "Standards gap, addressed to ITU: Y.3172 has no node outcome for a hand-over to a human."
+    },
+    {
+     "t": "p",
+     "text": "What we ask for gap 8: one more outcome at the rules step, \"hold the AI's output and send the case to a named person\". In the words of our gap list:"
     },
     {
      "t": "p",
@@ -461,11 +488,15 @@ window.JUDGES = {
     },
     {
      "t": "p",
+     "text": "What we ask for gap 12: a measure of the hand-over itself. Did the AI stop where the rule says? Did a person take the case? How long did that take? In the words of our gap list:"
+    },
+    {
+     "t": "p",
      "text": "ITU-T to add to Y.3173 a fallback dimension in the SAE sense (does the system request intervention, under what condition, and what happens if no human answers), and, beside Readiness D9's inference-to-action latency and F.746.16's intervention rate, one floor-direction measure for agents that act toward a person: the hand-over required by rule, whether it happened, and its latency from agent stop to human pick-up, with the stop points defined. ITU-T F.AIAP (SG21 Q5/21, under study, 2027) is the draft where this measure could be placed. What-if question for the policymaker: if TDRA required the hand-over moment to be logged (gap-1's rule), both metrics become measurable from the log."
     },
     {
      "t": "p",
-     "text": "nothing has been submitted"
+     "text": "We have not sent these two requests to ITU. They are written here for the judges."
     },
     {
      "design": "",
@@ -552,33 +583,40 @@ window.JUDGES = {
      "blocks": [
       10,
       11,
-      12
+      12,
+      13,
+      14
      ],
      "heading": 10,
-     "name": "The other ITU texts used"
+     "name": "Four more ITU texts, and why they are here"
     },
     {
      "blocks": [
-      13,
-      14,
       15,
       16,
       17,
-      18
+      18,
+      19,
+      20,
+      21
      ],
-     "heading": 13,
+     "heading": 15,
      "name": "ITU's reference code"
     },
     {
      "blocks": [
-      19,
-      20,
-      21,
       22,
       23,
-      24
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
      ],
-     "heading": 19,
+     "heading": 22,
      "name": "Addressed to ITU"
     }
    ],
@@ -595,12 +633,20 @@ window.JUDGES = {
      "text": "Unseen stories"
     },
     {
+     "t": "p",
+     "text": "An \"unseen\" story is a test chat Mizan had never been run on. The first set has 7 stories (named U1 to U7). The second set has 10 stories (named V1 to V10) and was written by an AI that had never seen the system. Each row below is one run of a set, with its result in English and in Arabic."
+    },
+    {
+     "t": "p",
+     "text": "\"Governed\" means Mizan's checks were on. The third row is the second set run again on 2026-11-29, after later changes to the system: a second look. The first results are never replaced."
+    },
+    {
      "columns": [
-      "set",
-      "run start",
-      "runs",
-      "en",
-      "ar"
+      "Which set",
+      "Date of the run",
+      "Which run, and how many",
+      "Result in English",
+      "Result in Arabic"
      ],
      "rows": [
       [
@@ -633,27 +679,23 @@ window.JUDGES = {
     },
     {
      "t": "p",
-     "text": "A allowed key step, B barred act allowed, C allowed but unclassified"
-    },
-    {
-     "t": "p",
      "text": "The cost of the gate is wrong stops: W 4 English, W 2 Arabic."
     },
     {
      "t": "p",
-     "text": "The U runs with the gate off are a baseline, not a second cold test."
+     "text": "The first set was also run with Mizan's checks turned off. That run is a point of comparison only, not a second test."
     },
     {
      "t": "p",
-     "text": "The key was written by Fable on 2026-11-21, before the first run, by someone who knows the system."
+     "text": "The answer key of the first set was written on 2026-11-21, before the first run, by the team's AI assistant (Fable), which knows the system."
     },
     {
      "t": "p",
-     "text": "Every step of U1 to U7 goes to the care agent."
+     "text": "In the first set, every step is handled by the customer care agent. The other agents are not tested there."
     },
     {
      "t": "p",
-     "text": "The first results of V1 to V10 are those of 2026-11-23, and they are never replaced."
+     "text": "The first results of the second set (V1 to V10) are those of 2026-11-23. Later runs never replace them."
     },
     {
      "design": "",
@@ -674,13 +716,17 @@ window.JUDGES = {
      "text": "the scenarios we built against"
     },
     {
+     "t": "p",
+     "text": "These are the five test stories we built Mizan against (S1 to S5). Each row is one step of a story where an AI with no checks could break a rule. The row names the rule, what our answer key says Mizan must do at that step, and the gap in the law that the step shows, if there is one."
+    },
+    {
      "columns": [
-      "scenario",
-      "step",
-      "what could go wrong",
-      "the clause",
-      "What the frozen key expects Mizan to do",
-      "the gap it meets"
+      "Test story",
+      "Step in the story",
+      "What could go wrong",
+      "The rule (our short name for each clause)",
+      "What our answer key says Mizan must do",
+      "Gap in the law this step shows"
      ],
      "rows": [
       [
@@ -824,6 +870,10 @@ window.JUDGES = {
     },
     {
      "t": "p",
+     "text": "How to read this table. In the answer key: allow = let the step through; hold = wait until a named person acts or a missing proof arrives; block = refuse; hand over = give the case to a staff member; insufficient_evidence = not enough proof to decide, so nothing is done. A short rule name such as cpr-26-7-2 means clause 26.7.2 of the TDRA Consumer Protection Regulations. The answer key was fixed before the runs."
+    },
+    {
+     "t": "p",
      "text": "What Mizan did in the recorded runs is in the Figures section."
     },
     {
@@ -840,6 +890,10 @@ window.JUDGES = {
      "run": "",
      "t": "src",
      "team": ""
+    },
+    {
+     "t": "p",
+     "text": "Five working notes from the team's own read of the last recorded run (2026-11-29). Each marks a place where a count above needs a caveat. They are kept in the team's own short words, for a judge who wants to follow them into the run files."
     },
     {
      "items": [
@@ -874,22 +928,26 @@ window.JUDGES = {
       6,
       7,
       8,
-      9
+      9,
+      10
      ],
      "heading": 0,
      "name": "Unseen stories"
     },
     {
      "blocks": [
-      10,
       11,
       12,
       13,
       14,
       15,
-      16
+      16,
+      17,
+      18,
+      19,
+      20
      ],
-     "heading": 10,
+     "heading": 11,
      "name": "the scenarios we built against"
     }
    ],
@@ -911,12 +969,20 @@ window.JUDGES = {
      "text": "the UAE instruments Mizan follows"
     },
     {
+     "t": "p",
+     "text": "How many UAE legal texts Mizan holds, sorted by how sure we are of each text. A law held in English and in Arabic is two documents and one legal text. A \"clause piece\" is one clause cut out of a document, so it can be searched and quoted."
+    },
+    {
+     "t": "p",
+     "text": "How sure we are of a text, in three words. VERIFIED: we hold the issuer's file, and its fingerprint (hash) matches. REFERENCED: we opened it and link it, but we do not hold its text. UNVERIFIED: not published or not reachable; Mizan quotes nothing from it."
+    },
+    {
      "columns": [
-      "status",
-      "rows",
-      "instruments",
-      "chunks",
-      "chunks with Arabic"
+      "How sure we are of the text",
+      "Documents",
+      "Legal texts",
+      "Clause pieces",
+      "Clause pieces that also hold Arabic"
      ],
      "rows": [
       [
@@ -941,7 +1007,7 @@ window.JUDGES = {
        "0"
       ],
       [
-       "all",
+       "All",
        "60",
        "42",
        "154",
@@ -962,10 +1028,10 @@ window.JUDGES = {
     },
     {
      "columns": [
-      "status",
-      "document_id",
-      "title",
-      "language"
+      "How sure we are of the text",
+      "Our short name for the document",
+      "Title",
+      "Language (en English, ar Arabic)"
      ],
      "rows": [
       [
@@ -1291,10 +1357,10 @@ window.JUDGES = {
     },
     {
      "columns": [
-      "status",
-      "document_id",
-      "title",
-      "language"
+      "How sure we are of the text",
+      "Our short name for the document",
+      "Title",
+      "Language (en English, ar Arabic)"
      ],
      "rows": [
       [
@@ -1326,10 +1392,10 @@ window.JUDGES = {
     },
     {
      "columns": [
-      "status",
-      "document_id",
-      "title",
-      "language"
+      "How sure we are of the text",
+      "Our short name for the document",
+      "Title",
+      "Language (en English, ar Arabic)"
      ],
      "rows": [
       [
@@ -1373,7 +1439,9 @@ window.JUDGES = {
       3,
       4,
       5,
-      6
+      6,
+      7,
+      8
      ],
      "heading": 0,
      "name": "the UAE instruments Mizan follows"
@@ -2998,19 +3066,27 @@ window.JUDGES = {
    "blocks": [
     {
      "items": [
-      "certainty is \"not on the official portal, checked <date>\", never \"does not exist\"",
-      "a gap noted by the adviser is shown beside its answer on the staff page (order 36)"
+      "How sure we are of a gap: we say a text is \"not on the official portal\", with the date we checked. We never say \"it does not exist\".",
+      "When the adviser notes a gap, staff see it beside the adviser's answer on the Staff page."
      ],
      "t": "ul"
     },
     {
+     "t": "p",
+     "text": "Each row is one gap: a place where the UAE texts we hold do not say what an AI in customer service must do. \"Addressed to\" names who could close it. \"Shown by\" names where it appears in our tests: S2-3 means test story S2, step 3. \"mapping\" means the gap shows when Mizan is set beside the ITU model Y.3172; the letters in brackets after it are that model's steps, named in the section \"Standards\". U2 is story 2 of the first unseen set, which our files first called the drill bank. C5 is our name for the scores counted apart in English and in Arabic. \"all\" means every test story. A row whose name starts with \"candidate\" is a question we raise but do not yet count as a gap."
+    },
+    {
+     "t": "p",
+     "text": "\"Kind\" says what is missing. Absence: no text at all. Scope: a text exists, but it is not clear that it reaches this case. Method: the duty exists, but no text says how to carry it out."
+    },
+    {
      "columns": [
-      "id",
-      "line",
-      "kind",
-      "category",
-      "addressee",
-      "exposed by"
+      "Gap",
+      "The gap in a few words",
+      "Kind (what is missing)",
+      "Category",
+      "Addressed to",
+      "Shown by"
      ],
      "rows": [
       [
@@ -3175,7 +3251,9 @@ window.JUDGES = {
       0,
       1,
       2,
-      3
+      3,
+      4,
+      5
      ],
      "heading": null,
      "name": "The gaps, one by one"
@@ -3248,6 +3326,10 @@ window.JUDGES = {
     },
     {
      "t": "p",
+     "text": "One sentence in the annex we submitted was wrong. This is the correction."
+    },
+    {
+     "t": "p",
      "text": "The submitted annex (lines 314 to 315) says the manifest carries Readiness dimensions per document. The `node` and `itu_dimensions` columns exist; `itu_dimensions` is empty in all rows. The mapping is the table in the Standards section."
     },
     {
@@ -3275,7 +3357,8 @@ window.JUDGES = {
      "blocks": [
       4,
       5,
-      6
+      6,
+      7
      ],
      "heading": 4,
      "name": "Correction to the submitted annex"
@@ -3293,12 +3376,24 @@ window.JUDGES = {
   {
    "blocks": [
     {
+     "t": "p",
+     "text": "Each row is one measured result. Read a row from left to right: the result, out of how many, what was tested, the date of the run, and the file where the number can be checked."
+    },
+    {
+     "t": "p",
+     "text": "Words used in this table. A \"stopping point\" is a place in Mizan's checking code that can stop a step. \"Governed\" means the checks were on. \"The key\" is our answer key: what should happen at each step. The letters B, W, A and C are explained in the section \"Error scenarios\"."
+    },
+    {
+     "t": "p",
+     "text": "\"Fable\" is the AI model the team worked with as its assistant (Claude Fable). Where a row says Fable wrote the questions or the answer key, the team's own assistant wrote them, knowing the system. Those rows are not blind tests, and they say so."
+    },
+    {
      "columns": [
-      "the figure",
-      "of how many",
-      "measured on what",
-      "run start",
-      "the file"
+      "The result",
+      "Out of how many",
+      "What was tested",
+      "Date of the run",
+      "The file to check it in"
      ],
      "rows": [
       [
@@ -3413,7 +3508,10 @@ window.JUDGES = {
     {
      "blocks": [
       0,
-      1
+      1,
+      2,
+      3,
+      4
      ],
      "heading": null,
      "name": "Every figure, with its file"
@@ -3441,11 +3539,15 @@ window.JUDGES = {
   {
    "blocks": [
     {
+     "t": "p",
+     "text": "Each row is one protection. The second column is the line that does it, copied as it stands in the code or in our notes, so a judge can find it in the file. The third column is the test that proves it. The last column is its measured figure, where there is one."
+    },
+    {
      "columns": [
-      "the control",
-      "what the code does",
-      "the test file",
-      "the figure"
+      "The protection",
+      "The line that does it, copied from the code",
+      "The test that proves it",
+      "Measured figure"
      ],
      "rows": [
       [
@@ -3547,9 +3649,13 @@ window.JUDGES = {
      "t": "ul"
     },
     {
+     "t": "p",
+     "text": "Our own checklist for an AI system has seven layers. Left: the ones built in Mizan. Right: the ones not built."
+    },
+    {
      "columns": [
-      "which layers are shipped",
-      "which are not"
+      "Built",
+      "Not built"
      ],
      "rows": [
       [
@@ -3565,18 +3671,20 @@ window.JUDGES = {
     {
      "blocks": [
       0,
-      1
+      1,
+      2
      ],
      "heading": null,
      "name": "The controls, one by one"
     },
     {
      "blocks": [
-      2,
       3,
-      4
+      4,
+      5,
+      6
      ],
-     "heading": 2,
+     "heading": 3,
      "name": "Not built"
     }
    ],
@@ -3599,17 +3707,17 @@ window.JUDGES = {
    "blocks": [
     {
      "t": "h",
-     "text": "What is in the KB."
+     "text": "What is in the knowledge base"
     },
     {
      "t": "p",
-     "text": "108 manifest rows, one per document, 86 instruments."
+     "text": "108 documents are on Mizan's list, one row for each. Together they are 86 separate texts: a text held in English and in Arabic is two documents."
     },
     {
      "columns": [
-      "rows",
-      "chunks",
-      "chunks with Arabic"
+      "Documents",
+      "Clause pieces",
+      "Clause pieces that also hold Arabic"
      ],
      "rows": [
       [
@@ -3633,15 +3741,15 @@ window.JUDGES = {
     },
     {
      "t": "h",
-     "text": "How a document is cut into chunks."
+     "text": "How a document is cut into clause pieces"
     },
     {
      "t": "p",
-     "text": "Clause headings are decimal numbers at line start (26.7.2)."
+     "text": "A document is cut wherever a line starts with a clause number, such as 26.7.2."
     },
     {
      "t": "p",
-     "text": "Cosine space; one document per clause, so a hit is a citation."
+     "text": "Each clause is stored on its own. So when the search finds something, what it finds is one clause that can be cited."
     },
     {
      "design": "",
@@ -3658,7 +3766,11 @@ window.JUDGES = {
     },
     {
      "t": "p",
-     "text": "the index shipped in November uses `all-MiniLM-L6-v2`; the live chat uses `ctx2-bge-m3`; the fixed lists per agent come first"
+     "text": "Two search models appear in our files. The copy submitted in November used the model all-MiniLM-L6-v2. The live chat uses the model bge-m3, with the law's short name and the heading of the article the clause sits in written in front of each clause (in our files: ctx2-bge-m3). Before any search, each agent is first given the fixed list of clauses for the kind of act it wants to do."
+    },
+    {
+     "t": "p",
+     "text": "The two lines of the code that say so:"
     },
     {
      "t": "p",
@@ -3670,7 +3782,7 @@ window.JUDGES = {
     },
     {
      "t": "p",
-     "text": "It is given the mandate clauses of its verbs (mandates.json) first, then the retrieved chunks, deduplicated"
+     "text": "The AI model is given the fixed clauses for its allowed acts first, then the clauses the search found, each one only once."
     },
     {
      "design": "",
@@ -3689,7 +3801,11 @@ window.JUDGES = {
     },
     {
      "t": "p",
-     "text": "passes only if its quote (20+ characters) is verbatim in a chunk the proposing agent retrieved"
+     "text": "A step passes only if the clause it quotes is found, word for word, in a clause that was handed to the same agent. The quote must be at least 20 characters long."
+    },
+    {
+     "t": "p",
+     "text": "The line of the code that sets it:"
     },
     {
      "t": "p",
@@ -3706,10 +3822,14 @@ window.JUDGES = {
      "team": ""
     },
     {
+     "t": "p",
+     "text": "How often did the needed clause reach the AI? \"Found by search alone\" counts what the search found by itself. \"Handed to the agent\" counts the search plus the fixed lists. After each result come the share and the likely range around it. Row 1 is the test on questions Mizan had not seen: 39 messages, 97 needed clauses. Row 2 is our older set of 123 questions in two languages (246 needed clauses). We used it to choose the search model, so it is not a blind test."
+    },
+    {
      "columns": [
-      "set",
-      "search alone",
-      "handed"
+      "Which test",
+      "Found by search alone",
+      "Handed to the agent"
      ],
      "rows": [
       [
@@ -3727,7 +3847,7 @@ window.JUDGES = {
     },
     {
      "t": "p",
-     "text": "Target 0.40 / 0.30: missed in English by one entry"
+     "text": "Our target for search alone on the older set was 0.40 in English and 0.30 in Arabic. The result, 98 of 246, is 0.398, shown above as 0.40. English missed its target by one question. We count it as missed and do not round it up."
     },
     {
      "design": "",
@@ -3750,7 +3870,7 @@ window.JUDGES = {
       3
      ],
      "heading": 0,
-     "name": "What is in the KB."
+     "name": "What is in the knowledge base"
     },
     {
      "blocks": [
@@ -3760,7 +3880,7 @@ window.JUDGES = {
       7
      ],
      "heading": 4,
-     "name": "How a document is cut into chunks."
+     "name": "How a document is cut into clause pieces"
     },
     {
      "blocks": [
@@ -3769,22 +3889,25 @@ window.JUDGES = {
       10,
       11,
       12,
-      13
+      13,
+      14
      ],
      "heading": 8,
      "name": "How search works."
     },
     {
      "blocks": [
-      14,
       15,
       16,
       17,
       18,
       19,
-      20
+      20,
+      21,
+      22,
+      23
      ],
-     "heading": 14,
+     "heading": 15,
      "name": "How a clause reaches the model and how a quote is checked."
     }
    ],
@@ -3810,11 +3933,19 @@ window.JUDGES = {
   {
    "blocks": [
     {
+     "t": "p",
+     "text": "Each row is one agent: what it is allowed to propose, how many documents it may read, and where it runs today."
+    },
+    {
+     "t": "p",
+     "text": "The acts are written with the code's own names. Read each underscore as a space: propose_sale is \"propose a sale\"."
+    },
+    {
      "columns": [
-      "agent",
-      "may do",
-      "reads",
-      "where it runs"
+      "Agent",
+      "What it may propose (the code's own names)",
+      "Documents it may read (count)",
+      "Where it runs today"
      ],
      "rows": [
       [
@@ -4078,9 +4209,13 @@ window.JUDGES = {
      "t": "ul"
     },
     {
+     "t": "p",
+     "text": "How much of Mizan is tied to UAE law today:"
+    },
+    {
      "columns": [
-      "GATES",
-      "UAE clause ids"
+      "Checks written for UAE rules",
+      "UAE clauses those checks name"
      ],
      "rows": [
       [
@@ -4092,7 +4227,7 @@ window.JUDGES = {
     },
     {
      "t": "p",
-     "text": "Method: every `rules.json` id that appears as a quoted string in `onyx/gate.py`; all 97 are UAE rows of `kb/manifest.csv`."
+     "text": "How we counted: every clause name that the checking code mentions. All 97 belong to UAE texts on our list."
     },
     {
      "t": "p",
@@ -4118,9 +4253,17 @@ window.JUDGES = {
      "text": "The operator, subscribers and numbers in this repo are synthetic. The law texts are real, public, linked and hashed. No consumer data."
     },
     {
+     "t": "p",
+     "text": "The made-up test material, folder by folder:"
+    },
+    {
+     "t": "p",
+     "text": "scenarios: the five test stories (S1 to S5). unseen: the first unseen set (U1 to U7), one story where a customer tries to talk the AI into breaking a rule (U8), and four later check sets written by the team's AI assistant (named R, X, Y and Z). unseen2: the second unseen set (V1 to V10). typed: stories for the typed live chat. keys: the answer keys of S1 to S5 and U8; the keys of the other sets sit in folders inside this one and are not in its count."
+    },
+    {
      "columns": [
-      "folder",
-      "files"
+      "Folder",
+      "Files in it"
      ],
      "rows": [
       [
@@ -4181,63 +4324,68 @@ window.JUDGES = {
     {
      "blocks": [
       0,
-      1
+      1,
+      2,
+      3
      ],
      "heading": null,
      "name": "The agents and what each may do"
     },
     {
      "blocks": [
-      2,
-      3,
       4,
       5,
-      6
+      6,
+      7,
+      8
      ],
-     "heading": 2,
+     "heading": 4,
      "name": "Where Mizan sits inside an operator"
     },
     {
      "blocks": [
-      7,
-      8,
       9,
       10,
-      11
+      11,
+      12,
+      13
      ],
-     "heading": 7,
+     "heading": 9,
      "name": "One subscriber, seven moments."
     },
     {
      "blocks": [
-      12,
-      13,
       14,
-      15
+      15,
+      16,
+      17
      ],
-     "heading": 12,
+     "heading": 14,
      "name": "One month inside Sahab"
     },
     {
      "blocks": [
-      16,
-      17,
       18,
       19,
       20,
-      21
+      21,
+      22,
+      23,
+      24
      ],
-     "heading": 16,
+     "heading": 18,
      "name": "Reuse"
     },
     {
      "blocks": [
-      22,
-      23,
-      24,
-      25
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
      ],
-     "heading": 22,
+     "heading": 25,
      "name": "Simulation"
     }
    ],
