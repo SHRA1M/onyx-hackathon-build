@@ -320,8 +320,8 @@ body.customer { height: 100vh; height: 100dvh; display: flex; flex-direction: co
 .tabs a:hover { border-bottom-color: var(--line); }
 .tabs a[aria-current="page"] { border-bottom-color: var(--gold); font-weight: 600; }
 @media (max-width: 30rem) {  /* a phone: the bar takes two lines; less padding keeps the customer chat in the window */
-  .tabs { padding: 0.1rem 0.75rem; }
-  .tabs a { padding: 0; }
+  .tabs { padding: 0 0.75rem; column-gap: 0.9rem; align-items: stretch; }
+  .tabs a { padding: 0; display: inline-flex; align-items: center; min-height: 40px; box-sizing: border-box; }
 }
 .tabs a:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
 
@@ -384,14 +384,16 @@ button.card[aria-pressed="true"]:hover { border-color: var(--ink); background: v
 }
 
 /* Final order 62: the page /mizan, "Mizan inside a telecom operator". Fixed text and one drawing, no script. The drawing
-   is one inline SVG drawn by these classes (no style on an element: the security header refuses it), at most 1100 px
-   wide and scaled down with the window. Colours and font from this file; no new colour or font. */
-.mizan main { max-width: calc(1100px + 2rem); }
+   is one inline SVG drawn by these classes (no style on an element: the security header refuses it), as wide as the
+   window allows (final order 65). Colours and font from this file; no new colour or font. */
+.mizan main { max-width: 1680px; }  /* final order 65: the page uses a wide screen */
 .mizan .mz-lead, .mizan .mz-steps, .mizan .mz-list, .mizan .mz-last, .mizan h2 { max-width: 46rem; }
 .mizan h2 { margin-top: 1.4rem; }
 .mz-lead { margin: 0 0 0.8rem; }
-.mz-draw { display: block; width: 100%; max-width: 1100px; height: auto; max-height: calc(100vh - 12rem);
-  min-height: 12rem; margin: 0 auto 1rem; font-family: inherit; }
+/* Final order 65: no width cap; as wide as main and no taller than keeps the heading, the lead line and the whole
+   drawing in the first view (the drawing's shape is 1100 by 570). */
+.mz-draw { display: block; width: min(100%, calc((100vh - 10.5rem) * 1100 / 570)); height: auto; min-height: 12rem;
+  margin: 0 auto 1rem; font-family: inherit; }
 .mz-draw text { font-family: inherit; text-anchor: middle; fill: var(--ink); font-size: 17px; }
 .mz-draw .mz-label { fill: var(--muted); font-size: 17px; }
 .mz-draw .mz-name { fill: var(--navy); font-weight: 700; font-size: 24px; }
@@ -419,7 +421,59 @@ button.card[aria-pressed="true"]:hover { border-color: var(--ink); background: v
 .mz-draw .mz-num text { fill: var(--navy); font-weight: 700; font-size: 16px; }
 .mz-steps li, .mz-list li { margin-bottom: 0.45rem; }
 .mz-last a { color: var(--navy); font-weight: 600; }
-@media (max-width: 30rem) {  /* a phone: one column, the drawing as wide as the screen, the text at full size */
-  .mz-draw { max-height: none; min-height: 0; }
+/* Final order 65, step 3: a phone gets the drawing a second time, upright (.mz-tall), with the same labels and arrows;
+   scaled down, the wide one's labels were about 5 px. Each is shown only where it fits. */
+.mz-draw.mz-tall { display: none; }
+@media (max-width: 30rem) {  /* a phone: one column, the upright drawing as wide as the screen, the text at full size */
+  .mz-draw:not(.mz-tall) { display: none; }
+  .mz-draw.mz-tall { display: block; width: 100%; min-height: 0; }
   .mizan .mz-steps, .mizan .mz-list { padding-inline-start: 1.3rem; }
+}
+
+/* Final order 65, step 2: under the drawing the three text blocks sit side by side on a wide screen, so their lines get
+   shorter, not longer: three equal columns from 1600 px; from 1280 px two, the five sentences on the left and the two
+   lists one over the other on the right; narrower, one column capped at 46rem as before. Layout only. */
+@media (min-width: 1280px) {
+  .mz-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; align-items: start; }
+  .mz-cols > .mz-steps { grid-column: 1; grid-row: 1 / span 2; margin: 0; max-width: none; }
+  .mz-cols > .mz-col { grid-column: 2; }
+  .mz-cols .mz-col:first-of-type h2 { margin-top: 0; }
+  .mizan .mz-cols .mz-list, .mizan .mz-cols h2 { max-width: none; }
+}
+@media (min-width: 1600px) {
+  .mz-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mz-cols > .mz-steps { grid-row: 1; }
+  .mz-cols > .mz-col { grid-column: auto; grid-row: 1; }
+  .mz-cols .mz-col h2 { margin-top: 0; }
+}
+
+/* Final order 65, step 4: a phone (max-width 30rem, the rule this file already uses). Text is 17 px, not the room's
+   20 px; no field under 16 px (an iPhone zooms the page on a smaller field); buttons and cards do not zoom on a double
+   tap. The PC sizes do not change. Layout and sizes only: no new colour, font or word. */
+button, a, .card, textarea, input, select { touch-action: manipulation; }
+@media (max-width: 30rem) {
+  html { font-size: 106.25%; }
+  textarea, input, select { font-size: max(1rem, 16px); }
+  button { padding: 0.45rem 0.7rem; min-height: 40px; }  /* every button at least 40 px tall to the finger */
+  /* the cards: the Start row (language, "Start the chat") stays at the foot of the window while the cards scroll under
+     it; the sentence about what can be bought stays in the page above it */
+  .start-row { display: contents; }
+  .start-row .cards-note { display: block; margin: 0 0 0.6rem; }
+  .start-go { position: sticky; bottom: 0; z-index: 1; background: var(--panel); border-top: 1px solid var(--line);
+    margin: 0 -0.8rem -0.8rem; padding: 0.25rem 0.8rem; gap: 0.2rem 0.6rem; }
+  .start-go button { flex: 1 0 100%; }  /* the language on one line, "Start the chat" the width of the strip under it */
+  /* the chat: the conversation gets the window */
+  .customer .banner { padding: 0.3rem 0.75rem; font-size: 0.8rem; line-height: 1.4; }
+  .customer .banner p { margin: 0.05rem 0; }
+  .customer main { padding: 0.4rem 0.75rem; }
+  .customer #chat.panel { padding: 0.5rem 0.6rem; margin-bottom: 0; }
+  .customer #say-form { margin-top: 0.35rem; }
+  .customer #say-form label { margin: 0 0 0.15rem; font-size: 0.85rem; }
+  .customer #message, .adviser-desk #question { height: calc(3.1em + 0.8rem + 2px); }
+  .customer .counter { margin: 0.1rem 0; font-size: 0.75rem; }
+  .send-row { gap: 0.3rem; }
+  .customer .mic-note, .customer .mic-status { font-size: 0.75rem; margin-top: 0.2rem; line-height: 1.35; }
+  .change-row { margin-bottom: 0.3rem; }
+  /* the adviser desk: the answers get most of the window; "Customer chats" stays under them */
+  .adviser-desk #thread:has(> *) { height: 58vh; max-height: none; }
 }

@@ -117,7 +117,7 @@ def walk(logs: Path) -> list[str]:
         tab("Staff", "#desk:not([hidden])")
         say("3 Adviser desk and back to Staff")
 
-        tab("Judges", "#items a")
+        tab("Evidence", "#items a")
         opened = []
         for section in ("errors", "law"):
             page.click(f"#items a[href='#{section}']")
@@ -200,7 +200,7 @@ def walk(logs: Path) -> list[str]:
             pg.click("nav.tabs a:text-is('Adviser desk')")
             pg.wait_for_selector("#desk-chat:not([hidden])")
             shot("adviser-desk")
-            pg.click("nav.tabs a:text-is('Judges')")
+            pg.click("nav.tabs a:text-is('Evidence')")
             pg.wait_for_selector("#items a")
             shot("judges")
             ctx.close()

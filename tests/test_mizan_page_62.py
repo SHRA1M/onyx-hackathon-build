@@ -77,7 +77,9 @@ def test_2_no_style_on_an_element_and_no_script(tmp_path):
     assert "<script" not in page
     assert not re.search(r"\son[a-z]+\s*=", page)  # no inline handler either
     assert "<img" not in page and "<image" not in page  # no photo, no picture file
-    assert set(re.findall(r"url\(([^)]*)\)", page)) == {"#mz-head", "#mz-head-hold"}  # only the arrowheads, in page
+    # only the arrowheads, in page; final order 65: the phone's upright drawing has its own two
+    assert set(re.findall(r"url\(([^)]*)\)", page)) == {"#mz-head", "#mz-head-hold", "#mz-tall-head",
+                                                        "#mz-tall-head-hold"}
     print("\nno style=, no <style>, no <script>, no on...= handler, no image on /mizan")
 
 
@@ -100,17 +102,23 @@ def test_3_the_order_words_exactly(tmp_path):
 
 
 def test_4_the_drawing_and_no_figure_beyond_the_four(tmp_path):
+    # final order 65: two drawings, the wide one and the phone's upright one, each with the same 23 labels
     page = _page(tmp_path).text
-    assert page.count("<svg") == 1
-    svg = re.search(r"<svg (.*?)</svg>", page, flags=re.S).group(0)
-    assert 'viewBox="0 0 1100 ' in svg and 'role="img"' in svg
-    texts = [html.unescape(t) for t in re.findall(r"<text[^>]*>(.*?)</text>", svg)]
-    assert sorted(texts) == sorted(LABELS)
-    assert svg.count('class="mz-num"') == 6  # five arrows; arrow 4 has two legs, each marked
-    # the visible words outside the drawing carry only the order's figures: 3 business days, AED 50,000, 57/2024
-    words = re.sub(r"<[^>]+>", " ", page.replace(svg, ""))
+    assert page.count("<svg") == 2
+    svgs = re.findall(r"<svg .*?</svg>", page, flags=re.S)
+    assert 'viewBox="0 0 1100 ' in svgs[0] and 'viewBox="0 0 410 ' in svgs[1] and 'class="mz-draw mz-tall"' in svgs[1]
+    words = page
+    for svg in svgs:
+        assert 'role="img"' in svg
+        texts = [html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", t)).strip())
+                 for t in re.findall(r"<text[^>]*>(.*?)</text>", svg, flags=re.S)]  # a label may wrap in tspans
+        assert sorted(texts) == sorted(LABELS)
+        assert svg.count('class="mz-num"') == 6  # five arrows; arrow 4 has two legs, each marked
+        words = words.replace(svg, "")
+    # the visible words outside the drawings carry only the order's figures: 3 business days, AED 50,000, 57/2024
+    words = re.sub(r"<[^>]+>", " ", words)
     assert sorted(set(re.findall(r"\d[\d,/]*", words))) == ["3", "50,000", "57/2024"]
-    print(f"\none drawing, {len(texts)} labels as the order names them; figures on the page: 3, 50,000, 57/2024")
+    print(f"\ntwo drawings, each {len(texts)} labels as the order names them; figures on the page: 3, 50,000, 57/2024")
 
 
 def test_5_its_own_bar(tmp_path):

@@ -36,7 +36,7 @@ PASS = w.PASS
 H01, H04 = w.H01, w.H04
 HANDOVER = [False]  # the walk sets it before a message the mock should answer with a hand-over
 MIC_IDS = ("mic", "mic-note", "mic-status")
-BAR_WORDS = ["Mizan", "Customer", "Staff", "Adviser desk", "Judges"]  # final order 44 v2: the bar on every page
+BAR_WORDS = ["Mizan", "Customer", "Staff", "Adviser desk", "Evidence"]  # final order 44 v2: the bar on every page
 CHECKS: list[tuple[str, bool, str]] = []
 
 FAKE = """
