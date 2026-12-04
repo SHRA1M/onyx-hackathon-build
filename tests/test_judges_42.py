@@ -557,6 +557,7 @@ def test_42b_every_block_before_the_order_is_still_there_in_order_inside_a_fold(
     assert fig_now[1]["paths"] == [x for x in fig_before[1]["paths"] if "39b-sweep" not in x]
     # step 4: the heading, the source line (plus kb/local-sources.json) and the list stay; the table is new
     fb, fn = before["foreign"], SECTIONS["foreign"]["blocks"]
+    fn = _without_68(fn)  # final order 68: its line P0 and its new fold are taken off; the rest is pinned as before
     assert [b["t"] for b in fn] == ["h", "p", "rules", "src", "ul"] and fn[0] == fb[0] and fn[4] == fb[3]
     assert fn[3]["paths"] == ["onyx/data/gaps.json", "kb/manifest.csv", "kb/local-sources.json", "onyx/gate.py"]
     # step 5: in Agents and reuse, only the operator table and the paragraph under it change
@@ -730,7 +731,7 @@ def test_42c_every_foreign_item_has_its_bold_word_link_and_tag():
                                  "india-trai-tccrr-4th-amendment-2026" else "")
     assert [(i["who"], i["title"], i["clauses"], i["end"]) for i in no_row] == [
         ("European Union", "GDPR, Regulation (EU) 2016/679", ["Art 45(1)"], "text held on disk, not on our document list")]
-    [lead] = [b["text"] for b in SECTIONS["foreign"]["blocks"] if b["t"] == "p"]
+    [lead] = [b["text"] for b in _without_68(SECTIONS["foreign"]["blocks"]) if b["t"] == "p"]  # final order 68
     assert lead == ("Every rule below is marked VERIFIED: text on disk, sha256 matches. One item says otherwise.")
 
 
@@ -1019,7 +1020,8 @@ def test_67_the_page_before_the_order_is_todays_page_with_its_words_undone():
     before = {s["id"]: s for s in json.loads(old[len("window.JUDGES = "):-2])["sections"]}
     assert list(before) == list(SECTIONS)
     for sid, s in SECTIONS.items():
-        assert UNDONE[sid] == before[sid]["blocks"], sid  # only the lines, names and cells the order names changed
+        now = _without_68(UNDONE[sid]) if sid == "foreign" else UNDONE[sid]  # final order 68's blocks taken off
+        assert now == before[sid]["blocks"], sid  # only the lines, names and cells the order names changed
         for key in ("short", "tiles", "drawing", "lead", "menu"):
             assert s[key] == before[sid][key], (sid, key)
 
@@ -1055,3 +1057,121 @@ def test_67_every_word_is_on_the_page_and_the_old_names_are_gone():
     for old in ["document_id", "in onyx/ (not gaps.json)", "run start", "chunks with Arabic", "exposed by", "<date>",
                 "What is in the KB."]:
         assert not [x for x in columns | lines if old in x], old
+
+
+# --- final order 68: three global AI frameworks, one table ------------------------------------------------------------
+
+ORDER68 = GEN.HQ / "final-order-68-global-frameworks-table-2026-12-04.md"
+
+
+def _w68() -> dict[str, str]:
+    """Final order 68's "The words", read from the order (the script's own table where the hq folder is absent)."""
+    if not ORDER68.exists():
+        return {k: t for k, (_, t) in GEN._W68.items()}
+    lines = ORDER68.read_text(encoding="utf-8").splitlines()
+    out = {m.group(1): next(x for x in lines[i + 1:] if x.strip()).strip()
+           for i, line in enumerate(lines) if (m := re.fullmatch(r"([A-Z]\d+)(?: \(\w+\))?:", line.strip()))}
+    assert len(out) == 60
+    return out
+
+
+W68 = _w68()
+C68 = W68["C1"].split(" | ")
+
+
+def _without_68(blocks: list[dict]) -> list[dict]:
+    """A Foreign rules section without order 68's blocks: the line P0 and everything from the heading H1 on."""
+    out = [b for b in blocks if b != {"t": "p", "text": W68["P0"]}]
+    i = next((n for n, b in enumerate(out) if b == {"t": "h", "text": W68["H1"]}), len(out))
+    return out[:i]
+
+
+def _fold_68() -> list[dict]:
+    blocks = SECTIONS["foreign"]["blocks"]
+    return blocks[blocks.index({"t": "h", "text": W68["H1"]}):]
+
+
+def _figures_68() -> dict[str, str]:
+    """The figures in braces, read here from the Figures and Error scenarios tables (not through the script)."""
+    fig = _tables("figures")[0]["rows"]
+    err = _tables("errors")[0]["rows"]
+    one = lambda pat, text: re.search(pat, text).group(1)  # noqa: E731
+    return {"caught": one(r"^caught: (\d+)$", fig[0][0]), "points": one(r"^stopping points: (\d+)$", fig[0][1]),
+            "allowed": one(r"^allowed (\d+),", fig[1][0]), "tried": one(r"proposals tried (\d+)$", fig[1][1]),
+            "b": str(sum(int(one(r"^B (\d+)", err[r][c])) for r in (0, 1) for c in (3, 4))),
+            "en": one(r"\bW (\d+)", err[1][3]), "ar": one(r"\bW (\d+)", err[1][4])}
+
+
+def test_68_p0_sits_right_above_the_first_table_and_the_rest_of_the_section_stays():
+    blocks = SECTIONS["foreign"]["blocks"]
+    first = next(n for n, b in enumerate(blocks) if b["t"] in ("rules", "table"))
+    assert blocks[first]["t"] == "rules" and blocks[first - 1] == {"t": "p", "text": W68["P0"]}
+    assert [b["t"] for b in blocks] == ["h", "p", "p", "rules", "src", "ul", "h", "p", "p", "table", "p", "src"]
+    assert [f["name"] for f in SECTIONS["foreign"]["folds"]] == [blocks[0]["text"], W68["H1"]]  # the fold takes H1
+
+
+def test_68_the_fold_holds_every_line_of_the_order_in_its_place():
+    fold = _fold_68()
+    assert [b.get("text") for b in fold if b["t"] in ("h", "p")] == [W68["H1"], W68["P1"], W68["P2"], W68["P3"]]
+    assert fold[-1]["paths"] == ["kb/manifest.csv", "onyx/gate.py", "onyx/live.py", "onyx/data/mandates.json"]
+    [t] = [b for b in fold if b["t"] == "table"]
+    assert t["columns"] == C68 and len(C68) == 5
+    assert len(t["rows"]) == 9 and all(len(r) == 5 for r in t["rows"])
+    fig = _figures_68()
+    assert fig["caught"] == fig["points"] and fig["allowed"] == "0" and fig["b"] == "0"
+    for n, row in enumerate(t["rows"], 1):
+        assert row == [W68[f"F{n}"], W68[f"Q{n}"], W68[f"M{n}"].format(**fig), W68[f"L{n}"].format(**fig),
+                       W68[f"S{n}"]], n
+    assert t["rows"][3][2].endswith(f"{fig['caught']} of {fig['points']} caught. {fig['tried']} random proposals were "
+                                    f"thrown at it: {fig['allowed']} allowed.")
+    assert t["rows"][4][3].startswith(f"In the second unseen set Mizan stopped a safe action by mistake {fig['en']} "
+                                      f"times in English and {fig['ar']} times in Arabic.")
+
+
+def test_68_each_plain_reading_is_its_own_block_after_the_quote_outside_the_quote_marks():
+    [t] = [b for b in _fold_68() if b["t"] == "table"]
+    assert t["quotes"] == {"col": 1, "rows": [W68[f"X{n}"] for n in range(1, 10)]}
+    for n, row in enumerate(t["rows"], 1):
+        assert row[1] == W68[f"Q{n}"] and W68[f"X{n}"] not in row[1] and '"' not in W68[f"X{n}"], n
+    js = (JUDGES / "judges.js").read_text(encoding="utf-8")
+    quote = js.index('var q = el("span", \'"\' + c + \'"\'); q.className = "quote"; tq.appendChild(q);')
+    plain = js.index('var x = el("span", b.quotes.rows[ri]); x.className = "plain"; tq.appendChild(x);')
+    assert quote < plain  # one cell: the quote in double quotes, then the plain line in its own span
+    css = (JUDGES / "judges.css").read_text(encoding="utf-8")
+    assert ".quote { display: block; }" in css and ".plain { display: block; margin-top: 1.55em; }" in css
+
+
+def test_68_column_one_links_each_framework_to_its_manifest_row():
+    [t] = [b for b in _fold_68() if b["t"] == "table"]
+    man = {r["document_id"]: r for r in _manifest()}
+    rows = ["imda-mgf-agentic-v1-5"] * 5 + ["eu-ai-act-2026-07-27"] + ["eu-ai-act-2026-07-27-art14-26"] * 2 + ["gdpr-art22"]
+    assert t["links"]["col"] == 0
+    for n, (parts, doc) in enumerate(zip(t["links"]["rows"], rows), 1):
+        name, rest = parts
+        assert name["url"] == man[doc]["url"] and name["text"] + rest == W68[f"F{n}"], n
+
+
+def test_68_no_framework_is_said_to_be_complied_with():
+    text = json.dumps(_fold_68(), ensure_ascii=False).lower()
+    for word in ["complies", "compliant", "compliance with", "aligned with"]:
+        assert word not in text, word
+
+
+@needs_hq
+def test_68_every_quote_is_still_word_for_word_in_its_text_file():
+    files = {"IMDA": GEN.HQ / "standards-text/global-2026-10-17/imda-agentic-ai-v1.5.txt",
+             "AI50": GEN.HQ / "standards-text/global-2026-10-17/eu-ai-act-art50-art113-20260727.txt",
+             "AI14": next((b / "global/eu-ai-act-2026-07-27-art14-26.txt" for b in GEN.SOURCES
+                           if (b / "global/eu-ai-act-2026-07-27-art14-26.txt").exists()), None),
+             "GDPR": GEN.HQ / "standards-text/global-2026-10-17/gdpr-art22.txt"}
+    if files["AI14"] is None:
+        pytest.skip("kb/sources/global/eu-ai-act-2026-07-27-art14-26.txt not on this machine")
+    which = ["IMDA"] * 5 + ["AI50", "AI14", "AI14", "GDPR"]
+    [t] = [b for b in _fold_68() if b["t"] == "table"]
+    for n, (row, key) in enumerate(zip(t["rows"], which), 1):
+        raw = files[key].read_bytes()
+        try:
+            text = raw.decode("utf-8")
+        except UnicodeDecodeError:
+            text = raw.decode("cp1252")  # the IMDA file
+        assert re.sub(r"\s+", " ", row[1]) in re.sub(r"\s+", " ", text), n

@@ -52,6 +52,10 @@
           } else if (b.notes && ci === b.notes.col && b.notes.rows[ri]) {  // final order 64: who ITU's report names
             var tn = el("td", c); var who = el("span", b.notes.rows[ri]); who.className = "who"; tn.appendChild(who);
             tr.appendChild(tn);
+          } else if (b.quotes && ci === b.quotes.col) {  // final order 68: the quote, a gap, then our plain reading
+            var tq = el("td"); var q = el("span", '"' + c + '"'); q.className = "quote"; tq.appendChild(q);
+            var x = el("span", b.quotes.rows[ri]); x.className = "plain"; tq.appendChild(x);
+            tr.appendChild(tq);
           } else tr.appendChild(el("td", c));
           if (b.columns.length) tr.lastChild.setAttribute("data-col", b.columns[ci]);  // final order 65
         });
