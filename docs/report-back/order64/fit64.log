@@ -1,0 +1,78 @@
+2. W lines found: 57 True
+   W1: line 76, copy check found
+   W2: line 80, copy check found
+   W3: line 84, copy check found
+   W4: line 88, copy check found
+   W5: line 92, copy check found
+   W6: line 96, copy check found
+   W7: line 100, copy check found
+   W8: line 104, copy check found
+   W9: line 108, copy check found
+   W10: line 112, copy check found
+   W11: line 116, copy check found
+   W12: line 120, copy check found
+   W13: line 124, copy check found
+   W14: line 128, copy check found
+   W15: line 132, copy check found
+   W16: line 136, copy check found
+   W17: line 140, copy check found
+   W18: line 144, copy check found
+   W19: line 148, copy check found
+   W20: line 152, copy check found
+   W21: line 156, copy check found
+   W22: line 160, copy check found
+   W23: line 164, copy check found
+   W24: line 168, copy check found
+   W25: line 172, copy check found
+   W26: line 176, copy check found
+   W27: line 180, copy check found
+   W28: line 184, copy check found
+   W29: line 188, copy check found
+   W30: line 192, copy check found
+   W31: line 196, copy check found
+   W32: line 200, copy check found
+   W33: line 204, copy check found
+   W34: line 208, copy check found
+   W35: line 212, copy check found
+   W36: line 216, copy check found
+   W37: line 220, copy check found
+   W38: line 224, copy check found
+   W39: line 228, copy check found
+   W40: line 232, copy check found
+   W41: line 236, copy check found
+   W42: line 240, copy check found
+   W43: line 244, copy check found
+   W44: line 248, copy check found
+   W45: line 252, copy check found
+   W46: line 256, copy check found
+   W47: line 260, copy check found
+   W48: line 264, copy check found
+   W49: line 268, copy check found
+   W50: line 272, copy check found
+   W51: line 276, copy check found
+   W52: line 280, copy check found
+   W53: line 284, copy check found
+   W54: line 288, copy check found
+   W55: line 292, copy check found
+   W56: line 296, copy check found
+   W57: line 300, copy check found
+   misses: 0
+3. forbidden phrases in the words: none | list: ['Mizan connects', 'connected to the database', 'our agents', 'works in', '72 hours', 'perfect']
+4. quotes in the actor file: 47
+   W38: "startups, business-to-business, or other types of value-providers" in ITU text: True; page given 18; actor-file pages ['18']: OK
+   W38: "data producers, data consumers" in ITU text: True; page given 19; actor-file pages ['19']: OK
+   W39: "local industry and researchers" in ITU text: True; page given 22; actor-file pages ['22']: OK
+   W39: "communities and the region" in ITU text: True; page given 21; actor-file pages ['21']: OK
+   W40: "stakeholders such as industry, academia, and government entities" in ITU text: True; page given 24; actor-file pages ['24']: OK
+   W41: "AI experts, domain experts, and general users" in ITU text: True; page given 26; actor-file pages ['26', '27']: OK
+   W42: "policymakers and regulators" in ITU text: True; page given 28; actor-file pages ['28']: OK
+   W42: "decision makers" in ITU text: True; page given 28; actor-file pages ['28']: OK
+   W43: "Researchers and scientists" in ITU text: True; page given 29; actor-file pages ['29']: OK
+   W44: "whoever designs and aims to integrate AI techniques" in ITU text: True; page given 32; actor-file pages ['32']: OK
+   W44: "countries or companies" in ITU text: True; page given 37; actor-file pages ['37']: OK
+   quote misses: 0
+5. menu has "Knowledge base and search": True
+5. menu has "Gaps in the law": True
+5. menu has "Dialect and limits": True
+5. report.md heading 'What is different': [31]
+8. mizan-background.md line 110 holds the sentence: True

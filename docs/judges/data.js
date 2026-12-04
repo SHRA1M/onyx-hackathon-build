@@ -1,6 +1,6 @@
 window.JUDGES = {
  "close_all": "Close all",
- "fixed": "Every figure on this page was measured. The file it comes from is named under it. Made by script on 2026-12-03 from commit 97ba90c.",
+ "fixed": "Every figure on this page was measured. The file it comes from is named under it. Made by script on 2026-12-03 from commit 2ed8f6f.",
  "menu_break_after": 6,
  "open_all": "Open all",
  "sections": [

@@ -1,0 +1,26 @@
+1920x1080 standards-mapping: sideways overflow page 0 px, body 0 px, pane 0 px, shot standards-mapping-1920x1080.png
+1920x1080 standards-mapping-table: sideways overflow page 0 px, body 0 px, pane 0 px, table 1541 px in a frame of 1571 px (overflow-x visible), shot standards-mapping-table-1920x1080.png
+1920x1080 standards-13-rows-top: sideways overflow page 0 px, body 0 px, pane 0 px, table 1541 px in a frame of 1571 px (overflow-x visible), shot standards-13-rows-top-1920x1080.png
+  'Who ITU's report names:' lines drawn: 7, rows ['1', '4', '7', '9', '10', '11', '12'], display ['block'], size ['17px'], style attribute on any: False
+  row 1: "startups, business-to-business, or other types of value-providers" (page 18) in ITU's text: True
+  row 1: "data producers, data consumers" (page 19) in ITU's text: True
+  row 4: "local industry and researchers" (page 22) in ITU's text: True
+  row 4: "communities and the region" (page 21) in ITU's text: True
+  row 7: "stakeholders such as industry, academia, and government entities" (page 24) in ITU's text: True
+  row 9: "AI experts, domain experts, and general users" (page 26) in ITU's text: True
+  row 10: "decision makers" (page 28) in ITU's text: True
+  row 10: "policymakers and regulators" (page 28) in ITU's text: True
+  row 11: "Researchers and scientists" (page 29) in ITU's text: True
+  row 12: "whoever designs and aims to integrate AI techniques" (page 32) in ITU's text: True
+  row 12: "countries or companies" (page 37) in ITU's text: True
+  quote check on the built page: 11 found, 0 missed
+1920x1080 standards-13-rows-bottom: sideways overflow page 0 px, body 0 px, pane 0 px, table 1541 px in a frame of 1571 px (overflow-x visible), shot standards-13-rows-bottom-1920x1080.png
+1366x768 standards-mapping: sideways overflow page 0 px, body 0 px, pane 0 px, shot standards-mapping-1366x768.png
+1366x768 standards-mapping-table: sideways overflow page 0 px, body 0 px, pane 0 px, table 987 px in a frame of 1017 px (overflow-x visible), shot standards-mapping-table-1366x768.png
+1366x768 standards-13-rows-top: sideways overflow page 0 px, body 0 px, pane 0 px, table 987 px in a frame of 1017 px (overflow-x visible), shot standards-13-rows-top-1366x768.png
+1366x768 standards-13-rows-bottom: sideways overflow page 0 px, body 0 px, pane 0 px, table 987 px in a frame of 1017 px (overflow-x visible), shot standards-13-rows-bottom-1366x768.png
+390x844 standards-mapping: sideways overflow page 0 px, body 0 px, pane 0 px, shot standards-mapping-390x844.png
+390x844 standards-mapping-table: sideways overflow page 0 px, body 0 px, pane 0 px, table 328 px in a frame of 358 px (overflow-x visible), shot standards-mapping-table-390x844.png
+390x844 standards-13-rows-top: sideways overflow page 0 px, body 0 px, pane 0 px, table 328 px in a frame of 358 px (overflow-x visible), shot standards-13-rows-top-390x844.png
+390x844 standards-13-rows-bottom: sideways overflow page 0 px, body 0 px, pane 0 px, table 328 px in a frame of 358 px (overflow-x visible), shot standards-13-rows-bottom-390x844.png
+console errors and warnings: 0
