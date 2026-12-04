@@ -1995,3 +1995,10 @@ The interim build had stopped at 40 of 63 affected test files (low memory). This
 - Fit check re-run: 60 word lines, quotes 9 of 9; 5i: nothing under `onyx/` keeps or deletes the log by date (each delete or file-date line judged: local scripted output, `keep_old_log` rename, clause files, index, lock file).
 - Built: `scripts/build_judges_42.py` (`_W68` copied by line, `frameworks()`, `fill_68`, `quotes_68`, a `quotes` option in the page script, `.quote`/`.plain` classes); `docs/judges/` rebuilt; `tests/test_judges_42.py` lines 560, 733, 1022 edited through `_without_68`, six new tests.
 - Checks: copy 590, 0 misses; tests 58 passed (two named files), 17 passed 1 skipped (other three page files, Playwright absent); data.js diff stamp, P0 and the fold only; shots 0 px overflow; key scan 5 passed. Commit 164d761, PR #84. Trap met: a `\b` in a non-raw Python string written by a heredoc became a backspace (chr 8).
+
+## 2026-12-04: Order 68 merged, PR #84
+
+- Superseded background line: Order 68: BUILT 2026-12-04 after Fable's stop 1 ruling (L8: no storage period "for its log"). Branch `final-frameworks-table`, commit 164d761, PR #84 into `final`, waits for Iyas.
+- Superseded next action: Iyas looks at order 68 (PR #84) and merges or sends changes; hq reads its report-back.
+- Iyas looked at the Foreign rules section: good. PR #84 merged into `final` on his go, 2026-12-04T18:41:48Z, merge commit 8b5b652. The "reproduce" check failed in 2 s, as on PR #83.
+- Merge line added to the report-back on branch `final-order-68-merge-line` (cut from 8b5b652), PR #85 into `final`; this wrap rides on the same PR. Docs only, no code change, no CHANGELOG entry needed. USD 0, no model call.

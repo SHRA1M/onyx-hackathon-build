@@ -2,6 +2,8 @@
 
 Order: `hq:final-order-68-global-frameworks-table-2026-12-04.md`, as amended by the stop 1 ruling. Worktree `D:\Projects\engineering\onyx-judges`, branch `final-frameworks-table`, cut from `origin/final` 06fa4f0. Built on Opus.
 
+**Merged.** PR #84 merged into `final` on Iyas's go, 2026-12-04T18:41:48Z, after he looked at the Foreign rules section. `origin/final` head `8b5b652` ("Merge pull request #84 from SHRA1M/final-frameworks-table"). The "reproduce" check failed in 2 s, as it did on PR #83.
+
 ## What changed, in five plain lines
 
 1. The Evidence page, section "Foreign rules", has a new last fold: "Three global AI frameworks: what each asks, and what Mizan does".
