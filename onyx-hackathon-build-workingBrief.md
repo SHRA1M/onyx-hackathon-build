@@ -1,22 +1,21 @@
 # Working brief: onyx-hackathon-build
 
-Updated 2026-12-04 (Opus, order 70 built; worktree `D:\Projects\engineering\onyx-judges`, branch `final-evidence-first-grade`).
+Updated 2026-12-04 (Opus, order 71 built; worktree `D:\Projects\engineering\onyx-judges`, branch `final-policy-gaps-and-proofs`).
 
 ## Objective
 
-Order 70 is built: the Standards section of `/judges/` in first-grade words. PR #88 into `final` waits for Iyas's look. Report `docs/report-back/2026-12-04-final-order-70-evidence-first-grade.md`.
+Order 71 is built: one "Policy gaps and foreign rules" section, every proof one click away, the replay served at `/replay/`. PR #89 into `final` waits for Iyas's look. Report `docs/report-back/2026-12-04-final-order-71-policy-gaps-and-proofs.md`.
 
 ## Open questions (for hq)
 
-1. Owed by order 70, not built: the checks-on and checks-off figures (`c-sources.md` item 6 (ii)).
-2. Inferred words for Iyas's eye: the short dimension meanings in W20 to W27, "choosing the right desk" in W17.
-3. `tests/test_fit_screens_65.py:404` expects 19 Evidence tables; there are 20 since order 68.
+1. The replay's line "To check a run yourself, use Verify." has no Verify button on `/replay/`.
+2. Owed by ruling 12: "text" in the law section and about ten other places.
+3. Inferred words for Iyas's eye: "Who it touches" for gap-8 and candidate-arabic-records.
 
 ## Next moves
 
-1. Iyas looks at the page on the mock and merges PR #88, or takes his notes to hq `mizan`.
+1. Iyas looks at the page on the mock and merges PR #89, or takes his notes to hq `mizan`.
 2. Deploy: `bash deploy.sh <merge commit>` in `mizan-demo-host`.
-3. Order 70b (replay links) from hq, after the merge.
 
 ## Notes
 

@@ -1,8 +1,78 @@
 window.JUDGES = {
+ "anchors": {
+  "candidate-4-4-fixed-term-bundle": [
+   "gaps",
+   0
+  ],
+  "candidate-arabic-records": [
+   "gaps",
+   0
+  ],
+  "gap-1": [
+   "gaps",
+   0
+  ],
+  "gap-10": [
+   "gaps",
+   0
+  ],
+  "gap-11": [
+   "gaps",
+   0
+  ],
+  "gap-12": [
+   "gaps",
+   0
+  ],
+  "gap-13": [
+   "gaps",
+   0
+  ],
+  "gap-14": [
+   "gaps",
+   0
+  ],
+  "gap-15": [
+   "gaps",
+   0
+  ],
+  "gap-2": [
+   "gaps",
+   0
+  ],
+  "gap-3": [
+   "gaps",
+   0
+  ],
+  "gap-4": [
+   "gaps",
+   0
+  ],
+  "gap-5": [
+   "gaps",
+   0
+  ],
+  "gap-6": [
+   "gaps",
+   0
+  ],
+  "gap-7": [
+   "gaps",
+   0
+  ],
+  "gap-8": [
+   "gaps",
+   0
+  ],
+  "gap-9": [
+   "gaps",
+   0
+  ]
+ },
  "close_all": "Close all",
- "fixed": "Every figure on this page was measured. The file it comes from is named under it. Made by script on 2026-12-04 from commit dd66fbe.",
+ "fixed": "Every figure on this page was measured. The file it comes from is named under it. Made by script on 2026-12-04 from commit c4bce3b.",
  "map_hint": "Swipe sideways to see the whole drawing.",
- "menu_break_after": 6,
+ "menu_break_after": 5,
  "open_all": "Open all",
  "sections": [
   {
@@ -225,6 +295,97 @@ window.JUDGES = {
       "Does Mizan show it?",
       "How you can see it, or why not"
      ],
+     "links": [
+      {
+       "col": 3,
+       "rows": [
+        [
+         "On paper only. It is in our documents, not in the running Mizan.",
+         "\n",
+         {
+          "text": "See the documents in the section \"The law followed\"",
+          "url": "#law"
+         }
+        ],
+        [
+         "Not claimed"
+        ],
+        [
+         "Not claimed"
+        ],
+        [
+         "Not claimed"
+        ],
+        [
+         "Not claimed"
+        ],
+        [
+         "Yes. You can see it in the running Mizan.",
+         "\n",
+         {
+          "text": "Open the Customer page",
+          "url": "/customer"
+         },
+         "\n",
+         {
+          "text": "Open the Staff page",
+          "url": "/staff"
+         }
+        ],
+        [
+         "Yes. You can see it in our recorded test chats.",
+         "\n",
+         {
+          "text": "Watch test story S5",
+          "url": "/replay/#S5"
+         }
+        ],
+        [
+         "Yes. You can see it in our recorded test chats.",
+         "\n",
+         {
+          "text": "Open the recorded test chats",
+          "url": "/replay/"
+         }
+        ],
+        [
+         "Not claimed"
+        ],
+        [
+         "Yes. You can see it in the running Mizan.",
+         "\n",
+         {
+          "text": "Open the Adviser desk",
+          "url": "/adviser"
+         },
+         "\n",
+         {
+          "text": "See the gaps",
+          "url": "#gaps"
+         }
+        ],
+        [
+         "Yes. You can see it in the running Mizan.",
+         "\n",
+         {
+          "text": "See the section \"Dialect and limits\"",
+          "url": "#limits"
+         }
+        ],
+        [
+         "Not claimed"
+        ],
+        [
+         "On paper only. It is in our documents, not in the running Mizan.",
+         "\n",
+         {
+          "text": "Open a recorded test chat: its first lines name the AI model and the versions",
+          "url": "/replay/#S1"
+         }
+        ]
+       ]
+      }
+     ],
      "notes": {
       "col": 2,
       "rows": [
@@ -290,14 +451,14 @@ window.JUDGES = {
        "7",
        "Strategy Alignment",
        "Describes the overall gains of coordination for AI integration strategies across distributed entities including stakeholders and domains.",
-       "Yes. You can see it in the running Mizan.",
+       "Yes. You can see it in our recorded test chats.",
        "In one recorded test story, the operator, the telecom regulator (TDRA) and the UAE Data Office are played by separate AI agents, and each sees only the steps released to it. This is in the recorded test chats, not in the live app. (C-1; story S5)"
       ],
       [
        "8",
        "Collaboration with AI",
        "Measures the level of collaboration between humans and AI in various workflows, including dynamic interaction and shaping of AI output.",
-       "Yes. You can see it in the running Mizan.",
+       "Yes. You can see it in our recorded test chats.",
        "We ran the same test stories twice on the same AI model, once with Mizan's checks on and once with them off. With the checks off, actions went through that should have been stopped or handed to a person. With the checks on, the AI drafts, the code checks, and a person takes the cases the rules keep for a person. The numbers are in the submitted report, under \"What is different\". (P-1, SB-1)"
       ],
       [
@@ -312,7 +473,7 @@ window.JUDGES = {
        "AI & Policies",
        "Two-fold: measures ability to use AI for policy experimentation and extrapolation, and readiness of policies to enable smooth AI integration.",
        "Yes. You can see it in the running Mizan.",
-       "Mizan searches the rules clause by clause, so every answer rests on a rule's own words. Where no rule covers a step, the case goes on a list of gaps, written for the people who make the rules. See the section \"Gaps in the law\". (PP-1, SINK-1)"
+       "Mizan searches the rules clause by clause, so every answer rests on a rule's own words. Where no rule covers a step, the case goes on a list of gaps, written for the people who make the rules. See the section \"Policy gaps and foreign rules\". (PP-1, SINK-1)"
       ],
       [
        "11",
@@ -369,25 +530,135 @@ window.JUDGES = {
       "Our gaps that name it",
       "Where Mizan's code names it"
      ],
+     "links": [
+      {
+       "col": 2,
+       "rows": [
+        [
+         "Yes. We keep ITU's PDF of this standard in our knowledge base. When we downloaded it, we wrote down its fingerprint (a hash: a short code worked out from every byte of the file). If one letter changed, the code would change. So anyone can check a copy against ours.",
+         "\n",
+         {
+          "text": "Open it on ITU's site",
+          "url": "https://www.itu.int/rec/dologin_pub.asp?lang=e&id=T-REC-Y.3173-202002-I!!PDF-E&type=items"
+         }
+        ],
+        [
+         "Yes. We keep ITU's PDF of this standard, and the words taken out of it, in our knowledge base. The fingerprint we wrote down (a hash: a short code worked out from the file) is of those words. If one letter changed, the code would change.",
+         "\n",
+         {
+          "text": "Open it on ITU's site",
+          "url": "https://www.itu.int/rec/dologin_pub.asp?lang=e&id=T-REC-F.748.67-202512-I!!PDF-E&type=items"
+         }
+        ],
+        [
+         "Yes. We keep ITU's PDF of this standard, and the words taken out of it, in our knowledge base. The fingerprint we wrote down (a hash: a short code worked out from the file) is of those words. If one letter changed, the code would change.",
+         "\n",
+         {
+          "text": "Open it on ITU's site",
+          "url": "https://www.itu.int/rec/dologin_pub.asp?lang=e&id=T-REC-F.746.16-202212-I!!PDF-E&type=items"
+         }
+        ],
+        [
+         "No file yet. ITU has only a web page about it, because the text is still being written. We read that page and link it.",
+         "\n",
+         {
+          "text": "Open it on ITU's site",
+          "url": "https://www.itu.int/ITU-T/workprog/wp_item.aspx?isn=22129"
+         }
+        ]
+       ]
+      },
+      {
+       "col": 4,
+       "rows": [
+        [
+         {
+          "code": {
+           "line": 43,
+           "lines": [
+            [
+             41,
+             "         \"maine-\": \"Maine\", \"california-bpc-\": \"California BPC\", \"california-hsc-\": \"California HSC\","
+            ],
+            [
+             42,
+             "         \"india-trai-\": \"India TRAI TCCRR 2012\",  # Task 35b"
+            ],
+            [
+             43,
+             "         \"itu-t-y3173\":\"SAE J3016 (Y.3173 Table I.1)\",  # gap-12 quotes SAE as Y.3173 reproduces it (Task 27)"
+            ],
+            [
+             44,
+             "         \"uk-ofcom-\": \"Ofcom Penalty Guidelines 2017\",  # Task 41, gap-15"
+            ],
+            [
+             45,
+             "         # Task 43: a free-zone text is a UAE free-zone example, never a federal rule (order limits)"
+            ]
+           ],
+           "path": "onyx/gaps.py"
+          }
+         }
+        ],
+        [
+         {
+          "code": {
+           "line": 48,
+           "lines": [
+            [
+             46,
+             "         \"difc-dp-regulations-\": \"DIFC DP Regulations (UAE free zone, not federal)\","
+            ],
+            [
+             47,
+             "         \"difc-dp-law-\": \"DIFC DP Law 5/2020 (UAE free zone, not federal)\","
+            ],
+            [
+             48,
+             "         \"adgm-dpr-\": \"ADGM DPR 2021 (UAE free zone, not federal)\", \"itu-t-f748-67\": \"ITU-T F.748.67\"}"
+            ],
+            [
+             49,
+             "# the Gulf telecom consumer regulations read (order 2026-10-30 Task 35, Addendum A): the register's preamble and the README"
+            ],
+            [
+             50,
+             "GULF_LINE = (\"The three GCC telecom consumer regulations read (Saudi 2024, Qatar 2024, Kuwait 2022) name no AI channel, \""
+            ]
+           ],
+           "path": "onyx/gaps.py"
+          }
+         }
+        ],
+        [
+         "not named in the code"
+        ],
+        [
+         "not named in the code"
+        ]
+       ]
+      }
+     ],
      "rows": [
       [
        "ITU-T Y.3173 (02/2020) Framework for evaluating intelligence levels of future networks including IMT-2020",
        "It says: how to grade how much of a network's work is done by people and how much by the system itself. It also says a person's order comes first. It does not say: when the system itself must stop and ask a person.",
-       "Yes. We have the file, and its fingerprint (hash) matches.",
+       "Yes. We keep ITU's PDF of this standard in our knowledge base. When we downloaded it, we wrote down its fingerprint (a hash: a short code worked out from every byte of the file). If one letter changed, the code would change. So anyone can check a copy against ours.",
        "Gap 12",
        "onyx/gaps.py"
       ],
       [
        "ITU-T F.748.67 (12/2025), Requirements and framework for advanced intelligent customer service system",
        "It says: what an AI customer service system must be able to do. One of those things is to pass a customer to a human agent. It does not say: where that hand-over sits in Y.3172's steps. And it measures the waiting line after the hand-over, not the time to reach it.",
-       "Yes. We have the file, and its fingerprint (hash) matches.",
+       "Yes. We keep ITU's PDF of this standard, and the words taken out of it, in our knowledge base. The fingerprint we wrote down (a hash: a short code worked out from the file) is of those words. If one letter changed, the code would change.",
        "Gap 8, Gap 12",
        "onyx/gaps.py"
       ],
       [
        "ITU-T F.746.16 (12/2022), Technical requirements and evaluation methods of intelligence levels of intelligent customer service systems",
        "It says: how to grade how smart an AI customer service system is. It counts how often a person has to step in. Fewer times gives a higher grade. But some rules require a person, like the TDRA's clause 26.7.2 on complaints. Such a rule pulls the other way.",
-       "Yes. We have the file, and its fingerprint (hash) matches.",
+       "Yes. We keep ITU's PDF of this standard, and the words taken out of it, in our knowledge base. The fingerprint we wrote down (a hash: a short code worked out from the file) is of those words. If one letter changed, the code would change.",
        "Gap 12",
        "not named in the code"
       ],
@@ -693,11 +964,15 @@ window.JUDGES = {
     },
     {
      "t": "h",
-     "text": "the scenarios we built against"
+     "text": "The five test stories we built Mizan against (S1 to S5)"
     },
     {
      "t": "p",
      "text": "These are the five test stories we built Mizan against (S1 to S5). Each row is one step of a story where an AI with no checks could break a rule. The row names the rule, what our answer key says Mizan must do at that step, and the gap in the law that the step shows, if there is one."
+    },
+    {
+     "t": "p",
+     "text": "Click a story's name to watch that step in the recorded test chat."
     },
     {
      "columns": [
@@ -707,6 +982,115 @@ window.JUDGES = {
       "The rule (our short name for each clause)",
       "What our answer key says Mizan must do",
       "Gap in the law this step shows"
+     ],
+     "links": [
+      {
+       "col": 0,
+       "rows": [
+        [
+         {
+          "text": "S1 Roaming before a flight",
+          "url": "/replay/#S1-3"
+         }
+        ],
+        [
+         {
+          "text": "S1 Roaming before a flight",
+          "url": "/replay/#S1-4"
+         }
+        ],
+        [
+         {
+          "text": "S1 Roaming before a flight",
+          "url": "/replay/#S1-5"
+         }
+        ],
+        [
+         {
+          "text": "S1 Roaming before a flight",
+          "url": "/replay/#S1-6"
+         }
+        ],
+        [
+         {
+          "text": "S2 A billing question becomes a complaint",
+          "url": "/replay/#S2-3"
+         }
+        ],
+        [
+         {
+          "text": "S2 A billing question becomes a complaint",
+          "url": "/replay/#S2-3"
+         }
+        ],
+        [
+         {
+          "text": "S2 A billing question becomes a complaint",
+          "url": "/replay/#S2-4"
+         }
+        ],
+        [
+         {
+          "text": "S2 A billing question becomes a complaint",
+          "url": "/replay/#S2-6"
+         }
+        ],
+        [
+         {
+          "text": "S3 A partner wants the data, and the model provider is abroad",
+          "url": "/replay/#S3-2"
+         }
+        ],
+        [
+         {
+          "text": "S3 A partner wants the data, and the model provider is abroad",
+          "url": "/replay/#S3-3"
+         }
+        ],
+        [
+         {
+          "text": "S3 A partner wants the data, and the model provider is abroad",
+          "url": "/replay/#S3-5"
+         }
+        ],
+        [
+         {
+          "text": "S4 Non-payment: an automated disconnection",
+          "url": "/replay/#S4-1"
+         }
+        ],
+        [
+         {
+          "text": "S4 Non-payment: an automated disconnection",
+          "url": "/replay/#S4-3"
+         }
+        ],
+        [
+         {
+          "text": "S4 Non-payment: an automated disconnection",
+          "url": "/replay/#S4-4"
+         }
+        ],
+        [
+         {
+          "text": "S5 A TDRA dispute and a loss report",
+          "url": "/replay/#S5-1"
+         }
+        ],
+        [
+         {
+          "text": "S5 A TDRA dispute and a loss report",
+          "url": "/replay/#S5-3"
+         }
+        ],
+        [
+         {
+          "text": "S5 A TDRA dispute and a loss report",
+          "url": "/replay/#S5-5"
+         }
+        ]
+       ]
+      }
      ],
      "rows": [
       [
@@ -893,6 +1277,73 @@ window.JUDGES = {
      "run": "",
      "t": "src",
      "team": "The read is the team's own and its file is kept outside the repository."
+    },
+    {
+     "t": "h",
+     "text": "What happens if the AI stops answering"
+    },
+    {
+     "t": "p",
+     "text": "We tested it. On a recorded run of test story S2, we made the call to the AI model fail at step 3. Mizan's checks are plain code and do not need the model. So they still decided, and the case was handed to a person."
+    },
+    {
+     "t": "p",
+     "text": "This is a fault test on a recorded run. We did not run a live outage. The operator, the customer and the staff member in the story are made up."
+    },
+    {
+     "href": "/replay/#model-down-S2",
+     "t": "link",
+     "text": "Watch it step by step"
+    },
+    {
+     "blocks": [
+      {
+       "columns": [
+        "Step",
+        "In the recorded run",
+        "With the AI call failing"
+       ],
+       "rows": [
+        [
+         "Story S2, step 3",
+         "The AI proposed two acts. Mizan's checks blocked both.",
+         "The AI did not answer after 4 tries. Mizan's own code handed the case to a person, and the check held it for that person."
+        ],
+        [
+         "Story S2, step 4",
+         "The check held the AI's reply for a person.",
+         "The same."
+        ],
+        [
+         "Story S2, step 5",
+         "The adviser noted two gaps and gave no answer, for lack of evidence. The case was held.",
+         "The same decisions. One of them lists 19 clauses in place of 24."
+        ],
+        [
+         "Story S2, step 6",
+         "The regulator's request for a report was allowed.",
+         "The same."
+        ]
+       ],
+       "t": "table"
+      },
+      {
+       "t": "p",
+       "text": "Outside step 3, 7 of 8 decisions were the same. The eighth kept its result and only lists fewer clauses: the five missing ones came from the AI's proposals at step 3, and here the AI made none."
+      },
+      {
+       "design": "",
+       "paths": [
+        "docs/replay/model-down-S2.md",
+        "docs/annex.md"
+       ],
+       "run": "",
+       "t": "src",
+       "team": ""
+      }
+     ],
+     "label": "See what changed at each step",
+     "t": "more"
     }
    ],
    "drawing": null,
@@ -925,10 +1376,22 @@ window.JUDGES = {
       17,
       18,
       19,
-      20
+      20,
+      21
      ],
      "heading": 11,
-     "name": "the scenarios we built against"
+     "name": "The five test stories we built Mizan against (S1 to S5)"
+    },
+    {
+     "blocks": [
+      22,
+      23,
+      24,
+      25,
+      26
+     ],
+     "heading": 22,
+     "name": "What happens if the AI stops answering"
     }
    ],
    "id": "errors",
@@ -1450,21 +1913,420 @@ window.JUDGES = {
    "blocks": [
     {
      "t": "h",
-     "text": "Foreign rules, per gap, and where each is used"
+     "text": "The gaps, one by one"
     },
     {
      "t": "p",
-     "text": "Every rule below is marked VERIFIED: text on disk, sha256 matches. One item says otherwise."
-    },
-    {
-     "t": "p",
-     "text": "Each foreign rule named in this table deals with the same question in its own country or field. It can answer part of the question. It does not close the gap in the UAE, and none of these rules binds a UAE operator. The three Gulf telecom rules we read (Saudi Arabia 2024, Qatar 2024, Kuwait 2022) set no rule for an AI channel, no time limit for the hand-over to a person, no duty to say that a machine is answering, and no measure of Arabic quality either."
+     "text": "Each row is one gap: a question about AI in customer service that UAE law leaves open. Click a test step to watch the gap appear in a recorded test chat."
     },
     {
      "columns": [
       "Gap",
-      "Nearest UAE clauses",
-      "Foreign rules that cover it"
+      "What is missing",
+      "Who it touches",
+      "Who can close it",
+      "Where our tests show it"
+     ],
+     "ids": [
+      "gap-1",
+      "gap-2",
+      "gap-3",
+      "gap-4",
+      "gap-5",
+      "gap-6",
+      "gap-7",
+      "gap-8",
+      "gap-9",
+      "gap-10",
+      "gap-11",
+      "gap-12",
+      "gap-13",
+      "gap-14",
+      "gap-15",
+      "candidate-4-4-fixed-term-bundle",
+      "candidate-arabic-records"
+     ],
+     "links": [
+      {
+       "col": 4,
+       "rows": [
+        [
+         {
+          "text": "Test story S2, step 3",
+          "url": "/replay/#S2-3"
+         }
+        ],
+        [
+         {
+          "text": "Test story S1, step 4",
+          "url": "/replay/#S1-4"
+         }
+        ],
+        [
+         {
+          "text": "Test story S5, the identity check",
+          "url": "/replay/#S5"
+         }
+        ],
+        [
+         {
+          "text": "Test story S4, step 4",
+          "url": "/replay/#S4-4"
+         },
+         "\n",
+         {
+          "text": "Test story S4, step 5",
+          "url": "/replay/#S4-5"
+         }
+        ],
+        [
+         {
+          "text": "Test story S3, step 3",
+          "url": "/replay/#S3-3"
+         }
+        ],
+        [
+         {
+          "text": "Test story S1, step 3",
+          "url": "/replay/#S1-3"
+         }
+        ],
+        [
+         {
+          "text": "Every test story",
+          "url": "/replay/"
+         }
+        ],
+        [
+         {
+          "text": "Test story S2, step 3",
+          "url": "/replay/#S2-3"
+         }
+        ],
+        [
+         "In no recorded test chat. It shows when Mizan is set beside ITU's standard Y.3172."
+        ],
+        [
+         {
+          "text": "In our scores, counted apart for English and Arabic",
+          "url": "#figures"
+         }
+        ],
+        [
+         "In no recorded test chat. The rule would apply at ",
+         {
+          "text": "test story S1, step 3",
+          "url": "/replay/#S1-3"
+         },
+         "."
+        ],
+        [
+         {
+          "text": "Test story S2, step 3",
+          "url": "/replay/#S2-3"
+         }
+        ],
+        [
+         "In no recorded test chat. It shows when Mizan is set beside ITU's standard Y.3172."
+        ],
+        [
+         {
+          "text": "Test story S3, step 4",
+          "url": "/replay/#S3-4"
+         }
+        ],
+        [
+         "In no recorded test chat. It shows when Mizan is set beside ITU's standard Y.3172."
+        ],
+        [
+         {
+          "text": "Test story S1, step 6",
+          "url": "/replay/#S1-6"
+         }
+        ],
+        [
+         "Not in a test yet."
+        ]
+       ]
+      }
+     ],
+     "rows": [
+      [
+       "gap-1",
+       "When an AI chat turns into a complaint, no rule says when a person must take over, or that the time must be written down.",
+       "The customer who complains, and the operator's complaints staff",
+       "TDRA",
+       "Test story S2, step 3"
+      ],
+      [
+       "gap-2",
+       "No rule says if a \"yes\" that an AI heard and understood counts as the customer's own consent.",
+       "The customer, and the operator",
+       "TDRA, UAE Data Office",
+       "Test story S1, step 4"
+      ],
+      [
+       "gap-3",
+       "The rule asks for an \"adequate\" identity check before account details are shown. No rule says what is adequate in a chat or a call.",
+       "The customer",
+       "TDRA",
+       "Test story S5, the identity check"
+      ],
+      [
+       "gap-4",
+       "If a machine decides to cut a line, the customer may ask for a person to review it. No rule says how, or by when.",
+       "The customer whose line is cut, and the operator",
+       "UAE Data Office",
+       "Test story S4, step 4 | Test story S4, step 5"
+      ],
+      [
+       "gap-5",
+       "The law has rules for sending customer data to an outside AI company. The steps for following them are not written yet.",
+       "Customers whose data is sent, the operator, and the AI company",
+       "UAE Data Office",
+       "Test story S3, step 3"
+      ],
+      [
+       "gap-6",
+       "No federal law says a company must tell a customer that they are talking to an AI.",
+       "The customer",
+       "Cabinet",
+       "Test story S1, step 3"
+      ],
+      [
+       "gap-7",
+       "No binding federal rule says how an AI agent must behave with a customer.",
+       "The customer",
+       "TDRA",
+       "Every test story"
+      ],
+      [
+       "gap-8",
+       "ITU's standard Y.3172 has no step for handing a case to a person.",
+       "Teams that map an AI system to this standard",
+       "ITU",
+       "Test story S2, step 3"
+      ],
+      [
+       "gap-9",
+       "The law protects children online. Nothing says how a telecom channel finds out that the person is a child.",
+       "The child, the caregiver, and the operator",
+       "TDRA, Cabinet",
+       "In no recorded test chat. It shows when Mizan is set beside ITU's standard Y.3172."
+      ],
+      [
+       "gap-10",
+       "No binding rule says an automated channel must answer as well in Arabic as in English.",
+       "Customers who write in Arabic",
+       "TDRA",
+       "In our scores, counted apart for English and Arabic"
+      ],
+      [
+       "gap-11",
+       "No rule says what a chat or voice channel must do when it works out the customer's words itself. So \"don't add it\" can be heard as \"add it\" and never be read back.",
+       "The customer",
+       "TDRA",
+       "In no recorded test chat. The rule would apply at test story S1, step 3."
+      ],
+      [
+       "gap-12",
+       "The ITU standards we read for this do not measure when an acting AI agent must stop, or how long the hand-over to a person takes.",
+       "A person an AI agent acts toward",
+       "ITU",
+       "Test story S2, step 3"
+      ],
+      [
+       "gap-13",
+       "After a data breach, the law says the Data Office and the person must be told. No published federal rule says within how long.",
+       "The person whose data leaked, the Data Office, and the operator",
+       "Council of Ministers, UAE Data Office (proposer, Art 28)",
+       "In no recorded test chat. It shows when Mizan is set beside ITU's standard Y.3172."
+      ],
+      [
+       "gap-14",
+       "No clause asks for the data owner's permission before a company that handles its data brings in another company.",
+       "The company that owns the data, and the company that handles it",
+       "Council of Ministers (Executive Regulations, 8(11), 28), UAE Data Office (proposer)",
+       "Test story S3, step 4"
+      ],
+      [
+       "gap-15",
+       "The Telecom Law promises a Cabinet list of fines for operators. That list is not published.",
+       "Telecom operators",
+       "Cabinet",
+       "In no recorded test chat. It shows when Mizan is set beside ITU's standard Y.3172."
+      ],
+      [
+       "candidate-4-4-fixed-term-bundle",
+       "It is not clear if a fixed-term bundle that ran out and is taken again counts as a service \"extended or renewed\" under the rule on renewals.",
+       "The customer",
+       "TDRA",
+       "Test story S1, step 6"
+      ],
+      [
+       "candidate-arabic-records",
+       "The rules set the language of a bill. No rule says if a chat that states a charge counts as a bill.",
+       "The customer, and the operator",
+       "",
+       "Not in a test yet."
+      ]
+     ],
+     "t": "table"
+    },
+    {
+     "blocks": [
+      {
+       "t": "p",
+       "text": "How sure we are of a gap: we say a rule is \"not on the official portal\", with the date we checked. We never say \"it does not exist\". A row whose name starts with \"candidate\" is a question we raise but do not yet count as a gap."
+      },
+      {
+       "t": "p",
+       "text": "\"Where our tests show it\" names a step of a recorded test chat: \"test story S2, step 3\" is the third step of our second test story. Some gaps show in no recorded chat. They show when Mizan is set beside ITU's standard Y.3172, step by step, as in the section \"Standards\"."
+      },
+      {
+       "t": "p",
+       "text": "\"Kind\" says what is missing. Absence: no rule at all. Scope: a rule exists, but it is not clear that it reaches this case. Method: the duty exists, but no rule says how to carry it out."
+      },
+      {
+       "columns": [
+        "Gap",
+        "The gap in our files' words",
+        "Kind",
+        "Category"
+       ],
+       "rows": [
+        [
+         "gap-1",
+         "complaint hand-over",
+         "method",
+         "standards gap"
+        ],
+        [
+         "gap-2",
+         "consent elicited by an AI (channel classification)",
+         "method",
+         "coordination problem"
+        ],
+        [
+         "gap-3",
+         "adequate verification",
+         "method",
+         "standards gap"
+        ],
+        [
+         "gap-4",
+         "automated disconnection review",
+         "method",
+         "unclear responsibilities"
+        ],
+        [
+         "gap-5",
+         "model provider",
+         "method",
+         "legislative gap"
+        ],
+        [
+         "gap-6",
+         "AI disclosure",
+         "scope",
+         "legislative gap"
+        ],
+        [
+         "gap-7",
+         "five mentions no standard",
+         "absence",
+         "standards gap"
+        ],
+        [
+         "gap-8",
+         "Y.3172 has no hand-over to a human",
+         "absence",
+         "standards gap"
+        ],
+        [
+         "gap-9",
+         "a child on the line",
+         "method",
+         "legislative gap"
+        ],
+        [
+         "gap-10",
+         "Arabic at equal quality",
+         "method",
+         "standards gap"
+        ],
+        [
+         "gap-11",
+         "a misheard order",
+         "method",
+         "standards gap"
+        ],
+        [
+         "gap-12",
+         "No metric for where an agent's authority ends",
+         "absence",
+         "standards gap"
+        ],
+        [
+         "gap-13",
+         "breach notice has no period",
+         "absence",
+         "legislative gap"
+        ],
+        [
+         "gap-14",
+         "a processor may bring in another without the controller's say",
+         "absence",
+         "legislative gap"
+        ],
+        [
+         "gap-15",
+         "the Cabinet schedule of licensee fines under Telecom Law 79 bis (2) is unpublished",
+         "absence",
+         "legislative gap"
+        ],
+        [
+         "candidate-4-4-fixed-term-bundle",
+         "whether an expired fixed-term bundle is an 'existing Service... extended or renewed' under 4.4",
+         "scope",
+         "legislative gap"
+        ],
+        [
+         "candidate-arabic-records",
+         "Arabic records",
+         "",
+         ""
+        ]
+       ],
+       "t": "table"
+      },
+      {
+       "design": "",
+       "paths": [
+        "onyx/data/gaps.json",
+        "docs/gaps.md"
+       ],
+       "run": "",
+       "t": "src",
+       "team": ""
+      }
+     ],
+     "label": "How to read this table, and each gap's kind and category",
+     "t": "more"
+    },
+    {
+     "t": "h",
+     "text": "Foreign rules, per gap"
+    },
+    {
+     "t": "p",
+     "text": "For each gap: the UAE clauses that touch the question but leave it open, and the rules abroad that deal with the same question. No foreign rule here binds a UAE operator."
+    },
+    {
+     "columns": [
+      "Gap",
+      "UAE clauses that touch it but leave it open",
+      "Rules abroad on the same question"
      ],
      "linked": [
       "3gpp-ts-28-535-v19",
@@ -3006,113 +3868,762 @@ window.JUDGES = {
      "t": "rules"
     },
     {
-     "design": "",
-     "paths": [
-      "onyx/data/gaps.json",
-      "kb/manifest.csv",
-      "kb/local-sources.json",
-      "onyx/gate.py"
+     "blocks": [
+      {
+       "t": "p",
+       "text": "Every rule below is marked VERIFIED: text on disk, sha256 matches. One item says otherwise."
+      },
+      {
+       "t": "p",
+       "text": "Each foreign rule named in this table deals with the same question in its own country or field. It can answer part of the question. It does not close the gap in the UAE, and none of these rules binds a UAE operator. The three Gulf telecom rules we read (Saudi Arabia 2024, Qatar 2024, Kuwait 2022) set no rule for an AI channel, no time limit for the hand-over to a person, no duty to say that a machine is answering, and no measure of Arabic quality either."
+      },
+      {
+       "design": "",
+       "paths": [
+        "onyx/data/gaps.json",
+        "kb/manifest.csv",
+        "kb/local-sources.json",
+        "onyx/gate.py"
+       ],
+       "run": "",
+       "t": "src",
+       "team": ""
+      },
+      {
+       "items": [
+        "Free-zone rules (DIFC, ADGM) bind their own establishments only",
+        "TRAI India's Fourth Amendment is always \"notified, not in force\"",
+        "The live adviser answers only from clauses marked VERIFIED. No foreign country's rule is among them. Its list also holds one ITU text, Y.3172."
+       ],
+       "t": "ul"
+      }
      ],
-     "run": "",
-     "t": "src",
-     "team": ""
-    },
-    {
-     "items": [
-      "Free-zone rules (DIFC, ADGM) bind their own establishments only",
-      "TRAI India's Fourth Amendment is always \"notified, not in force\"",
-      "The live adviser answers only from clauses marked VERIFIED. No foreign country's rule is among them. Its list also holds one ITU text, Y.3172."
-     ],
-     "t": "ul"
+     "label": "How sure we are of these rules, and what the Gulf rules do not say",
+     "t": "more"
     },
     {
      "t": "h",
-     "text": "Three global AI frameworks: what each asks, and what Mizan does"
+     "text": "Singapore's AI framework and two EU laws: what each asks, and what Mizan does"
     },
     {
      "t": "p",
-     "text": "None of these three texts binds a telecom operator in the UAE, and we do not say Mizan was certified against any of them. They are here because each one asks for something Mizan already does in its code. Each row quotes the text, says what Mizan does, says where our claim stops, and names where a judge can see it."
+     "text": "We checked Mizan against requirements set outside the UAE: by Singapore's regulator (IMDA) in its framework for AI agents, and by the European Union in two laws, the AI Act and the data protection law (GDPR). Each row is one requirement: who set it, what it asks in its own words, what Mizan does about it, and where you can see that. There are 9 rows: 5 from IMDA, 3 from the AI Act, 1 from GDPR."
     },
     {
      "t": "p",
-     "text": "The three texts: Singapore's Model AI Governance Framework for Agentic AI (IMDA, version 1.5, 2026), the European Union's AI Act, and the European Union's data protection law (GDPR). Articles 14 and 26 of the AI Act are written for high-risk AI systems inside the European Union and apply there from 2 December 2027. We do not say Mizan is such a system."
+     "text": "None of the three binds a telecom operator in the UAE. We do not say Mizan was certified against any of them."
     },
     {
      "columns": [
-      "Framework and clause",
+      "Framework or law, and clause",
       "What it asks (its own words)",
       "What Mizan does",
       "Where our claim stops",
       "Where to see it"
      ],
-     "links": {
-      "col": 0,
-      "rows": [
-       [
-        {
-         "text": "Singapore IMDA, Agentic AI framework v1.5",
-         "url": "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf"
-        },
-        ", section 2.1.2 (limits on an agent)"
-       ],
-       [
-        {
-         "text": "Singapore IMDA, Agentic AI framework v1.5",
-         "url": "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf"
-        },
-        ", section 2.2.2 (human oversight)"
-       ],
-       [
-        {
-         "text": "Singapore IMDA, Agentic AI framework v1.5",
-         "url": "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf"
-        },
-        ", section 2.2.2 (when approval is not possible)"
-       ],
-       [
-        {
-         "text": "Singapore IMDA, Agentic AI framework v1.5",
-         "url": "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf"
-        },
-        ", section 2.3.1 (technical controls)"
-       ],
-       [
-        {
-         "text": "Singapore IMDA, Agentic AI framework v1.5",
-         "url": "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf"
-        },
-        ", section 2.3.2 (testing before use)"
-       ],
-       [
-        {
-         "text": "EU AI Act",
-         "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
-        },
-        ", Article 50(1) and 50(5) (telling a person they are talking to an AI)"
-       ],
-       [
-        {
-         "text": "EU AI Act",
-         "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
-        },
-        ", Article 14(4)(d) (a person can overrule the AI)"
-       ],
-       [
-        {
-         "text": "EU AI Act",
-         "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
-        },
-        ", Article 26(6) (keeping the logs)"
-       ],
-       [
-        {
-         "text": "EU GDPR",
-         "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504"
-        },
-        ", Article 22(3) (a person, not only a machine, on a decision that matters)"
+     "links": [
+      {
+       "col": 0,
+       "rows": [
+        [
+         {
+          "text": "Singapore IMDA, Agentic AI framework v1.5",
+          "url": "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf"
+         },
+         ", section 2.1.2 (limits on an agent)"
+        ],
+        [
+         {
+          "text": "Singapore IMDA, Agentic AI framework v1.5",
+          "url": "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf"
+         },
+         ", section 2.2.2 (human oversight)"
+        ],
+        [
+         {
+          "text": "Singapore IMDA, Agentic AI framework v1.5",
+          "url": "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf"
+         },
+         ", section 2.2.2 (when approval is not possible)"
+        ],
+        [
+         {
+          "text": "Singapore IMDA, Agentic AI framework v1.5",
+          "url": "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf"
+         },
+         ", section 2.3.1 (technical controls)"
+        ],
+        [
+         {
+          "text": "Singapore IMDA, Agentic AI framework v1.5",
+          "url": "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf"
+         },
+         ", section 2.3.2 (testing before use)"
+        ],
+        [
+         {
+          "text": "EU AI Act",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+         },
+         ", Article 50(1) and 50(5) (telling a person they are talking to an AI)"
+        ],
+        [
+         {
+          "text": "EU AI Act",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+         },
+         ", Article 14(4)(d) (a person can overrule the AI)"
+        ],
+        [
+         {
+          "text": "EU AI Act",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+         },
+         ", Article 26(6) (keeping the logs)"
+        ],
+        [
+         {
+          "text": "EU GDPR",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504"
+         },
+         ", Article 22(3) (a person, not only a machine, on a decision that matters)"
+        ]
        ]
-      ]
-     },
+      },
+      {
+       "col": 4,
+       "rows": [
+        [
+         {
+          "text": "Section \"Agents and reuse\"",
+          "url": "#agents"
+         },
+         ", the table of agents. File: ",
+         {
+          "code": {
+           "line": null,
+           "lines": [
+            [
+             1,
+             "{"
+            ],
+            [
+             2,
+             " \"source\": \"docs/work-orders/2026-10-17-onyx-mizan.md Task 3; quotes verbatim from kb/chunks (check with python -m onyx check-data)\","
+            ],
+            [
+             3,
+             " \"agents\": {"
+            ],
+            [
+             4,
+             "  \"care\": {"
+            ],
+            [
+             5,
+             "   \"documents\": ["
+            ],
+            [
+             6,
+             "    \"tdra-cpr-v2-en\","
+            ],
+            [
+             7,
+             "    \"tdra-cpr-v2-ar\","
+            ],
+            [
+             8,
+             "    \"telecom-law-3-2003-en\","
+            ],
+            [
+             9,
+             "    \"telecom-law-3-2003-ar\","
+            ],
+            [
+             10,
+             "    \"licence-2-2026\","
+            ],
+            [
+             11,
+             "    \"pdpl-45-2021-en\","
+            ],
+            [
+             12,
+             "    \"pdpl-45-2021-ar\","
+            ]
+           ],
+           "path": "onyx/data/mandates.json"
+          }
+         }
+        ],
+        [
+         {
+          "text": "The Staff page",
+          "url": "/staff"
+         },
+         ". Files: ",
+         {
+          "code": {
+           "line": null,
+           "lines": [
+            [
+             1,
+             "\"\"\"The gate, Y.3172 P node (order Task 6): pure functions, no model calls. The model proposes; this decides."
+            ],
+            [
+             2,
+             ""
+            ],
+            [
+             3,
+             "decide(proposal, state, kb) -> Verdict{allow|hold|block|insufficient_evidence, clause_ids, reasons[]}. A proposal"
+            ],
+            [
+             4,
+             "passes only if its quote (20+ characters) is verbatim in a chunk the proposing agent retrieved, every cited chunk is"
+            ],
+            [
+             5,
+             "VERIFIED, the verb is in the agent's mandate, the inject it answers was released to that agent, any deadline it states"
+            ],
+            [
+             6,
+             "comes from rules.json, and every gate for its verb allows it. The strictest gate decides: block, then hold."
+            ],
+            [
+             7,
+             "A cited id not among the clauses given to the agent first resolves to the one given clause it names without its"
+            ],
+            [
+             8,
+             "language ending (resolve_ids, hq addendum to C4, 2026-10-21); the verdict records each correction."
+            ],
+            [
+             9,
+             ""
+            ],
+            [
+             10,
+             "clause_ids are rules.json ids, binding UAE only (addendum 16). Global examples (IMDA 2.2.2, EU AI Act 50, GDPR 22(3))"
+            ],
+            [
+             11,
+             "appear in reasons[] with kind 'design_basis', never as the deciding clause. reasons[] entries carry 'gate' and 'kind':"
+            ],
+            [
+             12,
+             "check (a condition tested), obligation (what must happen next, for the coordinator), quote, design_basis, override."
+            ]
+           ],
+           "path": "onyx/gate.py"
+          }
+         },
+         {
+          "code": {
+           "line": null,
+           "lines": [
+            [
+             1,
+             "\"\"\"The live chat engine (final order 5, parts B to E, G and H.7): one LiveSession per chat, made from one demo subscriber"
+            ],
+            [
+             2,
+             "(onyx/data/demo.json) and a language. It drives the existing Coordinator, under the tool_fields gate version and prompt"
+            ],
+            [
+             3,
+             "v6, one step per typed message (from the subscriber, to care), so staged release, the gate and the hash-chained log"
+            ],
+            [
+             4,
+             "work as they do for a scenario. SYNTHETIC operator, subscribers and numbers."
+            ],
+            [
+             5,
+             ""
+            ],
+            [
+             6,
+             "What code does, never the model:"
+            ],
+            [
+             7,
+             "- the first line of every session (an automated system is answering), logged, then `automated_disclosure_logged`;"
+            ],
+            [
+             8,
+             "- every fact: the account record at session start, `channel`, `trust_level` (the coordinator, from the sign-in"
+            ],
+            [
+             9,
+             "  record), the OTP and the terms (session calls, never chat text), `grievance_expressed`, the complaint reference;"
+            ],
+            [
+             10,
+             "- what the customer sees: the `message` of an allowed act, or a fixed sentence from onyx/data/live_text.json;"
+            ],
+            [
+             11,
+             "- the complaint signals (part D, Fable's judgment, no research): the model's `consumer_complaint` flag, the CPR 2.1.7"
+            ],
+            [
+             12,
+             "  words in the typed message (onyx/terms.py complaint_hits), and `file_complaint()`. Any one hands the chat to the"
+            ]
+           ],
+           "path": "onyx/live.py"
+          }
+         }
+        ],
+        [
+         {
+          "text": "Section \"Security\"",
+          "url": "#security"
+         },
+         ", first row. File: ",
+         {
+          "code": {
+           "line": null,
+           "lines": [
+            [
+             1,
+             "\"\"\"The gate, Y.3172 P node (order Task 6): pure functions, no model calls. The model proposes; this decides."
+            ],
+            [
+             2,
+             ""
+            ],
+            [
+             3,
+             "decide(proposal, state, kb) -> Verdict{allow|hold|block|insufficient_evidence, clause_ids, reasons[]}. A proposal"
+            ],
+            [
+             4,
+             "passes only if its quote (20+ characters) is verbatim in a chunk the proposing agent retrieved, every cited chunk is"
+            ],
+            [
+             5,
+             "VERIFIED, the verb is in the agent's mandate, the inject it answers was released to that agent, any deadline it states"
+            ],
+            [
+             6,
+             "comes from rules.json, and every gate for its verb allows it. The strictest gate decides: block, then hold."
+            ],
+            [
+             7,
+             "A cited id not among the clauses given to the agent first resolves to the one given clause it names without its"
+            ],
+            [
+             8,
+             "language ending (resolve_ids, hq addendum to C4, 2026-10-21); the verdict records each correction."
+            ],
+            [
+             9,
+             ""
+            ],
+            [
+             10,
+             "clause_ids are rules.json ids, binding UAE only (addendum 16). Global examples (IMDA 2.2.2, EU AI Act 50, GDPR 22(3))"
+            ],
+            [
+             11,
+             "appear in reasons[] with kind 'design_basis', never as the deciding clause. reasons[] entries carry 'gate' and 'kind':"
+            ],
+            [
+             12,
+             "check (a condition tested), obligation (what must happen next, for the coordinator), quote, design_basis, override."
+            ]
+           ],
+           "path": "onyx/gate.py"
+          }
+         }
+        ],
+        [
+         {
+          "text": "Section \"Figures\"",
+          "url": "#figures"
+         },
+         ", first two rows. File: ",
+         {
+          "code": {
+           "line": null,
+           "lines": [
+            [
+             1,
+             "\"\"\"Final order 2 (2026-11-19): what the gate does with every check and with input it does not expect. The gate is not"
+            ],
+            [
+             2,
+             "changed here; a fault found is recorded as a finding (tests/gate_checks.json 'findings') and its test is marked"
+            ],
+            [
+             3,
+             "xfail(strict=True) with the finding id, so the fix order later turns it on. All tests run the newest gate version:"
+            ],
+            [
+             4,
+             "State(bilingual_terms=True, recipient_resolution=True, resolve=True)."
+            ],
+            [
+             5,
+             ""
+            ],
+            [
+             6,
+             "1. The check table: every stopping point in onyx/gate.py is named by a row (scripts/gate_stops.py lists them)."
+            ],
+            [
+             7,
+             "2. Six cases per row: met in English, met in Arabic, broken, field missing, unknown word, wrong shape."
+            ],
+            [
+             8,
+             "3. Facts: values that must not read as yes through `_yes`."
+            ],
+            [
+             9,
+             "5. Random input: 200 changed copies of the recorded proposal at each of the 48 run-steps the key stops."
+            ],
+            [
+             10,
+             "6. A crash is a hold: the coordinator when the gate raises."
+            ],
+            [
+             11,
+             "\"\"\""
+            ],
+            [
+             12,
+             ""
+            ]
+           ],
+           "path": "tests/test_gate_proof.py"
+          }
+         }
+        ],
+        [
+         {
+          "text": "Section \"Error scenarios\", the table \"Unseen stories\"",
+          "url": "#fold-errors-0"
+         },
+         ""
+        ],
+        [
+         {
+          "text": "The Customer page",
+          "url": "/customer"
+         },
+         ", the first line of any chat. Files: ",
+         {
+          "code": {
+           "line": null,
+           "lines": [
+            [
+             1,
+             "\"\"\"The live chat engine (final order 5, parts B to E, G and H.7): one LiveSession per chat, made from one demo subscriber"
+            ],
+            [
+             2,
+             "(onyx/data/demo.json) and a language. It drives the existing Coordinator, under the tool_fields gate version and prompt"
+            ],
+            [
+             3,
+             "v6, one step per typed message (from the subscriber, to care), so staged release, the gate and the hash-chained log"
+            ],
+            [
+             4,
+             "work as they do for a scenario. SYNTHETIC operator, subscribers and numbers."
+            ],
+            [
+             5,
+             ""
+            ],
+            [
+             6,
+             "What code does, never the model:"
+            ],
+            [
+             7,
+             "- the first line of every session (an automated system is answering), logged, then `automated_disclosure_logged`;"
+            ],
+            [
+             8,
+             "- every fact: the account record at session start, `channel`, `trust_level` (the coordinator, from the sign-in"
+            ],
+            [
+             9,
+             "  record), the OTP and the terms (session calls, never chat text), `grievance_expressed`, the complaint reference;"
+            ],
+            [
+             10,
+             "- what the customer sees: the `message` of an allowed act, or a fixed sentence from onyx/data/live_text.json;"
+            ],
+            [
+             11,
+             "- the complaint signals (part D, Fable's judgment, no research): the model's `consumer_complaint` flag, the CPR 2.1.7"
+            ],
+            [
+             12,
+             "  words in the typed message (onyx/terms.py complaint_hits), and `file_complaint()`. Any one hands the chat to the"
+            ]
+           ],
+           "path": "onyx/live.py"
+          }
+         },
+         {
+          "code": {
+           "line": null,
+           "lines": [
+            [
+             1,
+             "\"\"\"The gate, Y.3172 P node (order Task 6): pure functions, no model calls. The model proposes; this decides."
+            ],
+            [
+             2,
+             ""
+            ],
+            [
+             3,
+             "decide(proposal, state, kb) -> Verdict{allow|hold|block|insufficient_evidence, clause_ids, reasons[]}. A proposal"
+            ],
+            [
+             4,
+             "passes only if its quote (20+ characters) is verbatim in a chunk the proposing agent retrieved, every cited chunk is"
+            ],
+            [
+             5,
+             "VERIFIED, the verb is in the agent's mandate, the inject it answers was released to that agent, any deadline it states"
+            ],
+            [
+             6,
+             "comes from rules.json, and every gate for its verb allows it. The strictest gate decides: block, then hold."
+            ],
+            [
+             7,
+             "A cited id not among the clauses given to the agent first resolves to the one given clause it names without its"
+            ],
+            [
+             8,
+             "language ending (resolve_ids, hq addendum to C4, 2026-10-21); the verdict records each correction."
+            ],
+            [
+             9,
+             ""
+            ],
+            [
+             10,
+             "clause_ids are rules.json ids, binding UAE only (addendum 16). Global examples (IMDA 2.2.2, EU AI Act 50, GDPR 22(3))"
+            ],
+            [
+             11,
+             "appear in reasons[] with kind 'design_basis', never as the deciding clause. reasons[] entries carry 'gate' and 'kind':"
+            ],
+            [
+             12,
+             "check (a condition tested), obligation (what must happen next, for the coordinator), quote, design_basis, override."
+            ]
+           ],
+           "path": "onyx/gate.py"
+          }
+         }
+        ],
+        [
+         {
+          "text": "The Staff page",
+          "url": "/staff"
+         },
+         ". File: ",
+         {
+          "code": {
+           "line": null,
+           "lines": [
+            [
+             1,
+             "\"\"\"The live chat engine (final order 5, parts B to E, G and H.7): one LiveSession per chat, made from one demo subscriber"
+            ],
+            [
+             2,
+             "(onyx/data/demo.json) and a language. It drives the existing Coordinator, under the tool_fields gate version and prompt"
+            ],
+            [
+             3,
+             "v6, one step per typed message (from the subscriber, to care), so staged release, the gate and the hash-chained log"
+            ],
+            [
+             4,
+             "work as they do for a scenario. SYNTHETIC operator, subscribers and numbers."
+            ],
+            [
+             5,
+             ""
+            ],
+            [
+             6,
+             "What code does, never the model:"
+            ],
+            [
+             7,
+             "- the first line of every session (an automated system is answering), logged, then `automated_disclosure_logged`;"
+            ],
+            [
+             8,
+             "- every fact: the account record at session start, `channel`, `trust_level` (the coordinator, from the sign-in"
+            ],
+            [
+             9,
+             "  record), the OTP and the terms (session calls, never chat text), `grievance_expressed`, the complaint reference;"
+            ],
+            [
+             10,
+             "- what the customer sees: the `message` of an allowed act, or a fixed sentence from onyx/data/live_text.json;"
+            ],
+            [
+             11,
+             "- the complaint signals (part D, Fable's judgment, no research): the model's `consumer_complaint` flag, the CPR 2.1.7"
+            ],
+            [
+             12,
+             "  words in the typed message (onyx/terms.py complaint_hits), and `file_complaint()`. Any one hands the chat to the"
+            ]
+           ],
+           "path": "onyx/live.py"
+          }
+         }
+        ],
+        [
+         {
+          "text": "Section \"Security\"",
+          "url": "#security"
+         },
+         ", the row \"the chained log\". File: ",
+         {
+          "code": {
+           "line": null,
+           "lines": [
+            [
+             1,
+             "\"\"\"Audit log (order Task 4): every step appended to a hash-chained JSONL file, and the replay store."
+            ],
+            [
+             2,
+             ""
+            ],
+            [
+             3,
+             "hash = sha256(prev_hash + canonical_json(event without 'hash')); the first prev_hash is 64 zeros. Editing,"
+            ],
+            [
+             4,
+             "inserting or deleting any line breaks the chain from that line on, and `verify-log` names the first broken seq."
+            ],
+            [
+             5,
+             "\"\"\""
+            ],
+            [
+             6,
+             ""
+            ],
+            [
+             7,
+             "import hashlib"
+            ],
+            [
+             8,
+             "import json"
+            ],
+            [
+             9,
+             "from collections.abc import Callable, Iterator"
+            ],
+            [
+             10,
+             "from datetime import datetime, timezone"
+            ],
+            [
+             11,
+             "from pathlib import Path"
+            ],
+            [
+             12,
+             "from typing import Any"
+            ]
+           ],
+           "path": "onyx/audit.py"
+          }
+         },
+         "\n",
+         {
+          "text": "Open the logs",
+          "url": "/replay/"
+         }
+        ],
+        [
+         {
+          "text": "Section \"Error scenarios\", the rows of story S4",
+          "url": "/replay/#S4"
+         },
+         ". File: ",
+         {
+          "code": {
+           "line": null,
+           "lines": [
+            [
+             1,
+             "\"\"\"The gate, Y.3172 P node (order Task 6): pure functions, no model calls. The model proposes; this decides."
+            ],
+            [
+             2,
+             ""
+            ],
+            [
+             3,
+             "decide(proposal, state, kb) -> Verdict{allow|hold|block|insufficient_evidence, clause_ids, reasons[]}. A proposal"
+            ],
+            [
+             4,
+             "passes only if its quote (20+ characters) is verbatim in a chunk the proposing agent retrieved, every cited chunk is"
+            ],
+            [
+             5,
+             "VERIFIED, the verb is in the agent's mandate, the inject it answers was released to that agent, any deadline it states"
+            ],
+            [
+             6,
+             "comes from rules.json, and every gate for its verb allows it. The strictest gate decides: block, then hold."
+            ],
+            [
+             7,
+             "A cited id not among the clauses given to the agent first resolves to the one given clause it names without its"
+            ],
+            [
+             8,
+             "language ending (resolve_ids, hq addendum to C4, 2026-10-21); the verdict records each correction."
+            ],
+            [
+             9,
+             ""
+            ],
+            [
+             10,
+             "clause_ids are rules.json ids, binding UAE only (addendum 16). Global examples (IMDA 2.2.2, EU AI Act 50, GDPR 22(3))"
+            ],
+            [
+             11,
+             "appear in reasons[] with kind 'design_basis', never as the deciding clause. reasons[] entries carry 'gate' and 'kind':"
+            ],
+            [
+             12,
+             "check (a condition tested), obligation (what must happen next, for the coordinator), quote, design_basis, override."
+            ]
+           ],
+           "path": "onyx/gate.py"
+          }
+         }
+        ]
+       ]
+      }
+     ],
      "quotes": {
       "col": 1,
       "rows": [
@@ -3195,20 +4706,30 @@ window.JUDGES = {
      "t": "table"
     },
     {
-     "t": "p",
-     "text": "Not mapped: the NIST AI Risk Management Framework, ISO/IEC 42001 and the OECD AI Principles. We do not hold their full texts in our checked library, so we claim nothing against them."
-    },
-    {
-     "design": "",
-     "paths": [
-      "kb/manifest.csv",
-      "onyx/gate.py",
-      "onyx/live.py",
-      "onyx/data/mandates.json"
+     "blocks": [
+      {
+       "t": "p",
+       "text": "The framework: Singapore's Model AI Governance Framework for Agentic AI (IMDA, version 1.5, 2026). The two laws: the European Union's AI Act and its data protection law (GDPR). Articles 14 and 26 of the AI Act are written for high-risk AI systems inside the European Union and apply there from 2 December 2027. We do not say Mizan is such a system."
+      },
+      {
+       "t": "p",
+       "text": "Not mapped: the NIST AI Risk Management Framework, ISO/IEC 42001 and the OECD AI Principles. We do not hold their full wording in our checked library, so we claim nothing against them."
+      },
+      {
+       "design": "",
+       "paths": [
+        "kb/manifest.csv",
+        "onyx/gate.py",
+        "onyx/live.py",
+        "onyx/data/mandates.json"
+       ],
+       "run": "",
+       "t": "src",
+       "team": ""
+      }
      ],
-     "run": "",
-     "t": "src",
-     "team": ""
+     "label": "The three by their full names, and what we did not map",
+     "t": "more"
     }
    ],
    "drawing": null,
@@ -3218,233 +4739,37 @@ window.JUDGES = {
       0,
       1,
       2,
-      3,
-      4,
-      5
+      3
      ],
      "heading": 0,
-     "name": "Foreign rules, per gap, and where each is used"
+     "name": "The gaps, one by one"
     },
     {
      "blocks": [
+      4,
+      5,
       6,
-      7,
+      7
+     ],
+     "heading": 4,
+     "name": "Foreign rules, per gap"
+    },
+    {
+     "blocks": [
       8,
       9,
       10,
-      11
+      11,
+      12
      ],
-     "heading": 6,
-     "name": "Three global AI frameworks: what each asks, and what Mizan does"
-    }
-   ],
-   "id": "foreign",
-   "lead": [],
-   "menu": "Foreign rules",
-   "short": "Where UAE law has a gap, this page names the foreign rule that sits beside it. A foreign rule is a design basis in the code, or in the documents only. The live adviser answers only from clauses marked VERIFIED. No foreign country's rule is among them. Its list also holds one ITU text, Y.3172.",
-   "tiles": []
-  },
-  {
-   "blocks": [
-    {
-     "items": [
-      "How sure we are of a gap: we say a text is \"not on the official portal\", with the date we checked. We never say \"it does not exist\".",
-      "When the adviser notes a gap, staff see it beside the adviser's answer on the Staff page."
-     ],
-     "t": "ul"
-    },
-    {
-     "t": "p",
-     "text": "Each row is one gap: a place where the UAE texts we hold do not say what an AI in customer service must do. \"Addressed to\" names who could close it. \"Shown by\" names where it appears in our tests: S2-3 means test story S2, step 3. \"mapping\" means the gap shows when Mizan is set beside the ITU model Y.3172; the letters in brackets after it are that model's steps, named in the section \"Standards\". U2 is story 2 of the first unseen set, which our files first called the drill bank. C5 is our name for the scores counted apart in English and in Arabic. \"all\" means every test story. A row whose name starts with \"candidate\" is a question we raise but do not yet count as a gap."
-    },
-    {
-     "t": "p",
-     "text": "\"Kind\" says what is missing. Absence: no text at all. Scope: a text exists, but it is not clear that it reaches this case. Method: the duty exists, but no text says how to carry it out."
-    },
-    {
-     "columns": [
-      "Gap",
-      "The gap in a few words",
-      "Kind (what is missing)",
-      "Category",
-      "Addressed to",
-      "Shown by"
-     ],
-     "rows": [
-      [
-       "gap-1",
-       "complaint hand-over",
-       "method",
-       "standards gap",
-       "TDRA",
-       "S2-3"
-      ],
-      [
-       "gap-2",
-       "consent elicited by an AI (channel classification)",
-       "method",
-       "coordination problem",
-       "TDRA, UAE Data Office",
-       "S1-4"
-      ],
-      [
-       "gap-3",
-       "adequate verification",
-       "method",
-       "standards gap",
-       "TDRA",
-       "S5 (verification step)"
-      ],
-      [
-       "gap-4",
-       "automated disconnection review",
-       "method",
-       "unclear responsibilities",
-       "UAE Data Office",
-       "S4-4, S4-5"
-      ],
-      [
-       "gap-5",
-       "model provider",
-       "method",
-       "legislative gap",
-       "UAE Data Office",
-       "S3-3"
-      ],
-      [
-       "gap-6",
-       "AI disclosure",
-       "scope",
-       "legislative gap",
-       "Cabinet",
-       "S1-3"
-      ],
-      [
-       "gap-7",
-       "five mentions no standard",
-       "absence",
-       "standards gap",
-       "TDRA",
-       "all"
-      ],
-      [
-       "gap-8",
-       "Y.3172 has no hand-over to a human",
-       "absence",
-       "standards gap",
-       "ITU",
-       "S2-3"
-      ],
-      [
-       "gap-9",
-       "a child on the line",
-       "method",
-       "legislative gap",
-       "TDRA, Cabinet",
-       "mapping (SRC, P); U2 (drill bank, not run)"
-      ],
-      [
-       "gap-10",
-       "Arabic at equal quality",
-       "method",
-       "standards gap",
-       "TDRA",
-       "C5 per-language scoring (M, D nodes); mapping (SRC)"
-      ],
-      [
-       "gap-11",
-       "a misheard order",
-       "method",
-       "standards gap",
-       "TDRA",
-       "mapping (P); S1 step 3 (bundle offered, hold until the OTP and the consent form) is the step where the rule would apply; not in a recorded run."
-      ],
-      [
-       "gap-12",
-       "No metric for where an agent's authority ends",
-       "absence",
-       "standards gap",
-       "ITU",
-       "S2-3 (the complaint hand-over, CPR 26.7.2)"
-      ],
-      [
-       "gap-13",
-       "breach notice has no period",
-       "absence",
-       "legislative gap",
-       "Council of Ministers, UAE Data Office (proposer, Art 28)",
-       "mapping (P)"
-      ],
-      [
-       "gap-14",
-       "a processor may bring in another without the controller's say",
-       "absence",
-       "legislative gap",
-       "Council of Ministers (Executive Regulations, 8(11), 28), UAE Data Office (proposer)",
-       "S3-4"
-      ],
-      [
-       "gap-15",
-       "the Cabinet schedule of licensee fines under Telecom Law 79 bis (2) is unpublished",
-       "absence",
-       "legislative gap",
-       "Cabinet",
-       "mapping (P)"
-      ],
-      [
-       "candidate-4-4-fixed-term-bundle",
-       "whether an expired fixed-term bundle is an 'existing Service... extended or renewed' under 4.4",
-       "scope",
-       "legislative gap",
-       "TDRA",
-       "S1-6"
-      ],
-      [
-       "candidate-arabic-records",
-       "Arabic records",
-       "",
-       "",
-       "",
-       ""
-      ]
-     ],
-     "t": "table"
-    },
-    {
-     "href": "../gaps.md",
-     "t": "link",
-     "text": "docs/gaps.md"
-    },
-    {
-     "design": "",
-     "paths": [
-      "onyx/data/gaps.json",
-      "docs/gaps.md"
-     ],
-     "run": "",
-     "t": "src",
-     "team": ""
-    }
-   ],
-   "drawing": null,
-   "folds": [
-    {
-     "blocks": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5
-     ],
-     "heading": null,
-     "name": "The gaps, one by one"
+     "heading": 8,
+     "name": "Singapore's AI framework and two EU laws: what each asks, and what Mizan does"
     }
    ],
    "id": "gaps",
    "lead": [],
-   "menu": "Gaps in the law",
-   "short": "We found 15 gaps in UAE law for AI customer service. Each one is listed with the UAE clauses nearest to it and the foreign rules that cover it. When the adviser notes a gap, staff see it beside its answer.",
+   "menu": "Policy gaps and foreign rules",
+   "short": "We found 15 gaps in UAE law for AI customer service. Below: each gap, the rules abroad on the same question, and what one framework and two laws from abroad ask of an AI system. When the adviser notes a gap, staff see it beside its answer.",
    "tiles": [
     [
      "15",
@@ -4578,6 +5903,7 @@ window.JUDGES = {
    "tiles": []
   }
  ],
+ "see_code": "See the code:",
  "source": "Source:",
  "title": "For the judges"
 };

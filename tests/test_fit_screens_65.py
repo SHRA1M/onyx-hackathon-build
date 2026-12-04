@@ -263,7 +263,7 @@ def test_3_no_page_scrolls_sideways_on_a_phone(browser, base):
         ctx.close()
         print(f"\n{width}x{height} sideways px: {seen}")
         assert set(seen.values()) == {0}, seen
-        assert len(seen) == 9 + 10
+        assert len(seen) == 9 + 9  # final order 71: the Evidence page has 9 sections (was 10)
 
 
 # --- 4: text sizes -----------------------------------------------------------------------------------------------------
@@ -401,7 +401,7 @@ def test_8_evidence_tables_become_blocks_and_the_map_slides_on_a_phone(browser, 
         print(f"\nEvidence {width}x{height}: {n_cols} tables of three columns or more, {n_cells} cells, narrowest "
               f"{min((r['narrowest_cell'] for r in rows.values() if r['narrowest_cell']), default=None)} px; hint "
               f"{a['hint']}; map {a['map_w']} px in a box {a['frame_w']} px, window {a['window_w']}")
-        assert n_cols == 19
+        assert n_cols == 22  # final order 71: 20 since order 68, plus the Kind table and the AI-off table
         if width == 390:
             assert a["hint"] == ["Swipe sideways to see the whole drawing.", True]
             assert a["map_w"] == 900 and a["frame_w"] <= a["window_w"]

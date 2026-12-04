@@ -26,7 +26,8 @@
     else if (b.t === "p") parent.appendChild(el("p", b.text));
     else if (b.t === "ul") { var u = el("ul"); b.items.forEach(function (i) { u.appendChild(el("li", i)); }); parent.appendChild(u); }
     else if (b.t === "rules") rules(parent, b);
-    else if (b.t === "link") { var p = el("p"); var a = el("a", b.text); a.href = b.href; p.appendChild(a); parent.appendChild(p); }
+    else if (b.t === "link") { var p = el("p"); link(p, b.text, b.href); parent.appendChild(p); }  // final order 71
+    else if (b.t === "more") more(parent, b);
     else if (b.t === "src") {
       var s = el("p"); s.className = "src"; s.appendChild(document.createTextNode(data.source + " "));
       b.paths.forEach(function (path, i) { if (i) s.appendChild(document.createTextNode(", ")); inline(s, "`" + path + "`"); });
@@ -42,12 +43,17 @@
         var th = el("thead"); th.appendChild(hr); t.appendChild(th);
       }
       var tb = el("tbody");
+      var ls = !b.links ? [] : (Array.isArray(b.links) ? b.links : [b.links]);  // final order 71: links in any column
       b.rows.forEach(function (row, ri) {
         var tr = el("tr");
+        if (b.ids) tr.id = b.ids[ri];  // final order 71: a row a link can land on
         row.forEach(function (c, ci) {
-          if (b.links && ci === b.links.col) {  // final order 49: a document name is a link, the rest plain text
+          var lk = null;
+          ls.forEach(function (x) { if (x.col === ci) lk = x; });
+          if (lk) {  // final order 49: a document name is a link, the rest plain text; order 71: code buttons too
             var td = el("td");
-            b.links.rows[ri].forEach(function (part) { if (typeof part === "string") inline(td, part); else link(td, part.text, part.url); });
+            if (lk === b.links) b.links.rows[ri].forEach(function (part) { if (typeof part === "string") inline(td, part); else link(td, part.text, part.url); });
+            else parts(td, lk.rows[ri]);
             tr.appendChild(td);
           } else if (b.notes && ci === b.notes.col && b.notes.rows[ri]) {  // final order 64: who ITU's report names
             var tn = el("td", c); var who = el("span", b.notes.rows[ri]); who.className = "who"; tn.appendChild(who);
@@ -68,7 +74,48 @@
   // order 42c: the foreign rules table; a link opens in a new tab; a cell of more than six lines shows six and a button
   function link(parent, text, url) {
     if (!url) { parent.appendChild(el("span", text)); return; }
-    var a = el("a", text); a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer"; parent.appendChild(a);
+    var a = el("a", text); a.href = url;
+    if (url.charAt(0) === "#") {  // final order 71: a place on this page: its section, its fold opened, scrolled to
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        if (location.hash === url) show(); else location.hash = url;
+      });
+    } else { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+    parent.appendChild(a);
+  }
+  // final order 71: a cell's parts: words, "\n" a new line, {text, url} a link, {code} a button that shows code lines
+  function parts(td, list) {
+    list.forEach(function (part) {
+      if (part === "\n") td.appendChild(el("br"));
+      else if (typeof part === "string") inline(td, part);
+      else if (part.code) code(td, part.code);
+      else link(td, part.text, part.url);
+    });
+  }
+  var boxes = 0;
+  function code(td, c) {
+    var id = "code-" + (++boxes);
+    var b = el("button", data.see_code + " " + c.path); b.type = "button"; b.className = "ctl code-btn";
+    b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", id);
+    var box = el("div"); box.className = "code-box"; box.id = id; box.hidden = true;
+    var cap = el("p"); cap.className = "code-path"; inline(cap, "`" + c.path + (c.line ? ":" + c.line : "") + "`");
+    box.appendChild(cap);
+    var pre = el("pre");
+    pre.textContent = c.lines.map(function (l) { return String(l[0]) + "  " + l[1]; }).join("\n");
+    box.appendChild(pre);
+    b.addEventListener("click", function () { set(b, b.getAttribute("aria-expanded") !== "true"); });
+    td.appendChild(b); td.appendChild(box);
+  }
+  // final order 71: one button with the label; a click shows the blocks under it
+  function more(parent, b) {
+    var id = "more-" + (++boxes);
+    var btn = el("button"); btn.type = "button"; btn.className = "fold-btn more-btn";
+    btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", id);
+    var n = el("span", b.label); n.className = "fold-name"; btn.appendChild(n);
+    var body = el("div"); body.className = "more-body"; body.id = id; body.hidden = true;
+    b.blocks.forEach(function (x) { block(body, x); });
+    btn.addEventListener("click", function () { set(btn, btn.getAttribute("aria-expanded") !== "true"); });
+    parent.appendChild(btn); parent.appendChild(body);
   }
   function lines(td, items, fill, word) {
     if (!items.length) { td.appendChild(document.createTextNode("none")); return; }
@@ -173,6 +220,7 @@
 
   function render(section) {
     pane.textContent = "";
+    boxes = 0;
     pane.appendChild(el("h2", section.menu));
     section.lead.forEach(function (i) {
       var b = section.blocks[i];
@@ -217,10 +265,21 @@
 
   function show() {
     var id = location.hash.slice(1);
-    var index = 0;
-    data.sections.forEach(function (s, i) { if (s.id === id) index = i; });
+    var index = 0, at = null, m;
+    try { id = decodeURIComponent(id); } catch (e) { id = ""; }
+    // final order 71: a row id (#gap-1) or a fold (#fold-errors-1) opens its section, opens the fold, scrolls to it
+    m = /^fold-(.+)-(\d+)$/.exec(id);
+    if (Object.prototype.hasOwnProperty.call(data.anchors, id)) at = data.anchors[id];
+    else if (m) at = [m[1], parseInt(m[2], 10)];
+    data.sections.forEach(function (s, i) { if (s.id === id || (at && s.id === at[0])) index = i; });
     links.forEach(function (a, i) { a.setAttribute("aria-current", i === index ? "true" : "false"); });
     render(data.sections[index]);
+    if (!at) return;
+    var body = document.getElementById("fold-" + at[0] + "-" + at[1]);
+    if (!body || !pane.contains(body)) return;
+    set(body.parentNode.querySelector(".fold-btn"), true);
+    var target = document.getElementById(id);
+    if (target) target.scrollIntoView();
   }
   window.addEventListener("hashchange", show);
   document.addEventListener("keydown", function (e) {

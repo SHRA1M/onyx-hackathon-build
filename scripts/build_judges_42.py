@@ -43,9 +43,11 @@ BG = "bg:mizan-background.md"
 TITLE = "For the judges"
 FIXED = ("Every figure on this page was measured. The file it comes from is named under it. Made by script on {date} "
          "from commit {commit}.")
-MENU = ["Standards", "Error scenarios", "The law followed", "Foreign rules", "Gaps in the law", "Dialect and limits",
+# Final order 71: "Foreign rules" and "Gaps in the law" become one section, M1, id "gaps", in the old place of "Foreign
+# rules" (checked against W71["M1"] where W71 is read)
+MENU = ["Standards", "Error scenarios", "The law followed", "Policy gaps and foreign rules", "Dialect and limits",
         "Figures", "Security", "Knowledge base and search", "Agents and reuse"]
-IDS = ["standards", "errors", "law", "foreign", "gaps", "limits", "figures", "security", "kb", "agents"]
+IDS = ["standards", "errors", "law", "gaps", "limits", "figures", "security", "kb", "agents"]
 DIALECTS = "Arabic dialects"
 SOURCE = "Source:"
 TEAM_46 = ("Read by the team, answer by answer: no wrong figure in the 46 answers. The read is the team's own and its "
@@ -527,6 +529,164 @@ _W68 = {
     'S9': (315, 'Section "Error scenarios", the rows of story S4. File: onyx/gate.py'),
 }
 W68 = {k: C(ORDER68, line, text) for k, (line, text) in _W68.items()}
+
+# Final order 71 (hq:final-order-71-policy-gaps-page-and-clickable-proofs-2026-12-04.md): one "Policy gaps and
+# foreign rules" section, every proof one click away. Each text is copied from the order's "The words", by line;
+# "miss:", "who:" and "where:" are the three per-gap lists. [words](target) in a text is a link (parts_71).
+ORDER71 = "hq:final-order-71-policy-gaps-page-and-clickable-proofs-2026-12-04.md"
+_W71 = {
+    'M1': (115, 'Policy gaps and foreign rules'),
+    'M2': (119, 'We found 15 gaps in UAE law for AI customer service. Below: each gap, the rules abroad on the same question, and what one framework and two laws from abroad ask of an AI system. When the adviser notes a gap, staff see it beside its answer.'),
+    'G0': (123, 'The gaps, one by one'),
+    'G1': (127, 'Each row is one gap: a question about AI in customer service that UAE law leaves open. Click a test step to watch the gap appear in a recorded test chat.'),
+    'G2': (131, 'Gap | What is missing | Who it touches | Who can close it | Where our tests show it'),
+    'G3': (135, "How to read this table, and each gap's kind and category"),
+    'G4': (139, 'How sure we are of a gap: we say a rule is "not on the official portal", with the date we checked. We never say "it does not exist". A row whose name starts with "candidate" is a question we raise but do not yet count as a gap.'),
+    'G5': (143, '"Where our tests show it" names a step of a recorded test chat: "test story S2, step 3" is the third step of our second test story. Some gaps show in no recorded chat. They show when Mizan is set beside ITU\'s standard Y.3172, step by step, as in the section "Standards".'),
+    'G6': (147, '"Kind" says what is missing. Absence: no rule at all. Scope: a rule exists, but it is not clear that it reaches this case. Method: the duty exists, but no rule says how to carry it out.'),
+    'G7': (151, "Gap | The gap in our files' words | Kind | Category"),
+    'F0': (155, 'Foreign rules, per gap'),
+    'F1': (159, 'For each gap: the UAE clauses that touch the question but leave it open, and the rules abroad that deal with the same question. No foreign rule here binds a UAE operator.'),
+    'F2': (163, 'Gap | UAE clauses that touch it but leave it open | Rules abroad on the same question'),
+    'F3': (167, 'How sure we are of these rules, and what the Gulf rules do not say'),
+    'H0': (171, "Singapore's AI framework and two EU laws: what each asks, and what Mizan does"),
+    'H1': (175, "We checked Mizan against requirements set outside the UAE: by Singapore's regulator (IMDA) in its framework for AI agents, and by the European Union in two laws, the AI Act and the data protection law (GDPR). Each row is one requirement: who set it, what it asks in its own words, what Mizan does about it, and where you can see that. There are 9 rows: 5 from IMDA, 3 from the AI Act, 1 from GDPR."),
+    'H2': (179, 'None of the three binds a telecom operator in the UAE. We do not say Mizan was certified against any of them.'),
+    'H3': (183, 'Framework or law, and clause | What it asks (its own words) | What Mizan does | Where our claim stops | Where to see it'),
+    'H4': (187, 'The three by their full names, and what we did not map'),
+    'H5': (191, "The framework: Singapore's Model AI Governance Framework for Agentic AI (IMDA, version 1.5, 2026). The two laws: the European Union's AI Act and its data protection law (GDPR). Articles 14 and 26 of the AI Act are written for high-risk AI systems inside the European Union and apply there from 2 December 2027. We do not say Mizan is such a system."),
+    'H6': (195, 'Not mapped: the NIST AI Risk Management Framework, ISO/IEC 42001 and the OECD AI Principles. We do not hold their full wording in our checked library, so we claim nothing against them.'),
+    'E0': (199, 'The five test stories we built Mizan against (S1 to S5)'),
+    'E1': (203, "Click a story's name to watch that step in the recorded test chat."),
+    'A0': (207, 'What happens if the AI stops answering'),
+    'A1': (211, "We tested it. On a recorded run of test story S2, we made the call to the AI model fail at step 3. Mizan's checks are plain code and do not need the model. So they still decided, and the case was handed to a person."),
+    'A2': (215, 'This is a fault test on a recorded run. We did not run a live outage. The operator, the customer and the staff member in the story are made up.'),
+    'A3': (219, '[Watch it step by step](/replay/#model-down-S2)'),
+    'A4': (223, 'See what changed at each step'),
+    'A5': (227, 'Step | In the recorded run | With the AI call failing'),
+    'A6': (231, "Story S2, step 3 | The AI proposed two acts. Mizan's checks blocked both. | The AI did not answer after 4 tries. Mizan's own code handed the case to a person, and the check held it for that person."),
+    'A7': (235, "Story S2, step 4 | The check held the AI's reply for a person. | The same."),
+    'A8': (239, 'Story S2, step 5 | The adviser noted two gaps and gave no answer, for lack of evidence. The case was held. | The same decisions. One of them lists 19 clauses in place of 24.'),
+    'A9': (243, "Story S2, step 6 | The regulator's request for a report was allowed. | The same."),
+    'A10': (247, "Outside step 3, 7 of 8 decisions were the same. The eighth kept its result and only lists fewer clauses: the five missing ones came from the AI's proposals at step 3, and here the AI made none."),
+    'D1': (251, 'Yes. You can see it in our recorded test chats.'),
+    'D2': (255, '[See the documents in the section "The law followed"](#law)'),
+    'D3': (259, '[Open the Customer page](/customer) | [Open the Staff page](/staff)'),
+    'D4': (263, '[Watch test story S5](/replay/#S5)'),
+    'D5': (267, '[Open the recorded test chats](/replay/)'),
+    'D6': (271, '[Open the Adviser desk](/adviser) | [See the gaps](#gaps)'),
+    'D7': (275, '[See the section "Dialect and limits"](#limits)'),
+    'D8': (279, '[Open a recorded test chat: its first lines name the AI model and the versions](/replay/#S1)'),
+    'D9': (283, "Yes. We keep ITU's PDF of this standard in our knowledge base. When we downloaded it, we wrote down its fingerprint (a hash: a short code worked out from every byte of the file). If one letter changed, the code would change. So anyone can check a copy against ours."),
+    'D10': (287, "Yes. We keep ITU's PDF of this standard, and the words taken out of it, in our knowledge base. The fingerprint we wrote down (a hash: a short code worked out from the file) is of those words. If one letter changed, the code would change."),
+    'D11': (291, "Open it on ITU's site"),
+    'miss:gap-1': (295, 'When an AI chat turns into a complaint, no rule says when a person must take over, or that the time must be written down.'),
+    'miss:gap-2': (296, 'No rule says if a "yes" that an AI heard and understood counts as the customer\'s own consent.'),
+    'miss:gap-3': (297, 'The rule asks for an "adequate" identity check before account details are shown. No rule says what is adequate in a chat or a call.'),
+    'miss:gap-4': (298, 'If a machine decides to cut a line, the customer may ask for a person to review it. No rule says how, or by when.'),
+    'miss:gap-5': (299, 'The law has rules for sending customer data to an outside AI company. The steps for following them are not written yet.'),
+    'miss:gap-6': (300, 'No federal law says a company must tell a customer that they are talking to an AI.'),
+    'miss:gap-7': (301, 'No binding federal rule says how an AI agent must behave with a customer.'),
+    'miss:gap-8': (302, "ITU's standard Y.3172 has no step for handing a case to a person."),
+    'miss:gap-9': (303, 'The law protects children online. Nothing says how a telecom channel finds out that the person is a child.'),
+    'miss:gap-10': (304, 'No binding rule says an automated channel must answer as well in Arabic as in English.'),
+    'miss:gap-11': (305, 'No rule says what a chat or voice channel must do when it works out the customer\'s words itself. So "don\'t add it" can be heard as "add it" and never be read back.'),
+    'miss:gap-12': (306, 'The ITU standards we read for this do not measure when an acting AI agent must stop, or how long the hand-over to a person takes.'),
+    'miss:gap-13': (307, 'After a data breach, the law says the Data Office and the person must be told. No published federal rule says within how long.'),
+    'miss:gap-14': (308, "No clause asks for the data owner's permission before a company that handles its data brings in another company."),
+    'miss:gap-15': (309, 'The Telecom Law promises a Cabinet list of fines for operators. That list is not published.'),
+    'miss:candidate-4-4-fixed-term-bundle': (310, 'It is not clear if a fixed-term bundle that ran out and is taken again counts as a service "extended or renewed" under the rule on renewals.'),
+    'miss:candidate-arabic-records': (311, 'The rules set the language of a bill. No rule says if a chat that states a charge counts as a bill.'),
+    'who:gap-1': (315, "The customer who complains, and the operator's complaints staff"),
+    'who:gap-2': (316, 'The customer, and the operator'),
+    'who:gap-3': (317, 'The customer'),
+    'who:gap-4': (318, 'The customer whose line is cut, and the operator'),
+    'who:gap-5': (319, 'Customers whose data is sent, the operator, and the AI company'),
+    'who:gap-6': (320, 'The customer'),
+    'who:gap-7': (321, 'The customer'),
+    'who:gap-8': (322, 'Teams that map an AI system to this standard'),
+    'who:gap-9': (323, 'The child, the caregiver, and the operator'),
+    'who:gap-10': (324, 'Customers who write in Arabic'),
+    'who:gap-11': (325, 'The customer'),
+    'who:gap-12': (326, 'A person an AI agent acts toward'),
+    'who:gap-13': (327, 'The person whose data leaked, the Data Office, and the operator'),
+    'who:gap-14': (328, 'The company that owns the data, and the company that handles it'),
+    'who:gap-15': (329, 'Telecom operators'),
+    'who:candidate-4-4-fixed-term-bundle': (330, 'The customer'),
+    'who:candidate-arabic-records': (331, 'The customer, and the operator'),
+    'where:gap-1': (337, '[Test story S2, step 3](/replay/#S2-3)'),
+    'where:gap-2': (338, '[Test story S1, step 4](/replay/#S1-4)'),
+    'where:gap-3': (339, '[Test story S5, the identity check](/replay/#S5)'),
+    'where:gap-4': (340, '[Test story S4, step 4](/replay/#S4-4) | [Test story S4, step 5](/replay/#S4-5)'),
+    'where:gap-5': (341, '[Test story S3, step 3](/replay/#S3-3)'),
+    'where:gap-6': (342, '[Test story S1, step 3](/replay/#S1-3)'),
+    'where:gap-7': (343, '[Every test story](/replay/)'),
+    'where:gap-8': (344, '[Test story S2, step 3](/replay/#S2-3)'),
+    'where:gap-9': (345, "In no recorded test chat. It shows when Mizan is set beside ITU's standard Y.3172."),
+    'where:gap-10': (346, '[In our scores, counted apart for English and Arabic](#figures)'),
+    'where:gap-11': (347, 'In no recorded test chat. The rule would apply at [test story S1, step 3](/replay/#S1-3).'),
+    'where:gap-12': (348, '[Test story S2, step 3](/replay/#S2-3)'),
+    'where:gap-13': (349, "In no recorded test chat. It shows when Mizan is set beside ITU's standard Y.3172."),
+    'where:gap-14': (350, '[Test story S3, step 4](/replay/#S3-4)'),
+    'where:gap-15': (351, "In no recorded test chat. It shows when Mizan is set beside ITU's standard Y.3172."),
+    'where:candidate-4-4-fixed-term-bundle': (352, '[Test story S1, step 6](/replay/#S1-6)'),
+    'where:candidate-arabic-records': (353, 'Not in a test yet.'),
+}
+W71 = {k: C(ORDER71, line, text) for k, (line, text) in _W71.items()}
+OPEN_LOGS = C(ORDER71, 85, "[Open the logs](/replay/)")
+SEE_CODE = C(ORDER71, 63, "See the code:")  # step 4, item 5: the code button's words, then the path  # step 5 A: row 8 of the frameworks table
+if MENU[3] != W71["M1"]:
+    raise Stop("order 71: the menu name is not M1")
+
+
+def cols71(key: str) -> list[str]:
+    return W71[key].split(" | ")
+
+
+LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
+
+
+def parts_71(text: str) -> list:
+    """A word line of order 71 as cell parts: plain words, and {text, url} for each [words](target). " | " between two
+    links of one cell is a line break ("\n")."""
+    out: list = []
+    for i, piece in enumerate(text.split(" | ")):
+        if i:
+            out.append("\n")
+        at = 0
+        for m in LINK_RE.finditer(piece):
+            if m.start() > at:
+                out.append(piece[at:m.start()])
+            out.append({"text": m.group(1), "url": m.group(2)})
+            at = m.end()
+        if at < len(piece):
+            out.append(piece[at:])
+    return out
+
+
+def plain_71(parts: list) -> str:
+    """The words of a list of parts, as the cell's plain text (links' words kept, code buttons left out)."""
+    return "".join(" | " if x == "\n" else x if isinstance(x, str) else x.get("text", "") for x in parts).strip()
+
+
+def code_71(path: str, line: int | None = None) -> dict:
+    """Step 4, item 5: a code button. The lines are copied when the page is built: the named line and two each side,
+    or the file's first 12 lines. A line holding a FORBIDDEN phrase is dropped; the named line itself: stop."""
+    text = (REPO / path).read_text(encoding="utf-8").splitlines()
+    first, last = (max(1, line - 2), min(len(text), line + 2)) if line else (1, min(len(text), 12))
+    keep = []
+    for n in range(first, last + 1):
+        bad = [w for w in FORBIDDEN if re.search(rf"(?i)\b{re.escape(w)}\b", text[n - 1])]
+        if bad and n == line:
+            raise Stop(f"order 71: {path}:{n}, the named line, holds {bad}")
+        if not bad:
+            keep.append([n, text[n - 1]])
+    return {"code": {"path": path, "line": line, "lines": keep}}
+
+
+def more(label: str, blocks: list[dict]) -> dict:
+    """Step 4, item 4: one button with the label; a click shows the blocks under it."""
+    return {"t": "more", "label": label, "blocks": blocks}
 # column 1's framework name links to its manifest row's url (the Foreign rules table's link); the quote is checked
 # against the text file the order names beside it
 FW_ROW = {1: "imda-mgf-agentic-v1-5", 2: "imda-mgf-agentic-v1-5", 3: "imda-mgf-agentic-v1-5", 4: "imda-mgf-agentic-v1-5",
@@ -573,11 +733,36 @@ def frameworks() -> list[dict]:
         rows.append([f, q, W68[f"M{n}"], W68[f"L{n}"], W68[f"S{n}"]])
         links.append([{"text": m.group(1), "url": url}, m.group(2)])
         plain.append(W68[f"X{n}"])
-    t = table(W68["C1"].split(" | "), rows)
-    t["links"] = {"col": 0, "rows": links}
+    t = table(cols71("H3"), rows)  # final order 71: columns H3, cells of columns 1 to 4 untouched
+    t["links"] = [{"col": 0, "rows": links}, {"col": 4, "rows": [see_71(n, r[4]) for n, r in enumerate(rows, 1)]}]
     t["quotes"] = {"col": 1, "rows": plain}  # the quote in double quotes, a gap, then our plain reading (Iyas)
-    return [h(W68["H1"]), p(W68["P1"]), p(W68["P2"]), t, p(W68["P3"]),
-            src("kb/manifest.csv", "onyx/gate.py", "onyx/live.py", "onyx/data/mandates.json")]
+    return [h(W71["H0"]), p(W71["H1"]), p(W71["H2"]), t,
+            more(W71["H4"], [p(W71["H5"]), p(W71["H6"]),
+                             src("kb/manifest.csv", "onyx/gate.py", "onyx/live.py", "onyx/data/mandates.json")])]
+
+
+# Final order 71, step 5 A: column 5 of the frameworks table, phrase to target; the words stay
+SEE_71 = {'Section "Agents and reuse"': "#agents", "The Staff page": "/staff", 'Section "Security"': "#security",
+          'Section "Figures"': "#figures",
+          'Section "Error scenarios", the table "Unseen stories"': "#fold:errors:Unseen stories",
+          "The Customer page": "/customer", 'Section "Error scenarios", the rows of story S4': "/replay/#S4"}
+
+
+def see_71(n: int, cell: str) -> list:
+    """The cell's phrase becomes its link, each file it names a code button (first 12 lines); row 8 gains OPEN_LOGS."""
+    phrase = max((k for k in SEE_71 if cell.startswith(k)), key=len, default=None)
+    _need(phrase is not None, f"order 71: row {n} of the frameworks table begins with a phrase of the link table")
+    rest = cell[len(phrase):]
+    m = re.search(r"(Files?: )(.+)$", rest)
+    out: list = [{"text": phrase, "url": SEE_71[phrase]}]
+    if m:
+        out.append(rest[:m.end(1)])
+        out += [code_71(f) for f in m.group(2).split(", ")]
+    else:
+        out.append(rest)
+    if n == 8:
+        out += ["\n"] + parts_71(OPEN_LOGS)
+    return out
 
 
 def check_copies() -> list[tuple[str, int, str]]:
@@ -761,21 +946,30 @@ def standards() -> list[dict]:
     # final order 70: the three status words become W31, W32, W33
     marks = {**{n: W70["W31"] for n in (6, 7, 8, 10, 11)}, **{n: W70["W32"] for n in (1, 13)},
              **{n: W70["W33"] for n in (2, 3, 4, 5, 9, 12)}}
+    marks[7] = marks[8] = W71["D1"]  # final order 71: rows 7 and 8 are in recorded test chats
     whos = dict(zip((1, 4, 7, 9, 10, 11, 12), (W64[n] for n in range(38, 45))))
     _need(sorted(marks) == list(range(1, 14)) and len(dims["dimensions"]) == 13
-          and sum(1 for m in marks.values() if m in (W70["W31"], W70["W32"])) == 7
+          and sum(1 for m in marks.values() if m in (W70["W31"], W70["W32"], W71["D1"])) == 7
           and sum(1 for m in marks.values() if m == W70["W33"]) == 6,
           "13 dimensions: 7 with W31 or W32, 6 with W33")
     drows, notes = [], []
     for d in dims["dimensions"]:
         n = int(d["id"])
         last = W64[44 + n]
+        if 'the section "Gaps in the law"' in last:  # final order 71, step 5 B: the merged section's name
+            new = last.replace('the section "Gaps in the law"', f'the section "{W71["M1"]}"')
+            print(f"[71 rename] Standards, dimension {n}, last cell: {last!r} -> {new!r}", flush=True)
+            last = new
         _need(bool(last) and bool(d["description"]), f"dimension {n} has a description and a last cell")
         drows.append([str(n), d["name"], d["description"], marks[n], last])
         notes.append(whos.get(n, ""))
     out.append(p(W70["W28"]))  # final order 70: W28 replaces order 64's W32, and W29, W30 its two column names
     t = table([W67["W1"], W67["W2"], W[5], W70["W29"], W70["W30"]], drows)  # final order 67, step 2: id and name
     t["notes"] = {"col": 2, "rows": notes}  # drawn as its own small line inside the cell (judges.js, class "who")
+    # final order 71, step 5 D: links after the words of column 4; row 13's only if the served replay names the model
+    go = {1: "D2", 6: "D3", 7: "D4", 8: "D5", 10: "D6", 11: "D7", **({13: "D8"} if model_named_71() else {})}
+    t["links"] = [{"col": 3, "rows": [[r[3]] + (["\n"] + parts_71(W71[go[int(r[0])]]) if int(r[0]) in go else [])
+                                      for r in drows]}]
     out.append(t)
     out.append(src("kb/manifest.csv", rep, "kb/sources/itu-readiness-dimensions.json"))
 
@@ -788,6 +982,8 @@ def standards() -> list[dict]:
     says = {"itu-t-y3173": W70["W38"], "itu-t-f748-67": W70["W39"], "itu-t-f746-16": W70["W40"],
             "itu-t-f-aiap-work-item": W70["W41"]}
     held = {"VERIFIED": W70["W42"], "REFERENCED": W70["W43"]}
+    held_71 = {"itu-t-y3173": W71["D9"], "itu-t-f748-67": W71["D10"], "itu-t-f746-16": W71["D10"]}  # final order 71
+    hlinks, clinks = [], []
     man = {r["document_id"]: r for r in manifest()}
     local = load("kb/local-sources.json")
     gaps = load("onyx/data/gaps.json")
@@ -802,9 +998,16 @@ def standards() -> list[dict]:
                        if f != "onyx/data/gaps.json")
         _need(r["status"] in held, f"{doc}: status {r['status']} is VERIFIED or REFERENCED")
         _need(all(re.fullmatch(r"gap-\d+", g) for g in cited), f"{doc}: gap ids {cited} are gap-N")
-        trows.append([r["title"], says[doc], held[r["status"]], ", ".join("Gap " + g[4:] for g in cited),
+        trows.append([r["title"], says[doc], held_71.get(doc, held[r["status"]]), ", ".join("Gap " + g[4:] for g in cited),
                       ", ".join(files) or W67["W14"]])
-    out.append(table(cols70("W37"), trows))
+        _need(bool(r["url"]), f"order 71: {doc} has a web address in the manifest")
+        hlinks.append([trows[-1][2], "\n", {"text": W71["D11"], "url": r["url"]}])
+        # the named line: the first line of the file that holds the standard's id
+        clinks.append([code_71(f, int(git("grep", "-n", "-F", doc, "--", f).splitlines()[0].split(":")[1]))
+                       for f in files] or [trows[-1][4]])
+    t = table(cols70("W37"), trows)
+    t["links"] = [{"col": 2, "rows": hlinks}, {"col": 4, "rows": clinks}]
+    out.append(t)
     out.append(src("kb/manifest.csv", "onyx/data/gaps.json"))
 
     # final order 70, step 2: heading W44a; the four lines under it become W45 to W48; the table keeps order 67's
@@ -830,6 +1033,13 @@ def standards() -> list[dict]:
         out.append(p(W70[key]))
     out.append(src("docs/gaps.md", "onyx/data/gaps.json"))
     return out
+
+
+def model_named_71() -> bool:
+    """Final order 71, step 5 D: the served replay shows the model's name in a run's first lines (S1, English)."""
+    page = (REPO / "docs" / "replay" / "served" / "index.html").read_text(encoding="utf-8")
+    m = re.search(r'<div class="run-tech" data-sid="S1" data-lang="en">\s*<p class="meta">(.*?)</p>', page, re.S)
+    return bool(m and re.search(r"model <code>[^<]+</code>", m.group(1)))
 
 
 def error_scenarios() -> list[dict]:
@@ -865,8 +1075,8 @@ def error_scenarios() -> list[dict]:
     out.append(src(o14, o16, r35, "runs/final-cold-2026-11/", "runs/final-unseen-2-2026-11/",
                    "runs/freeze-2026-11-30-v/"))
 
-    out.append(h(C("hq:second-unseen-set-ruling-2026-11-21-fable.md", 42, "the scenarios we built against")))
-    srows = []
+    out.append(h(W71["E0"]))  # final order 71: the fold heading E0
+    srows, slinks = [], []
     for sid in ["S1", "S2", "S3", "S4", "S5"]:
         sc, key = load(f"onyx/data/scenarios/{sid}.json"), load(f"onyx/data/keys/{sid}.json")
         steps = {s["n"]: s for s in key["steps"]}
@@ -875,8 +1085,13 @@ def error_scenarios() -> list[dict]:
             does = step["verdict"] + ("; hand over" if claim["step"] == key.get("handover_step") else "")
             srows.append([f"{sid} {sc['title_en']}", str(claim["step"]), claim["claim"],
                           ", ".join(step["must_cite"]), does, ", ".join(step.get("gaps", []))])
+            # final order 71: the story's name opens its own step in the recorded test chat
+            slinks.append([{"text": srows[-1][0], "url": f"/replay/#{sid}-{claim['step']}"}])
     out.append(p(W67["W35"]))  # final order 67, step 3: W35 before the table, columns W36, W38 under it
-    out.append(table(cols67("W36"), srows))
+    out.append(p(W71["E1"]))  # final order 71: the new line after W35
+    t = table(cols67("W36"), srows)
+    t["links"] = [{"col": 0, "rows": slinks}]
+    out.append(t)
     out.append(p(W67["W38"]))
     out.append(p(KEY_LINE))
     out.append(p(C("docs/annex.md", 95, "The scenarios, the gates and the answer keys were written by the same team")))
@@ -896,6 +1111,11 @@ def error_scenarios() -> list[dict]:
                   "The counter counts only a block."),
     ]))
     out.append(src(r35, team=True))
+    # final order 71, step 5 C: the fold on the AI that stops answering, right after the S1 to S5 fold
+    [watch] = [x for x in parts_71(W71["A3"]) if isinstance(x, dict)]
+    out += [h(W71["A0"]), p(W71["A1"]), p(W71["A2"]), {"t": "link", "href": watch["url"], "text": watch["text"]},
+            more(W71["A4"], [table(cols71("A5"), [W71[f"A{n}"].split(" | ") for n in range(6, 10)]), p(W71["A10"]),
+                             src("docs/replay/model-down-S2.md", "docs/annex.md")])]
     return out
 
 
@@ -1088,32 +1308,51 @@ def foreign() -> list[dict]:
         raise Stop(f"order 42c: {len(no_row)} foreign items without a row; the ruling says one")
     lead = VERIFIED_LEAD + " " + C("kb/DATASHEET.md", 16, "VERIFIED: text on disk, sha256 matches.").split(": ", 1)[1] \
         + " " + SAYS_OTHERWISE
-    out = [h(C(ORDER42, 47, "Foreign rules, per gap, and where each is used")), p(lead),
-           p(W68["P0"]),  # final order 68: the plain line right above the first table
-           {"t": "rules", "columns": F_COLUMNS, "rows": rows, "show_all": SHOW_ALL, "linked": sorted(linked)}]
-    out.append(src("onyx/data/gaps.json", "kb/manifest.csv", "kb/local-sources.json", "onyx/gate.py"))
-    out.append(ul([
-        C(BG, 53, "Free-zone rules (DIFC, ADGM) bind their own establishments only"),
-        C(BG, 53, "TRAI India's Fourth Amendment is always \"notified, not in force\""),
-        ADVISER_LINE,
-    ]))
+    # final order 71, step 5 A, fold 2: heading F0, the line F1, the table (columns F2, rows untouched); today's lead,
+    # W68[P0], the source line and the three-item list go behind the button F3
+    out = [h(W71["F0"]), p(W71["F1"]),
+           {"t": "rules", "columns": cols71("F2"), "rows": rows, "show_all": SHOW_ALL, "linked": sorted(linked)},
+           more(W71["F3"], [
+               p(lead),
+               p(W68["P0"]),  # final order 68: the plain line right above the first table
+               src("onyx/data/gaps.json", "kb/manifest.csv", "kb/local-sources.json", "onyx/gate.py"),
+               ul([
+                   C(BG, 53, "Free-zone rules (DIFC, ADGM) bind their own establishments only"),
+                   C(BG, 53, "TRAI India's Fourth Amendment is always \"notified, not in force\""),
+                   ADVISER_LINE,
+               ])])]
     return out + frameworks()  # final order 68: the last fold
 
 
 def gaps_section() -> list[dict]:
+    """Final order 71, step 5 A, fold 1: heading G0, the line G1, the table G2 (17 rows in today's order: the id, what is
+    missing, who it touches, who can close it, where our tests show it), then the button G3 with the reading notes
+    and today's id, line, kind and category. The link to ../gaps.md opened nothing: the source line names the file."""
     gaps = load("onyx/data/gaps.json")
-    # final order 67, step 5: the two list lines become W45 and W46 (order 42c, step 2: the gap-spotting figure is
-    # not shown on this page); W43 and W37 before the table, its columns W47
-    out = [ul([W67["W45"], W67["W46"]])]
-    rows = [[g["id"], g.get("name", "") or g["line"] if g["id"].startswith("candidate-arabic") else g["line"],
-             g.get("kind", ""), g.get("category", ""), ", ".join(g.get("addressee", []) or []),
-             g.get("exposed_by", "")] for g in gaps["gaps"] + gaps["candidates"]]
-    out.append(p(W67["W43"]))
-    out.append(p(W67["W37"]))
-    out.append(table(cols67("W47"), rows))
-    out.append({"t": "link", "href": "../gaps.md", "text": "docs/gaps.md"})
-    out.append(src("onyx/data/gaps.json", "docs/gaps.md"))
-    return out
+    every = gaps["gaps"] + gaps["candidates"]
+    ids = [g["id"] for g in every]
+    for key in ("miss", "who", "where"):
+        _need([k.split(":", 1)[1] for k in W71 if k.startswith(key + ":")] == ids,
+              f"order 71: the list '{key}' names the table's 17 rows in their order")
+    rows, where = [], []
+    for g in every:
+        w = parts_71(W71["where:" + g["id"]])
+        rows.append([g["id"], W71["miss:" + g["id"]], W71["who:" + g["id"]], ", ".join(g.get("addressee", []) or []),
+                     plain_71(w)])
+        where.append(w)
+    t = table(cols71("G2"), rows)
+    t["links"] = [{"col": 4, "rows": where}]
+    t["ids"] = ids  # step 4, item 3: each row carries its gap id as its element id
+    old = [[g["id"], g.get("name", "") or g["line"] if g["id"].startswith("candidate-arabic") else g["line"],
+            g.get("kind", ""), g.get("category", "")] for g in every]
+    return [h(W71["G0"]), p(W71["G1"]), t,
+            more(W71["G3"], [p(W71["G4"]), p(W71["G5"]), p(W71["G6"]), table(cols71("G7"), old),
+                             src("onyx/data/gaps.json", "docs/gaps.md")])]
+
+
+def policy_gaps() -> list[dict]:
+    """Final order 71: one section, three folds: the gaps, the foreign rules, the framework and two laws."""
+    return gaps_section() + foreign()
 
 
 def limits() -> list[dict]:
@@ -1265,10 +1504,10 @@ def security() -> list[dict]:
                                  "minutes: a 10-minute wait (B.6)"), "tests/test_server_25a.py", ""],
         [C(ORDER42, 50, "the caps (defaults, and that the room starts with other values by flag)"),
          C("onyx/live.py", 45, "SPEND_CAP_USD = 0.50  # per session, checked before every model call (part G.2)") +
-         " | " + " ".join(C("onyx/server.py", n, t) for n, t in [(173, "visitor_chats: int = 3"),
-                                                                  (174, "visitor_messages: int = 30"),
-                                                                  (175, "day_chats: int = 40"),
-                                                                  (176, "day_usd: float = 5.0")]),
+         " | " + " ".join(C("onyx/server.py", n, t) for n, t in [(179, "visitor_chats: int = 3"),
+                                                                  (180, "visitor_messages: int = 30"),
+                                                                  (181, "day_chats: int = 40"),
+                                                                  (182, "day_usd: float = 5.0")]),
          "tests/test_server_25a.py, tests/test_chat_cap_flag_37.py",
          C(BG, 110, "demo day starts the server with `--chat-usd 10 --day-usd 50 --visitor-chats 20`")],
         [C(ORDER42, 50, "the chained log"),
@@ -1495,7 +1734,7 @@ def agents() -> list[dict]:
     return out
 
 
-SECTIONS = [standards, error_scenarios, law, foreign, gaps_section, limits, figures, security, kb_section, agents]
+SECTIONS = [standards, error_scenarios, law, policy_gaps, limits, figures, security, kb_section, agents]  # final order 71
 
 
 # --- order 42b: a short line, a thing to see, the rest in folds ---------------------------------------------------------
@@ -1576,20 +1815,15 @@ def short_lines(by: dict[str, list[dict]]) -> tuple[dict[str, str], dict[str, li
     short["law"] = f"Mizan follows {inst} UAE instruments it has verified, cut into {chk} clauses, {ar} of them with Arabic."
     tiles["law"] = [[inst, "UAE instruments verified"], [chk, "clauses"], [ar, "with Arabic"]]
 
-    rules = next((b for b in by["foreign"] if b["t"] == "rules"), None)
+    rules = next((b for b in by["gaps"] if b["t"] == "rules"), None)
     _need(rules is not None, "the foreign rules table")
     ends = {i["tag"] for r in rules["rows"] for i in r["foreign"]}
     _need(ends == {TAG_USED, TAG_DOCS}, f"foreign rules end in two ways only: {ends}")
-    short["foreign"] = ("Where UAE law has a gap, this page names the foreign rule that sits beside it. A foreign rule is "
-                        "a design basis in the code, or in the documents only. " +
-                        _block_text(by["foreign"], "The live adviser answers only from clauses marked VERIFIED"))
 
     gaps_t = _table(by["gaps"])
     _need(sum(r[0].startswith("gap-") for r in gaps_t["rows"]) == 15, "the gaps table has 15 rows whose id begins gap-")
-    # order 42c, step 2: the order's line; the tiles: 15 gaps and the foreign rule rows linked from them
-    short["gaps"] = C(ORDER42C, 47, "We found 15 gaps in UAE law for AI customer service. Each one is listed with the "
-                                    "UAE clauses nearest to it and the foreign rules that cover it. When the adviser "
-                                    "notes a gap, staff see it beside its answer.")
+    # final order 71: the merged section's short line M2; the tiles stay (15 gaps and the foreign rule rows linked)
+    short["gaps"] = W71["M2"]
     _need(len(rules["linked"]) > 0, "the foreign rules table links at least one manifest row")
     tiles["gaps"] = [["15", C(ORDER42C, 48, "gaps in the law")],
                      [str(len(rules["linked"])), C(ORDER42C, 48, "foreign rules that cover them")]]
@@ -1816,7 +2050,7 @@ def fill_68(sections: list[dict]) -> None:
             "allowed": _num(r"^allowed (\d+),", fig[1][0]), "tried": _num(r"proposals tried (\d+)$", fig[1][1]),
             "b": str(sum(int(_num(r"^B (\d+)", err[r][c])) for r in (0, 1) for c in (3, 4))),
             "en": _num(r"\bW (\d+)", err[1][3]), "ar": _num(r"\bW (\d+)", err[1][4])}
-    [t] = [b for b in by["foreign"] if b["t"] == "table" and b["columns"] == W68["C1"].split(" | ")]
+    [t] = [b for b in by["gaps"] if b["t"] == "table" and b["columns"] == cols71("H3")]  # final order 71
     for row in t["rows"]:
         row[2], row[3] = row[2].format(**vals), row[3].format(**vals)
     _need(not any("{" in c or "}" in c for row in t["rows"] for c in row), "order 68: every figure filled")
@@ -1827,8 +2061,8 @@ def fill_68(sections: list[dict]) -> None:
 
 def quotes_68(data: dict) -> int:
     """Order 68, done means 3: each quote as it stands on the built page, found again in its text file."""
-    [sec] = [s for s in data["sections"] if s["id"] == "foreign"]
-    [t] = [b for b in sec["blocks"] if b["t"] == "table" and b["columns"] == W68["C1"].split(" | ")]
+    [sec] = [s for s in data["sections"] if s["id"] == "gaps"]  # final order 71: the merged section, columns H3
+    [t] = [b for b in sec["blocks"] if b["t"] == "table" and b["columns"] == cols71("H3")]
     found = 0
     for n, row in enumerate(t["rows"], 1):
         ok = fw_quote_found(n, row[1])
@@ -1888,6 +2122,9 @@ def paths_named(blocks) -> list[str]:
     """Every repository path a section names: in its Source lines, its file cells and its backticks."""
     found = []
     for b in blocks:
+        if b["t"] == "more":  # final order 71: the blocks behind a button
+            found.extend(paths_named(b["blocks"]))
+            continue
         texts = []
         if b["t"] == "src":
             found.extend(b["paths"])
@@ -1913,6 +2150,54 @@ def is_path(token: str) -> bool:
     return bool(re.match(r"^(docs|onyx|kb|runs|tests|scripts|eval)/", token)) or token in {"README.md", "CHANGELOG.md"}
 
 
+def walk_71(blocks: list[dict]):
+    """Every block, the ones behind a "more" button included."""
+    for b in blocks:
+        yield b
+        if b["t"] == "more":
+            yield from walk_71(b["blocks"])
+
+
+def targets_71(sections: list[dict]) -> dict:
+    """Step 4, item 2: "#fold:<section>:<fold name>" becomes the fold's own id; a name not found stops the build. Every
+    other "#" target names a section or a row id. Returns the row ids: id to [section, fold]."""
+    anchors, folds_of = {}, {}
+    for s in sections:
+        for n, f in enumerate(s["folds"]):
+            folds_of[(s["id"], f["name"])] = f"fold-{s['id']}-{n}"
+            for i in f["blocks"]:
+                for b in walk_71([s["blocks"][i]]):
+                    for rid in b.get("ids", []):
+                        _need(rid not in anchors, f"order 71: row id {rid} is used once")
+                        anchors[rid] = [s["id"], n]
+    ids = {s["id"] for s in sections} | set(anchors) | set(folds_of.values())
+    found = []
+
+    def fix(url: str) -> str:
+        if url.startswith("#fold:"):
+            sid, name = url[len("#fold:"):].split(":", 1)
+            if (sid, name) not in folds_of:
+                raise Stop(f"order 71: no fold {name!r} in section {sid!r}")
+            url = "#" + folds_of[(sid, name)]
+        if url.startswith("#") and url[1:] not in ids:
+            raise Stop(f"order 71: the target {url} is not on the page")
+        found.append(url)
+        return url
+
+    for s in sections:
+        for b in walk_71(s["blocks"]):
+            if b["t"] == "link":
+                b["href"] = fix(b["href"])
+            for ls in (b.get("links") if isinstance(b.get("links"), list) else []):
+                for row in ls["rows"]:
+                    for part in row:
+                        if isinstance(part, dict) and "url" in part and part["url"]:
+                            part["url"] = fix(part["url"])
+    print(f"[71 targets] {len(found)} links: " + ", ".join(sorted(set(u for u in found if not u.startswith("http")))),
+          flush=True)
+    return anchors
+
+
 def build(out_dir: Path) -> dict:
     COPIES.clear()
     COPIES.extend(STATIC_COPIES)
@@ -1930,6 +2215,7 @@ def build(out_dir: Path) -> dict:
             print(f"    {path}: {'exists' if exists else 'MISSING'}", flush=True)
     fill_68(sections)  # final order 68: M4, M5 and L5's figures
     explain(sections)  # orders 42b and 42c
+    anchors = targets_71(sections)  # final order 71: #fold:... to the fold's id; every # target checked
     prints_42c(sections)
     misses = check_copies()
     print(f"[check] copied texts: {len(COPIES)}, not found: {len(misses)}", flush=True)
@@ -1941,8 +2227,8 @@ def build(out_dir: Path) -> dict:
     if missing_total:
         raise Stop(f"{missing_total} path(s) named on the page do not exist")
     data = {"title": TITLE, "fixed": FIXED.format(date=date, commit=commit), "source": SOURCE,
-            "menu_break_after": 6, "open_all": OPEN_ALL, "close_all": CLOSE_ALL, "sections": sections,
-            "map_hint": MAP_HINT}
+            "menu_break_after": 5, "open_all": OPEN_ALL, "close_all": CLOSE_ALL, "sections": sections,
+            "map_hint": MAP_HINT, "anchors": anchors, "see_code": SEE_CODE}  # final order 71: 9 sections, the break after 5
     text = json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True)
     hits = [w for w in FORBIDDEN if re.search(rf"(?i)\b{re.escape(w)}\b", text)]  # whole words: "networks including"
     if hits:
@@ -2053,6 +2339,14 @@ button.ctl { font: inherit; font-size: 0.8rem; padding: 0.2rem 0.75rem; border: 
 .fold-name { display: inline-block; }
 .fold-name::first-letter { text-transform: uppercase; }
 .fold-body { padding: 0 0 0.6rem 1.5rem; }
+/* Final order 71: the "more" button, a fold's button one size smaller; the code button's lines */
+.more-btn { font-size: 0.9rem; padding: 0.35rem 0.2rem; }
+.more-body { padding: 0 0 0.4rem 1.2rem; }
+button.code-btn { margin: 0.25rem 0.4rem 0.1rem 0; text-align: left; }
+.code-box pre { font-family: "IBM Plex Mono", Consolas, "Courier New", monospace; font-size: 0.78rem; white-space: pre-wrap;
+  overflow-wrap: anywhere; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 0.4rem;
+  margin: 0.2rem 0 0.4rem; }
+.code-path { margin: 0.3rem 0 0; }
 button:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
 /* Order 42c: the foreign rules table and the map's numbers */
 table.rules th:nth-child(1) { width: 17%; } table.rules th:nth-child(2) { width: 33%; }
@@ -2169,7 +2463,8 @@ JS = """(function () {
     else if (b.t === "p") parent.appendChild(el("p", b.text));
     else if (b.t === "ul") { var u = el("ul"); b.items.forEach(function (i) { u.appendChild(el("li", i)); }); parent.appendChild(u); }
     else if (b.t === "rules") rules(parent, b);
-    else if (b.t === "link") { var p = el("p"); var a = el("a", b.text); a.href = b.href; p.appendChild(a); parent.appendChild(p); }
+    else if (b.t === "link") { var p = el("p"); link(p, b.text, b.href); parent.appendChild(p); }  // final order 71
+    else if (b.t === "more") more(parent, b);
     else if (b.t === "src") {
       var s = el("p"); s.className = "src"; s.appendChild(document.createTextNode(data.source + " "));
       b.paths.forEach(function (path, i) { if (i) s.appendChild(document.createTextNode(", ")); inline(s, "`" + path + "`"); });
@@ -2185,12 +2480,17 @@ JS = """(function () {
         var th = el("thead"); th.appendChild(hr); t.appendChild(th);
       }
       var tb = el("tbody");
+      var ls = !b.links ? [] : (Array.isArray(b.links) ? b.links : [b.links]);  // final order 71: links in any column
       b.rows.forEach(function (row, ri) {
         var tr = el("tr");
+        if (b.ids) tr.id = b.ids[ri];  // final order 71: a row a link can land on
         row.forEach(function (c, ci) {
-          if (b.links && ci === b.links.col) {  // final order 49: a document name is a link, the rest plain text
+          var lk = null;
+          ls.forEach(function (x) { if (x.col === ci) lk = x; });
+          if (lk) {  // final order 49: a document name is a link, the rest plain text; order 71: code buttons too
             var td = el("td");
-            b.links.rows[ri].forEach(function (part) { if (typeof part === "string") inline(td, part); else link(td, part.text, part.url); });
+            if (lk === b.links) b.links.rows[ri].forEach(function (part) { if (typeof part === "string") inline(td, part); else link(td, part.text, part.url); });
+            else parts(td, lk.rows[ri]);
             tr.appendChild(td);
           } else if (b.notes && ci === b.notes.col && b.notes.rows[ri]) {  // final order 64: who ITU's report names
             var tn = el("td", c); var who = el("span", b.notes.rows[ri]); who.className = "who"; tn.appendChild(who);
@@ -2211,7 +2511,48 @@ JS = """(function () {
   // order 42c: the foreign rules table; a link opens in a new tab; a cell of more than six lines shows six and a button
   function link(parent, text, url) {
     if (!url) { parent.appendChild(el("span", text)); return; }
-    var a = el("a", text); a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer"; parent.appendChild(a);
+    var a = el("a", text); a.href = url;
+    if (url.charAt(0) === "#") {  // final order 71: a place on this page: its section, its fold opened, scrolled to
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        if (location.hash === url) show(); else location.hash = url;
+      });
+    } else { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+    parent.appendChild(a);
+  }
+  // final order 71: a cell's parts: words, "\\n" a new line, {text, url} a link, {code} a button that shows code lines
+  function parts(td, list) {
+    list.forEach(function (part) {
+      if (part === "\\n") td.appendChild(el("br"));
+      else if (typeof part === "string") inline(td, part);
+      else if (part.code) code(td, part.code);
+      else link(td, part.text, part.url);
+    });
+  }
+  var boxes = 0;
+  function code(td, c) {
+    var id = "code-" + (++boxes);
+    var b = el("button", data.see_code + " " + c.path); b.type = "button"; b.className = "ctl code-btn";
+    b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", id);
+    var box = el("div"); box.className = "code-box"; box.id = id; box.hidden = true;
+    var cap = el("p"); cap.className = "code-path"; inline(cap, "`" + c.path + (c.line ? ":" + c.line : "") + "`");
+    box.appendChild(cap);
+    var pre = el("pre");
+    pre.textContent = c.lines.map(function (l) { return String(l[0]) + "  " + l[1]; }).join("\\n");
+    box.appendChild(pre);
+    b.addEventListener("click", function () { set(b, b.getAttribute("aria-expanded") !== "true"); });
+    td.appendChild(b); td.appendChild(box);
+  }
+  // final order 71: one button with the label; a click shows the blocks under it
+  function more(parent, b) {
+    var id = "more-" + (++boxes);
+    var btn = el("button"); btn.type = "button"; btn.className = "fold-btn more-btn";
+    btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", id);
+    var n = el("span", b.label); n.className = "fold-name"; btn.appendChild(n);
+    var body = el("div"); body.className = "more-body"; body.id = id; body.hidden = true;
+    b.blocks.forEach(function (x) { block(body, x); });
+    btn.addEventListener("click", function () { set(btn, btn.getAttribute("aria-expanded") !== "true"); });
+    parent.appendChild(btn); parent.appendChild(body);
   }
   function lines(td, items, fill, word) {
     if (!items.length) { td.appendChild(document.createTextNode("none")); return; }
@@ -2316,6 +2657,7 @@ JS = """(function () {
 
   function render(section) {
     pane.textContent = "";
+    boxes = 0;
     pane.appendChild(el("h2", section.menu));
     section.lead.forEach(function (i) {
       var b = section.blocks[i];
@@ -2360,10 +2702,21 @@ JS = """(function () {
 
   function show() {
     var id = location.hash.slice(1);
-    var index = 0;
-    data.sections.forEach(function (s, i) { if (s.id === id) index = i; });
+    var index = 0, at = null, m;
+    try { id = decodeURIComponent(id); } catch (e) { id = ""; }
+    // final order 71: a row id (#gap-1) or a fold (#fold-errors-1) opens its section, opens the fold, scrolls to it
+    m = /^fold-(.+)-(\\d+)$/.exec(id);
+    if (Object.prototype.hasOwnProperty.call(data.anchors, id)) at = data.anchors[id];
+    else if (m) at = [m[1], parseInt(m[2], 10)];
+    data.sections.forEach(function (s, i) { if (s.id === id || (at && s.id === at[0])) index = i; });
     links.forEach(function (a, i) { a.setAttribute("aria-current", i === index ? "true" : "false"); });
     render(data.sections[index]);
+    if (!at) return;
+    var body = document.getElementById("fold-" + at[0] + "-" + at[1]);
+    if (!body || !pane.contains(body)) return;
+    set(body.parentNode.querySelector(".fold-btn"), true);
+    var target = document.getElementById(id);
+    if (target) target.scrollIntoView();
   }
   window.addEventListener("hashchange", show);
   document.addEventListener("keydown", function (e) {

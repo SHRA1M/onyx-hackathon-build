@@ -1,0 +1,14 @@
+docs/report-back/order71-shots/1-gaps-fold1-more-1920x1080.png: sideways page 0 px, body 0 px, pane 0 px; console errors and warnings 0
+docs/report-back/order71-shots/2-gaps-fold2-1920x1080.png: sideways page 0 px, body 0 px, pane 0 px; console errors and warnings 0
+docs/report-back/order71-shots/3-gaps-fold3-1920x1080.png: sideways page 0 px, body 0 px, pane 0 px; console errors and warnings 0
+docs/report-back/order71-shots/4-ai-off-1920x1080.png: sideways page 0 px, body 0 px, pane 0 px; console errors and warnings 0
+docs/report-back/order71-shots/5-dimensions-1920x1080.png: sideways page 0 px, body 0 px, pane 0 px; console errors and warnings 0
+docs/report-back/order71-shots/6-replay-S2-3-1920x1080.png: sideways page 0 px, body 0 px, pane 0 px; console errors and warnings 0
+docs/report-back/order71-shots/7-replay-model-down-1920x1080.png: sideways page 0 px, body 0 px, pane 0 px; console errors and warnings 0
+docs/report-back/order71-shots/1-gaps-fold1-more-390x844.png: sideways page 0 px, body 0 px, pane 0 px; console errors and warnings 0
+docs/report-back/order71-shots/2-gaps-fold2-390x844.png: sideways page 0 px, body 0 px, pane 0 px; console errors and warnings 0
+docs/report-back/order71-shots/3-gaps-fold3-390x844.png: sideways page 0 px, body 0 px, pane 0 px; console errors and warnings 0
+docs/report-back/order71-shots/4-ai-off-390x844.png: sideways page 0 px, body 0 px, pane 0 px; console errors and warnings 0
+docs/report-back/order71-shots/5-dimensions-390x844.png: sideways page 0 px, body 0 px, pane 0 px; console errors and warnings 0
+docs/report-back/order71-shots/6-replay-S2-3-390x844.png: sideways page 0 px, body 0 px, pane 0 px; console errors and warnings 0
+docs/report-back/order71-shots/7-replay-model-down-390x844.png: sideways page 0 px, body 0 px, pane 0 px; console errors and warnings 0
