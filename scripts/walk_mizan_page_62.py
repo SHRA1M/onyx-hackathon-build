@@ -62,7 +62,7 @@ def main() -> int:
             page.evaluate("window.scrollTo(0, document.documentElement.scrollHeight)")
             page.screenshot(path=str(SHOTS / f"mizan-bottom-{wd}x{h}.png"))
             if args.bar:
-                for path, name in (("/", "customer"), ("/judges/", "judges")):
+                for path, name in (("/customer", "customer"), ("/judges/", "judges")):
                     page.goto(args.base + path, wait_until="networkidle")
                     row[f"bar_{name}"] = page.evaluate(BAR)
                     row[f"sideways_px_{name}"] = page.evaluate(

@@ -94,7 +94,7 @@ def walk(logs: Path) -> list[str]:
         page = browser.new_context(viewport={"width": 1920, "height": 1080}).new_page()
         listen(page)
 
-        page.goto(base + "/")
+        page.goto(base + "/customer")
         page.wait_for_selector("#cards .card")
         fit = page.evaluate(FIT)
         say(f"1 / at 1920 x 1080, measured: {json.dumps(fit)}")
@@ -170,7 +170,7 @@ def walk(logs: Path) -> list[str]:
                 say(f"shot {path.relative_to(REPO).as_posix()}: {json.dumps(measured)}")
                 return measured
 
-            pg.goto(base + "/")
+            pg.goto(base + "/customer")
             pg.wait_for_selector("#cards .card")
             m = shot("customer-cards-en", full=width < 1024)
             if width >= 1024:

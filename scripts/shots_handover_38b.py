@@ -106,7 +106,7 @@ def walk() -> list[str]:
 
             def start(lang):
                 page = customer.new_page()
-                page.goto(b36.BASE + "/")
+                page.goto(b36.BASE + "/customer")
                 page.wait_for_selector("#subscriber option", state="attached")
                 page.select_option("#subscriber", "S1")
                 page.select_option("#lang", lang)

@@ -123,7 +123,7 @@ def walk_customer(browser, base: str, width: int, lang: str, shots: bool, words:
     page = context.new_page()
     page.on("console", lambda m: console.append(f"{m.type}: {m.text}"))
     page.on("pageerror", lambda e: console.append(f"pageerror: {e}"))
-    page.goto(base + "/")
+    page.goto(base + "/customer")
     page.wait_for_selector("#subscriber option", state="attached")
     page.select_option("#lang", lang)
     page.wait_for_timeout(300)
@@ -203,7 +203,7 @@ def walk_staff(browser, base: str, shots: bool, words: dict, tag: str, console: 
 
     moment(1, "sign-in")
     customer = browser.new_context(viewport={"width": 1280, "height": 900}).new_page()
-    customer.goto(base + "/")
+    customer.goto(base + "/customer")
     customer.wait_for_selector("#subscriber option", state="attached")
     customer.select_option("#subscriber", "S5")
     customer.select_option("#lang", "en")
@@ -264,7 +264,7 @@ def part_a(browser, logs: Path) -> None:
     page = context.new_page()
     errors = []
     page.on("console", lambda m: errors.append(f"{m.type}: {m.text}"))
-    page.goto(base + "/")
+    page.goto(base + "/customer")
     page.wait_for_selector("#subscriber option", state="attached")
     loaded = page.evaluate("""async () => {
       const sans = await document.fonts.load('16px "IBM Plex Sans"', 'Mizan');
@@ -279,10 +279,10 @@ def part_a(browser, logs: Path) -> None:
     check("A.9 document.fonts.check('16px \"IBM Plex Sans Arabic\"')",
           loaded["arabic"] and loaded["arabic_faces"] > 0, json.dumps(loaded))
     scroll = []
-    for path, lang in (("/", "en"), ("/", "ar"), ("/staff", "en")):
+    for path, lang in (("/customer", "en"), ("/customer", "ar"), ("/staff", "en")):
         page.goto(base + path)
         page.wait_for_timeout(800)
-        if path == "/":
+        if path == "/customer":
             if lang == "ar":  # final order 44 v2: the English chat is kept and comes back; a person changes customer
                 page.click("#change")  # waits for "Change customer" to show
                 page.wait_for_selector("#start-form:not([hidden])")
@@ -320,7 +320,7 @@ def part_b(browser, logs: Path) -> None:
         page.on("request", lambda r: said.append(r.post_data) if r.url.endswith("/say") else None)
         logs_ = []
         page.on("console", lambda m: logs_.append(m.text))
-        page.goto(base + "/")
+        page.goto(base + "/customer")
         page.wait_for_selector("#subscriber option", state="attached")
         page.select_option("#lang", lang)
         page.select_option("#subscriber", "S1")

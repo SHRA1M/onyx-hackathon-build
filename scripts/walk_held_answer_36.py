@@ -42,7 +42,7 @@ def walk() -> None:
         staff.fill("#passcode", w.PASS)
         staff.click("#sign-in-form button[type=submit]")
         staff.wait_for_selector("#desk:not([hidden])")
-        customer.goto(b36.BASE + "/")
+        customer.goto(b36.BASE + "/customer")
         customer.wait_for_selector("#subscriber option", state="attached")
         customer.select_option("#subscriber", "S1")
         customer.select_option("#lang", "en")

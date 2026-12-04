@@ -93,7 +93,7 @@ def walk(logs: Path) -> list[str]:
     def customer_case(ctx, subscriber):  # a customer chat handed to a person, through the customer page
         pg = ctx.new_page()
         watch(pg)
-        pg.goto(b36.BASE + "/")
+        pg.goto(b36.BASE + "/customer")
         pg.wait_for_selector("#cards .card")
         pg.click(f"#cards .card[data-id={subscriber}]")
         pg.click("#start-form button[type=submit]")
@@ -120,7 +120,7 @@ def walk(logs: Path) -> list[str]:
             page.click(f"nav.tabs a:text-is('{label}')")
             page.wait_for_selector(ready, state="attached")
 
-        page.goto(base + "/")
+        page.goto(base + "/customer")
         page.wait_for_selector("#cards .card")
         page.click("#cards .card[data-id=S2]")
         page.click("#start-form button[type=submit]")
