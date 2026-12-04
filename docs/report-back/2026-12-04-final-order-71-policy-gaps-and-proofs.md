@@ -58,6 +58,11 @@ Order: `D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-71-policy-gaps-pa
 3. Inferred by Fable, for Iyas's eye: "Who it touches" for gap-8 and candidate-arabic-records.
 4. The phone fix is in the served copy only; `docs/site/runs.html` (no longer served by Mizan) keeps the pinned header.
 
+## Key scan and PR
+
+- Key scan `tests/test_pipeline_security.py` after the last build commit (`78c57fc`), before the push: `5 passed in 17.20s`. Run again after this line's commit, before its push (see the PR's last commit).
+- PR #89 into `final`: https://github.com/SHRA1M/onyx-hackathon-build/pull/89. Not merged; it waits for Iyas's look.
+
 ## Start the mock and look
 
 Start the mock in PowerShell, then open http://127.0.0.1:8000/judges/ (if another server already holds port 8000, close that window first):
