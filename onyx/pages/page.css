@@ -325,22 +325,60 @@ body.customer { height: 100vh; height: 100dvh; display: flex; flex-direction: co
 }
 .tabs a:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
 
-/* Final order 44 v2: the six account cards on the customer page's start form, English and left to right. The start
-   form scrolls inside itself when the window is short. The list of ids stays in the page for scripts, out of sight. */
-.customer #start-form { max-width: 64rem; flex: 0 1 auto; min-height: 0; overflow-y: auto; position: relative; }
+/* Final order 44 v2, reshaped by final order 56: the six account cards on the customer page's start form, English and
+   left to right. On a wide window the start form takes all of main under the banner: the line above, the cards three
+   across and two down filling the rest, then one row with the line below and the start controls. A card whose facts
+   do not fit its box scrolls inside itself; the page does not. Narrower, the page scrolls: two columns, then one on a
+   phone. The list of ids stays in the page for scripts, out of sight. No new colour or font. */
+.customer #start-form { max-width: none; flex: 0 1 auto; min-height: 0; overflow-y: auto; position: relative; }
 .cards-frame { direction: ltr; text-align: left; }
 .cards-note { margin: 0 0 0.6rem; }
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); gap: 0.6rem; margin: 0 0 0.6rem; }
+.cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; margin: 0 0 0.8rem; }
+@media (min-width: 30rem) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.start-row { direction: ltr; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0.4rem 1.2rem; }
+.start-row .cards-note { flex: 1 1 22rem; margin: 0; text-align: left; }
+.start-go { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; }
+html[dir="rtl"] .start-go { direction: rtl; }
+.start-go label, .start-go button { margin: 0; }
 button.card { display: flex; flex-direction: column; justify-content: flex-start; width: 100%; margin: 0;
-  padding: 0.55rem 0.75rem; text-align: left; font-weight: 400;
+  padding: 0.7rem 1rem; text-align: left; font-weight: 400;
   background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
 button.card:hover { background: var(--panel); border-color: var(--navy); }
-button.card[aria-pressed="true"] { border-color: var(--navy); box-shadow: inset 0 0 0 1px var(--navy); background: var(--bg); }
+button.card[aria-pressed="true"] { border: 3px solid var(--navy); padding: calc(0.7rem - 2px) calc(1rem - 2px);
+  background: var(--bg); }
+button.card[aria-pressed="true"]:hover { border-color: var(--ink); background: var(--bg); }
 .card span { display: block; }
-.card .card-name { font-size: 1.1rem; font-weight: 600; color: var(--navy); line-height: 1.3; }
-.card .card-account { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.25rem; }
-.card .card-line { font-size: 0.85rem; line-height: 1.45; margin-top: 0.15rem; }
+.card .card-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.6rem; margin-bottom: 0.5rem; }
+.card .card-name { font-size: 1.4rem; font-weight: 700; color: var(--navy); line-height: 1.2; }
+.card .card-account { font-size: 0.8rem; color: var(--muted); }
+.card .card-fact + .card-fact { margin-top: 0.7rem; }
+.card .card-label { font-size: 0.8rem; color: var(--muted); line-height: 1.25; letter-spacing: 0.03em; }
+.card .card-value { font-size: 1rem; line-height: 1.35; }
+.card .card-try .card-value { font-style: italic; }  /* final order 60: the line to try, slanted */
 .follows-cards { position: absolute; left: 0; top: 0; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%);
   white-space: nowrap; }
-.change-row { margin: 0 0 0.4rem; direction: ltr; text-align: left; }
+@media (min-width: 64rem) {
+  .customer #start-form:not([hidden]) { flex: 1 1 auto; display: flex; flex-direction: column; overflow: hidden; padding-block: 0.7rem;
+    margin-bottom: 0; }
+  .customer #start-form > .cards-frame { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+  .cards-frame .cards { flex: 1 1 auto; min-height: 0; grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr)); }
+  .cards-frame button.card { min-height: 0; overflow-y: auto; }
+  .cards-frame .card .card-value { font-size: 0.95rem; }  /* final order 60: so Noura's card fits at 1920 x 1080 */
+}
+@media (width < 64rem) {  /* narrower: the start view is as long as its cards and the page scrolls */
+  body.customer:has(#start-form:not([hidden])) { height: auto; overflow: visible; }
+  body.customer:has(#start-form:not([hidden])) main { flex: none; }
+  .customer #start-form { overflow: visible; }
+}
+.change-row { margin: 0 0 0.4rem; direction: ltr; text-align: left; display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: 0.3rem 1rem; }
 .change-row button { margin: 0; padding: 0.2rem 0.7rem; }
+.change-row .whose { text-align: right; }
+.change-row .whose strong { font-weight: 700; }
+@media (max-width: 30rem) {  /* a phone: the line beside the button, smaller, so the chat keeps its room */
+  .change-row { flex-wrap: nowrap; column-gap: 0.5rem; }  /* order 60: room for the arrow */
+  .change-row button { flex: none; font-size: 0.8rem; padding: 0.2rem 0.45rem; }
+  .change-row .whose { flex: 1 1 auto; min-width: 0; font-size: 0.8rem; line-height: 1.3; }
+}

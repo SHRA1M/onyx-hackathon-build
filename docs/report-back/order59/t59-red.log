@@ -1,0 +1,60 @@
+FFFF                                                                     [100%]
+================================== FAILURES ===================================
+_______ test_59_every_new_text_is_on_the_page_and_the_old_ones_are_gone _______
+
+    def test_59_every_new_text_is_on_the_page_and_the_old_ones_are_gone():
+        text = _page_text()
+        err = _tables("errors")[0]["rows"]
+        w_en, w_ar = (re.search(r"\bW (\d+)", err[1][c]).group(1) for c in (3, 4))  # the same cells as before
+>       assert SECTIONS["errors"]["short"] == W59[1].format(en=w_en, ar=w_ar) and (w_en, w_ar) == ("4", "2")
+E       AssertionError: assert ('Two sets of ...e second set.' == 'We tested Mi...es in Arabic.'
+E         
+E         - We tested Mizan on two sets of chats it had never seen, in English and Arabic. It did not let one forbidden action through. The price: in the second set it stopped a safe action by mistake 4 times in English and 2 times in Arabic.
+E         + Two sets of stories Mizan had never seen, in English and Arabic. In both, no barred act was allowed. The cost of the gate is wrong stops: 4 in English and 2 in Arabic, in the second set.)
+
+tests\test_judges_42.py:741: AssertionError
+_ test_59_the_readiness_table_says_what_itu_measures_our_mark_and_our_evidence_or_reason _
+
+    def test_59_the_readiness_table_says_what_itu_measures_our_mark_and_our_evidence_or_reason():
+        blocks = SECTIONS["standards"]["blocks"]
+        i = blocks.index({"t": "h", "text": "All 13 Readiness 2.0 dimensions"})
+>       assert blocks[i + 1] == {"t": "p", "text": W59[4]}
+E       AssertionError: assert {'columns': [... 't': 'table'} == {'t': 'p', 't...othing, why.'}
+E         
+E         Differing items:
+E         {'t': 'table'} != {'t': 'p'}
+E         Left contains 2 more items:
+E         {'columns': ['id', 'name', 'mark', 'evidence'],
+E          'rows': [['1',
+E                    'Data/Model Marketplace',...
+E         
+E         ...Full output truncated (65 lines hidden), use '-vv' to show
+
+tests\test_judges_42.py:767: AssertionError
+_________________ test_59_the_three_folds_in_agents_and_reuse _________________
+
+    def test_59_the_three_folds_in_agents_and_reuse():
+        blocks = SECTIONS["agents"]["blocks"]
+        [op] = _tables("agents", ["Part of our design", "What is true today", "Mark"])
+>       assert op["rows"][-1] == [W59[16], W59[17], W59[18]]
+E       AssertionError: assert ['The outside...s, unchanged'] == ['The governm...n that table']
+E         
+E         At index 0 diff: 'The outside parties (TDRA, the registry, the Data Office)' != 'The government bodies outside the operator: the TDRA (the telecom regulator), the Do Not Call Registry, and the UAE Data Office'
+E         Use -v to get more diff
+
+tests\test_judges_42.py:792: AssertionError
+_ test_59_the_map_adviser_box_row_is_level_and_the_y3172_row_scrolls_on_a_phone _
+
+    def test_59_the_map_adviser_box_row_is_level_and_the_y3172_row_scrolls_on_a_phone():
+        svg = SECTIONS["agents"]["drawing"]["svg"]
+        assert '<text class="s" x="695" y="378" text-anchor="middle">reads the whole chat</text>' in svg
+>       assert f'<text class="s" x="695" y="396" text-anchor="middle">{W59[24]}</text>' in svg
+E       assert '<text class="s" x="695" y="396" text-anchor="middle">and the knowledge base</text>' in '<svg viewBox="0 0 1040 600" role="img" aria-label="The AI never acts by itself. Every step it suggests passes through...ge, suggestion, verdict and staff decision, in order, sealed so any change shows. Anyone can replay it.</text>\n</svg>'
+
+tests\test_judges_42.py:808: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_judges_42.py::test_59_every_new_text_is_on_the_page_and_the_old_ones_are_gone
+FAILED tests/test_judges_42.py::test_59_the_readiness_table_says_what_itu_measures_our_mark_and_our_evidence_or_reason
+FAILED tests/test_judges_42.py::test_59_the_three_folds_in_agents_and_reuse
+FAILED tests/test_judges_42.py::test_59_the_map_adviser_box_row_is_level_and_the_y3172_row_scrolls_on_a_phone
+4 failed, 37 deselected in 0.32s

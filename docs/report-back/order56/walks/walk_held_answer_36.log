@@ -1,0 +1,18 @@
+en: recorded reply chat-S1-en-20261130T000021Z-8a68f4f9.jsonl chat-S1-2-adviser: ['cite']
+en L1: the adviser box, as the page shows it:
+The adviser's answer:
+
+Held by code for a person. Read the reason below and check the answer against the quoted clause before you rely on it.
+
+The adviser's sentence
+Sahab must resolve the dispute the TDRA has referred and send its response to the TDRA within three (3) business days of the date the TDRA submitted the dispute to us. Pass the letter to the dispute-handling team now. Count the three days from the TDRA's submission date, not from the day the letter was received.
+Clauses and their words
+tdra-cpr-v2-en:26.16.1
+The proposal's quote
+the Licensee shall resolve the Dispute and respond to the TDRA within three (3) business days of the TDRA submitting the Dispute to the Licensee
+What the code found
+the message promises 3 days; no cited rule states it; held for a person
+The adviser's own reasoning (not checked by code)
+CPR 26.16.1 covers a Consumer Dispute that the TDRA advises to the Licensee. Sahab must resolve the dispute and respond to the TDRA within three business days of the TDRA submitting it. The clock runs from the TDRA's submission, not from the day the letter was read. Licence 9.3 separately requires full cooperation with the TDRA, but the three-business-day period comes from 26.16.1.
+
+shot docs/report-back/order36-shots/staff-adviser-held-en.png

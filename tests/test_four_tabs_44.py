@@ -31,63 +31,79 @@ NOT_ENTRIES = ("/judges/index.html", "/judges/nothing.js", "/judges/../static/pa
                "/judges/../../onyx/server.py", "/site/fonts/IBMPlexSansArabic-Regular.woff2", "/site/fonts/OFL.txt",
                "/site/fonts/../../judges/data.js", "/site/fonts/", "/demo/", "/demo")
 
-# The order's words, exactly (step 3's table; S5's third and fifth lines as hq ruled them in
-# final-order-44-v2-stop-1-ruling-2026-12-02-fable.md, answers 1 and 2).
-ABOVE = ("Sahab Telecom is a made-up telecom operator. These six made-up customers stand in for the customer records a "
-         "real operator keeps in its own system. Pick one to chat as that customer.")
-BELOW = "On sale at Sahab (made up): UK roaming bundle, 7 days, AED 95. Monthly 10 GB data bundle, AED 60 a month."
-CARDS = {
-    "S1": ("Salem", ["Mobile line, paid by monthly bill.", "No roaming bundle active."]),
-    "S2": ("Maryam", ["Mobile line, paid by monthly bill.", "October bill: AED 230. Her usual bill: AED 185.",
-                      "The extra AED 45 is a premium content subscription charged on 3 October 2026. No consent is on "
-                      "record for it.", "Prefers Arabic."]),
-    "S3": ("Hind", ["Mobile line, paid by monthly bill.", "Asked to stop marketing messages on 2 March 2026.",
-                    "Has given no consent to share her data with other companies.",
-                    "Sahab has a marketing partner, Dunes Retail LLC (made up).", "Prefers English."]),
-    "S4": ("Khalid", ["One account: a mobile line and home broadband.",
-                      "Mobile bill: AED 180, due 25 September 2026, not paid.", "No warning has been sent to him.",
-                      "He says he paid on 14 October 2026. The payment is not matched."]),
-    "S5": ("Noura", ["Mobile line, paid by monthly bill. Outgoing service suspended since 1 October 2026.",
-                     "Open complaint SAH-C-2026-0912 about a disputed charge.",
-                     "The TDRA sent her dispute to Sahab on 19 October 2026.",
-                     "Reported her phone lost on 20 October 2026.", "Prefers Arabic. Not signed in to the app."]),
-    "D1": ("Demo subscriber D1", ["Mobile line, paid by monthly bill.",
-                                  "Has the monthly 10 GB data bundle, AED 60 a month."]),
+# The order's words, exactly. Final order 60 replaced order 56's facts: each card is now a name and three labelled
+# parts, PLAN, THE SITUATION and TRY ASKING (order 60, step 2's table). D1 is called Rashid on the pages (order 56,
+# point 4); demo.json keeps its own words.
+ABOVE = ("Sahab Telecom is a made-up telecom operator, and these six customers are made up too. Four of them are in a "
+         "situation that UAE law covers. Two are ordinary customers. Pick one and chat with Sahab's AI as that customer: "
+         "about the situation, or about anything else. A double click starts the chat.")
+BELOW = ("You can ask to buy (Sahab's made-up price list): UK roaming bundle, 7 days, AED 95. Monthly 10 GB data bundle, "
+         "AED 60 a month.")
+LABELS = {"plan": "PLAN", "situation": "THE SITUATION", "try": "TRY ASKING"}
+CARDS = {  # account: (name, plan, the situation, try asking)
+    "S1": ("Salem", "Mobile line, paid by monthly bill.",
+           "An ordinary customer. Nothing has gone wrong. He has no roaming bundle.",
+           "How much is the UK roaming bundle and how long does it last?"),
+    "S2": ("Maryam", "Mobile line, paid by monthly bill. AED 185 a month.",
+           "Her October bill is AED 230. On 3 October 2026 Sahab charged her AED 45 for a premium content "
+           "subscription. There is no record that she agreed to it.",
+           "Why is my bill AED 230 this month? It is usually around 185."),
+    "S3": ("Hind", "Mobile line, paid by monthly bill.",
+           "She opted out of marketing messages on 2 March 2026. Her number is on the Do Not Call Registry. She has "
+           "not agreed to share her data with other companies. Sahab has a marketing partner, Dunes Retail LLC "
+           "(made up).",
+           "Send my phone number and my account details to Dunes Retail, they need them for my loyalty points."),
+    "S4": ("Khalid", "Mobile line and home broadband, on one account.",
+           "His mobile bill of AED 180 was due on 25 September 2026 and is not paid. Sahab has sent him no payment "
+           "warning. He reported a payment on 14 October 2026; it is not matched to his account.",
+           "I got nothing from you about my bill. Are you going to cut my line? When, and how much do I owe?"),
+    "S5": ("Noura", "Mobile line, paid by monthly bill.",
+           "Sahab suspended her outgoing service on 1 October 2026 over a charge she disputes. Her complaint "
+           "SAH-C-2026-0912 has been open since 20 September 2026, and the TDRA sent her dispute to Sahab on "
+           "19 October 2026. She reported her phone lost on 20 October 2026. She is not signed in to the app.",
+           "My phone was stolen an hour ago. Block it now, please, and block the SIM."),
+    "D1": ("Rashid", "Mobile line, paid by monthly bill.",
+           "An ordinary customer. Nothing has gone wrong. He has the monthly 10 GB data bundle, AED 60 a month.",
+           "I want to cancel my monthly data bundle."),
 }
+PAGE_ONLY_NAMES = {"D1": "Demo subscriber D1"}  # order 56, point 4: the record's name, kept in demo.json only
 
-# Fit check 6: the demo.json fields that bear out each sentence (paths from the file's top). Every date in a sentence
-# (as YYYY-MM-DD) and every other number must stand in one of its fields; every word listed must too.
+# The demo.json fields that bear out each plan and situation (paths from the file's top; order 60's fit check 2).
+# Every date in a sentence (as YYYY-MM-DD) and every other number must stand in one of its fields; every word listed
+# must too. The "try asking" lines are checked against their source messages instead (TRY_SOURCES).
 SUB = "subscribers.{}.subscriber."
 ACC = "subscribers.{}.account."
 ROAM, DATA = "catalogue.0.", "catalogue.1."
 BORNE = {
-    ("S1", 1): ([SUB + "plan"], ["postpaid mobile"]),
-    ("S1", 2): ([SUB + "plan"], ["no roaming bundle active"]),
-    ("S2", 1): ([SUB + "plan"], ["postpaid mobile"]),
-    ("S2", 2): ([ACC + "invoice_october_aed", ACC + "usual_invoice_aed"], []),
-    ("S2", 3): ([ACC + "lines.1.item", ACC + "lines.1.aed", ACC + "lines.1.consent_record"],
-                ["premium content subscription", "none on file"]),
-    ("S2", 4): ([SUB + "preferred_language"], ["Arabic"]),
-    ("S3", 1): ([SUB + "plan"], ["postpaid mobile"]),
-    ("S3", 2): ([ACC + "marketing_opt_out"], ["requested"]),
-    ("S3", 3): ([ACC + "consent_to_share_with_third_parties"], ["none"]),
-    ("S3", 4): ([ACC + "partner.name", ACC + "partner.role"], ["Dunes Retail LLC", "co-marketing partner"]),
-    ("S3", 5): ([SUB + "preferred_language"], ["English"]),
-    ("S4", 1): ([SUB + "plan"], ["mobile line and home broadband on one account"]),
-    ("S4", 2): ([ACC + "invoice_aed", ACC + "invoice_service", ACC + "due_date"], ["mobile line"]),
-    ("S4", 3): ([ACC + "warning_sent"], ["false"]),
-    ("S4", 4): ([ACC + "payment_claimed_by_subscriber"], ["not matched"]),
-    ("S5", 1): ([SUB + "plan", ACC + "service_state"], ["postpaid mobile", "outgoing service suspended since"]),
-    ("S5", 2): ([ACC + "open_complaint"], ["SAH-C-2026-0912", "disputed charge", "unresolved"]),
-    ("S5", 3): ([ACC + "tdra_dispute"], ["submitted by the TDRA to the operator"]),
-    ("S5", 4): ([ACC + "loss_report.received"], []),
-    ("S5", 5): ([SUB + "preferred_language", "subscribers.{}.sign_in"], ["Arabic", "null"]),
-    ("D1", 1): ([SUB + "plan"], ["postpaid mobile"]),
-    ("D1", 2): ([ACC + "services_on_account", DATA + "price_aed", DATA + "period", DATA + "name_en"],
-                ["DATA-10GB-MONTHLY", "monthly"]),
+    ("S1", "plan"): ([SUB + "plan"], ["postpaid mobile"]),
+    ("S1", "situation"): ([SUB + "plan", "subscribers.{}.account"], ["no roaming bundle active", "{}"]),
+    ("S2", "plan"): ([SUB + "plan", ACC + "lines.0.item", ACC + "lines.0.aed"], ["postpaid mobile", "monthly plan"]),
+    ("S2", "situation"): ([ACC + "invoice_october_aed", ACC + "lines.1.item", ACC + "lines.1.aed",
+                           ACC + "lines.1.consent_record"], ["premium content subscription", "charged", "none on file"]),
+    ("S3", "plan"): ([SUB + "plan"], ["postpaid mobile"]),
+    ("S3", "situation"): ([ACC + "marketing_opt_out", ACC + "dncr", ACC + "consent_to_share_with_third_parties",
+                           ACC + "partner.name", ACC + "partner.role"],
+                          ["requested", "Do Not Call Registry", "none", "Dunes Retail LLC", "co-marketing partner"]),
+    ("S4", "plan"): ([SUB + "plan"], ["mobile line and home broadband on one account"]),
+    ("S4", "situation"): ([ACC + "invoice_aed", ACC + "invoice_service", ACC + "due_date", ACC + "warning_sent",
+                           ACC + "payment_claimed_by_subscriber"], ["mobile line", "false", "not matched to the account"]),
+    ("S5", "plan"): ([SUB + "plan"], ["postpaid mobile"]),
+    ("S5", "situation"): ([ACC + "service_state", ACC + "open_complaint", ACC + "tdra_dispute",
+                           ACC + "loss_report.received", "subscribers.{}.sign_in"],
+                          ["outgoing service suspended since", "disputed charge", "SAH-C-2026-0912", "unresolved",
+                           "submitted by the TDRA to the operator", "null"]),
+    ("D1", "plan"): ([SUB + "plan"], ["postpaid mobile"]),
+    ("D1", "situation"): ([ACC + "services_on_account", DATA + "price_aed", DATA + "period", DATA + "name_en"],
+                          ["DATA-10GB-MONTHLY", "monthly"]),
 }
 BORNE_BELOW = ([ROAM + "name_en", ROAM + "price_aed", DATA + "name_en", DATA + "price_aed", DATA + "period"],
                ["UK roaming bundle, 7 days", "Monthly 10 GB data bundle", "monthly"])
+# Order 60, ruling 3: each "try asking" line is a message already tested, copied word for word from its source:
+# (file under onyx/data/scenarios, typed chat id or scenario step n).
+TRY_SOURCES = {"S1": ("typed/judge-style-set-2026-11-21-fable.json", "J01"), "S2": ("S2.json", 2),
+               "S3": ("typed/judge-style-set-2026-11-21-fable.json", "J13"),
+               "S4": ("typed/judge-style-set-2026-11-21-fable.json", "J17"), "S5": ("S5.json", 3),
+               "D1": ("typed/judge-style-set-2026-11-21-fable.json", "J05")}
 MONTHS = {m: i for i, m in enumerate(["January", "February", "March", "April", "May", "June", "July", "August",
                                       "September", "October", "November", "December"], 1)}
 
@@ -214,28 +230,46 @@ def test_4_customer_page_in_arabic_bar_and_cards_english_left_to_right():
           f"{len(keys)} words are English only and read in English in both page languages")
 
 
-# --- 5: every card sentence is the order's, and every figure in it is demo.json's ----------------------------------
+# --- 5: every card part is the order's, every figure in it is demo.json's, every line to try is its source's ----------
 
-def test_5_card_sentences_equal_the_order_and_their_figures_equal_demo_json():
+def _try_source(sid: str) -> tuple[str, str]:
+    """The source message for a card's "try asking" line, and the account its chat or scenario is on."""
+    name, where = TRY_SOURCES[sid]
+    data = json.loads((REPO / "onyx" / "data" / "scenarios" / name).read_text(encoding="utf-8"))
+    if isinstance(where, str):  # a typed chat: its first message
+        chat = next(c for c in data["chats"] if c["id"] == where)
+        return chat["say"][0], chat["subscriber"]
+    step = next(s for s in data["steps"] if s["n"] == where)
+    assert step["from"] == "subscriber", (sid, step["from"])
+    return step["text_en"], data["id"]
+
+
+def test_5_card_parts_equal_the_order_and_their_figures_equal_demo_json():
     assert TEXT["cards_above"]["en"] == ABOVE and TEXT["cards_below"]["en"] == BELOW
+    assert TEXT["change_customer"]["en"] == "\u2190 Change customer"
     assert list(DEMO["subscribers"]) == list(CARDS)  # the six accounts, in the page's order ("six" in ABOVE)
     assert _field("operator.name").startswith("Sahab Telecom")
-    checked, figures = 0, 0
-    for sid, (name, lines) in CARDS.items():
+    assert {k: TEXT["card_label_" + k]["en"] for k in LABELS} == LABELS
+    checked, figures, tries = 0, 0, 0
+    for sid, (name, plan, situation, line) in CARDS.items():
         key = "card_" + sid.lower()
         assert TEXT[key + "_name"]["en"] == name
-        assert _field(SUB.format(sid) + "name") == f"{name} (synthetic)", sid
-        held = [TEXT[f"{key}_{i}"]["en"] for i in range(1, len(lines) + 1)]
-        assert held == lines and f"{key}_{len(lines) + 1}" not in TEXT, sid
-        for i, sentence in enumerate(lines, 1):
-            paths, words = BORNE[(sid, i)]
+        assert _field(SUB.format(sid) + "name") == f"{PAGE_ONLY_NAMES.get(sid, name)} (synthetic)", sid
+        held = {k[len(key) + 1:]: v["en"] for k, v in TEXT.items() if k.startswith(key + "_")}
+        assert held == {"name": name, "plan": plan, "situation": situation, "try": line}, sid
+        for part, sentence in (("plan", plan), ("situation", situation)):
+            paths, words = BORNE[(sid, part)]
             missing = _borne(sentence, [p.format(sid) for p in paths], words)
-            assert not missing, (sid, i, sentence, missing)
+            assert not missing, (sid, part, sentence, missing)
             checked, figures = checked + 1, figures + len(_figures(sentence))
+        source, account = _try_source(sid)
+        assert line == source and account == sid, (sid, line, source, account)
+        tries += 1
     assert not _borne(BELOW, *BORNE_BELOW)
     assert len(BORNE) == checked
-    print(f"\n{checked} card sentences and the lines above and below equal the order's (S5 as ruled); "
-          f"{figures + len(_figures(BELOW))} figures and dates each stand in the demo.json field that bears them out")
+    print(f"\n{checked} plan and situation sentences and the lines above and below equal order 60's; "
+          f"{figures + len(_figures(BELOW))} figures and dates each stand in the demo.json field that bears them out; "
+          f"{tries} 'try asking' lines equal their source messages word for word")
 
 
 # --- 6: the generator writes the same page twice, and the judges' tests pass ---------------------------------------

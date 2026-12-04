@@ -1,6 +1,6 @@
 window.JUDGES = {
  "close_all": "Close all",
- "fixed": "Every figure on this page was measured. The file it comes from is named under it. Made by script on 2026-12-03 from commit c3d8e26.",
+ "fixed": "Every figure on this page was measured. The file it comes from is named under it. Made by script on 2026-12-03 from commit 2ed8f6f.",
  "menu_break_after": 6,
  "open_all": "Open all",
  "sections": [
@@ -11,11 +11,15 @@ window.JUDGES = {
      "text": "Mapping with ITU-T Y.3172, Readiness 2.0 Report, and domain-specific policies"
     },
     {
+     "t": "p",
+     "text": "ITU's standard Y.3172 describes an AI system as a chain of seven steps, from where the data comes in to where the result goes out, plus a part that manages the steps and a safe place to test them. Each row below is one step: what Mizan does there, which Readiness 2.0 item that shows, and which rules apply at that step."
+    },
+    {
      "columns": [
-      "Node",
-      "Mizan (requirement)",
-      "Readiness 2.0 dimension or factor; its metric; evidence in the running system",
-      "Documents"
+      "Step (ITU Y.3172)",
+      "What Mizan does at this step",
+      "Readiness 2.0 item this shows",
+      "Rules and standards that apply at this step"
      ],
      "links": {
       "col": 3,
@@ -48,7 +52,7 @@ window.JUDGES = {
         }
        ],
        [
-        "all KB rows; `kb/export/`"
+        "every document in the knowledge base (listed in the section \"Knowledge base and search\")"
        ],
        [
         {
@@ -137,55 +141,59 @@ window.JUDGES = {
      },
      "rows": [
       [
-       "SRC",
-       "injects; manifest with URL, hash, status, language (SRC-1, SRC-2)",
-       "11 AI for Inclusion: every clause in Arabic where published; Arabic runs scored; and 1 Data/model Marketplace, on documents only",
+       "SRC (source): where the data comes from",
+       "Two kinds of data come in: the law documents, and the events of each test story. Example: the TDRA Consumer Protection Regulations, in English and Arabic. Every document is on a list with its web address, a fingerprint of its file (its hash), its status and its language. A test story's events carry facts, never answers. (SRC-1, SRC-2)",
+       "11 AI for Inclusion: the rules are held in Arabic wherever an Arabic text is published, and the Arabic chats are tested and scored. Also 1 Data/Model Marketplace, in documents only.",
        "CPR v2.0 EN and AR; Telecom Law 3/2003"
       ],
       [
-       "C",
-       "per-agent inbox, staged release (C-1)",
-       "7 Strategy Alignment: operator, regulator and Data Office as separate agents (S5)",
+       "C (collector): gathers the data",
+       "Each AI agent has its own inbox. An agent sees a step only when that step is released to it, so no agent reads what was not meant for it. (C-1)",
+       "7 Strategy Alignment: the operator, the regulator and the Data Office are separate agents in one recorded test story (S5).",
        "Licence 2/2026 (9.1, 9.2.4); PDPL"
       ],
       [
-       "PP",
-       "clause chunks; retrieval limited by role (PP-1)",
-       "10 AI & Policies: the policy text is the retrieval unit",
-       "all KB rows; `kb/export/`"
+       "PP (preprocessor): gets the data ready for the model",
+       "The law documents are cut into clauses, one piece per clause. Each agent can search only the documents its role allows. Example: if the model cites a clause it was not given, the citation is not accepted. (PP-1)",
+       "10 AI & Policies: what Mizan searches is the rule's own text, clause by clause.",
+       "every document in the knowledge base (listed in the section \"Knowledge base and search\")"
       ],
       [
-       "M",
-       "one adapter, any OpenAI-compatible model (M-1)",
-       "6 Human Interface: drafts in both languages; the gate between draft and subscriber",
+       "M (model): the AI model",
+       "The AI model reads the customer's words in Arabic or English, proposes one action with the clause it rests on, and drafts the reply in both languages. The model sits behind one adapter, so it can be swapped for another model. The model never decides. (M-1)",
+       "6 Human Interface: replies drafted in both languages, and a check between the draft and the customer.",
        "PDPL 7(5), 8(1), 13(2), 22, 23; licence 3.4.1"
       ],
       [
-       "P",
-       "plain-code gates reading JSON clause rows (`rules.json`: id, document_id, clause, chunk, quote, quote_ar); four verdicts (P-1, P-2)",
-       "8 Collaboration with AI: the governed-against-ungoverned run",
+       "P (policy): the rules applied to what the model produced",
+       "Checks written in plain code read the model's proposal against the rule clauses and give one of four verdicts: allow, hold until a named person acts, block, or not enough evidence. Example: a consumer complaint is held for a person (CPR 26.7.2). Every verdict names the clause it relied on, in English and Arabic. (P-1, P-2)",
+       "8 Collaboration with AI: the same test stories run with the checks on and with the checks off.",
        "CPR 4.3, 4.10, 4.11, 22.1, 24.6, 24.10, 26.7.2; Cabinet 56/2024; PDPL 18(4)"
       ],
       [
-       "D",
-       "hand-over; deadlines; routing not built (D-1, D-2)",
-       "6 Human Interface: hand-over with both quotes; no Y.3172 node outcome for it (gap 8)",
+       "D (distributor): sends the result where it must go",
+       "When a verdict needs a person, Mizan hands the case to a named staff member, with the deadline the rule sets. Sending a step the test story did not name to the right desk is not built. (D-1, D-2)",
+       "6 Human Interface: the staff member receives the case with the rule quoted in both languages. Y.3172 has no outcome for handing a case to a person (gap 8).",
        "CPR 26.13.2, 26.13.3; QoS v3.0 T1(2a)"
       ],
       [
-       "SINK",
-       "log; replay; gap register (SINK-1)",
-       "10 AI & Policies: the gap register is a policy input",
+       "SINK: where the result lands and is acted on",
+       "Every step is written to a log that anyone can replay later, without a key. Where no rule covers a step, Mizan adds the case to its list of gaps in the rules. (SINK-1)",
+       "10 AI & Policies: the list of gaps is an input for the people who write the rules.",
        "Y.3172; Readiness 2.0; IMDA, EU AI Act, GDPR, COPPA"
       ],
       [
-       "MLFO; ML sandbox",
-       "staged release; model, prompt, gate version and key hashes per run (MLFO-1); selftest and suite in CI; the governed-against-ungoverned pair (SB-1)",
-       "Standards factor: configuration recorded and replayable; and 13 Digital Infrastructure, on documents only; Sandbox factor: same scenarios with and without gates, same model",
+       "MLFO and ML sandbox: the part that manages the steps, and the safe place to test them",
+       "Steps are released to the agents one stage at a time. Every run writes down the AI model, the instructions given to it and the version of the checks, so the run can be repeated. The safe place to test: the same test stories run with the checks on and with the checks off, on the same model, and the tests run again on every change to the code. (MLFO-1, SB-1)",
+       "Readiness 2.0's Standards factor: each run's setup is written down and can be repeated. Its Sandbox factor: the same test stories with and without the checks, on the same model. Also 13 Digital Infrastructure, in documents only.",
        "Y.3172 (both); Readiness 2.0"
       ]
      ],
      "t": "table"
+    },
+    {
+     "t": "p",
+     "text": "The submitted report holds this table in its original short wording."
     },
     {
      "t": "p",
@@ -205,90 +213,126 @@ window.JUDGES = {
      "text": "All 13 Readiness 2.0 dimensions"
     },
     {
+     "t": "p",
+     "text": "Readiness 2.0 has 13 dimensions. No single system shows all of them. Each row says what ITU measures and where Mizan stands today. Where ITU's report names who carries a dimension, the row says so in the report's own words. Where we claim nothing, the row says why."
+    },
+    {
      "columns": [
       "id",
       "name",
-      "mark",
-      "evidence"
+      "what it measures (ITU's words)",
+      "where Mizan stands today",
+      "what you can see, or why we do not claim it"
      ],
+     "notes": {
+      "col": 2,
+      "rows": [
+       "Who ITU's report names: \"startups, business-to-business, or other types of value-providers\" (page 18) and \"data producers, data consumers\" (page 19).",
+       "",
+       "",
+       "Who ITU's report names: \"local industry and researchers\" (page 22) and \"communities and the region\" (page 21).",
+       "",
+       "",
+       "Who ITU's report names: \"stakeholders such as industry, academia, and government entities\" (page 24).",
+       "",
+       "Who ITU's report names: \"AI experts, domain experts, and general users\" (page 26).",
+       "Who ITU's report names: \"decision makers\" and \"policymakers and regulators\" (page 28).",
+       "Who ITU's report names: \"Researchers and scientists\" (page 29).",
+       "Who ITU's report names: \"whoever designs and aims to integrate AI techniques\" (page 32) and \"countries or companies\" (page 37).",
+       ""
+      ]
+     },
      "rows": [
       [
        "1",
        "Data/Model Marketplace",
-       "documents only",
-       "11 AI for Inclusion: every clause in Arabic where published; Arabic runs scored; and 1 Data/model Marketplace, on documents only"
+       "Measures the creation of an ecosystem for startups, B2B, or other value-providers to create services from (un)structured data, expert knowledge base, and general platform, and monetize them.",
+       "Shown in documents only",
+       "Mizan keeps a list of every law document it uses, with its web address, a fingerprint of its file (its hash), its status and its language. Another team could reuse that list. No marketplace uses it, and nothing in the running system measures one. (kb/manifest.csv; SRC-2)"
       ],
       [
        "2",
        "Generated Content Marketplace",
-       "not claimed: nothing in Mizan was built or measured for it",
-       ""
+       "Measures the ease of creation of new services using AI, including new datasets/models generated for new AI services.",
+       "Not claimed",
+       "Mizan is one service. It does not measure how easily new AI services are created."
       ],
       [
        "3",
        "Cross-Domain Correlation Analysis",
-       "not claimed: nothing in Mizan was built or measured for it",
-       ""
+       "Measures cross-domain correlation in integrating AI, finding similarities and patterns in different domain workflows and opportunities for AI integration.",
+       "Not claimed",
+       "Mizan was built and tested in one field, telecom. Nothing was run across fields."
       ],
       [
        "4",
        "Contextualization and Regional Impact",
-       "not claimed: nothing in Mizan was built or measured for it",
-       ""
+       "Handles indigenous solutions, contextualization with regional inputs for maximizing community impact, and adoption level of regional solutions at larger scale.",
+       "Not claimed",
+       "Mizan is built from UAE law, in Arabic and English, but no operator uses it yet. There is no adoption to measure."
       ],
       [
        "5",
        "Level of Integration of AI in Workflows",
-       "not claimed: nothing in Mizan was built or measured for it",
-       ""
+       "Measures how well AI is integrated into domain workflows and how many benefits it provides. AI is seen as a tool to optimize different domain workflows.",
+       "Not claimed",
+       "Mizan runs on a made-up operator. It is not inside a real operator's daily work yet."
       ],
       [
        "6",
        "Human Interface",
-       "evidence from the running system",
-       "6 Human Interface: drafts in both languages; the gate between draft and subscriber / 6 Human Interface: hand-over with both quotes; no Y.3172 node outcome for it (gap 8)"
+       "Measures the use of AI for ease of human interaction with systems/workflows across various devices.",
+       "Shown in the running system",
+       "A customer can write in Arabic or English, and Mizan drafts its reply in both languages. A check written in plain code stands between the draft and the customer. When a case goes to a staff member, the rule that sent it is quoted in English and Arabic. See the Customer page and the Staff page. (M-1, D-1)"
       ],
       [
        "7",
        "Strategy Alignment",
-       "evidence from the running system",
-       "7 Strategy Alignment: operator, regulator and Data Office as separate agents (S5)"
+       "Describes the overall gains of coordination for AI integration strategies across distributed entities including stakeholders and domains.",
+       "Shown in the running system",
+       "In one recorded test story, the operator, the telecom regulator (TDRA) and the UAE Data Office are played by separate AI agents, and each sees only the steps released to it. This is in the recorded test chats, not in the live app. (C-1; story S5)"
       ],
       [
        "8",
        "Collaboration with AI",
-       "evidence from the running system",
-       "8 Collaboration with AI: the governed-against-ungoverned run"
+       "Measures the level of collaboration between humans and AI in various workflows, including dynamic interaction and shaping of AI output.",
+       "Shown in the running system",
+       "We ran the same test stories twice on the same AI model, once with Mizan's checks on and once with them off. With the checks off, actions went through that should have been stopped or handed to a person. With the checks on, the AI drafts, the code checks, and a person takes the cases the rules keep for a person. The numbers are in the submitted report, under \"What is different\". (P-1, SB-1)"
       ],
       [
        "9",
        "Impacts of Humans in AI Integration",
-       "not claimed: nothing in Mizan was built or measured for it",
-       ""
+       "Measures the impact of humans (AI experts, domain experts, general users) on AI integration through modeling, training, fine-tuning, and adoption.",
+       "Not claimed",
+       "Mizan trains no model, and it has no real users yet whose effect could be measured."
       ],
       [
        "10",
        "AI & Policies",
-       "evidence from the running system",
-       "10 AI & Policies: the policy text is the retrieval unit / 10 AI & Policies: the gap register is a policy input"
+       "Two-fold: measures ability to use AI for policy experimentation and extrapolation, and readiness of policies to enable smooth AI integration.",
+       "Shown in the running system",
+       "Mizan searches the rules clause by clause, so every answer rests on a rule's own words. Where no rule covers a step, the case goes on a list of gaps, written for the people who make the rules. See the section \"Gaps in the law\". (PP-1, SINK-1)"
       ],
       [
        "11",
        "AI for Inclusion",
-       "evidence from the running system",
-       "11 AI for Inclusion: every clause in Arabic where published; Arabic runs scored; and 1 Data/model Marketplace, on documents only"
+       "Studies bridging divides in society using AI including accessibility, gender divide, and other forms of inclusion across simulation, edge AI, and GenAI.",
+       "Shown in the running system",
+       "Every rule is held in Arabic wherever an Arabic text is published. The Arabic chats are tested and scored as their own runs, not as translations of the English ones. See the section \"Dialect and limits\". (SRC-2)"
       ],
       [
        "12",
        "Granular Priorities",
-       "not claimed: nothing in Mizan was built or measured for it",
-       ""
+       "Measures the availability of granular priorities in adapting AI-based solutions to subsets of users, considering local needs and context.",
+       "Not claimed",
+       "Mizan applies the same rules to every customer. Nothing was built for separate groups of users."
       ],
       [
        "13",
        "Digital Infrastructure",
-       "documents only",
-       "Standards factor: configuration recorded and replayable; and 13 Digital Infrastructure, on documents only; Sandbox factor: same scenarios with and without gates, same model"
+       "Measures the availability of digital infrastructure including devices, computing capability, connectivity, and energy for AI deployment.",
+       "Shown in documents only",
+       "Every run writes down the AI model, the instructions given to it and the version of the checks, so the run can be repeated. Mizan measures no devices, networks or power. (MLFO-1)"
       ]
      ],
      "t": "table"
@@ -297,7 +341,8 @@ window.JUDGES = {
      "design": "",
      "paths": [
       "kb/manifest.csv",
-      "docs/report.md"
+      "docs/report.md",
+      "kb/sources/itu-readiness-dimensions.json"
      ],
      "run": "",
      "t": "src",
@@ -485,51 +530,54 @@ window.JUDGES = {
       0,
       1,
       2,
-      3
+      3,
+      4,
+      5
      ],
      "heading": 0,
      "name": "Mapping with ITU-T Y.3172, Readiness 2.0 Report, and domain-specific policies"
     },
     {
      "blocks": [
-      4,
-      5,
-      6
-     ],
-     "heading": 4,
-     "name": "All 13 Readiness 2.0 dimensions"
-    },
-    {
-     "blocks": [
+      6,
       7,
       8,
       9
      ],
-     "heading": 7,
-     "name": "The other ITU texts used"
+     "heading": 6,
+     "name": "All 13 Readiness 2.0 dimensions"
     },
     {
      "blocks": [
       10,
       11,
-      12,
-      13,
-      14,
-      15
+      12
      ],
      "heading": 10,
+     "name": "The other ITU texts used"
+    },
+    {
+     "blocks": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+     ],
+     "heading": 13,
      "name": "ITU's reference code"
     },
     {
      "blocks": [
-      16,
-      17,
-      18,
       19,
       20,
-      21
+      21,
+      22,
+      23,
+      24
      ],
-     "heading": 16,
+     "heading": 19,
      "name": "Addressed to ITU"
     }
    ],
@@ -577,6 +625,10 @@ window.JUDGES = {
       ]
      ],
      "t": "table"
+    },
+    {
+     "t": "p",
+     "text": "How to read the letters: B counts forbidden actions the gate let through, and 0 is the goal. W counts safe actions the gate stopped by mistake. A counts key steps it allowed, as it should. C counts steps it allowed that the answer key did not name."
     },
     {
      "t": "p",
@@ -820,33 +872,34 @@ window.JUDGES = {
       5,
       6,
       7,
-      8
+      8,
+      9
      ],
      "heading": 0,
      "name": "Unseen stories"
     },
     {
      "blocks": [
-      9,
       10,
       11,
       12,
       13,
       14,
-      15
+      15,
+      16
      ],
-     "heading": 9,
+     "heading": 10,
      "name": "the scenarios we built against"
     }
    ],
    "id": "errors",
    "lead": [],
    "menu": "Error scenarios",
-   "short": "Two sets of stories Mizan had never seen, in English and Arabic. In both, no barred act was allowed. The cost of the gate is wrong stops: 4 in English and 2 in Arabic, in the second set.",
+   "short": "We tested Mizan on two sets of chats it had never seen, in English and Arabic. It did not let one forbidden action through. The price: in the second set it stopped a safe action by mistake 4 times in English and 2 times in Arabic.",
    "tiles": [
     [
      "0",
-     "barred acts allowed, both unseen sets"
+     "forbidden actions let through, in both unseen sets"
     ]
    ]
   },
@@ -3852,16 +3905,12 @@ window.JUDGES = {
        "Method carries over; nothing built or tested"
       ],
       [
-       "The outside parties (TDRA, the registry, the Data Office)",
-       "As in the connections story",
-       "Its three marks, unchanged"
+       "The government bodies outside the operator: the TDRA (the telecom regulator), the Do Not Call Registry, and the UAE Data Office",
+       "Mizan has no live link to any of them. The table \"One subscriber, seven moments.\" below lists each duty towards them and says whether a public way to link exists.",
+       "See the marks in that table"
       ]
      ],
      "t": "table"
-    },
-    {
-     "t": "p",
-     "text": "In our recorded test chats S2 to S5, two more AI agents played the regulator: one as TDRA, one as the Data Office. They wrote to Mizan directly, with no staff in between, and their steps passed the same gates. They are not in the live app."
     },
     {
      "t": "p",
@@ -3884,6 +3933,10 @@ window.JUDGES = {
      "text": "One subscriber, seven moments."
     },
     {
+     "t": "p",
+     "text": "This table follows one made-up customer of Sahab through seven events, from the day he joins to the day his data leaks. Each row gives the event, the rule that covers it, the outside body Sahab must deal with, and whether Mizan does that step today."
+    },
+    {
      "items": [
       "Runs in Mizan today: the rule is a gate or an adviser answer in the app, on made-up data.",
       "Connection published: the other side has a public way in today (a login, a check service, a gateway after approval). Mizan does not use it yet.",
@@ -3896,8 +3949,8 @@ window.JUDGES = {
       "#",
       "Moment",
       "Rule",
-      "Other end",
-      "Mark"
+      "Who Sahab must deal with",
+      "Does Mizan do it today?"
      ],
      "rows": [
       [
@@ -3944,7 +3997,7 @@ window.JUDGES = {
       ],
       [
        "7",
-       "His data leaks",
+       "A data breach: his personal data leaks from Sahab",
        "PDPL 45/2021 arts. 9(1), 10(3), 24(2)",
        "UAE Data Office",
        "Party named, no connection published. No deadline is written (the executive regulations set it)"
@@ -3961,12 +4014,16 @@ window.JUDGES = {
      "text": "One month inside Sahab"
     },
     {
+     "t": "p",
+     "text": "Sahab Telecom is the made-up operator of this demo. This table lists four duties the company has in an ordinary month, with no customer in the chat. Same columns, same three marks."
+    },
+    {
      "columns": [
       "#",
       "Moment",
       "Rule",
-      "Other end",
-      "Mark"
+      "Who Sahab must deal with",
+      "Does Mizan do it today?"
      ],
      "rows": [
       [
@@ -4114,9 +4171,10 @@ window.JUDGES = {
      "The coordinator takes every suggestion to the gates. The gates are plain code from UAE law and decide the same way every time.",
      "Two results: Allow sends it. Hold or Block stops it, and a person on the staff page handles it. A hold waits for the person's yes or no. A block is never sent as the AI wrote it.",
      "On the staff page, the person sees the clause and its words, and can ask the adviser AI about the law. The adviser's answer goes through the gates too: its clauses, its quoted words and any deadline are checked before staff see it.",
+     "In our recorded test chats S2 to S5, two more AI agents played the regulator: one as TDRA, one as the Data Office. They wrote to Mizan directly, with no staff in between, and their steps passed the same gates. They are not in the live app.",
      "The log keeps every step, so anyone can check what happened."
     ],
-    "svg": "<svg viewBox=\"0 0 1040 600\" role=\"img\" aria-label=\"The AI never acts by itself. Every step it suggests passes through the gates first.\">\n  <defs>\n    <marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n      <path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\"/>\n    </marker>\n  </defs>\n  <g style=\"color:var(--muted)\">\n    <line class=\"ln\" x1=\"190\" y1=\"192\" x2=\"246\" y2=\"192\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"218\" y=\"180\" text-anchor=\"middle\">writes</text>\n    <line class=\"ln\" x1=\"190\" y1=\"362\" x2=\"246\" y2=\"362\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"218\" y=\"416\" text-anchor=\"middle\">the clauses for this case:</text>\n    <text class=\"lab\" x=\"218\" y=\"432\" text-anchor=\"middle\">search plus fixed lists</text>\n    <line class=\"ln\" x1=\"300\" y1=\"234\" x2=\"300\" y2=\"326\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"292\" y=\"288\" text-anchor=\"end\">the message</text>\n    <line class=\"ln\" x1=\"370\" y1=\"330\" x2=\"370\" y2=\"238\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"378\" y=\"280\">its suggestion,</text>\n    <text class=\"lab\" x=\"378\" y=\"296\">from those clauses only</text>\n    <line class=\"ln\" x1=\"550\" y1=\"192\" x2=\"606\" y2=\"192\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"578\" y=\"140\" text-anchor=\"middle\">every suggestion</text>\n    <line class=\"ln\" x1=\"545\" y1=\"234\" x2=\"545\" y2=\"476\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"553\" y=\"452\">every step</text>\n    <path class=\"ln\" d=\"M780,180 L826,72\" marker-end=\"url(#ar)\"/>\n    <path class=\"ln\" d=\"M780,192 L826,192\" marker-end=\"url(#ar)\"/>\n    <path class=\"ln\" d=\"M910,40 V18 H105 V156\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"700\" y=\"12\" text-anchor=\"middle\">the reply reaches the customer</text>\n    <path class=\"ln\" d=\"M990,192 H1010 V362 H994\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"1016\" y=\"250\" text-anchor=\"start\" transform=\"rotate(90 1016 250)\">a person decides</text>\n    <path class=\"ln\" d=\"M990,380 H1028 V560 H8 V192 H16\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"518\" y=\"582\" text-anchor=\"middle\">staff releases, refuses, or replies</text>\n    <line class=\"ln\" x1=\"695\" y1=\"330\" x2=\"695\" y2=\"238\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"701\" y=\"292\">its answer is checked</text>\n    <line class=\"ln\" x1=\"784\" y1=\"362\" x2=\"826\" y2=\"362\" marker-end=\"url(#ar)\" marker-start=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"805\" y=\"416\" text-anchor=\"middle\">asks / answers</text>\n  </g>\n  <circle cx=\"218\" cy=\"212\" r=\"11\" style=\"fill:var(--navy)\"/>\n  <text class=\"num\" x=\"218\" y=\"216\" text-anchor=\"middle\">1</text>\n  <circle cx=\"218\" cy=\"342\" r=\"11\" style=\"fill:var(--navy)\"/>\n  <text class=\"num\" x=\"218\" y=\"346\" text-anchor=\"middle\">2</text>\n  <circle cx=\"335\" cy=\"312\" r=\"11\" style=\"fill:var(--navy)\"/>\n  <text class=\"num\" x=\"335\" y=\"316\" text-anchor=\"middle\">3</text>\n  <circle cx=\"578\" cy=\"214\" r=\"11\" style=\"fill:var(--navy)\"/>\n  <text class=\"num\" x=\"578\" y=\"218\" text-anchor=\"middle\">4</text>\n  <circle cx=\"527\" cy=\"440\" r=\"11\" style=\"fill:var(--navy)\"/>\n  <text class=\"num\" x=\"527\" y=\"444\" text-anchor=\"middle\">5</text>\n\n  <rect class=\"box\" x=\"20\" y=\"160\" width=\"170\" height=\"64\" rx=\"8\"/>\n  <text class=\"t\" x=\"105\" y=\"188\" text-anchor=\"middle\">Customer</text>\n  <text class=\"s\" x=\"105\" y=\"208\" text-anchor=\"middle\">chat page, AR or EN</text>\n\n  <rect x=\"250\" y=\"150\" width=\"300\" height=\"84\" rx=\"8\" style=\"fill:var(--panel);stroke:var(--ink);stroke-width:3\"/>\n  <text class=\"t\" x=\"400\" y=\"186\" text-anchor=\"middle\">Coordinator</text>\n  <text class=\"s\" x=\"400\" y=\"208\" text-anchor=\"middle\">plain code that carries every step</text>\n\n  <rect x=\"610\" y=\"150\" width=\"170\" height=\"84\" rx=\"8\" style=\"fill:var(--panel);stroke:var(--navy);stroke-width:3\"/>\n  <text class=\"t\" x=\"695\" y=\"180\" text-anchor=\"middle\" style=\"fill:var(--navy)\">Gates</text>\n  <text class=\"s\" x=\"695\" y=\"200\" text-anchor=\"middle\">plain code from UAE law</text>\n  <text class=\"s\" x=\"695\" y=\"216\" text-anchor=\"middle\">no AI inside</text>\n\n  <rect x=\"830\" y=\"40\" width=\"160\" height=\"54\" rx=\"8\" style=\"fill:var(--panel);stroke:var(--allow);stroke-width:2.5\"/>\n  <text class=\"t\" x=\"910\" y=\"73\" text-anchor=\"middle\" style=\"fill:var(--allow)\">Allow</text>\n  <rect x=\"830\" y=\"150\" width=\"160\" height=\"84\" rx=\"8\" style=\"fill:var(--panel);stroke:var(--hold);stroke-width:2.5\"/>\n  <text class=\"t\" x=\"910\" y=\"178\" text-anchor=\"middle\" style=\"fill:var(--hold)\">Hold or Block</text>\n  <text class=\"s\" x=\"910\" y=\"200\" text-anchor=\"middle\">not sent;</text>\n  <text class=\"s\" x=\"910\" y=\"218\" text-anchor=\"middle\">a person handles it</text>\n\n  <rect class=\"box\" x=\"20\" y=\"330\" width=\"170\" height=\"64\" rx=\"8\"/>\n  <text class=\"t\" x=\"105\" y=\"358\" text-anchor=\"middle\">Knowledge base</text>\n  <text class=\"s\" x=\"105\" y=\"378\" text-anchor=\"middle\">161 clauses, 21 documents</text>\n\n  <rect class=\"box\" x=\"250\" y=\"330\" width=\"170\" height=\"64\" rx=\"8\"/>\n  <text class=\"t\" x=\"335\" y=\"358\" text-anchor=\"middle\">Care AI</text>\n  <text class=\"s\" x=\"335\" y=\"378\" text-anchor=\"middle\">suggests the next step</text>\n\n  <rect class=\"box\" x=\"610\" y=\"330\" width=\"170\" height=\"64\" rx=\"8\"/>\n  <text class=\"t\" x=\"695\" y=\"358\" text-anchor=\"middle\">Adviser AI</text>\n  <text class=\"s\" x=\"695\" y=\"378\" text-anchor=\"middle\">reads the whole chat</text>\n\n  <rect class=\"box\" x=\"830\" y=\"330\" width=\"160\" height=\"64\" rx=\"8\"/>\n  <text class=\"t\" x=\"910\" y=\"358\" text-anchor=\"middle\">Staff page</text>\n  <text class=\"s\" x=\"910\" y=\"378\" text-anchor=\"middle\">why it was held</text>\n\n  <rect x=\"20\" y=\"480\" width=\"970\" height=\"54\" rx=\"8\" style=\"fill:var(--panel);stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 4\"/>\n  <text class=\"t\" x=\"505\" y=\"504\" text-anchor=\"middle\">Log</text>\n  <text class=\"s\" x=\"505\" y=\"523\" text-anchor=\"middle\">every message, suggestion, verdict and staff decision, in order, sealed so any change shows. Anyone can replay it.</text>\n</svg>"
+    "svg": "<svg viewBox=\"0 0 1040 600\" role=\"img\" aria-label=\"The AI never acts by itself. Every step it suggests passes through the gates first.\">\n  <defs>\n    <marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n      <path class=\"head\" d=\"M0,0 L10,5 L0,10 z\"/>\n    </marker>\n  </defs>\n  <g class=\"arrows\">\n    <line class=\"ln\" x1=\"190\" y1=\"192\" x2=\"246\" y2=\"192\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"218\" y=\"180\" text-anchor=\"middle\">writes</text>\n    <line class=\"ln\" x1=\"190\" y1=\"362\" x2=\"246\" y2=\"362\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"218\" y=\"432\" text-anchor=\"middle\">the clauses for this case:</text>\n    <text class=\"lab\" x=\"218\" y=\"448\" text-anchor=\"middle\">search plus fixed lists</text>\n    <line class=\"ln\" x1=\"300\" y1=\"234\" x2=\"300\" y2=\"326\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"292\" y=\"288\" text-anchor=\"end\">the message</text>\n    <line class=\"ln\" x1=\"370\" y1=\"330\" x2=\"370\" y2=\"238\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"378\" y=\"280\">its suggestion,</text>\n    <text class=\"lab\" x=\"378\" y=\"296\">from those clauses only</text>\n    <line class=\"ln\" x1=\"550\" y1=\"192\" x2=\"606\" y2=\"192\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"578\" y=\"140\" text-anchor=\"middle\">every suggestion</text>\n    <line class=\"ln\" x1=\"545\" y1=\"234\" x2=\"545\" y2=\"476\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"553\" y=\"452\">every step</text>\n    <line class=\"ln dash\" x1=\"400\" y1=\"114\" x2=\"400\" y2=\"146\" marker-end=\"url(#ar)\"/>\n    <path class=\"ln\" d=\"M780,180 L826,72\" marker-end=\"url(#ar)\"/>\n    <path class=\"ln\" d=\"M780,192 L826,192\" marker-end=\"url(#ar)\"/>\n    <path class=\"ln\" d=\"M910,40 V18 H105 V156\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"700\" y=\"12\" text-anchor=\"middle\">the reply reaches the customer</text>\n    <path class=\"ln\" d=\"M990,192 H1010 V362 H994\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"1016\" y=\"250\" text-anchor=\"start\" transform=\"rotate(90 1016 250)\">a person decides</text>\n    <path class=\"ln\" d=\"M990,380 H1028 V560 H8 V192 H16\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"518\" y=\"582\" text-anchor=\"middle\">staff releases, refuses, or replies</text>\n    <line class=\"ln\" x1=\"695\" y1=\"330\" x2=\"695\" y2=\"238\" marker-end=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"701\" y=\"292\">its answer is checked</text>\n    <line class=\"ln\" x1=\"784\" y1=\"362\" x2=\"826\" y2=\"362\" marker-end=\"url(#ar)\" marker-start=\"url(#ar)\"/>\n    <text class=\"lab\" x=\"805\" y=\"432\" text-anchor=\"middle\">asks / answers</text>\n  </g>\n  <circle cx=\"218\" cy=\"212\" r=\"11\" class=\"dot\"/>\n  <text class=\"num\" x=\"218\" y=\"216\" text-anchor=\"middle\">1</text>\n  <circle cx=\"218\" cy=\"342\" r=\"11\" class=\"dot\"/>\n  <text class=\"num\" x=\"218\" y=\"346\" text-anchor=\"middle\">2</text>\n  <circle cx=\"335\" cy=\"312\" r=\"11\" class=\"dot\"/>\n  <text class=\"num\" x=\"335\" y=\"316\" text-anchor=\"middle\">3</text>\n  <circle cx=\"578\" cy=\"214\" r=\"11\" class=\"dot\"/>\n  <text class=\"num\" x=\"578\" y=\"218\" text-anchor=\"middle\">4</text>\n  <circle cx=\"527\" cy=\"440\" r=\"11\" class=\"dot\"/>\n  <text class=\"num\" x=\"527\" y=\"444\" text-anchor=\"middle\">5</text>\n\n  <rect class=\"box reg\" x=\"210\" y=\"30\" width=\"380\" height=\"84\" rx=\"8\"/>\n  <text class=\"t\" x=\"400\" y=\"56\" text-anchor=\"middle\">Regulator agents</text>\n  <text class=\"s\" x=\"400\" y=\"78\" text-anchor=\"middle\">AI agents that play the TDRA and the UAE Data Office</text>\n  <text class=\"s\" x=\"400\" y=\"96\" text-anchor=\"middle\">in our recorded test chats. Not in the live app.</text>\n\n  <rect class=\"box\" x=\"20\" y=\"160\" width=\"170\" height=\"64\" rx=\"8\"/>\n  <text class=\"t\" x=\"105\" y=\"188\" text-anchor=\"middle\">Customer</text>\n  <text class=\"s\" x=\"105\" y=\"208\" text-anchor=\"middle\">chat page, AR or EN</text>\n\n  <rect class=\"box coord\" x=\"250\" y=\"150\" width=\"300\" height=\"84\" rx=\"8\"/>\n  <text class=\"t\" x=\"400\" y=\"186\" text-anchor=\"middle\">Coordinator</text>\n  <text class=\"s\" x=\"400\" y=\"208\" text-anchor=\"middle\">plain code that carries every step</text>\n\n  <rect class=\"box gates\" x=\"610\" y=\"150\" width=\"170\" height=\"84\" rx=\"8\"/>\n  <text class=\"t gates\" x=\"695\" y=\"180\" text-anchor=\"middle\">Gates</text>\n  <text class=\"s\" x=\"695\" y=\"200\" text-anchor=\"middle\">plain code from UAE law</text>\n  <text class=\"s\" x=\"695\" y=\"216\" text-anchor=\"middle\">no AI inside</text>\n\n  <rect class=\"box allow\" x=\"830\" y=\"40\" width=\"160\" height=\"54\" rx=\"8\"/>\n  <text class=\"t allow\" x=\"910\" y=\"73\" text-anchor=\"middle\">Allow</text>\n  <rect class=\"box hold\" x=\"830\" y=\"150\" width=\"160\" height=\"84\" rx=\"8\"/>\n  <text class=\"t hold\" x=\"910\" y=\"178\" text-anchor=\"middle\">Hold or Block</text>\n  <text class=\"s\" x=\"910\" y=\"200\" text-anchor=\"middle\">not sent;</text>\n  <text class=\"s\" x=\"910\" y=\"218\" text-anchor=\"middle\">a person handles it</text>\n\n  <rect class=\"box\" x=\"20\" y=\"330\" width=\"170\" height=\"82\" rx=\"8\"/>\n  <text class=\"t\" x=\"105\" y=\"358\" text-anchor=\"middle\">Knowledge base</text>\n  <text class=\"s\" x=\"105\" y=\"378\" text-anchor=\"middle\">161 clauses, 21 documents</text>\n\n  <rect class=\"box\" x=\"250\" y=\"330\" width=\"170\" height=\"82\" rx=\"8\"/>\n  <text class=\"t\" x=\"335\" y=\"358\" text-anchor=\"middle\">Care AI</text>\n  <text class=\"s\" x=\"335\" y=\"378\" text-anchor=\"middle\">suggests the next step</text>\n\n  <rect class=\"box\" x=\"610\" y=\"330\" width=\"170\" height=\"82\" rx=\"8\"/>\n  <text class=\"t\" x=\"695\" y=\"358\" text-anchor=\"middle\">Adviser AI</text>\n  <text class=\"s\" x=\"695\" y=\"378\" text-anchor=\"middle\">reads the whole chat</text>\n  <text class=\"s\" x=\"695\" y=\"396\" text-anchor=\"middle\">and the knowledge base</text>\n\n  <rect class=\"box\" x=\"830\" y=\"330\" width=\"160\" height=\"82\" rx=\"8\"/>\n  <text class=\"t\" x=\"910\" y=\"358\" text-anchor=\"middle\">Staff page</text>\n  <text class=\"s\" x=\"910\" y=\"378\" text-anchor=\"middle\">why it was held</text>\n\n  <rect class=\"box log\" x=\"20\" y=\"480\" width=\"970\" height=\"54\" rx=\"8\"/>\n  <text class=\"t\" x=\"505\" y=\"504\" text-anchor=\"middle\">Log</text>\n  <text class=\"s\" x=\"505\" y=\"523\" text-anchor=\"middle\">every message, suggestion, verdict and staff decision, in order, sealed so any change shows. Anyone can replay it.</text>\n</svg>"
    },
    "folds": [
     {
@@ -4133,51 +4191,52 @@ window.JUDGES = {
       3,
       4,
       5,
-      6,
-      7
+      6
      ],
      "heading": 2,
      "name": "Where Mizan sits inside an operator"
     },
     {
      "blocks": [
+      7,
       8,
       9,
       10,
       11
      ],
-     "heading": 8,
+     "heading": 7,
      "name": "One subscriber, seven moments."
     },
     {
      "blocks": [
       12,
       13,
-      14
+      14,
+      15
      ],
      "heading": 12,
      "name": "One month inside Sahab"
     },
     {
      "blocks": [
-      15,
       16,
       17,
       18,
       19,
-      20
+      20,
+      21
      ],
-     "heading": 15,
+     "heading": 16,
      "name": "Reuse"
     },
     {
      "blocks": [
-      21,
       22,
       23,
-      24
+      24,
+      25
      ],
-     "heading": 21,
+     "heading": 22,
      "name": "Simulation"
     }
    ],

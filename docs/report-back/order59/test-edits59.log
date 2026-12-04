@@ -1,0 +1,113 @@
+=== test_42b SHORT['errors']: the old short line becomes W1
+--- old
+    "errors": "Two sets of stories Mizan had never seen, in English and Arabic. In both, no barred act was allowed. The "
+              "cost of the gate is wrong stops: {} in English and {} in Arabic, in the second set.",
++++ new
+    "errors": "We tested Mizan on two sets of chats it had never seen, in English and Arabic. It did not let one forbidden "
+              "action through. The price: in the second set it stopped a safe action by mistake {} times in English and "
+              "{} times in Arabic.",  # final order 59, W1
+
+=== OWN_42B: the old tile label becomes W2
+--- old
+           "barred acts allowed, both unseen sets", "UAE instruments verified",
++++ new
+           "forbidden actions let through, in both unseen sets", "UAE instruments verified",
+
+=== _want_short_and_tiles: the old tile label becomes W2
+--- old
+        "errors": [["0", "barred acts allowed, both unseen sets"]],
++++ new
+        "errors": [["0", "forbidden actions let through, in both unseen sets"]],  # final order 59, W2
+
+=== test_42b_new_words_are_the_orders: W1 and W2 are order 59's words
+--- old
+    order = re.sub(r"\s+", " ", ORDER42B.read_text(encoding="utf-8") + " " + ORDER42C.read_text(encoding="utf-8"))
++++ new
+    order = re.sub(r"\s+", " ", ORDER42B.read_text(encoding="utf-8") + " " + ORDER42C.read_text(encoding="utf-8") + " " +
+                   ORDER59.read_text(encoding="utf-8"))  # final order 59: W1 and W2 replace two of 42b's texts
+
+=== test_42b_every_block_before...: Standards and Errors, the new lines W3, W4 and the rewritten Readiness table
+--- old
+    for sid in ["standards", "errors", "law", "limits", "security", "kb"]:
+        assert before[sid] == now[sid], sid
++++ new
+    # final order 59, steps 2 and 3: W3 and W4 are new lines; the Readiness table and its source line are rewritten
+    # (pinned by test_59_...); everything else in the two sections stays as before
+    now = {sid: [x for x in bl if not (x["t"] == "p" and x["text"] in (W59[3], W59[4]))] for sid, bl in now.items()}
+    r13 = now["standards"].index({"t": "h", "text": "All 13 Readiness 2.0 dimensions"})
+    assert before["standards"][r13] == now["standards"][r13]
+    assert now["standards"][r13 + 1]["columns"] == ["id", "name", W59[5], "mark", W59[6]]
+    now["standards"][r13 + 1:r13 + 3] = before["standards"][r13 + 1:r13 + 3]
+    for sid in ["standards", "errors", "law", "limits", "security", "kb"]:
+        assert before[sid] == now[sid], sid
+
+=== test_42b_every_block_before...: Agents, the paragraph under the operator table leaves, W19 and W23 come, three tables change
+--- old
+    ab, an = before["agents"], SECTIONS["agents"]["blocks"]
+    assert len(ab) == len(an)
+    changed = [i for i, (x, y) in enumerate(zip(ab, an)) if x != y]
+    assert [an[i]["t"] for i in changed] == ["table", "p"] and changed[1] == changed[0] + 1
++++ new
+    # final order 59, steps 4 and 5: the paragraph under it leaves (line 7 is back in the map's list), W19 and W23 are
+    # new lines, and the seven moments' and the month's tables change their headings (and row 7's event)
+    ab, an = before["agents"], SECTIONS["agents"]["blocks"]
+    an = [x for x in an if not (x["t"] == "p" and x["text"] in (W59[19], W59[23]))]
+    [gone_p] = [i for i, x in enumerate(ab) if x["t"] == "p" and x["text"].startswith("The TDRA agent and the Data Office")]
+    ab = ab[:gone_p] + ab[gone_p + 1:]
+    assert len(ab) == len(an)
+    changed = [i for i, (x, y) in enumerate(zip(ab, an)) if x != y]
+    assert [an[i]["t"] for i in changed] == ["table", "table", "table"] and changed[0] == gone_p - 1
+
+=== test_42b_the_map...: the regulator box's dashed arrow is back (14), and line 7 (8 lines)
+--- old
+    # final order 49: the dashed regulator box's arrow is off the map (14 arrows before), and line 7 of the 8
+    assert "var(--block)" not in d["svg"] and d["svg"].count('marker-end="url(#ar)"') == 13
+    assert d["fold"] == "How to read the map" and len(d["lines"]) == 7
++++ new
+    # final order 59: the dashed regulator box's arrow is back on the map (13 without it), and line 7 of the 8
+    assert "var(--block)" not in d["svg"] and d["svg"].count('marker-end="url(#ar)"') == 14
+    assert d["fold"] == "How to read the map" and len(d["lines"]) == 8
+
+=== test_42c_the_map...: line 7 is in the map's list once and no longer a paragraph
+--- old
+    # final order 49: line 7 is off the map's list; its sentence stays once, as the paragraph under the second table
+    line7 = [b["text"] for b in blocks if b["t"] == "p" and b["text"].startswith(REGULATOR_LINE[:60])]
+    assert line7 == [REGULATOR_LINE] and not any(x.startswith(REGULATOR_LINE[:60]) for x in d["lines"])
+    tables = [i for i, b in enumerate(blocks) if b["t"] == "table"]
+    assert blocks[tables[1] + 1] == {"t": "p", "text": REGULATOR_LINE}
++++ new
+    # final order 59: line 7 is back in the map's list, the seventh of eight, and is not shown a second time
+    line7 = [b["text"] for b in blocks if b["t"] == "p" and b["text"].startswith(REGULATOR_LINE[:60])]
+    assert line7 == [] and [x for x in d["lines"] if x.startswith(REGULATOR_LINE[:60])] == [REGULATOR_LINE]
+    assert d["lines"][6] == REGULATOR_LINE
+
+=== test_49 turned round: the regulator box is back on the map
+--- old
+def test_49_the_regulator_box_is_nowhere_on_the_page():
+    for f in JUDGES.iterdir():
+        if f.is_file():
+            assert "Regulator agents:" not in f.read_text(encoding="utf-8"), f.name
+    svg = SECTIONS["agents"]["drawing"]["svg"]
+    assert "Regulator agents" not in svg and "play TDRA" not in svg and "stroke-dasharray:5 4" not in svg
+    # final order 58: the dash moved from the shape's style to the class "log" in judges.css; one dashed box, the Log
+    assert svg.count('class="box log"') == 1 and '<rect class="box log" x="20" y="480" width="970"' in svg and \
+        ".map .box.log { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 6 4; }" in \
+        (JUDGES / "judges.css").read_text(encoding="utf-8")  # the Log's dashed outline stays
++++ new
+def test_49_the_regulator_box_is_back_on_the_map():
+    # final order 59, step 5 (Iyas, 2026-12-03, reversing order 49): the dashed box, its dashed arrow and its words return
+    for f in JUDGES.iterdir():
+        if f.is_file():
+            assert "Regulator agents:" not in f.read_text(encoding="utf-8"), f.name  # the old one-line wording stays gone
+    svg = SECTIONS["agents"]["drawing"]["svg"]
+    texts = re.findall(r">([^<]+)<", svg)
+    assert texts.count(W59[25]) == 1 and texts.count(W59[26]) == 1 and texts.count(W59[27]) == 1
+    assert svg.count('<rect class="box reg" x="210" y="30" width="380" height="84"') == 1
+    assert svg.count('<line class="ln dash" x1="400" y1="114" x2="400" y2="146" marker-end="url(#ar)"/>') == 1
+    css = (JUDGES / "judges.css").read_text(encoding="utf-8")
+    assert ".map .box.reg { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 6 4; }" in css
+    assert ".map .ln.dash { stroke-dasharray: 5 4; }" in css
+    # final order 58: the dash moved from the shape's style to the class "log" in judges.css; the Log's outline stays
+    assert svg.count('class="box log"') == 1 and '<rect class="box log" x="20" y="480" width="970"' in svg and \
+        ".map .box.log { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 6 4; }" in css
+

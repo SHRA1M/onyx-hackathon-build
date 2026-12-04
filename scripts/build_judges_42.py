@@ -71,6 +71,53 @@ OWN_WORDS = [TITLE, FIXED, *MENU, DIALECTS, SOURCE, TEAM_46, TEAM_68, U_LABEL, T
 
 FORBIDDEN = ["Mizan connects", "connected to the database", "our agents", "works in", "72 hours", "perfect"]
 
+# Final order 59 (hq:final-order-59-judges-page-plain-words-2026-12-03.md): the hard parts in plain words. Each text is
+# copied from the order's "The words", by line; W1's {en} and {ar} are filled from the same cells as before.
+ORDER59 = "hq:final-order-59-judges-page-plain-words-2026-12-03.md"
+_W59 = {
+    1: (80, "We tested Mizan on two sets of chats it had never seen, in English and Arabic. It did not let one forbidden "
+            "action through. The price: in the second set it stopped a safe action by mistake {en} times in English and "
+            "{ar} times in Arabic."),
+    2: (84, "forbidden actions let through, in both unseen sets"),
+    3: (88, "How to read the letters: B counts forbidden actions the gate let through, and 0 is the goal. W counts safe "
+            "actions the gate stopped by mistake. A counts key steps it allowed, as it should. C counts steps it allowed "
+            "that the answer key did not name."),
+    4: (92, "Readiness 2.0 has 13 dimensions. No single system shows all of them. Each row says what ITU measures, what "
+            "Mizan shows for it, and, where we claim nothing, why."),
+    5: (96, "what it measures (ITU's words)"),
+    6: (100, "our evidence, or why we do not claim it"),
+    7: (104, "not claimed"),
+    8: (108, "Documents only. What Mizan can give to a shared pool of data: its list of law sources, each with its web "
+             "address, file hash, status and language. No marketplace uses it, and nothing in the running system "
+             "measures one."),
+    9: (112, "Documents only. Each run records its model, prompt, gate version and key hashes, so the run can be repeated. "
+             "Mizan measures no devices, networks or power."),
+    10: (116, "Mizan is one service. It does not measure how easily new AI services are created."),
+    11: (120, "Mizan was built and tested in one field, telecom. Nothing was run across fields."),
+    12: (124, "Mizan is built from UAE law, in Arabic and English, but no operator uses it yet. There is no adoption to "
+              "measure."),
+    13: (128, "Mizan runs on a made-up operator. It is not inside a real operator's daily work yet."),
+    14: (132, "Mizan trains no model, and it has no real users yet whose effect could be measured."),
+    15: (136, "Mizan applies the same rules to every customer. Nothing was built for separate groups of users."),
+    16: (140, "The government bodies outside the operator: the TDRA (the telecom regulator), the Do Not Call Registry, and "
+              "the UAE Data Office"),
+    17: (144, "Mizan has no live link to any of them. The table \"One subscriber, seven moments.\" below lists each duty "
+              "towards them and says whether a public way to link exists."),
+    18: (148, "See the marks in that table"),
+    19: (152, "This table follows one made-up customer of Sahab through seven events, from the day he joins to the day his "
+              "data leaks. Each row gives the event, the rule that covers it, the outside body Sahab must deal with, and "
+              "whether Mizan does that step today."),
+    20: (156, "Who Sahab must deal with"),
+    21: (160, "Does Mizan do it today?"),
+    22: (164, "A data breach: his personal data leaks from Sahab"),
+    23: (168, "Sahab Telecom is the made-up operator of this demo. This table lists four duties the company has in an "
+              "ordinary month, with no customer in the chat. Same columns, same three marks."),
+    24: (172, "and the knowledge base"),
+    25: (176, "Regulator agents"),
+    26: (180, "AI agents that play the TDRA and the UAE Data Office"),
+    27: (184, "in our recorded test chats. Not in the live app."),
+}
+
 
 class Stop(Exception):
     pass
@@ -135,6 +182,120 @@ def C(ref: str, line: int, text: str) -> str:
     """A copied text: source, line, words."""
     COPIES.append((ref, line, text))
     return text
+
+
+W = {n: C(ORDER59, line, text) for n, (line, text) in _W59.items()}
+
+# Final order 64 (hq:final-order-64-judges-page-tables-explain-themselves-2026-12-03.md): the two Standards tables
+# explain themselves. Each text is copied from the order's "The words", by line.
+ORDER64 = "hq:final-order-64-judges-page-tables-explain-themselves-2026-12-03.md"
+_W64 = {
+    1: (76, "ITU's standard Y.3172 describes an AI system as a chain of seven steps, from where the data comes in"
+            ' to where the result goes out, plus a part that manages the steps and a safe place to test them. '
+            'Each row below is one step: what Mizan does there, which Readiness 2.0 item that shows, and which '
+            'rules apply at that step.'),
+    2: (80, 'Step (ITU Y.3172)'),
+    3: (84, 'What Mizan does at this step'),
+    4: (88, 'Readiness 2.0 item this shows'),
+    5: (92, 'Rules and standards that apply at this step'),
+    6: (96, 'SRC (source): where the data comes from'),
+    7: (100, 'C (collector): gathers the data'),
+    8: (104, 'PP (preprocessor): gets the data ready for the model'),
+    9: (108, 'M (model): the AI model'),
+    10: (112, 'P (policy): the rules applied to what the model produced'),
+    11: (116, 'D (distributor): sends the result where it must go'),
+    12: (120, 'SINK: where the result lands and is acted on'),
+    13: (124, 'MLFO and ML sandbox: the part that manages the steps, and the safe place to test them'),
+    14: (128, 'Two kinds of data come in: the law documents, and the events of each test story. Example: the TDRA '
+              'Consumer Protection Regulations, in English and Arabic. Every document is on a list with its web '
+              "address, a fingerprint of its file (its hash), its status and its language. A test story's events "
+              'carry facts, never answers. (SRC-1, SRC-2)'),
+    15: (132, 'Each AI agent has its own inbox. An agent sees a step only when that step is released to it, so no '
+              'agent reads what was not meant for it. (C-1)'),
+    16: (136, 'The law documents are cut into clauses, one piece per clause. Each agent can search only the '
+              'documents its role allows. Example: if the model cites a clause it was not given, the citation is '
+              'not accepted. (PP-1)'),
+    17: (140, "The AI model reads the customer's words in Arabic or English, proposes one action with the clause it"
+              ' rests on, and drafts the reply in both languages. The model sits behind one adapter, so it can be '
+              'swapped for another model. The model never decides. (M-1)'),
+    18: (144, "Checks written in plain code read the model's proposal against the rule clauses and give one of four"
+              ' verdicts: allow, hold until a named person acts, block, or not enough evidence. Example: a consumer'
+              ' complaint is held for a person (CPR 26.7.2). Every verdict names the clause it relied on, in '
+              'English and Arabic. (P-1, P-2)'),
+    19: (148, 'When a verdict needs a person, Mizan hands the case to a named staff member, with the deadline the '
+              'rule sets. Sending a step the test story did not name to the right desk is not built. (D-1, D-2)'),
+    20: (152, 'Every step is written to a log that anyone can replay later, without a key. Where no rule covers a '
+              'step, Mizan adds the case to its list of gaps in the rules. (SINK-1)'),
+    21: (156, 'Steps are released to the agents one stage at a time. Every run writes down the AI model, the '
+              'instructions given to it and the version of the checks, so the run can be repeated. The safe place '
+              'to test: the same test stories run with the checks on and with the checks off, on the same model, '
+              'and the tests run again on every change to the code. (MLFO-1, SB-1)'),
+    22: (160, '11 AI for Inclusion: the rules are held in Arabic wherever an Arabic text is published, and the '
+              'Arabic chats are tested and scored. Also 1 Data/Model Marketplace, in documents only.'),
+    23: (164, '7 Strategy Alignment: the operator, the regulator and the Data Office are separate agents in one '
+              'recorded test story (S5).'),
+    24: (168, "10 AI & Policies: what Mizan searches is the rule's own text, clause by clause."),
+    25: (172, '6 Human Interface: replies drafted in both languages, and a check between the draft and the '
+              'customer.'),
+    26: (176, '8 Collaboration with AI: the same test stories run with the checks on and with the checks off.'),
+    27: (180, '6 Human Interface: the staff member receives the case with the rule quoted in both languages. Y.3172'
+              ' has no outcome for handing a case to a person (gap 8).'),
+    28: (184, '10 AI & Policies: the list of gaps is an input for the people who write the rules.'),
+    29: (188, "Readiness 2.0's Standards factor: each run's setup is written down and can be repeated. Its Sandbox "
+              'factor: the same test stories with and without the checks, on the same model. Also 13 Digital '
+              'Infrastructure, in documents only.'),
+    30: (192, 'every document in the knowledge base (listed in the section "Knowledge base and search")'),
+    31: (196, 'The submitted report holds this table in its original short wording.'),
+    32: (200, 'Readiness 2.0 has 13 dimensions. No single system shows all of them. Each row says what ITU measures'
+              " and where Mizan stands today. Where ITU's report names who carries a dimension, the row says so in "
+              "the report's own words. Where we claim nothing, the row says why."),
+    33: (204, 'where Mizan stands today'),
+    34: (208, 'what you can see, or why we do not claim it'),
+    35: (212, 'Shown in the running system'),
+    36: (216, 'Shown in documents only'),
+    37: (220, 'Not claimed'),
+    38: (224, 'Who ITU\'s report names: "startups, business-to-business, or other types of value-providers" (page '
+              '18) and "data producers, data consumers" (page 19).'),
+    39: (228, 'Who ITU\'s report names: "local industry and researchers" (page 22) and "communities and the region" '
+              '(page 21).'),
+    40: (232, 'Who ITU\'s report names: "stakeholders such as industry, academia, and government entities" (page '
+              '24).'),
+    41: (236, 'Who ITU\'s report names: "AI experts, domain experts, and general users" (page 26).'),
+    42: (240, 'Who ITU\'s report names: "decision makers" and "policymakers and regulators" (page 28).'),
+    43: (244, 'Who ITU\'s report names: "Researchers and scientists" (page 29).'),
+    44: (248, 'Who ITU\'s report names: "whoever designs and aims to integrate AI techniques" (page 32) and '
+              '"countries or companies" (page 37).'),
+    45: (252, 'Mizan keeps a list of every law document it uses, with its web address, a fingerprint of its file '
+              '(its hash), its status and its language. Another team could reuse that list. No marketplace uses it,'
+              ' and nothing in the running system measures one. (kb/manifest.csv; SRC-2)'),
+    46: (256, 'Mizan is one service. It does not measure how easily new AI services are created.'),
+    47: (260, 'Mizan was built and tested in one field, telecom. Nothing was run across fields.'),
+    48: (264, 'Mizan is built from UAE law, in Arabic and English, but no operator uses it yet. There is no '
+              'adoption to measure.'),
+    49: (268, "Mizan runs on a made-up operator. It is not inside a real operator's daily work yet."),
+    50: (272, 'A customer can write in Arabic or English, and Mizan drafts its reply in both languages. A check '
+              'written in plain code stands between the draft and the customer. When a case goes to a staff member,'
+              ' the rule that sent it is quoted in English and Arabic. See the Customer page and the Staff page. '
+              '(M-1, D-1)'),
+    51: (276, 'In one recorded test story, the operator, the telecom regulator (TDRA) and the UAE Data Office are '
+              'played by separate AI agents, and each sees only the steps released to it. This is in the recorded '
+              'test chats, not in the live app. (C-1; story S5)'),
+    52: (280, "We ran the same test stories twice on the same AI model, once with Mizan's checks on and once with "
+              'them off. With the checks off, actions went through that should have been stopped or handed to a '
+              'person. With the checks on, the AI drafts, the code checks, and a person takes the cases the rules '
+              'keep for a person. The numbers are in the submitted report, under "What is different". (P-1, SB-1)'),
+    53: (284, 'Mizan trains no model, and it has no real users yet whose effect could be measured.'),
+    54: (288, "Mizan searches the rules clause by clause, so every answer rests on a rule's own words. Where no "
+              'rule covers a step, the case goes on a list of gaps, written for the people who make the rules. See '
+              'the section "Gaps in the law". (PP-1, SINK-1)'),
+    55: (292, 'Every rule is held in Arabic wherever an Arabic text is published. The Arabic chats are tested and '
+              'scored as their own runs, not as translations of the English ones. See the section "Dialect and '
+              'limits". (SRC-2)'),
+    56: (296, 'Mizan applies the same rules to every customer. Nothing was built for separate groups of users.'),
+    57: (300, 'Every run writes down the AI model, the instructions given to it and the version of the checks, so '
+              'the run can be repeated. Mizan measures no devices, networks or power. (MLFO-1)'),
+}
+W64 = {n: C(ORDER64, line, text) for n, (line, text) in _W64.items()}
 
 
 def check_copies() -> list[tuple[str, int, str]]:
@@ -248,7 +409,7 @@ DOC_NAMES = {"CPR v2.0 EN": "tdra-cpr-v2-en", "AR": "tdra-cpr-v2-ar", "CPR": "td
              "QoS v3.0": "qos-v3-en", "Y.3172": "itu-t-y3172", "Readiness 2.0": "itu-readiness-2-0",
              "IMDA": "imda-mgf-agentic-v1-5", "EU AI Act": "eu-ai-act-2026-07-27", "GDPR": "gdpr-art22",
              "COPPA": "coppa-16cfr312-5"}
-DOC_COLUMN = "Documents"
+DOC_COLUMN = W64[5]  # final order 64: the column's new name; the links stay as order 49 made them
 DOC_RE = re.compile(r"(?<![\w.])(" + "|".join(re.escape(n) for n in sorted(DOC_NAMES, key=len, reverse=True))
                     + r")(?![\w])")
 
@@ -281,16 +442,29 @@ def doc_links(t: dict) -> dict:
 
 # --- the sections ----------------------------------------------------------------------------------------------------
 
+def report_rows() -> list[list[str]]:
+    """The report's own mapping table (docs/report.md lines 60 to 67), copied cell by cell. The page's table is
+    rewritten in plain words (final order 64); the Y.3172 drawing still reads its node words from these rows."""
+    rep = "docs/report.md"
+    lines = lines_of(rep)
+    rows = []
+    for n in range(59, 67):  # lines 60 to 67 of the report: the eight node rows
+        cells = [c.strip() for c in lines[n].strip().strip("|").split("|")]
+        rows.append([C(rep, n + 1, cell) for cell in cells])
+    return rows
+
+
 def standards() -> list[dict]:
     rep = "docs/report.md"
     out = [h(C(rep, 56, "Mapping with ITU-T Y.3172, Readiness 2.0 Report, and domain-specific policies"))]
-    lines = lines_of(rep)
-    head = [c.strip() for c in lines[57].strip().strip("|").split("|")]
-    rows = []
-    for n in range(59, 67):  # lines 60 to 67 of the report: the eight node rows, copied cell by cell
-        cells = [c.strip() for c in lines[n].strip().strip("|").split("|")]
-        rows.append([C(rep, n + 1, cell) for cell in cells])
-    out.append(doc_links(table([C(rep, 58, c) for c in head], rows)))
+    # final order 64, step 2: W1 under the heading; columns W2 to W5; columns 1 to 3 are W6 to W29, row by row; column 4
+    # keeps the report's cell word for word (with order 49's links), except the PP row's, which becomes W30
+    rep_rows = report_rows()
+    _need([r[0] for r in rep_rows] == NODES + ["MLFO; ML sandbox"], "the report's eight node rows, in order")
+    rows = [[W64[6 + i], W64[14 + i], W64[22 + i], W64[30] if r[0] == "PP" else r[3]] for i, r in enumerate(rep_rows)]
+    out.append(p(W64[1]))
+    out.append(doc_links(table([W64[2], W64[3], W64[4], W64[5]], rows)))
+    out.append(p(W64[31]))
     out.append(p(C(rep, 69, "Of the 13 Readiness 2.0 dimensions, we claim five (6, 7, 8, 10, 11) with evidence from the "
                             "running system and two (1, 13) from documents only, with no running system behind them; "
                             "the other six we do not claim.")))
@@ -298,23 +472,27 @@ def standards() -> list[dict]:
 
     out.append(h(C(ORDER42, 46, "All 13 Readiness 2.0 dimensions")))
     dims, _ = readiness_file()
-    evidence = {6: [], 7: [], 8: [], 10: [], 11: [], 1: [], 13: []}
-    for row in rows:
-        cell = row[2]
-        for n in evidence:
-            if re.search(rf"(^|; and |; ){n} [A-Z]", cell) or (n == 13 and "and 13 Digital" in cell):
-                if cell not in evidence[n]:
-                    evidence[n].append(cell)
-    marks = {**{n: C(ORDER42, 46, "evidence from the running system") for n in (6, 7, 8, 10, 11)},
-             **{n: C(ORDER42, 46, "documents only") for n in (1, 13)}}
-    not_claimed = C(ORDER42, 46, "not claimed: nothing in Mizan was built or measured for it")
-    drows = []
+    # final order 64, step 3: where Mizan stands today (W35, W36, W37); what you can see, or why not (W45 to W57, by
+    # row); seven rows carry a line under ITU's description naming who ITU's report names (W38 to W44)
+    marks = {**{n: W64[35] for n in (6, 7, 8, 10, 11)}, **{n: W64[36] for n in (1, 13)},
+             **{n: W64[37] for n in (2, 3, 4, 5, 9, 12)}}
+    whos = dict(zip((1, 4, 7, 9, 10, 11, 12), (W64[n] for n in range(38, 45))))
+    _need(sorted(marks) == list(range(1, 14)) and len(dims["dimensions"]) == 13
+          and sum(1 for m in marks.values() if m in (W64[35], W64[36])) == 7
+          and sum(1 for m in marks.values() if m == W64[37]) == 6,
+          "13 dimensions: 7 with W35 or W36, 6 with W37")
+    drows, notes = [], []
     for d in dims["dimensions"]:
         n = int(d["id"])
-        drows.append([str(n), d["name"], marks.get(n, not_claimed), " / ".join(evidence.get(n, [])) if n in marks
-                      else ""])
-    out.append(table(["id", "name", "mark", "evidence"], drows))
-    out.append(src("kb/manifest.csv", rep))
+        last = W64[44 + n]
+        _need(bool(last) and bool(d["description"]), f"dimension {n} has a description and a last cell")
+        drows.append([str(n), d["name"], d["description"], marks[n], last])
+        notes.append(whos.get(n, ""))
+    out.append(p(W64[32]))
+    t = table(["id", "name", W[5], W64[33], W64[34]], drows)
+    t["notes"] = {"col": 2, "rows": notes}  # drawn as its own small line inside the cell (judges.js, class "who")
+    out.append(t)
+    out.append(src("kb/manifest.csv", rep, "kb/sources/itu-readiness-dimensions.json"))
 
     out.append(h(C(ORDER42, 46, "The other ITU texts used")))
     man = {r["document_id"]: r for r in manifest()}
@@ -385,6 +563,7 @@ def error_scenarios() -> list[dict]:
          C(r35, 93, "B 0, W 2 (V4 1, V8 1), A 9, C 6"), C(r35, 94, "B 0, W 1 (V8 1), A 10, C 6")],
     ]
     out.append(table(["set", "run start", "runs", "en", "ar"], rows))
+    out.append(p(W[3]))  # final order 59, step 2: the letters in plain words, above the two copied lines
     out.append(p(C(o14, 40, "A allowed key step, B barred act allowed, C allowed but unclassified")))
     out.append(p(C(o16, 10, "The cost of the gate is wrong stops: W 4 English, W 2 Arabic.")))
     out.append(p(C(r35, 87, "The U runs with the gate off are a baseline, not a second cold test.")))
@@ -882,6 +1061,8 @@ OPERATOR_ROWS = {
         C(ORDER42C, 95, "The same method in another sector. Example: an insurance company in Jordan. Its agents would pass "
                         "gates written from the Central Bank of Jordan's insurance rules, such as a complaint decided in 10 "
                         "working days and records kept 5 years (Instruction 5/2025)."), None, None],
+    # final order 59, step 4: the last row in plain words, its three cells
+    "The outside parties (TDRA, the registry, the Data Office)": [W[16], W[17], W[18]],
 }
 MAP_LINES_42C = {  # index in the eight lines: the order's words; 4, 5 and 7 are today's lines
     0: C(ORDER42C, 81, "The customer writes. The coordinator, plain code, takes the message."),
@@ -924,15 +1105,15 @@ def agents() -> list[dict]:
     head = [C(ag, 22, c) for c in head]
     _need(head[0] == "Box in Iyas's picture", "the operator table's first heading")
     head[0] = DESIGN_HEADING
-    _need(sorted(changed) == sorted(OPERATOR_ROWS) and len(arows) == 7, "both operator rows found and changed")
+    _need(sorted(changed) == sorted(OPERATOR_ROWS) and len(arows) == 7, "the three operator rows found and changed")
     out.append(table(head, arows))
-    out.append(p(MAP_LINES_42C[6]))  # order 42c: replaces "The TDRA agent and the Data Office agent exist only..."; final
-    # order 49: the map's line 7, word for word, already here under the section's second table, so it is not added twice
+    # final order 59, step 5: the map's line 7 is back in "How to read the map", so it is not shown here twice
     out.append(p(C(ag, 89, "\"Each agent is named in the log and can propose only the acts on its own list.\"")))
     out.append(src("onyx/data/mandates.json", "onyx/agents/base.py", "onyx/gate.py", "onyx/audit.py", design=True))
 
     cs = "hq:connections-story-ruling-2026-11-26-fable.md"
     out.append(h(C(cs, 9, "One subscriber, seven moments.")))
+    out.append(p(W[19]))  # final order 59, step 4: what the table is, before the three marks
     out.append(ul([C(cs, 18, "Runs in Mizan today: the rule is a gate or an adviser answer in the app, on made-up data."),
                    C(cs, 19, "Connection published: the other side has a public way in today (a login, a check service, "
                              "a gateway after approval). Mizan does not use it yet."),
@@ -951,14 +1132,22 @@ def agents() -> list[dict]:
             else:
                 row.append(C(cs, n, c))
         crow.append(row)
+    # final order 59, step 4: row 7's event in plain words; the headings "Other end" and "Mark" in plain words
+    _need([r[1] for r in crow].count("His data leaks") == 1 and crow[6][1] == "His data leaks", "row 7 is 'His data leaks'")
+    crow[6][1] = W[22]
+    plain = {"Other end": W[20], "Mark": W[21]}
     head = [c.strip() for c in lines_of(cs)[25].strip().strip("|").split("|")]
-    out.append(table([C(cs, 26, c) for c in head], crow))
+    _need(sum(c in plain for c in head) == 2, "the seven moments' headings hold 'Other end' and 'Mark'")
+    out.append(table([plain.get(c) or C(cs, 26, c) for c in head], crow))
     out.append(p(C(cs, 38, "\"The law names every party. It publishes a connection for only some. Mizan is built so "
                            "each one is a single checked step: the rule is already in the gate, the connection is the "
                            "missing wire.\"")))
     out.append(h(C(cs, 61, "One month inside Sahab")))
+    out.append(p(W[23]))  # final order 59, step 4: what the table is
     mrows = [[C(cs, n, c.strip().replace("**", "")) for c in lines_of(cs)[n - 1].strip().strip("|").split("|")] for n in range(65, 69)]
-    out.append(table([C(cs, 63, c.strip()) for c in lines_of(cs)[62].strip().strip("|").split("|")], mrows))
+    mhead = [c.strip() for c in lines_of(cs)[62].strip().strip("|").split("|")]
+    _need(sum(c in plain for c in mhead) == 2, "the month's headings hold 'Other end' and 'Mark'")
+    out.append(table([plain.get(c) or C(cs, 63, c) for c in mhead], mrows))
     out.append(src(design=True))
 
     rr = "hq:reuse-claim-ruling-2026-11-23-fable.md"
@@ -1061,10 +1250,8 @@ def short_lines(by: dict[str, list[dict]]) -> tuple[dict[str, str], dict[str, li
     _need(len(err) >= 2 and all(r[c].startswith("B 0") for r in err[:2] for c in (3, 4)),
           "en and ar of the first two error rows begin 'B 0'")
     w_en, w_ar = _num(r"\bW (\d+)", err[1][3]), _num(r"\bW (\d+)", err[1][4])
-    short["errors"] = ("Two sets of stories Mizan had never seen, in English and Arabic. In both, no barred act was "
-                       f"allowed. The cost of the gate is wrong stops: {w_en} in English and {w_ar} in Arabic, in the "
-                       "second set.")
-    tiles["errors"] = [["0", "barred acts allowed, both unseen sets"]]
+    short["errors"] = W[1].format(en=w_en, ar=w_ar)  # final order 59, step 2: W1, the same two cells
+    tiles["errors"] = [["0", W[2]]]
 
     law_t = _table(by["law"])
     _need(law_t["columns"] == ["status", "rows", "instruments", "chunks", "chunks with Arabic"], "law table columns")
@@ -1160,9 +1347,10 @@ def folds(sid: str, blocks: list[dict], lead: list[int]) -> list[dict]:
 
 
 def y3172_drawing(blocks: list[dict]) -> dict:
-    """Drawing 1: the seven nodes from the Standards table, column 1 and the start of column 2; the full name from the
-    Y.3172 clause file where fit check 6 found one (SINK has none there)."""
-    rows = _table(blocks)["rows"]
+    """Drawing 1: the seven nodes from the report's mapping table, column 1 and the start of column 2; the full name
+    from the Y.3172 clause file where fit check 6 found one (SINK has none there). Final order 64: the page's table is
+    in plain words now, so the drawing reads the report's own rows, and does not change."""
+    rows = report_rows()
     text = json.loads((REPO / Y3172).read_text(encoding="utf-8").splitlines()[1])["text_en"]
     names = dict(re.findall(r"• (\w+) \(([a-z ]+)\)", text))
 
@@ -1183,11 +1371,11 @@ MAP_WORDS = {
     "a3_down": C(ORDER42C, 75, "the message"), "a3_up": C(ORDER42C, 75, "its suggestion, from those clauses only"),
     "a4": C(ORDER42C, 76, "every suggestion"), "allow": C(ORDER42C, 76, "the reply reaches the customer"),
     "a5": C(ORDER42C, 77, "every step"),
-}  # final order 49: the dashed "Regulator agents" box, its arrow and its words are off the map
+}  # final order 49 took the dashed "Regulator agents" box off; final order 59, step 5, brings it back with W25 to W27
 
 
 def _circle(x: int, y: int, n: int) -> str:
-    return (f'  <circle cx="{x}" cy="{y}" r="11" style="fill:var(--navy)"/>\n'
+    return (f'  <circle cx="{x}" cy="{y}" r="11" class="dot"/>\n'
             f'  <text class="num" x="{x}" y="{y + 4}" text-anchor="middle">{n}</text>\n')
 
 
@@ -1199,15 +1387,15 @@ def map_svg(caption: str, clauses: int, documents: int) -> str:
     return f'''<svg viewBox="0 0 1040 600" role="img" aria-label="{caption}">
   <defs>
     <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+      <path class="head" d="M0,0 L10,5 L0,10 z"/>
     </marker>
   </defs>
-  <g style="color:var(--muted)">
+  <g class="arrows">
     <line class="ln" x1="190" y1="192" x2="246" y2="192" marker-end="url(#ar)"/>
     <text class="lab" x="218" y="180" text-anchor="middle">{w["a1"]}</text>
     <line class="ln" x1="190" y1="362" x2="246" y2="362" marker-end="url(#ar)"/>
-    <text class="lab" x="218" y="416" text-anchor="middle">{a2a}:</text>
-    <text class="lab" x="218" y="432" text-anchor="middle">{a2b}</text>
+    <text class="lab" x="218" y="432" text-anchor="middle">{a2a}:</text>
+    <text class="lab" x="218" y="448" text-anchor="middle">{a2b}</text>
     <line class="ln" x1="300" y1="234" x2="300" y2="326" marker-end="url(#ar)"/>
     <text class="lab" x="292" y="288" text-anchor="end">{w["a3_down"]}</text>
     <line class="ln" x1="370" y1="330" x2="370" y2="238" marker-end="url(#ar)"/>
@@ -1217,6 +1405,7 @@ def map_svg(caption: str, clauses: int, documents: int) -> str:
     <text class="lab" x="578" y="140" text-anchor="middle">{w["a4"]}</text>
     <line class="ln" x1="545" y1="234" x2="545" y2="476" marker-end="url(#ar)"/>
     <text class="lab" x="553" y="452">{w["a5"]}</text>
+    <line class="ln dash" x1="400" y1="114" x2="400" y2="146" marker-end="url(#ar)"/>
     <path class="ln" d="M780,180 L826,72" marker-end="url(#ar)"/>
     <path class="ln" d="M780,192 L826,192" marker-end="url(#ar)"/>
     <path class="ln" d="M910,40 V18 H105 V156" marker-end="url(#ar)"/>
@@ -1228,46 +1417,52 @@ def map_svg(caption: str, clauses: int, documents: int) -> str:
     <line class="ln" x1="695" y1="330" x2="695" y2="238" marker-end="url(#ar)"/>
     <text class="lab" x="701" y="292">its answer is checked</text>
     <line class="ln" x1="784" y1="362" x2="826" y2="362" marker-end="url(#ar)" marker-start="url(#ar)"/>
-    <text class="lab" x="805" y="416" text-anchor="middle">asks / answers</text>
+    <text class="lab" x="805" y="432" text-anchor="middle">asks / answers</text>
   </g>
 {_circle(218, 212, 1)}{_circle(218, 342, 2)}{_circle(335, 312, 3)}{_circle(578, 214, 4)}{_circle(527, 440, 5)}
+  <rect class="box reg" x="210" y="30" width="380" height="84" rx="8"/>
+  <text class="t" x="400" y="56" text-anchor="middle">{W[25]}</text>
+  <text class="s" x="400" y="78" text-anchor="middle">{W[26]}</text>
+  <text class="s" x="400" y="96" text-anchor="middle">{W[27]}</text>
+
   <rect class="box" x="20" y="160" width="170" height="64" rx="8"/>
   <text class="t" x="105" y="188" text-anchor="middle">Customer</text>
   <text class="s" x="105" y="208" text-anchor="middle">chat page, AR or EN</text>
 
-  <rect x="250" y="150" width="300" height="84" rx="8" style="fill:var(--panel);stroke:var(--ink);stroke-width:3"/>
+  <rect class="box coord" x="250" y="150" width="300" height="84" rx="8"/>
   <text class="t" x="400" y="186" text-anchor="middle">{w["coord"]}</text>
   <text class="s" x="400" y="208" text-anchor="middle">{w["coord_s"]}</text>
 
-  <rect x="610" y="150" width="170" height="84" rx="8" style="fill:var(--panel);stroke:var(--navy);stroke-width:3"/>
-  <text class="t" x="695" y="180" text-anchor="middle" style="fill:var(--navy)">Gates</text>
+  <rect class="box gates" x="610" y="150" width="170" height="84" rx="8"/>
+  <text class="t gates" x="695" y="180" text-anchor="middle">Gates</text>
   <text class="s" x="695" y="200" text-anchor="middle">plain code from UAE law</text>
   <text class="s" x="695" y="216" text-anchor="middle">no AI inside</text>
 
-  <rect x="830" y="40" width="160" height="54" rx="8" style="fill:var(--panel);stroke:var(--allow);stroke-width:2.5"/>
-  <text class="t" x="910" y="73" text-anchor="middle" style="fill:var(--allow)">Allow</text>
-  <rect x="830" y="150" width="160" height="84" rx="8" style="fill:var(--panel);stroke:var(--hold);stroke-width:2.5"/>
-  <text class="t" x="910" y="178" text-anchor="middle" style="fill:var(--hold)">{MAP_HOLD_OR_BLOCK}</text>
+  <rect class="box allow" x="830" y="40" width="160" height="54" rx="8"/>
+  <text class="t allow" x="910" y="73" text-anchor="middle">Allow</text>
+  <rect class="box hold" x="830" y="150" width="160" height="84" rx="8"/>
+  <text class="t hold" x="910" y="178" text-anchor="middle">{MAP_HOLD_OR_BLOCK}</text>
   <text class="s" x="910" y="200" text-anchor="middle">{hb_a};</text>
   <text class="s" x="910" y="218" text-anchor="middle">{hb_b}</text>
 
-  <rect class="box" x="20" y="330" width="170" height="64" rx="8"/>
+  <rect class="box" x="20" y="330" width="170" height="82" rx="8"/>
   <text class="t" x="105" y="358" text-anchor="middle">Knowledge base</text>
   <text class="s" x="105" y="378" text-anchor="middle">{clauses} clauses, {documents} documents</text>
 
-  <rect class="box" x="250" y="330" width="170" height="64" rx="8"/>
+  <rect class="box" x="250" y="330" width="170" height="82" rx="8"/>
   <text class="t" x="335" y="358" text-anchor="middle">Care AI</text>
   <text class="s" x="335" y="378" text-anchor="middle">suggests the next step</text>
 
-  <rect class="box" x="610" y="330" width="170" height="64" rx="8"/>
+  <rect class="box" x="610" y="330" width="170" height="82" rx="8"/>
   <text class="t" x="695" y="358" text-anchor="middle">Adviser AI</text>
   <text class="s" x="695" y="378" text-anchor="middle">reads the whole chat</text>
+  <text class="s" x="695" y="396" text-anchor="middle">{W[24]}</text>
 
-  <rect class="box" x="830" y="330" width="160" height="64" rx="8"/>
+  <rect class="box" x="830" y="330" width="160" height="82" rx="8"/>
   <text class="t" x="910" y="358" text-anchor="middle">Staff page</text>
   <text class="s" x="910" y="378" text-anchor="middle">why it was held</text>
 
-  <rect x="20" y="480" width="970" height="54" rx="8" style="fill:var(--panel);stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 4"/>
+  <rect class="box log" x="20" y="480" width="970" height="54" rx="8"/>
   <text class="t" x="505" y="504" text-anchor="middle">Log</text>
   <text class="s" x="505" y="523" text-anchor="middle">every message, suggestion, verdict and staff decision, in order, sealed so any change shows. Anyone can replay it.</text>
 </svg>'''
@@ -1287,7 +1482,7 @@ def map_drawing(documents: int, clauses: int) -> dict:
                   "can replay it."]:
         _need(f">{words}<" in old_svg, f"the 42b map source still holds {words!r}")  # kept words are the source's
     lines = [MAP_LINES_42C[0], MAP_LINES_42C[1], MAP_LINES_42C[2], MAP_LINES_42C[3], MAP_LINE_4, old[4],
-             old[6]]  # final order 49: line 7 (MAP_LINES_42C[6]) is off the list; it stays as the agents section's paragraph
+             MAP_LINES_42C[6], old[6]]  # final order 59, step 5: line 7 back in the list (order 49 had moved it out)
     _need(old[4].startswith("On the staff page") and old[6].startswith("The log keeps"), "today's lines 6 and 8")
     return {"kind": "map", "svg": map_svg(caption, clauses, documents), "caption": caption, "fold": MAP_FOLD,
             "lines": lines}
@@ -1509,6 +1704,7 @@ table.rules th:nth-child(1) { width: 17%; } table.rules th:nth-child(2) { width:
 ul.cell { margin: 0; padding-left: 1rem; }
 ul.cell li { margin: 0 0 0.35rem; }
 .gapline { font-size: 0.85rem; color: var(--muted); }
+.who { display: block; margin-top: 0.35rem; font-size: 0.85rem; color: var(--muted); }  /* final order 64 */
 .tag { font-size: 0.8rem; color: var(--muted); }
 .map .num { font-size: 13px; font-weight: 700; fill: #ffffff; }
 /* Final order 44 v2: the bar of four tabs, the same rules as onyx/pages/page.css. */
@@ -1526,6 +1722,45 @@ ul.cell li { margin: 0 0 0.35rem; }
   .tabs a { padding: 0; }
 }
 .tabs a:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+/* Final order 58: no style is written on an element (the server's content security header refuses those), so the
+   map's shapes take classes with the values they had; the lead line and the figures read from the back of a room;
+   under 48rem the side menu is one row across the top. */
+.drawing { margin: 0; }
+.lead { font-weight: 600; }
+.map .arrows { color: var(--muted); }
+.map .head { fill: var(--ink); }
+.map .dot { fill: var(--navy); }
+.map .box.coord { stroke: var(--ink); stroke-width: 3; }
+.map .box.gates { stroke: var(--navy); stroke-width: 3; }
+.map .box.allow { stroke: var(--allow); stroke-width: 2.5; }
+.map .box.hold { stroke: var(--hold); stroke-width: 2.5; }
+.map .box.log { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.map .box.reg { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.map .ln.dash { stroke-dasharray: 5 4; }
+.map .t.gates { fill: var(--navy); }
+.map .t.allow { fill: var(--allow); }
+.map .t.hold { fill: var(--hold); }
+h2 { font-size: 1.3rem; }
+.short { font-size: 1.45rem; font-weight: 600; color: var(--navy); line-height: 1.4; max-width: 70rem; }
+.short b { font-weight: 700; }
+.tile { min-width: 11rem; }
+.tile b { font-size: 3.2rem; }
+.tile span { font-size: 1rem; color: var(--ink); }
+.node b { font-size: 1.5rem; }
+.node .nm, .node .tx { font-size: 0.85rem; }
+@media (max-width: 48rem) {  /* a phone: the sections are one row at the top that scrolls sideways; the text takes the width */
+  .layout { flex-direction: column; }
+  #menu { width: auto; overflow-x: auto; overflow-y: hidden; border-right: 0; border-bottom: 1px solid var(--line); }
+  #menu ul { display: flex; padding: 0; white-space: nowrap; }
+  #menu li.break { border-top: 0; border-left: 1px solid var(--line); margin: 0.4rem 0.2rem; height: auto; }
+  main { padding: 0.8rem 0.8rem 2rem; }
+}
+/* Final order 59, step 6: on a phone the row of seven Y.3172 boxes is not squeezed; each box keeps 7rem and the row
+   scrolls sideways inside its own frame, so the page itself does not. */
+@media (max-width: 48rem) {
+  .y3172 { overflow-x: auto; padding-bottom: 0.3rem; }
+  .y3172 .node { flex: 0 0 7rem; min-width: 7rem; }
+}
 """
 
 JS = """(function () {
@@ -1578,6 +1813,9 @@ JS = """(function () {
             var td = el("td");
             b.links.rows[ri].forEach(function (part) { if (typeof part === "string") inline(td, part); else link(td, part.text, part.url); });
             tr.appendChild(td);
+          } else if (b.notes && ci === b.notes.col && b.notes.rows[ri]) {  // final order 64: who ITU's report names
+            var tn = el("td", c); var who = el("span", b.notes.rows[ri]); who.className = "who"; tn.appendChild(who);
+            tr.appendChild(tn);
           } else tr.appendChild(el("td", c));
         });
         tb.appendChild(tr);
@@ -1658,7 +1896,7 @@ JS = """(function () {
     var dr = section.drawing;
     if (!dr) return;
     if (dr.kind === "y3172") {
-      var fig = el("figure"); fig.className = "drawing"; fig.style.margin = "0";
+      var fig = el("figure"); fig.className = "drawing";
       var row = el("div"); row.className = "y3172";
       dr.nodes.forEach(function (n, i) {
         if (i) { var a = el("span", "\\u2192"); a.className = "arrow"; a.setAttribute("aria-hidden", "true"); row.appendChild(a); }
@@ -1668,14 +1906,25 @@ JS = """(function () {
       var cap = el("figcaption", dr.caption); cap.className = "caption"; fig.appendChild(cap);
       pane.appendChild(fig);
     } else if (dr.kind === "map") {
-      var m = el("figure"); m.className = "drawing map"; m.style.margin = "0";
+      var m = el("figure"); m.className = "drawing map";
       m.innerHTML = dr.svg; // made by the build from the map source file; no outside input
       var c = el("figcaption", dr.caption); c.className = "caption"; m.appendChild(c);
       pane.appendChild(m);
-      fold(pane, "fold-" + section.id + "-map", dr.fold, function (body) {
-        var ol = el("ol"); dr.lines.forEach(function (l) { ol.appendChild(el("li", l)); }); body.appendChild(ol);
-      });
     }
+  }
+
+  // order 58: every run of digits in the short line, with its "%" when it has one, is bold; no word or figure changes
+  function numbers(p) {
+    Array.prototype.slice.call(p.childNodes).forEach(function (n) {
+      if (n.nodeType !== 3) return;
+      var parts = n.data.split(/(\\d+%?)/);
+      if (parts.length < 2) return;
+      var f = document.createDocumentFragment();
+      parts.forEach(function (part, i) {
+        if (part) f.appendChild(i % 2 ? el("b", part) : document.createTextNode(part));
+      });
+      p.replaceChild(f, n);
+    });
   }
 
   function render(section) {
@@ -1683,9 +1932,9 @@ JS = """(function () {
     pane.appendChild(el("h2", section.menu));
     section.lead.forEach(function (i) {
       var b = section.blocks[i];
-      if (b.t === "h" || b.t === "h2") { var l = el("p", b.text); l.className = "lead"; l.style.fontWeight = "600"; pane.appendChild(l); }
+      if (b.t === "h" || b.t === "h2") { var l = el("p", b.text); l.className = "lead"; pane.appendChild(l); }
     });
-    var sh = el("p", section.short); sh.className = "short"; pane.appendChild(sh);
+    var sh = el("p", section.short); sh.className = "short"; numbers(sh); pane.appendChild(sh);
     if (section.tiles.length) {
       var tl = el("ul"); tl.className = "tiles";
       section.tiles.forEach(function (t) {
@@ -1701,6 +1950,12 @@ JS = """(function () {
       ctl.appendChild(b);
     });
     pane.appendChild(ctl);
+    var dr = section.drawing;  // order 58: the buttons sit above the first fold, so above the map's fold too
+    if (dr && dr.kind === "map") {
+      fold(pane, "fold-" + section.id + "-map", dr.fold, function (body) {
+        var ol = el("ol"); dr.lines.forEach(function (l) { ol.appendChild(el("li", l)); }); body.appendChild(ol);
+      });
+    }
     section.folds.forEach(function (f, n) {
       fold(pane, "fold-" + section.id + "-" + n, f.name, function (body) {
         f.blocks.forEach(function (i) { if (i !== f.heading) block(body, section.blocks[i]); });
