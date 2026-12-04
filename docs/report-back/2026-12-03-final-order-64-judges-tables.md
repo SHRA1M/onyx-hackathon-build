@@ -26,7 +26,7 @@ Order: `D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-64-judges-page-ta
 4. **Tests**: `tests/test_judges_42.py` and `tests/test_four_tabs_44.py` with the new tests: 50 passed, 0 failed, before and after the merge (`t64.log`, `t64-after-merge.log`). New: `test_64_every_word_is_on_the_page_and_the_old_names_and_planned_are_gone`, `test_64_the_mapping_table_is_in_plain_words_and_keeps_the_reports_documents`, `test_64_the_readiness_rows_say_where_mizan_stands_and_seven_name_who_itu_names`. They were written after the build, so they were not seen red first. Full suite: not run (the order says so).
 5. **`data.js` diff by script** (`diff64.py`, `diff64.log`, against this order's base): top level only `fixed` (the stamp); one section changed, Standards: `blocks` and `folds` (fold names the same; the indexes moved by the two new lines); drawing the same; short line the same. Standards blocks: 3 new or changed around the mapping table (W1, the table, W31), 2 around the Readiness table (W32, the table), the other 20 the same. After the merge of `final` the page was rebuilt: only the stamp line changed.
 6. **Shots** (`docs/report-back/order64-shots/`, from the mock's `/judges/` on port 8058): `standards-mapping`, `standards-mapping-table`, `standards-13-rows-top`, `standards-13-rows-bottom`, each at 1920 x 1080, 1366 x 768 and 390 x 844. Sideways overflow of the page: 0 px in all 12. Console errors: 0. The seven note lines are `display: block`, 17 px, no style attribute.
-7. **Key scan**: see the end of this file.
+7. **Key scan**: 5 passed (see "Key scan" below).
 8. **`origin/final` merged in**: it had moved to `e029271` (PR #76). Conflicts only in `CHANGELOG.md` and the three status files; both sides kept. PR #74 updated by the push. Not merged.
 
 ## Test lines edited (old and new in `docs/report-back/order64/test-edits64.log`)
@@ -53,7 +53,7 @@ Order: `D:\Projects\hq\mizan\ai-for-good-hackathon\final-order-64-judges-page-ta
 
 ## Key scan
 
-Run after the last commit, before the push: see below.
+`tests/test_pipeline_security.py`, run after commit `7215828` (the report-back), before the push: 5 passed in 38.78s. Run again after the commit that adds this line, before the push; that result is in the PR's description.
 
 ## Start the mock and look
 
