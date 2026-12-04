@@ -1,25 +1,24 @@
 # Working brief: onyx-hackathon-build
 
-Updated 2026-12-04 (Opus, order 67 stopped; worktree `D:\Projects\engineering\onyx-judges`, branch `final-evidence-plain`).
+Updated 2026-12-04 (Opus, order 67 built, stopped at one test; worktree `D:\Projects\engineering\onyx-judges`, branch `final-evidence-plain`, f5815d0 pushed).
 
 ## Objective
 
-Order 67 (Evidence page plain words), stopped at its fit check. Waits for Fable's answers to two questions in `docs/report-back/2026-12-04-final-order-67-evidence-plain-words-interim.md`.
+Finish order 67 (Evidence page plain words): one change, then the PR into `final`.
 
-## Open questions (for hq)
+## Open question (for hq, Fable)
 
-1. W77: new words for the `unseen` folder (34 stories, not only U1 to U7).
-2. W56: "clause heading" or "the heading of the article it sits in".
+1. Order 64's test bans "planned" anywhere in Standards; order 67's W11 says F.AIAP is "planned for 2027". (a) narrow the test to the Readiness table (note 16's words), or (b) reword W11. Details: `docs/report-back/2026-12-04-final-order-67-evidence-plain-words-interim-2.md`.
 
 ## Next moves
 
-1. Fable writes the ruling in `D:\Projects\hq\mizan\ai-for-good-hackathon\`.
-2. A fresh Opus session here, branch `final-evidence-plain`, builds order 67 with it: re-run fit check item 1 only; the test lines to edit are in the interim (item 5).
+1. Fable rules in `D:\Projects\hq\mizan\ai-for-good-hackathon\`.
+2. Fresh Opus session here on `final-evidence-plain`: make that one change (rebuild if W11 changes, re-run `docs/report-back/order67/diff67.py`), run `tests/test_judges_42.py` and `tests/test_four_tabs_44.py`, the key scan last, push, open the PR into `final`, write `docs/report-back/2026-12-04-final-order-67-evidence-plain-words.md`.
 3. Then one session on `final` runs the full suite and the freeze-log replay.
 
 ## Notes
 
-- Python: `D:\Projects\engineering\onyx-hackathon-build\.venv\Scripts\python.exe` by full path, `PYTHONPATH` the worktree.
-- `scripts/build_judges_42.py` needs `PYTHONIOENCODING=utf-8` on this console. Words are copied with `C(ref, line, text)` by line from the order file.
+- Python: `D:\Projects\engineering\onyx-hackathon-build\.venv\Scripts\python.exe` by full path, `PYTHONPATH` the worktree, `PYTHONIOENCODING=utf-8`.
+- Playwright: `uv run --no-project --python <venv python> --with playwright==1.57.0`; mock on port 8058.
 - `*.log` and `*.txt` are gitignored: kept prints go into `.md`.
 - Push by explicit refspec: the branch tracks `origin/final`.
