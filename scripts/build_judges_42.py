@@ -390,6 +390,74 @@ def cols67(key: str) -> list[str]:
     return W67[key].split(" | ")
 
 
+# Final order 70 (hq:final-order-70-evidence-page-first-grade-words-2026-12-04.md): the Standards section in
+# first-grade words. Each text is copied from the order's "The words", by line; the stops ruling
+# (final-order-70-stops-ruling-2026-12-04-fable.md) rewrote W31 and W54 in place. W44a is a key of its own.
+ORDER70 = "hq:final-order-70-evidence-page-first-grade-words-2026-12-04.md"
+_W70 = {
+    'W1': (71, 'Mapping Mizan to ITU-T Y.3172, to the AI Readiness 2.0 report (13 dimensions), and to the laws and rules'),
+    'W2': (75, "ITU asked every team to show two things. First: how the system fits Y.3172. Y.3172 is an ITU standard. It draws an AI system as seven steps in a row, from where the data comes in to where the result goes out. It adds two more parts: one that manages the steps, and a safe place to test them. Second: which parts of ITU's AI Readiness 2.0 report the system shows. That report lists 13 things it measures, and calls them dimensions. ITU's report template puts both in one table. So each row below is one Y.3172 step, with four things: what the step is, what Mizan does there, which of the 13 dimensions that shows, and which laws and rules apply there."),
+    'W3': (79, 'Step in Y.3172, and what it is | What Mizan does at this step | Which of the 13 dimensions this shows | Laws and rules that apply at this step'),
+    'W4': (83, 'SRC, short for source. In Y.3172, this is where the data comes from.'),
+    'W5': (87, 'C, short for collector. In Y.3172, this step gathers the data from the sources.'),
+    'W6': (91, 'PP, short for preprocessor. In Y.3172, this step cleans the data and gets it ready for the AI model.'),
+    'W7': (95, 'M, short for model. In Y.3172, this is the AI model itself.'),
+    'W8': (99, 'P, short for policy. In Y.3172, this step applies rules to what the model produced.'),
+    'W9': (103, "D, short for distributor. In Y.3172, this step sends the model's result to the place that must act on it."),
+    'W10': (107, 'SINK. In Y.3172, this is the place where the result arrives and is acted on.'),
+    'W11': (111, 'Two more parts of Y.3172. The MLFO (machine learning function orchestrator) is the part that manages the steps. The ML sandbox is a separate, safe place to test the steps before they are used for real.'),
+    'W12': (115, 'Two kinds of data come into Mizan. The first is the law itself: the UAE\'s laws and rules, for example the TDRA Consumer Protection Regulations, in English and Arabic. Mizan keeps a list of every document, with its web address, its language, its status, and a fingerprint of the file (its hash). The second is what happens in a chat, for example "the customer asked for a refund". In our recorded test chats, we wrote these events ourselves. They only say what happened. They never say what the right answer is, so Mizan has to work the answer out. (SRC-1, SRC-2)'),
+    'W13': (119, 'Each AI agent has its own inbox. A step reaches an agent only when Mizan sends it to that agent. So no agent reads what was not meant for it. (C-1)'),
+    'W14': (123, 'Mizan cuts each law document into small pieces, one piece for each clause. A clause is one numbered rule, like 26.7.2. This cutting only gets the law ready to be searched. Each agent can search only the documents its job allows. Example: if the AI model points to a clause it was not given, Mizan does not accept it. (PP-1)'),
+    'W15': (127, 'The AI model reads what the customer wrote, in Arabic or English. It suggests one action and names the clause that supports it. It also writes a draft reply in both languages. The model is Claude Sonnet 5.5. We did not train it. It is connected through one small piece of code, so another model can be put in its place. The model never decides. (M-1)'),
+    'W16': (131, 'Here the rules are applied. We wrote ordinary computer code, not AI, that applies each rule. That is what "plain code" means on this page. The code reads what the model suggested and compares it with the law\'s clauses. It gives one of four answers: allow it, hold it until a named person acts, block it, or "not enough evidence". Example: a customer\'s complaint is held for a person, because the TDRA\'s clause 26.7.2 keeps AI out of complaint conversations. Every answer names the clause it rests on, in English and Arabic. (P-1, P-2)'),
+    'W17': (135, 'When an answer says a person is needed, Mizan gives the case to a named staff member, together with the deadline the rule sets. Not built: choosing the right desk for a step that our test stories did not name. (D-1, D-2)'),
+    'W18': (139, 'Mizan writes every step into a log, a record kept in order. Anyone can play the log back later and see what happened, without calling the AI model again. And when no rule covers a step, Mizan adds that case to its list of gaps in the rules. (SINK-1)'),
+    'W19': (143, "Managing the steps: Mizan sends the steps to the agents one stage at a time. Every run writes down which AI model was used, which instructions it was given, and which version of the checks ran. So the same run can be done again. The safe place to test: we run the same test stories twice on the same model, once with Mizan's checks on and once with them off. (MLFO-1, SB-1)"),
+    'W20': (147, 'This step shows dimension 11 of the AI Readiness 2.0 report, "AI for Inclusion". Inclusion means nobody is left out. Here: Mizan holds each rule in Arabic wherever an Arabic text is published, and the Arabic chats are tested and scored. It also touches dimension 1, "Data/Model Marketplace", in documents only.'),
+    'W21': (151, 'This step shows dimension 7, "Strategy Alignment". That means different organisations working together on AI. Here: in one recorded test story (S5), the operator, the regulator and the Data Office are separate AI agents.'),
+    'W22': (155, 'This step shows dimension 10, "AI & Policies". That means AI and the rules working together. Here: what Mizan searches is the rule\'s own words, clause by clause.'),
+    'W23': (159, 'This step shows dimension 6, "Human Interface". That means how easily people can use the system. Here: the reply is drafted in both languages, and a check stands between the draft and the customer.'),
+    'W24': (163, 'This step shows dimension 8, "Collaboration with AI". That means people and AI working together. Here: the same test stories run with the checks on and with the checks off.'),
+    'W25': (167, 'This step shows dimension 6, "Human Interface". Here: the staff member receives the case with the rule quoted in both languages. One gap: Y.3172 has no result that means "give this case to a person". That is gap 8 on our list.'),
+    'W26': (171, 'This step shows dimension 10, "AI & Policies". Here: the list of gaps is written for the people who make the rules.'),
+    'W27': (175, 'The AI Readiness 2.0 report also names two factors, "Standards" and "Sandbox". Standards: each run\'s setup is written down and can be repeated. Sandbox: the same test stories run with and without the checks, on the same model. This row also touches dimension 13, "Digital Infrastructure", in documents only.'),
+    'W28': (179, "The AI Readiness 2.0 report lists 13 things it measures. It calls them dimensions. No single system shows all 13. Each row below is one dimension: its number, ITU's name for it, what ITU says it measures, whether Mizan shows it, and how. Where ITU's report says who a dimension is for, the row quotes it. Where Mizan does not show a dimension, the row says why."),
+    'W29': (183, 'Does Mizan show it?'),
+    'W30': (187, 'How you can see it, or why not'),
+    'W31': (191, 'Yes. You can see it in the running Mizan.'),
+    'W32': (195, 'On paper only. It is in our documents, not in the running Mizan.'),
+    'W33': (199, 'Not claimed'),
+    'W34': (203, 'Four more ITU standards we read, and why'),
+    'W35': (207, 'The hackathon asked for two ITU texts: Y.3172 and the AI Readiness 2.0 report. We read four more. They are not laws. Three are ITU Recommendations. That is ITU\'s name for its standards, and following them is voluntary. The fourth is a Recommendation that ITU is still writing. Why we read them: when a rule says a person must take over from the AI, Mizan stops and gives the case to a staff member. We wanted to know whether any ITU standard has a place for that hand-over, or measures it. None of the four does. So two gaps on our list are written to ITU: gap 8 and gap 12. They are in the part "Two things we ask ITU to add", below.'),
+    'W36': (211, 'Each row is one of the four: what it says, what it does not say, whether we have its file, and which of our gaps name it.'),
+    'W37': (215, "ITU standard | What it says, and what it does not say | Do we have its file? | Our gaps that name it | Where Mizan's code names it"),
+    'W38': (219, "It says: how to grade how much of a network's work is done by people and how much by the system itself. It also says a person's order comes first. It does not say: when the system itself must stop and ask a person."),
+    'W39': (223, "It says: what an AI customer service system must be able to do. One of those things is to pass a customer to a human agent. It does not say: where that hand-over sits in Y.3172's steps. And it measures the waiting line after the hand-over, not the time to reach it."),
+    'W40': (227, "It says: how to grade how smart an AI customer service system is. It counts how often a person has to step in. Fewer times gives a higher grade. But some rules require a person, like the TDRA's clause 26.7.2 on complaints. Such a rule pulls the other way."),
+    'W41': (231, 'ITU is still writing this one (under study, planned for 2027). It is about platforms for AI agents. Its published summary names no hand-over to a person. It is where ITU could add one.'),
+    'W42': (235, 'Yes. We have the file, and its fingerprint (hash) matches.'),
+    'W43': (239, 'No file yet. ITU has only a web page about it, because the text is still being written. We read that page and link it.'),
+    'W44a': (243, "Did we use ITU's reference code?"),
+    'W45': (247, "ITU gave every team a starter code, called the reference code. It reads documents, cuts them into pieces and stores them for search. A judge may ask: did you use it? Our answer has two parts. One: yes. We ran it once on our documents, exactly as ITU wrote it, and it ran: it took 95 of our 100 files. Two: inside Mizan we cut the documents our own way, for one reason. ITU's code cuts a document every 256 words. Mizan must quote the law one clause at a time, so it cuts one piece per clause. ITU's mentors told the teams they can build their own knowledge base."),
+    'W46': (251, "Our copy for ITU: we export our documents in ITU's folder layout, so ITU's code can read them."),
+    'W47': (255, 'Reading PDF files: we use a tool called pypdf. Two other tools turned Arabic letters around (the pair lam and alef) in the Arabic texts of the TDRA and of the federal law portal, so we did not use them.'),
+    'W48': (259, 'Cutting: each document is cut at its own clause numbers, for example 26.7.2 or Art 18(4). One piece is one clause, kept with its article, its clause number, its PDF page and its text in each language.'),
+    'W49': (263, "Did we measure our search against ITU's reference code? | No. That test was not run. We give no score, and we do not say which is better."),
+    'W50': (267, 'Two things we ask ITU to add'),
+    'W51': (271, "Two of the gaps we found are not in UAE law. They are in ITU's own standards. So we write them to ITU."),
+    'W52': (275, 'Gap 8. Y.3172 has no step that says "stop here and give this case to a person". We ask ITU to add one.'),
+    'W53': (279, 'Gap 12. No ITU standard we read measures the hand-over. Did the AI stop where the rule says? Did a person take the case? How long did that take? We ask ITU to add that measure.'),
+    'W54': (283, 'We have not sent these two requests to ITU. They are written here for the judges. The full wording of both is in our gaps file, docs/gaps.md, under gap 8 and gap 12.'),
+}
+W70 = {k: C(ORDER70, line, text) for k, (line, text) in _W70.items()}
+
+
+def cols70(key: str) -> list[str]:
+    """A W70 line that holds several column names or cells, split at " | "."""
+    return W70[key].split(" | ")
+
+
 # Final order 68 (hq:final-order-68-global-frameworks-table-2026-12-04.md): one table that sets Mizan beside three
 # global AI frameworks, as the last fold of "Foreign rules", and the line P0 right above that section's first table.
 # Each text is copied from the order's "The words", by line; the stop 1 ruling
@@ -623,7 +691,7 @@ DOC_NAMES = {"CPR v2.0 EN": "tdra-cpr-v2-en", "AR": "tdra-cpr-v2-ar", "CPR": "td
              "QoS v3.0": "qos-v3-en", "Y.3172": "itu-t-y3172", "Readiness 2.0": "itu-readiness-2-0",
              "IMDA": "imda-mgf-agentic-v1-5", "EU AI Act": "eu-ai-act-2026-07-27", "GDPR": "gdpr-art22",
              "COPPA": "coppa-16cfr312-5"}
-DOC_COLUMN = W64[5]  # final order 64: the column's new name; the links stay as order 49 made them
+DOC_COLUMN = cols70("W3")[3]  # final order 70: the column's new name; the links stay as order 49 made them
 DOC_RE = re.compile(r"(?<![\w.])(" + "|".join(re.escape(n) for n in sorted(DOC_NAMES, key=len, reverse=True))
                     + r")(?![\w])")
 
@@ -670,14 +738,16 @@ def report_rows() -> list[list[str]]:
 
 def standards() -> list[dict]:
     rep = "docs/report.md"
-    out = [h(C(rep, 56, "Mapping with ITU-T Y.3172, Readiness 2.0 Report, and domain-specific policies"))]
-    # final order 64, step 2: W1 under the heading; columns W2 to W5; columns 1 to 3 are W6 to W29, row by row; column 4
-    # keeps the report's cell word for word (with order 49's links), except the PP row's, which becomes W30
+    # final order 70, step 2: the heading (before, docs/report.md line 56) becomes W1 and the intro W2; the columns are
+    # W3; columns 1 to 3 are W4 to W27, row by row (SRC, C, PP, M, P, D, SINK, MLFO); column 4 is not touched: the
+    # report's cell word for word (with order 49's links), except the PP row's, order 64's W30
+    out = [h(W70["W1"])]
     rep_rows = report_rows()
     _need([r[0] for r in rep_rows] == NODES + ["MLFO; ML sandbox"], "the report's eight node rows, in order")
-    rows = [[W64[6 + i], W64[14 + i], W64[22 + i], W64[30] if r[0] == "PP" else r[3]] for i, r in enumerate(rep_rows)]
-    out.append(p(W64[1]))
-    out.append(doc_links(table([W64[2], W64[3], W64[4], W64[5]], rows)))
+    rows = [[W70[f"W{4 + i}"], W70[f"W{12 + i}"], W70[f"W{20 + i}"], W64[30] if r[0] == "PP" else r[3]]
+            for i, r in enumerate(rep_rows)]
+    out.append(p(W70["W2"]))
+    out.append(doc_links(table(cols70("W3"), rows)))
     out.append(p(W64[31]))
     out.append(p(C(rep, 69, "Of the 13 Readiness 2.0 dimensions, we claim five (6, 7, 8, 10, 11) with evidence from the "
                             "running system and two (1, 13) from documents only, with no running system behind them; "
@@ -688,13 +758,14 @@ def standards() -> list[dict]:
     dims, _ = readiness_file()
     # final order 64, step 3: where Mizan stands today (W35, W36, W37); what you can see, or why not (W45 to W57, by
     # row); seven rows carry a line under ITU's description naming who ITU's report names (W38 to W44)
-    marks = {**{n: W64[35] for n in (6, 7, 8, 10, 11)}, **{n: W64[36] for n in (1, 13)},
-             **{n: W64[37] for n in (2, 3, 4, 5, 9, 12)}}
+    # final order 70: the three status words become W31, W32, W33
+    marks = {**{n: W70["W31"] for n in (6, 7, 8, 10, 11)}, **{n: W70["W32"] for n in (1, 13)},
+             **{n: W70["W33"] for n in (2, 3, 4, 5, 9, 12)}}
     whos = dict(zip((1, 4, 7, 9, 10, 11, 12), (W64[n] for n in range(38, 45))))
     _need(sorted(marks) == list(range(1, 14)) and len(dims["dimensions"]) == 13
-          and sum(1 for m in marks.values() if m in (W64[35], W64[36])) == 7
-          and sum(1 for m in marks.values() if m == W64[37]) == 6,
-          "13 dimensions: 7 with W35 or W36, 6 with W37")
+          and sum(1 for m in marks.values() if m in (W70["W31"], W70["W32"])) == 7
+          and sum(1 for m in marks.values() if m == W70["W33"]) == 6,
+          "13 dimensions: 7 with W31 or W32, 6 with W33")
     drows, notes = [], []
     for d in dims["dimensions"]:
         n = int(d["id"])
@@ -702,21 +773,21 @@ def standards() -> list[dict]:
         _need(bool(last) and bool(d["description"]), f"dimension {n} has a description and a last cell")
         drows.append([str(n), d["name"], d["description"], marks[n], last])
         notes.append(whos.get(n, ""))
-    out.append(p(W64[32]))
-    t = table([W67["W1"], W67["W2"], W[5], W64[33], W64[34]], drows)  # final order 67, step 2: id and name
+    out.append(p(W70["W28"]))  # final order 70: W28 replaces order 64's W32, and W29, W30 its two column names
+    t = table([W67["W1"], W67["W2"], W[5], W70["W29"], W70["W30"]], drows)  # final order 67, step 2: id and name
     t["notes"] = {"col": 2, "rows": notes}  # drawn as its own small line inside the cell (judges.js, class "who")
     out.append(t)
     out.append(src("kb/manifest.csv", rep, "kb/sources/itu-readiness-dimensions.json"))
 
-    # final order 67, step 2: the heading becomes W3 (the fold takes it), W4 and W5 under it; columns W6, the
-    # document_id column dropped; column 2 says what each text says (W8 to W11), column 3 its status in words (W12, W13),
-    # column 4 the same gap ids written "Gap 8", column 5 the same files, "none" written W14
-    out.append(h(W67["W3"]))
-    out.append(p(W67["W4"]))
-    out.append(p(W67["W5"]))
-    says = {"itu-t-y3173": W67["W8"], "itu-t-f748-67": W67["W9"], "itu-t-f746-16": W67["W10"],
-            "itu-t-f-aiap-work-item": W67["W11"]}
-    held = {"VERIFIED": W67["W12"], "REFERENCED": W67["W13"]}
+    # final order 67, step 2: the document_id column dropped; column 4 the same gap ids written "Gap 8", column 5 the
+    # same files, "none" written W14. Final order 70, step 2: heading W34 (the fold takes it), W35 and W36 under it;
+    # columns W37; column 2 says what each text says (W38 to W41), column 3 whether we hold it (W42 yes, W43 no file yet)
+    out.append(h(W70["W34"]))
+    out.append(p(W70["W35"]))
+    out.append(p(W70["W36"]))
+    says = {"itu-t-y3173": W70["W38"], "itu-t-f748-67": W70["W39"], "itu-t-f746-16": W70["W40"],
+            "itu-t-f-aiap-work-item": W70["W41"]}
+    held = {"VERIFIED": W70["W42"], "REFERENCED": W70["W43"]}
     man = {r["document_id"]: r for r in manifest()}
     local = load("kb/local-sources.json")
     gaps = load("onyx/data/gaps.json")
@@ -733,40 +804,30 @@ def standards() -> list[dict]:
         _need(all(re.fullmatch(r"gap-\d+", g) for g in cited), f"{doc}: gap ids {cited} are gap-N")
         trows.append([r["title"], says[doc], held[r["status"]], ", ".join("Gap " + g[4:] for g in cited),
                       ", ".join(files) or W67["W14"]])
-    out.append(table(cols67("W6"), trows))
+    out.append(table(cols70("W37"), trows))
     out.append(src("kb/manifest.csv", "onyx/data/gaps.json"))
 
-    out.append(h(C(ORDER42, 46, "ITU's reference code")))
-    # final order 67, step 2: W15 under the heading; the three copied lines become W16, W17, W18a; the table gets
-    # columns W19 and its third row becomes W20; rows 1 and 2 stay
-    out.append(p(W67["W15"]))
-    out.append(p(W67["W16"]))
-    out.append(p(W67["W17"]))
-    out.append(p(W67["W18a"]))
+    # final order 70, step 2: heading W44a; the four lines under it become W45 to W48; the table keeps order 67's
+    # columns (W19) and rows 1 and 2; its third row becomes W49
+    out.append(h(W70["W44a"]))
+    out.append(p(W70["W45"]))
+    out.append(p(W70["W46"]))
+    out.append(p(W70["W47"]))
+    out.append(p(W70["W48"]))
     out.append(table(cols67("W19"), [[C(ORDER42D, 20, "ITU's reference code on our export"),
                            C(ORDER42D, 23, "Run once, unchanged, on 2026-12-02. It took 95 of our 100 files and stored "
                                            "2,591 pieces.")],
                           [C(ORDER42D, 26, "Files it did not take"),
                            C(ORDER42D, 29, "5: one data file its reader does not take, and four PDFs its PDF reader got "
                                            "no text from.")],
-                          cols67("W20")]))  # final order 67: the third row in plain words
+                          cols70("W49")]))  # final order 70: the third row in first-grade words
     out.append(src("docs/annex.md", "kb/export/InputDocs/Inputs.md", team=True, run=True))
 
-    out.append(h(C(ORDER42, 46, "Addressed to ITU")))
-    gl = lines_of("docs/gaps.md")
-    rec8 = next(i for i in range(len(gl)) if gl[i].startswith("## gap-8"))
-    rec8 = next(i for i in range(rec8, len(gl)) if gl[i].startswith("**Recommendation.**"))
-    # final order 67, step 2: W22, W23, the gap list's line, W24, gap 8's recommendation, W25, gap 12's, then W26 in
-    # place of "nothing has been submitted"
-    out.append(p(W67["W22"]))
-    out.append(p(W67["W23"]))
-    out.append(p(C("docs/gaps.md", 26, "Standards gap, addressed to ITU: Y.3172 has no node outcome for a hand-over to "
-                                       "a human.")))
-    out.append(p(W67["W24"]))
-    out.append(p(C("docs/gaps.md", rec8 + 1, gl[rec8].replace("**Recommendation.** ", ""))))
-    out.append(p(W67["W25"]))
-    out.append(p(C("docs/gaps.md", 774, gl[773].replace("**Recommendation.** ", ""))))
-    out.append(p(W67["W26"]))
+    # final order 70, step 2: heading W50; the fold's lines become exactly four, W51 to W54. The three copies of
+    # docs/gaps.md leave this fold; W54 names the file, and the source line below still does
+    out.append(h(W70["W50"]))
+    for key in ("W51", "W52", "W53", "W54"):
+        out.append(p(W70[key]))
     out.append(src("docs/gaps.md", "onyx/data/gaps.json"))
     return out
 

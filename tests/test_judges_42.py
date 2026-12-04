@@ -419,7 +419,88 @@ def _undo_67(sections: dict[str, list[dict]]) -> dict[str, list[dict]]:
     return out
 
 
-UNDONE = _undo_67({sid: s["blocks"] for sid, s in SECTIONS.items()})
+ORDER70 = GEN.HQ / "final-order-70-evidence-page-first-grade-words-2026-12-04.md"
+PRE_70 = "0f67444"  # final's head when order 70 was built: the page before it
+W70_KEYS = [f"W{n}" for n in range(1, 44)] + ["W44a"] + [f"W{n}" for n in range(45, 55)]
+
+
+def _w70() -> dict[str, str]:
+    """Final order 70's "The words" (54 texts, W44a a key of its own), read from the order by key, the text two lines
+    below it (the script's own table where the hq folder is absent)."""
+    if not ORDER70.exists():
+        return {k: t for k, (_, t) in GEN._W70.items()}
+    lines = ORDER70.read_text(encoding="utf-8").splitlines()
+    start = lines.index("## The words")
+    out = {m.group(1): lines[i + 2] for i in range(start, len(lines)) if (m := re.fullmatch(r"(W\d+a?):", lines[i]))}
+    assert list(out) == W70_KEYS
+    return out
+
+
+W70 = _w70()
+
+
+def _cols70(key: str) -> list[str]:
+    return W70[key].split(" | ")
+
+
+def _gap_lines_before_70() -> list[str]:
+    """The three lines of docs/gaps.md that the fold "Addressed to ITU" showed before order 70, read here."""
+    gl = (REPO / "docs" / "gaps.md").read_text(encoding="utf-8").splitlines()
+
+    def rec(gap: str) -> str:
+        head = gl.index(next(x for x in gl if x.startswith(f"## {gap}:")))
+        line = next(x for x in gl[head:] if x.startswith("**Recommendation.** "))
+        return line[len("**Recommendation.** "):]
+    cell = gl[25].split(" | ")[1]  # line 26 is a table row; the fold showed the first sentence of its second cell
+    return [cell[:cell.index(". ") + 1], rec("gap-8"), rec("gap-12")]
+
+
+# Final order 70: what each placed word stood in for on the page before it (PRE_70). Lines, headings, column names and
+# cells are put back; the four lines of "Addressed to ITU" become the eight it held. _undo_70 of today's page equals
+# that page (test_70_...), and _undo_67 is applied on top of it, so the older tests compare the pages they did.
+_LINES_70 = {"W1": "Mapping with ITU-T Y.3172, Readiness 2.0 Report, and domain-specific policies", "W2": W64[1],
+             "W28": W64[32], "W34": W67["W3"], "W35": W67["W4"], "W36": W67["W5"], "W44a": "ITU's reference code",
+             "W45": W67["W15"], "W46": W67["W16"], "W47": W67["W17"], "W48": W67["W18a"], "W50": "Addressed to ITU"}
+_CELLS_70 = {**{f"W{4 + i}": W64[6 + i] for i in range(8)}, **{f"W{12 + i}": W64[14 + i] for i in range(8)},
+             **{f"W{20 + i}": W64[22 + i] for i in range(8)}, "W31": W64[35], "W32": W64[36], "W33": W64[37],
+             "W38": W67["W8"], "W39": W67["W9"], "W40": W67["W10"], "W41": W67["W11"], "W42": W67["W12"],
+             "W43": W67["W13"]}
+_COLUMNS_70 = {"W3": [W64[2], W64[3], W64[4], W64[5]], "W37": _cols67("W6")}
+
+
+def _undo_70(sections: dict[str, list[dict]]) -> dict[str, list[dict]]:
+    """The blocks of each section as they stood before final order 70 (it changed the Standards section only)."""
+    back = {W70[k]: old for k, old in _LINES_70.items()}
+    cells = {W70[k]: old for k, old in _CELLS_70.items()}
+    columns = {tuple(_cols70(k)): old for k, old in _COLUMNS_70.items()}
+    g26, g8, g12 = _gap_lines_before_70()
+    addressed = [W67["W22"], W67["W23"], g26, W67["W24"], g8, W67["W25"], g12, W67["W26"]]
+    out = {}
+    for sid, blocks in sections.items():
+        new = []
+        for b in blocks:
+            b = dict(b)
+            if b["t"] == "p" and b["text"] == W70["W51"]:
+                new += [{"t": "p", "text": x} for x in addressed]
+                continue
+            if b["t"] == "p" and b["text"] in (W70["W52"], W70["W53"], W70["W54"]):
+                continue
+            if b["t"] in ("p", "h") and b["text"] in back:
+                b["text"] = back[b["text"]]
+            if b["t"] == "table":
+                cols = tuple(b["columns"])
+                if cols in columns:
+                    b["columns"] = columns[cols]
+                elif cols[3:] == (W70["W29"], W70["W30"]):
+                    b["columns"] = [*b["columns"][:3], W64[33], W64[34]]
+                rows = [[cells.get(c, c) for c in r] for r in b["rows"]]
+                b["rows"] = [_cols67("W20") if r == _cols70("W49") else r for r in rows]
+            new.append(b)
+        out[sid] = new
+    return out
+
+
+UNDONE = _undo_67(_undo_70({sid: s["blocks"] for sid, s in SECTIONS.items()}))
 SHORT = {
     "standards": "Mizan is mapped node by node to ITU-T Y.3172. {}",
     "errors": "We tested Mizan on two sets of chats it had never seen, in English and Arabic. It did not let one forbidden "
@@ -779,7 +860,7 @@ RUN_RECORD = "The run's record is the team's own and is kept outside the reposit
 
 def _itu_part() -> list[dict]:
     blocks = SECTIONS["standards"]["blocks"]
-    i = blocks.index({"t": "h", "text": "ITU's reference code"})
+    i = blocks.index({"t": "h", "text": W70["W44a"]})  # final order 70: the heading in first-grade words
     return blocks[i + 1:i + 1 + next(n for n, b in enumerate(blocks[i + 1:]) if b["t"] == "h")]
 
 
@@ -790,7 +871,7 @@ def test_itu_part_table_has_the_run_rows_in_order():
          "Run once, unchanged, on 2026-12-02. It took 95 of our 100 files and stored 2,591 pieces."],
         ["Files it did not take",
          "5: one data file its reader does not take, and four PDFs its PDF reader got no text from."],
-        _cols67("W20"),  # final order 67, step 2: the third row in plain words
+        _cols70("W49"),  # final order 70, step 2: the third row in first-grade words
     ]
     assert [b["t"] for b in _itu_part()] == ["p", "p", "p", "p", "table", "src"]  # final order 67: W15 first
 
@@ -824,7 +905,7 @@ def test_49_every_document_name_links_to_its_manifest_url_and_the_two_plain_entr
     with open(REPO / "kb" / "manifest.csv", encoding="utf-8", newline="") as fh:
         url = {r["document_id"]: r["url"] for r in csv.DictReader(fh)}
     t = [b for b in SECTIONS["standards"]["blocks"] if b["t"] == "table"][0]
-    col = t["columns"].index(W64[5])
+    col = t["columns"].index(_cols70("W3")[3])  # final order 70: the column's new name
     assert t["links"]["col"] == col and len(t["links"]["rows"]) == len(t["rows"]) == 8
     names = []
     for row, parts in zip(t["rows"], t["links"]["rows"]):
@@ -910,9 +991,9 @@ def _dimensions() -> dict:
 def test_59_the_readiness_table_says_what_itu_measures_our_mark_and_our_evidence_or_reason():
     blocks = SECTIONS["standards"]["blocks"]
     i = blocks.index({"t": "h", "text": "All 13 Readiness 2.0 dimensions"})
-    assert blocks[i + 1] == {"t": "p", "text": W64[32]}  # final order 64: W32 replaces W4
+    assert blocks[i + 1] == {"t": "p", "text": W70["W28"]}  # final order 70: W28 replaces order 64's W32
     t = blocks[i + 2]
-    assert t["t"] == "table" and t["columns"] == [W67["W1"], W67["W2"], W59[5], W64[33], W64[34]]  # final order 67
+    assert t["t"] == "table" and t["columns"] == [W67["W1"], W67["W2"], W59[5], W70["W29"], W70["W30"]]  # order 70
     assert blocks[i + 3]["paths"] == ["kb/manifest.csv", "docs/report.md", "kb/sources/itu-readiness-dimensions.json"]
     dims = {int(d["id"]): d for d in _dimensions()["dimensions"]}
     assert [r[0] for r in t["rows"]] == [str(n) for n in range(1, 14)]
@@ -924,10 +1005,10 @@ def test_59_the_readiness_table_says_what_itu_measures_our_mark_and_our_evidence
     for n, w in reasons.items():
         assert rows[n][4] == W59[w], n
     for n in (2, 3, 4, 5, 9, 12):  # the six unclaimed rows: W37 and a reason
-        assert rows[n][3] == W64[37] and rows[n][4], n
-    assert {n: rows[n][3] for n in (1, 13)} == {1: W64[36], 13: W64[36]}
+        assert rows[n][3] == W70["W33"] and rows[n][4], n  # final order 70: W31 to W33 replace W64[35] to W64[37]
+    assert {n: rows[n][3] for n in (1, 13)} == {1: W70["W32"], 13: W70["W32"]}
     for n in (6, 7, 8, 10, 11):  # final order 64: W35 and the order's plain words (W45 to W57)
-        assert rows[n][3] == W64[35] and rows[n][4] == W64[44 + n], n
+        assert rows[n][3] == W70["W31"] and rows[n][4] == W64[44 + n], n
 
 
 def test_59_the_three_folds_in_agents_and_reuse():
@@ -962,7 +1043,7 @@ def test_59_the_map_adviser_box_row_is_level_and_the_y3172_row_scrolls_on_a_phon
 
 def test_64_every_word_is_on_the_page_and_the_old_names_and_planned_are_gone():
     text = _page_text()
-    for n in range(1, 58):
+    for n in [n for n in range(1, 58) if not (n <= 29 or 32 <= n <= 37)]:  # final order 70 replaced W1 to W29, W32 to W37
         assert json.dumps(W64[n], ensure_ascii=False)[1:-1] in text, n
     std = SECTIONS["standards"]
     std_text = json.dumps(std, ensure_ascii=False)
@@ -978,12 +1059,12 @@ def test_64_every_word_is_on_the_page_and_the_old_names_and_planned_are_gone():
 
 def test_64_the_mapping_table_is_in_plain_words_and_keeps_the_reports_documents():
     blocks = SECTIONS["standards"]["blocks"]
-    assert blocks[1] == {"t": "p", "text": W64[1]}
+    assert blocks[1] == {"t": "p", "text": W70["W2"]}  # final order 70: W2, columns W3, cells W4 to W27
     t = blocks[2]
-    assert t["columns"] == [W64[2], W64[3], W64[4], W64[5]] and len(t["rows"]) == 8
+    assert t["columns"] == _cols70("W3") and len(t["rows"]) == 8
     report = GEN.report_rows()
     for i, row in enumerate(t["rows"]):
-        assert row[:3] == [W64[6 + i], W64[14 + i], W64[22 + i]], i
+        assert row[:3] == [W70[f"W{4 + i}"], W70[f"W{12 + i}"], W70[f"W{20 + i}"]], i
         assert row[3] == (W64[30] if report[i][0] == "PP" else report[i][3]), i  # the report's cell, word for word
     assert blocks[3] == {"t": "p", "text": W64[31]}
     assert blocks[4]["text"].startswith("Of the 13 Readiness 2.0 dimensions") and blocks[5]["t"] == "src"
@@ -995,9 +1076,9 @@ def test_64_the_readiness_rows_say_where_mizan_stands_and_seven_name_who_itu_nam
     t = blocks[i + 2]
     rows = {int(r[0]): r for r in t["rows"]}
     marks = {n: rows[n][3] for n in rows}
-    assert [n for n in rows if marks[n] == W64[35]] == [6, 7, 8, 10, 11]
-    assert [n for n in rows if marks[n] == W64[36]] == [1, 13]
-    assert [n for n in rows if marks[n] == W64[37]] == [2, 3, 4, 5, 9, 12]
+    assert [n for n in rows if marks[n] == W70["W31"]] == [6, 7, 8, 10, 11]  # final order 70: W31 to W33
+    assert [n for n in rows if marks[n] == W70["W32"]] == [1, 13]
+    assert [n for n in rows if marks[n] == W70["W33"]] == [2, 3, 4, 5, 9, 12]
     assert [rows[n][4] for n in range(1, 14)] == [W64[n] for n in range(45, 58)]
     notes = t["notes"]
     assert notes["col"] == 2 and len(notes["rows"]) == 13
@@ -1041,7 +1122,11 @@ def test_67_every_word_is_on_the_page_and_the_old_names_are_gone():
                     "W68", "W72", "W75"}
     cell_words = {"W8", "W9", "W10", "W11", "W12", "W13", "W14", "W41"}
     filled = _filled_67()
+    replaced_70 = {"W3", "W4", "W5", "W6", "W8", "W9", "W10", "W11", "W12", "W13", "W15", "W16", "W17", "W18a", "W20",
+                   "W22", "W23", "W24", "W25", "W26"}  # final order 70 replaced these; pinned gone by test_70_...
     for key, text in W67.items():
+        if key in replaced_70:
+            continue
         if key in column_lines:
             assert set(_cols67(key)) <= columns, key
         elif key == "W20":
@@ -1175,3 +1260,75 @@ def test_68_every_quote_is_still_word_for_word_in_its_text_file():
         except UnicodeDecodeError:
             text = raw.decode("cp1252")  # the IMDA file
         assert re.sub(r"\s+", " ", row[1]) in re.sub(r"\s+", " ", text), n
+
+
+# --- final order 70: the Standards section in first-grade words ---------------------------------------------------
+
+def test_70_the_page_before_the_order_is_todays_page_with_its_words_undone():
+    import subprocess
+    try:
+        old = subprocess.run(["git", "show", f"{PRE_70}:docs/judges/data.js"], cwd=REPO, capture_output=True,
+                             text=True, encoding="utf-8", check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        pytest.skip(f"commit {PRE_70} not in this clone")
+    before = {s["id"]: s for s in json.loads(old[len("window.JUDGES = "):-2])["sections"]}
+    assert list(before) == list(SECTIONS)
+    undone = _undo_70({sid: s["blocks"] for sid, s in SECTIONS.items()})
+    for sid, s in SECTIONS.items():
+        assert undone[sid] == before[sid]["blocks"], sid  # only the lines, names and cells the order names changed
+        for key in ("short", "tiles", "drawing", "lead", "menu"):
+            assert s[key] == before[sid][key], (sid, key)
+        sizes = [len(f["blocks"]) for f in s["folds"]]
+        was = [len(f["blocks"]) for f in before[sid]["folds"]]
+        assert sizes == (was if sid != "standards" else [*was[:4], was[4] - 4]), sid  # "Addressed to ITU": 8 lines to 4
+
+
+def _standards_words() -> tuple[set, set, set]:
+    lines, columns, cells = set(), set(), set()
+    for b in SECTIONS["standards"]["blocks"]:
+        if b["t"] in ("p", "h"):
+            lines.add(b["text"])
+        if b["t"] == "table":
+            columns.update(b["columns"])
+            cells.update(c for r in b["rows"] for c in r)
+    return lines, columns, cells
+
+
+def test_70_every_word_is_on_the_page_and_the_replaced_words_are_gone_from_the_standards_section():
+    lines, columns, cells = _standards_words()
+    for key, text in W70.items():
+        if key in ("W3", "W37"):
+            assert set(_cols70(key)) <= columns, key
+        elif key in ("W29", "W30"):
+            assert text in columns, key
+        elif key == "W49":
+            assert set(_cols70(key)) <= cells, key
+        elif key in _CELLS_70:
+            assert text in cells, key
+        else:
+            assert text in lines, key
+    new = set(lines) | columns | cells
+    old = ([W64[n] for n in range(1, 30)] + [W64[n] for n in range(32, 38)]
+           + list(_LINES_70.values()) + _cols67("W6") + _cols67("W20")
+           + [W67[k] for k in ("W8", "W9", "W10", "W11", "W12", "W13", "W22", "W23", "W24", "W25", "W26")]
+           + _gap_lines_before_70())
+    gone = [x for x in old if x not in set(W70.values()) | {c for k in ("W3", "W37", "W49") for c in _cols70(k)}]
+    assert len(gone) >= 60
+    assert [x for x in gone if x in new] == []
+
+
+def test_70_addressed_to_itu_holds_four_short_lines_and_its_source_line():
+    blocks = SECTIONS["standards"]["blocks"]
+    i = blocks.index({"t": "h", "text": W70["W50"]})
+    assert blocks[i + 1:i + 5] == [{"t": "p", "text": W70[k]} for k in ("W51", "W52", "W53", "W54")]
+    assert blocks[i + 5]["t"] == "src" and blocks[i + 5]["paths"] == ["docs/gaps.md", "onyx/data/gaps.json"]
+    assert len(blocks) == i + 6
+    assert SECTIONS["standards"]["folds"][4]["name"] == W70["W50"]
+    gl = (REPO / "docs" / "gaps.md").read_text(encoding="utf-8")  # W54: the full wording is in our gaps file
+    assert all(x in gl for x in _gap_lines_before_70()[1:]) and "## gap-8:" in gl and "## gap-12:" in gl
+
+
+def test_70_the_order_words_hold_no_forbidden_phrase():
+    for key, text in W70.items():
+        for words in ["Mizan connects", "connected to the database", "our agents", "works in", "72 hours", "perfect"]:
+            assert not re.search(rf"\b{re.escape(words)}\b", text, flags=re.I), (key, words)
