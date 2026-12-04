@@ -74,6 +74,11 @@ STATIC = {"/": ("customer.html", "text/html; charset=utf-8"),
           **{f"/site/fonts/{name}.woff2": (f"../../docs/site/fonts/{name}.woff2", "font/woff2")
              for name in ("IBMPlexSans-Regular", "IBMPlexSans-SemiBold", "IBMPlexSans-Bold", "IBMPlexMono-Regular")}}
 MOVED = {"/judges": "/judges/"}  # final order 44 v2: the one redirect, after the door
+# final order 50 v2: the judges' link. GET /j/<ONYX_JUDGE_KEY> signs a phone in as "Judge N" and lands it on /mizan
+JUDGE_KEY_MIN, JUDGES_MAX = 24, 30
+JUDGE_NAME = "Judge {}"
+JUDGE_LANDING = "/mizan"
+JUDGES_FULL = b"All judge places are taken. Ask the team."
 SECURITY_HEADERS = [("content-security-policy", "default-src 'self'; frame-ancestors 'none'"),
                     ("x-frame-options", "DENY"), ("x-content-type-options", "nosniff"),
                     ("referrer-policy", "no-referrer"), ("x-robots-tag", "noindex, nofollow"),
@@ -108,6 +113,29 @@ def site_passcode() -> str | None:
 
     value = os.environ.get("ONYX_SITE_PASSCODE") or model_mod.read_env(".env").get("ONYX_SITE_PASSCODE")
     return value or None
+
+
+def judge_key() -> str | None:
+    """Final order 50 v2: ONYX_JUDGE_KEY, read as the passcodes are. Never a default, never printed, never logged."""
+    from onyx import model as model_mod
+
+    value = os.environ.get("ONYX_JUDGE_KEY") or model_mod.read_env(".env").get("ONYX_JUDGE_KEY")
+    return value or None
+
+
+def judge_refusal(judges: int, key: str | None, staff: str | None, site: str | None) -> str | None:
+    """Final order 50 v2: why --judges N may not start, in one line, or None. --judges 0 always starts."""
+    if not 0 <= judges <= JUDGES_MAX:
+        return f"--judges must be 0 to {JUDGES_MAX}; not started"
+    if judges == 0:
+        return None
+    if key is None or len(key) < JUDGE_KEY_MIN:
+        return f"--judges needs ONYX_JUDGE_KEY set ({JUDGE_KEY_MIN} characters or more); not started"
+    if key == staff:
+        return "--judges needs ONYX_JUDGE_KEY different from ONYX_STAFF_PASSCODE; not started"
+    if key == site:
+        return "--judges needs ONYX_JUDGE_KEY different from ONYX_SITE_PASSCODE; not started"
+    return None
 
 
 def door_pass(passcode: str) -> str:
@@ -196,11 +224,20 @@ class DoorClosed(Exception):
 
 
 class Moved(Exception):
-    """Final order 44 v2: a fixed redirect (MOVED), answered with an empty body and its Location."""
+    """Final order 44 v2: a fixed redirect (MOVED), answered with an empty body and its Location. Final order 50 v2:
+    the judges' link lands on /mizan with 303 (see other), so no browser keeps the link's answer."""
 
-    def __init__(self, location: str) -> None:
+    def __init__(self, location: str, status: int = 301) -> None:
         super().__init__(location)
-        self.location = location
+        self.location, self.status = location, status
+
+
+class Plain(Exception):
+    """Final order 50 v2: a plain-text reply to the judges' link (a wrong key: 404 and no body; every place taken)."""
+
+    def __init__(self, status: int, body: bytes) -> None:
+        super().__init__(status)
+        self.status, self.body = status, body
 
 
 class App:
@@ -209,8 +246,12 @@ class App:
     def __init__(self, settings: Settings, model_factory: Callable[[], Any] | None = None,
                  build_retriever: Callable[[], Any] = live.live_retriever, passcode: str | None = None,
                  clock: Callable[[], datetime] = utc_now, echo: Callable[[str], None] = lambda line: None,
-                 site_passcode: str | None = None) -> None:
+                 site_passcode: str | None = None, judges: int = 0, judge_key: str | None = None) -> None:
         from onyx import model as model_mod
+
+        refused = judge_refusal(judges, judge_key, passcode, site_passcode)  # final order 50 v2, as the CLI checks
+        if refused is not None:
+            raise ValueError(refused)
 
         self.settings, self.clock, self.echo = settings, clock, echo
         self.passcode = passcode
@@ -219,6 +260,9 @@ class App:
         self.site_wrong: dict[str, list[float]] = {}  # hashed address: times of wrong site passcodes (clock seconds)
         self.site_waiting: dict[str, float] = {}  # hashed address: the door's wait ends at
         self.site_entered: set[tuple[str, str]] = set()  # (hashed address, UTC day): logged once
+        # final order 50 v2: the judges' link; with judges 0 nothing of it exists (no address, no name, no switch)
+        self.judge_key = judge_key if judges else None
+        self.judge_names = tuple(JUDGE_NAME.format(n) for n in range(1, judges + 1))
         self.provider = model_mod.SANDBOX_PROVIDER if settings.mode == "sandbox" else None
         self.price_as = PRICE_MOCK if settings.mode == "mock" else None
         self.model_factory = model_factory or {"mock": model_mod.MockModel, "live": live.live_model,
@@ -244,6 +288,7 @@ class App:
                                    else "none (mock)", "mode": settings.mode, "caps": settings.caps(),
                                    "public": settings.public, "staff_passcode_set": passcode is not None,
                                    "site_passcode_set": site_passcode is not None,
+                                   **({"judges": judges} if judges else {}),  # final order 50 v2
                                    "runs_link": settings.runs_link},
                   "final order 25a: the server started")
         started = time.perf_counter()
@@ -368,7 +413,8 @@ class App:
                                    price_as=self.price_as, provider=self.provider,
                                    spend_cap_usd=self.settings.chat_usd,
                                    one_handover=live.SETTINGS["one_handover"],  # final order 38b: live only
-                                   case_close=live.SETTINGS["case_close"])  # final order 46: live only
+                                   case_close=live.SETTINGS["case_close"],  # final order 46: live only
+                                   guest_staff=self.judge_names)  # final order 50 v2: () unless --judges
         chat = Chat(secrets.token_hex(16), owner, visitor, session, phone, desk=kind == "desk")
         self._snap(chat)
         self.chats[chat.id] = chat
@@ -671,6 +717,46 @@ class App:
             self._log("site_entered", {"visitor": visitor, "by": by},
                       "a visitor passed the site's door (once per address per day)")
 
+    # --- the judges' link (final order 50 v2) ---------------------------------------------------------------------
+
+    def _judge_link(self, given: str, jar: dict[str, str], visitor: str, cookies: list[str]) -> None:
+        """GET /j/<key>, before the door. A wrong key is a wrong try in the door's own counter (five inside 10 minutes
+        from one address: a 10-minute wait, the right key refused too) and a 404 with no body. The right key: a phone
+        holding a live judge session keeps it; else the lowest free judge name gets a staff session made as sign_in
+        makes one, and `judge_signed_in` is logged. Every name held: one plain line, nothing set. A good scan sets the
+        staff cookie and, when the site has a door, the door pass, and lands on /mizan. The key is never logged."""
+        now = self.clock().timestamp()
+        if self.site_waiting.get(visitor, 0) > now:
+            self._log("site_refused", {"why": "waiting", "visitor": visitor, "path": "/j/"},
+                      "five wrong tries inside 10 minutes from this address: it waits 10 minutes")
+            raise DoorClosed(429)
+        if not _same(given.encode("utf-8"), self.judge_key.encode("utf-8")):
+            recent = [t for t in self.site_wrong.get(visitor, []) if now - t < WRONG_WINDOW_S] + [now]
+            self.site_wrong[visitor] = recent
+            self._log("judge_refused", {"why": "wrong key", "visitor": visitor},
+                      "a wrong judges' link; counted in the door's wrong tries")
+            if len(recent) >= WRONG_MAX:
+                self.site_waiting[visitor], self.site_wrong[visitor] = now + WAIT_S, []
+            raise Plain(404, b"")
+        self.site_wrong.pop(visitor, None)
+        mine = self.signed_in(jar.get("onyx_staff"))
+        if mine not in self.judge_names:
+            held = {self.signed_in(token) for token in list(self.staff)}
+            free = next((name for name in self.judge_names if name not in held), None)
+            if free is None:
+                self._log("judge_refused", {"why": "all judge places taken", "visitor": visitor},
+                          "every judge name holds a live session; nothing set")
+                raise Plain(200, JUDGES_FULL)
+            token = secrets.token_urlsafe(32)
+            self.staff[token] = (free, time.monotonic() + STAFF_SECONDS)  # as sign_in makes a staff session
+            cookies.append(self._cookie("onyx_staff", token, STAFF_SECONDS))
+            self._log("judge_signed_in", {"name": free, "visitor": visitor},
+                      "a judge scanned the judges' link and was signed in as staff (final order 50 v2)", actor=free)
+        if self.site_passcode is not None:
+            cookies.append(self._cookie(DOOR_COOKIE, self.door, DOOR_SECONDS, same_site="Lax"))
+            self._entered(visitor, "judges' link")
+        raise Moved(JUDGE_LANDING, 303)
+
     # --- ASGI --------------------------------------------------------------------------------------------------
 
     async def __call__(self, scope: dict[str, Any], receive: Callable, send: Callable) -> None:
@@ -692,9 +778,11 @@ class App:
             status, ctype, body = closed.status, "text/plain; charset=utf-8", DOOR_LINES[closed.status]
             if closed.status == 401:
                 extra.append(("www-authenticate", DOOR_REALM))
-        except Moved as moved:  # final order 44 v2: /judges to /judges/
-            status, ctype, body = 301, "text/plain; charset=utf-8", b""
+        except Moved as moved:  # final order 44 v2: /judges to /judges/; final order 50 v2: the judges' link, 303
+            status, ctype, body = moved.status, "text/plain; charset=utf-8", b""
             extra.append(("location", moved.location))
+        except Plain as plain:  # final order 50 v2
+            status, ctype, body = plain.status, "text/plain; charset=utf-8", plain.body
         except Refusal as refusal:
             status, ctype = refusal.status, "application/json; charset=utf-8"
             body = json.dumps({"notice": refusal.notice, **refusal.extra}, ensure_ascii=False).encode("utf-8")
@@ -720,6 +808,8 @@ class App:
         headers = {k.decode("latin-1").lower(): v.decode("latin-1") for k, v in scope.get("headers", [])}
         jar = _cookies(headers.get("cookie", ""))
         visitor = self._visitor(scope, headers)
+        if method == "GET" and self.judge_key is not None and path.startswith("/j/"):  # final order 50 v2
+            self._judge_link(path[len("/j/"):], jar, visitor, cookies)  # the one path let through the door
         self._door(headers, jar, visitor, cookies)  # final order 41: before everything, static files included
         if method == "GET":
             if path in STATIC:
@@ -948,6 +1038,12 @@ def _cli(args) -> int:
     if public and site == passcode:
         print("--public needs ONYX_SITE_PASSCODE different from ONYX_STAFF_PASSCODE; not started")
         return 2
+    judges = int(getattr(args, "judges", 0))  # final order 50 v2
+    key = judge_key() if judges else None
+    refused = judge_refusal(judges, key, passcode, site)
+    if refused is not None:
+        print(refused)
+        return 2
     chat_usd = float(getattr(args, "chat_usd", live.SPEND_CAP_USD))
     if not 0 < chat_usd <= args.day_usd:
         print(f"--chat-usd must be more than 0 and at most --day-usd ({args.day_usd:g}); not started")
@@ -963,7 +1059,7 @@ def _cli(args) -> int:
               "not started")
         return 2
     try:
-        app = App(settings, passcode=passcode, echo=print, site_passcode=site)
+        app = App(settings, passcode=passcode, echo=print, site_passcode=site, judges=judges, judge_key=key)
     except model_mod.MissingModelKey as missing:
         print(missing)
         return 2
@@ -994,4 +1090,7 @@ def register(subparsers) -> None:
     parser.add_argument("--day-usd", type=float, default=5.0, help="spend per UTC day, whole server, our key")
     parser.add_argument("--chat-usd", type=float, default=live.SPEND_CAP_USD, help="spend per chat, our key")
     parser.add_argument("--runs-link", default=RUNS_LINK, help="the recorded runs page named in a cap notice")
+    parser.add_argument("--judges", type=int, default=0,
+                        help=f"judge places for the judges' link /j/<ONYX_JUDGE_KEY>, 0 to {JUDGES_MAX} (default 0: no "
+                             "link)")
     parser.set_defaults(func=_cli)

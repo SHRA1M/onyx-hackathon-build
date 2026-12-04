@@ -114,6 +114,7 @@ RULED_DIFFERENT = ("authority_hold", "sent_by_code", "gap_sweep", "reply_follows
                    "answer_beside_gap",  # final order 36
                    "one_handover",  # final order 38b
                    "case_close",  # final order 46
+                   "guest_staff",  # final order 50 v2: the judge names, live only, from the server's --judges
                    "prompt",  # final orders 25e, 33: live on care v6.8, every recorded run on v6.6 or earlier
                    "source", "session", "subscriber", "spend_cap_usd", "max_chars", "no_act_cap", "conversation_cap",
                    "provider", "run")
@@ -408,7 +409,8 @@ class LiveSession:
                  deadline_rule_resolve: bool = SETTINGS["deadline_rule_resolve"],
                  agreed_sentences: bool = SETTINGS["agreed_sentences"],
                  answer_beside_gap: bool = SETTINGS["answer_beside_gap"],
-                 one_handover: bool = False, case_close: bool = False) -> None:
+                 one_handover: bool = False, case_close: bool = False,
+                 guest_staff: tuple[str, ...] = ()) -> None:
         """Final order 24, A: the defaults are live_settings(). adviser_reads_reasons follows adviser_reads_all and
         acts_record follows the v6.6 prompt when not set, as before. retriever_name is written on run_start as a
         recorded run writes it (None: not written, for the replay of an older log). provider (B): the Sandbox road; the
@@ -438,6 +440,7 @@ class LiveSession:
         self.staff_names: dict[int, str] = {}  # final order 38b, D: a staff line's display name, beside the chat
         self.staff_has_chat: str | None = None  # final order 38b, B: the person whose reply took the chat
         self.case_close = case_close  # final order 46: a person on shift closes a hand-over or complaint case
+        self.guest_staff = tuple(guest_staff)  # final order 50 v2: names on shift in every chat; no model reads them
         self.preferred_language = record["subscriber"].get("preferred_language")
         self.recorded_languages: list[dict[str, Any]] | None = None  # final order 26, C: set by replay_session only
         self.notes: list[str] = []  # the guard's estimate lines
@@ -493,6 +496,7 @@ class LiveSession:
                                **({"agreed_sentences": True} if agreed_sentences else {}),  # final order 25b-1
                                **({"one_handover": True} if one_handover else {}),  # final order 38b
                                **({"case_close": True} if case_close else {}),  # final order 46
+                               **({"guest_staff": list(self.guest_staff)} if self.guest_staff else {}),  # order 50 v2
                                **({"provider": provider} if provider is not None else {}))
         self._open()
 
@@ -922,7 +926,7 @@ class LiveSession:
     # --- E: a hold that waits for a person ---------------------------------------------------------------------
 
     def on_shift(self) -> tuple[str, ...]:
-        return tuple(self.coordinator.facts.get("human_agents_on_shift") or ())
+        return tuple(self.coordinator.facts.get("human_agents_on_shift") or ()) + self.guest_staff  # order 50 v2
 
     def _find(self, case_id: str) -> Case:
         case = next((c for c in self.cases if c.id == case_id), None)
@@ -1156,6 +1160,7 @@ def replay_session(path: str | Path, into: str | Path, facts_by_code: bool | Non
                           answer_beside_gap=bool(config.get("answer_beside_gap")),  # final order 36
                           one_handover=bool(config.get("one_handover")),  # final order 38b
                           case_close=bool(config.get("case_close")),  # final order 46
+                          guest_staff=tuple(config.get("guest_staff") or ()),  # final order 50 v2
                           **runs.recorded_care_prompt(config, "prompt_version"))
     session.recorded_references = [e["entity_id"] for e in events if e["action"] == "complaint_reference_issued"]
     if session.reply_follows_message:  # final order 26, C: each turn's language from the log, never the masked text

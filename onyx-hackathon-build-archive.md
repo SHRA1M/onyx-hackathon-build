@@ -1950,3 +1950,11 @@ The interim build had stopped at 40 of 63 affected test files (low memory). This
 - Stopped at the fit check (65749a3): on the phone drawing "or answered" (97.6 units) had 70 to 80 free beside the person and 38 units above the head. Fable's stop-1 ruling: words kept; lower rows down up to 70, person sideways up to 15, arrow 5 up to 12. Used 20, 10 left, 12 right; viewBox 410 x 934.
 - PC drawing: "held" down at x 314 left of the person, new arrow up at x 366, two tspans at x 380. Phone: "held" at x 80, new arrow at x 100, label at x 109 above head height. No CSS rule needed.
 - Tests: `test_mizan_page_62.py` 7 passed (LABELS 24, new test 7); `test_fit_screens_65.py` 9 passed with Playwright; after-measure: wide same 3 old touches, upright none. sha256 of server, live, gate equal. Key scan 5 passed twice. Shots `docs/report-back/order66-shots/`. PR #81 into `final`, not merged.
+## 2026-12-04: Order 50 v2, judges' QR link (interim)
+
+- Moved from background: order 62 as changed by 62b DONE 2026-12-04, PR #79 merged into `final` (b1a4bd8); page `/mizan`, the bar's last tab "Evidence" at `/judges/`.
+- Branch `final-judges-link` from `origin/final` 6091fd1. Fit check written before any edit (`docs/report-back/order50/fit-check.md`): the on-shift list reaches no model.
+- Built `onyx/server.py` (judge key, `--judges`, `/j/<key>` before the door, wrong keys in the door's counter), `onyx/live.py` (`guest_staff`), `scripts/make_judge_qr.py`, `tests/test_judges_link_50.py` (14 passed), CHANGELOG and `docs/serve.md` lines, five line numbers in `scripts/build_judges_42.py`.
+- Replay before the edit 131 of 131; gate stops 59; sha256 of 24 protected files equal; 47 affected files 860 passed, 6 Playwright files skipped; phone walk 9 stops, one known `/favicon.ico` 404.
+- Stopped at the context line before the replay after the edit, the Playwright files, the rebuild, key scan and PR. Prints kept in `docs/report-back/order50/prints.md` (`*.log`, `*.txt` are gitignored).
+
