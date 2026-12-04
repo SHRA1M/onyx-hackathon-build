@@ -148,7 +148,9 @@ See "Key scan and PR" at the end.
 
 ## Key scan and PR
 
-(Filled in after the last commit.)
+- Key scan (`tests/test_pipeline_security.py`) after the report-back's commit `27722ea`, before the PR: `5 passed in 31.71s`. It is run once more after this paragraph's own commit, before its push (a file cannot hold the scan of the commit that holds it); that last result is given in the build window's closing message.
+- `origin/final` at `92d55a9` before the push: it is in the branch (`git merge-base --is-ancestor`), no second merge needed.
+- Pushed `final-mizan-page` by explicit refspec. **PR #79 into `final`: https://github.com/SHRA1M/onyx-hackathon-build/pull/79. Not merged.** It waits for Iyas's look.
 
 ## Start line
 
