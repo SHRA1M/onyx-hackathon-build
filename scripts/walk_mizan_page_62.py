@@ -52,7 +52,7 @@ def main() -> int:
         browser = p.chromium.launch(executable_path=str(w.CHROME), ignore_default_args=["--hide-scrollbars"])
         for wd, h in SIZES:
             page = browser.new_page(viewport={"width": wd, "height": h})
-            page.on("console", lambda m: out["console"].append(f"{wd}x{h} {m.type}: {m.text} {m.location.get('url', '')}"))
+            page.on("console", lambda m: out["console"].append(f"{wd}x{h} on {page.url}: {m.type}: {m.text} {m.location.get('url', '')}"))
             page.on("pageerror", lambda e: out["console"].append(f"{wd}x{h} pageerror: {e}"))
             page.goto(args.base + "/mizan", wait_until="networkidle")
             page.evaluate("document.fonts.ready")
@@ -73,8 +73,9 @@ def main() -> int:
             print(f"{wd}x{h}", json.dumps(row), flush=True)
             page.close()
         browser.close()
-    mizan_console = [c for c in out["console"]]
-    print("console messages:", len(mizan_console), json.dumps(mizan_console))
+    mizan_console = [c for c in out["console"] if "/mizan:" in c]
+    print("console messages on /mizan:", len(mizan_console), json.dumps(mizan_console))
+    print("console messages on the other pages:", json.dumps([c for c in out["console"] if "/mizan:" not in c]))
     return 0
 
 
