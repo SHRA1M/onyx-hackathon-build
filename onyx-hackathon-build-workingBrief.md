@@ -1,23 +1,19 @@
 # Working brief: onyx-hackathon-build
 
-Updated 2026-12-04 (Opus, wrap during order 50 v2; worktree `D:\Projects\engineering\onyx-server`, branch `final-judges-link`).
+Updated 2026-12-04 (Opus, order 50 v2 done; worktree `D:\Projects\engineering\onyx-server`, branch `final-judges-link`).
 
 ## Objective
 
-Finish order 50 v2 (the judges' QR link). Interim report: `docs/report-back/2026-12-04-final-order-50-v2-judges-qr-interim.md`.
+None in this worktree. Order 50 v2 is done: PR #82 into `final` waits for Iyas. Report `docs/report-back/2026-12-04-final-order-50-v2-judges-qr.md`.
 
 ## Next moves
 
-1. Run the 6 Playwright page-test files (as `docs/report-back/order48/chunk48.sh`), and the freeze replay (`docs/report-back/order37-suite/replay_check.py`): expect 131 of 131.
-2. Rebuild `docs/judges/` on the code commit (stamp line only), commit; key scan; merge `origin/final` if it moved; push by explicit refspec; PR into `final`, not merged.
-3. Final report-back `docs/report-back/2026-12-04-final-order-50-v2-judges-qr.md`, ending with the QR command for `https://mizan.dp-technologies.net` and `--judges 12` between `//` lines.
-
-## Open questions
-
-1. hq: `/favicon.ico` 404 shows as a console error on every page; the complaint sentence names the account's person even when a judge replies.
+1. hq reads the order 50 v2 report-back (three questions for hq in it).
+2. Iyas merges PR #82; then makes the QR and starts the server with `--judges 12` (the two lines at the end of the report).
+3. Then one session on `final` runs the full suite and the freeze-log replay.
 
 ## Notes
 
 - Python: `D:\Projects\engineering\onyx-hackathon-build\.venv\Scripts\python.exe` by full path, `PYTHONPATH` the worktree. Playwright: `uv run --no-project --python <that python> --with playwright==1.57.0`.
+- `scripts/build_judges_42.py` needs `PYTHONIOENCODING=utf-8` on this console.
 - `*.log` and `*.txt` are gitignored: kept prints go into `.md`.
-- Backslashes: Bash collapses them in heredocs; edit such text with the Edit tool.
