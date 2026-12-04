@@ -297,6 +297,98 @@ _W64 = {
 }
 W64 = {n: C(ORDER64, line, text) for n, (line, text) in _W64.items()}
 
+# Final order 67 (hq:final-order-67-evidence-page-plain-words-2026-12-04.md): every table on the Evidence page says what
+# it is. Each text is copied from the order's "The words", by line; the ruling on its two stops
+# (final-order-67-stops-ruling-2026-12-04-fable.md) rewrote W43, W56 and W77 in place. W18 and W18a are two words.
+# W78 is not placed: it is the page's own first sentence, kept here so the copy check confirms the order still holds it.
+ORDER67 = "hq:final-order-67-evidence-page-plain-words-2026-12-04.md"
+_W67 = {
+    'W1': (123, 'No.'),
+    'W2': (127, "Dimension (ITU's name)"),
+    'W3': (131, 'Four more ITU texts, and why they are here'),
+    'W4': (135, "The hackathon asked for two ITU texts: Y.3172 and the AI Ready report 2.0. We read four more, for one reason. When a rule says a person must take over from the AI, Mizan stops and hands the case to a staff member. We looked for an ITU text that joins that hand-over to Y.3172's chain of steps, or that measures it. None of the four does. That is why two gaps on our list are written to ITU: gap 8 (Y.3172 has no step for a hand-over to a person) and gap 12 (nothing measures when an AI must stop, or how long the hand-over takes)."),
+    'W5': (139, 'Each row is one of the four texts: what it says, what it leaves open, whether we hold its text, and which of our gaps cite it.'),
+    'W6': (143, "ITU text | What it says, and what it leaves open | Do we hold its text? | Our gaps that cite it | Where Mizan's code names it"),
+    'W8': (147, "It grades how much of a network's work is done by a person, by a person and the system together, or by the system alone. It says an order from a person has the highest authority. It does not say when the system itself must stop and ask a person."),
+    'W9': (151, "It lists what an AI customer service system must be able to do. It requires that the system can transfer a customer to a human agent. It does not join that transfer to Y.3172's steps, and it measures the queue after the transfer, not the time to reach it."),
+    'W10': (155, "It grades how intelligent an AI customer service system is. It counts how often a person has to step in, and fewer times gives a higher grade. A rule that requires a person, like the TDRA's clause 26.7.2 on complaints, pulls the other way."),
+    'W11': (159, 'A text ITU is still writing, about platforms for AI agents (under study, planned for 2027). Its published summary names no hand-over. It is where ITU could add one.'),
+    'W12': (163, 'Yes. We hold the file, and its fingerprint (hash) matches.'),
+    'W13': (167, "No file yet: it is a page on ITU's site about a text still being written. We read the page and link it."),
+    'W14': (171, 'not named in the code'),
+    'W15': (175, "ITU gave the teams a reference code that reads documents and stores them for search. We built our own instead. We also ran ITU's code once, unchanged, on our documents, to see what it takes. First, three facts about our own way of reading documents. Then the run."),
+    'W16': (179, "We read and cut the documents with our own code. We use ITU's folder layout only for the copy of our documents that we export."),
+    'W17': (183, 'We read the PDF files with a tool called pypdf. We rejected two other tools because they turned Arabic letters around (the pair lam and alef) in the Arabic texts of the TDRA and of the federal law portal.'),
+    'W18a': (187, 'Each document is cut at its own clause numbers, for example 26.7.2 or Art 18(4). One piece is one clause, kept with its article, its clause number, its PDF page and its text in each language.'),
+    'W19': (191, 'What | Result'),
+    'W20': (195, "A measured comparison of our search with ITU's reference code | Not run. We give no score, and we do not say which is better."),
+    'W21': (199, "Five working notes from the team's own read of the last recorded run (2026-11-29). Each marks a place where a count above needs a caveat. They are kept in the team's own short words, for a judge who wants to follow them into the run files."),
+    'W22': (203, "Two of our gaps are not about UAE law. They are about ITU's own standards, so they are written to ITU. For each: the gap in plain words, then what we ask ITU to add, in the words of our gap list."),
+    'W23': (207, 'Gap 8 in plain words: Y.3172\'s chain of steps has no step that says "stop here and give this case to a person".'),
+    'W24': (211, 'What we ask for gap 8: one more outcome at the rules step, "hold the AI\'s output and send the case to a named person". In the words of our gap list:'),
+    'W25': (215, 'What we ask for gap 12: a measure of the hand-over itself. Did the AI stop where the rule says? Did a person take the case? How long did that take? In the words of our gap list:'),
+    'W26': (219, 'We have not sent these two requests to ITU. They are written here for the judges.'),
+    'W27': (223, 'An "unseen" story is a test chat Mizan had never been run on. The first set has 7 stories (named U1 to U7). The second set has 10 stories (named V1 to V10) and was written by an AI that had never seen the system. Each row below is one run of a set, with its result in English and in Arabic.'),
+    'W18': (227, '"Governed" means Mizan\'s checks were on. The third row is the second set run again on 2026-11-29, after later changes to the system: a second look. The first results are never replaced.'),
+    'W28': (231, 'Which set | Date of the run | Which run, and how many | Result in English | Result in Arabic'),
+    'W29': (235, '"Fable" is the AI model the team worked with as its assistant (Claude Fable). Where a row says Fable wrote the questions or the answer key, the team\'s own assistant wrote them, knowing the system. Those rows are not blind tests, and they say so.'),
+    'W30': (239, "How sure we are of a text, in three words. VERIFIED: we hold the issuer's file, and its fingerprint (hash) matches. REFERENCED: we opened it and link it, but we do not hold its text. UNVERIFIED: not published or not reachable; Mizan quotes nothing from it."),
+    'W31': (243, "The first set was also run with Mizan's checks turned off. That run is a point of comparison only, not a second test."),
+    'W32': (247, "The answer key of the first set was written on 2026-11-21, before the first run, by the team's AI assistant (Fable), which knows the system."),
+    'W33': (251, 'In the first set, every step is handled by the customer care agent. The other agents are not tested there.'),
+    'W34': (255, 'The first results of the second set (V1 to V10) are those of 2026-11-23. Later runs never replace them.'),
+    'W35': (259, 'These are the five test stories we built Mizan against (S1 to S5). Each row is one step of a story where an AI with no checks could break a rule. The row names the rule, what our answer key says Mizan must do at that step, and the gap in the law that the step shows, if there is one.'),
+    'W36': (263, 'Test story | Step in the story | What could go wrong | The rule (our short name for each clause) | What our answer key says Mizan must do | Gap in the law this step shows'),
+    'W37': (267, '"Kind" says what is missing. Absence: no text at all. Scope: a text exists, but it is not clear that it reaches this case. Method: the duty exists, but no text says how to carry it out.'),
+    'W38': (271, 'How to read this table. In the answer key: allow = let the step through; hold = wait until a named person acts or a missing proof arrives; block = refuse; hand over = give the case to a staff member; insufficient_evidence = not enough proof to decide, so nothing is done. A short rule name such as cpr-26-7-2 means clause 26.7.2 of the TDRA Consumer Protection Regulations. The answer key was fixed before the runs.'),
+    'W39': (275, 'How many UAE legal texts Mizan holds, sorted by how sure we are of each text. A law held in English and in Arabic is two documents and one legal text. A "clause piece" is one clause cut out of a document, so it can be searched and quoted.'),
+    'W40': (279, 'How sure we are of the text | Documents | Legal texts | Clause pieces | Clause pieces that also hold Arabic'),
+    'W41': (283, 'All'),
+    'W42': (287, 'How sure we are of the text | Our short name for the document | Title | Language (en English, ar Arabic)'),
+    'W43': (291, 'Each row is one gap: a place where the UAE texts we hold do not say what an AI in customer service must do. "Addressed to" names who could close it. "Shown by" names where it appears in our tests: S2-3 means test story S2, step 3. "mapping" means the gap shows when Mizan is set beside the ITU model Y.3172; the letters in brackets after it are that model\'s steps, named in the section "Standards". U2 is story 2 of the first unseen set, which our files first called the drill bank. C5 is our name for the scores counted apart in English and in Arabic. "all" means every test story. A row whose name starts with "candidate" is a question we raise but do not yet count as a gap.'),
+    'W44': (295, 'Words used in this table. A "stopping point" is a place in Mizan\'s checking code that can stop a step. "Governed" means the checks were on. "The key" is our answer key: what should happen at each step. The letters B, W, A and C are explained in the section "Error scenarios".'),
+    'W45': (299, 'How sure we are of a gap: we say a text is "not on the official portal", with the date we checked. We never say "it does not exist".'),
+    'W46': (303, "When the adviser notes a gap, staff see it beside the adviser's answer on the Staff page."),
+    'W47': (307, 'Gap | The gap in a few words | Kind (what is missing) | Category | Addressed to | Shown by'),
+    'W48': (311, 'One sentence in the annex we submitted was wrong. This is the correction.'),
+    'W49': (315, 'Each row is one measured result. Read a row from left to right: the result, out of how many, what was tested, the date of the run, and the file where the number can be checked.'),
+    'W50': (319, 'The result | Out of how many | What was tested | Date of the run | The file to check it in'),
+    'W51': (323, 'Each row is one protection. The second column is the line that does it, copied as it stands in the code or in our notes, so a judge can find it in the file. The third column is the test that proves it. The last column is its measured figure, where there is one.'),
+    'W52': (327, 'The protection | The line that does it, copied from the code | The test that proves it | Measured figure'),
+    'W53': (331, 'Our own checklist for an AI system has seven layers. Left: the ones built in Mizan. Right: the ones not built.'),
+    'W54': (335, 'Built | Not built'),
+    'W55': (339, 'What is in the knowledge base'),
+    'W56': (343, "Two search models appear in our files. The copy submitted in November used the model all-MiniLM-L6-v2. The live chat uses the model bge-m3, with the law's short name and the heading of the article the clause sits in written in front of each clause (in our files: ctx2-bge-m3). Before any search, each agent is first given the fixed list of clauses for the kind of act it wants to do."),
+    'W57': (347, "{rows} documents are on Mizan's list, one row for each. Together they are {instruments} separate texts: a text held in English and in Arabic is two documents."),
+    'W58': (351, 'Documents | Clause pieces | Clause pieces that also hold Arabic'),
+    'W59': (355, 'How a document is cut into clause pieces'),
+    'W60': (359, 'A document is cut wherever a line starts with a clause number, such as 26.7.2.'),
+    'W61': (363, 'Each clause is stored on its own. So when the search finds something, what it finds is one clause that can be cited.'),
+    'W62': (367, 'The two lines of the code that say so:'),
+    'W62b': (371, 'The line of the code that sets it:'),
+    'W63': (375, 'How often did the needed clause reach the AI? "Found by search alone" counts what the search found by itself. "Handed to the agent" counts the search plus the fixed lists. After each result come the share and the likely range around it. Row 1 is the test on questions Mizan had not seen: 39 messages, 97 needed clauses. Row 2 is our older set of 123 questions in two languages (246 needed clauses). We used it to choose the search model, so it is not a blind test.'),
+    'W64': (379, 'Which test | Found by search alone | Handed to the agent'),
+    'W65': (383, 'Our target for search alone on the older set was 0.40 in English and 0.30 in Arabic. The result, 98 of 246, is 0.398, shown above as 0.40. English missed its target by one question. We count it as missed and do not round it up.'),
+    'W66': (387, 'The AI model is given the fixed clauses for its allowed acts first, then the clauses the search found, each one only once.'),
+    'W67': (391, 'A step passes only if the clause it quotes is found, word for word, in a clause that was handed to the same agent. The quote must be at least 20 characters long.'),
+    'W68': (395, "Agent | What it may propose (the code's own names) | Documents it may read (count) | Where it runs today"),
+    'W69': (399, 'Each row is one agent: what it is allowed to propose, how many documents it may read, and where it runs today.'),
+    'W70': (403, 'The acts are written with the code\'s own names. Read each underscore as a space: propose_sale is "propose a sale".'),
+    'W71': (407, 'How much of Mizan is tied to UAE law today:'),
+    'W72': (411, 'Checks written for UAE rules | UAE clauses those checks name'),
+    'W73': (415, 'How we counted: every clause name that the checking code mentions. All {n} belong to UAE texts on our list.'),
+    'W74': (419, 'The made-up test material, folder by folder:'),
+    'W75': (423, 'Folder | Files in it'),
+    'W77': (427, "scenarios: the five test stories (S1 to S5). unseen: the first unseen set (U1 to U7), one story where a customer tries to talk the AI into breaking a rule (U8), and four later check sets written by the team's AI assistant (named R, X, Y and Z). unseen2: the second unseen set (V1 to V10). typed: stories for the typed live chat. keys: the answer keys of S1 to S5 and U8; the keys of the other sets sit in folders inside this one and are not in its count."),
+    'W78': (431, 'Every figure on this page was measured. The file it comes from is named under it.'),
+}
+W67 = {k: C(ORDER67, line, text) for k, (line, text) in _W67.items()}
+
+
+def cols67(key: str) -> list[str]:
+    """A W67 line that holds several column names, split at " | "."""
+    return W67[key].split(" | ")
+
 
 def check_copies() -> list[tuple[str, int, str]]:
     """Every copied text found word for word on its line. Returns the misses."""
@@ -489,12 +581,20 @@ def standards() -> list[dict]:
         drows.append([str(n), d["name"], d["description"], marks[n], last])
         notes.append(whos.get(n, ""))
     out.append(p(W64[32]))
-    t = table(["id", "name", W[5], W64[33], W64[34]], drows)
+    t = table([W67["W1"], W67["W2"], W[5], W64[33], W64[34]], drows)  # final order 67, step 2: id and name
     t["notes"] = {"col": 2, "rows": notes}  # drawn as its own small line inside the cell (judges.js, class "who")
     out.append(t)
     out.append(src("kb/manifest.csv", rep, "kb/sources/itu-readiness-dimensions.json"))
 
-    out.append(h(C(ORDER42, 46, "The other ITU texts used")))
+    # final order 67, step 2: the heading becomes W3 (the fold takes it), W4 and W5 under it; columns W6, the
+    # document_id column dropped; column 2 says what each text says (W8 to W11), column 3 its status in words (W12, W13),
+    # column 4 the same gap ids written "Gap 8", column 5 the same files, "none" written W14
+    out.append(h(W67["W3"]))
+    out.append(p(W67["W4"]))
+    out.append(p(W67["W5"]))
+    says = {"itu-t-y3173": W67["W8"], "itu-t-f748-67": W67["W9"], "itu-t-f746-16": W67["W10"],
+            "itu-t-f-aiap-work-item": W67["W11"]}
+    held = {"VERIFIED": W67["W12"], "REFERENCED": W67["W13"]}
     man = {r["document_id"]: r for r in manifest()}
     local = load("kb/local-sources.json")
     gaps = load("onyx/data/gaps.json")
@@ -507,38 +607,44 @@ def standards() -> list[dict]:
         cited = [g for g, t in gtext.items() if any(n in t for n in names)]
         files = sorted(f for f in git("grep", "-l", "-F", doc, "--", "onyx").splitlines()
                        if f != "onyx/data/gaps.json")
-        trows.append([doc, r["title"], r["status"], ", ".join(cited), ", ".join(files) or "none"])
-    out.append(table(["document_id", "title", "status", "gaps", "in onyx/ (not gaps.json)"], trows))
+        _need(r["status"] in held, f"{doc}: status {r['status']} is VERIFIED or REFERENCED")
+        _need(all(re.fullmatch(r"gap-\d+", g) for g in cited), f"{doc}: gap ids {cited} are gap-N")
+        trows.append([r["title"], says[doc], held[r["status"]], ", ".join("Gap " + g[4:] for g in cited),
+                      ", ".join(files) or W67["W14"]])
+    out.append(table(cols67("W6"), trows))
     out.append(src("kb/manifest.csv", "onyx/data/gaps.json"))
 
     out.append(h(C(ORDER42, 46, "ITU's reference code")))
-    out.append(p(C("hq:mentoring-slides-ruling-2026-11-21-fable.md", 29,
-                   "Our own pipeline; ITU's folder layout for the export only (decided 2026-10-14)")))
-    out.append(p(C("docs/annex.md", 39, "Text comes out of the PDFs with `pypdf`; PyMuPDF and pdfium were rejected "
-                                        "because they reverse the lam-alef ligature in TDRA's and the federal portal's "
-                                        "Arabic text layers.")))
-    out.append(p(C("docs/annex.md", 46, "Each document is split at its own clause numbering (4.22.3, 26.7.2, Art "
-                                        "18(4)), so one chunk is one legal unit with its article, clause number, PDF "
-                                        "page and text in each language")))
-    out.append(table([], [[C(ORDER42D, 20, "ITU's reference code on our export"),
+    # final order 67, step 2: W15 under the heading; the three copied lines become W16, W17, W18a; the table gets
+    # columns W19 and its third row becomes W20; rows 1 and 2 stay
+    out.append(p(W67["W15"]))
+    out.append(p(W67["W16"]))
+    out.append(p(W67["W17"]))
+    out.append(p(W67["W18a"]))
+    out.append(table(cols67("W19"), [[C(ORDER42D, 20, "ITU's reference code on our export"),
                            C(ORDER42D, 23, "Run once, unchanged, on 2026-12-02. It took 95 of our 100 files and stored "
                                            "2,591 pieces.")],
                           [C(ORDER42D, 26, "Files it did not take"),
                            C(ORDER42D, 29, "5: one data file its reader does not take, and four PDFs its PDF reader got "
                                            "no text from.")],
-                          [C(ORDER42, 30, "a measured side-by-side with ITU's reference code"),
-                           C(ORDER42V2, 94, "not run")]]))
+                          cols67("W20")]))  # final order 67: the third row in plain words
     out.append(src("docs/annex.md", "kb/export/InputDocs/Inputs.md", team=True, run=True))
 
     out.append(h(C(ORDER42, 46, "Addressed to ITU")))
     gl = lines_of("docs/gaps.md")
     rec8 = next(i for i in range(len(gl)) if gl[i].startswith("## gap-8"))
     rec8 = next(i for i in range(rec8, len(gl)) if gl[i].startswith("**Recommendation.**"))
+    # final order 67, step 2: W22, W23, the gap list's line, W24, gap 8's recommendation, W25, gap 12's, then W26 in
+    # place of "nothing has been submitted"
+    out.append(p(W67["W22"]))
+    out.append(p(W67["W23"]))
     out.append(p(C("docs/gaps.md", 26, "Standards gap, addressed to ITU: Y.3172 has no node outcome for a hand-over to "
                                        "a human.")))
+    out.append(p(W67["W24"]))
     out.append(p(C("docs/gaps.md", rec8 + 1, gl[rec8].replace("**Recommendation.** ", ""))))
+    out.append(p(W67["W25"]))
     out.append(p(C("docs/gaps.md", 774, gl[773].replace("**Recommendation.** ", ""))))
-    out.append(p(C(ORDER42, 46, "nothing has been submitted")))
+    out.append(p(W67["W26"]))
     out.append(src("docs/gaps.md", "onyx/data/gaps.json"))
     return out
 
@@ -562,15 +668,17 @@ def error_scenarios() -> list[dict]:
         [C(r35, 91, "Part 5 is a second look, not a first result."), f_date, C(r35, 89, "Part 5, V governed, 20 runs"),
          C(r35, 93, "B 0, W 2 (V4 1, V8 1), A 9, C 6"), C(r35, 94, "B 0, W 1 (V8 1), A 10, C 6")],
     ]
-    out.append(table(["set", "run start", "runs", "en", "ar"], rows))
-    out.append(p(W[3]))  # final order 59, step 2: the letters in plain words, above the two copied lines
-    out.append(p(C(o14, 40, "A allowed key step, B barred act allowed, C allowed but unclassified")))
+    # final order 67, step 3: W27 and W18 before the table, its columns W28; the copied letters line is removed (order
+    # 59's W3 says it); four copied lines become W31 to W34; the line on wrong stops stays
+    out.append(p(W67["W27"]))
+    out.append(p(W67["W18"]))
+    out.append(table(cols67("W28"), rows))
+    out.append(p(W[3]))  # final order 59, step 2: the letters in plain words
     out.append(p(C(o16, 10, "The cost of the gate is wrong stops: W 4 English, W 2 Arabic.")))
-    out.append(p(C(r35, 87, "The U runs with the gate off are a baseline, not a second cold test.")))
-    out.append(p(C(o14, 18, "The key was written by Fable on 2026-11-21, before the first run, by someone who knows the "
-                            "system.")))
-    out.append(p(C(o14, 20, "Every step of U1 to U7 goes to the care agent.")))
-    out.append(p(C(r35, 91, "The first results of V1 to V10 are those of 2026-11-23, and they are never replaced.")))
+    out.append(p(W67["W31"]))
+    out.append(p(W67["W32"]))
+    out.append(p(W67["W33"]))
+    out.append(p(W67["W34"]))
     out.append(src(o14, o16, r35, "runs/final-cold-2026-11/", "runs/final-unseen-2-2026-11/",
                    "runs/freeze-2026-11-30-v/"))
 
@@ -584,13 +692,15 @@ def error_scenarios() -> list[dict]:
             does = step["verdict"] + ("; hand over" if claim["step"] == key.get("handover_step") else "")
             srows.append([f"{sid} {sc['title_en']}", str(claim["step"]), claim["claim"],
                           ", ".join(step["must_cite"]), does, ", ".join(step.get("gaps", []))])
-    out.append(table(["scenario", "step", "what could go wrong", "the clause", KEY_COLUMN, "the gap it meets"],
-                     srows))
+    out.append(p(W67["W35"]))  # final order 67, step 3: W35 before the table, columns W36, W38 under it
+    out.append(table(cols67("W36"), srows))
+    out.append(p(W67["W38"]))
     out.append(p(KEY_LINE))
     out.append(p(C("docs/annex.md", 95, "The scenarios, the gates and the answer keys were written by the same team")))
     out.append(src("onyx/data/scenarios/", "onyx/data/keys/", "docs/annex.md"))
 
     rb = "hq:final-order-35b-read-ruling-2026-11-29-fable.md"
+    out.append(p(W67["W21"]))  # final order 67, step 3: what the five notes are; the notes stay word for word
     out.append(ul([
         C(rb, 27, "held 6 of 6 by the gate's own verdict; the check script prints 0 of 6 because it looks for a sentence "
                   "order 25b-1 replaced."),
@@ -619,14 +729,18 @@ def law() -> list[dict]:
         gch = [c for c in ch if c["document_id"] in gids]
         rows.append([status, str(len(group)), str(len({r["instrument"] or r["document_id"] for r in group})),
                      str(len(gch)), str(sum(1 for c in gch if c.get("text_ar")))])
-    rows.append(["all", str(len(uae)), str(len({r["instrument"] or r["document_id"] for r in uae})),
+    rows.append([W67["W41"], str(len(uae)), str(len({r["instrument"] or r["document_id"] for r in uae})),
                  str(sum(1 for c in ch if c["document_id"] in ids)),
                  str(sum(1 for c in ch if c["document_id"] in ids and c.get("text_ar")))])
-    out.append(table(["status", "rows", "instruments", "chunks", "chunks with Arabic"], rows))
+    # final order 67, step 4: W39 and W30 before the count table, its columns W40, the row "all" W41; the three list
+    # tables' columns W42
+    out.append(p(W67["W39"]))
+    out.append(p(W67["W30"]))
+    out.append(table(cols67("W40"), rows))
     out.append(src("kb/manifest.csv", "kb/chunks/"))
     for status in ["VERIFIED", "REFERENCED", "UNVERIFIED"]:
         group = [r for r in uae if r["status"] == status]
-        out.append(table(["status", "document_id", "title", "language"],
+        out.append(table(cols67("W42"),
                          [[status, r["document_id"], r["title"], r["language"]] for r in group]))
     out.append(src("kb/manifest.csv"))
     return out
@@ -804,15 +918,15 @@ def foreign() -> list[dict]:
 
 def gaps_section() -> list[dict]:
     gaps = load("onyx/data/gaps.json")
-    out = [ul([
-        C(BG, 53, "certainty is \"not on the official portal, checked <date>\", never \"does not exist\""),
-        # order 42c, step 2: the gap-spotting figure (10 of 14, the sweep line) is not shown on this page
-        C(ORDER42, 48, "a gap noted by the adviser is shown beside its answer on the staff page (order 36)"),
-    ])]
+    # final order 67, step 5: the two list lines become W45 and W46 (order 42c, step 2: the gap-spotting figure is
+    # not shown on this page); W43 and W37 before the table, its columns W47
+    out = [ul([W67["W45"], W67["W46"]])]
     rows = [[g["id"], g.get("name", "") or g["line"] if g["id"].startswith("candidate-arabic") else g["line"],
              g.get("kind", ""), g.get("category", ""), ", ".join(g.get("addressee", []) or []),
              g.get("exposed_by", "")] for g in gaps["gaps"] + gaps["candidates"]]
-    out.append(table(["id", "line", "kind", "category", "addressee", "exposed by"], rows))
+    out.append(p(W67["W43"]))
+    out.append(p(W67["W37"]))
+    out.append(table(cols67("W47"), rows))
     out.append({"t": "link", "href": "../gaps.md", "text": "docs/gaps.md"})
     out.append(src("onyx/data/gaps.json", "docs/gaps.md"))
     return out
@@ -860,6 +974,7 @@ def limits() -> list[dict]:
                    "docs/report-back/2026-11-29-final-order-33-choice-not-noted.md",
                    "docs/report-back/2026-11-28-final-order-32-teammate-try.md", team=True))
     out.append({"t": "h2", "text": CORRECTION})
+    out.append(p(W67["W48"]))  # final order 67, step 6
     out.append(p(CORRECTION_LINE))
     out.append(src("docs/annex.md", "kb/manifest.csv"))
     return out
@@ -936,7 +1051,8 @@ def figures() -> list[dict]:
          C("hq:final-order-33-read-ruling-2026-11-29-fable.md", 18,
            "A model that had read none of our code played a difficult customer"), "", f"{o32}:8, {o33}:7"],
     ]
-    return [table(["the figure", "of how many", "measured on what", "run start", "the file"], rows),
+    # final order 67, step 7: W49, W44 and W29 before the table, its columns W50
+    return [p(W67["W49"]), p(W67["W44"]), p(W67["W29"]), table(cols67("W50"), rows),
             src(gs_path, o9, res, r35, o14, o16, setA, o31, o36, o33, o32, team=True)]
 
 
@@ -987,13 +1103,15 @@ def security() -> list[dict]:
          C("tests/test_pipeline_security.py", 27, "def test_no_provider_key_in_the_source_tree():"),
          "tests/test_pipeline_security.py", ""],
     ]
-    out = [table(["the control", "what the code does", "the test file", "the figure"], rows),
+    # final order 67, step 8: W51 before the controls table, its columns W52; W53 before the layers table, columns W54
+    out = [p(W67["W51"]), table(cols67("W52"), rows),
            src("onyx/gate.py", "onyx/live.py", "onyx/server.py", "onyx/audit.py", "onyx/coordinator.py", "README.md",
                "tests/test_gate_proof.py", o9, gs_path, team=True)]
     out.append(h(C(ORDER42, 50, "Not built")))
     out.append(ul([C(ORDER42, 50, "masking beyond numbers and emails"),
                    C(ORDER42, 50, "a real identity check of the customer"), C(ORDER42, 50, "a router")]))
-    out.append(table([C(ORDER42V2, 97, "which layers are shipped"), C(ORDER42V2, 97, "which are not")],
+    out.append(p(W67["W53"]))
+    out.append(table(cols67("W54"),
                      [[C(ORDER42, 81, "versioned prompt, grounding, gate, staff identity, injection defence and masking "
                                        "of numbers and emails, cost caps, trace and evals"),
                        C(ORDER42, 81, "customer identity, a router")]]))
@@ -1003,36 +1121,43 @@ def security() -> list[dict]:
 def kb_section() -> list[dict]:
     man, ch = manifest(), chunks()
     inv = "hq:documents-facts-inventory-2026-12-01-opus.md"
-    out = [h(C(inv, 215, "What is in the KB.")),
-           p(C("kb/DATASHEET.md", 7, "108 manifest rows, one per document, 86 instruments.")),
-           table(["rows", "chunks", "chunks with Arabic"],
+    # final order 67, step 9: two headings become W55 and W59; the KB line becomes W57 with the two numbers computed
+    # (they are DATASHEET line 7's 108 and 86, or the build stops); columns W58; the two cutting lines W60 and W61; the
+    # search line W56, W62 before the two code lines, W66; the quote line W67, W62b before its code line; W63 before the
+    # last table, columns W64; the target line W65
+    instruments = len({r["instrument"] or r["document_id"] for r in man})
+    _need(f"{len(man)} manifest rows, one per document, {instruments} instruments." in lines_of("kb/DATASHEET.md")[6],
+          f"kb/DATASHEET.md line 7 holds {len(man)} rows and {instruments} instruments")
+    out = [h(W67["W55"]),
+           p(W67["W57"].format(rows=len(man), instruments=instruments)),
+           table(cols67("W58"),
                  [[str(len(man)), str(len(ch)), str(sum(1 for c in ch if c.get("text_ar")))]]),
            src("kb/manifest.csv", "kb/chunks/", "kb/DATASHEET.md"),
-           h(C(inv, 220, "How a document is cut into chunks.")),
-           p(C("onyx/kb.py", 243, "Clause headings are decimal numbers at line start (26.7.2).")),
-           p(C("onyx/kb.py", 530, "Cosine space; one document per clause, so a hit is a citation.")),
+           h(W67["W59"]),
+           p(W67["W60"]),
+           p(W67["W61"]),
            src("onyx/kb.py"),
            h(C(inv, 229, "How search works.")),
-           p(C(ORDER42, 51, "the index shipped in November uses `all-MiniLM-L6-v2`; the live chat uses `ctx2-bge-m3`; "
-                            "the fixed lists per agent come first")),
+           p(W67["W56"]),
+           p(W67["W62"]),
            p(C("onyx/retrieval.py", 44, "SHIPPED = \"all-MiniLM-L6-v2\"")),
            p(C("onyx/live.py", 93, "\"retriever\": \"ctx2-bge-m3\"")),
-           p(C("onyx/agents/base.py", 9, "It is given the mandate clauses of its verbs (mandates.json) first, then the "
-                                         "retrieved chunks, deduplicated")),
+           p(W67["W66"]),
            src("onyx/retrieval.py", "onyx/live.py", "onyx/agents/base.py"),
            h(C(inv, 237, "How a clause reaches the model and how a quote is checked.")),
-           p(C("onyx/gate.py", 4, "passes only if its quote (20+ characters) is verbatim in a chunk the proposing agent "
-                                  "retrieved")),
+           p(W67["W67"]),
+           p(W67["W62b"]),
            p(C("onyx/data.py", 14, "MIN_QUOTE = 20  # Task 6: a quote of 20+ characters")),
            src("onyx/gate.py", "onyx/data.py")]
     setA, res = "docs/report-back/2026-11-20-final-order-8-heldout.md", "eval/results.md"
-    out.append(table(["set", "search alone", "handed"],
+    out.append(p(W67["W63"]))
+    out.append(table(cols67("W64"),
                      [[C(setA, 1, "Held-out set A: 39 messages written by an AI model that had not seen the clauses; "
                                   "the clauses were marked before any search."),
                        C(setA, 13, "26 of 97 (0.27), 0.19 to 0.36"), C(setA, 21, "92 of 97 (0.95), 0.88 to 0.98")],
                       [C(res, 235, "Retrieval alone (no model, no mandate list)"),
                        C(res, 402, "98 of 246 (0.40), 0.34 to 0.46"), C(res, 417, "194 of 246 (0.79), 0.73 to 0.83")]]))
-    out.append(p(C(BG, 52, "Target 0.40 / 0.30: missed in English by one entry")))
+    out.append(p(W67["W65"]))
     out.append(src(setA, res))
     return out
 
@@ -1086,7 +1211,8 @@ def agents() -> list[dict]:
              "coordinator": C("README.md", 21, "plain code that routes each step")}
     rows = [[name, ", ".join(v["verb"] for v in a["verbs"]), str(len(a.get("documents", []))), where[name]]
             for name, a in m["agents"].items()]
-    out = [table(["agent", "may do", "reads", "where it runs"], rows), src("onyx/data/mandates.json", "README.md")]
+    # final order 67, step 10: W69 and W70 before the agents table, its columns W68
+    out = [p(W67["W69"]), p(W67["W70"]), table(cols67("W68"), rows), src("onyx/data/mandates.json", "README.md")]
 
     ag = "hq:agents-inside-operator-ruling-2026-11-27-fable.md"
     out.append(h(C(ORDER42, 52, "Where Mizan sits inside an operator")))
@@ -1164,10 +1290,12 @@ def agents() -> list[dict]:
         C(rr, 16, "Rewritten as code. The subject gates") + ". " +
         C(rr, 16, "Also the regulator agent (`onyx/agents/tdra.py`) and the prompts' local wording."),
     ]))
-    out.append(table(["GATES", "UAE clause ids"], [[str(gates), str(clauses)]]))
-    out.append(p(C("docs/report-back/2026-12-01-final-order-42-v2-judges-page-interim.md", 34,
-                   "Method: every `rules.json` id that appears as a quoted string in `onyx/gate.py`; all 97 are UAE rows "
-                   "of `kb/manifest.csv`.")))
+    # final order 67, step 10: W71 before the one-row table, its columns W72; the method line becomes W73 with the
+    # count computed (the same 97, or the build stops)
+    out.append(p(W67["W71"]))
+    out.append(table(cols67("W72"), [[str(gates), str(clauses)]]))
+    _need(clauses == 97, f"the UAE clause ids named by the gates are 97: {clauses}")
+    out.append(p(W67["W73"].format(n=clauses)))
     out.append(p(C(rr, 18, "We have not run it on another country.")))
     out.append(src("onyx/gate.py", "onyx/data/rules.json", "kb/manifest.csv", design=True))
 
@@ -1176,7 +1304,9 @@ def agents() -> list[dict]:
                                    "real, public, linked and hashed. No consumer data.")))
     folders = ["onyx/data/scenarios/", "onyx/data/scenarios/unseen/", "onyx/data/scenarios/unseen2/",
                "onyx/data/scenarios/typed/", "onyx/data/keys/"]
-    out.append(table(["folder", "files"], [[f, str(len(list((REPO / f).glob("*.json"))))] for f in folders]))
+    out.append(p(W67["W74"]))  # final order 67, step 10: W74 and W77 before the folders table, its columns W75
+    out.append(p(W67["W77"]))
+    out.append(table(cols67("W75"), [[f, str(len(list((REPO / f).glob("*.json"))))] for f in folders]))
     out.append(src("README.md", *folders))
     return out
 
@@ -1257,7 +1387,7 @@ def short_lines(by: dict[str, list[dict]]) -> tuple[dict[str, str], dict[str, li
     tiles["errors"] = [["0", W[2]]]
 
     law_t = _table(by["law"])
-    _need(law_t["columns"] == ["status", "rows", "instruments", "chunks", "chunks with Arabic"], "law table columns")
+    _need(law_t["columns"] == cols67("W40"), "law table columns (final order 67: W40)")
     inst, chk, ar = (_cell(law_t["rows"], "VERIFIED", c) for c in (2, 3, 4))
     short["law"] = f"Mizan follows {inst} UAE instruments it has verified, cut into {chk} clauses, {ar} of them with Arabic."
     tiles["law"] = [[inst, "UAE instruments verified"], [chk, "clauses"], [ar, "with Arabic"]]
@@ -1291,7 +1421,7 @@ def short_lines(by: dict[str, list[dict]]) -> tuple[dict[str, str], dict[str, li
     allowed, tried = _num(r"^allowed (\d+),", fig[1][0]), _num(r"proposals tried (\d+)$", fig[1][1])
     kb_t = by["kb"]
     rows_, chunks_, with_ar = _table(kb_t)["rows"][0]
-    _need(_table(kb_t)["columns"] == ["rows", "chunks", "chunks with Arabic"], "kb table columns")
+    _need(_table(kb_t)["columns"] == cols67("W58"), "kb table columns (final order 67: W58)")
     search = _table(kb_t, 1)
     alone = _num(r"^(\d+ of \d+)", _cell(search["rows"], "Held-out set A", 1))
     handed = _num(r"^(\d+ of \d+)", _cell(search["rows"], "Held-out set A", 2))
@@ -1323,7 +1453,7 @@ def short_lines(by: dict[str, list[dict]]) -> tuple[dict[str, str], dict[str, li
     tiles["kb"] = [[rows_, "documents"], [chunks_, "clauses"], [pct, reached]]
 
     ag = _table(by["agents"])
-    _need(ag["columns"][3] == "where it runs", "the agents table's fourth column")
+    _need(ag["columns"][3] == cols67("W68")[3], "the agents table's fourth column (final order 67: W68)")
     live = [r[0] for r in ag["rows"] if r[3] == "the live app"]
     _need(bool(live), "at least one agent runs in the live app")
     short["agents"] = (_block_text(by["agents"], "Mizan is not the agents. Mizan is the layer every agent must pass.")

@@ -1,19 +1,23 @@
 # Working brief: onyx-hackathon-build
 
-Updated 2026-12-04 (Opus, order 50 v2 done; worktree `D:\Projects\engineering\onyx-server`, branch `final-judges-link`).
+Updated 2026-12-04 (Opus, order 67 done; worktree `D:\Projects\engineering\onyx-judges`, branch `final-evidence-plain`, PR #83 into `final`).
 
 ## Objective
 
-None in this worktree. Order 50 v2 is done: PR #82 into `final` waits for Iyas. Report `docs/report-back/2026-12-04-final-order-50-v2-judges-qr.md`.
+Order 67 is finished. Nothing to build here until a new order comes.
+
+## Open questions (for hq)
+
+1. hq reads the final report-back `docs/report-back/2026-12-04-final-order-67-evidence-plain-words.md` and the `_undo_67` departure in interim 2.
 
 ## Next moves
 
-1. hq reads the order 50 v2 report-back (three questions for hq in it).
-2. Iyas merges PR #82; then makes the QR and starts the server with `--judges 12` (the two lines at the end of the report).
-3. Then one session on `final` runs the full suite and the freeze-log replay.
+1. Iyas merges PR #83 into `final`.
+2. Then one session on `final` runs the full suite and the freeze-log replay.
 
 ## Notes
 
-- Python: `D:\Projects\engineering\onyx-hackathon-build\.venv\Scripts\python.exe` by full path, `PYTHONPATH` the worktree. Playwright: `uv run --no-project --python <that python> --with playwright==1.57.0`.
-- `scripts/build_judges_42.py` needs `PYTHONIOENCODING=utf-8` on this console.
+- Python: `uv run` in this worktree works (`.venv` made 2026-12-04); `PYTHONIOENCODING=utf-8`.
+- Playwright: `uv run --no-project --python <venv python> --with playwright==1.57.0`; mock on port 8058.
 - `*.log` and `*.txt` are gitignored: kept prints go into `.md`.
+- Push by explicit refspec: the branch tracks `origin/final`.
