@@ -1,6 +1,6 @@
-# Report-back, INTERIM: final order 65, every page fits its screen (2026-12-04)
+# Report-back: final order 65, every page fits its screen (2026-12-04)
 
-**Interim.** The build, the tests and the PC pixel check are done. Stopped at Iyas's 35% context rule before step 6 (shots), done means 8 to 10 (key scan, merge of `origin/final`, push, PR) and the final report. Nothing in those is started.
+**Final.** Built in two sessions on 2026-12-04. The first did steps 1 to 5 and the PC pixel check, then stopped at the 35% context rule. The second did step 6 (shots), the key scan, the merge of `origin/final`, the push and PR #80.
 
 ## What changed, in five plain lines
 
@@ -12,7 +12,9 @@
 
 ## Branch
 
-`final-fit-screens`. PR #79 was **not** merged into `final`, so the branch was cut from `origin/final-mizan-page` (a731c5a), as the order says. Commits: 5002fcf (step 2), 7074602 (step 3), 2cd75a9 (step 4), 3aaa431 (Evidence page rebuilt once), then this report-back. Not pushed yet.
+`final-fit-screens`. PR #79 was **not** merged into `final` when the build started, so the branch was cut from `origin/final-mizan-page` (a731c5a), as the order says. Commits: 5002fcf (step 2), 7074602 (step 3), 2cd75a9 (step 4), 3aaa431 (Evidence page rebuilt once), 4457638 (interim report-back), 51b2881 (merge of `origin/final`), 670d9ad (step 6 shots), then this report-back.
+
+**PR #80** into `final`: https://github.com/SHRA1M/onyx-hackathon-build/pull/80. Its first line says it was cut from `final-mizan-page`. **Not merged.**
 
 ## Done means: what was run
 
@@ -36,10 +38,13 @@
    - Test edits: only `test_mizan_page_62.py` tests 2 and 4. Old and new are in `docs/report-back/order65/test-edits-62.diff`.
 5. **Evidence page rebuilt once,** on 2cd75a9: `[check] copied texts: 478, not found: 0` (477 before, plus the hint line); `paths named: missing 0`. The `docs/judges/` diff holds `judges.css` (the bar rule and the phone block), `judges.js` (the renderer: column names on the cells, the "cols" class, the map's frame and hint), and `data.js` (the stamp line and `map_hint`). No figure or source text changed.
 6. **PC pixel check** (`docs/report-back/order65/pc-compare.md`): 8 of 10 shots are equal. The 2 Evidence shots differ in one 71 x 12 px strip, the stamp line. A first after-run showed 34 px at the chat bubbles' corners, off by 1 colour level in 255. A second run was equal: this is smoothing noise, not layout.
-7. **Shots: NOT RUN** (step 6). `scripts/shots_fit_screens_65.py --mode phone --out docs/report-back/order65-shots --logs <outside>` takes them.
-8. **Key scan: NOT RUN.**
-9. **Merge of `origin/final`, push, PR: NOT RUN.** The CHANGELOG line is written.
-10. **This file:** interim.
+7. **Shots** (step 6), 18 in `docs/report-back/order65-shots/`, taken on the mock (no model call, no spend) by `scripts/shots_fit_screens_65.py --mode phone`, logs outside the repo. Each line gives the window, sideways scroll and page height. **None scrolls sideways** (0 px in all 18). Console errors: 2, both the known ones (favicon 404, `/staff/api/me` 401); other 0.
+   - `/mizan` top and bottom at 1920 x 1080, 1920 x 945, 1366 x 768, 390 x 844, 360 x 740: `mizan-top-<size>.png`, `mizan-bottom-<size>.png`.
+   - At 390 x 844: `cards-top`, `cards-end`, `chat-en`, `chat-ar`, `staff-case-open`, `adviser-answer`, `evidence-table`, `evidence-map` (each `-390x844.png`).
+   - One script fix: the first run stopped at the Arabic chat. A tab keeps its open chat, so a second chat in the same tab found the cards hidden. The Arabic chat now gets its own tab (`scripts/shots_fit_screens_65.py`, in 670d9ad). No page file changed.
+8. **Key scan** `tests/test_pipeline_security.py` on 670d9ad, after the last code commit, before the PR: **5 passed in 28.01s**. This report-back commit adds only this file.
+9. **Merge of `origin/final`:** it had moved to b1a4bd8 (the merge of PR #79). Merged in as 51b2881. The file tree before and after is the same (d774baed), so no test was rerun. Pushed with `git push origin final-fit-screens:final-fit-screens`. **PR #80** into `final`, not merged. The CHANGELOG line was written in the first session.
+10. **This file:** final.
 
 ## Departures and decisions (no stop was needed)
 
