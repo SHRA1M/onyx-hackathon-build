@@ -965,7 +965,10 @@ def test_64_every_word_is_on_the_page_and_the_old_names_and_planned_are_gone():
         assert json.dumps(W64[n], ensure_ascii=False)[1:-1] in text, n
     std = SECTIONS["standards"]
     std_text = json.dumps(std, ensure_ascii=False)
-    assert "planned" not in std_text and "Planned" not in std_text  # note 16: no row is shown as planned
+    # note 16 is about Mizan's Readiness rows; ITU's F.AIAP line (order 67, W11) may say "planned for 2027".
+    ri = std["blocks"].index({"t": "h", "text": "All 13 Readiness 2.0 dimensions"})
+    readiness_text = json.dumps(std["blocks"][ri:ri + 3], ensure_ascii=False)  # heading, lead line, the table
+    assert "planned" not in readiness_text and "Planned" not in readiness_text  # note 16: no row is shown as planned
     columns = [c for b in std["blocks"] if b["t"] == "table" for c in b["columns"]]
     for old in ["mark", "Documents", "Mizan (requirement)"]:
         assert old not in columns and json.dumps(old) not in std_text, old
