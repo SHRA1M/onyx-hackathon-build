@@ -2489,7 +2489,8 @@ JS = """(function () {
           ls.forEach(function (x) { if (x.col === ci) lk = x; });
           if (lk) {  // final order 49: a document name is a link, the rest plain text; order 71: code buttons too
             var td = el("td");
-            parts(td, lk.rows[ri]);
+            if (lk === b.links) b.links.rows[ri].forEach(function (part) { if (typeof part === "string") inline(td, part); else link(td, part.text, part.url); });
+            else parts(td, lk.rows[ri]);
             tr.appendChild(td);
           } else if (b.notes && ci === b.notes.col && b.notes.rows[ri]) {  // final order 64: who ITU's report names
             var tn = el("td", c); var who = el("span", b.notes.rows[ri]); who.className = "who"; tn.appendChild(who);

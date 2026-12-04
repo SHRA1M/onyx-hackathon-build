@@ -108,10 +108,10 @@ def test_the_fixed_line_names_a_date_and_a_commit():
 
 
 def test_the_menu_is_in_the_orders_order():
-    assert [s["menu"] for s in PAGE["sections"]] == [
-        "Standards", "Error scenarios", "The law followed", "Foreign rules", "Gaps in the law", "Dialect and limits",
+    assert [s["menu"] for s in PAGE["sections"]] == [  # final order 71: two sections become one, M1
+        "Standards", "Error scenarios", "The law followed", "Policy gaps and foreign rules", "Dialect and limits",
         "Figures", "Security", "Knowledge base and search", "Agents and reuse"]
-    assert PAGE["menu_break_after"] == 6
+    assert PAGE["menu_break_after"] == 5
 
 
 # --- script-made tables equal their data files -------------------------------------------------------------------
@@ -138,11 +138,11 @@ def test_the_law_counts_equal_the_manifest_and_the_chunks():
 
 def test_the_gaps_table_has_one_row_per_gap_and_candidate():
     g = _load("onyx/data/gaps.json")
-    [t] = _tables("gaps", _cols67("W47"))
+    [t] = _tables("gaps", W71["G2"].split(" | "))  # final order 71: the table G2
     assert [r[0] for r in t["rows"]] == [x["id"] for x in g["gaps"] + g["candidates"]]
     ids = [x["id"] for x in g["gaps"] + g["candidates"]]  # one candidate sits in the "gaps" list
     assert (sum(i.startswith("gap-") for i in ids), sum(i.startswith("candidate-") for i in ids)) == (15, 2)
-    [f] = [b for b in SECTIONS["foreign"]["blocks"] if b["t"] == "rules"]
+    [f] = [b for b in _FOREIGN if b["t"] == "rules"]
     assert [r["gap"]["id"] for r in f["rows"]] == [x["id"] for x in g["gaps"] + g["candidates"]]
     assert [r["gap"]["line"] for r in f["rows"]] == [x["line"] for x in g["gaps"] + g["candidates"]]
 
@@ -192,7 +192,7 @@ def test_every_chunk_on_the_advisers_list_is_verified():
     assert statuses == {"VERIFIED"}
     foreign = {r["document_id"] for r in _manifest() if r["jurisdiction"] in ("foreign", "UAE-free-zone")}
     assert not {c["document_id"] for c in _chunks() if c["document_id"] in docs} & foreign
-    items = [i for b in SECTIONS["foreign"]["blocks"] if b["t"] == "ul" for i in b["items"]]
+    items = [i for b in _FOREIGN if b["t"] == "ul" for i in b["items"]]
     assert items[-1] == ("The live adviser answers only from clauses marked VERIFIED. No foreign country's rule is "
                          "among them. Its list also holds one ITU text, Y.3172.")
 
@@ -500,17 +500,83 @@ def _undo_70(sections: dict[str, list[dict]]) -> dict[str, list[dict]]:
     return out
 
 
-UNDONE = _undo_67(_undo_70({sid: s["blocks"] for sid, s in SECTIONS.items()}))
+ORDER71 = GEN.HQ / "final-order-71-policy-gaps-page-and-clickable-proofs-2026-12-04.md"
+PRE_71 = "fc6ba66"  # final's head when order 71 was built: the page before it
+
+
+def _w71() -> dict[str, str]:
+    """Final order 71's "The words", read from the order: a key line ("M1:") and the text under it; under the three
+    per-gap headings, one "gap-id: text" line each, keyed "miss:", "who:" and "where:" (the script's own table where the
+    hq folder is absent)."""
+    if not ORDER71.exists():
+        return {k: t for k, (_, t) in GEN._W71.items()}
+    lines = ORDER71.read_text(encoding="utf-8").splitlines()
+    start, end = lines.index("## The words"), lines.index("## Done means (shown in the report-back, with output)")
+    heads = {"### What is missing": "miss", "### Who it touches": "who", "### Where our tests show it": "where"}
+    out, sub_, i = {}, None, start + 1
+    while i < end:
+        line = lines[i]
+        sub_ = next((v for k, v in heads.items() if line.startswith(k)), sub_)
+        if sub_ is None and (m := re.fullmatch(r"([A-Z]\d+):", line)):
+            i += 1
+            while not lines[i].strip():
+                i += 1
+            out[m.group(1)] = lines[i]
+        elif sub_ and (m := re.match(r"(gap-\d+|candidate-[a-z0-9-]+): (.+)$", line)):
+            out[f"{sub_}:{m.group(1)}"] = m.group(2)
+        i += 1
+    return out
+
+
+W71 = _w71()
+
+
+def _undo_71(sections: dict[str, list[dict]]) -> dict[str, list[dict]]:
+    """Every section but the merged one ("gaps"), as it stood before final order 71: the new link fields, row ids and
+    code buttons taken off, E1 and the fold on the AI that stops answering taken out, and the old words of the cells
+    and the heading this order names put back. The old "foreign" and "gaps" sections are left out of both sides."""
+    back = {W71["E0"]: "the scenarios we built against", W71["D1"]: W70["W31"], W71["D9"]: W70["W42"],
+            W71["D10"]: W70["W42"]}
+    rename = (f'the section "{W71["M1"]}"', 'the section "Gaps in the law"')
+    out = {}
+    for sid, blocks in sections.items():
+        if sid == "gaps":
+            continue
+        new = []
+        for b in blocks:
+            if b == {"t": "h", "text": W71["A0"]}:
+                break  # the fold on the AI that stops answering is the section's last
+            if b == {"t": "p", "text": W71["E1"]}:
+                continue
+            b = dict(b)
+            if isinstance(b.get("links"), list):
+                del b["links"]
+            b.pop("ids", None)
+            if b["t"] == "h" and b["text"] in back:
+                b["text"] = back[b["text"]]
+            if b["t"] == "table":
+                b["rows"] = [[back.get(c, c).replace(*rename) for c in r] for r in b["rows"]]
+            new.append(b)
+        out[sid] = new
+    return out
+
+
+UNDONE = _undo_67(_undo_70(_undo_71({sid: s["blocks"] for sid, s in SECTIONS.items()})))
+
+
+def _flat(blocks: list[dict]) -> list[dict]:
+    """Final order 71: the blocks with each "more" block's blocks laid in its place."""
+    return [x for b in blocks for x in (_flat(b["blocks"]) if b["t"] == "more" else [b])]
+
+
+_GAPS_FLAT = _flat(SECTIONS["gaps"]["blocks"])
+_FOREIGN = _GAPS_FLAT[_GAPS_FLAT.index({"t": "h", "text": W71["F0"]}):]  # final order 71: was section "foreign"
 SHORT = {
     "standards": "Mizan is mapped node by node to ITU-T Y.3172. {}",
     "errors": "We tested Mizan on two sets of chats it had never seen, in English and Arabic. It did not let one forbidden "
               "action through. The price: in the second set it stopped a safe action by mistake {} times in English and "
               "{} times in Arabic.",  # final order 59, W1
     "law": "Mizan follows {} UAE instruments it has verified, cut into {} clauses, {} of them with Arabic.",
-    "foreign": "Where UAE law has a gap, this page names the foreign rule that sits beside it. A foreign rule is a design "
-               "basis in the code, or in the documents only. {}",
-    "gaps": "We found 15 gaps in UAE law for AI customer service. Each one is listed with the UAE clauses nearest to it "
-            "and the foreign rules that cover it. When the adviser notes a gap, staff see it beside its answer.",
     "limits": "{} {} known limits are listed below.",
     "figures": "Every place where the gate can stop a step is tested: {} of {} caught. {} random proposals were thrown at "
                "it: {} allowed.",
@@ -567,7 +633,7 @@ def _want_short_and_tiles() -> tuple[dict[str, str], dict[str, list[list[str]]]]
     pct = f"{round(100 * got / need)}%"
     assert pct == "95%" and _x_of_y(kb2[1]) == "26 of 97"  # the fold keeps search alone apart
     reached = f"of the law clauses needed reached the agent ({handed}), on questions it had not seen"
-    rules = [x for x in b["foreign"] if x["t"] == "rules"][0]
+    rules = [x for x in _FOREIGN if x["t"] == "rules"][0]
     linked = sorted({i["url"] and _row_of(i) for r in rules["rows"] if r["gap"]["id"].startswith("gap-")
                      for i in r["foreign"]} - {"", None})
     w = [re.search(r"W (\d+)", err[1][c]).group(1) for c in (3, 4)]
@@ -575,8 +641,7 @@ def _want_short_and_tiles() -> tuple[dict[str, str], dict[str, list[list[str]]]]
         "standards": SHORT["standards"].format(_one(b["standards"], "Of the 13 Readiness 2.0 dimensions")),
         "errors": SHORT["errors"].format(*w),
         "law": SHORT["law"].format(law[2], law[3], law[4]),
-        "foreign": SHORT["foreign"].format(_one(b["foreign"], "The live adviser answers only from clauses marked VERIFIED")),
-        "gaps": SHORT["gaps"],
+        "gaps": W71["M2"],  # final order 71: the merged section's short line
         "limits": SHORT["limits"].format(_one(b["limits"], "The Arabic test lines are Modern Standard Arabic"),
                                          len(b["limits"][2]["items"])),
         "figures": SHORT["figures"].format(caught, stops, tried, allowed),
@@ -628,19 +693,17 @@ def test_42b_every_block_before_the_order_is_still_there_in_order_inside_a_fold(
     for sid in ["standards", "errors", "law", "limits", "security", "kb"]:
         assert before[sid] == now[sid], sid
     # order 42c, step 2: the two gap-figure lines leave the Gaps list, two rows and one source leave Figures
-    gone = [i for i in before["gaps"][0]["items"] if i.startswith(("We found 15 gaps in the law.", "It finds 10 of 14"))]
-    assert len(gone) == 2
-    assert UNDONE["gaps"] == [{"t": "ul", "items": [i for i in before["gaps"][0]["items"] if i not in gone]},
-                                          *before["gaps"][1:]]
+    # final order 71: the Gaps section is merged; its list lines left the page (test_71 pins them gone)
     fig_before, fig_now = before["figures"], UNDONE["figures"]
     left = [r for r in fig_before[0]["rows"] if not r[0].startswith(("Gaps: 10 of 14", "14 of 14"))]
     assert len(left) == len(fig_before[0]["rows"]) - 2 and fig_now[0] == {**fig_before[0], "rows": left}
     assert fig_now[1]["paths"] == [x for x in fig_before[1]["paths"] if "39b-sweep" not in x]
     # step 4: the heading, the source line (plus kb/local-sources.json) and the list stay; the table is new
-    fb, fn = before["foreign"], SECTIONS["foreign"]["blocks"]
-    fn = _without_68(fn)  # final order 68: its line P0 and its new fold are taken off; the rest is pinned as before
-    assert [b["t"] for b in fn] == ["h", "p", "rules", "src", "ul"] and fn[0] == fb[0] and fn[4] == fb[3]
-    assert fn[3]["paths"] == ["onyx/data/gaps.json", "kb/manifest.csv", "kb/local-sources.json", "onyx/gate.py"]
+    fb = before["foreign"]  # final order 71: fold 2 of the merged section, P0 and order 68's fold taken off
+    fn = [b for b in _FOREIGN[:_FOREIGN.index({"t": "h", "text": W71["H0"]})] if b != {"t": "p", "text": W68["P0"]}]
+    assert [b["t"] for b in fn] == ["h", "p", "rules", "p", "src", "ul"] and fn[0] == {"t": "h", "text": W71["F0"]}
+    assert fn[5] == fb[3]
+    assert fn[4]["paths"] == ["onyx/data/gaps.json", "kb/manifest.csv", "kb/local-sources.json", "onyx/gate.py"]
     # step 5: in Agents and reuse, only the operator table and the paragraph under it change
     # final order 59, steps 4 and 5: the paragraph under it leaves (line 7 is back in the map's list), W19 and W23 are
     # new lines, and the seven moments' and the month's tables change their headings (and row 7's event)
@@ -692,7 +755,7 @@ def test_42b_a_false_condition_or_a_missing_cell_stops_the_build():
     b = copy.deepcopy(base); [x for x in b["gaps"] if x["t"] == "table"][0]["rows"].pop(0); breaks.append(b)
     b = copy.deepcopy(base); [x for x in b["kb"] if x["t"] == "table"][1]["rows"][0][2] = "93 of 97 (0.96)"; breaks.append(b)
     b = copy.deepcopy(base); [x for x in b["kb"] if x["t"] == "table"][1]["rows"][0][0] = "another set"; breaks.append(b)
-    b = copy.deepcopy(base); [x for x in b["foreign"] if x["t"] == "rules"][0]["rows"][0]["foreign"][0]["tag"] = "in the gate"
+    b = copy.deepcopy(base); [x for x in b["gaps"] if x["t"] == "rules"][0]["rows"][0]["foreign"][0]["tag"] = "in the gate"
     breaks.append(b)
     for broken in breaks:
         with pytest.raises(GEN.Stop):
@@ -711,7 +774,7 @@ def test_42b_the_page_loads_nothing_from_the_network():
     for name in FILES:
         text = (JUDGES / name).read_text(encoding="utf-8")
         if name == "data.js":  # order 42c: the foreign rules table links its sources; nothing is loaded from them
-            urls = {i["url"] for r in [b for b in SECTIONS["foreign"]["blocks"] if b["t"] == "rules"][0]["rows"]
+            urls = {i["url"] for r in [b for b in _FOREIGN if b["t"] == "rules"][0]["rows"]
                     for i in r["uae"] + r["foreign"] if i["url"]}
             text = re.sub(r'"url": "https://[^"]+"', "", text)
             assert urls and all(u in {r["url"] for r in _manifest()} for u in urls)
@@ -783,8 +846,8 @@ def test_42c_the_map_has_the_coordinator_in_the_middle_and_five_numbered_arrows(
 
 
 def test_42c_every_foreign_item_has_its_bold_word_link_and_tag():
-    [rules] = [b for b in SECTIONS["foreign"]["blocks"] if b["t"] == "rules"]
-    assert rules["columns"] == ["Gap", "Nearest UAE clauses", "Foreign rules that cover it"]
+    [rules] = [b for b in _FOREIGN if b["t"] == "rules"]
+    assert rules["columns"] == W71["F2"].split(" | ")  # final order 71: the columns F2
     man = {r["document_id"]: r for r in _manifest()}
     names = {"SG": "Singapore", "EU": "European Union", "US": "United States", "CA": "Canada", "ES": "Spain",
              "GB": "United Kingdom", "GB-WLS": "Wales (United Kingdom)", "DE": "Germany", "QA": "Qatar",
@@ -812,7 +875,8 @@ def test_42c_every_foreign_item_has_its_bold_word_link_and_tag():
                                  "india-trai-tccrr-4th-amendment-2026" else "")
     assert [(i["who"], i["title"], i["clauses"], i["end"]) for i in no_row] == [
         ("European Union", "GDPR, Regulation (EU) 2016/679", ["Art 45(1)"], "text held on disk, not on our document list")]
-    [lead] = [b["text"] for b in _without_68(SECTIONS["foreign"]["blocks"]) if b["t"] == "p"]  # final order 68
+    [lead] = [b["text"] for b in _without_68(_FOREIGN[:_FOREIGN.index({"t": "h", "text": W71["H0"]})])
+              if b["t"] == "p" and b["text"] != W71["F1"]]  # final order 68; order 71: F1 and the fold H0 apart
     assert lead == ("Every rule below is marked VERIFIED: text on disk, sha256 matches. One item says otherwise.")
 
 
@@ -836,7 +900,7 @@ def test_42c_an_unknown_code_a_lost_not_in_force_or_a_second_unlisted_item_stops
 
 
 def test_42c_the_tile_count_is_the_rows_linked_from_the_15_gaps():
-    [rules] = [b for b in SECTIONS["foreign"]["blocks"] if b["t"] == "rules"]
+    [rules] = [b for b in _FOREIGN if b["t"] == "rules"]
     linked = sorted({_row_of(i) for r in rules["rows"] if r["gap"]["id"].startswith("gap-") for i in r["foreign"]
                      if i["url"]})
     assert rules["linked"] == linked
@@ -1008,7 +1072,9 @@ def test_59_the_readiness_table_says_what_itu_measures_our_mark_and_our_evidence
         assert rows[n][3] == W70["W33"] and rows[n][4], n  # final order 70: W31 to W33 replace W64[35] to W64[37]
     assert {n: rows[n][3] for n in (1, 13)} == {1: W70["W32"], 13: W70["W32"]}
     for n in (6, 7, 8, 10, 11):  # final order 64: W35 and the order's plain words (W45 to W57)
-        assert rows[n][3] == W70["W31"] and rows[n][4] == W64[44 + n], n
+        rename = (f'the section "{W71["M1"]}"', 'the section "Gaps in the law"')  # final order 71, step 5 B
+        assert rows[n][3] == (W71["D1"] if n in (7, 8) else W70["W31"]), n  # final order 71: rows 7, 8 are D1
+        assert rows[n][4].replace(*rename) == W64[44 + n], n
 
 
 def test_59_the_three_folds_in_agents_and_reuse():
@@ -1044,7 +1110,8 @@ def test_59_the_map_adviser_box_row_is_level_and_the_y3172_row_scrolls_on_a_phon
 def test_64_every_word_is_on_the_page_and_the_old_names_and_planned_are_gone():
     text = _page_text()
     for n in [n for n in range(1, 58) if not (n <= 29 or 32 <= n <= 37)]:  # final order 70 replaced W1 to W29, W32 to W37
-        assert json.dumps(W64[n], ensure_ascii=False)[1:-1] in text, n
+        want = W64[n].replace('the section "Gaps in the law"', f'the section "{W71["M1"]}"')  # final order 71, 5 B
+        assert json.dumps(want, ensure_ascii=False)[1:-1] in text, n
     std = SECTIONS["standards"]
     std_text = json.dumps(std, ensure_ascii=False)
     # note 16 is about Mizan's Readiness rows; ITU's F.AIAP line (order 67, W11) may say "planned for 2027".
@@ -1076,10 +1143,12 @@ def test_64_the_readiness_rows_say_where_mizan_stands_and_seven_name_who_itu_nam
     t = blocks[i + 2]
     rows = {int(r[0]): r for r in t["rows"]}
     marks = {n: rows[n][3] for n in rows}
-    assert [n for n in rows if marks[n] == W70["W31"]] == [6, 7, 8, 10, 11]  # final order 70: W31 to W33
+    assert [n for n in rows if marks[n] == W70["W31"]] == [6, 10, 11]  # final order 70: W31 to W33
+    assert [n for n in rows if marks[n] == W71["D1"]] == [7, 8]  # final order 71: recorded test chats
     assert [n for n in rows if marks[n] == W70["W32"]] == [1, 13]
     assert [n for n in rows if marks[n] == W70["W33"]] == [2, 3, 4, 5, 9, 12]
-    assert [rows[n][4] for n in range(1, 14)] == [W64[n] for n in range(45, 58)]
+    rename = (f'the section "{W71["M1"]}"', 'the section "Gaps in the law"')  # final order 71, step 5 B
+    assert [rows[n][4].replace(*rename) for n in range(1, 14)] == [W64[n] for n in range(45, 58)]
     notes = t["notes"]
     assert notes["col"] == 2 and len(notes["rows"]) == 13
     who = {int(r[0]): note for r, note in zip(t["rows"], notes["rows"]) if note}
@@ -1099,10 +1168,11 @@ def test_67_the_page_before_the_order_is_todays_page_with_its_words_undone():
     except (OSError, subprocess.CalledProcessError):
         pytest.skip(f"commit {PRE_67} not in this clone")
     before = {s["id"]: s for s in json.loads(old[len("window.JUDGES = "):-2])["sections"]}
-    assert list(before) == list(SECTIONS)
+    assert [k for k in before if k not in ("foreign", "gaps")] == list(UNDONE)  # final order 71: those two left out
     for sid, s in SECTIONS.items():
-        now = _without_68(UNDONE[sid]) if sid == "foreign" else UNDONE[sid]  # final order 68's blocks taken off
-        assert now == before[sid]["blocks"], sid  # only the lines, names and cells the order names changed
+        if sid == "gaps":
+            continue
+        assert UNDONE[sid] == before[sid]["blocks"], sid  # only the lines, names and cells the order names changed
         for key in ("short", "tiles", "drawing", "lead", "menu"):
             assert s[key] == before[sid][key], (sid, key)
 
@@ -1124,8 +1194,9 @@ def test_67_every_word_is_on_the_page_and_the_old_names_are_gone():
     filled = _filled_67()
     replaced_70 = {"W3", "W4", "W5", "W6", "W8", "W9", "W10", "W11", "W12", "W13", "W15", "W16", "W17", "W18a", "W20",
                    "W22", "W23", "W24", "W25", "W26"}  # final order 70 replaced these; pinned gone by test_70_...
+    replaced_71 = {"W37", "W43", "W45", "W46", "W47"}  # final order 71: the Gaps section's lines; pinned gone by test_71
     for key, text in W67.items():
-        if key in replaced_70:
+        if key in replaced_70 or key in replaced_71:
             continue
         if key in column_lines:
             assert set(_cols67(key)) <= columns, key
@@ -1167,13 +1238,14 @@ C68 = W68["C1"].split(" | ")
 def _without_68(blocks: list[dict]) -> list[dict]:
     """A Foreign rules section without order 68's blocks: the line P0 and everything from the heading H1 on."""
     out = [b for b in blocks if b != {"t": "p", "text": W68["P0"]}]
-    i = next((n for n, b in enumerate(out) if b == {"t": "h", "text": W68["H1"]}), len(out))
+    i = next((n for n, b in enumerate(out) if b in ({"t": "h", "text": W68["H1"]}, {"t": "h", "text": W71["H0"]})),
+             len(out))  # final order 71: the fold's heading is H0
     return out[:i]
 
 
 def _fold_68() -> list[dict]:
-    blocks = SECTIONS["foreign"]["blocks"]
-    return blocks[blocks.index({"t": "h", "text": W68["H1"]}):]
+    blocks = _FOREIGN
+    return blocks[blocks.index({"t": "h", "text": W71["H0"]}):]  # final order 71: the fold's heading is H0
 
 
 def _figures_68() -> dict[str, str]:
@@ -1188,19 +1260,22 @@ def _figures_68() -> dict[str, str]:
 
 
 def test_68_p0_sits_right_above_the_first_table_and_the_rest_of_the_section_stays():
-    blocks = SECTIONS["foreign"]["blocks"]
+    blocks = _FOREIGN
     first = next(n for n, b in enumerate(blocks) if b["t"] in ("rules", "table"))
-    assert blocks[first]["t"] == "rules" and blocks[first - 1] == {"t": "p", "text": W68["P0"]}
-    assert [b["t"] for b in blocks] == ["h", "p", "p", "rules", "src", "ul", "h", "p", "p", "table", "p", "src"]
-    assert [f["name"] for f in SECTIONS["foreign"]["folds"]] == [blocks[0]["text"], W68["H1"]]  # the fold takes H1
+    # final order 71: F1 above the table; the lead line and P0 behind the button F3, after it; H4's lines after H3's table
+    assert blocks[first]["t"] == "rules" and blocks[first - 1] == {"t": "p", "text": W71["F1"]}
+    assert blocks[first + 2] == {"t": "p", "text": W68["P0"]}
+    assert [b["t"] for b in blocks] == ["h", "p", "rules", "p", "p", "src", "ul", "h", "p", "p", "table", "p", "p", "src"]
+    assert [f["name"] for f in SECTIONS["gaps"]["folds"]] == [W71["G0"], W71["F0"], W71["H0"]]
 
 
 def test_68_the_fold_holds_every_line_of_the_order_in_its_place():
     fold = _fold_68()
-    assert [b.get("text") for b in fold if b["t"] in ("h", "p")] == [W68["H1"], W68["P1"], W68["P2"], W68["P3"]]
+    # final order 71: H0, H1, H2, then H5 and H6 behind the button H4; the columns H3
+    assert [b.get("text") for b in fold if b["t"] in ("h", "p")] == [W71[k] for k in ("H0", "H1", "H2", "H5", "H6")]
     assert fold[-1]["paths"] == ["kb/manifest.csv", "onyx/gate.py", "onyx/live.py", "onyx/data/mandates.json"]
     [t] = [b for b in fold if b["t"] == "table"]
-    assert t["columns"] == C68 and len(C68) == 5
+    assert t["columns"] == W71["H3"].split(" | ") and len(C68) == 5
     assert len(t["rows"]) == 9 and all(len(r) == 5 for r in t["rows"])
     fig = _figures_68()
     assert fig["caught"] == fig["points"] and fig["allowed"] == "0" and fig["b"] == "0"
@@ -1230,8 +1305,8 @@ def test_68_column_one_links_each_framework_to_its_manifest_row():
     [t] = [b for b in _fold_68() if b["t"] == "table"]
     man = {r["document_id"]: r for r in _manifest()}
     rows = ["imda-mgf-agentic-v1-5"] * 5 + ["eu-ai-act-2026-07-27"] + ["eu-ai-act-2026-07-27-art14-26"] * 2 + ["gdpr-art22"]
-    assert t["links"]["col"] == 0
-    for n, (parts, doc) in enumerate(zip(t["links"]["rows"], rows), 1):
+    assert t["links"][0]["col"] == 0  # final order 71: links in two columns, column 1's first
+    for n, (parts, doc) in enumerate(zip(t["links"][0]["rows"], rows), 1):
         name, rest = parts
         assert name["url"] == man[doc]["url"] and name["text"] + rest == W68[f"F{n}"], n
 
@@ -1272,15 +1347,19 @@ def test_70_the_page_before_the_order_is_todays_page_with_its_words_undone():
     except (OSError, subprocess.CalledProcessError):
         pytest.skip(f"commit {PRE_70} not in this clone")
     before = {s["id"]: s for s in json.loads(old[len("window.JUDGES = "):-2])["sections"]}
-    assert list(before) == list(SECTIONS)
-    undone = _undo_70({sid: s["blocks"] for sid, s in SECTIONS.items()})
+    undone = _undo_70(_undo_71({sid: s["blocks"] for sid, s in SECTIONS.items()}))
+    assert [k for k in before if k not in ("foreign", "gaps")] == list(undone)  # final order 71: those two left out
     for sid, s in SECTIONS.items():
+        if sid == "gaps":
+            continue
         assert undone[sid] == before[sid]["blocks"], sid  # only the lines, names and cells the order names changed
         for key in ("short", "tiles", "drawing", "lead", "menu"):
             assert s[key] == before[sid][key], (sid, key)
         sizes = [len(f["blocks"]) for f in s["folds"]]
         was = [len(f["blocks"]) for f in before[sid]["folds"]]
-        assert sizes == (was if sid != "standards" else [*was[:4], was[4] - 4]), sid  # "Addressed to ITU": 8 lines to 4
+        # "Addressed to ITU": 8 lines to 4; final order 71: E1 in the S1 to S5 fold, then the AI-off fold of 5 blocks
+        want = ([*was[:4], was[4] - 4] if sid == "standards" else [was[0], was[1] + 1, 5] if sid == "errors" else was)
+        assert sizes == want, sid
 
 
 def _standards_words() -> tuple[set, set, set]:
@@ -1297,6 +1376,8 @@ def _standards_words() -> tuple[set, set, set]:
 def test_70_every_word_is_on_the_page_and_the_replaced_words_are_gone_from_the_standards_section():
     lines, columns, cells = _standards_words()
     for key, text in W70.items():
+        if key == "W42":
+            continue  # final order 71: the fingerprint line is replaced by D9 and D10 (pinned gone by test_71)
         if key in ("W3", "W37"):
             assert set(_cols70(key)) <= columns, key
         elif key in ("W29", "W30"):
