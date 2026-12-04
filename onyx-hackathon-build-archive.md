@@ -1935,3 +1935,10 @@ The interim build had stopped at 40 of 63 affected test files (low memory). This
 - PC shots: two before runs equal after pinning the chat scroll; after run equal except the Evidence stamp (one after run had 34 px of 1-level corner smoothing, the repeat was equal).
 - Stopped at the 35% context rule: shots, key scan, PR left for the next session.
 - Moved from background at this wrap (size limit): Customer cards (orders 56 and 60, in `final` by PR #76): each card PLAN, THE SITUATION, TRY ASKING; each try line a tested message, checked by `tests/test_four_tabs_44.py` test 5. Open for hq: at 1366 x 768 every card hides its TRY ASKING line until scrolled inside. Detail: archive, 2026-12-03.
+
+## 2026-12-04: Order 65 (pages fit their screens), finished
+
+- `origin/final` had moved to b1a4bd8 (merge of PR #79, order 62). Merged into `final-fit-screens` as 51b2881; file tree unchanged (d774baed), so no test rerun.
+- Step 6: 18 shots into `docs/report-back/order65-shots/` on the mock, 0 px sideways in all, console errors only the 2 known ones. First run stopped at the Arabic chat: a tab keeps its open chat, so the cards were hidden; the Arabic chat now opens its own tab (670d9ad, script only).
+- Key scan `tests/test_pipeline_security.py` on 670d9ad: 5 passed.
+- Pushed; PR #80 into `final`, not merged. Report-back turned final (2cf76bd).
