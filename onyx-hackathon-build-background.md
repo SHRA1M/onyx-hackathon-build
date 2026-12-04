@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-12-04 (order 68 built, PR #84 into `final` waits for Iyas).
+Updated 2026-12-04 (order 69 built, PR #86 into `final` waits for Iyas; order 68 merged, 8b5b652).
 
 ## What this is
 
@@ -92,9 +92,8 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 - Site door (order 41 v2, in `final`): with `ONYX_SITE_PASSCODE` set, every request needs the browser's Basic box or the `onyx_door` cookie (HMAC of `onyx-door-v1` keyed by the passcode, 30 days, Lax); 5 wrong in 10 min, 10-min wait; `--public` needs it (8+, not the staff one). Iyas sets it with `scripts/set-site-passcode.ps1 -EnvPath <.env>`; order 54 (in `final`) made `set-model-key.ps1` keep both passcodes and stubbed the cap test, so the 41 v2 hold is lifted.
 - `walk_look_mic` (order 44 v2 stop 3): exit 1 is accepted with exactly 11 A.7d misses (customer en/ar 1-4, staff 1-3); any other miss is a real failure. The adviser desk does not fit a phone (order 50's ruling).
 - Bash on this PC turns a double backslash into one, even in a quoted heredoc: text with backslashes goes through the Write or Edit tool (2026-12-03, a test file got a backspace character).
-- Order 67 (Evidence page plain words): DONE, PR #83 merged into `final` (06fa4f0) on 2026-12-04. Report `docs/report-back/2026-12-04-final-order-67-evidence-plain-words.md`.
-- Order 68 (Foreign rules: line P0 above the first table, and a last fold with a nine-row table on IMDA agentic v1.5, EU AI Act, GDPR 22(3)): BUILT 2026-12-04 after Fable's stop 1 ruling (L8: no storage period "for its log"). Branch `final-frameworks-table`, commit 164d761, PR #84 into `final`, waits for Iyas. Report `docs/report-back/2026-12-04-final-order-68-frameworks-table.md`. Tests strip its blocks with `_without_68` (`tests/test_judges_42.py`); a later Foreign rules order keeps it in step. The IMDA text file is cp1252.
-- Order 65 (pages fit their screens): DONE, PR #80 merged into `final` (6091fd1). Report `docs/report-back/2026-12-04-final-order-65-pages-fit-their-screens.md`. iPhone look needs `--public`, which needs `ONYX_SITE_PASSCODE` (not in this worktree's `.env`); address http://192.168.100.18:8000/mizan.
+- Order 68 (Foreign rules, frameworks table): DONE, PR #84 merged into `final` (8b5b652) on 2026-12-04; wrap PR #85 waits. Since then `tests/test_fit_screens_65.py:404` (expects 19 Evidence tables) fails on `final`: there are 20 (asked hq in order 69's report-back).
+- Order 69 (Mizan icon in bar and tab, `/judges/` tab title "Evidence", `/` answers 303 to `/mizan`, Customer page at `/customer`): BUILT 2026-12-04 with three stops answered by Iyas (303; the bar icon is the one image allowed; phone tab gap 0.6rem). Branch `final-icon-landing`, PR #86 into `final`, waits for Iyas. Report `docs/report-back/2026-12-04-final-order-69-icon-tab-title-landing.md`. Walk and shot scripts open `/customer` now. Phone-size shots need `is_mobile=True` (a desktop scrollbar makes bars wrap); Git Bash needs `MSYS_NO_PATHCONV=1` for a `/customer` argument.
 - Order 66 (return arrow on `/mizan`, with Fable's stop-1 ruling): DONE 2026-12-04, worktree `onyx-pages`, branch `final-return-arrow` from `final` 6091fd1, PR #81 into `final`, not merged. Both drawings: a hold-coloured arrow from "Staff on shift" up to the band, label "released or answered" (24 labels). Phone drawing now 410 x 934 (lower rows +20, person -10 x, arrow 5 +12 x). Report `docs/report-back/2026-12-04-final-order-66-return-arrow-on-mizan.md`.
 - `*.log` and `*.txt` are gitignored: kept prints in `docs/report-back/` are `.md`.
 - The judges' page quotes lines of `onyx/server.py` and `onyx/live.py` by number. An order that adds or removes lines there reruns `scripts/build_judges_42.py`, moves the line numbers where it stops (words unchanged), and commits `docs/judges/` with only the stamp line of `data.js` changed (order 55).
@@ -102,4 +101,4 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Next action
 
-Iyas looks at order 68 (PR #84) and merges or sends changes; hq reads its report-back. Still open: one session on `final` runs the full suite and the freeze-log replay; hq: "the key scan runs last" in a build-window rule list; one A.7d order after 2026-12-09.
+Iyas merges PR #86 (order 69), then deploys it (`bash deploy.sh <merge commit>` in `mizan-demo-host`) and checks the tab, the landing and "Customer" on PC and iPhone. Iyas brings his next change to the next session. hq reads order 69's report-back (two questions). Still open: one session on `final` runs the full suite and the freeze-log replay; hq: "the key scan runs last" in a build-window rule list; one A.7d order after 2026-12-09.
