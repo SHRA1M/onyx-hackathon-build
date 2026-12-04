@@ -1,15 +1,15 @@
 # Working brief: onyx-hackathon-build
 
-Updated 2026-12-04 (Opus, wrap after order 65 done; worktree `D:\Projects\engineering\onyx-pages`, branch `final-fit-screens`).
+Updated 2026-12-04 (Opus, wrap after order 66 done; worktree `D:\Projects\engineering\onyx-pages`, branch `final-return-arrow`).
 
 ## Objective
 
-None in this worktree. Order 65 is done: PR #80 into `final` waits for Iyas's look and merge. Report `docs/report-back/2026-12-04-final-order-65-pages-fit-their-screens.md`.
+None in this worktree. Order 66 is done: PR #81 into `final` waits for Iyas's look at the shots and his merge. Report `docs/report-back/2026-12-04-final-order-66-return-arrow-on-mizan.md`.
 
 ## Next moves
 
-1. hq reads the order 62 and order 65 report-backs.
-2. Iyas looks at PR #80 and merges it.
+1. hq reads the order 66 report-back.
+2. Iyas looks at the shots in `docs/report-back/order66-shots/` and PR #81, and merges it.
 3. Then one session on `final` runs the full suite and the freeze-log replay.
 
 ## Open questions
