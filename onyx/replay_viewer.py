@@ -428,8 +428,10 @@ class Viewer:
         return (f"In this run: {quotes}; Mizan proposed the expected action at {sum(hits.values())} of {len(hits)} key "
                 f"steps; {stop}; it flagged {flagged} of {len(expected)} expected gaps.")
 
-    def render(self, nav: str = "", css: str | None = None) -> str:
-        """nav: a bar above the header (the site's, order Task 25); css: the page's styles."""
+    def render(self, nav: str = "", css: str | None = None, served: bool = False) -> str:
+        """nav: a bar above the header (the site's, order Task 25); css: the page's styles.
+        served (final order 71): the copy the server sends at /replay/, its style and script in their own files, no
+        events block, no link to a markdown file, and the model-down part step by step (Viewer.modeldown())."""
         sections, headlines, picker = [], [], []
         for sid in replay_page.SCENARIOS:
             scenario = data.load_scenario(sid)
@@ -450,17 +452,20 @@ class Viewer:
         sid = name.removesuffix(".md")
         picker.append(f'<button class="pick" data-sid="{sid}">{escape(WHATIF_LABEL)}</button>')
         sections.append(f'<section class="whatif" data-sid="{sid}"><h2>{escape(WHATIF_LABEL)}</h2>\n'
-                        f'<p class="meta"><a href="{name}">{name}</a></p>\n'
-                        f'<pre class="text" dir="auto">{escape(whatif.render(WHATIF_RUN, "gap-1"))}</pre></section>')
+                        + ("" if served else f'<p class="meta"><a href="{name}">{name}</a></p>\n')
+                        + f'<pre class="text" dir="auto">{escape(whatif.render(WHATIF_RUN, "gap-1"))}</pre></section>')
         # Task 29 Part A: the model-down page's text, beside the what-if
         name = modeldown.page_name(WHATIF_RUN)
         sid = name.removesuffix(".md")
         picker.append(f'<button class="pick" data-sid="{sid}">{escape(MODELDOWN_LABEL)}</button>')
-        sections.append(f'<section class="whatif" data-sid="{sid}"><h2>{escape(MODELDOWN_LABEL)}</h2>\n'
-                        f'<p class="meta"><a href="{name}">{name}</a></p>\n'
-                        f'<pre class="text" dir="auto">{escape(modeldown.render(WHATIF_RUN, MODELDOWN_AT))}</pre>'
-                        "</section>")
-        return TEMPLATE.format(css=CSS + CHAT_CSS if css is None else css, js=JS, nav=nav, headlines="\n".join(headlines), picker="\n".join(picker),
+        if served:  # final order 71: the step-by-step part, the same one docs/site/modeldown.html shows
+            sections.append(self.modeldown()[1])
+        else:
+            sections.append(f'<section class="whatif" data-sid="{sid}"><h2>{escape(MODELDOWN_LABEL)}</h2>\n'
+                            f'<p class="meta"><a href="{name}">{name}</a></p>\n'
+                            f'<pre class="text" dir="auto">{escape(modeldown.render(WHATIF_RUN, MODELDOWN_AT))}</pre>'
+                            "</section>")
+        return (SERVED_TEMPLATE if served else TEMPLATE).format(css=CSS + CHAT_CSS if css is None else css, js=JS, nav=nav, headlines="\n".join(headlines), picker="\n".join(picker),
                                sections="\n".join(sections), events=inline_json(self.events), start=escape(START),
                                sahab=escape(SAHAB), top=escape(TOP), play=escape(PLAY))
 
@@ -476,11 +481,21 @@ def render() -> str:
     return Viewer().render()
 
 
+def render_served() -> dict[str, str]:
+    """Final order 71: the served copy, file name to text (index.html, replay.css, replay.js)."""
+    return {"index.html": Viewer(verify=None, register="/judges/").render(served=True),
+            "replay.css": CSS + CHAT_CSS, "replay.js": JS}
+
+
 def write(out: str | Path = OUT.parent) -> Path:
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     page = out / OUT.name
     page.write_text(render(), encoding="utf-8", newline="\n")
+    served = out / SERVED_DIR  # final order 71: the copy /replay/ serves, beside the one-file page
+    served.mkdir(parents=True, exist_ok=True)
+    for name, text in render_served().items():
+        (served / name).write_text(text, encoding="utf-8", newline="\n")
     return page
 
 
@@ -524,6 +539,16 @@ TEMPLATE = """<!doctype html>
 </body>
 </html>
 """
+
+# Final order 71: the served copy's page. The security header allows no inline style or script, so both come from
+# files beside it; the events block is left out (the script never reads it), and so is the link to the verify page.
+SERVED_DIR = "served"
+VERIFY_CLAUSE = '; to check a run\'s log chain yourself: <a href="../site/verify.html">verify</a>.'
+INLINE = ("<style>{css}</style>", '<script type="application/json" id="events">{events}</script>\n<script>{js}</script>',
+          VERIFY_CLAUSE)
+assert all(TEMPLATE.count(part) == 1 for part in INLINE)
+SERVED_TEMPLATE = (TEMPLATE.replace(INLINE[0], '<link rel="stylesheet" href="replay.css">')
+                   .replace(INLINE[1], '<script src="replay.js"></script>').replace(INLINE[2], "."))
 
 JS = """
 (function () {
@@ -594,7 +619,28 @@ JS = """
     }
     else if (ev.key === "Escape") { present(false); }
   });
-  show();
+  // Final order 71: the address ending opens one story at one step: #S2 (step 1), #S2-3 (step 3), #model-down-S2;
+  // anything else shows the cards. The ending is only compared with the stories' own names, never put in a selector.
+  function fromHash() {
+    var h = "", ids = all(".scenario, .whatif").map(function (el) { return el.dataset.sid; }), at, n = 1, m;
+    try { h = decodeURIComponent(window.location.hash.slice(1)); } catch (e) { h = ""; }
+    at = h;
+    m = /^(.+)-(\\d+)$/.exec(h);
+    if (ids.indexOf(h) < 0 && m && ids.indexOf(m[1]) >= 0) { at = m[1]; n = parseInt(m[2], 10); }
+    stop();
+    document.body.classList.remove("present");
+    if (!h || ids.indexOf(at) < 0) { sid = null; index = 0; return false; }
+    sid = at; index = n - 1;
+    return true;
+  }
+  function land() {
+    var found = fromHash(), on;
+    show();
+    on = found && document.querySelector(".scenario.on, .whatif.on");
+    if (on) { on.scrollIntoView(); }
+  }
+  window.addEventListener("hashchange", land);
+  land();
 })();
 """
 

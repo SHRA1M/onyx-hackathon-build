@@ -38,7 +38,7 @@ from onyx import audit, cost, data, live, tools
 
 PAGES = Path(__file__).resolve().parent / "pages"
 PAGE_TEXT = Path(__file__).resolve().parent / "data" / "page_text.json"
-RUNS_LINK = "https://shra1m.github.io/onyx-hackathon-build/site/runs.html"  # README: "See the runs"
+RUNS_LINK = "/replay/"  # final order 71: the replay this server sends (was the GitHub Pages site's runs page)
 BODY_MAX = 8 * 1024  # bytes, refused before the body is read as JSON (part C)
 STAFF_SECONDS = 8 * 3600  # a staff sign-in ends after 8 hours (B.3)
 WRONG_MAX, WRONG_WINDOW_S, WAIT_S = 5, 600, 600  # five wrong passcodes inside 10 minutes: a 10-minute wait (B.6)
@@ -75,10 +75,16 @@ STATIC = {"/customer": ("customer.html", "text/html; charset=utf-8"),  # final o
           "/judges/data.js": ("../../docs/judges/data.js", "text/javascript; charset=utf-8"),
           "/judges/judges.js": ("../../docs/judges/judges.js", "text/javascript; charset=utf-8"),
           **{f"/site/fonts/{name}.woff2": (f"../../docs/site/fonts/{name}.woff2", "font/woff2")
-             for name in ("IBMPlexSans-Regular", "IBMPlexSans-SemiBold", "IBMPlexSans-Bold", "IBMPlexMono-Regular")}}
+             for name in ("IBMPlexSans-Regular", "IBMPlexSans-SemiBold", "IBMPlexSans-Bold", "IBMPlexMono-Regular")},
+          # final order 71: the recorded test chats, the served copy of the replay (style and script in their own
+          # files, so the security header lets them run), one fixed entry per file
+          "/replay/": ("../../docs/replay/served/index.html", "text/html; charset=utf-8"),
+          "/replay/replay.css": ("../../docs/replay/served/replay.css", "text/css; charset=utf-8"),
+          "/replay/replay.js": ("../../docs/replay/served/replay.js", "text/javascript; charset=utf-8")}
 # final order 44 v2: the fixed redirects, after the door, each with its status. Final order 69: the plain address
 # lands on /mizan with 303 (Iyas, 2026-12-04, stop 1), so no browser keeps it for good; /judges keeps its 301
-MOVED = {"/judges": ("/judges/", 301), "/": ("/mizan", 303)}
+MOVED = {"/judges": ("/judges/", 301), "/": ("/mizan", 303),
+         "/replay": ("/replay/", 301)}  # final order 71
 # final order 50 v2: the judges' link. GET /j/<ONYX_JUDGE_KEY> signs a phone in as "Judge N" and lands it on /mizan
 JUDGE_KEY_MIN, JUDGES_MAX = 24, 30
 JUDGE_NAME = "Judge {}"
