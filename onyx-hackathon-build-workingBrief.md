@@ -13,7 +13,7 @@ Order 67 (Evidence page plain words), stopped at its fit check. Waits for Fable'
 
 ## Next moves
 
-1. Fable writes the ruling in `D:\Projects\hq\mizan\ai-for-good-hackathon\`.
+1. Fable writes the ruling in `D:\Projects\hq\mizan\ai-for-good-hackathon\`.
 2. A fresh Opus session here, branch `final-evidence-plain`, builds order 67 with it: re-run fit check item 1 only; the test lines to edit are in the interim (item 5).
 3. Then one session on `final` runs the full suite and the freeze-log replay.
 
