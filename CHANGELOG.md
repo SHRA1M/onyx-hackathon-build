@@ -2,6 +2,10 @@
 
 One entry per fix: date, what broke, what changed.
 
+## 2026-12-04
+
+- Final order 65 (Fable, 2026-12-04; decided by Iyas the same day): on a 1920 px PC `/mizan` read as a narrow column, and on a phone its drawing's labels were about 5 px, text was 20 px, the customer chat showed about 110 px of conversation, "Start the chat" sat five screens down and the Evidence tables broke words in the middle. `/mizan` now grows its drawing to the first view and sets its text in two or three columns; a phone gets an upright drawing (same 23 labels, five arrows), 17 px text, a bar and buttons at least 40 px tall, the Start row at the foot of the window, a chat whose conversation gets the window, Evidence tables as one block per row and the map in a box that slides sideways with one hint line. PC pages unchanged pixel for pixel except `/mizan` and the Evidence stamp line. Files: `onyx/pages/page.css`, `onyx/pages/mizan.html`, `scripts/build_judges_42.py` (then `docs/judges/` rebuilt), `scripts/walk_look_mic.py`, `scripts/walk_four_tabs_44.py`, tests `test_fit_screens_65.py`, `test_mizan_page_62.py`.
+
 ## 2026-12-03
 
 - Final order 62 as changed by 62b (Fable, 2026-12-03; decided by Iyas, parts A.10 and C of his look at 56, 57, 58): the word "Mizan" in the bar opened nothing, and no page showed where Mizan sits inside an operator. New page `/mizan` (`onyx/pages/mizan.html`, a block at the end of `page.css`, one fixed entry in `server.py`): "Mizan inside a telecom operator", one drawing (the TDRA, Sahab Telecom with the gate as a navy band, the customers; five numbered arrows), the five sentences, what Sahab gains, what is built and what is not, a link to Evidence. No script, no style on an element; the security header unchanged. Its own bar already reads Mizan, Customer, Staff, Adviser desk, Evidence. Test: `tests/test_mizan_page_62.py`. The bar on the other four pages waits for PR #75 (62b, change 3).
