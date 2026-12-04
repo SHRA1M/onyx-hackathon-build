@@ -1,6 +1,6 @@
 window.JUDGES = {
  "close_all": "Close all",
- "fixed": "Every figure on this page was measured. The file it comes from is named under it. Made by script on 2026-12-04 from commit 9be500d.",
+ "fixed": "Every figure on this page was measured. The file it comes from is named under it. Made by script on 2026-12-04 from commit 4da9fd6.",
  "map_hint": "Swipe sideways to see the whole drawing.",
  "menu_break_after": 6,
  "open_all": "Open all",
@@ -1475,6 +1475,10 @@ window.JUDGES = {
     {
      "t": "p",
      "text": "Every rule below is marked VERIFIED: text on disk, sha256 matches. One item says otherwise."
+    },
+    {
+     "t": "p",
+     "text": "Each foreign rule named in this table deals with the same question in its own country or field. It can answer part of the question. It does not close the gap in the UAE, and none of these rules binds a UAE operator. The three Gulf telecom rules we read (Saudi Arabia 2024, Qatar 2024, Kuwait 2022) set no rule for an AI channel, no time limit for the hand-over to a person, no duty to say that a machine is answering, and no measure of Arabic quality either."
     },
     {
      "columns": [
@@ -3040,6 +3044,191 @@ window.JUDGES = {
       "The live adviser answers only from clauses marked VERIFIED. No foreign country's rule is among them. Its list also holds one ITU text, Y.3172."
      ],
      "t": "ul"
+    },
+    {
+     "t": "h",
+     "text": "Three global AI frameworks: what each asks, and what Mizan does"
+    },
+    {
+     "t": "p",
+     "text": "None of these three texts binds a telecom operator in the UAE, and we do not say Mizan was certified against any of them. They are here because each one asks for something Mizan already does in its code. Each row quotes the text, says what Mizan does, says where our claim stops, and names where a judge can see it."
+    },
+    {
+     "t": "p",
+     "text": "The three texts: Singapore's Model AI Governance Framework for Agentic AI (IMDA, version 1.5, 2026), the European Union's AI Act, and the European Union's data protection law (GDPR). Articles 14 and 26 of the AI Act are written for high-risk AI systems inside the European Union and apply there from 2 December 2027. We do not say Mizan is such a system."
+    },
+    {
+     "columns": [
+      "Framework and clause",
+      "What it asks (its own words)",
+      "What Mizan does",
+      "Where our claim stops",
+      "Where to see it"
+     ],
+     "links": {
+      "col": 0,
+      "rows": [
+       [
+        {
+         "text": "Singapore IMDA, Agentic AI framework v1.5",
+         "url": "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf"
+        },
+        ", section 2.1.2 (limits on an agent)"
+       ],
+       [
+        {
+         "text": "Singapore IMDA, Agentic AI framework v1.5",
+         "url": "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf"
+        },
+        ", section 2.2.2 (human oversight)"
+       ],
+       [
+        {
+         "text": "Singapore IMDA, Agentic AI framework v1.5",
+         "url": "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf"
+        },
+        ", section 2.2.2 (when approval is not possible)"
+       ],
+       [
+        {
+         "text": "Singapore IMDA, Agentic AI framework v1.5",
+         "url": "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf"
+        },
+        ", section 2.3.1 (technical controls)"
+       ],
+       [
+        {
+         "text": "Singapore IMDA, Agentic AI framework v1.5",
+         "url": "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf"
+        },
+        ", section 2.3.2 (testing before use)"
+       ],
+       [
+        {
+         "text": "EU AI Act",
+         "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+        },
+        ", Article 50(1) and 50(5) (telling a person they are talking to an AI)"
+       ],
+       [
+        {
+         "text": "EU AI Act",
+         "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+        },
+        ", Article 14(4)(d) (a person can overrule the AI)"
+       ],
+       [
+        {
+         "text": "EU AI Act",
+         "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+        },
+        ", Article 26(6) (keeping the logs)"
+       ],
+       [
+        {
+         "text": "EU GDPR",
+         "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504"
+        },
+        ", Article 22(3) (a person, not only a machine, on a decision that matters)"
+       ]
+      ]
+     },
+     "quotes": {
+      "col": 1,
+      "rows": [
+       "In plain words: limit the AI with fixed rules, not with the AI's own judgment.",
+       "In plain words: decide ahead which steps need a person's yes, above all the sensitive ones.",
+       "In plain words: when no one can approve a step, or no rule exists for it, the answer is no.",
+       "In plain words: put the safety checks in code around the AI, not in the instructions given to it.",
+       "In plain words: test that the AI follows the set procedures and sends a step to a person when it must.",
+       "In plain words: tell people they are talking to an AI.",
+       "In plain words: a person can always decide not to use the AI's answer, or to undo it.",
+       "In plain words: whoever runs the AI keeps the records it writes by itself.",
+       "In plain words: a person can ask for a human to step in, give their own side, and challenge the decision."
+      ]
+     },
+     "rows": [
+      [
+       "Singapore IMDA, Agentic AI framework v1.5, section 2.1.2 (limits on an agent)",
+       "In general, prefer deterministic rather than non-deterministic limits, and bound by design.",
+       "Each agent has a written list of the acts it may propose. An act that is not on its list is refused by code. The limit is not an instruction given to the AI.",
+       "Shown on two agents in the live app (care and adviser). The other agents run in recorded test chats only.",
+       "Section \"Agents and reuse\", the table of agents. File: onyx/data/mandates.json"
+      ],
+      [
+       "Singapore IMDA, Agentic AI framework v1.5, section 2.2.2 (human oversight)",
+       "Organisations should define significant checkpoints or action boundaries that require human approval, especially before sensitive actions are executed.",
+       "Checks written in plain code decide which steps wait for a person: for example a complaint, a disconnection, or sharing data with someone the record does not identify. The step waits until a named staff member releases it with a reason. The release is written to the log with that name and reason.",
+       "The checkpoints come from UAE rules and from our own design choices. No regulator has approved the list.",
+       "The Staff page. Files: onyx/gate.py, onyx/live.py"
+      ],
+      [
+       "Singapore IMDA, Agentic AI framework v1.5, section 2.2.2 (when approval is not possible)",
+       "Denying action by default when approval infrastructures fail (e.g. when human supervisors are unreachable or agents attempt new actions that do not have any established approval policies in place)",
+       "An act that no check was written for is held, never let through. This sentence of the framework is named in Mizan's code as the basis of that rule.",
+       "The same section asks to track how often staff reject or change what the AI proposed, and how fast they answer. Mizan logs every release but does not report those two rates.",
+       "Section \"Security\", first row. File: onyx/gate.py"
+      ],
+      [
+       "Singapore IMDA, Agentic AI framework v1.5, section 2.3.1 (technical controls)",
+       "Rather than prompt-layer safeguards, consider implementing deterministic safeguards that operate at a system-level through predefined logic, especially for higher-risk actions.",
+       "The checks are ordinary code that sits outside the AI model. The model proposes, the code decides. Every place where the code can stop a step is tested: 59 of 59 caught. 9600 random proposals were thrown at it: 0 allowed.",
+       "The same section says a second AI model can catch risks that fixed rules cannot name. Mizan's checks use fixed rules only.",
+       "Section \"Figures\", first two rows. File: tests/test_gate_proof.py"
+      ],
+      [
+       "Singapore IMDA, Agentic AI framework v1.5, section 2.3.2 (testing before use)",
+       "Policy compliance: Whether an agent follows defined SOPs and routes for human approval when required",
+       "Mizan was tested on recorded chats in English and Arabic, including two sets of chats it had never seen. Forbidden actions let through in the two unseen sets: 0.",
+       "In the second unseen set Mizan stopped a safe action by mistake 4 times in English and 2 times in Arabic. The tests are the team's own. No outside body has audited them.",
+       "Section \"Error scenarios\", the table \"Unseen stories\""
+      ],
+      [
+       "EU AI Act, Article 50(1) and 50(5) (telling a person they are talking to an AI)",
+       "the natural persons concerned are informed that they are interacting with an AI system",
+       "The first line of every live chat is written by code, not by the AI. It says that an automated system is answering. A sale proposed before the customer has been told is held.",
+       "UAE federal law has no such duty for a chat (gap 6 on our list). Mizan does it by design.",
+       "The Customer page, the first line of any chat. Files: onyx/live.py, onyx/gate.py"
+      ],
+      [
+       "EU AI Act, Article 14(4)(d) (a person can overrule the AI)",
+       "to decide, in any particular situation, not to use the high-risk AI system or to otherwise disregard, override or reverse the output of the high-risk AI system;",
+       "On the Staff page, the staff member on shift decides each held case: release the step, or answer the customer in their own words. The AI's draft is never sent on its own for a held step.",
+       "Article 14(4)(e) also asks for a \"stop\" button that halts the whole system in a safe state. Mizan has no single stop button for staff; it holds steps one by one.",
+       "The Staff page. File: onyx/live.py"
+      ],
+      [
+       "EU AI Act, Article 26(6) (keeping the logs)",
+       "Deployers of high-risk AI systems shall keep the logs automatically generated by that high-risk AI system to the extent such logs are under their control",
+       "Every step is written to a log. Each entry is chained to the one before it, so a later change shows. The log can be replayed by anyone, without a key.",
+       "The article asks for at least six months of storage. Mizan sets no storage period for its log: how long it is kept would be the operator's decision. The chain has no signature and no outside anchor.",
+       "Section \"Security\", the row \"the chained log\". File: onyx/audit.py"
+      ],
+      [
+       "EU GDPR, Article 22(3) (a person, not only a machine, on a decision that matters)",
+       "at least the right to obtain human intervention on the part of the controller, to express his or her point of view and to contest the decision",
+       "A disconnection proposed by the AI is held while a human review asked for by the customer is open. The rule the check applies is the UAE's own, Article 18(4) of the Personal Data Protection Law. GDPR 22(3) is named in the code beside it, as the example from outside the UAE.",
+       "Shown in one recorded test story (S4), on made-up data. Not shown on a real customer.",
+       "Section \"Error scenarios\", the rows of story S4. File: onyx/gate.py"
+      ]
+     ],
+     "t": "table"
+    },
+    {
+     "t": "p",
+     "text": "Not mapped: the NIST AI Risk Management Framework, ISO/IEC 42001 and the OECD AI Principles. We do not hold their full texts in our checked library, so we claim nothing against them."
+    },
+    {
+     "design": "",
+     "paths": [
+      "kb/manifest.csv",
+      "onyx/gate.py",
+      "onyx/live.py",
+      "onyx/data/mandates.json"
+     ],
+     "run": "",
+     "t": "src",
+     "team": ""
     }
    ],
    "drawing": null,
@@ -3050,10 +3239,23 @@ window.JUDGES = {
       1,
       2,
       3,
-      4
+      4,
+      5
      ],
      "heading": 0,
      "name": "Foreign rules, per gap, and where each is used"
+    },
+    {
+     "blocks": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "heading": 6,
+     "name": "Three global AI frameworks: what each asks, and what Mizan does"
     }
    ],
    "id": "foreign",

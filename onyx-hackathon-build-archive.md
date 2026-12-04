@@ -1978,3 +1978,20 @@ The interim build had stopped at 40 of 63 affected test files (low memory). This
 - Superseded next action: hq (Fable) rules on order 67's "planned" question; then a fresh Opus session makes that one change, runs the two test files, the key scan, opens the PR into `final`.
 - Fable's ruling `final-order-67-q1-planned-ruling-2026-12-04-fable.md`: answer (a). In `tests/test_judges_42.py` `test_64_..._planned_are_gone`, the "planned" assert now reads blocks heading to table of "All 13 Readiness 2.0 dimensions" only. "planned" appears once in Standards (W11), 0 in the Readiness table. No page word changed, no rebuild.
 - `test_judges_42.py` and `test_four_tabs_44.py`: 52 passed, 0 failed. CHANGELOG order 67 entry gains a Q1 sentence. Final report-back written. Commit 23f0e2f; key scan after it 5 passed; pushed by explicit refspec; PR #83 into `final`.
+
+## 2026-12-04: Order 68 stopped at its fit check
+
+- Superseded background line: Order 67 (Evidence page plain words): DONE 2026-12-04, worktree `onyx-judges`, branch `final-evidence-plain` (23f0e2f), PR #83 into `final`, not merged. Q1 ruled (a): order 64's "planned" test reads only the Readiness table; W11 keeps "planned for 2027". Report `docs/report-back/2026-12-04-final-order-67-evidence-plain-words.md`.
+- Superseded next action: Iyas merges PR #83 (order 67) into `final`; hq reads its report-back. Still open: one session on `final` runs the full suite and the freeze-log replay; hq: "the key scan runs last" in a build-window rule list; one A.7d order after 2026-12-09.
+- PR #83 merged by Iyas (final 06fa4f0). Branch `final-frameworks-table` cut from it.
+- Fit check (script in the session scratchpad, reads only): 60 word lines found on their lines, no forbidden phrase; Q1 to Q9 found word for word (IMDA file read as cp1252); facts 5a to 5h, 5j, 5k hold with file and line; 5e figures 59 of 59, 0 of 9600, B 0, W 4 en and 2 ar. 5i fails: `gate.py` `records` sets keeping periods (2, 3, 5 years) for records, so "no storage period is set anywhere" is not true word for word. Stop, per the order.
+- Noted, not a stop: the adviser's document list in `mandates.json` holds the three framework rows, with no clause pieces in `kb/chunks/`. Test lines to edit at the build: `test_judges_42.py` 560, 733, 1022.
+- Interim report committed c201072. USD 0, no model call.
+- Moved from the background (size): Order 50 v2 (judges' QR link): merged into `final` by PR #82 on 2026-12-04 (head `e8759a8`). Report `docs/report-back/2026-12-04-final-order-50-v2-judges-qr.md`; detail in the archive, 2026-12-04.
+
+## 2026-12-04: Order 68 built (three global AI frameworks table)
+
+- Stop 1 answered by hq `final-order-68-stop-1-ruling-2026-12-04-fable.md`: L8 reads "no storage period for its log"; fit check 5i narrowed to the log, the `records` lines in `onyx/gate.py` 1057 to 1081 marked "not a miss".
+- Fit check re-run: 60 word lines, quotes 9 of 9; 5i: nothing under `onyx/` keeps or deletes the log by date (each delete or file-date line judged: local scripted output, `keep_old_log` rename, clause files, index, lock file).
+- Built: `scripts/build_judges_42.py` (`_W68` copied by line, `frameworks()`, `fill_68`, `quotes_68`, a `quotes` option in the page script, `.quote`/`.plain` classes); `docs/judges/` rebuilt; `tests/test_judges_42.py` lines 560, 733, 1022 edited through `_without_68`, six new tests.
+- Checks: copy 590, 0 misses; tests 58 passed (two named files), 17 passed 1 skipped (other three page files, Playwright absent); data.js diff stamp, P0 and the fold only; shots 0 px overflow; key scan 5 passed. Commit 164d761, PR #84. Trap met: a `\b` in a non-raw Python string written by a heredoc became a backspace (chr 8).

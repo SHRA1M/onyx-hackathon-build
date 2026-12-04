@@ -390,6 +390,128 @@ def cols67(key: str) -> list[str]:
     return W67[key].split(" | ")
 
 
+# Final order 68 (hq:final-order-68-global-frameworks-table-2026-12-04.md): one table that sets Mizan beside three
+# global AI frameworks, as the last fold of "Foreign rules", and the line P0 right above that section's first table.
+# Each text is copied from the order's "The words", by line; the stop 1 ruling
+# (final-order-68-stop-1-ruling-2026-12-04-fable.md) rewrote L8 in place. M4, M5 and L5 hold figures in braces, filled
+# from the page's own Figures and Error scenarios tables (fill_68), never typed.
+ORDER68 = "hq:final-order-68-global-frameworks-table-2026-12-04.md"
+_W68 = {
+    'P0': (79, 'Each foreign rule named in this table deals with the same question in its own country or field. It can answer part of the question. It does not close the gap in the UAE, and none of these rules binds a UAE operator. The three Gulf telecom rules we read (Saudi Arabia 2024, Qatar 2024, Kuwait 2022) set no rule for an AI channel, no time limit for the hand-over to a person, no duty to say that a machine is answering, and no measure of Arabic quality either.'),
+    'H1': (83, 'Three global AI frameworks: what each asks, and what Mizan does'),
+    'P1': (87, 'None of these three texts binds a telecom operator in the UAE, and we do not say Mizan was certified against any of them. They are here because each one asks for something Mizan already does in its code. Each row quotes the text, says what Mizan does, says where our claim stops, and names where a judge can see it.'),
+    'P2': (91, "The three texts: Singapore's Model AI Governance Framework for Agentic AI (IMDA, version 1.5, 2026), the European Union's AI Act, and the European Union's data protection law (GDPR). Articles 14 and 26 of the AI Act are written for high-risk AI systems inside the European Union and apply there from 2 December 2027. We do not say Mizan is such a system."),
+    'C1': (95, 'Framework and clause | What it asks (its own words) | What Mizan does | Where our claim stops | Where to see it'),
+    'P3': (99, 'Not mapped: the NIST AI Risk Management Framework, ISO/IEC 42001 and the OECD AI Principles. We do not hold their full texts in our checked library, so we claim nothing against them.'),
+    'F1': (103, 'Singapore IMDA, Agentic AI framework v1.5, section 2.1.2 (limits on an agent)'),
+    'Q1': (107, 'In general, prefer deterministic rather than non-deterministic limits, and bound by design.'),
+    'X1': (111, "In plain words: limit the AI with fixed rules, not with the AI's own judgment."),
+    'M1': (115, 'Each agent has a written list of the acts it may propose. An act that is not on its list is refused by code. The limit is not an instruction given to the AI.'),
+    'L1': (119, 'Shown on two agents in the live app (care and adviser). The other agents run in recorded test chats only.'),
+    'S1': (123, 'Section "Agents and reuse", the table of agents. File: onyx/data/mandates.json'),
+    'F2': (127, 'Singapore IMDA, Agentic AI framework v1.5, section 2.2.2 (human oversight)'),
+    'Q2': (131, 'Organisations should define significant checkpoints or action boundaries that require human approval, especially before sensitive actions are executed.'),
+    'X2': (135, "In plain words: decide ahead which steps need a person's yes, above all the sensitive ones."),
+    'M2': (139, 'Checks written in plain code decide which steps wait for a person: for example a complaint, a disconnection, or sharing data with someone the record does not identify. The step waits until a named staff member releases it with a reason. The release is written to the log with that name and reason.'),
+    'L2': (143, 'The checkpoints come from UAE rules and from our own design choices. No regulator has approved the list.'),
+    'S2': (147, 'The Staff page. Files: onyx/gate.py, onyx/live.py'),
+    'F3': (151, 'Singapore IMDA, Agentic AI framework v1.5, section 2.2.2 (when approval is not possible)'),
+    'Q3': (155, 'Denying action by default when approval infrastructures fail (e.g. when human supervisors are unreachable or agents attempt new actions that do not have any established approval policies in place)'),
+    'X3': (159, 'In plain words: when no one can approve a step, or no rule exists for it, the answer is no.'),
+    'M3': (163, "An act that no check was written for is held, never let through. This sentence of the framework is named in Mizan's code as the basis of that rule."),
+    'L3': (167, 'The same section asks to track how often staff reject or change what the AI proposed, and how fast they answer. Mizan logs every release but does not report those two rates.'),
+    'S3': (171, 'Section "Security", first row. File: onyx/gate.py'),
+    'F4': (175, 'Singapore IMDA, Agentic AI framework v1.5, section 2.3.1 (technical controls)'),
+    'Q4': (179, 'Rather than prompt-layer safeguards, consider implementing deterministic safeguards that operate at a system-level through predefined logic, especially for higher-risk actions.'),
+    'X4': (183, 'In plain words: put the safety checks in code around the AI, not in the instructions given to it.'),
+    'M4': (187, 'The checks are ordinary code that sits outside the AI model. The model proposes, the code decides. Every place where the code can stop a step is tested: {caught} of {points} caught. {tried} random proposals were thrown at it: {allowed} allowed.'),
+    'L4': (191, "The same section says a second AI model can catch risks that fixed rules cannot name. Mizan's checks use fixed rules only."),
+    'S4': (195, 'Section "Figures", first two rows. File: tests/test_gate_proof.py'),
+    'F5': (199, 'Singapore IMDA, Agentic AI framework v1.5, section 2.3.2 (testing before use)'),
+    'Q5': (203, 'Policy compliance: Whether an agent follows defined SOPs and routes for human approval when required'),
+    'X5': (207, 'In plain words: test that the AI follows the set procedures and sends a step to a person when it must.'),
+    'M5': (211, 'Mizan was tested on recorded chats in English and Arabic, including two sets of chats it had never seen. Forbidden actions let through in the two unseen sets: {b}.'),
+    'L5': (215, "In the second unseen set Mizan stopped a safe action by mistake {en} times in English and {ar} times in Arabic. The tests are the team's own. No outside body has audited them."),
+    'S5': (219, 'Section "Error scenarios", the table "Unseen stories"'),
+    'F6': (223, 'EU AI Act, Article 50(1) and 50(5) (telling a person they are talking to an AI)'),
+    'Q6': (227, 'the natural persons concerned are informed that they are interacting with an AI system'),
+    'X6': (231, 'In plain words: tell people they are talking to an AI.'),
+    'M6': (235, 'The first line of every live chat is written by code, not by the AI. It says that an automated system is answering. A sale proposed before the customer has been told is held.'),
+    'L6': (239, 'UAE federal law has no such duty for a chat (gap 6 on our list). Mizan does it by design.'),
+    'S6': (243, 'The Customer page, the first line of any chat. Files: onyx/live.py, onyx/gate.py'),
+    'F7': (247, 'EU AI Act, Article 14(4)(d) (a person can overrule the AI)'),
+    'Q7': (251, 'to decide, in any particular situation, not to use the high-risk AI system or to otherwise disregard, override or reverse the output of the high-risk AI system;'),
+    'X7': (255, "In plain words: a person can always decide not to use the AI's answer, or to undo it."),
+    'M7': (259, "On the Staff page, the staff member on shift decides each held case: release the step, or answer the customer in their own words. The AI's draft is never sent on its own for a held step."),
+    'L7': (263, 'Article 14(4)(e) also asks for a "stop" button that halts the whole system in a safe state. Mizan has no single stop button for staff; it holds steps one by one.'),
+    'S7': (267, 'The Staff page. File: onyx/live.py'),
+    'F8': (271, 'EU AI Act, Article 26(6) (keeping the logs)'),
+    'Q8': (275, 'Deployers of high-risk AI systems shall keep the logs automatically generated by that high-risk AI system to the extent such logs are under their control'),
+    'X8': (279, 'In plain words: whoever runs the AI keeps the records it writes by itself.'),
+    'M8': (283, 'Every step is written to a log. Each entry is chained to the one before it, so a later change shows. The log can be replayed by anyone, without a key.'),
+    'L8': (287, "The article asks for at least six months of storage. Mizan sets no storage period for its log: how long it is kept would be the operator's decision. The chain has no signature and no outside anchor."),
+    'S8': (291, 'Section "Security", the row "the chained log". File: onyx/audit.py'),
+    'F9': (295, 'EU GDPR, Article 22(3) (a person, not only a machine, on a decision that matters)'),
+    'Q9': (299, 'at least the right to obtain human intervention on the part of the controller, to express his or her point of view and to contest the decision'),
+    'X9': (303, 'In plain words: a person can ask for a human to step in, give their own side, and challenge the decision.'),
+    'M9': (307, "A disconnection proposed by the AI is held while a human review asked for by the customer is open. The rule the check applies is the UAE's own, Article 18(4) of the Personal Data Protection Law. GDPR 22(3) is named in the code beside it, as the example from outside the UAE."),
+    'L9': (311, 'Shown in one recorded test story (S4), on made-up data. Not shown on a real customer.'),
+    'S9': (315, 'Section "Error scenarios", the rows of story S4. File: onyx/gate.py'),
+}
+W68 = {k: C(ORDER68, line, text) for k, (line, text) in _W68.items()}
+# column 1's framework name links to its manifest row's url (the Foreign rules table's link); the quote is checked
+# against the text file the order names beside it
+FW_ROW = {1: "imda-mgf-agentic-v1-5", 2: "imda-mgf-agentic-v1-5", 3: "imda-mgf-agentic-v1-5", 4: "imda-mgf-agentic-v1-5",
+          5: "imda-mgf-agentic-v1-5", 6: "eu-ai-act-2026-07-27", 7: "eu-ai-act-2026-07-27-art14-26",
+          8: "eu-ai-act-2026-07-27-art14-26", 9: "gdpr-art22"}
+FW_TEXT = {"IMDA": "hq:standards-text/global-2026-10-17/imda-agentic-ai-v1.5.txt",
+           "AI50": "hq:standards-text/global-2026-10-17/eu-ai-act-art50-art113-20260727.txt",
+           "AI14": "kb/sources/global/eu-ai-act-2026-07-27-art14-26.txt",
+           "GDPR": "hq:standards-text/global-2026-10-17/gdpr-art22.txt"}
+FW_QUOTE = {1: "IMDA", 2: "IMDA", 3: "IMDA", 4: "IMDA", 5: "IMDA", 6: "AI50", 7: "AI14", 8: "AI14", 9: "GDPR"}
+
+
+def fw_text(key: str) -> tuple[str, Path]:
+    """A framework's text, whitespace runs collapsed. The IMDA file is cp1252, not UTF-8 (order 68, fit check 4)."""
+    ref = FW_TEXT[key]
+    paths = [source_path(ref)] if ref.startswith("hq:") else [base / ref[len("kb/sources/"):] for base in SOURCES]
+    for path in paths:
+        if path.exists():
+            raw = path.read_bytes()
+            try:
+                text = raw.decode("utf-8")
+            except UnicodeDecodeError:
+                text = raw.decode("cp1252")
+            return re.sub(r"\s+", " ", text), path
+    raise Stop(f"order 68: the text file {ref} is not on this machine")
+
+
+def fw_quote_found(n: int, quote: str) -> bool:
+    return re.sub(r"\s+", " ", quote).strip() in fw_text(FW_QUOTE[n])[0]
+
+
+def frameworks() -> list[dict]:
+    """Order 68, step 2: H1, P1, P2, the table of nine rows, P3 and the source line."""
+    man = {r["document_id"]: r for r in manifest()}
+    rows, links, plain = [], [], []
+    for n in range(1, 10):
+        f, q = W68[f"F{n}"], W68[f"Q{n}"]
+        m = re.fullmatch(r"(.+?)(, (?:section|Article) .+)", f)
+        _need(m is not None, f"order 68: F{n} names its framework before its section or article")
+        url = man[FW_ROW[n]]["url"]
+        _need(bool(url), f"order 68: manifest row {FW_ROW[n]} has a url")
+        if not fw_quote_found(n, q):
+            raise Stop(f"order 68: Q{n} is not word for word in {FW_TEXT[FW_QUOTE[n]]}")
+        rows.append([f, q, W68[f"M{n}"], W68[f"L{n}"], W68[f"S{n}"]])
+        links.append([{"text": m.group(1), "url": url}, m.group(2)])
+        plain.append(W68[f"X{n}"])
+    t = table(W68["C1"].split(" | "), rows)
+    t["links"] = {"col": 0, "rows": links}
+    t["quotes"] = {"col": 1, "rows": plain}  # the quote in double quotes, a gap, then our plain reading (Iyas)
+    return [h(W68["H1"]), p(W68["P1"]), p(W68["P2"]), t, p(W68["P3"]),
+            src("kb/manifest.csv", "onyx/gate.py", "onyx/live.py", "onyx/data/mandates.json")]
+
+
 def check_copies() -> list[tuple[str, int, str]]:
     """Every copied text found word for word on its line. Returns the misses."""
     misses = []
@@ -906,6 +1028,7 @@ def foreign() -> list[dict]:
     lead = VERIFIED_LEAD + " " + C("kb/DATASHEET.md", 16, "VERIFIED: text on disk, sha256 matches.").split(": ", 1)[1] \
         + " " + SAYS_OTHERWISE
     out = [h(C(ORDER42, 47, "Foreign rules, per gap, and where each is used")), p(lead),
+           p(W68["P0"]),  # final order 68: the plain line right above the first table
            {"t": "rules", "columns": F_COLUMNS, "rows": rows, "show_all": SHOW_ALL, "linked": sorted(linked)}]
     out.append(src("onyx/data/gaps.json", "kb/manifest.csv", "kb/local-sources.json", "onyx/gate.py"))
     out.append(ul([
@@ -913,7 +1036,7 @@ def foreign() -> list[dict]:
         C(BG, 53, "TRAI India's Fourth Amendment is always \"notified, not in force\""),
         ADVISER_LINE,
     ]))
-    return out
+    return out + frameworks()  # final order 68: the last fold
 
 
 def gaps_section() -> list[dict]:
@@ -1621,6 +1744,39 @@ def map_drawing(documents: int, clauses: int) -> dict:
             "lines": lines}
 
 
+def fill_68(sections: list[dict]) -> None:
+    """Order 68, fit check 5e: M4, M5 and L5's figures, read from the cells the Figures and Error scenarios short lines
+    read (stopping points caught and total; random proposals tried and allowed; forbidden actions let through in both
+    unseen sets; wrong stops in English and Arabic in the second unseen set)."""
+    by = {s["id"]: s["blocks"] for s in sections}
+    fig, err = _table(by["figures"])["rows"], _table(by["errors"])["rows"]
+    _need(len(err) >= 2, "the Error scenarios table has the two unseen sets as its first rows")
+    vals = {"caught": _num(r"^caught: (\d+)$", fig[0][0]), "points": _num(r"^stopping points: (\d+)$", fig[0][1]),
+            "allowed": _num(r"^allowed (\d+),", fig[1][0]), "tried": _num(r"proposals tried (\d+)$", fig[1][1]),
+            "b": str(sum(int(_num(r"^B (\d+)", err[r][c])) for r in (0, 1) for c in (3, 4))),
+            "en": _num(r"\bW (\d+)", err[1][3]), "ar": _num(r"\bW (\d+)", err[1][4])}
+    [t] = [b for b in by["foreign"] if b["t"] == "table" and b["columns"] == W68["C1"].split(" | ")]
+    for row in t["rows"]:
+        row[2], row[3] = row[2].format(**vals), row[3].format(**vals)
+    _need(not any("{" in c or "}" in c for row in t["rows"] for c in row), "order 68: every figure filled")
+    print(f"[68] figures: caught {vals['caught']} of {vals['points']}; tried {vals['tried']}, allowed {vals['allowed']}; "
+          f"let through in both unseen sets {vals['b']}; second set wrong stops en {vals['en']}, ar {vals['ar']}",
+          flush=True)
+
+
+def quotes_68(data: dict) -> int:
+    """Order 68, done means 3: each quote as it stands on the built page, found again in its text file."""
+    [sec] = [s for s in data["sections"] if s["id"] == "foreign"]
+    [t] = [b for b in sec["blocks"] if b["t"] == "table" and b["columns"] == W68["C1"].split(" | ")]
+    found = 0
+    for n, row in enumerate(t["rows"], 1):
+        ok = fw_quote_found(n, row[1])
+        found += ok
+        print(f"[68 quote] Q{n} in {fw_text(FW_QUOTE[n])[1].name}: {'found' if ok else 'MISSING'}", flush=True)
+    print(f"[68] quotes on the built page found in their text files: {found} of {len(t['rows'])}", flush=True)
+    return found
+
+
 def explain(sections: list[dict]) -> None:
     """Adds order 42b's short line, tiles, drawing and folds to each section; prints one line per section."""
     by = {s["id"]: s["blocks"] for s in sections}
@@ -1711,6 +1867,7 @@ def build(out_dir: Path) -> dict:
             exists = (REPO / path).exists()
             missing_total += not exists
             print(f"    {path}: {'exists' if exists else 'MISSING'}", flush=True)
+    fill_68(sections)  # final order 68: M4, M5 and L5's figures
     explain(sections)  # orders 42b and 42c
     prints_42c(sections)
     misses = check_copies()
@@ -1729,6 +1886,8 @@ def build(out_dir: Path) -> dict:
     hits = [w for w in FORBIDDEN if re.search(rf"(?i)\b{re.escape(w)}\b", text)]  # whole words: "networks including"
     if hits:
         raise Stop(f"the page holds forbidden words: {hits}")
+    if quotes_68(data) != 9:
+        raise Stop("order 68: a quote on the page is not word for word in its text file")
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "data.js").write_text("window.JUDGES = " + text + ";\n", encoding="utf-8", newline="\n")
     (out_dir / "index.html").write_text(INDEX, encoding="utf-8", newline="\n")
@@ -1840,6 +1999,9 @@ ul.cell li { margin: 0 0 0.35rem; }
 .gapline { font-size: 0.85rem; color: var(--muted); }
 .who { display: block; margin-top: 0.35rem; font-size: 0.85rem; color: var(--muted); }  /* final order 64 */
 .tag { font-size: 0.8rem; color: var(--muted); }
+/* Final order 68: a framework's words in double quotes, then a blank line, then our plain reading in its own block */
+.quote { display: block; }
+.plain { display: block; margin-top: 1.55em; }
 .map .num { font-size: 13px; font-weight: 700; fill: #ffffff; }
 /* Final order 44 v2: the bar of four tabs, the same rules as onyx/pages/page.css. */
 .tabs { flex: none; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 1.1rem; row-gap: 0;
@@ -1971,6 +2133,10 @@ JS = """(function () {
           } else if (b.notes && ci === b.notes.col && b.notes.rows[ri]) {  // final order 64: who ITU's report names
             var tn = el("td", c); var who = el("span", b.notes.rows[ri]); who.className = "who"; tn.appendChild(who);
             tr.appendChild(tn);
+          } else if (b.quotes && ci === b.quotes.col) {  // final order 68: the quote, a gap, then our plain reading
+            var tq = el("td"); var q = el("span", '"' + c + '"'); q.className = "quote"; tq.appendChild(q);
+            var x = el("span", b.quotes.rows[ri]); x.className = "plain"; tq.appendChild(x);
+            tr.appendChild(tq);
           } else tr.appendChild(el("td", c));
           if (b.columns.length) tr.lastChild.setAttribute("data-col", b.columns[ci]);  // final order 65
         });
