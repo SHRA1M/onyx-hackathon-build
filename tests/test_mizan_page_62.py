@@ -46,7 +46,8 @@ LAST = 'The measurements behind this page are under <a href="/judges/">Evidence<
 LABELS = ["TDRA", "the telecom", "regulator", "regulations,", "letters, disputes", "Sahab Telecom (made up)",
           "Compliance staff", "Adviser AI", "Mizan: the gate. Plain code written from UAE law.",
           "Allow, hold for a person, or block.", "Care AI", "Staff on shift", "Sealed log: every step, in order",
-          "Customers", "the app chat,", "Arabic or English", "held", "1", "2", "3", "4", "4", "5"]
+          "Customers", "the app chat,", "Arabic or English", "held", "released or answered", "1", "2", "3", "4", "4",
+          "5"]  # final order 66: "released or answered", the return arrow
 BAR = [("/mizan", "Mizan"), ("/", "Customer"), ("/staff", "Staff"), ("/adviser", "Adviser desk"),
        ("/judges/", "Evidence")]
 
@@ -102,7 +103,7 @@ def test_3_the_order_words_exactly(tmp_path):
 
 
 def test_4_the_drawing_and_no_figure_beyond_the_four(tmp_path):
-    # final order 65: two drawings, the wide one and the phone's upright one, each with the same 23 labels
+    # final order 65: two drawings, the wide one and the phone's upright one, each with the same 24 labels (66)
     page = _page(tmp_path).text
     assert page.count("<svg") == 2
     svgs = re.findall(r"<svg .*?</svg>", page, flags=re.S)
@@ -148,3 +149,18 @@ def test_6_the_bar_on_all_five_pages(tmp_path):
         bars[href] = bar.replace(' aria-current="page"', "")
     assert len(set(bars.values())) == 1  # the same bar on the five pages, only the marked tab differs
     print("\n5 pages carry one bar (" + ", ".join(t for _, t in BAR) + "), each with its own tab marked")
+
+
+def test_7_the_return_arrow_from_staff_back_to_the_gate(tmp_path):
+    # final order 66: in each drawing two hold arrows, "held" down to the person and one back up to the gate, and one
+    # label "released or answered" in the hold colour
+    page = _page(tmp_path).text
+    svgs = re.findall(r"<svg .*?</svg>", page, flags=re.S)
+    assert len(svgs) == 2
+    for svg, head in zip(svgs, ("#mz-head-hold", "#mz-tall-head-hold")):
+        holds = re.findall(r'<(?:line|path)\s+class="mz-arrow mz-hold"[^>]*>', svg)
+        assert len(holds) == 2 and all(f'marker-end="url({head})"' in a for a in holds), holds
+        labels = [html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", t)).strip())
+                  for t in re.findall(r'<text class="mz-hold-text"[^>]*>(.*?)</text>', svg, flags=re.S)]
+        assert labels.count("released or answered") == 1 and sorted(labels) == ["held", "released or answered"]
+    print("\ntwo drawings, each: 2 hold arrows with the hold arrowhead, 1 label 'released or answered' (mz-hold-text)")
