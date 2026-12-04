@@ -1,0 +1,5 @@
+=========================== short test summary info ===========================
+FAILED tests/test_customer_cards_56.py::test_1_each_card_part_equals_the_order_and_each_line_to_try_its_source
+FAILED tests/test_customer_cards_56.py::test_3_no_key_of_the_removed_card_facts
+FAILED tests/test_four_tabs_44.py::test_5_card_parts_equal_the_order_and_their_figures_equal_demo_json
+3 failed, 1 passed in 1.45s
