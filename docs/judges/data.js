@@ -1,6 +1,6 @@
 window.JUDGES = {
  "close_all": "Close all",
- "fixed": "Every figure on this page was measured. The file it comes from is named under it. Made by script on 2026-12-04 from commit 02b1497.",
+ "fixed": "Every figure on this page was measured. The file it comes from is named under it. Made by script on 2026-12-04 from commit dd66fbe.",
  "map_hint": "Swipe sideways to see the whole drawing.",
  "menu_break_after": 6,
  "open_all": "Open all",
@@ -9,18 +9,18 @@ window.JUDGES = {
    "blocks": [
     {
      "t": "h",
-     "text": "Mapping with ITU-T Y.3172, Readiness 2.0 Report, and domain-specific policies"
+     "text": "Mapping Mizan to ITU-T Y.3172, to the AI Readiness 2.0 report (13 dimensions), and to the laws and rules"
     },
     {
      "t": "p",
-     "text": "ITU's standard Y.3172 describes an AI system as a chain of seven steps, from where the data comes in to where the result goes out, plus a part that manages the steps and a safe place to test them. Each row below is one step: what Mizan does there, which Readiness 2.0 item that shows, and which rules apply at that step."
+     "text": "ITU asked every team to show two things. First: how the system fits Y.3172. Y.3172 is an ITU standard. It draws an AI system as seven steps in a row, from where the data comes in to where the result goes out. It adds two more parts: one that manages the steps, and a safe place to test them. Second: which parts of ITU's AI Readiness 2.0 report the system shows. That report lists 13 things it measures, and calls them dimensions. ITU's report template puts both in one table. So each row below is one Y.3172 step, with four things: what the step is, what Mizan does there, which of the 13 dimensions that shows, and which laws and rules apply there."
     },
     {
      "columns": [
-      "Step (ITU Y.3172)",
+      "Step in Y.3172, and what it is",
       "What Mizan does at this step",
-      "Readiness 2.0 item this shows",
-      "Rules and standards that apply at this step"
+      "Which of the 13 dimensions this shows",
+      "Laws and rules that apply at this step"
      ],
      "links": {
       "col": 3,
@@ -142,51 +142,51 @@ window.JUDGES = {
      },
      "rows": [
       [
-       "SRC (source): where the data comes from",
-       "Two kinds of data come in: the law documents, and the events of each test story. Example: the TDRA Consumer Protection Regulations, in English and Arabic. Every document is on a list with its web address, a fingerprint of its file (its hash), its status and its language. A test story's events carry facts, never answers. (SRC-1, SRC-2)",
-       "11 AI for Inclusion: the rules are held in Arabic wherever an Arabic text is published, and the Arabic chats are tested and scored. Also 1 Data/Model Marketplace, in documents only.",
+       "SRC, short for source. In Y.3172, this is where the data comes from.",
+       "Two kinds of data come into Mizan. The first is the law itself: the UAE's laws and rules, for example the TDRA Consumer Protection Regulations, in English and Arabic. Mizan keeps a list of every document, with its web address, its language, its status, and a fingerprint of the file (its hash). The second is what happens in a chat, for example \"the customer asked for a refund\". In our recorded test chats, we wrote these events ourselves. They only say what happened. They never say what the right answer is, so Mizan has to work the answer out. (SRC-1, SRC-2)",
+       "This step shows dimension 11 of the AI Readiness 2.0 report, \"AI for Inclusion\". Inclusion means nobody is left out. Here: Mizan holds each rule in Arabic wherever an Arabic text is published, and the Arabic chats are tested and scored. It also touches dimension 1, \"Data/Model Marketplace\", in documents only.",
        "CPR v2.0 EN and AR; Telecom Law 3/2003"
       ],
       [
-       "C (collector): gathers the data",
-       "Each AI agent has its own inbox. An agent sees a step only when that step is released to it, so no agent reads what was not meant for it. (C-1)",
-       "7 Strategy Alignment: the operator, the regulator and the Data Office are separate agents in one recorded test story (S5).",
+       "C, short for collector. In Y.3172, this step gathers the data from the sources.",
+       "Each AI agent has its own inbox. A step reaches an agent only when Mizan sends it to that agent. So no agent reads what was not meant for it. (C-1)",
+       "This step shows dimension 7, \"Strategy Alignment\". That means different organisations working together on AI. Here: in one recorded test story (S5), the operator, the regulator and the Data Office are separate AI agents.",
        "Licence 2/2026 (9.1, 9.2.4); PDPL"
       ],
       [
-       "PP (preprocessor): gets the data ready for the model",
-       "The law documents are cut into clauses, one piece per clause. Each agent can search only the documents its role allows. Example: if the model cites a clause it was not given, the citation is not accepted. (PP-1)",
-       "10 AI & Policies: what Mizan searches is the rule's own text, clause by clause.",
+       "PP, short for preprocessor. In Y.3172, this step cleans the data and gets it ready for the AI model.",
+       "Mizan cuts each law document into small pieces, one piece for each clause. A clause is one numbered rule, like 26.7.2. This cutting only gets the law ready to be searched. Each agent can search only the documents its job allows. Example: if the AI model points to a clause it was not given, Mizan does not accept it. (PP-1)",
+       "This step shows dimension 10, \"AI & Policies\". That means AI and the rules working together. Here: what Mizan searches is the rule's own words, clause by clause.",
        "every document in the knowledge base (listed in the section \"Knowledge base and search\")"
       ],
       [
-       "M (model): the AI model",
-       "The AI model reads the customer's words in Arabic or English, proposes one action with the clause it rests on, and drafts the reply in both languages. The model sits behind one adapter, so it can be swapped for another model. The model never decides. (M-1)",
-       "6 Human Interface: replies drafted in both languages, and a check between the draft and the customer.",
+       "M, short for model. In Y.3172, this is the AI model itself.",
+       "The AI model reads what the customer wrote, in Arabic or English. It suggests one action and names the clause that supports it. It also writes a draft reply in both languages. The model is Claude Sonnet 5.5. We did not train it. It is connected through one small piece of code, so another model can be put in its place. The model never decides. (M-1)",
+       "This step shows dimension 6, \"Human Interface\". That means how easily people can use the system. Here: the reply is drafted in both languages, and a check stands between the draft and the customer.",
        "PDPL 7(5), 8(1), 13(2), 22, 23; licence 3.4.1"
       ],
       [
-       "P (policy): the rules applied to what the model produced",
-       "Checks written in plain code read the model's proposal against the rule clauses and give one of four verdicts: allow, hold until a named person acts, block, or not enough evidence. Example: a consumer complaint is held for a person (CPR 26.7.2). Every verdict names the clause it relied on, in English and Arabic. (P-1, P-2)",
-       "8 Collaboration with AI: the same test stories run with the checks on and with the checks off.",
+       "P, short for policy. In Y.3172, this step applies rules to what the model produced.",
+       "Here the rules are applied. We wrote ordinary computer code, not AI, that applies each rule. That is what \"plain code\" means on this page. The code reads what the model suggested and compares it with the law's clauses. It gives one of four answers: allow it, hold it until a named person acts, block it, or \"not enough evidence\". Example: a customer's complaint is held for a person, because the TDRA's clause 26.7.2 keeps AI out of complaint conversations. Every answer names the clause it rests on, in English and Arabic. (P-1, P-2)",
+       "This step shows dimension 8, \"Collaboration with AI\". That means people and AI working together. Here: the same test stories run with the checks on and with the checks off.",
        "CPR 4.3, 4.10, 4.11, 22.1, 24.6, 24.10, 26.7.2; Cabinet 56/2024; PDPL 18(4)"
       ],
       [
-       "D (distributor): sends the result where it must go",
-       "When a verdict needs a person, Mizan hands the case to a named staff member, with the deadline the rule sets. Sending a step the test story did not name to the right desk is not built. (D-1, D-2)",
-       "6 Human Interface: the staff member receives the case with the rule quoted in both languages. Y.3172 has no outcome for handing a case to a person (gap 8).",
+       "D, short for distributor. In Y.3172, this step sends the model's result to the place that must act on it.",
+       "When an answer says a person is needed, Mizan gives the case to a named staff member, together with the deadline the rule sets. Not built: choosing the right desk for a step that our test stories did not name. (D-1, D-2)",
+       "This step shows dimension 6, \"Human Interface\". Here: the staff member receives the case with the rule quoted in both languages. One gap: Y.3172 has no result that means \"give this case to a person\". That is gap 8 on our list.",
        "CPR 26.13.2, 26.13.3; QoS v3.0 T1(2a)"
       ],
       [
-       "SINK: where the result lands and is acted on",
-       "Every step is written to a log that anyone can replay later, without a key. Where no rule covers a step, Mizan adds the case to its list of gaps in the rules. (SINK-1)",
-       "10 AI & Policies: the list of gaps is an input for the people who write the rules.",
+       "SINK. In Y.3172, this is the place where the result arrives and is acted on.",
+       "Mizan writes every step into a log, a record kept in order. Anyone can play the log back later and see what happened, without calling the AI model again. And when no rule covers a step, Mizan adds that case to its list of gaps in the rules. (SINK-1)",
+       "This step shows dimension 10, \"AI & Policies\". Here: the list of gaps is written for the people who make the rules.",
        "Y.3172; Readiness 2.0; IMDA, EU AI Act, GDPR, COPPA"
       ],
       [
-       "MLFO and ML sandbox: the part that manages the steps, and the safe place to test them",
-       "Steps are released to the agents one stage at a time. Every run writes down the AI model, the instructions given to it and the version of the checks, so the run can be repeated. The safe place to test: the same test stories run with the checks on and with the checks off, on the same model, and the tests run again on every change to the code. (MLFO-1, SB-1)",
-       "Readiness 2.0's Standards factor: each run's setup is written down and can be repeated. Its Sandbox factor: the same test stories with and without the checks, on the same model. Also 13 Digital Infrastructure, in documents only.",
+       "Two more parts of Y.3172. The MLFO (machine learning function orchestrator) is the part that manages the steps. The ML sandbox is a separate, safe place to test the steps before they are used for real.",
+       "Managing the steps: Mizan sends the steps to the agents one stage at a time. Every run writes down which AI model was used, which instructions it was given, and which version of the checks ran. So the same run can be done again. The safe place to test: we run the same test stories twice on the same model, once with Mizan's checks on and once with them off. (MLFO-1, SB-1)",
+       "The AI Readiness 2.0 report also names two factors, \"Standards\" and \"Sandbox\". Standards: each run's setup is written down and can be repeated. Sandbox: the same test stories run with and without the checks, on the same model. This row also touches dimension 13, \"Digital Infrastructure\", in documents only.",
        "Y.3172 (both); Readiness 2.0"
       ]
      ],
@@ -215,15 +215,15 @@ window.JUDGES = {
     },
     {
      "t": "p",
-     "text": "Readiness 2.0 has 13 dimensions. No single system shows all of them. Each row says what ITU measures and where Mizan stands today. Where ITU's report names who carries a dimension, the row says so in the report's own words. Where we claim nothing, the row says why."
+     "text": "The AI Readiness 2.0 report lists 13 things it measures. It calls them dimensions. No single system shows all 13. Each row below is one dimension: its number, ITU's name for it, what ITU says it measures, whether Mizan shows it, and how. Where ITU's report says who a dimension is for, the row quotes it. Where Mizan does not show a dimension, the row says why."
     },
     {
      "columns": [
       "No.",
       "Dimension (ITU's name)",
       "what it measures (ITU's words)",
-      "where Mizan stands today",
-      "what you can see, or why we do not claim it"
+      "Does Mizan show it?",
+      "How you can see it, or why not"
      ],
      "notes": {
       "col": 2,
@@ -248,7 +248,7 @@ window.JUDGES = {
        "1",
        "Data/Model Marketplace",
        "Measures the creation of an ecosystem for startups, B2B, or other value-providers to create services from (un)structured data, expert knowledge base, and general platform, and monetize them.",
-       "Shown in documents only",
+       "On paper only. It is in our documents, not in the running Mizan.",
        "Mizan keeps a list of every law document it uses, with its web address, a fingerprint of its file (its hash), its status and its language. Another team could reuse that list. No marketplace uses it, and nothing in the running system measures one. (kb/manifest.csv; SRC-2)"
       ],
       [
@@ -283,21 +283,21 @@ window.JUDGES = {
        "6",
        "Human Interface",
        "Measures the use of AI for ease of human interaction with systems/workflows across various devices.",
-       "Shown in the running system",
+       "Yes. You can see it in the running Mizan.",
        "A customer can write in Arabic or English, and Mizan drafts its reply in both languages. A check written in plain code stands between the draft and the customer. When a case goes to a staff member, the rule that sent it is quoted in English and Arabic. See the Customer page and the Staff page. (M-1, D-1)"
       ],
       [
        "7",
        "Strategy Alignment",
        "Describes the overall gains of coordination for AI integration strategies across distributed entities including stakeholders and domains.",
-       "Shown in the running system",
+       "Yes. You can see it in the running Mizan.",
        "In one recorded test story, the operator, the telecom regulator (TDRA) and the UAE Data Office are played by separate AI agents, and each sees only the steps released to it. This is in the recorded test chats, not in the live app. (C-1; story S5)"
       ],
       [
        "8",
        "Collaboration with AI",
        "Measures the level of collaboration between humans and AI in various workflows, including dynamic interaction and shaping of AI output.",
-       "Shown in the running system",
+       "Yes. You can see it in the running Mizan.",
        "We ran the same test stories twice on the same AI model, once with Mizan's checks on and once with them off. With the checks off, actions went through that should have been stopped or handed to a person. With the checks on, the AI drafts, the code checks, and a person takes the cases the rules keep for a person. The numbers are in the submitted report, under \"What is different\". (P-1, SB-1)"
       ],
       [
@@ -311,14 +311,14 @@ window.JUDGES = {
        "10",
        "AI & Policies",
        "Two-fold: measures ability to use AI for policy experimentation and extrapolation, and readiness of policies to enable smooth AI integration.",
-       "Shown in the running system",
+       "Yes. You can see it in the running Mizan.",
        "Mizan searches the rules clause by clause, so every answer rests on a rule's own words. Where no rule covers a step, the case goes on a list of gaps, written for the people who make the rules. See the section \"Gaps in the law\". (PP-1, SINK-1)"
       ],
       [
        "11",
        "AI for Inclusion",
        "Studies bridging divides in society using AI including accessibility, gender divide, and other forms of inclusion across simulation, edge AI, and GenAI.",
-       "Shown in the running system",
+       "Yes. You can see it in the running Mizan.",
        "Every rule is held in Arabic wherever an Arabic text is published. The Arabic chats are tested and scored as their own runs, not as translations of the English ones. See the section \"Dialect and limits\". (SRC-2)"
       ],
       [
@@ -332,7 +332,7 @@ window.JUDGES = {
        "13",
        "Digital Infrastructure",
        "Measures the availability of digital infrastructure including devices, computing capability, connectivity, and energy for AI deployment.",
-       "Shown in documents only",
+       "On paper only. It is in our documents, not in the running Mizan.",
        "Every run writes down the AI model, the instructions given to it and the version of the checks, so the run can be repeated. Mizan measures no devices, networks or power. (MLFO-1)"
       ]
      ],
@@ -351,50 +351,50 @@ window.JUDGES = {
     },
     {
      "t": "h",
-     "text": "Four more ITU texts, and why they are here"
+     "text": "Four more ITU standards we read, and why"
     },
     {
      "t": "p",
-     "text": "The hackathon asked for two ITU texts: Y.3172 and the AI Ready report 2.0. We read four more, for one reason. When a rule says a person must take over from the AI, Mizan stops and hands the case to a staff member. We looked for an ITU text that joins that hand-over to Y.3172's chain of steps, or that measures it. None of the four does. That is why two gaps on our list are written to ITU: gap 8 (Y.3172 has no step for a hand-over to a person) and gap 12 (nothing measures when an AI must stop, or how long the hand-over takes)."
+     "text": "The hackathon asked for two ITU texts: Y.3172 and the AI Readiness 2.0 report. We read four more. They are not laws. Three are ITU Recommendations. That is ITU's name for its standards, and following them is voluntary. The fourth is a Recommendation that ITU is still writing. Why we read them: when a rule says a person must take over from the AI, Mizan stops and gives the case to a staff member. We wanted to know whether any ITU standard has a place for that hand-over, or measures it. None of the four does. So two gaps on our list are written to ITU: gap 8 and gap 12. They are in the part \"Two things we ask ITU to add\", below."
     },
     {
      "t": "p",
-     "text": "Each row is one of the four texts: what it says, what it leaves open, whether we hold its text, and which of our gaps cite it."
+     "text": "Each row is one of the four: what it says, what it does not say, whether we have its file, and which of our gaps name it."
     },
     {
      "columns": [
-      "ITU text",
-      "What it says, and what it leaves open",
-      "Do we hold its text?",
-      "Our gaps that cite it",
+      "ITU standard",
+      "What it says, and what it does not say",
+      "Do we have its file?",
+      "Our gaps that name it",
       "Where Mizan's code names it"
      ],
      "rows": [
       [
        "ITU-T Y.3173 (02/2020) Framework for evaluating intelligence levels of future networks including IMT-2020",
-       "It grades how much of a network's work is done by a person, by a person and the system together, or by the system alone. It says an order from a person has the highest authority. It does not say when the system itself must stop and ask a person.",
-       "Yes. We hold the file, and its fingerprint (hash) matches.",
+       "It says: how to grade how much of a network's work is done by people and how much by the system itself. It also says a person's order comes first. It does not say: when the system itself must stop and ask a person.",
+       "Yes. We have the file, and its fingerprint (hash) matches.",
        "Gap 12",
        "onyx/gaps.py"
       ],
       [
        "ITU-T F.748.67 (12/2025), Requirements and framework for advanced intelligent customer service system",
-       "It lists what an AI customer service system must be able to do. It requires that the system can transfer a customer to a human agent. It does not join that transfer to Y.3172's steps, and it measures the queue after the transfer, not the time to reach it.",
-       "Yes. We hold the file, and its fingerprint (hash) matches.",
+       "It says: what an AI customer service system must be able to do. One of those things is to pass a customer to a human agent. It does not say: where that hand-over sits in Y.3172's steps. And it measures the waiting line after the hand-over, not the time to reach it.",
+       "Yes. We have the file, and its fingerprint (hash) matches.",
        "Gap 8, Gap 12",
        "onyx/gaps.py"
       ],
       [
        "ITU-T F.746.16 (12/2022), Technical requirements and evaluation methods of intelligence levels of intelligent customer service systems",
-       "It grades how intelligent an AI customer service system is. It counts how often a person has to step in, and fewer times gives a higher grade. A rule that requires a person, like the TDRA's clause 26.7.2 on complaints, pulls the other way.",
-       "Yes. We hold the file, and its fingerprint (hash) matches.",
+       "It says: how to grade how smart an AI customer service system is. It counts how often a person has to step in. Fewer times gives a higher grade. But some rules require a person, like the TDRA's clause 26.7.2 on complaints. Such a rule pulls the other way.",
+       "Yes. We have the file, and its fingerprint (hash) matches.",
        "Gap 12",
        "not named in the code"
       ],
       [
        "ITU-T work item F.AIAP, Framework and requirements for AI agents platform",
-       "A text ITU is still writing, about platforms for AI agents (under study, planned for 2027). Its published summary names no hand-over. It is where ITU could add one.",
-       "No file yet: it is a page on ITU's site about a text still being written. We read the page and link it.",
+       "ITU is still writing this one (under study, planned for 2027). It is about platforms for AI agents. Its published summary names no hand-over to a person. It is where ITU could add one.",
+       "No file yet. ITU has only a web page about it, because the text is still being written. We read that page and link it.",
        "Gap 8, Gap 12",
        "not named in the code"
       ]
@@ -413,23 +413,23 @@ window.JUDGES = {
     },
     {
      "t": "h",
-     "text": "ITU's reference code"
+     "text": "Did we use ITU's reference code?"
     },
     {
      "t": "p",
-     "text": "ITU gave the teams a reference code that reads documents and stores them for search. We built our own instead. We also ran ITU's code once, unchanged, on our documents, to see what it takes. First, three facts about our own way of reading documents. Then the run."
+     "text": "ITU gave every team a starter code, called the reference code. It reads documents, cuts them into pieces and stores them for search. A judge may ask: did you use it? Our answer has two parts. One: yes. We ran it once on our documents, exactly as ITU wrote it, and it ran: it took 95 of our 100 files. Two: inside Mizan we cut the documents our own way, for one reason. ITU's code cuts a document every 256 words. Mizan must quote the law one clause at a time, so it cuts one piece per clause. ITU's mentors told the teams they can build their own knowledge base."
     },
     {
      "t": "p",
-     "text": "We read and cut the documents with our own code. We use ITU's folder layout only for the copy of our documents that we export."
+     "text": "Our copy for ITU: we export our documents in ITU's folder layout, so ITU's code can read them."
     },
     {
      "t": "p",
-     "text": "We read the PDF files with a tool called pypdf. We rejected two other tools because they turned Arabic letters around (the pair lam and alef) in the Arabic texts of the TDRA and of the federal law portal."
+     "text": "Reading PDF files: we use a tool called pypdf. Two other tools turned Arabic letters around (the pair lam and alef) in the Arabic texts of the TDRA and of the federal law portal, so we did not use them."
     },
     {
      "t": "p",
-     "text": "Each document is cut at its own clause numbers, for example 26.7.2 or Art 18(4). One piece is one clause, kept with its article, its clause number, its PDF page and its text in each language."
+     "text": "Cutting: each document is cut at its own clause numbers, for example 26.7.2 or Art 18(4). One piece is one clause, kept with its article, its clause number, its PDF page and its text in each language."
     },
     {
      "columns": [
@@ -446,8 +446,8 @@ window.JUDGES = {
        "5: one data file its reader does not take, and four PDFs its PDF reader got no text from."
       ],
       [
-       "A measured comparison of our search with ITU's reference code",
-       "Not run. We give no score, and we do not say which is better."
+       "Did we measure our search against ITU's reference code?",
+       "No. That test was not run. We give no score, and we do not say which is better."
       ]
      ],
      "t": "table"
@@ -464,39 +464,23 @@ window.JUDGES = {
     },
     {
      "t": "h",
-     "text": "Addressed to ITU"
+     "text": "Two things we ask ITU to add"
     },
     {
      "t": "p",
-     "text": "Two of our gaps are not about UAE law. They are about ITU's own standards, so they are written to ITU. For each: the gap in plain words, then what we ask ITU to add, in the words of our gap list."
+     "text": "Two of the gaps we found are not in UAE law. They are in ITU's own standards. So we write them to ITU."
     },
     {
      "t": "p",
-     "text": "Gap 8 in plain words: Y.3172's chain of steps has no step that says \"stop here and give this case to a person\"."
+     "text": "Gap 8. Y.3172 has no step that says \"stop here and give this case to a person\". We ask ITU to add one."
     },
     {
      "t": "p",
-     "text": "Standards gap, addressed to ITU: Y.3172 has no node outcome for a hand-over to a human."
+     "text": "Gap 12. No ITU standard we read measures the hand-over. Did the AI stop where the rule says? Did a person take the case? How long did that take? We ask ITU to add that measure."
     },
     {
      "t": "p",
-     "text": "What we ask for gap 8: one more outcome at the rules step, \"hold the AI's output and send the case to a named person\". In the words of our gap list:"
-    },
-    {
-     "t": "p",
-     "text": "ITU-T to add a policy-node outcome that withholds the model's output and routes the case to a named human (hand-over), with its own reference point, so a regulator's human-in-the-loop rule maps into the pipeline. ITU-T F.AIAP (SG21 Q5/21, under study, 2027) is the draft where this outcome could be placed."
-    },
-    {
-     "t": "p",
-     "text": "What we ask for gap 12: a measure of the hand-over itself. Did the AI stop where the rule says? Did a person take the case? How long did that take? In the words of our gap list:"
-    },
-    {
-     "t": "p",
-     "text": "ITU-T to add to Y.3173 a fallback dimension in the SAE sense (does the system request intervention, under what condition, and what happens if no human answers), and, beside Readiness D9's inference-to-action latency and F.746.16's intervention rate, one floor-direction measure for agents that act toward a person: the hand-over required by rule, whether it happened, and its latency from agent stop to human pick-up, with the stop points defined. ITU-T F.AIAP (SG21 Q5/21, under study, 2027) is the draft where this measure could be placed. What-if question for the policymaker: if TDRA required the hand-over moment to be logged (gap-1's rule), both metrics become measurable from the log."
-    },
-    {
-     "t": "p",
-     "text": "We have not sent these two requests to ITU. They are written here for the judges."
+     "text": "We have not sent these two requests to ITU. They are written here for the judges. The full wording of both is in our gaps file, docs/gaps.md, under gap 8 and gap 12."
     },
     {
      "design": "",
@@ -567,7 +551,7 @@ window.JUDGES = {
       5
      ],
      "heading": 0,
-     "name": "Mapping with ITU-T Y.3172, Readiness 2.0 Report, and domain-specific policies"
+     "name": "Mapping Mizan to ITU-T Y.3172, to the AI Readiness 2.0 report (13 dimensions), and to the laws and rules"
     },
     {
      "blocks": [
@@ -588,7 +572,7 @@ window.JUDGES = {
       14
      ],
      "heading": 10,
-     "name": "Four more ITU texts, and why they are here"
+     "name": "Four more ITU standards we read, and why"
     },
     {
      "blocks": [
@@ -601,7 +585,7 @@ window.JUDGES = {
       21
      ],
      "heading": 15,
-     "name": "ITU's reference code"
+     "name": "Did we use ITU's reference code?"
     },
     {
      "blocks": [
@@ -610,14 +594,10 @@ window.JUDGES = {
       24,
       25,
       26,
-      27,
-      28,
-      29,
-      30,
-      31
+      27
      ],
      "heading": 22,
-     "name": "Addressed to ITU"
+     "name": "Two things we ask ITU to add"
     }
    ],
    "id": "standards",
