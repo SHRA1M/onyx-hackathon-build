@@ -153,10 +153,9 @@ def test_1_each_page_has_the_bar_with_its_tab_marked(tmp_path):
     css = (server.PAGES / "page.css").read_text(encoding="utf-8")
     rules = re.search(r"\.tabs \{.*?\n\.tabs a:focus-visible \{[^}]*\}\n", css, flags=re.S).group(0)
     assert rules in (JUDGES / "judges.css").read_text(encoding="utf-8")  # the judges' page: the same style values
-    for name in ("staff.html", "adviser.html"):  # the links the staff pages had stay
+    for name in ("staff.html", "adviser.html"):  # final order 57: the link lines are gone; the bar does their job
         page = (server.PAGES / name).read_text(encoding="utf-8")
-        assert ('<a href="/adviser" data-text="link_adviser_desk">' in page) or \
-            ('<a href="/staff" data-text="link_cases">' in page), name
+        assert 'data-text="link_adviser_desk"' not in page and 'data-text="link_cases"' not in page, name
     print(f"\n4 pages carry one bar (Mizan, {', '.join(t for _, t in TABS)}), left to right, its own tab marked "
           f"aria-current=page; the judges' style holds the same {rules.count('{')} rules")
 

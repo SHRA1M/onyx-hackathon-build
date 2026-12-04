@@ -231,6 +231,11 @@ class App:
         self.visitors: dict[tuple[str, str], dict[str, int]] = {}  # (hashed address, UTC day): counts
         self.visitor_key = secrets.token_bytes(32)  # random at each start: a restart clears the visitor counts
         self.create_lock, self.log_lock = threading.Lock(), threading.Lock()
+        # Final order 63: the staff pages' running case number, in memory only. (chat id, the session's case id): the
+        # number, given the first time a case is seen, never changed and never given twice. Its own lock: two chats
+        # renew their snapshots under two different chat locks. A restart starts again at 1, as the chats do.
+        self.case_numbers: dict[tuple[str, str], int] = {}
+        self.number_lock = threading.Lock()
         self.first_search_logged = False
         self.server_log = audit.AuditLog(self._server_log_path())
         model_name = getattr(self.model_factory(), "model", "")
@@ -381,14 +386,27 @@ class App:
                   "final order 40: a staff member opened an adviser desk chat", actor=who)
         return chat
 
+    def _number(self, chat: Chat, case_id: str) -> int:
+        """Final order 63: the case's running number for the staff pages; the next one the first time it is seen."""
+        with self.number_lock:
+            key = (chat.id, case_id)
+            if key not in self.case_numbers:
+                self.case_numbers[key] = len(self.case_numbers) + 1
+            return self.case_numbers[key]
+
     def _snap(self, chat: Chat) -> None:
         s = chat.session
+        cases = [{**c, **case_controls(c, s)} for c in s.open_cases()]
+        closed = s.closed_cases() if s.case_close else []
+        if not chat.desk:  # final order 63: display only, beside the session's id; a desk chat takes none
+            cases = [{**c, "number": self._number(chat, c["id"])} for c in cases]  # open first, the session's order
+            closed = [{**c, "number": self._number(chat, c["id"])} for c in closed]  # then closed: the number it had
         chat.snapshot = {"lines": [dict(line) for line in s.conversation],
                          "names": s.line_names(),  # final order 38b, D: beside the lines, never in them
-                         "cases": [{**c, **case_controls(c, s)} for c in s.open_cases()],
+                         "cases": cases,
                          "subscriber": s.subscriber_id, "lang": s.lang, "on_shift": list(s.on_shift()),
                          "needs": customer_needs(s), "with_staff": s.is_with_staff(),
-                         **({"closed_cases": s.closed_cases()} if s.case_close else {})}  # final order 46: staff only
+                         **({"closed_cases": closed} if s.case_close else {})}  # final order 46: staff only
 
     def _run(self, chat: Chat, call: Callable[[], Any]) -> Any:
         """One session call under the chat's lock; the snapshot is renewed when it ends. LogUnwritable closes the
@@ -835,7 +853,8 @@ def adviser_view(result: Any) -> dict[str, Any]:
                                          "quote": p.quote, "rationale": p.rationale,
                                          "message": str(p.args.get("message", "") or ""),
                                          "verdict": v.verdict, "verdict_clause_ids": v.clause_ids,
-                                         "reasons": [str(r.get("text", "")) for r in v.reasons]}
+                                         "reasons": [str(r.get("text", "")) for r in v.reasons],
+                                         "sources": live.sources_for(p.clause_ids)}  # final order 61
                                         for p, v in result.verdicts],
             "held_for_a_person": result.pending is not None}
 

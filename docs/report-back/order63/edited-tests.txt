@@ -1,0 +1,16 @@
+Final order 63: existing tests edited (page text only; no test of session behaviour edited)
+tests/test_staff_plain_61.py:60
+  old:     lines = next(t for t in tile if t[2] == word("case_number").replace("{id}", case["id"]))
+  new:     lines = next(t for t in tile if t[2] == word("case_number").replace("{n}", str(case["number"])))  # order 63
+tests/test_staff_plain_61.py:64
+  old:     assert lines[2] == "Case " + case["id"] and lines[3] == word("open_case")
+  new:     assert lines[2] == "Case " + str(case["number"]) and lines[3] == word("open_case")  # order 63
+tests/test_adviser_desk_chats_40c.py:169
+  old:     expected = [c["id"] for c in app.chats[chat].snapshot["cases"]]
+  new:     expected = ["Case " + str(c["number"]) for c in app.chats[chat].snapshot["cases"]]  # final order 63
+tests/test_closed_cases_number_48.py:124-125
+  old:     """The closed cases as the server sent them, in its order, as the ids each page line starts with."""
+           return [c["id"] for c in
+  new:     """The closed cases as the server sent them, in its order, as the case numbers each page line starts with (final
+           order 63: "Case 2")."""
+           return ["Case " + str(c["number"]) for c in

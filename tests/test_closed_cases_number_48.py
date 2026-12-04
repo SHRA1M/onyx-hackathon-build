@@ -121,8 +121,9 @@ def _closed(page):
 
 
 def _server_lines(staff, chat: Chat) -> list[str]:
-    """The closed cases as the server sent them, in its order, as the ids each page line starts with."""
-    return [c["id"] for c in staff.request.get(f"/staff/api/chat/{chat.id}").json()["closed_cases"]]
+    """The closed cases as the server sent them, in its order, as the case numbers each page line starts with (final
+    order 63: "Case 2")."""
+    return ["Case " + str(c["number"]) for c in staff.request.get(f"/staff/api/chat/{chat.id}").json()["closed_cases"]]
 
 
 @pytest.fixture(scope="module")

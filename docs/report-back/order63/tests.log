@@ -1,0 +1,46 @@
+--- part 1, free memory 2.44 GB ---
+tests/test_adviser_desk_40.py | 7 passed in 2.04s
+tests/test_adviser_desk_chats_40c.py | 6 passed in 21.73s
+tests/test_answer_beside_gap_36.py | 14 passed in 2.29s
+tests/test_audit.py | 8 passed in 0.32s
+tests/test_case_close_46.py | 13 passed in 5.53s
+tests/test_case_numbers_63.py | 7 passed in 14.93s
+tests/test_chat_cap_flag_37.py | 6 passed in 0.23s
+tests/test_cli.py | 15 passed in 77.81s (0:01:17)
+tests/test_closed_cases_number_48.py | 4 passed in 37.02s
+tests/test_enter_sends_34.py | 6 passed in 0.11s
+tests/test_final_order_6.py | 50 passed in 92.97s (0:01:32)
+tests/test_four_tabs_44.py | 6 passed in 17.18s
+CHUNK DONE
+--- part 2, free memory 2.31 GB ---
+tests/test_gaps.py | 98 passed, 2 skipped in 21.33s
+tests/test_intent.py | 4 passed in 0.19s
+tests/test_judges_42.py | 36 passed in 3.90s
+tests/test_kb.py | 41 passed, 3 skipped in 6.40s
+tests/test_look_mic_25b2.py | 5 passed in 0.94s
+tests/test_modeldown.py | 9 passed in 9.83s
+tests/test_one_handover_38b.py | 9 passed in 4.75s
+tests/test_regulator_31.py | 8 passed in 0.97s
+tests/test_replay_viewer.py | 11 passed in 8.69s
+tests/test_report.py | 75 passed in 11.26s
+tests/test_scenarios.py | 33 passed in 13.27s
+tests/test_selftest.py | 2 passed in 74.02s (0:01:14)
+CHUNK DONE
+--- part 3, free memory 2.24 GB ---
+tests/test_server_25a.py | 24 passed in 6.30s
+tests/test_site.py | 22 passed in 22.33s
+tests/test_site_passcode_41.py | 15 passed in 0.44s
+tests/test_smoke.py | 1 passed in 1.26s
+tests/test_staff_adviser_layout_57.py | 4 passed in 14.71s
+tests/test_staff_plain_61.py | 11 passed in 21.45s
+tests/test_task_45.py | 9 passed in 0.11s
+tests/test_task_50.py | 37 passed in 44.38s
+tests/test_task_53.py | 100 passed in 1.01s
+tests/test_whatif.py | 18 passed in 8.42s
+tests/test_why.py | 7 passed in 0.24s
+tests/test_words_buttons_25b1.py | 24 passed in 5.70s
+CHUNK DONE
+ALL PARTS DONE
+--- after the judges rebuild ---
+tests/test_judges_42.py | 36 passed in 7.85s
+CHUNK DONE

@@ -1,0 +1,121 @@
+FFFF.FF                                                                  [100%]
+================================== FAILURES ===================================
+__ test_1_two_chats_one_case_each_carry_numbers_1_and_2_and_both_ids_are_c1 ___
+
+tmp_path = WindowsPath('C:/Users/SUPER/AppData/Local/Temp/pytest-of-SUPER/pytest-8060/test_1_two_chats_one_case_each0')
+
+    def test_1_two_chats_one_case_each_carry_numbers_1_and_2_and_both_ids_are_c1(tmp_path):
+        app, _, first, second = _two_chats(tmp_path)
+        staff = ts._sign_in(app, ts.H01)
+        rows = staff("GET", "/staff/api/cases").json()["cases"]
+>       got = [(r["chat"], r["id"], r["kind"], r["number"]) for r in rows]
+                                               ^^^^^^^^^^^
+E       KeyError: 'number'
+
+tests\test_case_numbers_63.py:59: KeyError
+__ test_2_a_release_with_the_second_chats_id_and_c1_acts_on_the_second_case ___
+
+tmp_path = WindowsPath('C:/Users/SUPER/AppData/Local/Temp/pytest-of-SUPER/pytest-8060/test_2_a_release_with_the_seco0')
+
+    def test_2_a_release_with_the_second_chats_id_and_c1_acts_on_the_second_case(tmp_path):
+        app, _, first, second = _two_chats(tmp_path)
+        staff = ts._sign_in(app, ts.H04)  # S5's own roster: H-04 (onyx/data/demo.json)
+        r = staff("POST", f"/staff/api/chat/{second}/release", {"case": "C-1", "reason": "checked by phone (synthetic)"})
+        assert r.status == 200 and r.json()["refused"] is None, r.text
+        assert [c.status for c in ts._session(app, second).cases] != ["open"]
+        assert [c.status for c in ts._session(app, first).cases] == ["open"]  # the first chat's C-1 is untouched
+        rows = staff("GET", "/staff/api/cases").json()["cases"]
+>       assert [(r["chat"], r["id"], r["number"]) for r in rows] == [(first, "C-1", 1)]
+                                     ^^^^^^^^^^^
+E       KeyError: 'number'
+
+tests\test_case_numbers_63.py:76: KeyError
+_____ test_3_a_closed_case_keeps_its_number_and_a_new_case_takes_the_next _____
+
+tmp_path = WindowsPath('C:/Users/SUPER/AppData/Local/Temp/pytest-of-SUPER/pytest-8060/test_3_a_closed_case_keeps_its0')
+
+    def test_3_a_closed_case_keeps_its_number_and_a_new_case_takes_the_next(tmp_path):
+        app, c, first, second = _two_chats(tmp_path)
+        staff = ts._sign_in(app, ts.H01)  # S2's roster: H-01
+        staff("POST", f"/staff/api/chat/{first}/reply", {"text": "We have removed the 45 AED charge."})
+        r = staff("POST", f"/staff/api/chat/{first}/close", {"case": "C-1", "note": CLOSE_NOTE})
+        assert r.status == 200 and r.json()["notice"] == "case_closed", r.text
+        view = staff("GET", f"/staff/api/chat/{first}").json()
+>       assert view["cases"] == [] and [(x["id"], x["number"]) for x in view["closed_cases"]] == [("C-1", 1)]
+                                                  ^^^^^^^^^^^
+E       KeyError: 'number'
+
+tests\test_case_numbers_63.py:89: KeyError
+_____________________ test_4_a_desk_chat_takes_no_number ______________________
+
+tmp_path = WindowsPath('C:/Users/SUPER/AppData/Local/Temp/pytest-of-SUPER/pytest-8060/test_4_a_desk_chat_takes_no_nu0')
+
+    def test_4_a_desk_chat_takes_no_number(tmp_path):
+        app, _, first, second = _two_chats(tmp_path)
+        desk = app.start_desk("S2", "en", ts.H01, "visitor")
+        staff = ts._sign_in(app, ts.H01)
+        r = staff("POST", f"/staff/api/chat/{desk.id}/ask_adviser", {"text": "What does the rule say about refunds?"})
+        assert r.status == 200, r.text
+>       assert desk.snapshot["cases"] == [] and not any(chat == desk.id for chat, _ in app.case_numbers)
+                                                                                       ^^^^^^^^^^^^^^^^
+E       AttributeError: 'App' object has no attribute 'case_numbers'
+
+tests\test_case_numbers_63.py:105: AttributeError
+___________ test_6_two_chats_finishing_at_once_never_share_a_number ___________
+
+tmp_path = WindowsPath('C:/Users/SUPER/AppData/Local/Temp/pytest-of-SUPER/pytest-8060/test_6_two_chats_finishing_at_0')
+
+    def test_6_two_chats_finishing_at_once_never_share_a_number(tmp_path):
+        app = ts._app(tmp_path, SCRIPT, clauses=ts.OWN_PLAN_CLAUSES, visitor_chats=50, visitor_messages=200,
+                      day_chats=200)
+        clients = [ts.Client(app, f"127.0.1.{i}") for i in range(8)]
+        chats = [ts._start(c, "S5") for c in clients]
+        threads = [threading.Thread(target=c, args=("POST", f"/api/chat/{chat}/say", {"text": "What plan am I on?"}))
+                   for c, chat in zip(clients, chats)]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join()
+        rows = ts._sign_in(app, ts.H04)("GET", "/staff/api/cases").json()["cases"]
+>       assert len(rows) == 8 and sorted(r["number"] for r in rows) == list(range(1, 9))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_case_numbers_63.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+.0 = <list_iterator object at 0x0000021427732B60>
+
+>   assert len(rows) == 8 and sorted(r["number"] for r in rows) == list(range(1, 9))
+                                     ^^^^^^^^^^^
+E   KeyError: 'number'
+
+tests\test_case_numbers_63.py:139: KeyError
+_________ test_7_the_page_shows_case_2_sends_c1_and_the_fold_names_c1 _________
+
+base = ('http://127.0.0.1:50509', <onyx.server.App object at 0x0000021428D482F0>)
+browser = <Browser type=<BrowserType name=chromium executable_path=C:\Users\SUPER\AppData\Local\ms-playwright\chromium-1200\chrome-win64\chrome.exe> version=153.0.8010.12>
+
+    def test_7_the_page_shows_case_2_sends_c1_and_the_fold_names_c1(base, browser):
+        url, app = base
+        t40c._customer_case(browser, url, "token-63-first")
+        second = t40c._customer_case(browser, url, "token-63-second")
+        ctx = t40c._context(browser, url)
+        page = ctx.new_page()
+        t40c._sign_in(page, "/staff")
+        page.wait_for_function("() => document.querySelectorAll('#cases li').length === 2", timeout=5000)
+        tiles = page.evaluate("() => [...document.querySelectorAll('#cases li .case-number')].map((e) => e.textContent)")
+>       assert tiles == [word("case_number").replace("{n}", "1"), word("case_number").replace("{n}", "2")]
+E       AssertionError: assert ['Case C-1', 'Case C-1'] == ['Case {id}', 'Case {id}']
+E         
+E         At index 0 diff: 'Case C-1' != 'Case {id}'
+E         Use -v to get more diff
+
+tests\test_case_numbers_63.py:159: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_case_numbers_63.py::test_1_two_chats_one_case_each_carry_numbers_1_and_2_and_both_ids_are_c1
+FAILED tests/test_case_numbers_63.py::test_2_a_release_with_the_second_chats_id_and_c1_acts_on_the_second_case
+FAILED tests/test_case_numbers_63.py::test_3_a_closed_case_keeps_its_number_and_a_new_case_takes_the_next
+FAILED tests/test_case_numbers_63.py::test_4_a_desk_chat_takes_no_number - At...
+FAILED tests/test_case_numbers_63.py::test_6_two_chats_finishing_at_once_never_share_a_number
+FAILED tests/test_case_numbers_63.py::test_7_the_page_shows_case_2_sends_c1_and_the_fold_names_c1
+6 failed, 1 passed in 16.52s

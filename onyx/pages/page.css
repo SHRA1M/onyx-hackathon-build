@@ -212,13 +212,40 @@ body.customer { height: 100vh; height: 100dvh; display: flex; flex-direction: co
      into an extra row and squeezed the chat and the case details to nothing. Opened, the list scrolls in its row. */
   .staff #closed-cases { grid-area: closed; min-height: 0; max-height: 25vh; overflow-y: auto; }
   .staff #case-view > #case-heading { grid-area: hcase; }
-  .staff #case-view > #chat-heading { grid-area: hchat; }
+  .staff #case-view > #chat-head { grid-area: hchat; }  /* final order 57: the heading row with "All cases" */
   .staff #case-details { grid-area: details; min-height: 0; overflow-y: auto; padding-inline-end: 0.4rem; }
   .staff #staff-lines { grid-area: lines; min-height: 0; max-height: none; margin: 0; }
   .staff #reply-form { grid-area: reply; }
   .staff #adviser-form { grid-area: aform; margin-top: 0; }
   .staff #adviser-answer { grid-area: answer; min-height: 0; margin-top: 0; }
   .staff #adviser-answer:not(:empty) { max-height: none; }
+}
+
+/* Final order 57: before a case is opened the cases fill the window, as a grid of tiles (each at least 20rem, as many
+   across as fit); with a case open the layout above, the same tiles one under another in the cases column. "All cases"
+   at the right end of the case view's first heading row. Layout only: no new colour, font or size. */
+.staff #cases { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; align-content: start; }
+.staff #desk:has(> #case-view[hidden]) #cases { grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr)); }
+.staff #cases li { border: 1px solid var(--line); border-radius: 6px; padding: 0.55rem 0.75rem; }
+.staff #cases .case-who { display: block; }
+/* Final order 61: the tile's plain line, then the case number in small grey; the case box's "why" and "law" headings
+   and the closed fold that holds the code's full reasons. No new colour or font. */
+.staff #cases .case-why-line, .staff #cases .case-number { display: block; }
+.staff #cases .case-number, .adviser-desk #desk-cases .case-number { color: var(--muted); font-size: 0.85rem; }
+.staff #case-details .case h4 { font-size: 1rem; margin: 0.45rem 0 0.1rem; color: var(--navy); }
+.staff #case-details .case-why p { margin: 0; }
+.staff #case-details .case-law { margin: 0.1rem 0; padding-inline-start: 1.2rem; }
+.staff #case-details .code-reasons { margin: 0.2rem 0 0.6rem; }
+.staff #case-details .code-reasons summary { cursor: pointer; font-weight: 600; color: var(--navy); }
+.staff #case-details .code-reasons ul { margin: 0.1rem 0; padding-inline-start: 1.2rem; }
+.staff #no-cases { text-align: center; }
+.staff #no-cases:not([hidden]) + #cases { display: none; }
+.staff #chat-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; }
+.staff #all-cases { flex: none; margin: 0; padding: 0.15rem 0.6rem; font-size: 1rem; }
+@media (min-width: 64rem) {
+  .staff #desk:not([hidden]):has(> #case-view[hidden]) { grid-template-columns: minmax(0, 1fr); }
+  .staff #desk > .panel > #no-cases:not([hidden]) { flex: 1 1 auto; display: flex; align-items: center;
+    justify-content: center; margin: 0; }
 }
 
 /* Final order 38b, point 1: "File a complaint" sits in the row with Send and Speak. The side column for the offer and
@@ -229,40 +256,57 @@ body.customer { height: 100vh; height: 100dvh; display: flex; flex-direction: co
 }
 
 /* Final order 40: the adviser desk, a third page. The banner on top, the thread of questions and answers in the rest of
-   the window (it scrolls inside, as the customer chat does), the question box at its foot. The link between /staff and
-   /adviser sits above each page's panels. Layout only: no colour, font or word. */
-.page-link { margin: 0 0 0.5rem; }
-.page-link a { font-weight: 600; }
+   the window (it scrolls inside, as the customer chat does), the question box at its foot. Layout only: no colour, font
+   or word. (Final order 57: the link line between /staff and /adviser is gone; the bar of tabs does that job.) */
 .adviser-desk #sign-in-form { max-width: 46rem; }
 .adviser-desk .from-desk { background: var(--bubble-out); border-color: var(--bubble-out); margin-inline: auto 0; }
 .adviser-desk .desk-answer { max-width: 85%; box-sizing: border-box; padding: 0 0.75rem 0.5rem; border-radius: 6px;
   background: var(--bubble-in); border: 1px solid var(--line); margin-inline: 0 auto; }
 .adviser-desk .desk-answer .adviser { margin-top: 0.5rem; }
 .adviser-desk .desk-answer .adviser > p:first-child { margin-top: 0; }
-.adviser-desk #desk-chat .send-row label { margin: 0; }
-body.adviser-desk { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
-.adviser-desk .banner { flex: none; }
-.adviser-desk main { flex: 1; min-height: 0; margin: 0; padding: 0.6rem 1rem; display: flex; flex-direction: column; }
+/* Final order 57: one column under 64rem ("Ask the adviser" first, "Customer chats" under it), the page scrolling as
+   a whole; from 64rem the desk fills the window (below). The "Customer file" box stays in the page for the scripts and
+   is put out of sight as the customer page's list is; the desk chat starts on the account it holds. */
+.adviser-desk main { margin: 0; padding: 0.6rem 1rem; display: flex; flex-direction: column; }
 .adviser-desk main > * { flex: none; }
-.adviser-desk #desk-chat:not([hidden]) { flex: 1; min-height: 0; margin: 0; display: flex; flex-direction: column; }
+.adviser-desk #sign-in-form { order: 0; }
+.adviser-desk #desk-chat:not([hidden]) { order: 1; margin: 0 0 1rem; display: flex; flex-direction: column;
+  position: relative; }
+.adviser-desk #desk-chats { order: 2; }
+.adviser-desk #notice { order: 3; }
 .adviser-desk #desk-chat > * { flex: none; }
-.adviser-desk #thread { flex: 1 1 auto; min-height: 6rem; max-height: none; overflow-y: scroll; margin: 0.5rem 0 0;
+.adviser-desk #desk-chat .head-row { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; }
+.adviser-desk #new-chat { flex: none; margin: 0; }
+.adviser-desk #desk-about { margin: 0 0 0.3rem; }
+.adviser-desk #desk-empty { color: var(--muted); margin: 0.5rem 0 0; }
+.adviser-desk #desk-empty:has(+ #thread > *) { display: none; }
+.adviser-desk .desk-file { position: absolute; left: 0; top: 0; width: 1px; height: 1px; margin: 0; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap; }
+.adviser-desk #thread { flex: 1 1 auto; min-height: 6rem; max-height: 60vh; overflow-y: scroll; margin: 0.5rem 0 0;
   padding-inline-end: 0.4rem; }
 .adviser-desk #busy { margin: 0.4rem 0 0; }
 .adviser-desk #ask-form { margin-top: 0.5rem; }
 .adviser-desk #notice { margin: 0.3rem 0 0; min-height: 0; }
 .adviser-desk #notice:empty { display: none; }
 /* Final order 40c: the open customer chats in a column beside the desk chat (above it the thread would fall under its
-   floor at 1366 x 768). The page still fits the window; the column scrolls inside. Layout only: no colour, font or size. */
-.adviser-desk main { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; grid-template-rows: auto minmax(0, 1fr) auto;
-  column-gap: 1rem; max-width: 1440px; }
-.adviser-desk .page-link, .adviser-desk #notice { grid-column: 1 / -1; }
-.adviser-desk #sign-in-form { grid-column: 1 / -1; grid-row: 2; align-self: start; }
-.adviser-desk #desk-chat:not([hidden]) { grid-column: 1; grid-row: 2; }
-.adviser-desk #desk-chats:not([hidden]) { grid-column: 2; grid-row: 2; min-height: 0; margin: 0; overflow-y: auto; }
+   floor at 1366 x 768). The page still fits the window; the column scrolls inside. Layout only: no colour, font or size.
+   Final order 57: from 64rem, no width cap: "Ask the adviser" takes all the width beside a 24rem "Customer chats"
+   column, and both take the height left under the banner. */
 .adviser-desk #desk-chats p { margin: 0 0 0.5rem; }
+.adviser-desk #desk-cases .case-who { display: block; }  /* final order 57: the tile's bold line */
+.adviser-desk #desk-cases .case-why-line, .adviser-desk #desk-cases .case-number { display: block; }  /* order 61 */
 .adviser-desk #desk-chats-note { color: var(--muted); margin: 0.5rem 0 0; }
-.adviser-desk #notice { grid-row: 3; }
+@media (min-width: 64rem) {
+  body.adviser-desk { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+  .adviser-desk .banner { flex: none; }
+  .adviser-desk main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 24rem;
+    grid-template-rows: minmax(0, 1fr) auto; column-gap: 1rem; max-width: none; }
+  .adviser-desk #sign-in-form { grid-column: 1 / -1; grid-row: 1; align-self: start; }
+  .adviser-desk #desk-chat:not([hidden]) { grid-column: 1; grid-row: 1; min-height: 0; margin: 0; }
+  .adviser-desk #desk-chats:not([hidden]) { grid-column: 2; grid-row: 1; min-height: 0; margin: 0; overflow-y: auto; }
+  .adviser-desk #notice { grid-column: 1 / -1; grid-row: 2; }
+  .adviser-desk #thread { max-height: none; }
+}
 
 /* Final order 44 v2: the bar of four tabs at the top of every page, left to right whatever the page's language. The same
    rules are in the judges' page (scripts/build_judges_42.py). Colours, font and sizes from this file; no new colour. */

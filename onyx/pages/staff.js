@@ -62,10 +62,15 @@
     return form;
   }
 
+  // Final order 63: the case's running number across all chats, from the server ("Case 2"). Display only.
+  function caseNumber(c) {
+    return Onyx.T("case_number").replace("{n}", String(c.number));
+  }
+
   function closedLine(c) {  // every value as text, never as page code
     const time = new Date(c.time).toISOString().slice(0, 16).replace("T", " ");
-    const values = {id: c.id, kind: c.kind, person: c.person, time: time, note: c.note};
-    const line = Onyx.T("closed_case_line").replace(/\{(id|kind|person|time|note)\}/g, (_, k) => values[k]);
+    const values = {n: String(c.number), kind: c.kind, person: c.person, time: time, note: c.note};  // order 63
+    const line = Onyx.T("closed_case_line").replace(/\{(n|kind|person|time|note)\}/g, (_, k) => values[k]);
     const item = el("li", "", line);
     item.dir = "auto";
     return item;
@@ -102,16 +107,59 @@
     box.replaceChildren(button, items);
   }
 
+  // Final order 61: the one plain line that says why a case is there, from its kind and act by fixed page text (no
+  // model writes it). An act with no plain words shows as its own name.
+  function plainAct(verb) {
+    return Onyx.has("case_act_" + verb) ? Onyx.T("case_act_" + verb) : verb;
+  }
+
+  function plainLine(c) {
+    if (c.kind === "handover") return Onyx.T("case_why_handover");
+    if (c.kind === "complaint") return Onyx.T("case_why_complaint");
+    if (c.kind === "hold" && c.verb === "propose_sale") return Onyx.T("case_why_hold_sale");
+    const key = c.kind === "hold" ? "case_why_hold" : c.kind === "block" ? "case_why_block" : null;
+    return key ? Onyx.T(key).replace("{act}", plainAct(c.verb)) : c.kind + ", " + c.verb;
+  }
+
+  // Final order 61: a clause id as a link to its document, when the server sent a source for it (the id passed the
+  // clause check: scripts/check_clause_sources_61.py). The address is the manifest's, with #page=N for a PDF page.
+  // No source: the id as plain text, as before.
+  function clauseId(id, sources) {
+    const source = sources && sources[id];
+    if (!source || !/^https:\/\//.test(source.url)) return document.createTextNode(id);
+    const a = el("a", "clause-link", id);
+    a.href = source.url + (source.page ? "#page=" + source.page : "");
+    a.title = source.title;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    return a;
+  }
+
   function caseBlock(c) {
     const box = el("article", "case verdict-" + c.verdict);  // 25b-2: the verdict colour
-    box.append(el("h3", "", c.id));
+    box.append(el("h3", "", caseNumber(c)));  // final order 63: the staff number; requests below keep c.id
+    // Final order 61: first why the case is here, then the law behind it (each clause a link to its source), then the
+    // fields as before, then the code's own reasons, word for word, in a fold that starts closed.
+    const why = el("div", "case-why");
+    why.append(el("h4", "", Onyx.T("case_why_heading")), el("p", "", plainLine(c)));
+    const clauses = el("ul", "case-law");
+    c.clause_ids.forEach((id) => {
+      const li = el("li");
+      li.append(clauseId(id, c.sources));
+      if (c.quotes[id]) li.append(": " + c.quotes[id]);
+      li.dir = "auto";
+      clauses.append(li);
+    });
+    const law = el("div", "case-law-box");
+    law.append(el("h4", "", Onyx.T("case_law_heading")), clauses);
     const reasons = el("ul");
     c.reasons.forEach((r) => { const li = el("li", "", r); li.dir = "auto"; reasons.append(li); });
-    const clauses = el("ul");
-    c.clause_ids.forEach((id) => { clauses.append(el("li", "", id + (c.quotes[id] ? ": " + c.quotes[id] : ""))); });
-    box.append(dl([["field_kind", c.kind], ["field_act", c.verb + " " + c.target], ["field_verdict", c.verdict],
-                   ["field_reasons", reasons], ["field_clauses", clauses],
-                   ["field_proposal_quote", c.proposal_quote || ""]]));
+    const fold = el("details", "code-reasons");
+    // Final order 63: the fold's first line names the case's id in the chat's log, so "Case 2" traces to its record.
+    fold.append(el("summary", "", Onyx.T("case_code_reasons")),
+                el("p", "case-log-id", Onyx.T("case_log_id").replace("{id}", c.id)), reasons);
+    box.append(why, law, dl([["field_kind", c.kind], ["field_act", c.verb + " " + c.target],
+                             ["field_verdict", c.verdict], ["field_proposal_quote", c.proposal_quote || ""]]), fold);
     // Final order 25b-1, C.1: a button only when the server's field is true; otherwise the matching line.
     if (c.can_release) box.append(reasonForm("release", c.id));
     if (c.can_refuse) box.append(reasonForm("refuse", c.id));
@@ -142,9 +190,22 @@
     }
   }
 
+  // Final order 57: the bold line that leads a case tile: the customer's name from the account card's key (as the
+  // customer page reads it), the account and the chat's language. No name key for the account: the name is left out.
+  function whoLine(c) {
+    const key = "card_" + String(c.subscriber).toLowerCase() + "_name";
+    const parts = [Onyx.T("card_account") + " " + c.subscriber, Onyx.T(c.lang === "ar" ? "case_lang_ar" : "lang_en")];
+    if (Onyx.has(key)) parts.unshift(Onyx.T(key));
+    return parts.join(" · ");
+  }
+
   // Final order 40c: the one drawing of a case row, used by this page and the adviser desk; `onOpen` is what "Open" does.
+  // Final order 57: a tile, led by the bold line. Final order 61: under it the plain line, then the case number in
+  // small grey (the row carries no time), then "Open". The old code line is gone from the tile.
   function caseRow(c, onOpen) {
-    const item = el("li", "", c.subscriber + " " + c.lang + ", " + c.id + ": " + c.kind + ", " + c.verb + " ");
+    const item = el("li");
+    item.append(el("strong", "case-who", whoLine(c)), el("span", "case-why-line", plainLine(c)),
+                el("span", "case-number", caseNumber(c)));
     const open = el("button", "plain", Onyx.T("open_case"));  // final order 25b-2: class names only
     open.type = "button";
     open.addEventListener("click", () => onOpen(c));
@@ -230,7 +291,12 @@
       if (p.verb === "flag_gap") return;  // final order 36: a flagged gap is shown as a gap line below, not as an answer
       const part = el("div", "adviser-answer");
       part.append(el("p", "verdict-line verdict-" + p.verdict, Onyx.T("adviser_verdict_" + p.verdict)));
-      const rows = [["adviser_says", p.message || ""], ["field_clauses", p.clause_ids.join(", ")],
+      const ids = el("span");  // final order 61: each clause id a link to its source, when it has one
+      (Array.isArray(p.clause_ids) ? p.clause_ids : []).forEach((id, i) => {
+        if (i) ids.append(", ");
+        ids.append(clauseId(id, p.sources));
+      });
+      const rows = [["adviser_says", p.message || ""], ["field_clauses", ids],
                     ["field_proposal_quote", p.quote || ""]];
       if (p.verdict === "hold" || p.verdict === "block") {
         const found = el("ul");
@@ -297,6 +363,12 @@
     $("sign-out").addEventListener("click", async () => {
       await Onyx.call("POST", "/staff/api/sign_out", {});
       signedOut();
+    });
+    // Final order 57: "All cases" hides the case view and shows the full grid. It sends nothing; the case stays open on
+    // the server, and opening a tile shows it again.
+    $("all-cases").addEventListener("click", () => {
+      chatId = null;
+      $("case-view").hidden = true;
     });
     $("reply-form").addEventListener("submit", async (event) => {
       event.preventDefault();

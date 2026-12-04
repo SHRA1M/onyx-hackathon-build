@@ -1,0 +1,12 @@
+tests/test_gaps.py
+tests/test_intent.py
+tests/test_judges_42.py
+tests/test_kb.py
+tests/test_look_mic_25b2.py
+tests/test_modeldown.py
+tests/test_one_handover_38b.py
+tests/test_regulator_31.py
+tests/test_replay_viewer.py
+tests/test_report.py
+tests/test_scenarios.py
+tests/test_selftest.py

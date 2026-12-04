@@ -1,0 +1,13 @@
+tests/test_one_handover_38b.py | 9 passed in 5.95s
+tests/test_price_reask_line_17e.py | 10 passed in 5.64s
+tests/test_prompt_v6_3.py | 6 passed in 1.84s
+tests/test_prompt_v6_4.py | 7 passed in 2.31s
+tests/test_prompt_v6_5.py | 5 passed in 2.32s
+tests/test_prompt_v6_6.py | 7 passed in 2.09s
+tests/test_prompt_v6_7.py | 11 passed in 2.86s
+tests/test_prompt_v6_8.py | 13 passed in 11.98s
+tests/test_record_every_step.py | 4 passed in 3.46s
+tests/test_regulator_31.py | 8 passed in 0.98s
+tests/test_reply_language_26.py | 21 passed in 5.62s
+tests/test_reply_price_17c.py | 16 passed in 1.48s
+CHUNK DONE
