@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-12-04 (order 68 built, PR #84 into `final` waits for Iyas).
+Updated 2026-12-04 (order 68 merged into `final` by PR #84, head 8b5b652).
 
 ## What this is
 
@@ -93,7 +93,7 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 - `walk_look_mic` (order 44 v2 stop 3): exit 1 is accepted with exactly 11 A.7d misses (customer en/ar 1-4, staff 1-3); any other miss is a real failure. The adviser desk does not fit a phone (order 50's ruling).
 - Bash on this PC turns a double backslash into one, even in a quoted heredoc: text with backslashes goes through the Write or Edit tool (2026-12-03, a test file got a backspace character).
 - Order 67 (Evidence page plain words): DONE, PR #83 merged into `final` (06fa4f0) on 2026-12-04. Report `docs/report-back/2026-12-04-final-order-67-evidence-plain-words.md`.
-- Order 68 (Foreign rules: line P0 above the first table, and a last fold with a nine-row table on IMDA agentic v1.5, EU AI Act, GDPR 22(3)): BUILT 2026-12-04 after Fable's stop 1 ruling (L8: no storage period "for its log"). Branch `final-frameworks-table`, commit 164d761, PR #84 into `final`, waits for Iyas. Report `docs/report-back/2026-12-04-final-order-68-frameworks-table.md`. Tests strip its blocks with `_without_68` (`tests/test_judges_42.py`); a later Foreign rules order keeps it in step. The IMDA text file is cp1252.
+- Order 68 (Foreign rules: line P0 above the first table, and a last fold with a nine-row table on IMDA agentic v1.5, EU AI Act, GDPR 22(3)): DONE 2026-12-04, PR #84 merged into `final` (8b5b652) after Iyas looked at Foreign rules. The report-back merge line and this wrap are in PR #85 (branch `final-order-68-merge-line`), waiting for Iyas. The "reproduce" CI check fails in about 2 s on every PR (83, 84 too). Report `docs/report-back/2026-12-04-final-order-68-frameworks-table.md`. Tests strip its blocks with `_without_68` (`tests/test_judges_42.py`); a later Foreign rules order keeps it in step. The IMDA text file is cp1252.
 - Order 65 (pages fit their screens): DONE, PR #80 merged into `final` (6091fd1). Report `docs/report-back/2026-12-04-final-order-65-pages-fit-their-screens.md`. iPhone look needs `--public`, which needs `ONYX_SITE_PASSCODE` (not in this worktree's `.env`); address http://192.168.100.18:8000/mizan.
 - Order 66 (return arrow on `/mizan`, with Fable's stop-1 ruling): DONE 2026-12-04, worktree `onyx-pages`, branch `final-return-arrow` from `final` 6091fd1, PR #81 into `final`, not merged. Both drawings: a hold-coloured arrow from "Staff on shift" up to the band, label "released or answered" (24 labels). Phone drawing now 410 x 934 (lower rows +20, person -10 x, arrow 5 +12 x). Report `docs/report-back/2026-12-04-final-order-66-return-arrow-on-mizan.md`.
 - `*.log` and `*.txt` are gitignored: kept prints in `docs/report-back/` are `.md`.
@@ -102,4 +102,4 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 ## Next action
 
-Iyas looks at order 68 (PR #84) and merges or sends changes; hq reads its report-back. Still open: one session on `final` runs the full suite and the freeze-log replay; hq: "the key scan runs last" in a build-window rule list; one A.7d order after 2026-12-09.
+Iyas merges PR #85 (order 68 merge line and wrap) into `final`; hq reads order 68's report-back. Still open: one session on `final` runs the full suite and the freeze-log replay; hq: "the key scan runs last" in a build-window rule list; one A.7d order after 2026-12-09.
