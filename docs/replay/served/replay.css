@@ -112,3 +112,4 @@ body.present .bubble { padding: 4px 12px 6px; }
   aside.side { border-inline-start: 0; border-top: 1px solid var(--line); padding: 8px 0 0; }
   .stepnav { position: sticky; bottom: 0; z-index: 2; border-top: 1px solid var(--line); }
 }
+@media (max-width: 30rem) { header { position: static; } }

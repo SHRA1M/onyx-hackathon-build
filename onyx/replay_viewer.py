@@ -484,7 +484,7 @@ def render() -> str:
 def render_served() -> dict[str, str]:
     """Final order 71: the served copy, file name to text (index.html, replay.css, replay.js)."""
     return {"index.html": Viewer(verify=None, register="/judges/").render(served=True),
-            "replay.css": CSS + CHAT_CSS, "replay.js": JS}
+            "replay.css": CSS + CHAT_CSS + SERVED_CSS, "replay.js": JS}
 
 
 def write(out: str | Path = OUT.parent) -> Path:
@@ -543,6 +543,9 @@ TEMPLATE = """<!doctype html>
 # Final order 71: the served copy's page. The security header allows no inline style or script, so both come from
 # files beside it; the events block is left out (the script never reads it), and so is the link to the verify page.
 SERVED_DIR = "served"
+# Iyas, 2026-12-04 (order 71 build): on a phone the pinned header (title, notes, the five cards) is taller than the
+# window and hid the step a link opens; in the served copy it is not pinned on a phone
+SERVED_CSS = "@media (max-width: 30rem) { header { position: static; } }\n"
 VERIFY_CLAUSE = '; to check a run\'s log chain yourself: <a href="../site/verify.html">verify</a>.'
 INLINE = ("<style>{css}</style>", '<script type="application/json" id="events">{events}</script>\n<script>{js}</script>',
           VERIFY_CLAUSE)
@@ -633,13 +636,17 @@ JS = """
     sid = at; index = n - 1;
     return true;
   }
+  function place() {  // the named step (or the story when no step is named) just under the header when it is pinned
+    var on = document.querySelector(".scenario.on, .whatif.on"), step = steps()[index], head = document.querySelector("header");
+    if (!on) { return; }
+    (step && index > 0 ? step : on).scrollIntoView();
+    if (head && window.getComputedStyle(head).position === "sticky") { window.scrollBy(0, -head.offsetHeight); }
+  }
   function land() {
-    var found = fromHash(), on;
-    show();
-    on = found && document.querySelector(".scenario.on, .whatif.on");
-    if (on) { on.scrollIntoView(); }
+    if (fromHash()) { show(); place(); } else { show(); }
   }
   window.addEventListener("hashchange", land);
+  window.addEventListener("load", function () { if (sid) { place(); } });  // the browser resets the scroll on load
   land();
 })();
 """

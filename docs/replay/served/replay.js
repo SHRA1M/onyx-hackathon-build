@@ -81,12 +81,16 @@
     sid = at; index = n - 1;
     return true;
   }
+  function place() {  // the named step (or the story when no step is named) just under the header when it is pinned
+    var on = document.querySelector(".scenario.on, .whatif.on"), step = steps()[index], head = document.querySelector("header");
+    if (!on) { return; }
+    (step && index > 0 ? step : on).scrollIntoView();
+    if (head && window.getComputedStyle(head).position === "sticky") { window.scrollBy(0, -head.offsetHeight); }
+  }
   function land() {
-    var found = fromHash(), on;
-    show();
-    on = found && document.querySelector(".scenario.on, .whatif.on");
-    if (on) { on.scrollIntoView(); }
+    if (fromHash()) { show(); place(); } else { show(); }
   }
   window.addEventListener("hashchange", land);
+  window.addEventListener("load", function () { if (sid) { place(); } });  // the browser resets the scroll on load
   land();
 })();
