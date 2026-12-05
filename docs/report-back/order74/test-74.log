@@ -1,0 +1,10 @@
+test lines on the page: 7
+.decision sentences: 87, kinds: ['No checked law was quoted word for word, so the code did not allow it.', 'The checks passed, so this went ahead.', 'The code did not let this go ahead alone. A staff member must decide.', 'The code stopped this.']
+.step sentences: 62
+.cards: ['S1', 'S2', 'S3', 'S4', 'S5', 'whatif-S2-gap-1', 'model-down-S2']
+.steps by number of folds: {2: 56, 1: 6}
+.before (a93209f): {'steps': 62, 'quotes': 600, 'source links': 738}
+now: {'steps': 62, 'quotes': 600, 'source links': 738}
+.About folds: 6
+.
+7 passed in 0.17s
