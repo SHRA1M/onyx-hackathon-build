@@ -76,9 +76,9 @@ click 3: Evidence on /customer -> http://127.0.0.1:8078/judges/; open tab: Evide
 click 4: 'Watch test story S5' (/replay/#S5) on /judges/ -> http://127.0.0.1:8078/replay/#S5; story S5 open: True; bar there, Test runs marked: Test runs
 ```
 
-**6. Key scan:** see the last section, run after the last commit.
+**6. Key scan:** `tests/test_pipeline_security.py` after the work commit `f2cb040`: `5 passed`. Run again after the commit that adds this line, before the PR (result in the session's report to Iyas).
 
-**7. PR into `final`:** see the last section.
+**7. PR into `final`:** opened from `final-test-runs-tab` after that last key scan. Iyas merges. Then Opus deploys (`bash deploy.sh <merge commit>` in `mizan-demo-host`) and one look on the phone.
 
 ## Limits kept
 
