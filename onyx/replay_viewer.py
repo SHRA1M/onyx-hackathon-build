@@ -796,7 +796,7 @@ def render() -> str:
 
 def render_served() -> dict[str, str]:
     """Final order 71: the served copy, file name to text (index.html, replay.css, replay.js)."""
-    return {"index.html": Viewer(verify=None, register="/judges/").render(served=True),
+    return {"index.html": Viewer(verify=None, register="/judges/").render(served=True, nav=SITE_BAR),
             "replay.css": CSS + CHAT_CSS + SERVED_CSS, "replay.js": SERVED_JS}
 
 
@@ -857,7 +857,12 @@ TEMPLATE = """<!doctype html>
 # both come from files beside it (replay.css, replay.js), and there is no events block (the script never reads it).
 # Final order 74: the served copy is one simple view, its own template: the cards page, or one story filling the window.
 SERVED_DIR = "served"
-LANGS = '<span class="langs"><button data-lang="en">English</button> <button data-lang="ar">Arabic</button></span>'
+# Final order 78: the site's bar of tabs at the very top of the served copy, "Test runs" marked as the open page; the
+# offline one-file page has none. The same links, in the same order, as onyx/pages/*.html and the judges' page.
+SITE_BAR = ('<nav class="tabs" dir="ltr"><a class="tabs-name" href="/mizan">Mizan</a><a href="/customer">Customer</a>'
+            '<a href="/staff">Staff</a><a href="/adviser">Adviser desk</a>'
+            '<a href="/replay/" aria-current="page">Test runs</a><a href="/judges/">Evidence</a></nav>\n')
+LANGS ='<span class="langs"><button data-lang="en">English</button> <button data-lang="ar">Arabic</button></span>'
 VERIFY_CLAUSE = '; to check a run\'s log chain yourself: <a href="../site/verify.html">verify</a>.'
 # the side column's middle line, as the one-file page has it, without the link to the site's verify page (order 71)
 SIDE_META = TEMPLATE[TEMPLATE.index('<p class="meta">Rule quotes'):].split("\n", 1)[0].replace(VERIFY_CLAUSE, ".")
@@ -951,6 +956,30 @@ body.story-open main.story-view:has(details[open]) .stepnav { position: sticky; 
   body.story-open .stepnav { position: sticky; bottom: 0; }
 }
 """
+
+# Final order 78: the site's bar. Its rules are onyx/pages/page.css's, copied word for word (as scripts/build_judges_42.py
+# copies them into judges.css); then the replay page's own root (16 px text, its own colours) is met with the site's
+# colours and sizes (page.css: 20 px root), so the bar looks the same as on the other pages; and the story view fills
+# what is left of the window under the bar, as it filled the whole window before.
+_PAGE_CSS = (Path(__file__).parent / "pages" / "page.css").read_text(encoding="utf-8")
+TABS_CSS = _PAGE_CSS[_PAGE_CSS.index("\n.tabs {") + 1:_PAGE_CSS.index("\n", _PAGE_CSS.index("\n.tabs a:focus-visible") + 1) + 1]
+TABS_FIT_CSS = """nav.tabs { --navy: #172846; --gold: #f1a716; --panel: #ffffff; --line: #dadee5; margin: 0 -16px;
+  padding: 4px 20px; column-gap: 22px; font-size: 18px;
+  font-family: "IBM Plex Sans", "IBM Plex Sans Arabic", "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
+@supports (color: oklch(0 0 0)) {
+  nav.tabs { --navy: oklch(0.28 0.06 260); --gold: oklch(0.78 0.16 76); --panel: oklch(1 0 0); --line: oklch(0.9 0.01 260); }
+}
+nav.tabs .tabs-name { margin-inline-end: 6px; }
+@media (max-width: 30rem) { nav.tabs { padding: 0 15px; column-gap: 18px; } }
+body.story-open { display: flex; flex-direction: column; height: 100vh; }
+body.story-open main.story-view { flex: 1 1 0; height: auto; min-height: 0; }
+body.story-open:has(main.story-view details[open]), body.story-open.no-steps { display: block; height: auto; }
+@media (max-width: 599px) {
+  body.story-open { display: block; height: auto; }
+  body.story-open main.story-view { min-height: 100vh; }
+}
+"""
+SERVED_CSS += TABS_CSS + TABS_FIT_CSS
 
 # Final order 74: one view. A card (or an address such as #S1-3) opens a story; Previous, Next and the arrow keys move
 # one step; Play (or key p) moves one step every 15 seconds; "All stories" (or Escape) goes back to the cards.

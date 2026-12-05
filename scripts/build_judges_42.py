@@ -2254,7 +2254,7 @@ INDEX = """<!DOCTYPE html>
 <link rel="icon" type="image/svg+xml" href="/static/mizan-icon.svg">
 </head>
 <body>
-<nav class="tabs" dir="ltr"><a class="tabs-name" href="/mizan">Mizan</a><a href="/customer">Customer</a><a href="/staff">Staff</a><a href="/adviser">Adviser desk</a><a href="/judges/" aria-current="page">Evidence</a></nav>
+<nav class="tabs" dir="ltr"><a class="tabs-name" href="/mizan">Mizan</a><a href="/customer">Customer</a><a href="/staff">Staff</a><a href="/adviser">Adviser desk</a><a href="/replay/">Test runs</a><a href="/judges/" aria-current="page">Evidence</a></nav>
 <header class="banner"><h1 id="title"></h1><p id="fixed"></p></header>
 <div class="layout">
 <nav id="menu" aria-label="Sections"><ul id="items"></ul></nav>
