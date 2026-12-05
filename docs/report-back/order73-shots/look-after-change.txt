@@ -1,0 +1,17 @@
+case open; ask_adviser calls so far: 0
+2.1 while waiting: {'box': '', 'boxDisabled': True, 'sendDisabled': True, 'busy': 'Waiting for the answer...'}
+2.1 after answer: {'box': '', 'boxDisabled': False, 'sendDisabled': False, 'busy': False}
+2.1 answer box: The adviser returned nothing usable. Its reply failed the tool check twice and was held. Ask again in other words, or pass the question to the legal team.
+2.1 ask_adviser calls added: 1
+2.2 while waiting: {'box': '', 'boxDisabled': True, 'sendDisabled': True, 'busy': 'Waiting for the answer...'} held asks: 1
+2.2 ask_adviser calls added (two fast clicks): 1
+2.2b held asks after two Enters: 1
+2.2b ask_adviser calls added (two fast Enters): 1
+2.3 box: 'line one\nline two' calls added: 0
+4 after a failed call: {'box': 'This one fails', 'boxDisabled': False, 'sendDisabled': False, 'busy': False}
+2.4 reply box after: '' reply calls added: 1
+2.4 staff lines: ort team, who will reply to you here. You do not need to send it again. |  | Human agent H-01 (synthetic), Support team (a person) |  | Hello, I am looking at this now.
+2.5 desk while waiting: {'box': '', 'dis': True, 'busy': 'Waiting for the answer...'}
+2.5 desk thread: You |  | What does this customer's plan include? |  | The adviser returned nothing usable. Its reply failed the tool check twice and was held. Ask again in other words, or pass the question to the legal team.
+2.5 desk ask_adviser calls added: 1
+errors: ['console error: Failed to load resource: the server responded with a status of 401 (Unauthorized)', 'console error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)']

@@ -1,0 +1,6 @@
+Step 1, before any change (staff.js at origin/final 3cde8a8), walk73.py step1, mock model, no model call:
+case open; ask_adviser calls so far: 0
+step 1: after one Enter and 4 s: ask_adviser calls = 1
+step 1: box after: {'box': 'Can this customer have the UK bundle?', 'boxDisabled': False, 'sendDisabled': False, 'busy': 'no sign'}
+errors: ['console error: Failed to load resource: the server responded with a status of 401 (Unauthorized)']
+(the 401 is GET /staff/api/me before sign-in)
