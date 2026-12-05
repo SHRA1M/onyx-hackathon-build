@@ -57,3 +57,5 @@ Step 1 output: `order73-shots/step1-before-change.txt`.
 USD 0. No model call: the server ran on the mock model, not `--live`.
 
 ## test_pipeline_security.py after the last commit
+
+Run on commit 80f25c0: `uv run pytest -q tests/test_pipeline_security.py`: **5 passed in 23.24s**.
