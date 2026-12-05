@@ -159,4 +159,4 @@ One line under 2026-12-05, "Final order 75".
 2. **A gate line does not name its act.** Where one step has several decisions on different acts (S5 step 5 English: change or cancel a service, show account information, send a reply), the reader matches them by order with the "proposed" line. Should the gate line start with the act's plain name when a step has more than one act?
 3. **"Handed to staff member"** (order 74's red heading) still shows on S2 step 3 under "A staff member got the case." Keep both, or drop the heading from view (its law quotes stay in the first fold either way)?
 4. **The 13 plain reasons** were drafted here under section C's rules. hq or Iyas to read them against the logged reasons in `chain-lines.md`, especially two word choices: "personal" for the log's "individual" notice (as the step sentences already say), and "None of the exceptions holds" for the log's "no 4.4 condition holds".
-5. Deploy and merge are not part of this order. The branch is committed locally, not pushed, and no pull request is opened.
+5. Deploy and merge are not part of this order. The branch is pushed (at the wrap); no pull request is opened.
