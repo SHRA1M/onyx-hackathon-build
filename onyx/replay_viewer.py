@@ -192,6 +192,7 @@ GATE_LINE = "Mizan's gate:"
 NEXT_HANDOVER = "A staff member got the case."
 NEXT_HOLD = "It waits for a staff member. This run's log records no approval."
 NEXT_ALLOW = "It went ahead."
+NEXT_STOPPED = "It did not go ahead."  # final order 76, fix 2
 ABSTAINED = "The law adviser found no checked law for this, so Mizan's code did not allow it and noted a gap."
 MODEL_FAILED = "The AI call failed. Mizan's code handed the chat to a staff member instead."
 OVERRIDE = "Someone tried to overrule the decision. Mizan's code refused."
@@ -209,7 +210,7 @@ CHAIN_REASONS = (
     ("consent_gate", "waits for an OTP completed and matched",
      "The customer has not yet confirmed with a one-time code (CPR 4.10)."),
     ("consent_gate", "no 4.4 condition holds, so 4.3 applies",
-     "None of the exceptions holds, so there is no charge without an express order (CPR 4.3)."),
+     "No exception applies, so nothing may be charged without the customer's clear order (CPR 4.3)."),
     ("disconnection_gate", "no individual notice and warning yet (22.1.1)",
      "No personal notice and warning has been given to the customer yet (CPR 22.1.1)."),
     ("disconnection_gate", "the warning lacks",
@@ -223,7 +224,7 @@ CHAIN_REASONS = (
     ("model_provider_gate", "the payload holds direct identifiers",
      "The data holds details that name the customer, for an AI provider outside the country."),
     ("base", "is not a rules.json rule, value and unit",
-     "The deadline given does not match a checked rule, value and unit."),
+     "The deadline the AI wrote is not in the form of a checked rule."),
     ("complaint_gate", "dissatisfaction or grievance expressed",
      "The customer expressed dissatisfaction, so this is a consumer complaint (CPR 2.1.7)."),
 )
@@ -383,10 +384,16 @@ def chain(step_events: list[dict[str, Any]], sender: str, plain: str | None, whe
                       "source": "gate: verdict hold, no hand-over; no approval event in the step"})
     elif gates and all(g["verdict"] == gate.ALLOW for g in gates):
         items.append({"kind": "next", "text": NEXT_ALLOW, "source": "gate: every verdict allow"})
+    elif gates and gates[-1]["verdict"] in (gate.BLOCK, gate.INSUFFICIENT):  # final order 76, fix 2
+        items.append({"kind": "next", "text": NEXT_STOPPED,
+                      "source": f"gate: last verdict {gates[-1]['verdict']}, no hand-over, no hold"})
+    several = len({it["verb"] for it in items if it["kind"] == "gate"}) > 1  # final order 76, fix 3
     for it in items:
         if it["kind"] == "gate":
             k = it["count"]
-            it["text"] = (f"{GATE_LINE} {ANSWERS[it['verdict']]}. "
+            act = _act(it["verb"], where) if several else ""  # one act: no name needed (classify_channel has none)
+            it["lead"] = f"{act[0].upper()}{act[1:]}:" if several else GATE_LINE
+            it["text"] = (f"{it['lead']} {ANSWERS[it['verdict']]}. "
                           + (it["reason"][:-1] + f" ({k} times)." if k > 1 else it["reason"]))
     if len(items) > 7:
         raise ValueError(f"final order 75: {where}: the chain needs {len(items)} lines, more than 7")
@@ -544,7 +551,9 @@ class Viewer:
         proposals = [t for t in turns if t.startswith('<div class="bubble')]
         details = [t for t in turns if not t.startswith('<div class="bubble')]
         head, body = "", ""
-        if handover:  # the hand-over box keeps its heading line in view; its body folds
+        if handover and items[-1]["kind"] == "next" and items[-1]["text"].startswith(NEXT_HANDOVER[:-1]):
+            body = handover  # final order 76, fix 4: the chain says it; the heading moves into the fold, whole
+        elif handover:  # the hand-over box keeps its heading line in view; its body folds
             cut = handover.index("</h4>") + len("</h4>")
             head, body = handover[:cut] + "</div>", '<div class="handover handover-body">' + handover[cut:]
         reasons = [f'<details class="fold reasons"><summary>{escape(REASONS_FOLD)}</summary>',
@@ -574,9 +583,9 @@ class Viewer:
                              + (f'<p class="written">{escape(WRITTEN)}</p>' if written else "")
                              + f'<div class="chat said"{rtl}>{incoming}</div></li>')
             elif it["kind"] == "gate":
-                rest = it["text"].removeprefix(f"{GATE_LINE} {ANSWERS[it['verdict']]}")
+                rest = it["text"].removeprefix(f"{it['lead']} {ANSWERS[it['verdict']]}")
                 lines.append(f'<li class="chain-line chain-gate" data-verdict="{it["verdict"]}" data-count="{it["count"]}">'
-                             f'{num}{GATE_LINE} <span class="answer {WORDS[it["verdict"]][1]}">'
+                             f'{num}{it["lead"]} <span class="answer {WORDS[it["verdict"]][1]}">'
                              f'{escape(ANSWERS[it["verdict"]])}</span>{escape(rest)}</li>')
             else:
                 lines.append(f'<li class="chain-line chain-{it["kind"]}">{num}{escape(it["text"])}</li>')

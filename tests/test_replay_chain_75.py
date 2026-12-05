@@ -1,4 +1,4 @@
-"""Final order 75: each replay step tells what happened, line by line. Read from the built page,
+"""Final order 75: each replay step tells what happened, line by line (final order 76: four fixes, at the end). Read from the built page,
 docs/replay/served/index.html, against the run logs it was built from; no browser, no model call.
 Each test prints what it counted. SYNTHETIC operator, subscribers and numbers."""
 
@@ -102,7 +102,7 @@ def test_1_every_gate_event_has_its_verdict_in_a_chain_line():
     for sid, lang, n, chain in _chains():
         logged = [e["verdict"] for e in _log(sid, lang)[n] if e["action"] == "gate"]
         shown = re.findall(r'<li class="chain-line chain-gate" data-verdict="([^"]+)" data-count="(\d+)">'
-                           r'<span class="num">\d+\.</span> Mizan\'s gate: <span class="answer [\w-]+">([^<]+)</span>',
+                           r'<span class="num">\d+\.</span> [^<]+: <span class="answer [\w-]+">([^<]+)</span>',
                            chain)
         expanded = [v for v, k, _ in shown for _ in range(int(k))]
         groups = [f"{v} x{k}" for v, k, _ in shown if int(k) > 1]
@@ -189,3 +189,95 @@ def test_1_the_reasons_table_keeps_the_rules():
         if label:  # the clause the logged reason names, as rules.json labels it
             number = label.group(1).rsplit(" ", 1)[-1]
             assert all(f"({number}" in x or f" {number} " in x or f"; {number}" in x for x in logged), (plain, logged)
+
+
+# ---- final order 76: a closing line for a stop, the act's name on a gate line, the heading folded, two reasons reworded
+
+
+def _lines(chain: str) -> list[str]:
+    return [" ".join(unescape(re.sub(r"<[^>]+>", "", re.sub(r'<div class="chat said".*', "", li, flags=re.S))).split())
+            for li in re.findall(r'<li class="chain-line[^"]*"[^>]*>(.*?)</li>', chain, re.S)]
+
+
+def _chain(sid: str, lang: str, n: int) -> list[str]:
+    return next(_lines(c) for s, l, k, c in _chains() if (s, l, k) == (sid, lang, n))
+
+
+def _steps_html() -> list[tuple[str, str, int, str]]:
+    return [(sid, lang, int(n), step) for sid, lang, block in _runs()
+            for n, step in re.findall(r'<article class="step" data-n="(\d+)".*?>(.*?)</article>', block, re.S)]
+
+
+def test_76_s2_step3_gate_lines_name_their_act():
+    en, ar = _chain("S2", "en", 3), _chain("S2", "ar", 3)
+    print("\n".join(["S2 step 3 en:", *en, "S2 step 3 ar:", *ar]))
+    assert en[3:] == ["4. Change or cancel a service: Blocked. No personal notice and warning has been given to the "
+                      "customer yet (CPR 22.1.1).",
+                      "5. Send a reply: Blocked. This is a complaint, and an AI may not handle a complaint (CPR 26.7.2).",
+                      "6. A staff member got the case."]
+    assert ar[3:] == ["4. Mizan's gate: Blocked. This is a complaint, and an AI may not handle a complaint (CPR 26.7.2).",
+                      "5. A staff member got the case."]  # one act: Mizan's gate stays
+
+
+def test_76_a_gate_line_names_its_act_when_the_step_has_more_than_one():
+    named = kept = 0
+    for sid, lang, n, chain in _chains():
+        verbs = [(e.get("old_value") or {}).get("verb") or e["entity_id"]
+                 for e in _log(sid, lang)[n] if e["action"] == "gate"]
+        leads = re.findall(r'<li class="chain-line chain-gate"[^>]*><span class="num">\d+\.</span> ([^<]+): <span', chain)
+        if len(set(verbs)) > 1:
+            want = []
+            for v in verbs:
+                name = replay_viewer.CHAIN_ACTS[v]
+                want.append(name[0].upper() + name[1:])
+            assert set(leads) == set(want) and "Mizan's gate" not in leads, (sid, lang, n, leads, want)
+            named += 1
+        else:
+            assert all(lead == "Mizan's gate" for lead in leads), (sid, lang, n, leads)
+            kept += 1
+    print(f"steps whose gate lines name their act: {named}; steps that keep Mizan's gate: {kept}")
+    assert named and kept
+
+
+def test_76_a_stop_with_no_hand_over_closes_with_it_did_not_go_ahead():
+    closed, nothing = [], []
+    for sid, lang, n, chain in _chains():
+        lines, gates = _lines(chain), [e for e in _log(sid, lang)[n] if e["action"] == "gate"]
+        handover = any(replay_viewer._is_handover(g) for g in gates)
+        hold = any(g["verdict"] == gate.HOLD for g in gates)
+        if gates and not handover and not hold and gates[-1]["verdict"] in (gate.BLOCK, gate.INSUFFICIENT):
+            assert lines[-1].endswith(". It did not go ahead."), (sid, lang, n, lines)
+            closed.append(f"{sid}-{n} {lang}")
+        else:
+            assert not lines[-1].endswith("It did not go ahead."), (sid, lang, n, lines)
+        if not gates:
+            nothing.append(f"{sid}-{n} {lang}")
+            assert not re.search(r"got the case|It waits|It went ahead|did not go ahead", lines[-1]), (sid, lang, n)
+    print(f"closed with 'It did not go ahead.': {closed}\nnothing decided, no closing line: {nothing}")
+    assert {"S3-3 en", "S3-3 ar", "S5-6 en", "S5-6 ar", "S5-3 ar", "S4-2 ar"} <= set(closed)
+    assert "S4-3 ar" in nothing
+
+
+def test_76_the_handed_heading_is_folded_where_the_chain_ends_with_the_hand_over():
+    assert PAGE.count("Handed to staff member") == 2  # the same two as order 75: nothing deleted
+    folded = 0
+    for sid, lang, n, step in _steps_html():
+        chain = re.search(r'<ol class="chain">(.*?)</ol>', step, re.S).group(1)
+        view, fold = step.split('<div class="folds">', 1)
+        if _lines(chain)[-1].endswith("A staff member got the case."):
+            assert "Handed to staff member" not in view, (sid, lang, n)
+            first = fold.split('<details class="fold gates-off', 1)[0].lstrip()
+            assert first.startswith('<details class="fold reasons">') and "Handed to staff member" in first, (sid, lang, n)
+            assert "<q " in first.split("Handed to staff member", 1)[1], (sid, lang, n)  # with its law quotes
+            folded += 1
+            print(f"{sid} step {n} {lang}: heading in the first fold, with its law quotes")
+    assert folded == 2
+
+
+def test_76_two_reasons_reworded():
+    table = [plain for _, _, plain in replay_viewer.CHAIN_REASONS]
+    assert "No exception applies, so nothing may be charged without the customer's clear order (CPR 4.3)." in table
+    assert "The deadline the AI wrote is not in the form of a checked rule." in table
+    assert not any(t.startswith(("None of the exceptions", "The deadline given")) for t in table)
+    assert "None of the exceptions" not in PAGE and "The deadline given" not in PAGE
+    assert sum("personal notice" in t for t in table) == 1

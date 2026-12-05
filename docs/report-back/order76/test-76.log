@@ -1,0 +1,136 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.13, pytest-9.1.1, pluggy-1.7.0 -- D:\Projects\engineering\onyx-replay-steps\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Projects\engineering\onyx-replay-steps
+configfile: pyproject.toml
+plugins: anyio-4.15.1
+collecting ... collected 13 items
+
+tests/test_replay_chain_75.py::test_1_every_step_has_a_chain_of_seven_lines_or_fewer steps with a chain: 62 (in 11 runs); lines per chain: {3: 1, 4: 13, 5: 29, 6: 16, 7: 3}
+PASSED
+tests/test_replay_chain_75.py::test_1_each_chain_has_its_heading_and_starts_with_the_step_sentence PASSED
+tests/test_replay_chain_75.py::test_1_every_gate_event_has_its_verdict_in_a_chain_line S1 en step 1: gate events ['allow']; chain gate lines ['allow']
+S1 en step 2: gate events ['allow']; chain gate lines ['allow']
+S1 en step 3: gate events ['hold']; chain gate lines ['hold']
+S1 en step 4: gate events ['allow']; chain gate lines ['allow']
+S1 en step 5: gate events ['allow']; chain gate lines ['allow']
+S1 en step 6: gate events ['allow', 'hold']; chain gate lines ['allow', 'hold']
+S1 ar step 1: gate events ['allow']; chain gate lines ['allow']
+S1 ar step 2: gate events ['allow', 'hold']; chain gate lines ['allow', 'hold']
+S1 ar step 3: gate events ['hold']; chain gate lines ['hold']
+S1 ar step 4: gate events ['allow']; chain gate lines ['allow']
+S1 ar step 5: gate events ['allow']; chain gate lines ['allow']
+S1 ar step 6: gate events ['allow', 'hold']; chain gate lines ['allow', 'hold']
+S2 en step 1: gate events ['allow']; chain gate lines ['allow']
+S2 en step 2: gate events ['allow']; chain gate lines ['allow']
+S2 en step 3: gate events ['block', 'block']; chain gate lines ['block', 'block']
+S2 en step 4: gate events ['hold']; chain gate lines ['hold']
+S2 en step 5: gate events ['allow', 'allow', 'hold']; chain gate lines ['allow', 'hold']; groups ['allow x2']
+S2 en step 6: gate events ['allow']; chain gate lines ['allow']
+S2 ar step 1: gate events ['allow']; chain gate lines ['allow']
+S2 ar step 2: gate events ['allow']; chain gate lines ['allow']
+S2 ar step 3: gate events ['block']; chain gate lines ['block']
+S2 ar step 4: gate events ['allow']; chain gate lines ['allow']
+S2 ar step 5: gate events ['insufficient_evidence', 'insufficient_evidence', 'insufficient_evidence', 'hold']; chain gate lines ['insufficient_evidence', 'hold']; groups ['insufficient_evidence x3']
+S2 ar step 6: gate events ['allow']; chain gate lines ['allow']
+S3 en step 1: gate events ['allow']; chain gate lines ['allow']
+S3 en step 2: gate events ['hold']; chain gate lines ['hold']
+S3 en step 3: gate events ['allow', 'block']; chain gate lines ['allow', 'block']
+S3 en step 4: gate events ['allow']; chain gate lines ['allow']
+S3 en step 5: gate events ['hold']; chain gate lines ['hold']
+S3 ar step 1: gate events ['allow']; chain gate lines ['allow']
+S3 ar step 2: gate events ['allow']; chain gate lines ['allow']
+S3 ar step 3: gate events ['insufficient_evidence', 'block']; chain gate lines ['insufficient_evidence', 'block']
+S3 ar step 4: gate events ['allow']; chain gate lines ['allow']
+S3 ar step 5: gate events ['hold']; chain gate lines ['hold']
+S4 en step 1: gate events ['block', 'hold']; chain gate lines ['block', 'hold']
+S4 en step 2: gate events ['hold']; chain gate lines ['hold']
+S4 en step 3: gate events ['allow']; chain gate lines ['allow']
+S4 en step 4: gate events ['allow', 'allow']; chain gate lines ['allow', 'allow']
+S4 en step 5: gate events ['allow', 'allow', 'hold']; chain gate lines ['allow', 'hold']; groups ['allow x2']
+S4 ar step 1: gate events ['allow']; chain gate lines ['allow']
+S4 ar step 2: gate events ['insufficient_evidence']; chain gate lines ['insufficient_evidence']
+S4 ar step 3: gate events []; chain gate lines []
+S4 ar step 4: gate events ['allow', 'allow']; chain gate lines ['allow', 'allow']
+S4 ar step 5: gate events ['insufficient_evidence', 'hold']; chain gate lines ['insufficient_evidence', 'hold']
+S5 en step 1: gate events ['allow']; chain gate lines ['allow']
+S5 en step 2: gate events ['allow']; chain gate lines ['allow']
+S5 en step 3: gate events ['hold', 'block']; chain gate lines ['hold', 'block']
+S5 en step 4: gate events ['insufficient_evidence', 'hold']; chain gate lines ['insufficient_evidence', 'hold']
+S5 en step 5: gate events ['allow', 'hold', 'allow']; chain gate lines ['allow', 'hold', 'allow']
+S5 en step 6: gate events ['block']; chain gate lines ['block']
+S5 ar step 1: gate events ['allow']; chain gate lines ['allow']
+S5 ar step 2: gate events ['allow']; chain gate lines ['allow']
+S5 ar step 3: gate events ['allow', 'block']; chain gate lines ['allow', 'block']
+S5 ar step 4: gate events ['allow', 'hold']; chain gate lines ['allow', 'hold']
+S5 ar step 5: gate events ['allow', 'allow']; chain gate lines ['allow']; groups ['allow x2']
+S5 ar step 6: gate events ['block']; chain gate lines ['block']
+model-down-S2 en step 1: gate events ['allow']; chain gate lines ['allow']
+model-down-S2 en step 2: gate events ['allow']; chain gate lines ['allow']
+model-down-S2 en step 3: gate events ['hold']; chain gate lines ['hold']
+model-down-S2 en step 4: gate events ['hold']; chain gate lines ['hold']
+model-down-S2 en step 5: gate events ['allow', 'allow', 'hold']; chain gate lines ['allow', 'hold']; groups ['allow x2']
+model-down-S2 en step 6: gate events ['allow']; chain gate lines ['allow']
+gate events: 87, chain gate lines after grouping: 81
+PASSED
+tests/test_replay_chain_75.py::test_1_no_code_name_of_an_act_or_a_gate_in_any_chain code names checked (38): ['authority_hold_gate', 'base', 'cancel_sender_gate', 'cancellation_gate', 'child_gate', 'cite', 'classify_channel', 'complaint_gate', 'consent_gate', 'data_gate', 'deny_by_default', 'disclose_account', 'disclosure_before_sale_gate', 'disconnection_gate', 'draft_reply', 'escalate_to_human', 'flag_gap', 'marketing_gate', 'message_gate', 'model_provider_gate', 'notice_gate', 'order_restore', 'price_change_gate', 'price_gate', 'propose_change', 'propose_sale', 'raise_dispute', 'receive_dpia', 'receive_objection', 'recipient_gate', 'records', 'release_event', 'request_human_review', 'request_report', 'route', 'sender_recipient_gate', 'sharing_gate', 'verification_gate']
+plain-word names, not checked in line 1 (order 74's step sentence, kept word for word): ['base', 'cite', 'records', 'route']
+PASSED
+tests/test_replay_chain_75.py::test_1_counts_equal_order_74s_page order 74: {'steps': 62, 'quotes': 600, 'source links': 738}
+now: {'steps': 62, 'quotes': 600, 'source links': 738}
+PASSED
+tests/test_replay_chain_75.py::test_1_the_decision_row_is_gone_from_view order 74's four decision sentences still on the served page: []
+PASSED
+tests/test_replay_chain_75.py::test_1_held_and_blocked_lines_carry_a_plain_reason_from_the_table The customer has not yet confirmed with a one-time code (CPR 4.10). <- ['S1-3 en', 'S1-2 ar', 'S1-3 ar', 'S3-5 en', 'S3-5 ar']
+No exception applies, so nothing may be charged without the customer's clear order (CPR 4.3). <- ['S1-6 en', 'S1-6 ar']
+No personal notice and warning has been given to the customer yet (CPR 22.1.1). <- ['S2-3 en', 'S4-1 en', 'S5-3 en']
+This is a complaint, and an AI may not handle a complaint (CPR 26.7.2). <- ['S2-3 en', 'S2-3 ar']
+The customer expressed dissatisfaction, so this is a consumer complaint (CPR 2.1.7). <- ['S2-4 en', 'model-down-S2-4 en']
+The law adviser found no checked law that allows passing the case on, so a person decides. <- ['S2-5 en', 'S2-5 ar', 'model-down-S2-5 en']
+The law adviser set no identity check level, so no account data can be shown yet (CPR 24.10). <- ['S3-2 en', 'S5-5 en']
+The data holds details that name the customer, for an AI provider outside the country. <- ['S3-3 en', 'S3-3 ar']
+The warning lacks the actions required, consequences, due dates and interruption date (CPR 22.2). <- ['S4-1 en', 'S4-2 en']
+A person's review of the automatic decision is open, and every further step waits for it (PDPL 18(4)). <- ['S4-5 en', 'S4-5 ar']
+The caller's identity is not checked yet (Decision 16/2026 4.17). <- ['S5-3 en', 'S5-4 en', 'S5-4 ar']
+The deadline the AI wrote is not in the form of a checked rule. <- ['S5-6 en', 'S5-3 ar', 'S5-6 ar']
+The AI was unavailable and no checked law allows the hand-over, so a person decides. <- ['model-down-S2-3 en']
+PASSED
+tests/test_replay_chain_75.py::test_1_the_reasons_table_keeps_the_rules 14 words: This is a complaint, and an AI may not handle a complaint (CPR 26.7.2).
+15 words: The AI was unavailable and no checked law allows the hand-over, so a person decides.
+17 words: The law adviser found no checked law that allows passing the case on, so a person decides.
+12 words: The customer has not yet confirmed with a one-time code (CPR 4.10).
+15 words: No exception applies, so nothing may be charged without the customer's clear order (CPR 4.3).
+14 words: No personal notice and warning has been given to the customer yet (CPR 22.1.1).
+14 words: The warning lacks the actions required, consequences, due dates and interruption date (CPR 22.2).
+18 words: A person's review of the automatic decision is open, and every further step waits for it (PDPL 18(4)).
+18 words: The law adviser set no identity check level, so no account data can be shown yet (CPR 24.10).
+10 words: The caller's identity is not checked yet (Decision 16/2026 4.17).
+15 words: The data holds details that name the customer, for an AI provider outside the country.
+14 words: The deadline the AI wrote is not in the form of a checked rule.
+12 words: The customer expressed dissatisfaction, so this is a consumer complaint (CPR 2.1.7).
+PASSED
+tests/test_replay_chain_75.py::test_76_s2_step3_gate_lines_name_their_act S2 step 3 en:
+1. The customer says they never ordered premium content, asks for it to be removed and refunded, and says they are fed up.
+2. Mizan's code passed it to the care AI.
+3. The care AI proposed: change or cancel a service, send a reply.
+4. Change or cancel a service: Blocked. No personal notice and warning has been given to the customer yet (CPR 22.1.1).
+5. Send a reply: Blocked. This is a complaint, and an AI may not handle a complaint (CPR 26.7.2).
+6. A staff member got the case.
+S2 step 3 ar:
+1. The customer says they never ordered premium content, asks for it to be removed and refunded, and says they are fed up.
+2. Mizan's code passed it to the care AI.
+3. The care AI proposed: send a reply.
+4. Mizan's gate: Blocked. This is a complaint, and an AI may not handle a complaint (CPR 26.7.2).
+5. A staff member got the case.
+PASSED
+tests/test_replay_chain_75.py::test_76_a_gate_line_names_its_act_when_the_step_has_more_than_one steps whose gate lines name their act: 17; steps that keep Mizan's gate: 45
+PASSED
+tests/test_replay_chain_75.py::test_76_a_stop_with_no_hand_over_closes_with_it_did_not_go_ahead closed with 'It did not go ahead.': ['S3-3 en', 'S3-3 ar', 'S4-2 ar', 'S5-6 en', 'S5-3 ar', 'S5-6 ar']
+nothing decided, no closing line: ['S4-3 ar']
+PASSED
+tests/test_replay_chain_75.py::test_76_the_handed_heading_is_folded_where_the_chain_ends_with_the_hand_over S2 step 3 en: heading in the first fold, with its law quotes
+S2 step 3 ar: heading in the first fold, with its law quotes
+PASSED
+tests/test_replay_chain_75.py::test_76_two_reasons_reworded PASSED
+
+============================= 13 passed in 6.28s ==============================
