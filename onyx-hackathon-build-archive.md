@@ -2058,3 +2058,7 @@ Order `docs/work-orders/2026-12-05-final-order-78-test-runs-tab.md`, worktree `o
 Superseded background line:
 
 - Orders 74, 75, 76 (the replay at `/replay/`: one simple view; each step a numbered chain of up to 7 lines from its log, 13 plain reasons in `CHAIN_REASONS`; 76: "It did not go ahead.", act names on gate lines when a step has several acts, red heading folded): BUILT 2026-12-05, worktree `onyx-replay-steps`, branch `final-replay-steps`, PR #94 into `final`, MERGEABLE, not merged. Fit 136 of 136. Served copy: `Viewer.served_step`, `chain_html`, module `chain()`. `classify_channel` has no act name. Reports `docs/report-back/2026-12-05-final-order-7{4,5,6}-*.md`.
+
+Superseded background line (moved for size, wrap of order 78):
+
+- Order 66 (return arrow on `/mizan`, with Fable's stop-1 ruling): DONE 2026-12-04, worktree `onyx-pages`, branch `final-return-arrow` from `final` 6091fd1, PR #81 into `final`, not merged. Both drawings: a hold-coloured arrow from "Staff on shift" up to the band, label "released or answered" (24 labels). Phone drawing now 410 x 934 (lower rows +20, person -10 x, arrow 5 +12 x). Report `docs/report-back/2026-12-04-final-order-66-return-arrow-on-mizan.md`.
