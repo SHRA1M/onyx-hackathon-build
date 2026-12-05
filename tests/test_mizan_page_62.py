@@ -49,7 +49,7 @@ LABELS = ["TDRA", "the telecom", "regulator", "regulations,", "letters, disputes
           "Customers", "the app chat,", "Arabic or English", "held", "released or answered", "1", "2", "3", "4", "4",
           "5"]  # final order 66: "released or answered", the return arrow
 BAR = [("/mizan", "Mizan"), ("/customer", "Customer"), ("/staff", "Staff"), ("/adviser", "Adviser desk"),
-       ("/judges/", "Evidence")]
+       ("/replay/", "Test runs"), ("/judges/", "Evidence")]  # final order 78: "Test runs"
 
 
 def _page(tmp_path):

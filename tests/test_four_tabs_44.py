@@ -21,7 +21,8 @@ FONTS = REPO / "docs" / "site" / "fonts"
 DEMO = json.loads((REPO / "onyx" / "data" / "demo.json").read_text(encoding="utf-8"))
 TEXT = json.loads(server.PAGE_TEXT.read_text(encoding="utf-8"))
 
-TABS = [("/customer", "Customer"), ("/staff", "Staff"), ("/adviser", "Adviser desk"), ("/judges/", "Evidence")]
+TABS = [("/customer", "Customer"), ("/staff", "Staff"), ("/adviser", "Adviser desk"), ("/replay/", "Test runs"),
+        ("/judges/", "Evidence")]  # final order 78: "Test runs" before Evidence
 JUDGE_FILES = {"/judges/": ("index.html", "text/html; charset=utf-8"),
                "/judges/judges.css": ("judges.css", "text/css; charset=utf-8"),
                "/judges/data.js": ("data.js", "text/javascript; charset=utf-8"),

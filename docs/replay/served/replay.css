@@ -168,3 +168,32 @@ body.story-open main.story-view:has(details[open]) .stepnav { position: sticky; 
   body.story-open main.story-view { height: auto; min-height: 100vh; }
   body.story-open .stepnav { position: sticky; bottom: 0; }
 }
+.tabs { flex: none; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 1.1rem; row-gap: 0;
+  width: auto; overflow: visible; margin: 0; padding: 0.2rem 1rem; box-sizing: border-box; background: var(--panel);
+  border: none; border-bottom: 1px solid var(--line); font-size: 0.9rem; line-height: 1.55; direction: ltr;
+  text-align: left; }
+.tabs .tabs-name { font-weight: 600; color: var(--navy); margin-inline-end: 0.3rem; }
+.tabs a { display: inline-block; padding: 0.1rem 0; border: none; border-bottom: 3px solid transparent;
+  background: none; color: var(--navy); text-decoration: none; font-weight: 400; }
+.tabs a:hover { border-bottom-color: var(--line); }
+.tabs a[aria-current="page"] { border-bottom-color: var(--gold); font-weight: 600; }
+@media (max-width: 30rem) {  /* a phone: the bar takes two lines; less padding keeps the customer chat in the window */
+  .tabs { padding: 0 0.75rem; column-gap: 0.9rem; align-items: stretch; }
+  .tabs a { padding: 0; display: inline-flex; align-items: center; min-height: 40px; box-sizing: border-box; }
+}
+.tabs a:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+nav.tabs { --navy: #172846; --gold: #f1a716; --panel: #ffffff; --line: #dadee5; margin: 0 -16px;
+  padding: 4px 20px; column-gap: 22px; font-size: 18px;
+  font-family: "IBM Plex Sans", "IBM Plex Sans Arabic", "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
+@supports (color: oklch(0 0 0)) {
+  nav.tabs { --navy: oklch(0.28 0.06 260); --gold: oklch(0.78 0.16 76); --panel: oklch(1 0 0); --line: oklch(0.9 0.01 260); }
+}
+nav.tabs .tabs-name { margin-inline-end: 6px; }
+@media (max-width: 30rem) { nav.tabs { padding: 0 15px; column-gap: 18px; } }
+body.story-open { display: flex; flex-direction: column; height: 100vh; }
+body.story-open main.story-view { flex: 1 1 0; height: auto; min-height: 0; }
+body.story-open:has(main.story-view details[open]), body.story-open.no-steps { display: block; height: auto; }
+@media (max-width: 599px) {
+  body.story-open { display: block; height: auto; }
+  body.story-open main.story-view { min-height: 100vh; }
+}
