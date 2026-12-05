@@ -67,6 +67,7 @@ LOCK_WAIT_S = 10.0
 REFUSED_BY_STAFF = "staff refused the request"  # args.reason of the hand-over a refusal opens (ruling 6)
 AFTER_CLOSE = "the customer wrote after the case was closed"  # final order 46: the hand-over a message after a close opens
 NO_REPLY_YET = "no person has replied to the customer in this chat"  # final order 46: a close refused for it
+OWNED_BY = "this case is with {owner}, who replied first"  # final order 72: a reply or close by another name, refused
 NO_REPLY_TO_SHOW = "no reply to show"  # the hand-over behind sentence 9 when nothing was shown (order 25b-1b, B)
 V2_NAMES = {"spend_cap": "limit", "no_act_cap": "limit"}  # old sentence name: its agreed sentence (the rest keep theirs)
 OTP_WAIT, TERMS_WAIT = "an OTP completed", "acceptance of the terms"  # the consent gate's hold texts (fit check 3)
@@ -89,7 +90,8 @@ def live_settings() -> dict[str, Any]:
     care prompt v6.8 in live only (every recorded run was made on v6.6 or earlier). Final order 36: answer_beside_gap
     on in live only (every recorded run and earlier log was made without it). Final order 38b: one_handover on in live
     only (every recorded run and earlier log was made without it). Final order 46: case_close on in live only, and
-    only beside one_handover (every recorded run and earlier log was made without it)."""
+    only beside one_handover (every recorded run and earlier log was made without it). Final order 72: case_owner on in
+    live only (every recorded run and earlier log was made without it)."""
     return {"retriever": "ctx2-bge-m3", "prompt": PROMPT_V6_8, "acts_record": True,
             "adviser_reads_all": True, "adviser_reads_reasons": True,
             "dates_by_code": True, "facts_by_code": True, "message_by_code": True, "notice_by_code": True,
@@ -101,7 +103,8 @@ def live_settings() -> dict[str, Any]:
             "agreed_sentences": True,  # final order 25b-1, ruling 1: live only
             "answer_beside_gap": True,  # final order 36: live only
             "one_handover": True,  # final order 38b: live only (LiveSession's own default is off)
-            "case_close": True}  # final order 46: live only, needs one_handover (LiveSession's own default is off)
+            "case_close": True,  # final order 46: live only, needs one_handover (LiveSession's own default is off)
+            "case_owner": True}  # final order 72: live only (LiveSession's own default is off)
 
 
 SETTINGS = live_settings()
@@ -114,6 +117,7 @@ RULED_DIFFERENT = ("authority_hold", "sent_by_code", "gap_sweep", "reply_follows
                    "answer_beside_gap",  # final order 36
                    "one_handover",  # final order 38b
                    "case_close",  # final order 46
+                   "case_owner",  # final order 72
                    "guest_staff",  # final order 50 v2: the judge names, live only, from the server's --judges
                    "prompt",  # final orders 25e, 33: live on care v6.8, every recorded run on v6.6 or earlier
                    "source", "session", "subscriber", "spend_cap_usd", "max_chars", "no_act_cap", "conversation_cap",
@@ -410,7 +414,7 @@ class LiveSession:
                  agreed_sentences: bool = SETTINGS["agreed_sentences"],
                  answer_beside_gap: bool = SETTINGS["answer_beside_gap"],
                  one_handover: bool = False, case_close: bool = False,
-                 guest_staff: tuple[str, ...] = ()) -> None:
+                 guest_staff: tuple[str, ...] = (), case_owner: bool = False) -> None:
         """Final order 24, A: the defaults are live_settings(). adviser_reads_reasons follows adviser_reads_all and
         acts_record follows the v6.6 prompt when not set, as before. retriever_name is written on run_start as a
         recorded run writes it (None: not written, for the replay of an older log). provider (B): the Sandbox road; the
@@ -441,6 +445,8 @@ class LiveSession:
         self.staff_has_chat: str | None = None  # final order 38b, B: the person whose reply took the chat
         self.case_close = case_close  # final order 46: a person on shift closes a hand-over or complaint case
         self.guest_staff = tuple(guest_staff)  # final order 50 v2: names on shift in every chat; no model reads them
+        self.case_owner = case_owner  # final order 72: the first accepted staff reply owns the chat until the last close
+        self.case_owner_name: str | None = None  # final order 72: that person, or no one
         self.preferred_language = record["subscriber"].get("preferred_language")
         self.recorded_languages: list[dict[str, Any]] | None = None  # final order 26, C: set by replay_session only
         self.notes: list[str] = []  # the guard's estimate lines
@@ -497,6 +503,7 @@ class LiveSession:
                                **({"one_handover": True} if one_handover else {}),  # final order 38b
                                **({"case_close": True} if case_close else {}),  # final order 46
                                **({"guest_staff": list(self.guest_staff)} if self.guest_staff else {}),  # order 50 v2
+                               **({"case_owner": True} if case_owner else {}),  # final order 72
                                **({"provider": provider} if provider is not None else {}))
         self._open()
 
@@ -926,7 +933,8 @@ class LiveSession:
     # --- E: a hold that waits for a person ---------------------------------------------------------------------
 
     def on_shift(self) -> tuple[str, ...]:
-        return tuple(self.coordinator.facts.get("human_agents_on_shift") or ()) + self.guest_staff  # order 50 v2
+        # order 50 v2; final order 72: a roster name also on the account's own list is counted once
+        return tuple(dict.fromkeys(tuple(self.coordinator.facts.get("human_agents_on_shift") or ()) + self.guest_staff))
 
     def _find(self, case_id: str) -> Case:
         case = next((c for c in self.cases if c.id == case_id), None)
@@ -988,6 +996,9 @@ class LiveSession:
             raise ValueError(f"{case_id} is {case.status}, not open")
         if case.kind not in {"handover", "complaint"}:
             raise ValueError(f"{case_id} is a {case.kind}: only a hand-over or a complaint is closed here")
+        if self._not_owner(approver):  # final order 72: the chat is with the person who replied first
+            self.log.append({**refused, "reason": OWNED_BY.format(owner=self.case_owner_name)})
+            return []
         if self.staff_has_chat is None:
             self.log.append({**refused, "reason": NO_REPLY_YET})
             return []
@@ -999,7 +1010,20 @@ class LiveSession:
                          "source": "onyx/live.py close_case",
                          "reason": "a person on shift closed the case after a person replied in the chat (final order "
                                    "46); nothing is said to the customer"})
+        if self.case_owner_name == approver and not any(  # final order 72: the last open case closed by the owner
+                c.status == "open" for c in self.cases if c.kind in {"handover", "complaint"}):
+            self.case_owner_name = None
+            self.log.append({"actor": approver, "action": "case_owner_cleared", "entity_type": "session",
+                             "entity_id": self.coordinator.sid,
+                             "new_value": {"person": approver, "chat": self.coordinator.sid},
+                             "source": "onyx/live.py close_case",
+                             "reason": "the person who replied first closed the chat's last open hand-over or complaint "
+                                       "case: a new case in this chat is free again (final order 72)"})
         return []
+
+    def _not_owner(self, approver: str) -> bool:
+        """Final order 72: the switch is on, the chat has an owner and it is another name."""
+        return self.case_owner and self.case_owner_name is not None and approver != self.case_owner_name
 
     def _after_close(self) -> bool:
         """Final order 46: this chat has no open hand-over or complaint case and at least one closed one."""
@@ -1023,7 +1047,20 @@ class LiveSession:
                              "entity_id": self.coordinator.sid, "source": "onyx/live.py",
                              "reason": f"{approver} is not among the people on shift"})
             return []
+        if self._not_owner(approver):  # final order 72: nothing is sent; the existing event, the owner's name in it
+            self.log.append({"actor": approver, "action": "staff_reply_refused", "entity_type": "session",
+                             "entity_id": self.coordinator.sid, "source": "onyx/live.py",
+                             "reason": OWNED_BY.format(owner=self.case_owner_name)})
+            return []
         shown = [self._say(text, actor=approver, source="a person on shift")]
+        if self.case_owner and self.case_owner_name is None:  # final order 72: the first accepted reply owns the chat
+            self.case_owner_name = approver
+            self.log.append({"actor": approver, "action": "case_owner_set", "entity_type": "session",
+                             "entity_id": self.coordinator.sid,
+                             "new_value": {"person": approver, "chat": self.coordinator.sid},
+                             "source": "onyx/live.py",
+                             "reason": "the first accepted reply by a person: the chat is with that person until they "
+                                       "close its last open hand-over or complaint case (final order 72)"})
         if self.one_handover and self.staff_has_chat is None:  # final order 38b, B: the person who replied has the chat
             self.staff_has_chat, self.with_staff = approver, True
             self.log.append({"actor": approver, "action": "staff_has_chat", "entity_type": "session",
@@ -1161,6 +1198,7 @@ def replay_session(path: str | Path, into: str | Path, facts_by_code: bool | Non
                           one_handover=bool(config.get("one_handover")),  # final order 38b
                           case_close=bool(config.get("case_close")),  # final order 46
                           guest_staff=tuple(config.get("guest_staff") or ()),  # final order 50 v2
+                          case_owner=bool(config.get("case_owner")),  # final order 72
                           **runs.recorded_care_prompt(config, "prompt_version"))
     session.recorded_references = [e["entity_id"] for e in events if e["action"] == "complaint_reference_issued"]
     if session.reply_follows_message:  # final order 26, C: each turn's language from the log, never the masked text
