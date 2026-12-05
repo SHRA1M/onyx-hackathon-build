@@ -2,6 +2,10 @@
 
 One entry per fix: date, what broke, what changed.
 
+## 2026-12-05
+
+- Final order 73 (Fable, 2026-12-05; asked by Iyas the same day): on the staff page the box where staff ask the adviser kept the question after sending, showed nothing while the answer was awaited, and a second click or Enter sent the question again. The box now empties at once; the box and Ask are disabled and the Adviser desk's own sign ("Waiting for the answer...", text key `busy`) shows until the answer comes back; a second send while waiting does nothing; on a failure or refusal the question goes back in the box. `onyx/pages/staff.js` only; test `tests/test_staff_adviser_box_73.py`.
+
 ## 2026-12-04
 
 - Final order 71 (Fable, 2026-12-04; asked by Iyas the same day, his notes 1 to 23 and order 70b): on the Evidence page a judge could not get from a line to its proof, the replay was not served online (`RUNS_LINK` pointed to the dropped GitHub Pages site), and the fingerprint line said "matches" for files nobody checked. "Foreign rules" and "Gaps in the law" are one section, "Policy gaps and foreign rules" (9 menu entries), in three folds: the gaps (what is missing, who it touches, who can close it, where our tests show it, each a link to the recorded step), the foreign rules, the framework and two laws (each "Where to see it" a link, each file a code button). Error scenarios: story names link to their step; a new fold on the AI that stops answering. Standards: rows 7 and 8 say recorded test chats; the four ITU standards say what the fingerprint is of and link ITU's page; code buttons. The replay is served at `/replay/` (a copy with its style and script in files, no inline data, so the security header is unchanged; `/replay` 301); an address ending opens one story at one step. Iyas, in the build window: on a phone the replay's pinned header hid the step, so in the served copy it is not pinned on a phone, and a step lands under the header. Page words outside the named places unchanged; `onyx/data/gaps.json`, `docs/gaps.md`, `docs/annex.md`, `docs/report.md`, `README.md` unchanged.
