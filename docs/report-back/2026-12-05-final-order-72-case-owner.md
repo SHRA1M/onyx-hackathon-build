@@ -55,7 +55,7 @@ Cut from `origin/final` head `3cde8a8`. Worktree `D:\Projects\engineering\onyx-c
 4. Browser: local mock server, port 8072, staff passcode from `onyx-hackathon-build/.env` (never printed). Script `docs/report-back/order72/walk72.py`, output `walk72-out.md`, shots in `docs/report-back/order72/shots/`. Two separate browsers (no shared cookie). The customer opened an S5 chat (S5's own list names H-04 only) and an S2 chat, with the complaint words in each.
    - Browser 1, signed in as H-01: replied in S5: `"refused": null`, notice "Done." (`1-h01-reply-s5.png`). Replied in S2: the same (`2-h01-reply-s2.png`).
    - Browser 2, signed in as H-03: replied in the S5 chat: `{"shown": [], "refused": "this case is with Human agent H-01 (synthetic), who replied first"}`. The page shows "The gate refused this: this case is with Human agent H-01 (synthetic), who replied first" (`3-h03-reply-s5-refused.png`).
-5. Key scan after the last commit: RESULT_KEYS.
+5. Key scan after the last commit: `tests/test_pipeline_security.py` 5 passed on `552defe`, and again after the commit that wrote this line (shown in the PR).
 6. CHANGELOG: one entry, 2026-12-05.
 
 ## Stops
