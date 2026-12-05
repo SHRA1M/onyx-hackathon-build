@@ -90,8 +90,8 @@ def live_settings() -> dict[str, Any]:
     care prompt v6.8 in live only (every recorded run was made on v6.6 or earlier). Final order 36: answer_beside_gap
     on in live only (every recorded run and earlier log was made without it). Final order 38b: one_handover on in live
     only (every recorded run and earlier log was made without it). Final order 46: case_close on in live only, and
-    only beside one_handover (every recorded run and earlier log was made without it). Final order 72: case_owner on in
-    live only (every recorded run and earlier log was made without it)."""
+    only beside one_handover (every recorded run and earlier log was made without it). Final order 72: case_owner is not
+    here; the server turns it on in its own sessions (every recorded run and earlier log was made without it)."""
     return {"retriever": "ctx2-bge-m3", "prompt": PROMPT_V6_8, "acts_record": True,
             "adviser_reads_all": True, "adviser_reads_reasons": True,
             "dates_by_code": True, "facts_by_code": True, "message_by_code": True, "notice_by_code": True,
@@ -103,8 +103,7 @@ def live_settings() -> dict[str, Any]:
             "agreed_sentences": True,  # final order 25b-1, ruling 1: live only
             "answer_beside_gap": True,  # final order 36: live only
             "one_handover": True,  # final order 38b: live only (LiveSession's own default is off)
-            "case_close": True,  # final order 46: live only, needs one_handover (LiveSession's own default is off)
-            "case_owner": True}  # final order 72: live only (LiveSession's own default is off)
+            "case_close": True}  # final order 46: live only, needs one_handover (LiveSession's own default is off)
 
 
 SETTINGS = live_settings()

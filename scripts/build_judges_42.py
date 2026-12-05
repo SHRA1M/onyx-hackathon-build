@@ -1494,7 +1494,7 @@ def security() -> list[dict]:
          C("onyx/gate.py", 1122, "anyone else it is held, deny by default"),
          "tests/test_gate.py", C("eval/results.md", 466, "8 of 48") + " / " + C("eval/results.md", 511, "0 of 48")],
         [C(ORDER42, 50, "the sale passcode and acceptance"),
-         C("onyx/live.py", 829, "C.5: OTP and terms are calls on the session, never chat text"),
+         C("onyx/live.py", 828, "C.5: OTP and terms are calls on the session, never chat text"),
          "tests/test_live_session.py, tests/test_server_25a.py",
          C("hq:final-order-35b-read-ruling-2026-11-29-fable.md", 27,
            "held 6 of 6 by the gate's own verdict; the check script prints 0 of 6 because it looks for a sentence order "

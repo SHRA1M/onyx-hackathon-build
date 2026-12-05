@@ -426,7 +426,7 @@ class App:
                                    spend_cap_usd=self.settings.chat_usd,
                                    one_handover=live.SETTINGS["one_handover"],  # final order 38b: live only
                                    case_close=live.SETTINGS["case_close"],  # final order 46: live only
-                                   case_owner=live.SETTINGS["case_owner"],  # final order 72: live only
+                                   case_owner=True,  # final order 72: the server's live sessions only
                                    # final order 72: every sign-in roster name, then the judge names (order 50 v2)
                                    guest_staff=tuple(roster()) + self.judge_names)
         chat = Chat(secrets.token_hex(16), owner, visitor, session, phone, desk=kind == "desk")
