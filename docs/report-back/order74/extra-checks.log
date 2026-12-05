@@ -1,0 +1,8 @@
+scripts off: steps shown 62 of 62
+phone 390x844 #S1-6: bottom row bottom 844, window 844, page height 1201
+key p on the cards: story open True, button 'Pause', 'Step 1 of 6'
+key p again: button 'Play'
+two right arrows: 'Step 3 of 6'
+Escape: story open False
+click S4 card: 'Step 1 of 5', title "S4: A customer's line is cut for an unpaid bill"
+All stories: story open False

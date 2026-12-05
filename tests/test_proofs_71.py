@@ -87,12 +87,13 @@ def test_2_the_served_page_has_no_inline_style_script_or_handler():
     assert not re.search(r"\son[a-z]+\s*=", html)
     assert '<link rel="stylesheet" href="replay.css">' in html and 'id="events"' not in html
     assert ".md\"" not in html and "verify.html" not in html and "../" not in html
-    assert (SERVED / "replay.js").read_text(encoding="utf-8") == replay_viewer.JS
+    assert (SERVED / "replay.js").read_text(encoding="utf-8") == replay_viewer.SERVED_JS  # final order 74: its own
     assert (SERVED / "replay.css").read_text(encoding="utf-8") == (replay_viewer.CSS + replay_viewer.CHAT_CSS
                                                                    + replay_viewer.SERVED_CSS)
     for bad in ("url(", "@import", "fetch(", "innerHTML", "eval("):
-        assert bad not in replay_viewer.JS + replay_viewer.CSS + replay_viewer.CHAT_CSS, bad
-    assert "var sid = null" in replay_viewer.JS and "SECS = 15" in replay_viewer.JS
+        assert bad not in (replay_viewer.SERVED_JS + replay_viewer.CSS + replay_viewer.CHAT_CSS
+                           + replay_viewer.SERVED_CSS), bad
+    assert "var sid = null" in replay_viewer.SERVED_JS and "SECS = 15" in replay_viewer.SERVED_JS
 
 
 def test_2_the_served_copy_is_what_the_viewer_writes():

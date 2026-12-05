@@ -42,11 +42,9 @@ def test_each_label_sentence_follows_the_count_of_laws():
                 html = unescape(viewer.answer(e))
                 line = re.search(r'<p class="answer-line">([^<]*)</p>', html).group(1)
                 assert line == replay_viewer.answer_line(e["verdict"], n)
-                assert ("law" in line.split(".")[-2]) == (n > 0 and e["verdict"] != gate.INSUFFICIENT) or \
-                    e["verdict"] == gate.INSUFFICIENT
+                # final order 74 E: one sentence per decision, whatever the count of laws (was a tail by the count)
+                assert line == replay_viewer.DECIDED[e["verdict"]] and "below" not in line
                 assert (f"Show the {n} law" in html) == (n > 0)
-                if "reason" in line:  # "the gate's reason is below" is true: a logged reason is on the page
-                    assert '<ul class=reasons><li>' in html
                 seen.add((e["verdict"], min(n, 2)))
     assert (gate.ALLOW, 0) in seen and (gate.ALLOW, 1) in seen and (gate.HOLD, 0) in seen
 
