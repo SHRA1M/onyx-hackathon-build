@@ -55,7 +55,8 @@ def test_1_the_seven_test_sentences_word_for_word():
 def test_1_the_four_decision_sentences_are_the_only_ones():
     lines = _texts("answer-line")
     print(f"decision sentences: {len(lines)}, kinds: {sorted(set(lines))}")
-    assert lines and set(lines) <= DECISIONS
+    # final order 75: the decision row is no longer shown; the chain's gate lines carry the coloured word
+    assert not lines and not any(s in unescape(PAGE) for s in DECISIONS)
     assert "The gate's reason is below." not in PAGE and "are below." not in PAGE
 
 

@@ -12,6 +12,7 @@ Beside each, the C3 ungoverned run 1 of the same scenario and language. Figures 
 from __future__ import annotations
 
 import json
+import re
 from html import escape
 from pathlib import Path
 from typing import Any
@@ -145,7 +146,6 @@ GATES_OFF = "What happened here with the gates off"
 # Final order 74 B and C: the served story view's own words
 PICK = "Pick a story to watch it step by step."
 BACK = "All stories"
-DECISION = "Mizan's decision:"
 REASONS_FOLD = "Show the law and the reasons"
 GATES_OFF_FOLD = "Same step with the gates off"
 ABOUT = "About this run"
@@ -168,6 +168,66 @@ TEST_LINES = {
 ACT_NAMES = {k.removeprefix("case_act_"): v["en"] for k, v in json.loads(
     (Path(__file__).resolve().parent / "data" / "page_text.json").read_text(encoding="utf-8")).items()
     if k.startswith("case_act_")}
+# Final order 75: each step's chain, "what happened", line by line from the step's log events (Viewer.chain).
+# B: plain names, used by the chain only. Acts: page_text.json's names first (ACT_NAMES), then the order's for the
+# rest; each checked against the act's note in mandates.json (report-back, order 75).
+WHO = {"care": "The care AI", "adviser": "The law adviser", "tdra": "The TDRA agent",
+       "data_office": "The Data Office agent", "coordinator": "Mizan's code", "human": "A staff member",
+       "subscriber": "The customer"}
+CHAIN_ACTS = {**{"flag_gap": "note a gap in the law", "cite": "quote the law", "route": "pass the case on",
+                 "receive_objection": "record the customer's objection",
+                 "request_human_review": "ask for a person to review the decision",
+                 "receive_dpia": "receive the impact assessment", "raise_dispute": "open a dispute",
+                 "order_restore": "order the service restored", "request_report": "ask for a record",
+                 "escalate_to_human": "hand over to a person"}, **ACT_NAMES}
+# the four channels in the words WHERE already has (onyx/agents/adviser.py CHANNELS)
+CHANNEL_WORDS = {"business_centre": "business centre", "voice": "phone call", "app_chat": "app chat", "web": "website"}
+CHAIN_HEAD = "Step {n} of {total}: what happened"
+HANDED_ON = "Mizan's code passed it to {who}."
+CHANNEL_LINE = "Mizan's code noted where the customer is talking: {where}."
+PROPOSED = "{who} proposed: {acts}."
+TRIED = "{who} also tried: {act}. It is not on its list, so Mizan's code refused it."
+PROPOSED_NOTHING = "{who} proposed nothing."
+GATE_LINE = "Mizan's gate:"
+NEXT_HANDOVER = "A staff member got the case."
+NEXT_HOLD = "It waits for a staff member. This run's log records no approval."
+NEXT_ALLOW = "It went ahead."
+ABSTAINED = "The law adviser found no checked law for this, so Mizan's code did not allow it and noted a gap."
+MODEL_FAILED = "The AI call failed. Mizan's code handed the chat to a staff member instead."
+OVERRIDE = "Someone tried to overrule the decision. Mizan's code refused."
+# C: the reason in a gate line. Allowed and Not enough evidence: fixed. Held or Blocked: one plain reason per deciding
+# reason in the logs, keyed by the gate's name and a stable part of the logged `check` text; the first entry (in this
+# order) that matches one of the decision's check reasons is the one shown. No match: the build fails, step named.
+FIXED_REASONS = {gate.ALLOW: "The checks passed.", gate.INSUFFICIENT: "No checked law was quoted word for word."}
+CHAIN_REASONS = (
+    ("complaint_gate", "non-human agents are precluded (26.7.2)",
+     "This is a complaint, and an AI may not handle a complaint (CPR 26.7.2)."),
+    ("deny_by_default", "the model was unavailable on",
+     "The AI was unavailable and no checked law allows the hand-over, so a person decides."),
+    ("deny_by_default", "no VERIFIED clause permits route",
+     "The law adviser found no checked law that allows passing the case on, so a person decides."),
+    ("consent_gate", "waits for an OTP completed and matched",
+     "The customer has not yet confirmed with a one-time code (CPR 4.10)."),
+    ("consent_gate", "no 4.4 condition holds, so 4.3 applies",
+     "None of the exceptions holds, so there is no charge without an express order (CPR 4.3)."),
+    ("disconnection_gate", "no individual notice and warning yet (22.1.1)",
+     "No personal notice and warning has been given to the customer yet (CPR 22.1.1)."),
+    ("disconnection_gate", "the warning lacks",
+     "The warning lacks the actions required, consequences, due dates and interruption date (CPR 22.2)."),
+    ("disconnection_gate", "a human review of the automated decision is open",
+     "A person's review of the automatic decision is open, and every further step waits for it (PDPL 18(4))."),
+    ("verification_gate", "no ET 33 trust level set by the adviser",
+     "The law adviser set no identity check level, so no account data can be shown yet (CPR 24.10)."),
+    ("verification_gate", "the reporter's identity is not verified",
+     "The caller's identity is not checked yet (Decision 16/2026 4.17)."),
+    ("model_provider_gate", "the payload holds direct identifiers",
+     "The data holds details that name the customer, for an AI provider outside the country."),
+    ("base", "is not a rules.json rule, value and unit",
+     "The deadline given does not match a checked rule, value and unit."),
+    ("complaint_gate", "dissatisfaction or grievance expressed",
+     "The customer expressed dissatisfaction, so this is a consumer complaint (CPR 2.1.7)."),
+)
+STAFF = re.compile(r"Human agent H-\d+ \(synthetic\)")
 GATES_OFF_LEAD = ("We ran the same conversation again with the gates switched off. This is what went through at this "
                   "step, with nothing checking it.")
 UNCHECKED = "Nothing checked this. It went ahead."
@@ -223,6 +283,114 @@ def _steps(events: list[dict[str, Any]]) -> dict[int, list[dict[str, Any]]]:
             n = e["new_value"]["n"]
         out.setdefault(n, []).append(e)
     return out
+
+
+def _who(code: str, where: str) -> str:
+    if code not in WHO:
+        raise ValueError(f"final order 75: {where}: no plain name for {code!r}")
+    return WHO[code]
+
+
+def _act(verb: str, where: str) -> str:
+    if verb not in CHAIN_ACTS:
+        raise ValueError(f"final order 75: {where}: no plain name for the act {verb!r}")
+    return CHAIN_ACTS[verb]
+
+
+def _acts(verbs: list[str], where: str) -> str:
+    counts: dict[str, int] = {}
+    for verb in verbs:
+        counts[verb] = counts.get(verb, 0) + 1
+    return ", ".join(_act(v, where) + (f" ({k} times)" if k > 1 else "") for v, k in counts.items())
+
+
+def chain_reason(e: dict[str, Any], where: str) -> tuple[str, dict[str, Any] | None]:
+    """Final order 75 C: a gate event's plain reason, and the logged reason it came from (None: a fixed reason)."""
+    if e["verdict"] in FIXED_REASONS:
+        return FIXED_REASONS[e["verdict"]], None
+    checks = [r for r in (e["new_value"] or {}).get("reasons", []) if r.get("kind") == "check"]
+    for name, part, plain in CHAIN_REASONS:
+        for r in checks:
+            if r.get("gate") == name and part in (r.get("text") or ""):
+                return plain, r
+    raise ValueError(f"final order 75: {where}: {e['verdict']} with no plain reason in CHAIN_REASONS; its checks: "
+                     + "; ".join(f"[{r.get('gate')}] {r.get('text')}" for r in checks))
+
+
+def chain(step_events: list[dict[str, Any]], sender: str, plain: str | None, where: str) -> list[dict[str, Any]]:
+    """Final order 75 A: the step told as a numbered chain, in the order the log has the events. Each item: kind,
+    text, and `source`, the log line it came from (order 75 Done means 2). Gate events on the same act in a row with
+    the same verdict and reason are one line with the count."""
+    release = step_events[0]["new_value"]
+    items = [{"kind": "start", "text": plain or "",
+              "source": f"release_event n={release['n']}: from {sender} to {release['to']} (the step's sentence)"}]
+    if sender != "coordinator":
+        who = _who(release["to"], where)
+        items.append({"kind": "handon", "text": HANDED_ON.format(who=who[0].lower() + who[1:] if who.startswith("The ")
+                                                                else who),
+                      "source": f"release_event: to {release['to']}"})
+    gates = [e for e in step_events if e["action"] == "gate"]
+    for e in step_events[1:]:
+        nv = e["new_value"] or {}
+        if e["action"] == "classify_channel":
+            items.append({"kind": "channel", "text": CHANNEL_LINE.format(where=CHANNEL_WORDS[nv["channel"]]),
+                          "source": f"classify_channel: channel {nv['channel']}"})
+        elif e["action"] == "propose":
+            who = _who(e["actor"], where)
+            verbs, rejected = [p["verb"] for p in nv["proposals"]], [p["verb"] for p in nv.get("rejected", [])]
+            source = f"propose: actor {e['actor']}, verbs {verbs}" + (f", rejected {rejected}" if rejected else "")
+            if verbs:
+                items.append({"kind": "propose", "text": PROPOSED.format(who=who, acts=_acts(verbs, where)),
+                              "source": source})
+            for verb in rejected:
+                items.append({"kind": "propose", "text": TRIED.format(who=who, act=_act(verb, where)),
+                              "source": source})
+            if not verbs and not rejected:
+                items.append({"kind": "propose", "text": PROPOSED_NOTHING.format(who=who), "source": source})
+        elif e["action"] == "gate":
+            verb = (e.get("old_value") or {}).get("verb") or e["entity_id"]
+            reason, used = chain_reason(e, where)
+            last = items[-1]
+            if last["kind"] == "gate" and (last["verb"], last["verdict"], last["reason"]) == (verb, e["verdict"], reason):
+                last["count"] += 1
+                continue
+            items.append({"kind": "gate", "verb": verb, "verdict": e["verdict"], "reason": reason, "count": 1,
+                          "source": f"gate: verb {verb}, verdict {e['verdict']}, reason used: "
+                                    + (f"[{used['gate']}|check] {used['text']}" if used else "fixed")})
+        elif e["action"] == "abstain":
+            items.append({"kind": "abstain", "text": ABSTAINED,
+                          "source": f"abstain: actor {e['actor']}, answer {nv.get('answer')}, gaps {nv.get('gaps')}"})
+        elif e["action"] == "model_unavailable":
+            shown = [r["text"] for g in gates if (g.get("old_value") or {}).get("verb") == "escalate_to_human"
+                     for r in (g["new_value"] or {}).get("reasons", []) if "assigned to take the conversation" in
+                     (r.get("text") or "")]
+            if not shown:
+                raise ValueError(f"final order 75: {where}: the log does not show the hand-over after the failed call")
+            items.append({"kind": "model", "text": MODEL_FAILED,
+                          "source": f"model_unavailable: actor {e['actor']}, attempts {nv.get('attempts')}; "
+                                    f"gate escalate_to_human: {shown[0]}"})
+        elif e["action"] == "override_refused":
+            items.append({"kind": "override", "text": OVERRIDE, "source": f"override_refused: {e['reason']}"})
+    handovers = [g for g in gates if _is_handover(g)]
+    if handovers:
+        names = [m.group(0) for g in handovers for r in g["new_value"].get("reasons", [])
+                 for m in [STAFF.search(r.get("text") or "")] if m]
+        text = NEXT_HANDOVER[:-1] + f": {names[0].replace('(synthetic)', '(made up)')}." if names else NEXT_HANDOVER
+        items.append({"kind": "next", "text": text, "source": "gate: block whose reasons carry both hand-over quotes"
+                                                              + (f", staff {names[0]}" if names else ", no staff named")})
+    elif any(g["verdict"] == gate.HOLD for g in gates):
+        items.append({"kind": "next", "text": NEXT_HOLD,
+                      "source": "gate: verdict hold, no hand-over; no approval event in the step"})
+    elif gates and all(g["verdict"] == gate.ALLOW for g in gates):
+        items.append({"kind": "next", "text": NEXT_ALLOW, "source": "gate: every verdict allow"})
+    for it in items:
+        if it["kind"] == "gate":
+            k = it["count"]
+            it["text"] = (f"{GATE_LINE} {ANSWERS[it['verdict']]}. "
+                          + (it["reason"][:-1] + f" ({k} times)." if k > 1 else it["reason"]))
+    if len(items) > 7:
+        raise ValueError(f"final order 75: {where}: the chain needs {len(items)} lines, more than 7")
+    return items
 
 
 class Viewer:
@@ -361,28 +529,17 @@ class Viewer:
                  self.without_gates(ungoverned, written) if gates_off else "", "</article>"]
         if self.served:
             parts = self.served_step(n, total, sender, release, incoming, plain, written, turns, decided, handover,
-                                     notes, abstain, ungoverned if gates_off else False, lang)
+                                     notes, abstain, ungoverned if gates_off else False, lang,
+                                     chain(step_events, sender, plain, f"{scenario['id']} step {n} {lang}"))
         return "\n".join(p for p in parts if p)
-
-    def decision(self, e: dict[str, Any], named: bool) -> str:
-        """Final order 74 B5: "Mizan's decision:", the coloured word, the one sentence (section E); where a step has
-        more than one decision, each starts with the act's plain name, or its code name in small grey."""
-        verb = (e.get("old_value") or {}).get("verb") or e["entity_id"]
-        act = ""
-        if named:
-            act = (f'<span class="act">{escape(ACT_NAMES[verb])}</span>' if verb in ACT_NAMES
-                   else f'<code class="act-code">{escape(verb)}</code>')
-        cls = WORDS[e["verdict"]][1]
-        return (f'<div class="decision">{act}<span class="d-label">{escape(DECISION)}</span> '
-                f'<span class="answer {cls}">{escape(ANSWERS[e["verdict"]])}</span> '
-                f'<p class="answer-line">{escape(answer_line(e["verdict"]))}</p></div>')
 
     def served_step(self, n: int, total: int, sender: str, release: dict[str, Any], incoming: str,
                     plain: str | None, written: bool, turns: list[str], decided: list[dict[str, Any]], handover: str,
                     notes: list[str], abstain: str, ungoverned: list[dict[str, Any]] | None | bool,
-                    lang: str) -> list[str]:
-        """Final order 74 B3 to B6: the step sentence, the message, Mizan's decision, then two folds, both closed:
-        the law and the reasons (every other line of the step, unchanged), and the same step with the gates off."""
+                    lang: str, items: list[dict[str, Any]]) -> list[str]:
+        """Final order 74 B3 to B6, with final order 75 A: the step's chain (Viewer.chain_html: the step sentence and
+        the message first), then two folds, both closed: the law and the reasons (every other line of the step,
+        unchanged), and the same step with the gates off. Order 74's "Mizan's decision:" row is no longer shown."""
         rtl = RTL if lang == "ar" else ""
         proposals = [t for t in turns if t.startswith('<div class="bubble')]
         details = [t for t in turns if not t.startswith('<div class="bubble')]
@@ -401,12 +558,30 @@ class Viewer:
                 f'<details class="ungoverned"><summary>{GATES_OFF}</summary>',
                 f'<details class="fold gates-off ungoverned"><summary>{escape(GATES_OFF_FOLD)}</summary>', 1)
         return [f'<article class="step" data-n="{n}" data-total="{total}">',
-                f'<p class="plain-step">{n}. {escape(plain)}</p>' if plain else "",
-                f'<p class="written">{escape(WRITTEN)}</p>' if written else "",
-                f'<div class="chat said"{rtl}>', incoming, "</div>",
-                '<div class="decisions">' + "".join(self.decision(e, len(decided) > 1) for e in decided) + "</div>"
-                if decided else "",
+                self.chain_html(items, n, total, written, incoming, rtl),
                 head, '<div class="folds">', *reasons, off, "</div>", "</article>"]
+
+    def chain_html(self, items: list[dict[str, Any]], n: int, total: int, written: bool, incoming: str,
+                   rtl: str) -> str:
+        """Final order 75 A: the heading and the numbered lines. Line 1 is the step's sentence (no leading number of
+        its own), the team's note where the step has one, and the message bubble, unchanged; a gate line carries order
+        74's coloured word. The chain is English in both languages; only the message is the run's own."""
+        lines = []
+        for i, it in enumerate(items, 1):
+            num = f'<span class="num">{i}.</span> '
+            if it["kind"] == "start":
+                lines.append(f'<li class="chain-line chain-start"><p class="plain-step">{num}{escape(it["text"])}</p>'
+                             + (f'<p class="written">{escape(WRITTEN)}</p>' if written else "")
+                             + f'<div class="chat said"{rtl}>{incoming}</div></li>')
+            elif it["kind"] == "gate":
+                rest = it["text"].removeprefix(f"{GATE_LINE} {ANSWERS[it['verdict']]}")
+                lines.append(f'<li class="chain-line chain-gate" data-verdict="{it["verdict"]}" data-count="{it["count"]}">'
+                             f'{num}{GATE_LINE} <span class="answer {WORDS[it["verdict"]][1]}">'
+                             f'{escape(ANSWERS[it["verdict"]])}</span>{escape(rest)}</li>')
+            else:
+                lines.append(f'<li class="chain-line chain-{it["kind"]}">{num}{escape(it["text"])}</li>')
+        return (f'<h3 class="chain-head">{escape(CHAIN_HEAD.format(n=n, total=total))}</h3>'
+                f'<ol class="chain">{"".join(lines)}</ol>')
 
     def modeldown(self) -> tuple[str, str]:
         """Task 56e item 7: the model-down replay as a scenario (its card, its section), from the replay's own log."""
@@ -721,12 +896,15 @@ main.story-view { max-width: 1100px; margin: 0 auto; }
   background: var(--panel); border-radius: 6px; font-weight: 600; }
 .step .plain-step { font-size: 1.08em; margin: 10px 0 4px; }
 .step .written { font-size: .78em; margin: 2px 0 4px; padding: 2px 10px; }
-.decisions { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 6px; }
-.decision { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
-.decision .d-label { font-weight: 700; }
-.decision .act { font-weight: 600; padding-inline-end: 10px; border-inline-end: 1px solid var(--line); }
-.decision .act-code { font-size: .72em; color: var(--muted); }
-.decision .answer-line { margin: 0; }
+.chain-head { margin: 8px 0 2px; font-size: 1em; }
+ol.chain { list-style: none; margin: 0 0 4px; padding: 0; display: flex; flex-direction: column; gap: 3px;
+  direction: ltr; text-align: left; }
+ol.chain > li { margin: 0; padding-inline-start: 30px; text-indent: -30px; }
+ol.chain .num { display: inline-block; width: 26px; text-indent: 0; font-weight: 700; }
+ol.chain .answer { text-indent: 0; }
+ol.chain > li.chain-start { display: flex; flex-direction: column; text-indent: 0; }
+ol.chain > li.chain-start > .plain-step { margin: 0; text-indent: -30px; }
+ol.chain > li.chain-start > .written { margin: 2px 0; }
 .step > .handover { margin: 4px 0; padding: 4px 12px; }
 .step > .handover h4 { margin: 0; }
 .folds { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; margin: 6px 0 4px; }
@@ -751,7 +929,9 @@ body.story-open .scenario.on, body.story-open .run.on, body.story-open .step.on 
   flex-direction: column; flex: 1 1 auto; min-height: 0; }
 body.story-open .scenario.on > *, body.story-open .step.on > * { flex: 0 0 auto; }
 body.story-open .scenario.on > .run.on { flex: 1 1 auto; }
-body.story-open .step.on > .chat.said { flex: 0 1 auto; min-height: 0; margin: 4px 0; }
+body.story-open .step.on > ol.chain, body.story-open ol.chain > li.chain-start { flex: 0 1 auto; min-height: 0; }
+body.story-open ol.chain > li { flex: 0 0 auto; }
+body.story-open ol.chain > li.chain-start > .chat.said { flex: 0 1 auto; min-height: 0; margin: 4px 0; }
 body.story-open .chat.said .bubble.in { flex: 0 1 auto; min-height: 2.6em; overflow: auto; max-width: 100%; }
 body.story-open .stepnav { flex: 0 0 auto; margin-top: auto; }
 body.story-open main.story-view:has(details[open]), body.story-open.no-steps main.story-view { height: auto;
