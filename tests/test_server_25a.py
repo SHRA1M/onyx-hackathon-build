@@ -228,7 +228,9 @@ def test_4_a_release_sent_with_another_name_is_carried_out_under_the_signed_in_n
 
 # --- 5: a signed-in name not on that chat's shift ------------------------------------------------------------------
 
-def test_5_a_signed_in_name_not_on_the_chats_shift_is_refused_by_the_gate(tmp_path):
+def test_5_a_signed_in_name_not_on_the_accounts_own_list_is_on_shift(tmp_path):
+    """Final order 72: every sign-in roster name is on shift in every live chat, so a name S5's own list lacks releases
+    there (until order 72 the gate refused it; a name not on shift is still refused, tests/test_live_session.py)."""
     app = _app(tmp_path, {"chat-S5-1-care": t24._own_plan()}, clauses=OWN_PLAN_CLAUSES)
     c = Client(app)
     chat = _start(c, "S5")  # S5's own roster: H-04 only (onyx/data/demo.json)
@@ -237,10 +239,9 @@ def test_5_a_signed_in_name_not_on_the_chats_shift_is_refused_by_the_gate(tmp_pa
     r = staff("POST", f"/staff/api/chat/{chat}/release", {"case": "C-1", "reason": "looks fine"})
     body = r.json()
     events = _events(_session(app, chat).log_path)
-    refused = [e for e in events if e["action"] == "override_refused"]
-    assert refused and refused[0]["actor"] == H03 and body["refused"] == refused[0]["reason"]
-    assert "act_carried_out" not in [e["action"] for e in events]
-    print(f"\n{H03} on S5's chat: the page is told {body['refused']!r}")
+    assert body["refused"] is None and "override_refused" not in [e["action"] for e in events]
+    assert [e["actor"] for e in events if e["action"] == "act_carried_out"] == [H03]
+    print(f"\n{H03} on S5's chat: released, act carried out under {H03}")
 
 
 # --- 6: a release sent for a block -----------------------------------------------------------------------------------

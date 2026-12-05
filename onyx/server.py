@@ -6,8 +6,9 @@ Ruled in the order (Fable, 2026-11-25):
 - pages wait by asking again (about every 1.5 s); no websocket, no event stream;
 - sessions live in memory, one LiveSession and one log file per chat; the log is the store; a restart ends the open
   chats and reloads nothing;
-- the staff sign-in offers every name on any roster in demo.json; the gate still decides per chat (a name not on that
-  chat's shift is refused by the gate, and the page shows the refusal);
+- the staff sign-in offers every name on any roster in demo.json; final order 72: every such name is on shift in
+  every live chat until one replies, then the chat is that person's (another name's reply or close is refused, and
+  the page shows the refusal);
 - the one-time code is shown on the customer page in the demo phone box and is never logged;
 - a hit visitor or day cap is refused before the session is called; the page shows a notice with a link to the
   recorded runs; no hand-over case is opened.
@@ -425,7 +426,9 @@ class App:
                                    spend_cap_usd=self.settings.chat_usd,
                                    one_handover=live.SETTINGS["one_handover"],  # final order 38b: live only
                                    case_close=live.SETTINGS["case_close"],  # final order 46: live only
-                                   guest_staff=self.judge_names)  # final order 50 v2: () unless --judges
+                                   case_owner=True,  # final order 72: the server's live sessions only
+                                   # final order 72: every sign-in roster name, then the judge names (order 50 v2)
+                                   guest_staff=tuple(roster()) + self.judge_names)
         chat = Chat(secrets.token_hex(16), owner, visitor, session, phone, desk=kind == "desk")
         self._snap(chat)
         self.chats[chat.id] = chat

@@ -76,9 +76,10 @@ def test_1_judges_0_no_address_no_field(tmp_path):
     jar = dict(c.cookies)
     chat = ts._start(c)
     start = ts._session(app, chat)._events()[0]
-    assert start["action"] == "run_start" and "guest_staff" not in start["new_value"]
+    # final order 72: the roster names are passed in every live chat; with --judges 0 no judge name is among them
+    assert start["action"] == "run_start" and start["new_value"]["guest_staff"] == server.roster()
     assert "judges" not in ts._server_log(app)[0]["new_value"] and app.judge_names == ()
-    assert ts._session(app, chat).guest_staff == ()
+    assert ts._session(app, chat).guest_staff == tuple(server.roster())
     print(f"\n1. --judges 0: /j/<key> {r.status}, /j/anything {other.status}, cookies {jar}; run_start fields "
           f"{len(start['new_value'])}, guest_staff in run_start: no; server_start judges: absent")
 
@@ -188,8 +189,10 @@ CLOSE_NOTE = "Charge removed, the customer agreed (synthetic note 50)."
 def test_6_judge_1_replies_and_closes_on_s2_and_off_the_switch_the_name_is_refused(tmp_path):
     app, c, chat, judge, _ = _judge_chat(tmp_path)
     s = ts._session(app, chat)
-    assert s.guest_staff == ("Judge 1", "Judge 2") and s.on_shift() == (t46.H01, "Judge 1", "Judge 2")
-    assert s._events()[0]["new_value"]["guest_staff"] == ["Judge 1", "Judge 2"]
+    # final order 72: the roster names first, then the judge names; S2's own H-01 counted once
+    assert s.guest_staff == (*server.roster(), "Judge 1", "Judge 2")
+    assert s.on_shift() == (*server.roster(), "Judge 1", "Judge 2") and s.on_shift()[0] == t46.H01
+    assert s._events()[0]["new_value"]["guest_staff"] == [*server.roster(), "Judge 1", "Judge 2"]
     case = judge("GET", f"/staff/api/chat/{chat}").json()["cases"][0]
     assert case["kind"] == "complaint"
     said = judge("POST", f"/staff/api/chat/{chat}/reply", {"text": REPLY})
