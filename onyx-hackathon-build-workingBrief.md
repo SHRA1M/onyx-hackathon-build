@@ -1,27 +1,25 @@
 # Working brief: onyx-hackathon-build
 
-Updated 2026-12-05 (Opus, order 75 built; worktree `D:\Projects\engineering\onyx-replay-steps`, branch `final-replay-steps`).
+Updated 2026-12-05 (Opus, order 76 built and PR #94 opened; worktree `D:\Projects\engineering\onyx-replay-steps`, branch `final-replay-steps`).
 
 ## Objective
 
-Order 75 is built: each step of `/replay/` is told as a numbered chain from its log. Branch `final-replay-steps` (commits 8dea7d3, 0493962, plus this wrap) holds orders 74 and 75, is pushed at this wrap and has no PR. It waits for Iyas's look. Report `docs/report-back/2026-12-05-final-order-75-replay-chain.md`.
+Orders 74, 75 and 76 (the replay at `/replay/` told step by step) are built, seen by Iyas, and sit in one PR: #94 from `final-replay-steps` into `final`, mergeable, not merged. Reports: `docs/report-back/2026-12-05-final-order-74-replay-simple.md`, `...-75-replay-chain.md`, `...-76-replay-chain-fixes.md`.
 
 ## Open questions (for hq)
 
-1. Seven steps end with no "what happened next" line: a block with no hand-over, Not enough evidence alone, or nothing proposed. Add a fixed line?
-2. A gate line does not name its act; in a step with several acts the reader matches by order.
-3. Order 74's red "Handed to staff member" heading still shows under "A staff member got the case." on S2 step 3.
-4. The 13 plain reasons (`docs/report-back/order75/chain-lines.md`) need hq's read against the logged reasons.
+1. S3 step 3 now reads "Send a reply: Blocked. The data holds details that name the customer, for an AI provider outside the country." True to the log (the gate event is on `draft_reply`), but the "proposed" line names only "note a gap in the law", because the move was written into the test by the team. A viewer may ask why a reply was blocked.
 
 ## Next moves
 
-1. Iyas looks at `docs/report-back/order75-shots/` and `order75/chain-lines.md`.
-2. With his go: open a PR from `final-replay-steps` into `final`; or he takes notes to hq `mizan`.
-3. After the merge: `bash deploy.sh <merge commit>` in `mizan-demo-host` (hq's Opus).
+1. Iyas merges PR #94.
+2. After the merge: `bash deploy.sh <merge commit>` in `mizan-demo-host` (hq's Opus).
+3. hq `mizan` reads order 76's report-back.
 
 ## Notes
 
-- Python in a worktree: `uv run` works here (the worktree has its own `.venv`); `PYTHONIOENCODING=utf-8` for the judges build.
+- Python in a worktree: `uv run` works here (the worktree has its own `.venv`); `python` alone is not on the path; `PYTHONIOENCODING=utf-8` for the judges build.
+- Rebuild the replay page: `uv run python -c "from onyx import replay_viewer as rv; rv.write()"`.
 - Playwright: `uv run --no-project --with playwright==1.57.0 python <script>`.
 - `*.log` and `*.txt` are gitignored: `git add -f` for kept logs.
 - Bash collapses double backslashes: scripts with backslashes go through the Write tool.
