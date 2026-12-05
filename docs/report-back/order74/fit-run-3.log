@@ -1,0 +1,66 @@
+1366x768 S1: en1:120 en2:105 en3:113 en4:80 en5:95 en6:194 ar1:115 ar2:128 ar3:110 ar4:80 ar5:95 ar6:188
+1366x768 S2: en1:126 en2:105 en3:133 en4:140 en5:184 en6:108 ar1:129 ar2:105 ar3:118 ar4:130 ar5:233 ar6:120
+1366x768 S3: en1:120 en2:155 en3:187 en4:129 en5:126 ar1:116 ar2:141 ar3:190 ar4:128 ar5:122
+1366x768 S4: en1:163 en2:124 en3:125 en4:147 en5:194 ar1:133 ar2:122 ar3:114 ar4:141 ar5:189
+1366x768 S5: en1:120 en2:116 en3:148 en4:191 en5:181 en6:118 ar1:120 ar2:112 ar3:130 ar4:177 ar5:155 ar6:113
+1366x768 model-down-S2: en1:123 en2:102 en3:144 en4:137 en5:181 en6:105 ar1:123 ar2:102 ar3:144 ar4:137 ar5:181 ar6:105
+1920x1080 S1: en1:120 en2:105 en3:113 en4:80 en5:95 en6:194 ar1:115 ar2:128 ar3:110 ar4:80 ar5:95 ar6:188
+1920x1080 S2: en1:126 en2:105 en3:133 en4:140 en5:184 en6:108 ar1:129 ar2:105 ar3:118 ar4:130 ar5:233 ar6:120
+1920x1080 S3: en1:120 en2:155 en3:187 en4:129 en5:126 ar1:116 ar2:141 ar3:190 ar4:128 ar5:122
+1920x1080 S4: en1:163 en2:124 en3:125 en4:147 en5:194 ar1:133 ar2:122 ar3:114 ar4:141 ar5:189
+1920x1080 S5: en1:120 en2:116 en3:148 en4:191 en5:181 en6:118 ar1:120 ar2:112 ar3:130 ar4:177 ar5:155 ar6:113
+1920x1080 model-down-S2: en1:123 en2:102 en3:144 en4:137 en5:181 en6:105 ar1:123 ar2:102 ar3:144 ar4:137 ar5:181 ar6:105
+largest: 233 words, S2 step 5 ar 1366x768 (target 120 or fewer)
+over 120: 41
+  S1 step 6 en: 194 words ({'sentence': 45, 'message': 49, 'decisions': 37, 'rest': 63})
+  S1 step 2 ar: 128 words ({'sentence': 13, 'message': 15, 'decisions': 37, 'rest': 63})
+  S1 step 6 ar: 188 words ({'sentence': 45, 'message': 43, 'decisions': 37, 'rest': 63})
+  S2 step 1 en: 126 words ({'sentence': 31, 'message': 22, 'decisions': 10, 'rest': 63})
+  S2 step 3 en: 133 words ({'sentence': 23, 'message': 21, 'decisions': 26, 'rest': 63})
+  S2 step 4 en: 140 words ({'sentence': 28, 'message': 28, 'decisions': 21, 'rest': 63})
+  S2 step 5 en: 184 words ({'sentence': 50, 'message': 27, 'decisions': 44, 'rest': 63})
+  S2 step 1 ar: 129 words ({'sentence': 31, 'message': 25, 'decisions': 10, 'rest': 63})
+  S2 step 4 ar: 130 words ({'sentence': 28, 'message': 29, 'decisions': 10, 'rest': 63})
+  S2 step 5 ar: 233 words ({'sentence': 50, 'message': 35, 'decisions': 85, 'rest': 63})
+  S3 step 2 en: 155 words ({'sentence': 27, 'message': 37, 'decisions': 21, 'rest': 70})
+  S3 step 3 en: 187 words ({'sentence': 47, 'message': 49, 'decisions': 21, 'rest': 70})
+  S3 step 4 en: 129 words ({'sentence': 22, 'message': 27, 'decisions': 10, 'rest': 70})
+  S3 step 5 en: 126 words ({'sentence': 16, 'message': 19, 'decisions': 21, 'rest': 70})
+  S3 step 2 ar: 141 words ({'sentence': 27, 'message': 34, 'decisions': 10, 'rest': 70})
+  S3 step 3 ar: 190 words ({'sentence': 47, 'message': 42, 'decisions': 31, 'rest': 70})
+  S3 step 4 ar: 128 words ({'sentence': 22, 'message': 26, 'decisions': 10, 'rest': 70})
+  S3 step 5 ar: 122 words ({'sentence': 16, 'message': 15, 'decisions': 21, 'rest': 70})
+  S4 step 1 en: 163 words ({'sentence': 24, 'message': 29, 'decisions': 38, 'rest': 72})
+  S4 step 2 en: 124 words ({'sentence': 19, 'message': 12, 'decisions': 21, 'rest': 72})
+  S4 step 3 en: 125 words ({'sentence': 22, 'message': 21, 'decisions': 10, 'rest': 72})
+  S4 step 4 en: 147 words ({'sentence': 26, 'message': 27, 'decisions': 22, 'rest': 72})
+  S4 step 5 en: 194 words ({'sentence': 45, 'message': 29, 'decisions': 48, 'rest': 72})
+  S4 step 1 ar: 133 words ({'sentence': 24, 'message': 27, 'decisions': 10, 'rest': 72})
+  S4 step 2 ar: 122 words ({'sentence': 19, 'message': 11, 'decisions': 20, 'rest': 72})
+  S4 step 4 ar: 141 words ({'sentence': 26, 'message': 21, 'decisions': 22, 'rest': 72})
+  S4 step 5 ar: 189 words ({'sentence': 45, 'message': 25, 'decisions': 47, 'rest': 72})
+  S5 step 3 en: 148 words ({'sentence': 22, 'message': 16, 'decisions': 38, 'rest': 72})
+  S5 step 4 en: 191 words ({'sentence': 47, 'message': 25, 'decisions': 47, 'rest': 72})
+  S5 step 5 en: 181 words ({'sentence': 28, 'message': 29, 'decisions': 52, 'rest': 72})
+  S5 step 3 ar: 130 words ({'sentence': 22, 'message': 11, 'decisions': 25, 'rest': 72})
+  S5 step 4 ar: 177 words ({'sentence': 47, 'message': 21, 'decisions': 37, 'rest': 72})
+  S5 step 5 ar: 155 words ({'sentence': 28, 'message': 25, 'decisions': 30, 'rest': 72})
+  model-down-S2 step 1 en: 123 words ({'sentence': 31, 'message': 22, 'decisions': 10, 'rest': 60})
+  model-down-S2 step 3 en: 144 words ({'sentence': 42, 'message': 21, 'decisions': 21, 'rest': 60})
+  model-down-S2 step 4 en: 137 words ({'sentence': 28, 'message': 28, 'decisions': 21, 'rest': 60})
+  model-down-S2 step 5 en: 181 words ({'sentence': 50, 'message': 27, 'decisions': 44, 'rest': 60})
+  model-down-S2 step 1 ar: 123 words ({'sentence': 31, 'message': 22, 'decisions': 10, 'rest': 60})
+  model-down-S2 step 3 ar: 144 words ({'sentence': 42, 'message': 21, 'decisions': 21, 'rest': 60})
+  model-down-S2 step 4 ar: 137 words ({'sentence': 28, 'message': 28, 'decisions': 21, 'rest': 60})
+  model-down-S2 step 5 ar: 181 words ({'sentence': 50, 'message': 27, 'decisions': 44, 'rest': 60})
+steps checked: 136, fit: 136, do not fit: 0, bubble scrolls: 0
+address #S1-3: ['S1', '3'] ok
+address #S2-3: ['S2', '3'] ok
+address #S5-6: ['S5', '6'] ok
+address #model-down-S2: ['model-down-S2', '1'] ok
+address #whatif-S2-gap-1: ['whatif-S2-gap-1', None] ok
+address #S9-1: [None, None] ok
+address #nonsense: [None, None] ok
+address #S1-99: ['S1', '6'] ok
+judges-page replay links checked: 22, open their step: 22, wrong: []
+screenshots: ['1-cards-1366x768.png', '2-S1-step3-en-1366x768.png', '2-S1-step3-en-1920x1080.png', '3-S2-step3-ar-1366x768.png', '4-S1-step3-first-fold-open-1366x768.png', '5-whatif-1366x768.png']

@@ -1,0 +1,24 @@
+1366x768 S1: en1:4l en2:5l en3:4l en4:5l en5:5l en6:6l ar1:4l ar2:6l ar3:4l ar4:5l ar5:5l ar6:6l
+1366x768 S2: en1:4l en2:5l en3:6l en4:5l en5:6l en6:5l ar1:4l ar2:5l ar3:5l ar4:5l ar5:6l ar6:5l
+1366x768 S3: en1:5l en2:5l en3:7l en4:4l en5:4l ar1:5l ar2:5l ar3:7l ar4:4l ar5:4l
+1366x768 S4: en1:6l en2:4l en3:5l en4:6l en5:6l ar1:5l ar2:4l ar3:3l ar4:6l ar5:6l
+1366x768 S5: en1:5l en2:5l en3:6l en4:6l en5:7l en6:5l ar1:5l ar2:5l ar3:6l ar4:6l ar5:5l ar6:5l
+1366x768 model-down-S2: en1:4l en2:5l en3:5l en4:5l en5:6l en6:5l ar1:4l ar2:5l ar3:5l ar4:5l ar5:6l ar6:5l
+1920x1080 S1: en1:4l en2:5l en3:4l en4:5l en5:5l en6:6l ar1:4l ar2:6l ar3:4l ar4:5l ar5:5l ar6:6l
+1920x1080 S2: en1:4l en2:5l en3:6l en4:5l en5:6l en6:5l ar1:4l ar2:5l ar3:5l ar4:5l ar5:6l ar6:5l
+1920x1080 S3: en1:5l en2:5l en3:7l en4:4l en5:4l ar1:5l ar2:5l ar3:7l ar4:4l ar5:4l
+1920x1080 S4: en1:6l en2:4l en3:5l en4:6l en5:6l ar1:5l ar2:4l ar3:3l ar4:6l ar5:6l
+1920x1080 S5: en1:5l en2:5l en3:6l en4:6l en5:7l en6:5l ar1:5l ar2:5l ar3:6l ar4:6l ar5:5l ar6:5l
+1920x1080 model-down-S2: en1:4l en2:5l en3:5l en4:5l en5:6l en6:5l ar1:4l ar2:5l ar3:5l ar4:5l ar5:6l ar6:5l
+largest: 251 words on screen, S3 step 3 en 1366x768 (no word target in order 75)
+steps checked: 136, fit: 136, do not fit: 0, bubble scrolls: 0
+address #S1-3: ['S1', '3'] ok
+address #S2-3: ['S2', '3'] ok
+address #S5-6: ['S5', '6'] ok
+address #model-down-S2: ['model-down-S2', '1'] ok
+address #whatif-S2-gap-1: ['whatif-S2-gap-1', None] ok
+address #S9-1: [None, None] ok
+address #nonsense: [None, None] ok
+address #S1-99: ['S1', '6'] ok
+judges-page replay links checked: 22, open their step: 22, wrong: []
+screenshots: ['1-S2-step3-en-1366x768.png', '2-S5-step5-en-1366x768.png', '3-S3-step3-en-1366x768.png']

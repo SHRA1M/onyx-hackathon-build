@@ -1,0 +1,2 @@
+                print(f"    {path}: {'exists' if exists else 'MISSING'}", flush=True)
+1 failed, 51 passed, 4 errors in 2.46s

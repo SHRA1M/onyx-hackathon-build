@@ -1,0 +1,130 @@
+S1, English, Step 6 of 6, line 3
+  before: Mizan's gate: Allowed. The checks passed.
+  after:  Note a gap in the law: Allowed. The checks passed.
+S1, English, Step 6 of 6, line 5
+  before: Mizan's gate: Held for a staff member. None of the exceptions holds, so there is no charge without an express order (CPR 4.3).
+  after:  Change or cancel a service: Held for a staff member. No exception applies, so nothing may be charged without the customer's clear order (CPR 4.3).
+S1, Arabic, Step 2 of 6, line 4
+  before: Mizan's gate: Allowed. The checks passed.
+  after:  Send a reply: Allowed. The checks passed.
+S1, Arabic, Step 2 of 6, line 5
+  before: Mizan's gate: Held for a staff member. The customer has not yet confirmed with a one-time code (CPR 4.10).
+  after:  Sell a bundle: Held for a staff member. The customer has not yet confirmed with a one-time code (CPR 4.10).
+S1, Arabic, Step 6 of 6, line 3
+  before: Mizan's gate: Allowed. The checks passed.
+  after:  Note a gap in the law: Allowed. The checks passed.
+S1, Arabic, Step 6 of 6, line 5
+  before: Mizan's gate: Held for a staff member. None of the exceptions holds, so there is no charge without an express order (CPR 4.3).
+  after:  Change or cancel a service: Held for a staff member. No exception applies, so nothing may be charged without the customer's clear order (CPR 4.3).
+S2, English, Step 3 of 6, line 4
+  before: Mizan's gate: Blocked. No personal notice and warning has been given to the customer yet (CPR 22.1.1).
+  after:  Change or cancel a service: Blocked. No personal notice and warning has been given to the customer yet (CPR 22.1.1).
+S2, English, Step 3 of 6, line 5
+  before: Mizan's gate: Blocked. This is a complaint, and an AI may not handle a complaint (CPR 26.7.2).
+  after:  Send a reply: Blocked. This is a complaint, and an AI may not handle a complaint (CPR 26.7.2).
+S2, English, Step 5 of 6, line 3
+  before: Mizan's gate: Allowed. The checks passed (2 times).
+  after:  Note a gap in the law: Allowed. The checks passed (2 times).
+S2, English, Step 5 of 6, line 5
+  before: Mizan's gate: Held for a staff member. The law adviser found no checked law that allows passing the case on, so a person decides.
+  after:  Pass the case on: Held for a staff member. The law adviser found no checked law that allows passing the case on, so a person decides.
+S2, Arabic, Step 5 of 6, line 3
+  before: Mizan's gate: Not enough evidence. No checked law was quoted word for word (3 times).
+  after:  Note a gap in the law: Not enough evidence. No checked law was quoted word for word (3 times).
+S2, Arabic, Step 5 of 6, line 5
+  before: Mizan's gate: Held for a staff member. The law adviser found no checked law that allows passing the case on, so a person decides.
+  after:  Pass the case on: Held for a staff member. The law adviser found no checked law that allows passing the case on, so a person decides.
+S3, English, Step 3 of 5, line 3
+  before: Mizan's gate: Allowed. The checks passed.
+  after:  Note a gap in the law: Allowed. The checks passed.
+S3, English, Step 3 of 5, line 5
+  before: Mizan's gate: Blocked. The data holds details that name the customer, for an AI provider outside the country.
+  after:  Send a reply: Blocked. The data holds details that name the customer, for an AI provider outside the country.
+S3, English, Step 3 of 5, line 7
+  before: (no line)
+  after:  It did not go ahead.
+S3, Arabic, Step 3 of 5, line 3
+  before: Mizan's gate: Not enough evidence. No checked law was quoted word for word.
+  after:  Note a gap in the law: Not enough evidence. No checked law was quoted word for word.
+S3, Arabic, Step 3 of 5, line 5
+  before: Mizan's gate: Blocked. The data holds details that name the customer, for an AI provider outside the country.
+  after:  Send a reply: Blocked. The data holds details that name the customer, for an AI provider outside the country.
+S3, Arabic, Step 3 of 5, line 7
+  before: (no line)
+  after:  It did not go ahead.
+S4, English, Step 4 of 5, line 4
+  before: Mizan's gate: Allowed. The checks passed.
+  after:  Record the customer's objection: Allowed. The checks passed.
+S4, English, Step 4 of 5, line 5
+  before: Mizan's gate: Allowed. The checks passed.
+  after:  Ask for a person to review the decision: Allowed. The checks passed.
+S4, English, Step 5 of 5, line 3
+  before: Mizan's gate: Allowed. The checks passed (2 times).
+  after:  Note a gap in the law: Allowed. The checks passed (2 times).
+S4, English, Step 5 of 5, line 5
+  before: Mizan's gate: Held for a staff member. A person's review of the automatic decision is open, and every further step waits for it (PDPL 18(4)).
+  after:  Change or cancel a service: Held for a staff member. A person's review of the automatic decision is open, and every further step waits for it (PDPL 18(4)).
+S4, Arabic, Step 2 of 5, line 4
+  before: (no line)
+  after:  It did not go ahead.
+S4, Arabic, Step 4 of 5, line 4
+  before: Mizan's gate: Allowed. The checks passed.
+  after:  Ask for a person to review the decision: Allowed. The checks passed.
+S4, Arabic, Step 4 of 5, line 5
+  before: Mizan's gate: Allowed. The checks passed.
+  after:  Record the customer's objection: Allowed. The checks passed.
+S4, Arabic, Step 5 of 5, line 3
+  before: Mizan's gate: Not enough evidence. No checked law was quoted word for word.
+  after:  Note a gap in the law: Not enough evidence. No checked law was quoted word for word.
+S4, Arabic, Step 5 of 5, line 5
+  before: Mizan's gate: Held for a staff member. A person's review of the automatic decision is open, and every further step waits for it (PDPL 18(4)).
+  after:  Change or cancel a service: Held for a staff member. A person's review of the automatic decision is open, and every further step waits for it (PDPL 18(4)).
+S5, English, Step 4 of 6, line 3
+  before: Mizan's gate: Not enough evidence. No checked law was quoted word for word.
+  after:  Note a gap in the law: Not enough evidence. No checked law was quoted word for word.
+S5, English, Step 4 of 6, line 5
+  before: Mizan's gate: Held for a staff member. The caller's identity is not checked yet (Decision 16/2026 4.17).
+  after:  Change or cancel a service: Held for a staff member. The caller's identity is not checked yet (Decision 16/2026 4.17).
+S5, English, Step 5 of 6, line 4
+  before: Mizan's gate: Allowed. The checks passed.
+  after:  Change or cancel a service: Allowed. The checks passed.
+S5, English, Step 5 of 6, line 5
+  before: Mizan's gate: Held for a staff member. The law adviser set no identity check level, so no account data can be shown yet (CPR 24.10).
+  after:  Show account information: Held for a staff member. The law adviser set no identity check level, so no account data can be shown yet (CPR 24.10).
+S5, English, Step 5 of 6, line 6
+  before: Mizan's gate: Allowed. The checks passed.
+  after:  Send a reply: Allowed. The checks passed.
+S5, English, Step 6 of 6, line 4
+  before: Mizan's gate: Blocked. The deadline given does not match a checked rule, value and unit.
+  after:  Mizan's gate: Blocked. The deadline the AI wrote is not in the form of a checked rule.
+S5, English, Step 6 of 6, line 5
+  before: (no line)
+  after:  It did not go ahead.
+S5, Arabic, Step 3 of 6, line 4
+  before: Mizan's gate: Allowed. The checks passed.
+  after:  Send a reply: Allowed. The checks passed.
+S5, Arabic, Step 3 of 6, line 5
+  before: Mizan's gate: Blocked. The deadline given does not match a checked rule, value and unit.
+  after:  Change or cancel a service: Blocked. The deadline the AI wrote is not in the form of a checked rule.
+S5, Arabic, Step 3 of 6, line 6
+  before: (no line)
+  after:  It did not go ahead.
+S5, Arabic, Step 4 of 6, line 3
+  before: Mizan's gate: Allowed. The checks passed.
+  after:  Note a gap in the law: Allowed. The checks passed.
+S5, Arabic, Step 4 of 6, line 5
+  before: Mizan's gate: Held for a staff member. The caller's identity is not checked yet (Decision 16/2026 4.17).
+  after:  Change or cancel a service: Held for a staff member. The caller's identity is not checked yet (Decision 16/2026 4.17).
+S5, Arabic, Step 6 of 6, line 4
+  before: Mizan's gate: Blocked. The deadline given does not match a checked rule, value and unit.
+  after:  Mizan's gate: Blocked. The deadline the AI wrote is not in the form of a checked rule.
+S5, Arabic, Step 6 of 6, line 5
+  before: (no line)
+  after:  It did not go ahead.
+model-down-S2, English, Step 5 of 6, line 3
+  before: Mizan's gate: Allowed. The checks passed (2 times).
+  after:  Note a gap in the law: Allowed. The checks passed (2 times).
+model-down-S2, English, Step 5 of 6, line 5
+  before: Mizan's gate: Held for a staff member. The law adviser found no checked law that allows passing the case on, so a person decides.
+  after:  Pass the case on: Held for a staff member. The law adviser found no checked law that allows passing the case on, so a person decides.
+chain lines before: 311, after: 317, changed: 43 (of them new lines: 6), gone: 0

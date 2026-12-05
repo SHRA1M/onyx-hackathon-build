@@ -1,25 +1,26 @@
 # Working brief: onyx-hackathon-build
 
-Updated 2026-12-04 (Opus, order 71 built; worktree `D:\Projects\engineering\onyx-judges`, branch `final-policy-gaps-and-proofs`).
+Updated 2026-12-05 (Opus, order 76 built and PR #94 opened; worktree `D:\Projects\engineering\onyx-replay-steps`, branch `final-replay-steps`).
 
 ## Objective
 
-Order 71 is built: one "Policy gaps and foreign rules" section, every proof one click away, the replay served at `/replay/`. PR #89 into `final` waits for Iyas's look. Report `docs/report-back/2026-12-04-final-order-71-policy-gaps-and-proofs.md`.
+Orders 74, 75 and 76 (the replay at `/replay/` told step by step) are built, seen by Iyas, and sit in one PR: #94 from `final-replay-steps` into `final`, mergeable, not merged. Reports: `docs/report-back/2026-12-05-final-order-74-replay-simple.md`, `...-75-replay-chain.md`, `...-76-replay-chain-fixes.md`.
 
 ## Open questions (for hq)
 
-1. The replay's line "To check a run yourself, use Verify." has no Verify button on `/replay/`.
-2. Owed by ruling 12: "text" in the law section and about ten other places.
-3. Inferred words for Iyas's eye: "Who it touches" for gap-8 and candidate-arabic-records.
+1. S3 step 3 now reads "Send a reply: Blocked. The data holds details that name the customer, for an AI provider outside the country." True to the log (the gate event is on `draft_reply`), but the "proposed" line names only "note a gap in the law", because the move was written into the test by the team. A viewer may ask why a reply was blocked.
 
 ## Next moves
 
-1. Iyas looks at the page on the mock and merges PR #89, or takes his notes to hq `mizan`.
-2. Deploy: `bash deploy.sh <merge commit>` in `mizan-demo-host`.
+1. Iyas merges PR #94.
+2. After the merge: `bash deploy.sh <merge commit>` in `mizan-demo-host` (hq's Opus).
+3. hq `mizan` reads order 76's report-back.
 
 ## Notes
 
-- Python: `.venv/Scripts/python.exe` in this worktree; `PYTHONIOENCODING=utf-8`.
-- Playwright: `uv run --no-project --python <venv python> --with playwright==1.57.0`; `MSYS_NO_PATHCONV=1` when an argument starts with `/`.
-- `*.log` and `*.txt` are gitignored: kept prints go into `.md`.
-- The "reproduce" CI check fails in about 2 s on every PR; not a sign of a broken change.
+- Python in a worktree: `uv run` works here (the worktree has its own `.venv`); `python` alone is not on the path; `PYTHONIOENCODING=utf-8` for the judges build.
+- Rebuild the replay page: `uv run python -c "from onyx import replay_viewer as rv; rv.write()"`.
+- Playwright: `uv run --no-project --with playwright==1.57.0 python <script>`.
+- `*.log` and `*.txt` are gitignored: `git add -f` for kept logs.
+- Bash collapses double backslashes: scripts with backslashes go through the Write tool.
+- `test_judges_42` fails in any worktree (`kb/sources/itu-readiness-dimensions.json` is missing).
