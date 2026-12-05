@@ -1,25 +1,25 @@
 # Working brief: onyx-hackathon-build
 
-Updated 2026-12-04 (Opus, order 71 built; worktree `D:\Projects\engineering\onyx-judges`, branch `final-policy-gaps-and-proofs`).
+Updated 2026-12-05 (Opus, order 72 built and merged; worktree `D:\Projects\engineering\onyx-case-owner`).
 
 ## Objective
 
-Order 71 is built: one "Policy gaps and foreign rules" section, every proof one click away, the replay served at `/replay/`. PR #89 into `final` waits for Iyas's look. Report `docs/report-back/2026-12-04-final-order-71-policy-gaps-and-proofs.md`.
+Order 72 is done: any signed-in staff name can reply in any open chat until one replies; then the chat is theirs. PR #91 merged into `final` (a93209f). Report `docs/report-back/2026-12-05-final-order-72-case-owner.md`.
 
 ## Open questions (for hq)
 
-1. The replay's line "To check a run yourself, use Verify." has no Verify button on `/replay/`.
-2. Owed by ruling 12: "text" in the law section and about ten other places.
-3. Inferred words for Iyas's eye: "Who it touches" for gap-8 and candidate-arabic-records.
+1. S5 tells the customer "H-04 handles your complaint", then H-01 replies.
+2. The owner refusal shows under "The gate refused this:", though plain code refuses it.
+3. No way to hand ownership on: an owner who walks away holds the chat until a restart.
 
 ## Next moves
 
-1. Iyas looks at the page on the mock and merges PR #89, or takes his notes to hq `mizan`.
-2. Deploy: `bash deploy.sh <merge commit>` in `mizan-demo-host`.
+1. hq `mizan` reads the report-back and answers the three questions.
+2. Deploy, when Iyas says: `bash deploy.sh a93209f` in `mizan-demo-host`.
 
 ## Notes
 
-- Python: `.venv/Scripts/python.exe` in this worktree; `PYTHONIOENCODING=utf-8`.
-- Playwright: `uv run --no-project --python <venv python> --with playwright==1.57.0`; `MSYS_NO_PATHCONV=1` when an argument starts with `/`.
+- Python: the main folder's `.venv/Scripts/python.exe` with `PYTHONPATH` set to the worktree; `PYTHONIOENCODING=utf-8`. Plain `python` is not on Git Bash's path.
+- Playwright: `uv run --no-project --python <venv python> --with playwright==1.57.0`; Chromium at `chromium-1243`.
 - `*.log` and `*.txt` are gitignored: kept prints go into `.md`.
 - The "reproduce" CI check fails in about 2 s on every PR; not a sign of a broken change.
