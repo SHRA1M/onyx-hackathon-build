@@ -1,0 +1,7 @@
+tests/test_enter_sends_34.py | 6 passed in 0.12s
+tests/test_one_handover_38b.py | 9 passed in 5.41s
+tests/test_adviser_desk_40.py | 7 passed in 2.01s
+tests/test_adviser_desk_chats_40c.py | 6 passed in 13.01s
+tests/test_staff_adviser_box_73.py | 8 passed in 0.12s
+tests/test_server_25a.py | 24 passed in 4.58s
+tests/test_words_buttons_25b1.py | 24 passed in 10.21s

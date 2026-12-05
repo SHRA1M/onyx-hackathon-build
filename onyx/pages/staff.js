@@ -7,6 +7,7 @@
   let casesKey = "";
   let shown = -1;
   let timer = null;
+  let asking = false;  // final order 73: an adviser ask is awaited
   const CASES_PERIOD = 1500;  // final order 40c: the case list's refresh, the adviser desk's too
 
   function dl(rows) {
@@ -267,6 +268,15 @@
     await poll();
   }
 
+  // Final order 73: while an adviser ask is awaited, the box and Ask are disabled and the desk's own waiting sign shows
+  // (adviser.js setBusy), so a second Enter or click sends nothing.
+  function setAsking(busy) {
+    asking = busy;
+    $("adviser-text").disabled = busy;
+    $("adviser-send").disabled = busy;
+    $("adviser-busy").hidden = !busy;
+  }
+
   // Final order 40: the one drawing of an adviser answer, into the box given; the adviser desk page draws with it too.
   function drawAdviser(box, data) {
     box.replaceChildren();
@@ -342,6 +352,14 @@
   async function init() {
     await Onyx.loadText();
     document.title = Onyx.T("staff_title");
+    // Final order 73: the Adviser desk's waiting sign (adviser.html #busy), drawn the same way above the adviser box; it
+    // sits inside the form so the wide layout's grid (page.css) needs no new area.
+    const sign = el("p", "busy");
+    sign.id = "adviser-busy";
+    sign.dataset.text = "busy";
+    sign.textContent = Onyx.T("busy");
+    sign.hidden = true;
+    $("adviser-form").prepend(sign);
     wanted = chatFromAddress();
     const roster = await Onyx.call("GET", "/api/roster");
     (roster.data.names || []).forEach((name) => {
@@ -377,12 +395,23 @@
       $("reply-text").value = "";
       await outcome(await Onyx.call("POST", "/staff/api/chat/" + chatId + "/reply", {text: text}));
     });
+    // Final order 73: one ask at a time. The box empties at once and waits disabled; on a failure or a refusal the
+    // question goes back in the box.
     $("adviser-form").addEventListener("submit", async (event) => {
       event.preventDefault();
+      if (asking) return;
       const text = $("adviser-text").value;
       if (!text.trim() || !chatId) return;
-      const r = await Onyx.call("POST", "/staff/api/chat/" + chatId + "/ask_adviser", {text: text});
-      drawAdviser($("adviser-answer"), r.data);
+      $("adviser-text").value = "";
+      setAsking(true);
+      let r = {status: 0, data: {notice: "error"}};
+      try {
+        r = await Onyx.call("POST", "/staff/api/chat/" + chatId + "/ask_adviser", {text: text});
+        drawAdviser($("adviser-answer"), r.data);
+      } finally {
+        setAsking(false);
+        if (r.status !== 200) $("adviser-text").value = text;
+      }
     });
     // Final order 38b, point 5: Enter alone sends, through each form's own submit, as its button does; Shift and Enter
     // is a new line. The same key checks as the customer page (final order 34): nothing while a word is being composed,
