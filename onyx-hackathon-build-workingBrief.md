@@ -1,10 +1,10 @@
 # Working brief: onyx-hackathon-build
 
-Updated 2026-12-05 (Opus, order 78 built and PR #95 opened; worktree `D:\Projects\engineering\onyx-test-runs-tab`, branch `final-test-runs-tab`).
+Updated 2026-12-05 (Opus, order 78 merged by Iyas as PR #95, `final` 45b2987; worktree `D:\Projects\engineering\onyx-test-runs-tab`, branch `final-test-runs-tab`).
 
 ## Objective
 
-Order 78 (a "Test runs" tab on every page, leading to `/replay/`, and the same bar on `/replay/`) is built and sits in PR #95 from `final-test-runs-tab` into `final`, mergeable, not merged. Report: `docs/report-back/2026-12-05-final-order-78-test-runs-tab.md`.
+Order 78 (a "Test runs" tab on every page, leading to `/replay/`, and the same bar on `/replay/`) is merged into `final` (PR #95, 45b2987). Its wrap went into `final` by a separate PR. Report: `docs/report-back/2026-12-05-final-order-78-test-runs-tab.md`.
 
 ## Open questions (for hq)
 
@@ -13,8 +13,8 @@ Order 78 (a "Test runs" tab on every page, leading to `/replay/`, and the same b
 
 ## Next moves
 
-1. Iyas merges PR #95.
-2. After the merge: `bash deploy.sh <merge commit>` in `mizan-demo-host`, then one look on the phone.
+1. Deploy now: `bash deploy.sh 45b2987` in `mizan-demo-host`, then one look on the phone.
+2. Iyas merges the order 78 wrap PR (wrap files only, no deploy needed).
 3. hq `mizan` reads order 78's report-back. Site orders next: 77 (adviser arrow), then 79.
 
 ## Notes
