@@ -122,6 +122,11 @@ SAHAB = ("Sahab Telecom is a made-up operator we built for these tests. Its cust
 START = ("Here are the five scenarios we ran. Pick English or Arabic, then pick a scenario. Press Present to watch it "
          "step by step, or use Previous and Next.")
 TOP = "Every law quote here is checked word for word against the official text. To check a run yourself, use Verify."
+# Final order 80: the served copy has no Verify button (order 71), so it keeps only the first sentence; the second
+# ("The log of each run was checked when this page was built...") is not used, because the model-down part shows no
+# chain result (fallback of order 80 step 4)
+SERVED_TOP = TOP.split(". ")[0] + "."
+assert SERVED_TOP == "Every law quote here is checked word for word against the official text."
 PLAY = "Play the steps by themselves, every 15 seconds: press Present on a scenario card, or key p."
 LANG_NAMES = {"en": "English", "ar": "Arabic"}
 MODELDOWN_TITLE = "The AI fails in the middle of a conversation"
@@ -629,7 +634,7 @@ class Viewer:
     def about(self, inner: str) -> str:
         """Final order 74 B8: one closed fold with every line that is not in the step view, the side column's too."""
         return (f'<details class="about"><summary>{escape(ABOUT)}</summary>{inner}<div class="side-all">'
-                f'<p class="side-plain">{escape(TOP)}</p>{SIDE_META}<p class="side-plain">{escape(PLAY)}</p></div>'
+                f'<p class="side-plain">{escape(SERVED_TOP)}</p>{SIDE_META}<p class="side-plain">{escape(PLAY)}</p></div>'
                 "</details>")
 
     def served_page(self, nav: str = "") -> str:
@@ -658,7 +663,7 @@ class Viewer:
         sid = modeldown.page_name(WHATIF_RUN).removesuffix(".md")
         picker.append(f'<button class="pick" data-sid="{sid}">{escape(MODELDOWN_LABEL)}</button>')
         sections.append(self.modeldown()[1])
-        return SERVED_TEMPLATE.format(nav=nav, pick=escape(PICK), sahab=escape(SAHAB), top=escape(TOP), langs=LANGS,
+        return SERVED_TEMPLATE.format(nav=nav, pick=escape(PICK), sahab=escape(SAHAB), top=escape(SERVED_TOP), langs=LANGS,
                                       picker="\n".join(picker), sections="\n".join(sections))
 
     def without_gates(self, ungoverned: list[dict[str, Any]] | None, written: bool = False) -> str:

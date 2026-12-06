@@ -254,6 +254,8 @@ def test_7_one_link_of_each_kind_shows_its_target(browser, base, width, height):
     replay.locator("#next").click()
     assert int(replay.locator('.run.on[data-sid="model-down-S2"] .step.on').get_attribute("data-n")) == int(first) + 1
     replay.goto(base + "/replay/#S1", wait_until="networkidle")
+    # final order 80: order 74 moved these lines into the closed fold "About this run"; open it as a reader would
+    replay.locator('.scenario.on details.about > summary').click()
     assert re.search(r"model \S+", replay.locator('.run-tech.on[data-sid="S1"]').inner_text())
     sideways = replay.evaluate(fit.SIDEWAYS)
     ctx.close()
