@@ -35,6 +35,7 @@
 
   function newChat() {
     deskId = null;
+    $("desk-log").hidden = true;  // final order 79: a new desk chat has its own log once asked
     $("subscriber").disabled = false;
     $("thread").replaceChildren();
     $("notice").replaceChildren();
@@ -66,6 +67,8 @@
         if (started.status !== 200) return Onyx.notice($("notice"), started.data);
         deskId = started.data.id;
         $("subscriber").disabled = true;  // one desk chat is about one customer file
+        $("desk-log-link").href = Onyx.logAddress(deskId);  // final order 79: this desk chat's own log
+        $("desk-log").hidden = false;
       }
       $("question").value = "";
       $("thread").append(question(text));

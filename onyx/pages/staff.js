@@ -157,8 +157,14 @@
     c.reasons.forEach((r) => { const li = el("li", "", r); li.dir = "auto"; reasons.append(li); });
     const fold = el("details", "code-reasons");
     // Final order 63: the fold's first line names the case's id in the chat's log, so "Case 2" traces to its record.
-    fold.append(el("summary", "", Onyx.T("case_code_reasons")),
-                el("p", "case-log-id", Onyx.T("case_log_id").replace("{id}", c.id)), reasons);
+    // Final order 79: that sentence is a link to the chat's log page, on that case's row.
+    const logId = el("a", "", Onyx.T("case_log_id").replace("{id}", c.id));
+    logId.href = logAddress(chatId) + "&case=" + encodeURIComponent(c.id);
+    logId.target = "_blank";
+    logId.rel = "noopener";
+    const logLine = el("p", "case-log-id");
+    logLine.append(logId);
+    fold.append(el("summary", "", Onyx.T("case_code_reasons")), logLine, reasons);
     box.append(why, law, dl([["field_kind", c.kind], ["field_act", c.verb + " " + c.target],
                              ["field_verdict", c.verdict], ["field_proposal_quote", c.proposal_quote || ""]]), fold);
     // Final order 25b-1, C.1: a button only when the server's field is true; otherwise the matching line.
@@ -237,8 +243,14 @@
     Onyx.notice($("notice"), {notice: "desk_chat_gone"});
   }
 
+  // Final order 79: the log page of one chat, read from its file (a staff sign-in), opened in a new tab.
+  function logAddress(id) {
+    return "/log#chat=" + encodeURIComponent(id);
+  }
+
   async function select(id) {
     chatId = id;
+    $("chat-log-link").href = logAddress(id);
     casesKey = "";
     shown = -1;
     $("adviser-answer").replaceChildren();
@@ -432,6 +444,7 @@
 
   Onyx.drawAdviser = drawAdviser;  // final order 40: shared with the adviser desk, not written twice
   Onyx.caseRow = caseRow;  // final order 40c: the case row, shared the same way
+  Onyx.logAddress = logAddress;  // final order 79: the adviser desk links its own chat's log the same way
   Onyx.casesPeriod = CASES_PERIOD;
   document.addEventListener("DOMContentLoaded", () => { if ($("case-view")) init(); });  // the staff page only
 })();

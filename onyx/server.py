@@ -39,6 +39,7 @@ from onyx import audit, cost, data, live, tools
 
 PAGES = Path(__file__).resolve().parent / "pages"
 PAGE_TEXT = Path(__file__).resolve().parent / "data" / "page_text.json"
+LOG_WORDS = Path(__file__).resolve().parent / "data" / "log_words.json"  # final order 79: the log page's words
 RUNS_LINK = "/replay/"  # final order 71: the replay this server sends (was the GitHub Pages site's runs page)
 BODY_MAX = 8 * 1024  # bytes, refused before the body is read as JSON (part C)
 STAFF_SECONDS = 8 * 3600  # a staff sign-in ends after 8 hours (B.3)
@@ -64,6 +65,10 @@ STATIC = {"/customer": ("customer.html", "text/html; charset=utf-8"),  # final o
           "/static/chat.js": ("chat.js", "text/javascript; charset=utf-8"),
           "/static/staff.js": ("staff.js", "text/javascript; charset=utf-8"),
           "/static/adviser.js": ("adviser.js", "text/javascript; charset=utf-8"),
+          # final order 79: one chat's log, read from its file; its data needs the staff sign-in
+          "/log": ("log.html", "text/html; charset=utf-8"),
+          "/static/log.js": ("log.js", "text/javascript; charset=utf-8"),
+          "/static/log.css": ("log.css", "text/css; charset=utf-8"),
           # final order 25b-2: the seven fonts, served from the one copy in docs/site/fonts/ by fixed entries
           **{f"/static/fonts/{name}.woff2": (f"../../docs/site/fonts/{name}.woff2", "font/woff2")
              for name in ("IBMPlexSans-Regular", "IBMPlexSans-SemiBold", "IBMPlexSans-Bold",
@@ -623,6 +628,28 @@ class App:
     def _log_since(session: live.LiveSession, n: int) -> list[dict[str, Any]]:
         return [json.loads(line) for line in session.log_path.read_text(encoding="utf-8").splitlines()[n:]]
 
+    def chat_log(self, chat: Chat, who: str) -> dict[str, Any]:
+        """Final order 79: the chat's own log file, read as written: its name, its entries in file order, and the
+        chain check (audit.first_break). The file is the one the session holds; no name or path comes from the
+        request. Read without the chat's lock, so a page never waits on a model call: a last line still being
+        written is left for the next read. Each read is one line in the server log, never in the chat's log."""
+        path = chat.session.log_path
+        raw = path.read_bytes()
+        whole = raw[:raw.rfind(b"\n") + 1]  # complete lines only
+        entries: list[dict[str, Any]] = []
+        for line in whole.decode("utf-8", errors="replace").splitlines():
+            try:
+                entries.append(json.loads(line))
+            except json.JSONDecodeError:  # a changed byte can leave a line that is no longer JSON: shown as written
+                entries.append({"unreadable": line})
+        broken = audit.first_break(path)
+        if broken is not None and broken > len(entries):  # a line written after this read
+            broken = None
+        self._log("log_viewed", {"log": path.name, "entries": len(entries)},
+                  "final order 79: a staff sign-in read this chat's log on the log page", actor=who)
+        return {"file": path.name, "count": len(entries), "chain_ok": broken is None, "broken_at": broken,
+                "entries": entries}
+
     # --- views ----------------------------------------------------------------------------------------------------
 
     @staticmethod
@@ -833,6 +860,8 @@ class App:
                 raise Moved(*MOVED[path])
             if path == "/page_text.json":
                 return 200, "application/json; charset=utf-8", PAGE_TEXT.read_bytes()
+            if path == "/log_words.json":  # final order 79
+                return 200, "application/json; charset=utf-8", LOG_WORDS.read_bytes()
         if method == "POST":
             origin = headers.get("origin")
             own = f"{'https' if self.settings.public else 'http'}://{headers.get('host', '')}"
@@ -898,10 +927,12 @@ class App:
             return {"id": chat.id, "subscriber": chat.session.subscriber_id, "lang": chat.session.lang}
         if len(parts) >= 2 and parts[0] == "chat":
             chat = self.chats.get(parts[1])
-            if chat is None or (chat.desk and len(parts) == 3 and parts[2] != "ask_adviser"):
-                raise Refusal(404, "not_found")  # final order 40: a desk chat takes the adviser ask only
+            if chat is None or (chat.desk and len(parts) == 3 and parts[2] not in ("ask_adviser", "log")):
+                raise Refusal(404, "not_found")  # final order 40: a desk chat takes the adviser ask (79: and its log)
             if method == "GET" and len(parts) == 2:
                 return self.staff_view(chat)
+            if method == "GET" and len(parts) == 3 and parts[2] == "log":  # final order 79
+                return await asyncio.to_thread(self.chat_log, chat, who)
             if method == "POST" and len(parts) == 3 and parts[2] in STAFF_CALLS:
                 return await asyncio.to_thread(self.staff_call, chat, parts[2], body, who, visitor)
         raise Refusal(404, "not_found")
