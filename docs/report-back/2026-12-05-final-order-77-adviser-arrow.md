@@ -99,3 +99,9 @@ uv run --with playwright --with sentence-transformers==6.2.0 pytest tests/test_a
 
 1. hq's own copies of the old map (system design map, judges map source, study guide; items 11 to 13 of the
    helper's list) still show "asks / answers". This order did not touch hq.
+
+## Key scan and PR
+
+- `uv run pytest tests/test_pipeline_security.py`: 5 passed in 20.38s (after commit 136890b); run again after this
+  line was committed, before the PR.
+- PR `final-adviser-arrow` into `final`; Iyas merges. Not deployed (the next deploy carries it).
