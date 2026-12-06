@@ -89,7 +89,7 @@ Order 76's tests live in `tests/test_replay_chain_75.py` (no separate file for 7
 
 **6. Picture:** `docs/report-back/order-80-shots/S1-about-open-390.png`, `/replay/#S1` at 390 x 844 with "About this run" open (shows "The log is untouched." and "hash chain: ok"). The same check read the fold's sentence: `Every law quote here is checked word for word against the official text.`
 
-**7. PR into `final`:** see the PR link below. Not deployed here.
+**7. PR into `final`:** https://github.com/SHRA1M/onyx-hackathon-build/pull/101 (waits for Iyas). Not deployed here.
 
 ## Limits kept
 
