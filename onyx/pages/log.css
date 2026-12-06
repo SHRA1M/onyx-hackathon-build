@@ -1,0 +1,30 @@
+/* Final order 79: the log page (/log). page.css gives the fonts, colours, bar and panel; this file adds the rows. The
+   gate row takes the staff page's verdict colours (--allow, --hold, --block). */
+.log-page main { max-width: 60rem; }
+.log-file { font-family: "IBM Plex Mono", Consolas, "Courier New", monospace; font-size: 0.85rem; overflow-wrap: anywhere; }
+.log-chain { font-weight: 600; border-inline-start: 4px solid var(--allow); padding-inline-start: 0.7rem; }
+.log-chain.chain-broken { color: var(--block); border-inline-start-color: var(--block); }
+.log-views { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.8rem 0; }
+.log-views button[aria-pressed="false"] { background: var(--panel); color: var(--navy); }
+.log-rows { list-style: none; margin: 0; padding: 0; }
+.log-rows.main-only .log-row:not(.main) { display: none; }
+.log-row { border-top: 1px solid var(--line); padding: 0.6rem 0 0.6rem 0.7rem; border-inline-start: 4px solid transparent;
+  min-width: 0; }
+.log-row.verdict-allow { border-inline-start-color: var(--allow); }
+.log-row.verdict-hold { border-inline-start-color: var(--hold); }
+.log-row.verdict-block { border-inline-start-color: var(--block); }
+.log-row.verdict-allow .headline { color: var(--allow); }
+.log-row.verdict-hold .headline { color: var(--hold); }
+.log-row.verdict-block .headline { color: var(--block); }
+.log-row.broken { background: #fdecea; }
+.log-row.marked { outline: 3px solid var(--gold); outline-offset: 2px; }
+.row-top { margin: 0; font-size: 0.8rem; color: var(--muted); overflow-wrap: anywhere; }
+.row-top .seq { font-family: "IBM Plex Mono", Consolas, "Courier New", monospace; color: var(--navy); font-weight: 600; }
+.headline { margin: 0.15rem 0; font-weight: 600; overflow-wrap: anywhere; }
+.detail { margin: 0.2rem 0; font-size: 0.9rem; }
+.detail .label { font-weight: 600; color: var(--muted); }
+.detail .value { margin: 0.05rem 0 0.05rem 1rem; overflow-wrap: anywhere; white-space: pre-wrap; }
+.as-written summary { cursor: pointer; color: var(--navy); font-size: 0.85rem; }
+.as-written pre { font-family: "IBM Plex Mono", Consolas, "Courier New", monospace; font-size: 0.75rem; background: var(--bg);
+  border: 1px solid var(--line); padding: 0.5rem; margin: 0.3rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere;
+  max-height: 32rem; overflow-y: auto; }

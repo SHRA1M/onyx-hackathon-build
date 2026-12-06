@@ -70,7 +70,7 @@ window.JUDGES = {
   ]
  },
  "close_all": "Close all",
- "fixed": "Every figure on this page was measured. The file it comes from is named under it. Made by script on 2026-12-05 from commit 45b2987.",
+ "fixed": "Every figure on this page was measured. The file it comes from is named under it. Made by script on 2026-12-05 from commit f35bf5b.",
  "map_hint": "Swipe sideways to see the whole drawing.",
  "menu_break_after": 5,
  "open_all": "Open all",

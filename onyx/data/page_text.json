@@ -133,6 +133,7 @@
  "case_law_heading": {"en": "The law behind it"},
  "case_code_reasons": {"en": "The code's full reasons"},
  "case_log_id": {"en": "In this chat's log this case is {id}."},
+ "open_chat_log": {"en": "Open this chat's log"},
  "adviser_desk_about": {"en": "Ask about any rule in the knowledge base, or paste a letter from an authority. For a question about one customer's case, open the case on the Staff page: there the adviser reads that customer's chat."},
  "adviser_desk_empty": {"en": "Your questions and the adviser's answers appear here."},
  "cards_above": {"en": "Sahab Telecom is a made-up telecom operator, and these six customers are made up too. Four of them are in a situation that UAE law covers. Two are ordinary customers. Pick one and chat with Sahab's AI as that customer: about the situation, or about anything else. A double click starts the chat."},

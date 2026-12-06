@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Log of this chat</title>
+<link rel="stylesheet" href="/static/page.css">
+<link rel="stylesheet" href="/static/log.css">
+<link rel="icon" type="image/svg+xml" href="/static/mizan-icon.svg">
+<script src="/static/log.js" defer></script>
+</head>
+<body class="log-page">
+<nav class="tabs" dir="ltr"><a class="tabs-name" href="/mizan">Mizan</a><a href="/customer">Customer</a><a href="/staff">Staff</a><a href="/adviser">Adviser desk</a><a href="/replay/">Test runs</a><a href="/judges/">Evidence</a></nav>
+<main>
+  <section class="panel">
+    <h1 id="log-title"></h1>
+    <p id="log-intro"></p>
+    <p id="log-file" class="log-file" hidden></p>
+    <p id="log-chain" class="log-chain" hidden></p>
+    <p id="log-notice" class="notice" role="status"></p>
+    <div id="log-views" class="log-views" hidden>
+      <button type="button" id="view-main" aria-pressed="true"></button>
+      <button type="button" id="view-all" aria-pressed="false"></button>
+    </div>
+    <ol id="log-rows" class="log-rows main-only"></ol>
+  </section>
+</main>
+</body>
+</html>
