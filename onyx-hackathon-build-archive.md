@@ -2051,6 +2051,16 @@ Superseded background line:
 
 - Orders 74 and 75 (the replay at `/replay/`: one simple view, and each step told as a numbered chain of up to 7 lines from its log, with 13 plain gate reasons in `CHAIN_REASONS`): BUILT 2026-12-05. Order 75 in worktree `onyx-replay-steps`, branch `final-replay-steps` cut from `final-replay-simple` (order 74, not in `final`), commits 8dea7d3 and 0493962, pushed, no PR; it carries order 74 too.
 
+## 2026-12-05: Order 77, the adviser's answer drawn through the gate
+
+Order `docs/work-orders/2026-12-05-final-order-77-adviser-arrow-on-the-site.md`, worktree `onyx-adviser-arrow`, branch `final-adviser-arrow` from `final` 45b2987. Built test first (4 of 4 failed, then passed). `/mizan` wide drawing: arrow 2 one head at the adviser, line 660,172 to 660,206, path M430 214 V160 H374, label at 500,198. Phone drawing: arrow 2 turned round (276 to 188), line 115,334 to 115,376, path M228 384 V330 H278, two-line label at x 184 (first at 172, midway between the arrows, moved after the look so it reads with the gate arrow). Step 2 sentence added. Evidence map generator: line 826 to 784 "asks", path M780,222 H800 V266 H870 V326 "the checked answer"; "asks / answers" taken off the kept-words list. `docs/judges/` rebuilt twice, same bytes. Tests: touched 87 passed, fit and Mizan 20 passed, key scan 5 passed last. PR #97, merged by Iyas the same evening (f35bf5b) before the wrap; the wrap went on `final-wrap-order-77`. Open for hq: hq's own copies of the old map still say "asks / answers".
+
+Superseded background lines:
+
+- Open PRs into `final`: #81 (order 66, the return arrow, worktree `onyx-pages`, branch `final-return-arrow`); #65 (order 43 v2, step player, worktree `onyx-player`).
+- Orders 74, 75, 76 (the replay at `/replay/`: one simple view; each step a numbered chain of up to 7 lines from its log, 13 plain reasons in `CHAIN_REASONS`; 76: "It did not go ahead.", act names on gate lines when a step has several acts, red heading folded): BUILT 2026-12-05, worktree `onyx-replay-steps`, branch `final-replay-steps`, PR #94 into `final`, MERGEABLE, not merged. Fit 136 of 136. Served copy: `Viewer.served_step`, `chain_html`, module `chain()`; `STEP_LINES` and `answer_line` are shared with `docs/site/` (rerun `python -m onyx site`). `classify_channel` has no act name. Reports `docs/report-back/2026-12-05-final-order-7{4,5,6}-*.md`.
+- Order 66 (return arrow on `/mizan`, with Fable's stop-1 ruling): DONE 2026-12-04, worktree `onyx-pages`, branch `final-return-arrow` from `final` 6091fd1, PR #81 into `final`, not merged. Both drawings: a hold-coloured arrow from "Staff on shift" up to the band, label "released or answered" (24 labels). Phone drawing now 410 x 934 (lower rows +20, person -10 x, arrow 5 +12 x). Report `docs/report-back/2026-12-04-final-order-66-return-arrow-on-mizan.md`.
+
 ## 2026-12-06: Order 79, this chat's log page
 
 Order `docs/work-orders/2026-12-05-final-order-79-this-chats-log-page.md`, worktree `onyx-chat-log`, branch `final-chat-log-page` from `origin/final` f35bf5b, commit 1374292, PR #99 merged by Iyas into `final` 7614bc2 (2026-12-06 01:31 UTC); this wrap in its own PR.
