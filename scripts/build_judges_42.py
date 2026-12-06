@@ -1967,8 +1967,10 @@ def map_svg(caption: str, clauses: int, documents: int) -> str:
     <text class="lab" x="518" y="582" text-anchor="middle">staff releases, refuses, or replies</text>
     <line class="ln" x1="695" y1="330" x2="695" y2="238" marker-end="url(#ar)"/>
     <text class="lab" x="701" y="292">its answer is checked</text>
-    <line class="ln" x1="784" y1="362" x2="826" y2="362" marker-end="url(#ar)" marker-start="url(#ar)"/>
-    <text class="lab" x="805" y="432" text-anchor="middle">asks / answers</text>
+    <line class="ln" x1="826" y1="362" x2="784" y2="362" marker-end="url(#ar)"/>
+    <text class="lab" x="805" y="432" text-anchor="middle">asks</text>
+    <path class="ln" d="M780,222 H800 V266 H870 V326" marker-end="url(#ar)"/>
+    <text class="lab" x="878" y="292">the checked answer</text>
   </g>
 {_circle(218, 212, 1)}{_circle(218, 342, 2)}{_circle(335, 312, 3)}{_circle(578, 214, 4)}{_circle(527, 440, 5)}
   <rect class="box reg" x="210" y="30" width="380" height="84" rx="8"/>
@@ -2028,7 +2030,7 @@ def map_drawing(documents: int, clauses: int) -> dict:
     _need(len(old) == 7, "the map source has seven lines")
     for words in ["Customer", "chat page, AR or EN", "Care AI", "suggests the next step", "Gates", "plain code from UAE law",
                   "no AI inside", "Allow", "Adviser AI", "reads the whole chat", "Staff page", "why it was held", "Log",
-                  "a person decides", "staff releases, refuses, or replies", "its answer is checked", "asks / answers",
+                  "a person decides", "staff releases, refuses, or replies", "its answer is checked",
                   "every message, suggestion, verdict and staff decision, in order, sealed so any change shows. Anyone "
                   "can replay it."]:
         _need(f">{words}<" in old_svg, f"the 42b map source still holds {words!r}")  # kept words are the source's

@@ -790,8 +790,9 @@ def test_42b_the_map_has_two_results_and_the_counted_numbers():
     assert "Hold or Block" in texts and "Block" not in texts and "never sent" not in texts and "Hold" not in texts
     assert "Library" not in texts and "Knowledge base" in texts
     assert f"{len(ch)} clauses, {len({c['document_id'] for c in ch})} documents" in texts
-    # final order 59: the dashed regulator box's arrow is back on the map (13 without it), and line 7 of the 8
-    assert "var(--block)" not in d["svg"] and d["svg"].count('marker-end="url(#ar)"') == 14
+    # final order 59: the dashed regulator box's arrow is back on the map (13 without it), and line 7 of the 8;
+    # final order 77: one more, the gates' checked answer to the staff page (15)
+    assert "var(--block)" not in d["svg"] and d["svg"].count('marker-end="url(#ar)"') == 15
     assert d["fold"] == "How to read the map" and len(d["lines"]) == 8
     css = (JUDGES / "judges.css").read_text(encoding="utf-8")
     assert "--allow: #1a7f37; --hold: #914f2f;" in css  # onyx/pages/page.css's own (fit check 7)
@@ -1160,6 +1161,22 @@ def test_64_the_readiness_rows_say_where_mizan_stands_and_seven_name_who_itu_nam
 
 # --- final order 67: every table on the Evidence page says what it is ------------------------------------------------
 
+# Final order 77 on the map: "asks / answers" (two heads) became "asks" (one head, at the adviser), and the gates'
+# checked answer to the staff page was added. Undone here, so the pages before 67 and 70 still compare.
+NEW_77 = ('    <line class="ln" x1="826" y1="362" x2="784" y2="362" marker-end="url(#ar)"/>\n'
+          '    <text class="lab" x="805" y="432" text-anchor="middle">asks</text>\n'
+          '    <path class="ln" d="M780,222 H800 V266 H870 V326" marker-end="url(#ar)"/>\n'
+          '    <text class="lab" x="878" y="292">the checked answer</text>\n')
+OLD_77 = ('    <line class="ln" x1="784" y1="362" x2="826" y2="362" marker-end="url(#ar)" marker-start="url(#ar)"/>\n'
+          '    <text class="lab" x="805" y="432" text-anchor="middle">asks / answers</text>\n')
+
+
+def _undo_77(key: str, value):
+    if key != "drawing" or not value or "svg" not in value or NEW_77 not in value["svg"]:
+        return value
+    return {**value, "svg": value["svg"].replace(NEW_77, OLD_77)}
+
+
 def test_67_the_page_before_the_order_is_todays_page_with_its_words_undone():
     import subprocess
     try:
@@ -1174,7 +1191,7 @@ def test_67_the_page_before_the_order_is_todays_page_with_its_words_undone():
             continue
         assert UNDONE[sid] == before[sid]["blocks"], sid  # only the lines, names and cells the order names changed
         for key in ("short", "tiles", "drawing", "lead", "menu"):
-            assert s[key] == before[sid][key], (sid, key)
+            assert _undo_77(key, s[key]) == before[sid][key], (sid, key)  # final order 77: the map's arrows
 
 
 def test_67_every_word_is_on_the_page_and_the_old_names_are_gone():
@@ -1354,7 +1371,7 @@ def test_70_the_page_before_the_order_is_todays_page_with_its_words_undone():
             continue
         assert undone[sid] == before[sid]["blocks"], sid  # only the lines, names and cells the order names changed
         for key in ("short", "tiles", "drawing", "lead", "menu"):
-            assert s[key] == before[sid][key], (sid, key)
+            assert _undo_77(key, s[key]) == before[sid][key], (sid, key)  # final order 77: the map's arrows
         sizes = [len(f["blocks"]) for f in s["folds"]]
         was = [len(f["blocks"]) for f in before[sid]["folds"]]
         # "Addressed to ITU": 8 lines to 4; final order 71: E1 in the S1 to S5 fold, then the AI-off fold of 5 blocks

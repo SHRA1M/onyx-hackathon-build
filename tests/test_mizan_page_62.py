@@ -20,7 +20,8 @@ STEPS = [
     "The TDRA writes the rules and sends operators its letters: regulations, directions, and customer disputes that "
     "must be answered within 3 business days.",
     "Sahab's staff ask Mizan's adviser what a rule or a letter requires. The adviser answers only from law texts that "
-    "were checked against their source, and shows the clause it used.",
+    "were checked against their source, and shows the clause it used. Mizan's gate checks the answer before the staff "
+    "member relies on it.",  # final order 77
     "A customer chats with Sahab's AI in the app, in Arabic or in English.",
     "Before any step reaches the customer, Mizan's gate checks it against the law. The step is allowed, held for a "
     "person to decide, or blocked. The gate is plain code, not AI.",
@@ -47,7 +48,7 @@ LABELS = ["TDRA", "the telecom", "regulator", "regulations,", "letters, disputes
           "Compliance staff", "Adviser AI", "Mizan: the gate. Plain code written from UAE law.",
           "Allow, hold for a person, or block.", "Care AI", "Staff on shift", "Sealed log: every step, in order",
           "Customers", "the app chat,", "Arabic or English", "held", "released or answered", "1", "2", "3", "4", "4",
-          "5"]  # final order 66: "released or answered", the return arrow
+          "5", "checked answer"]  # final order 66: "released or answered", the return arrow; 77: "checked answer"
 BAR = [("/mizan", "Mizan"), ("/customer", "Customer"), ("/staff", "Staff"), ("/adviser", "Adviser desk"),
        ("/replay/", "Test runs"), ("/judges/", "Evidence")]  # final order 78: "Test runs"
 
@@ -104,7 +105,7 @@ def test_3_the_order_words_exactly(tmp_path):
 
 
 def test_4_the_drawing_and_no_figure_beyond_the_four(tmp_path):
-    # final order 65: two drawings, the wide one and the phone's upright one, each with the same 24 labels (66)
+    # final order 65: two drawings, the wide one and the phone's upright one, each with the same 25 labels (66, 77)
     page = _page(tmp_path).text
     assert page.count("<svg") == 2
     svgs = re.findall(r"<svg .*?</svg>", page, flags=re.S)
