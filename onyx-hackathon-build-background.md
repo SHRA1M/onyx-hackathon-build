@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-12-04 (order 71 built, PR #89 into `final` waits for Iyas; order 70 merged as PR #88, `final` = fc6ba66).
+Updated 2026-12-06 (order 79 built, PR #99 into `final` waits for Iyas; `final` = f35bf5b).
 
 ## What this is
 
@@ -92,13 +92,13 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 - Site door (order 41 v2, in `final`): with `ONYX_SITE_PASSCODE` set, every request needs the browser's Basic box or the `onyx_door` cookie (HMAC of `onyx-door-v1` keyed by the passcode, 30 days, Lax); 5 wrong in 10 min, 10-min wait; `--public` needs it (8+, not the staff one). Iyas sets it with `scripts/set-site-passcode.ps1 -EnvPath <.env>`; order 54 (in `final`) made `set-model-key.ps1` keep both passcodes and stubbed the cap test, so the 41 v2 hold is lifted.
 - `walk_look_mic` (order 44 v2 stop 3): exit 1 is accepted with exactly 11 A.7d misses (customer en/ar 1-4, staff 1-3); any other miss is a real failure. The adviser desk does not fit a phone (order 50's ruling).
 - Bash on this PC turns a double backslash into one, even in a quoted heredoc: text with backslashes goes through the Write or Edit tool (2026-12-03, a test file got a backspace character).
-- Order 71 (one "Policy gaps and foreign rules" section; the replay served at `/replay/`): in `final` (a93209f). Detail: archive, 2026-12-05.
 - Orders 74, 75, 76 (the replay at `/replay/`: one simple view; each step a numbered chain of up to 7 lines from its log, 13 plain reasons in `CHAIN_REASONS`; 76: "It did not go ahead.", act names on gate lines when a step has several acts, red heading folded): BUILT 2026-12-05, worktree `onyx-replay-steps`, branch `final-replay-steps`, PR #94 into `final`, MERGEABLE, not merged. Fit 136 of 136. Served copy: `Viewer.served_step`, `chain_html`, module `chain()`; `STEP_LINES` and `answer_line` are shared with `docs/site/` (rerun `python -m onyx site`). `classify_channel` has no act name. Reports `docs/report-back/2026-12-05-final-order-7{4,5,6}-*.md`.
 - Order 66 (return arrow on `/mizan`, with Fable's stop-1 ruling): DONE 2026-12-04, worktree `onyx-pages`, branch `final-return-arrow` from `final` 6091fd1, PR #81 into `final`, not merged. Both drawings: a hold-coloured arrow from "Staff on shift" up to the band, label "released or answered" (24 labels). Phone drawing now 410 x 934 (lower rows +20, person -10 x, arrow 5 +12 x). Report `docs/report-back/2026-12-04-final-order-66-return-arrow-on-mizan.md`.
+- Order 79 (the log page `/log#chat=<id>`, from `GET /staff/api/chat/<id>/log`, staff sign-in; words in `onyx/data/log_words.json`; links on the staff page, adviser desk and case fold): BUILT 2026-12-06, worktree `onyx-chat-log`, branch `final-chat-log-page`, PR #99 into `final`, not merged, not deployed. Owed: the 3-second check on a real-model 10-message chat, online. Report `docs/report-back/2026-12-06-final-order-79-chat-log-page.md`.
 - `*.log` and `*.txt` are gitignored: kept prints in `docs/report-back/` are `.md`.
 - The judges' page quotes lines of `onyx/server.py` and `onyx/live.py` by number. An order that adds or removes lines there reruns `scripts/build_judges_42.py`, moves the line numbers where it stops (words unchanged), and commits `docs/judges/` with only the stamp line of `data.js` changed (order 55).
 - A worktree branch cut from `origin/final` tracks `origin/final`: push only with an explicit refspec (`git push -u origin <branch>:<branch>`).
 
 ## Next action
 
-Iyas merges PR #94 (orders 74, 75, 76); then deploy (`bash deploy.sh <merge commit>` in `mizan-demo-host`, hq's Opus). hq reads order 76's report-back (open: S3 step 3 says "Send a reply: Blocked" where no reply was proposed). Still open: PRs #81, #65, wrap PRs #87 and #85; one session on `final` runs the full suite and the freeze-log replay; one A.7d order after 2026-12-09.
+Iyas merges PR #99 (order 79) by the evening of 2026-12-07, else it waits until after Dubai; then deploy (`bash deploy.sh <merge commit>` in `mizan-demo-host`, hq's Opus) and Iyas tries `/log` once on the online copy. hq `mizan` reads order 79's report-back (open: cap the detail lines at three?). Still open: PRs #94, #81, #65 and the waiting wrap PRs; `test_proofs_71` test 7 fails on `final`.

@@ -2050,3 +2050,17 @@ Order `docs/work-orders/2026-12-05-final-order-76-replay-chain-four-fixes.md`, w
 Superseded background line:
 
 - Orders 74 and 75 (the replay at `/replay/`: one simple view, and each step told as a numbered chain of up to 7 lines from its log, with 13 plain gate reasons in `CHAIN_REASONS`): BUILT 2026-12-05. Order 75 in worktree `onyx-replay-steps`, branch `final-replay-steps` cut from `final-replay-simple` (order 74, not in `final`), commits 8dea7d3 and 0493962, pushed, no PR; it carries order 74 too.
+
+## 2026-12-06: Order 79, this chat's log page
+
+Order `docs/work-orders/2026-12-05-final-order-79-this-chats-log-page.md`, worktree `onyx-chat-log`, branch `final-chat-log-page` from `origin/final` f35bf5b, commit 1374292, PR #99 into `final`.
+
+- Built: `App.chat_log` and the route `GET /staff/api/chat/<id>/log` (staff sign-in; desk chats too; file only from `chat.session.log_path`; complete lines only, read without the chat's lock; a non-JSON line returned as `{"unreadable": ...}`; `log_viewed` in the server log). Page `/log` (`log.html`, `log.js`, `log.css`), words `onyx/data/log_words.json` at `/log_words.json`. Links: staff page under the lines, adviser desk once asked, the case fold sentence (`&case=C-1` marks the row).
+- Judges generator: server.py copies moved 45 to 46, 180-183 to 185-188; `docs/judges/` rebuilt, stamp only, two builds same bytes.
+- Checks: new tests 12 passed; 33 touched test files 85 + 230 (2 skipped) + 150 passed, 2 failed in `test_proofs_71` test 7 (already on `final`); `test_look_mic_25b2` a7c allows `open_chat_log`. Mock walk: Maryam's message, log file 19 lines = "All entries (19)", 390 wide 0 px sideways; key scan 5 passed.
+- Departures: all detail lines that apply (not three); `insufficient_evidence` gate rows uncoloured; extra page words for states.
+- Tried: Playwright `networkidle` on a page whose fetch answers 401 timed out at 30 s; waiting for the notice's link works.
+
+Superseded background line:
+
+- Order 71 (one "Policy gaps and foreign rules" section; the replay served at `/replay/`): in `final` (a93209f). Detail: archive, 2026-12-05.
