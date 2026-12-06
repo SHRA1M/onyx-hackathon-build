@@ -1,26 +1,25 @@
 # Working brief: onyx-hackathon-build
 
-Updated 2026-12-05 (Opus, order 76 built and PR #94 opened; worktree `D:\Projects\engineering\onyx-replay-steps`, branch `final-replay-steps`).
+Updated 2026-12-06 (Opus, order 79 merged into final 7614bc2 as PR #99; worktree `D:\Projects\engineering\onyx-chat-log`, branch `final-chat-log-page`).
 
 ## Objective
 
-Orders 74, 75 and 76 (the replay at `/replay/` told step by step) are built, seen by Iyas, and sit in one PR: #94 from `final-replay-steps` into `final`, mergeable, not merged. Reports: `docs/report-back/2026-12-05-final-order-74-replay-simple.md`, `...-75-replay-chain.md`, `...-76-replay-chain-fixes.md`.
+Order 79 ("This chat's log", the page `/log#chat=<id>` that reads a chat's own log file) is built and is merged into `final` (7614bc2, PR #99), not deployed. Report: `docs/report-back/2026-12-06-final-order-79-chat-log-page.md`.
 
 ## Open questions (for hq)
 
-1. S3 step 3 now reads "Send a reply: Blocked. The data holds details that name the customer, for an AI provider outside the country." True to the log (the gate event is on `draft_reply`), but the "proposed" line names only "note a gap in the law", because the move was written into the test by the team. A viewer may ask why a reply was blocked.
+1. The order says "up to three detail lines" but lists five labels; a propose row can show four. Built: all that apply. Cap at three?
+2. The 3-second check on a real-model 10-message chat is not measured (the stand-in chat: 19 entries, 22,873 characters, 0.11 s).
 
 ## Next moves
 
-1. Iyas merges PR #94.
-2. After the merge: `bash deploy.sh <merge commit>` in `mizan-demo-host` (hq's Opus).
-3. hq `mizan` reads order 76's report-back.
+1. Deploy before the evening of 2026-12-07 (else after Dubai).
+2. `bash deploy.sh 7614bc2` in `mizan-demo-host` (hq's Opus); Iyas tries `/log` once after demo 1.
+3. hq `mizan` reads order 79's report-back.
 
 ## Notes
 
-- Python in a worktree: `uv run` works here (the worktree has its own `.venv`); `python` alone is not on the path; `PYTHONIOENCODING=utf-8` for the judges build.
-- Rebuild the replay page: `uv run python -c "from onyx import replay_viewer as rv; rv.write()"`.
-- Playwright: `uv run --no-project --with playwright==1.57.0 python <script>`.
-- `*.log` and `*.txt` are gitignored: `git add -f` for kept logs.
-- Bash collapses double backslashes: scripts with backslashes go through the Write tool.
-- `test_judges_42` fails in any worktree (`kb/sources/itu-readiness-dimensions.json` is missing).
+- Python in a worktree: `uv venv --python 3.12` then `uv pip install -e ".[dev]"`; `PYTHONIOENCODING=utf-8` for the judges build.
+- Browser tests: `uv run --with playwright --with sentence-transformers==6.2.0 pytest ...`; Playwright's `networkidle` never settles after a 401: wait for a selector.
+- A local `onyx serve` with the .env site passcode: Playwright `http_credentials` (any username).
+- `*.log` and `*.txt` are gitignored. Bash collapses double backslashes: scripts with backslashes go through the Write tool.
