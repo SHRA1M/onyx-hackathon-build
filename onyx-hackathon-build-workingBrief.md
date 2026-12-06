@@ -1,25 +1,28 @@
 # Working brief: onyx-hackathon-build
 
-Updated 2026-12-06 (Opus, order 79 merged into final 7614bc2 as PR #99; worktree `D:\Projects\engineering\onyx-chat-log`, branch `final-chat-log-page`).
+Updated 2026-12-06 (Opus, order 80 merged into final 21ad7f3 as PR #101; worktree `D:\Projects\engineering\onyx-replay-verify`; wrap on branch `final-wrap-order-80`).
 
 ## Objective
 
-Order 79 ("This chat's log", the page `/log#chat=<id>` that reads a chat's own log file) is built and is merged into `final` (7614bc2, PR #99), not deployed. Report: `docs/report-back/2026-12-06-final-order-79-chat-log-page.md`.
+Orders 77, 78, 79 and 80 are all in `final` (21ad7f3). None is deployed. The cut-off for going live is the evening of 2026-12-07; after that it waits until after Dubai.
 
 ## Open questions (for hq)
 
-1. The order says "up to three detail lines" but lists five labels; a propose row can show four. Built: all that apply. Cap at three?
-2. The 3-second check on a real-model 10-message chat is not measured (the stand-in chat: 19 entries, 22,873 characters, 0.11 s).
+1. Order 80 fallback: the served replay says only "Every law quote here is checked word for word against the official text." Fable's second sentence needs a chain line on the model-down part first (a new order).
+2. Order 79: cap the log page's detail lines at three? The 3-second check on a real-model 10-message chat is still owed, online.
+3. Order 77: hq's own copies of the old map still say "asks / answers".
+4. Order 76: S3 step 3 reads "Send a reply: Blocked" where the "proposed" line names only "note a gap in the law".
 
 ## Next moves
 
-1. Deploy before the evening of 2026-12-07 (else after Dubai).
-2. `bash deploy.sh 7614bc2` in `mizan-demo-host` (hq's Opus); Iyas tries `/log` once after demo 1.
-3. hq `mizan` reads order 79's report-back.
+1. Deploy: `bash deploy.sh 21ad7f3` in `mizan-demo-host` (hq's Opus), then a phone look at `/mizan`, `/replay/#S1` and `/log` once.
+2. Iyas merges this wrap PR and closes wrap PRs #96, #98, #100 (folded into this one).
+3. hq `mizan` reads the report-backs of orders 77 to 80.
 
 ## Notes
 
-- Python in a worktree: `uv venv --python 3.12` then `uv pip install -e ".[dev]"`; `PYTHONIOENCODING=utf-8` for the judges build.
-- Browser tests: `uv run --with playwright --with sentence-transformers==6.2.0 pytest ...`; Playwright's `networkidle` never settles after a 401: wait for a selector.
-- A local `onyx serve` with the .env site passcode: Playwright `http_credentials` (any username).
-- `*.log` and `*.txt` are gitignored. Bash collapses double backslashes: scripts with backslashes go through the Write tool.
+- Python in a worktree: `uv run`; `PYTHONIOENCODING=utf-8` for the judges and replay builds.
+- Browser tests: `uv run --with playwright --with sentence-transformers==6.2.0 pytest ...`; Chromium at `test_fit_screens_65.CHROME`; `networkidle` never settles after a 401; text inside a closed `<details>` reads empty.
+- Copy in `kb/index-bilingual/`, `kb/sources/`, `kb/chunks-full/`, `runs/local/teammate-try-2026-11-28/`, `data/chromadb/` before tests.
+- `*.log` and `*.txt` are gitignored: `git add -f` for kept logs.
+- Bash collapses double backslashes: text with backslashes goes through the Write or Edit tool.
