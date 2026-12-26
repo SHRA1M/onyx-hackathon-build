@@ -133,7 +133,7 @@ def test_the_controversy_case_is_named_in_annex_c():
 
 
 def test_the_readme_first_screen_is_in_the_orders_order():
-    top = README[README.index("\n# Mizan\n"):README.index("## For the reviewer")]  # order 42 v2: after the "Start here" block
+    top = README[:README.index("## For the reviewer")]  # order 81: from the start of the file
     assert top.index("# Mizan") < top.index("[![reproduce]") < top.index("**Synthetic data.**") < top.index("Mizan is a consumer-care AI")
 
 

@@ -23,12 +23,17 @@ jobs:
       - run: uv run --no-sync python -m onyx intent
       - run: uv run --no-sync pytest -q
       - run: uv run --no-sync python -m onyx selftest
+      # Left out: the gap candidates and four kinds of record that are not run logs and hold no hash chain
+      # (test-calls, asks, chats, http). A left-out file that does hold a chain fails the step.
       - name: verify-log on every committed run log
         run: |
-          for log in $(git ls-files 'runs/*.jsonl' | grep -v -E '/gaps/|/test-calls\.jsonl$'); do
+          skip='/gaps/|/(test-calls|asks|chats|http)\.jsonl$'
+          held=$(git ls-files 'runs/*.jsonl' | grep -E "$skip" | xargs grep -l '"prev_hash"' || true)
+          if [ -n "$held" ]; then echo "left out of the chain check but holds a chain:"; echo "$held"; exit 1; fi
+          for log in $(git ls-files 'runs/*.jsonl' | grep -v -E "$skip"); do
             uv run --no-sync python -m onyx verify-log "$log" > /dev/null || { echo "chain broken: $log"; exit 1; }
           done
-          echo "$(git ls-files 'runs/*.jsonl' | grep -vc -E '/gaps/|/test-calls\.jsonl$') logs: chain ok"
+          echo "$(git ls-files 'runs/*.jsonl' | grep -vc -E "$skip") logs: chain ok"
       - name: replay one run per scenario
         run: |
           for s in S1 S2 S3 S4 S5; do uv run --no-sync python -m onyx replay "runs/$s/run1.jsonl"; done

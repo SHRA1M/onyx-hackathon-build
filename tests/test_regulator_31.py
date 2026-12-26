@@ -10,6 +10,8 @@ import json
 import sys
 from pathlib import Path
 
+import pytest
+
 import test_live_session as tls
 from onyx import live
 from onyx.model import MockModel
@@ -36,10 +38,11 @@ ABSTAIN = {"adviser": {"answer": "INSUFFICIENT_EVIDENCE", "gaps": [],
 
 
 def test_every_question_and_letter_equals_the_set_byte_for_byte_both_languages():
+    got = r31.items()
+    assert sorted(got) == sorted([*r31.G, *r31.L])
     raw = json.loads(SET_BYTES().decode("utf-8"))
     want = {q["id"]: q for q in [*raw["questions"], *raw["letters"]]}
-    got = r31.items()
-    assert sorted(got) == sorted(want) == sorted([*r31.G, *r31.L])
+    assert sorted(got) == sorted(want)
     for qid in want:
         for lang in ("en", "ar"):
             assert got[qid][lang].encode("utf-8") == want[qid][lang].encode("utf-8"), (qid, lang)
@@ -47,17 +50,23 @@ def test_every_question_and_letter_equals_the_set_byte_for_byte_both_languages()
             assert sent == want[qid][lang]  # what _one_chat posts to the adviser box
 
 
+def _hq_bytes(name: str) -> bytes:
+    if not HQ.exists():
+        pytest.skip(f"hq folder not on this machine: {HQ}")
+    return (HQ / name).read_bytes()
+
+
 def SET_BYTES() -> bytes:
-    return (HQ / r31.SET_NAME).read_bytes()
+    return _hq_bytes(r31.SET_NAME)
 
 
 def test_the_set_and_the_key_are_copied_unchanged_and_the_key_loads_unchanged():
-    assert r31.SET_PATH.read_bytes() == SET_BYTES()
-    assert r31.KEY_PATH.read_bytes() == (HQ / r31.KEY_NAME).read_bytes()
     assert hashlib.sha256(r31.SET_PATH.read_bytes()).hexdigest() == r31.SET_SHA
     assert hashlib.sha256(r31.KEY_PATH.read_bytes()).hexdigest() == r31.KEY_SHA
-    assert r31.the_key() == json.loads((HQ / r31.KEY_NAME).read_text(encoding="utf-8"))
     r31.check_hashes()
+    assert r31.SET_PATH.read_bytes() == SET_BYTES()
+    assert r31.KEY_PATH.read_bytes() == _hq_bytes(r31.KEY_NAME)
+    assert r31.the_key() == json.loads(_hq_bytes(r31.KEY_NAME).decode("utf-8"))
 
 
 def test_the_counter_gives_the_four_classes_on_four_made_up_answers():

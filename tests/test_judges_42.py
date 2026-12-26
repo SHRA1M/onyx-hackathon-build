@@ -231,7 +231,10 @@ def test_every_backticked_path_exists():
             texts = [b.get("text", "")] + b.get("items", []) + [c for row in b.get("rows", []) for c in row]
             named += [m for t in texts for m in re.findall(r"`([^`]+)`", t) if GEN.is_path(m)]
     assert len(named) > 50
-    assert [n for n in named if not (REPO / n.rstrip(".,")).exists()] == []
+    missing = sorted({n for n in named if not (REPO / n.rstrip(".,")).exists()})
+    assert [n for n in missing if not n.startswith("kb/sources/")] == []
+    if missing:  # order 81: fetched sources are kept out of the repo by design (.gitignore)
+        pytest.skip(f"fetched, gitignored, not on this machine: {', '.join(missing)} (python -m onyx kb fetch)")
 
 
 def test_the_page_holds_none_of_the_forbidden_words():
