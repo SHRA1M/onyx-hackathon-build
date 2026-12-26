@@ -1,26 +1,28 @@
 # Working brief: onyx-hackathon-build
 
-Updated 2026-12-05 (Opus, order 76 built and PR #94 opened; worktree `D:\Projects\engineering\onyx-replay-steps`, branch `final-replay-steps`).
+Updated 2026-12-26 (Opus, order 82 built and merged with order 81 as PR #103; wrap on branch `final-wrap-order-81`, PR #104; worktree `D:/Projects/engineering/onyx-github-fix`).
 
 ## Objective
 
-Orders 74, 75 and 76 (the replay at `/replay/` told step by step) are built, seen by Iyas, and sit in one PR: #94 from `final-replay-steps` into `final`, mergeable, not merged. Reports: `docs/report-back/2026-12-05-final-order-74-replay-simple.md`, `...-75-replay-chain.md`, `...-76-replay-chain-fixes.md`.
+Done: the `reproduce` check passes on `final` (run 51938752089, commit 0f00a8e). No order is waiting to be built here.
 
 ## Open questions (for hq)
 
-1. S3 step 3 now reads "Send a reply: Blocked. The data holds details that name the customer, for an AI provider outside the country." True to the log (the gate event is on `draft_reply`), but the "proposed" line names only "note a gap in the law", because the move was written into the test by the team. A viewer may ask why a reply was blocked.
+1. The judges' page names `kb/sources/itu-readiness-dimensions.json`, which is not in the public repo.
+2. Were orders 77 to 80 deployed? Not recorded in this repo.
+3. Still open from before: order 80's second sentence; order 79's detail-line cap and its 3-second check online; order 77, hq's old map copies; order 76, S3 step 3's wording.
 
 ## Next moves
 
-1. Iyas merges PR #94.
-2. After the merge: `bash deploy.sh <merge commit>` in `mizan-demo-host` (hq's Opus).
-3. hq `mizan` reads order 76's report-back.
+1. Iyas merges the wrap PR #104, then closes wrap PRs #102, #100, #98, #96 (all held in it).
+2. hq `mizan` reads order 82's report-back and rules on the open questions.
+3. The next build here starts from a new order.
 
 ## Notes
 
-- Python in a worktree: `uv run` works here (the worktree has its own `.venv`); `python` alone is not on the path; `PYTHONIOENCODING=utf-8` for the judges build.
-- Rebuild the replay page: `uv run python -c "from onyx import replay_viewer as rv; rv.write()"`.
-- Playwright: `uv run --no-project --with playwright==1.57.0 python <script>`.
+- Report-backs, not committed: `D:/Projects/engineering/onyx-hackathon-build/docs/report-back/2026-12-26-final-order-81-github-page-and-badge.md` and `D:/Projects/engineering/onyx-hackathon-build/docs/report-back/2026-12-26-final-order-82-verify-log-step.md`.
+- The worktree `onyx-github-fix` has `kb/sources`, `kb/index-bilingual`, `kb/chunks-full` and the teammate run copied in: it does not imitate GitHub. For the hq side of the judges' tests, set `ONYX_HQ` to a folder that does not exist.
+- Python in a worktree: `uv run`; `PYTHONIOENCODING=utf-8` for the judges and replay builds.
+- Browser tests: `uv run --with playwright --with sentence-transformers==6.2.0 pytest ...`; Chromium at `test_fit_screens_65.CHROME`.
 - `*.log` and `*.txt` are gitignored: `git add -f` for kept logs.
-- Bash collapses double backslashes: scripts with backslashes go through the Write tool.
-- `test_judges_42` fails in any worktree (`kb/sources/itu-readiness-dimensions.json` is missing).
+- Text with backslashes goes through the Write or Edit tool, never a Bash heredoc.

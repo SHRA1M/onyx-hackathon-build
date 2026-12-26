@@ -2050,3 +2050,97 @@ Order `docs/work-orders/2026-12-05-final-order-76-replay-chain-four-fixes.md`, w
 Superseded background line:
 
 - Orders 74 and 75 (the replay at `/replay/`: one simple view, and each step told as a numbered chain of up to 7 lines from its log, with 13 plain gate reasons in `CHAIN_REASONS`): BUILT 2026-12-05. Order 75 in worktree `onyx-replay-steps`, branch `final-replay-steps` cut from `final-replay-simple` (order 74, not in `final`), commits 8dea7d3 and 0493962, pushed, no PR; it carries order 74 too.
+
+## 2026-12-05: Order 77, the adviser's answer drawn through the gate
+
+Order `docs/work-orders/2026-12-05-final-order-77-adviser-arrow-on-the-site.md`, worktree `onyx-adviser-arrow`, branch `final-adviser-arrow` from `final` 45b2987. Built test first (4 of 4 failed, then passed). `/mizan` wide drawing: arrow 2 one head at the adviser, line 660,172 to 660,206, path M430 214 V160 H374, label at 500,198. Phone drawing: arrow 2 turned round (276 to 188), line 115,334 to 115,376, path M228 384 V330 H278, two-line label at x 184 (first at 172, midway between the arrows, moved after the look so it reads with the gate arrow). Step 2 sentence added. Evidence map generator: line 826 to 784 "asks", path M780,222 H800 V266 H870 V326 "the checked answer"; "asks / answers" taken off the kept-words list. `docs/judges/` rebuilt twice, same bytes. Tests: touched 87 passed, fit and Mizan 20 passed, key scan 5 passed last. PR #97, merged by Iyas the same evening (f35bf5b) before the wrap; the wrap went on `final-wrap-order-77`. Open for hq: hq's own copies of the old map still say "asks / answers".
+
+Superseded background lines:
+
+- Open PRs into `final`: #81 (order 66, the return arrow, worktree `onyx-pages`, branch `final-return-arrow`); #65 (order 43 v2, step player, worktree `onyx-player`).
+- Orders 74, 75, 76 (the replay at `/replay/`: one simple view; each step a numbered chain of up to 7 lines from its log, 13 plain reasons in `CHAIN_REASONS`; 76: "It did not go ahead.", act names on gate lines when a step has several acts, red heading folded): BUILT 2026-12-05, worktree `onyx-replay-steps`, branch `final-replay-steps`, PR #94 into `final`, MERGEABLE, not merged. Fit 136 of 136. Served copy: `Viewer.served_step`, `chain_html`, module `chain()`; `STEP_LINES` and `answer_line` are shared with `docs/site/` (rerun `python -m onyx site`). `classify_channel` has no act name. Reports `docs/report-back/2026-12-05-final-order-7{4,5,6}-*.md`.
+- Order 66 (return arrow on `/mizan`, with Fable's stop-1 ruling): DONE 2026-12-04, worktree `onyx-pages`, branch `final-return-arrow` from `final` 6091fd1, PR #81 into `final`, not merged. Both drawings: a hold-coloured arrow from "Staff on shift" up to the band, label "released or answered" (24 labels). Phone drawing now 410 x 934 (lower rows +20, person -10 x, arrow 5 +12 x). Report `docs/report-back/2026-12-04-final-order-66-return-arrow-on-mizan.md`.
+
+## 2026-12-05: Order 78, a "Test runs" tab, and PR #95
+
+Order `docs/work-orders/2026-12-05-final-order-78-test-runs-tab.md`, worktree `onyx-test-runs-tab`, branch `final-test-runs-tab` from `origin/final` 42b0945 (PR #94, orders 74 to 76, merged). The bar on the four pages and the judges' generator gained "Test runs" (`/replay/`) before Evidence; `docs/judges/` rebuilt twice, same bytes, bar line and stamp line only. The served replay got `SITE_BAR` through the template's `{nav}` slot, "Test runs" marked open; offline `docs/replay/index.html` unchanged. The replay's root is 16 px with no `--navy`/`--gold`, so `replay.css` holds page.css's bar rules (read at build time) plus `TABS_FIT_CSS` with the site's sizes and colours and full width. Four lines make a story fill the window under the bar: page height beyond the window S1 to S5 stayed [0,0,0,0,0] at 1280x800 and 1920x1080; on a 360 phone it already scrolled, now 81 px more. New `tests/test_test_runs_tab_78.py` (15 passed); 44 and 62 moved to six links; touched files pass. Found: `test_proofs_71` test 7 fails on `final` without this order (also in `onyx-replay-steps`). Pictures and four clicks on a local server: all as wanted. Key scan 5 passed after the last commit. PR #95 into `final`, merged by Iyas at 45b2987 before the wrap was pushed; wrap in its own PR.
+
+Superseded background line:
+
+- Orders 74, 75, 76 (the replay at `/replay/`: one simple view; each step a numbered chain of up to 7 lines from its log, 13 plain reasons in `CHAIN_REASONS`; 76: "It did not go ahead.", act names on gate lines when a step has several acts, red heading folded): BUILT 2026-12-05, worktree `onyx-replay-steps`, branch `final-replay-steps`, PR #94 into `final`, MERGEABLE, not merged. Fit 136 of 136. Served copy: `Viewer.served_step`, `chain_html`, module `chain()`. `classify_channel` has no act name. Reports `docs/report-back/2026-12-05-final-order-7{4,5,6}-*.md`.
+
+Superseded background line (moved for size, wrap of order 78):
+
+- Order 66 (return arrow on `/mizan`, with Fable's stop-1 ruling): DONE 2026-12-04, worktree `onyx-pages`, branch `final-return-arrow` from `final` 6091fd1, PR #81 into `final`, not merged. Both drawings: a hold-coloured arrow from "Staff on shift" up to the band, label "released or answered" (24 labels). Phone drawing now 410 x 934 (lower rows +20, person -10 x, arrow 5 +12 x). Report `docs/report-back/2026-12-04-final-order-66-return-arrow-on-mizan.md`.
+
+## 2026-12-06: Order 79, this chat's log page
+
+Order `docs/work-orders/2026-12-05-final-order-79-this-chats-log-page.md`, worktree `onyx-chat-log`, branch `final-chat-log-page` from `origin/final` f35bf5b, commit 1374292, PR #99 merged by Iyas into `final` 7614bc2 (2026-12-06 01:31 UTC); this wrap in its own PR.
+
+- Built: `App.chat_log` and the route `GET /staff/api/chat/<id>/log` (staff sign-in; desk chats too; file only from `chat.session.log_path`; complete lines only, read without the chat's lock; a non-JSON line returned as `{"unreadable": ...}`; `log_viewed` in the server log). Page `/log` (`log.html`, `log.js`, `log.css`), words `onyx/data/log_words.json` at `/log_words.json`. Links: staff page under the lines, adviser desk once asked, the case fold sentence (`&case=C-1` marks the row).
+- Judges generator: server.py copies moved 45 to 46, 180-183 to 185-188; `docs/judges/` rebuilt, stamp only, two builds same bytes.
+- Checks: new tests 12 passed; 33 touched test files 85 + 230 (2 skipped) + 150 passed, 2 failed in `test_proofs_71` test 7 (already on `final`); `test_look_mic_25b2` a7c allows `open_chat_log`. Mock walk: Maryam's message, log file 19 lines = "All entries (19)", 390 wide 0 px sideways; key scan 5 passed.
+- Departures: all detail lines that apply (not three); `insufficient_evidence` gate rows uncoloured; extra page words for states.
+- Tried: Playwright `networkidle` on a page whose fetch answers 401 timed out at 30 s; waiting for the notice's link works.
+
+Superseded background line:
+
+- Order 71 (one "Policy gaps and foreign rules" section; the replay served at `/replay/`): in `final` (a93209f). Detail: archive, 2026-12-05.
+
+## 2026-12-06: Order 80, the served replay drops "use Verify"; test 7 fixed; wraps 77 to 79 folded in
+
+Order `docs/work-orders/2026-12-06-final-order-80-replay-verify-line-and-test-7.md`, worktree `onyx-replay-verify`, branch `final-replay-verify-line` from `origin/final` 7614bc2 (order 79 merged), commits eef000c and 149b11c, PR #101 merged by Iyas into `final` 21ad7f3.
+
+- Step 1: `test_proofs_71` red, 2 failed, 8 passed (test 7, both screens). One browser check at 390 wide: `.run-tech.on[data-sid="S1"]` text empty with "About this run" closed, "... model claude-sonnet-5-5 ... hash chain: ok" once open. Cause as Fable inferred.
+- Step 2: test 7 clicks `.scenario.on details.about > summary` before the check. 10 passed.
+- Steps 3 and 4: `SERVED_TOP` in `onyx/replay_viewer.py`, used in `about()` and `served_page()`. Chain results per served section: S1 to S5 two each (en, ar), what-if one, model down none. Fallback taken: first sentence only. Fable's second sentence was not used.
+- Step 5: `python -m onyx replay-page --html` twice, same bytes; served `index.html` 7 lines changed, offline page unchanged. No test pinned the old sentence. Replay tests 74 to 78 plus viewer, unchanged and 56c: 183 passed; key scan 5 passed.
+- Wrap: the waiting wrap branches of orders 77 (PR #98), 78 (PR #96) and 79 (PR #100) were merged into `final-wrap-order-80` with their conflicts resolved, so one PR brings the notes up to date.
+
+Superseded background lines (shortened for size):
+
+- Order 77 (the adviser's answer drawn through the gate): MERGED 2026-12-05 (PR #97, `final` f35bf5b), not deployed. `/mizan` both drawings: staff to Adviser AI one head, Adviser AI to gate band, gate band to Compliance staff "checked answer" (25 labels); step 2 gains one sentence. Evidence map: "asks" (one head), "the checked answer" Gates to Staff page. `tests/test_judges_42.py` `_undo_77` undoes the map for the 67 and 70 comparisons: a later map change needs the same. Report `docs/report-back/2026-12-05-final-order-77-adviser-arrow.md`.
+- Order 78 ("Test runs" tab, bar Mizan, Customer, Staff, Adviser desk, Test runs, Evidence; the same bar on `/replay/`): MERGED 2026-12-05 (PR #95, `final` 45b2987), worktree `onyx-test-runs-tab`, branch `final-test-runs-tab`; not yet deployed. The served replay's bar is `replay_viewer.SITE_BAR`; its CSS is page.css's bar rules read at build time (`TABS_CSS`) plus `TABS_FIT_CSS` (site sizes and colours, story view fills the window under the bar). A bar change now touches four pages, `build_judges_42.py` and `SITE_BAR`. Report `docs/report-back/2026-12-05-final-order-78-test-runs-tab.md`.
+- Order 80 (served `/replay/` top line and "About this run" say only "Every law quote here is checked word for word against the official text." (`SERVED_TOP`); the offline page keeps `TOP` with "use Verify"; Fable's second sentence not used because the model-down part shows no chain result; `test_proofs_71` test 7 opens "About this run" first, 10 passed): MERGED 2026-12-06 (PR #101, `final` 21ad7f3), worktree `onyx-replay-verify`, not deployed. Report `docs/report-back/2026-12-06-final-order-80-replay-verify-line.md`.
+- Order 79 (the log page `/log#chat=<id>`, from `GET /staff/api/chat/<id>/log`, staff sign-in; words in `onyx/data/log_words.json`; links on the staff page, adviser desk and case fold): MERGED 2026-12-06 into `final` 7614bc2 (PR #99), worktree `onyx-chat-log`, not deployed. Owed: the 3-second check on a real-model 10-message chat, online. Report `docs/report-back/2026-12-06-final-order-79-chat-log-page.md`.
+- Merged into `final` (head `92d55a9`, 2026-12-03): orders 35a to 39b, 38, 38b, 40, 40c, 41 v2, 42 v2 to 49, 44 v2, 46, 48, 53 to 61, 63, 64, by PRs #52 to #76 (detail: archive, 2026-12-04). `final` is the default branch. Demo day, by Iyas (ruling 2026-11-30): `serve --live --chat-usd 10 --day-usd 50 --visitor-chats 20`. Live-only switches, on in `live_settings()`, off in `LiveSession`: `one_handover` (38b) and `case_close` (46, refused without `one_handover`); both set in the server's `_new_chat`. `/adviser` desk chats (`desk-*.jsonl`) take only `ask_adviser`, are not listed or counted. Order 40b (a paid ask through the desk) waits for hq.
+
+## 2026-12-26: Order 81, the README top and the ten tests that failed on GitHub (PR #103, not merged)
+
+- Red first in a bare worktree: 3 failed, 7 passed. Two live-chat tests stubbed `coordinator._kb_retriever`, which `onyx chat` no longer calls; they now stub `live.named_retriever`. Seven tests that need the hq folder skip with a reason; the judges' path test skips only for a missing file under `kb/sources/`.
+- The order said to test the parent of `ORDER`. On Linux that parent is `.`, so the skip would not have fired: `PureWindowsPath` is used.
+- README opens on `# Mizan`, "Start here" block out, finalist line in; three README line numbers in `scripts/build_judges_42.py` moved, `docs/judges/` not rebuilt.
+- GitHub, PR run 51888313794 and push run 51888307836: 3,385 passed, 80 skipped, 10 xfailed, 0 failed. Both runs then failed at "verify-log on every committed run log", at `runs/check-adviser-channel/asks.jsonl`. On this PC 945 of 971 pass; the 26 that fail are `asks`, `chats` and `http.jsonl` files with no hash fields. Not fixed: the order forbids touching the workflow.
+- On this PC every workflow step after that one exits 0 and rewrites nothing. The 60 s `selftest` limit failed on and off (57 to 69 s; the original commit took 68.9 s) while a backup script was running.
+- The suite ran one file per process, five at a time: 521 s, 133 files.
+- Report: `docs/report-back/2026-12-26-final-order-81-github-page-and-badge.md` (main folder, not committed, as the order says).
+
+Superseded background lines:
+
+- Updated 2026-12-06 (order 80 merged as PR #101, `final` = 21ad7f3; orders 77 to 80 not deployed; wraps of 77, 78, 79 folded into the order 80 wrap).
+- Order 80 (served `/replay/` says only the first sentence, `SERVED_TOP`, as model down shows no chain result; offline page keeps `TOP`; `test_proofs_71` 10 passed): MERGED (PR #101, 21ad7f3), not deployed.
+- Order 78 ("Test runs" tab; the same bar on `/replay/`): MERGED (PR #95, 45b2987). A bar change touches four pages, `build_judges_42.py` and `replay_viewer.SITE_BAR` (CSS: `TABS_CSS` + `TABS_FIT_CSS`).
+- Orders 74, 75, 76 (the replay at `/replay/`, step by step): in `final` (PR #94, 42b0945). `STEP_LINES` and `answer_line` are shared with `docs/site/` (rerun `python -m onyx site`). Detail: archive, 2026-12-05.
+- Playwright `inner_text()` of anything inside a closed `<details>` is empty: open its summary first (order 80).
+- Open PRs into `final`: #65 (order 43 v2, step player, worktree `onyx-player`); this wrap (orders 77 to 80, replaces wrap PRs #96, #98, #100); older wrap PRs #93, #92, #87, #85, #78, #77, #71 (wrap files only; each clashes with the next on these files).
+- CI's chain check reads every `runs/*.jsonl` except `/gaps/` and `test-calls.jsonl`: a new non-log `.jsonl` under `runs/` must join that exclusion in `.github/workflows/reproduce.yml`, and a new run folder must join `SKIP_ROOTS` in `scripts/gate_lists.py` (2026-11-21, order 14).
+- A new worktree lacks the gitignored `data/chromadb`, `kb/chunks-full`, `kb/index-bilingual`, `kb/sources`: copy them from the main folder, or `test_live_failures_20` tests 4 and 6 fail (2026-11-27).
+- Deploy `final` 21ad7f3 (orders 77 to 80) before the evening of 2026-12-07: `bash deploy.sh 21ad7f3` in `mizan-demo-host` (hq's Opus), then a phone look at `/mizan`, `/replay/#S1` and `/log` once. Iyas merges this wrap PR and closes #96, #98, #100 (folded in). hq `mizan` reads the report-backs of orders 77 to 80. Still open: PR #65.
+
+## 2026-12-26: Order 82, the chain-check step (PR #103 merged, `reproduce` green on `final`)
+
+- Fable's second fix order: `D:/Projects/hq/mizan/ai-for-good-hackathon/final-order-82-verify-log-step-2026-12-26.md`. One commit, 71de323, on `final-github-page-badge`: the verify-log step of `reproduce.yml` and one CHANGELOG entry.
+- The step leaves out `asks.jsonl`, `chats.jsonl`, `http.jsonl` (26 files with no hash fields) beside `/gaps/` and `test-calls.jsonl`. New guard: it fails if a left-out file holds `"prev_hash"`.
+- Counts before the edit: 999 tracked `.jsonl` under `runs/`, 54 left out, 945 checked; the same 945 files hold `"prev_hash"`.
+- On this PC the step took about 9 minutes, `945 logs: chain ok`. The guard was shown to fire with `skip='/S1/run1\.jsonl$'`: exit 1, 23 files named.
+- GitHub, push run 51892196817 and PR run 51892200901: success, every step; 3,385 passed, 80 skipped, 10 xfailed. The steps after the chain check ran on GitHub for the first time and passed.
+- Iyas merged PR #103 at 11:05 UTC (0f00a8e). Run 51938752089 on `final`: success.
+- Report: `docs/report-back/2026-12-26-final-order-82-verify-log-step.md` (main folder, not committed, as the order says).
+
+Superseded background lines:
+
+- Updated 2026-12-26 (order 81 built, PR #103 open and red on one step; `final` = 21ad7f3).
+- CI's chain check reads every `runs/*.jsonl` except `/gaps/` and `test-calls.jsonl`: 26 `asks`, `chats` and `http.jsonl` files have no hash fields and fail it (seen 2026-12-26, open). A new non-log `.jsonl` under `runs/` must join that exclusion in `.github/workflows/reproduce.yml`, and a new run folder `SKIP_ROOTS` in `scripts/gate_lists.py`.
+- Open PRs into `final`: #103 (order 81); #65 (order 43 v2, step player, worktree `onyx-player`); the order 81 wrap (holds the order 80 wrap #102, so it replaces #102, #100, #98, #96); older wrap PRs #93, #92, #87, #85, #78, #77, #71 (wrap files only; each clashes with the next).
+- Order 81 (README top, the `reproduce` badge): BUILT 2026-12-26, branch `final-github-page-badge`, worktree `onyx-github-fix`, PR #103, NOT merged. GitHub: 3,385 passed, 80 skipped, 0 failed, then "verify-log" fails on 26 unchained files; steps after it have never run on GitHub. Waits for hq's second fix order. The wrap is its own branch, `final-wrap-order-81`, on top of the order 80 wrap.
+- hq `mizan` reads order 81's report-back and writes the second fix order (the 26 files in the verify-log step). Do not merge PR #103 for the badge before it. Whether orders 77 to 80 were deployed is not recorded here: ask hq.
