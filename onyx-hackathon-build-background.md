@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-12-06 (order 80 merged as PR #101, `final` = 21ad7f3; orders 77 to 80 not deployed; wraps of 77, 78, 79 folded into the order 80 wrap).
+Updated 2026-12-26 (order 81 built, PR #103 open and red on one step; `final` = 21ad7f3).
 
 ## What this is
 
@@ -61,7 +61,7 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 - `runs.record` builds its own model from `.env` (600 s timeout): a check script's timeout reaches it only by patching `model_mod.from_env` (order 14's script does). U scenarios record as `scenarios=("U1",)`, path `<root>/U1/run1.jsonl` (2026-11-21).
 - `tests/test_done_acts_21.py` `LIVE_SENT` replays every live log in `runs/` and assumes none has `acts_record`, count 44: a new check folder of live logs must be left out of it, as `check-order24` is (2026-11-25).
 - `runs/local/` is gitignored but read by `gate_lists.py`, the 14f/14g/14h tests and `LIVE_SENT`: a session log there (the default of `onyx serve` and `onyx chat`) breaks the suite. Point `--out` outside the repo for local trials (open question to hq, 2026-11-25). Plain `python` in Git Bash is the Windows stub (exit 49): use `uv run python`.
-- CI's chain check reads every `runs/*.jsonl` except `/gaps/` and `test-calls.jsonl`: a new non-log `.jsonl` under `runs/` must join that exclusion in `.github/workflows/reproduce.yml`, and a new run folder must join `SKIP_ROOTS` in `scripts/gate_lists.py` (2026-11-21, order 14).
+- CI's chain check reads every `runs/*.jsonl` except `/gaps/` and `test-calls.jsonl`: 26 `asks`, `chats` and `http.jsonl` files have no hash fields and fail it (seen 2026-12-26, open). A new non-log `.jsonl` under `runs/` must join that exclusion in `.github/workflows/reproduce.yml`, and a new run folder `SKIP_ROOTS` in `scripts/gate_lists.py`.
 - Never write another team's name in any file, report-backs included. `test_no_other_entry_is_named_in_a_tracked_file` checks tracked and untracked files: run it after writing a report-back, before the commit (2026-11-09).
 - The session's permission check refuses `gh pr merge`, force-push, Pages and visibility changes: Iyas runs them as one `! ` line (2026-11-09).
 
@@ -76,7 +76,8 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 - The copied `docs/sources/` text files carry non-UTF-8 bytes: read them with `errors="replace"`. Python heredocs in Git Bash mangle quotes and turn a written \n into a real newline: write the script to the scratchpad, or use the Edit tool.
 
 - The full suite in one pytest process can run out of memory (2026-11-25; 2026-11-27 two suites side by side were stopped by Claude Code for low memory). One suite at a time, nothing else running; or one file per process, last line of each to a log, then sum.
-- A new worktree lacks the gitignored `data/chromadb`, `kb/chunks-full`, `kb/index-bilingual`, `kb/sources`: copy them from the main folder, or `test_live_failures_20` tests 4 and 6 fail (2026-11-27).
+- A new worktree lacks the gitignored `data/chromadb`, `kb/chunks-full`, `kb/index-bilingual`, `kb/sources`: copy them from the main folder. Without `kb/sources`, 5 judges' page tests stop on this PC (`test_judges_42` 4, `test_four_tabs_44` 1).
+- A test that needs the hq folder skips and says why. On Linux `Path(r"D:\...").parent` is `.`, which exists: use `PureWindowsPath` (order 81). `selftest`'s 60 s limit is borderline on this PC (57 to 69 s, 2026-12-26).
 
 - `tests/gate_checks.json`: when gate.py lines move, remap `line`/`stops_at` by a line diff against the old gate.py; write it back with `json.dumps(ensure_ascii=False, indent=2)` plus a newline, or the whole file's formatting changes (2026-11-21).
 
@@ -88,22 +89,21 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 - Skip lists: every check root from `check-order14j` to `check-order26`, `final-unseen-2-2026-11` (16), `final-2026-11` and `final-2026-11-u-ungoverned` (15), `sandbox-check-order19`, and on `final-reach` `check-reach` and `check-reach-live` (27) are in `scripts/gate_lists.py` `SKIP_ROOTS` and the 14f/14g/14h tests' `FLAG_SKIP` (widen only by an hq order).
 - Orders 35a to 64 merged into `final` by 2026-12-03 (detail: archive, 2026-12-04). `final` is the default branch. Demo day, by Iyas (ruling 2026-11-30): `serve --live --chat-usd 10 --day-usd 50 --visitor-chats 20`. Live-only switches, on in `live_settings()`, off in `LiveSession`: `one_handover` (38b) and `case_close` (46, refused without `one_handover`); both set in the server's `_new_chat`. `/adviser` desk chats (`desk-*.jsonl`) take only `ask_adviser`, are not listed or counted. Order 40b (a paid ask through the desk) waits for hq.
-- Open PRs into `final`: #65 (order 43 v2, step player, worktree `onyx-player`); this wrap (orders 77 to 80, replaces wrap PRs #96, #98, #100); older wrap PRs #93, #92, #87, #85, #78, #77, #71 (wrap files only; each clashes with the next on these files).
+- Open PRs into `final`: #103 (order 81); #65 (order 43 v2, step player, worktree `onyx-player`); the order 81 wrap (holds the order 80 wrap #102, so it replaces #102, #100, #98, #96); older wrap PRs #93, #92, #87, #85, #78, #77, #71 (wrap files only; each clashes with the next).
 - Order 77 (adviser answer drawn through the gate on `/mizan` and the Evidence map): MERGED (PR #97, f35bf5b). `tests/test_judges_42.py` `_undo_77` undoes the map for the 67 and 70 comparisons: a later map change needs the same.
 - Browser tests in a worktree: `uv run --with playwright --with sentence-transformers==6.2.0 pytest ...` (the venv has no Playwright; without it the fit tests skip); a picture script launches Chromium with `executable_path=test_fit_screens_65.CHROME`.
 - Site door (order 41 v2, in `final`): with `ONYX_SITE_PASSCODE` set, every request needs the browser's Basic box or the `onyx_door` cookie (HMAC of `onyx-door-v1` keyed by the passcode, 30 days, Lax); 5 wrong in 10 min, 10-min wait; `--public` needs it (8+, not the staff one). Iyas sets it with `scripts/set-site-passcode.ps1 -EnvPath <.env>`; order 54 (in `final`) made `set-model-key.ps1` keep both passcodes and stubbed the cap test, so the 41 v2 hold is lifted.
 - `walk_look_mic` (order 44 v2 stop 3): exit 1 is accepted with exactly 11 A.7d misses (customer en/ar 1-4, staff 1-3); any other miss is a real failure. The adviser desk does not fit a phone (order 50's ruling).
 - Bash on this PC turns a double backslash into one, even in a quoted heredoc: text with backslashes goes through the Write or Edit tool (2026-12-03, a test file got a backspace character).
 - Order 79 (log page `/log#chat=<id>` from `GET /staff/api/chat/<id>/log`): MERGED (PR #99, 7614bc2), not deployed. Owed: the 3-second check on a real-model 10-message chat, online.
-- Orders 74, 75, 76 (the replay at `/replay/`, step by step): in `final` (PR #94, 42b0945). `STEP_LINES` and `answer_line` are shared with `docs/site/` (rerun `python -m onyx site`). Detail: archive, 2026-12-05.
-- Order 78 ("Test runs" tab; the same bar on `/replay/`): MERGED (PR #95, 45b2987). A bar change touches four pages, `build_judges_42.py` and `replay_viewer.SITE_BAR` (CSS: `TABS_CSS` + `TABS_FIT_CSS`).
+- `STEP_LINES` and `answer_line` are shared with `docs/site/`: rerun `python -m onyx site` after a change (order 76).
+- A bar change touches four pages, `build_judges_42.py` and `replay_viewer.SITE_BAR` (order 78).
 - `onyx serve` locally needs `uv run --with sentence-transformers==6.2.0`; point `--out` outside the repo.
-- Order 80 (served `/replay/` says only the first sentence, `SERVED_TOP`, as model down shows no chain result; offline page keeps `TOP`; `test_proofs_71` 10 passed): MERGED (PR #101, 21ad7f3), not deployed.
-- Playwright `inner_text()` of anything inside a closed `<details>` is empty: open its summary first (order 80).
+- Order 81 (README top, the `reproduce` badge): BUILT 2026-12-26, branch `final-github-page-badge`, worktree `onyx-github-fix`, PR #103, NOT merged. GitHub: 3,385 passed, 80 skipped, 0 failed, then "verify-log" fails on 26 unchained files; steps after it have never run on GitHub. Waits for hq's second fix order. The wrap is its own branch, `final-wrap-order-81`, on top of the order 80 wrap.
 - `*.log` and `*.txt` are gitignored: kept prints in `docs/report-back/` are `.md`.
 - The judges' page quotes lines of `onyx/server.py` and `onyx/live.py` by number. An order that adds or removes lines there reruns `scripts/build_judges_42.py`, moves the line numbers where it stops (words unchanged), and commits `docs/judges/` with only the stamp line of `data.js` changed (order 55).
 - A worktree branch cut from `origin/final` tracks `origin/final`: push only with an explicit refspec (`git push -u origin <branch>:<branch>`).
 
 ## Next action
 
-Deploy `final` 21ad7f3 (orders 77 to 80) before the evening of 2026-12-07: `bash deploy.sh 21ad7f3` in `mizan-demo-host` (hq's Opus), then a phone look at `/mizan`, `/replay/#S1` and `/log` once. Iyas merges this wrap PR and closes #96, #98, #100 (folded in). hq `mizan` reads the report-backs of orders 77 to 80. Still open: PR #65.
+hq `mizan` reads order 81's report-back and writes the second fix order (the 26 files in the verify-log step). Do not merge PR #103 for the badge before it. Whether orders 77 to 80 were deployed is not recorded here: ask hq.

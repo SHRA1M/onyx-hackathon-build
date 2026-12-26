@@ -2104,3 +2104,25 @@ Superseded background lines (shortened for size):
 - Order 80 (served `/replay/` top line and "About this run" say only "Every law quote here is checked word for word against the official text." (`SERVED_TOP`); the offline page keeps `TOP` with "use Verify"; Fable's second sentence not used because the model-down part shows no chain result; `test_proofs_71` test 7 opens "About this run" first, 10 passed): MERGED 2026-12-06 (PR #101, `final` 21ad7f3), worktree `onyx-replay-verify`, not deployed. Report `docs/report-back/2026-12-06-final-order-80-replay-verify-line.md`.
 - Order 79 (the log page `/log#chat=<id>`, from `GET /staff/api/chat/<id>/log`, staff sign-in; words in `onyx/data/log_words.json`; links on the staff page, adviser desk and case fold): MERGED 2026-12-06 into `final` 7614bc2 (PR #99), worktree `onyx-chat-log`, not deployed. Owed: the 3-second check on a real-model 10-message chat, online. Report `docs/report-back/2026-12-06-final-order-79-chat-log-page.md`.
 - Merged into `final` (head `92d55a9`, 2026-12-03): orders 35a to 39b, 38, 38b, 40, 40c, 41 v2, 42 v2 to 49, 44 v2, 46, 48, 53 to 61, 63, 64, by PRs #52 to #76 (detail: archive, 2026-12-04). `final` is the default branch. Demo day, by Iyas (ruling 2026-11-30): `serve --live --chat-usd 10 --day-usd 50 --visitor-chats 20`. Live-only switches, on in `live_settings()`, off in `LiveSession`: `one_handover` (38b) and `case_close` (46, refused without `one_handover`); both set in the server's `_new_chat`. `/adviser` desk chats (`desk-*.jsonl`) take only `ask_adviser`, are not listed or counted. Order 40b (a paid ask through the desk) waits for hq.
+
+## 2026-12-26: Order 81, the README top and the ten tests that failed on GitHub (PR #103, not merged)
+
+- Red first in a bare worktree: 3 failed, 7 passed. Two live-chat tests stubbed `coordinator._kb_retriever`, which `onyx chat` no longer calls; they now stub `live.named_retriever`. Seven tests that need the hq folder skip with a reason; the judges' path test skips only for a missing file under `kb/sources/`.
+- The order said to test the parent of `ORDER`. On Linux that parent is `.`, so the skip would not have fired: `PureWindowsPath` is used.
+- README opens on `# Mizan`, "Start here" block out, finalist line in; three README line numbers in `scripts/build_judges_42.py` moved, `docs/judges/` not rebuilt.
+- GitHub, PR run 51888313794 and push run 51888307836: 3,385 passed, 80 skipped, 10 xfailed, 0 failed. Both runs then failed at "verify-log on every committed run log", at `runs/check-adviser-channel/asks.jsonl`. On this PC 945 of 971 pass; the 26 that fail are `asks`, `chats` and `http.jsonl` files with no hash fields. Not fixed: the order forbids touching the workflow.
+- On this PC every workflow step after that one exits 0 and rewrites nothing. The 60 s `selftest` limit failed on and off (57 to 69 s; the original commit took 68.9 s) while a backup script was running.
+- The suite ran one file per process, five at a time: 521 s, 133 files.
+- Report: `docs/report-back/2026-12-26-final-order-81-github-page-and-badge.md` (main folder, not committed, as the order says).
+
+Superseded background lines:
+
+- Updated 2026-12-06 (order 80 merged as PR #101, `final` = 21ad7f3; orders 77 to 80 not deployed; wraps of 77, 78, 79 folded into the order 80 wrap).
+- Order 80 (served `/replay/` says only the first sentence, `SERVED_TOP`, as model down shows no chain result; offline page keeps `TOP`; `test_proofs_71` 10 passed): MERGED (PR #101, 21ad7f3), not deployed.
+- Order 78 ("Test runs" tab; the same bar on `/replay/`): MERGED (PR #95, 45b2987). A bar change touches four pages, `build_judges_42.py` and `replay_viewer.SITE_BAR` (CSS: `TABS_CSS` + `TABS_FIT_CSS`).
+- Orders 74, 75, 76 (the replay at `/replay/`, step by step): in `final` (PR #94, 42b0945). `STEP_LINES` and `answer_line` are shared with `docs/site/` (rerun `python -m onyx site`). Detail: archive, 2026-12-05.
+- Playwright `inner_text()` of anything inside a closed `<details>` is empty: open its summary first (order 80).
+- Open PRs into `final`: #65 (order 43 v2, step player, worktree `onyx-player`); this wrap (orders 77 to 80, replaces wrap PRs #96, #98, #100); older wrap PRs #93, #92, #87, #85, #78, #77, #71 (wrap files only; each clashes with the next on these files).
+- CI's chain check reads every `runs/*.jsonl` except `/gaps/` and `test-calls.jsonl`: a new non-log `.jsonl` under `runs/` must join that exclusion in `.github/workflows/reproduce.yml`, and a new run folder must join `SKIP_ROOTS` in `scripts/gate_lists.py` (2026-11-21, order 14).
+- A new worktree lacks the gitignored `data/chromadb`, `kb/chunks-full`, `kb/index-bilingual`, `kb/sources`: copy them from the main folder, or `test_live_failures_20` tests 4 and 6 fail (2026-11-27).
+- Deploy `final` 21ad7f3 (orders 77 to 80) before the evening of 2026-12-07: `bash deploy.sh 21ad7f3` in `mizan-demo-host` (hq's Opus), then a phone look at `/mizan`, `/replay/#S1` and `/log` once. Iyas merges this wrap PR and closes #96, #98, #100 (folded in). hq `mizan` reads the report-backs of orders 77 to 80. Still open: PR #65.
