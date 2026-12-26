@@ -1521,7 +1521,7 @@ def security() -> list[dict]:
          C("onyx/coordinator.py", 778, "one `sent_to_provider` event says what left"), "tests/test_final_order_14i.py",
          ""],
         [C(ORDER42, 50, "made-up operator and customers"),
-         C("README.md", 17, "The operator, subscribers and numbers in this repo are synthetic."), "", ""],
+         C("README.md", 5, "The operator, subscribers and numbers in this repo are synthetic."), "", ""],
         [C(ORDER42, 50, "the key scan before the repo went public"),
          C("tests/test_pipeline_security.py", 27, "def test_no_provider_key_in_the_source_tree():"),
          "tests/test_pipeline_security.py", ""],
@@ -1631,7 +1631,7 @@ def agents() -> list[dict]:
     where = {"care": C(ORDER42, 52, "the live app"), "adviser": C(ORDER42, 52, "the live app"),
              "tdra": C(ORDER42, 52, "recorded test chats S2 to S5 only"),
              "data_office": C(ORDER42, 52, "recorded test chats S2 to S5 only"),
-             "coordinator": C("README.md", 21, "plain code that routes each step")}
+             "coordinator": C("README.md", 11, "plain code that routes each step")}
     rows = [[name, ", ".join(v["verb"] for v in a["verbs"]), str(len(a.get("documents", []))), where[name]]
             for name, a in m["agents"].items()]
     # final order 67, step 10: W69 and W70 before the agents table, its columns W68
@@ -1723,7 +1723,7 @@ def agents() -> list[dict]:
     out.append(src("onyx/gate.py", "onyx/data/rules.json", "kb/manifest.csv", design=True))
 
     out.append(h(C(ORDER42, 52, "Simulation")))
-    out.append(p(C("README.md", 17, "The operator, subscribers and numbers in this repo are synthetic. The law texts are "
+    out.append(p(C("README.md", 5, "The operator, subscribers and numbers in this repo are synthetic. The law texts are "
                                    "real, public, linked and hashed. No consumer data.")))
     folders = ["onyx/data/scenarios/", "onyx/data/scenarios/unseen/", "onyx/data/scenarios/unseen2/",
                "onyx/data/scenarios/typed/", "onyx/data/keys/"]
