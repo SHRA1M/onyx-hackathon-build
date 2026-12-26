@@ -2126,3 +2126,21 @@ Superseded background lines:
 - CI's chain check reads every `runs/*.jsonl` except `/gaps/` and `test-calls.jsonl`: a new non-log `.jsonl` under `runs/` must join that exclusion in `.github/workflows/reproduce.yml`, and a new run folder must join `SKIP_ROOTS` in `scripts/gate_lists.py` (2026-11-21, order 14).
 - A new worktree lacks the gitignored `data/chromadb`, `kb/chunks-full`, `kb/index-bilingual`, `kb/sources`: copy them from the main folder, or `test_live_failures_20` tests 4 and 6 fail (2026-11-27).
 - Deploy `final` 21ad7f3 (orders 77 to 80) before the evening of 2026-12-07: `bash deploy.sh 21ad7f3` in `mizan-demo-host` (hq's Opus), then a phone look at `/mizan`, `/replay/#S1` and `/log` once. Iyas merges this wrap PR and closes #96, #98, #100 (folded in). hq `mizan` reads the report-backs of orders 77 to 80. Still open: PR #65.
+
+## 2026-12-26: Order 82, the chain-check step (PR #103 merged, `reproduce` green on `final`)
+
+- Fable's second fix order: `D:/Projects/hq/mizan/ai-for-good-hackathon/final-order-82-verify-log-step-2026-12-26.md`. One commit, 71de323, on `final-github-page-badge`: the verify-log step of `reproduce.yml` and one CHANGELOG entry.
+- The step leaves out `asks.jsonl`, `chats.jsonl`, `http.jsonl` (26 files with no hash fields) beside `/gaps/` and `test-calls.jsonl`. New guard: it fails if a left-out file holds `"prev_hash"`.
+- Counts before the edit: 999 tracked `.jsonl` under `runs/`, 54 left out, 945 checked; the same 945 files hold `"prev_hash"`.
+- On this PC the step took about 9 minutes, `945 logs: chain ok`. The guard was shown to fire with `skip='/S1/run1\.jsonl$'`: exit 1, 23 files named.
+- GitHub, push run 51892196817 and PR run 51892200901: success, every step; 3,385 passed, 80 skipped, 10 xfailed. The steps after the chain check ran on GitHub for the first time and passed.
+- Iyas merged PR #103 at 11:05 UTC (0f00a8e). Run 51938752089 on `final`: success.
+- Report: `docs/report-back/2026-12-26-final-order-82-verify-log-step.md` (main folder, not committed, as the order says).
+
+Superseded background lines:
+
+- Updated 2026-12-26 (order 81 built, PR #103 open and red on one step; `final` = 21ad7f3).
+- CI's chain check reads every `runs/*.jsonl` except `/gaps/` and `test-calls.jsonl`: 26 `asks`, `chats` and `http.jsonl` files have no hash fields and fail it (seen 2026-12-26, open). A new non-log `.jsonl` under `runs/` must join that exclusion in `.github/workflows/reproduce.yml`, and a new run folder `SKIP_ROOTS` in `scripts/gate_lists.py`.
+- Open PRs into `final`: #103 (order 81); #65 (order 43 v2, step player, worktree `onyx-player`); the order 81 wrap (holds the order 80 wrap #102, so it replaces #102, #100, #98, #96); older wrap PRs #93, #92, #87, #85, #78, #77, #71 (wrap files only; each clashes with the next).
+- Order 81 (README top, the `reproduce` badge): BUILT 2026-12-26, branch `final-github-page-badge`, worktree `onyx-github-fix`, PR #103, NOT merged. GitHub: 3,385 passed, 80 skipped, 0 failed, then "verify-log" fails on 26 unchained files; steps after it have never run on GitHub. Waits for hq's second fix order. The wrap is its own branch, `final-wrap-order-81`, on top of the order 80 wrap.
+- hq `mizan` reads order 81's report-back and writes the second fix order (the 26 files in the verify-log step). Do not merge PR #103 for the badge before it. Whether orders 77 to 80 were deployed is not recorded here: ask hq.
