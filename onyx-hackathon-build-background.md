@@ -77,7 +77,7 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 
 - The full suite in one pytest process can run out of memory (2026-11-25; 2026-11-27 two suites side by side were stopped by Claude Code for low memory). One suite at a time, nothing else running; or one file per process, last line of each to a log, then sum.
 - A new worktree lacks the gitignored `data/chromadb`, `kb/chunks-full`, `kb/index-bilingual`, `kb/sources`: copy them from the main folder. Without `kb/sources`, 5 judges' page tests stop on this PC (`test_judges_42` 4, `test_four_tabs_44` 1).
-- A test that needs the hq folder skips and says why. On Linux `Path(r"D:\...").parent` is `.`, which exists: use `PureWindowsPath` (order 81). `selftest`'s 60 s limit is borderline on this PC (57 to 69 s, 2026-12-26).
+- A test that needs the hq folder skips and says why. On Linux `Path(r"D:\...").parent` is `.`, which exists: use `PureWindowsPath` (order 81). `selftest`'s 60 s limit is close on this PC (57 to 69 s, 2026-12-26).
 
 - `tests/gate_checks.json`: when gate.py lines move, remap `line`/`stops_at` by a line diff against the old gate.py; write it back with `json.dumps(ensure_ascii=False, indent=2)` plus a newline, or the whole file's formatting changes (2026-11-21).
 
