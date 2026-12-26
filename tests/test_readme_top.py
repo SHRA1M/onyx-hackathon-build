@@ -28,5 +28,9 @@ def test_top_block_is_in_order_above_the_reviewer_section():
     at = [TOP.index(line + "\n") for line in BLOCK]
     assert at == sorted(at)
     assert "synthetic UAE operator:" not in README
+    # order 81: the page opens on the name, with the result once, and no local links or leftover start block
+    assert README.startswith("# Mizan\n")
+    assert TOP.count("\n\nFinalist (top 15), ITU AI for Good Lab Hackathon UAE 2026.\n\n") == 1
+    assert "127.0.0.1" not in TOP and "Start here" not in README
     assert (REPO / "docs/site/screenshots/runs-S1-step3-held.png").is_file()
     assert (REPO / "docs/site/runs.html").is_file() and (REPO / "docs/report.pdf").is_file()

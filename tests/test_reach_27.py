@@ -7,7 +7,7 @@ from __future__ import annotations
 import hashlib
 import json
 import sys
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 import pytest
 
@@ -218,10 +218,13 @@ def test_the_ten_questions_and_the_expected_ids_are_the_sets():
 
 
 def test_the_order_words_are_copied_unchanged():
+    assert r27.STAFF_D in r27.the_set()["s5_release_pair"]["note"]
+    hq = PureWindowsPath(str(r27.ORDER)).parent  # order 81: a plain .parent is "." where paths are not Windows ones
+    if not Path(str(hq)).exists():
+        pytest.skip(f"hq folder not on this machine: {hq}")
     words = r27.ORDER.read_text(encoding="utf-8")
     assert all(f'"{t}"' in words for _, t in r27.ASK_ONLY)
     assert all(f'"{t}"' in words for t in r27.UK_FIRST.values())
-    assert r27.STAFF_D in r27.the_set()["s5_release_pair"]["note"]
 
 
 # --- each story, both languages, on the mock: runs and replays equal ---------------------------------------------------

@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import json
 import sys
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 import pytest
 
@@ -53,6 +53,14 @@ class _Calls(MockModel):
     def complete(self, request_id, messages, tools=None):
         self.lines.append(f"MODEL CALL {request_id}")
         return super().complete(request_id, messages, tools)
+
+
+def _needs_hq(part: str) -> None:
+    """Order 81: part 1a reads order 25e's own file in the hq folder; the other parts read repo files only. The path is
+    read as a Windows path: elsewhere its plain .parent is ".", which always exists."""
+    hq = PureWindowsPath(str(r35.o25e.ORDER)).parent
+    if part == "1a" and not Path(str(hq)).exists():
+        pytest.skip(f"hq folder not on this machine: {hq}")
 
 
 # --- (a), (b): the two pass-through parameters --------------------------------------------------------------------
@@ -144,6 +152,7 @@ def test_e_a_part_at_90_percent_of_its_cap_stops_before_the_next_run(tmp_path, p
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps({"usd": usd, "usage": {}}) + "\n", encoding="utf-8")
     assert r35.spent(group, tmp_path) == pytest.approx(usd)
+    _needs_hq(part)
     lines: list[str] = []
     code = r35.batch(part, lines.append, root=tmp_path, model=_Calls(lines), retriever=lambda q, d, k: [])
     assert code == r35.CAPPED
@@ -165,6 +174,7 @@ def test_q3_a_part_whose_estimate_and_the_spend_so_far_pass_30_is_refused(tmp_pa
     path = r35.folder(other, tmp_path) / "test-calls.jsonl"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps({"usd": round(30.0 - per[part] + 0.01, 2), "usage": {}}) + "\n", encoding="utf-8")
+    _needs_hq(part)
     lines: list[str] = []
     assert r35.batch(part, lines.append, root=tmp_path, model=_Calls(lines), retriever=lambda q, d, k: []) == \
         r35.ESTIMATE_OVER
@@ -197,10 +207,12 @@ def test_departure_1_part_1_sets_no_clock():
 
 @pytest.mark.parametrize("part", ("1a", "1b", "1c"))
 def test_f_the_sets_equal_their_sources(part):
+    _needs_hq(part)
     assert r35.source_check(part) == []
 
 
 def test_f_a_message_that_differs_from_its_source_stops_the_script(tmp_path, monkeypatch):
+    _needs_hq("1a")
     changed = [dict(c) for c in r35.PART_1A]
     changed[0] = {**changed[0], "messages": ["What plan am I on ?"]}
     monkeypatch.setattr(r35, "PART_1A", changed)

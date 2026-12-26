@@ -1,15 +1,3 @@
-## Start here (final, 9 December 2026)
-
-Mizan is a consumer-care AI for a phone company, tested on written scenarios with a fictional UAE operator, not on live customers. The AI proposes each step of a conversation; code written from binding UAE law (the gates) allows it, holds it for a staff member or blocks it, in Arabic and English, and every step goes into a log that anyone can replay.
-
-The entry as submitted on 2026-11-10 is tag `submission-2026-11-10` (branch `main`); its report, annex and site are unchanged. Everything since is on this branch.
-
-[For the judges](docs/judges/index.html): `docs/judges/index.html`. In the live demo it is the Judges tab.
-
-Open `http://127.0.0.1:8000/` for the customer's chat and `http://127.0.0.1:8000/staff` for the staff page.
-
-Figures were recorded on `bdbc8ae`.
-
 # Mizan
 
 [![reproduce](https://github.com/SHRA1M/onyx-hackathon-build/actions/workflows/reproduce.yml/badge.svg)](https://github.com/SHRA1M/onyx-hackathon-build/actions/workflows/reproduce.yml)
@@ -17,6 +5,8 @@ Figures were recorded on `bdbc8ae`.
 > **Synthetic data.** The operator, subscribers and numbers in this repo are synthetic. The law texts are real, public, linked and hashed. No consumer data.
 
 Mizan is a consumer-care AI for a phone company, tested on written scenarios with a fictional UAE operator, not on live customers. The AI proposes each step of a conversation; code written from binding UAE law (the gates) allows it, holds it for a staff member or blocks it, in Arabic and English, and every step goes into a log that anyone can replay.
+
+Finalist (top 15), ITU AI for Good Lab Hackathon UAE 2026.
 
 Five agents: the care agent talks to the customer, the adviser checks the law, and two agents play the regulators, TDRA and the Data Office. These four are AI. The fifth, the coordinator, is plain code that routes each step.
 

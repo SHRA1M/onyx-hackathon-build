@@ -160,6 +160,7 @@ def _cli(tmp_path, monkeypatch, typed, out=None, live_flag=False):
 
     monkeypatch.setattr("builtins.input", fake_input)
     monkeypatch.setattr(coordinator, "_kb_retriever", lambda: _empty)
+    monkeypatch.setattr(live, "named_retriever", lambda name: _empty)  # order 81: the one onyx chat calls
     args = types.SimpleNamespace(subscriber="D1", lang="en", live=live_flag, max_usd=live.SPEND_CAP_USD,
                                  out=str(out or tmp_path / "chat.jsonl"))
     return live._cli(args)
