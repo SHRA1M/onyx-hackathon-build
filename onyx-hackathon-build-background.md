@@ -1,6 +1,6 @@
 # onyx-hackathon-build: background
 
-Updated 2026-12-04 (order 71 built, PR #89 into `final` waits for Iyas; order 70 merged as PR #88, `final` = fc6ba66).
+Updated 2026-12-06 (order 80 merged as PR #101, `final` = 21ad7f3; orders 77 to 80 not deployed; wraps of 77, 78, 79 folded into the order 80 wrap).
 
 ## What this is
 
@@ -87,18 +87,23 @@ Python 3.12 (uv), ChromaDB 1.5.9 (default embedding all-MiniLM-L6-v2, 79 MB, dow
 ## Open
 
 - Skip lists: every check root from `check-order14j` to `check-order26`, `final-unseen-2-2026-11` (16), `final-2026-11` and `final-2026-11-u-ungoverned` (15), `sandbox-check-order19`, and on `final-reach` `check-reach` and `check-reach-live` (27) are in `scripts/gate_lists.py` `SKIP_ROOTS` and the 14f/14g/14h tests' `FLAG_SKIP` (widen only by an hq order).
-- Merged into `final` (head `92d55a9`, 2026-12-03): orders 35a to 39b, 38, 38b, 40, 40c, 41 v2, 42 v2 to 49, 44 v2, 46, 48, 53 to 61, 63, 64, by PRs #52 to #76 (detail: archive, 2026-12-04). `final` is the default branch. Demo day, by Iyas (ruling 2026-11-30): `serve --live --chat-usd 10 --day-usd 50 --visitor-chats 20`. Live-only switches, on in `live_settings()`, off in `LiveSession`: `one_handover` (38b) and `case_close` (46, refused without `one_handover`); both set in the server's `_new_chat`. `/adviser` desk chats (`desk-*.jsonl`) take only `ask_adviser`, are not listed or counted. Order 40b (a paid ask through the desk) waits for hq.
-- Open PRs into `final`: #81 (order 66, the return arrow, worktree `onyx-pages`, branch `final-return-arrow`); #65 (order 43 v2, step player, worktree `onyx-player`).
+- Orders 35a to 64 merged into `final` by 2026-12-03 (detail: archive, 2026-12-04). `final` is the default branch. Demo day, by Iyas (ruling 2026-11-30): `serve --live --chat-usd 10 --day-usd 50 --visitor-chats 20`. Live-only switches, on in `live_settings()`, off in `LiveSession`: `one_handover` (38b) and `case_close` (46, refused without `one_handover`); both set in the server's `_new_chat`. `/adviser` desk chats (`desk-*.jsonl`) take only `ask_adviser`, are not listed or counted. Order 40b (a paid ask through the desk) waits for hq.
+- Open PRs into `final`: #65 (order 43 v2, step player, worktree `onyx-player`); this wrap (orders 77 to 80, replaces wrap PRs #96, #98, #100); older wrap PRs #93, #92, #87, #85, #78, #77, #71 (wrap files only; each clashes with the next on these files).
+- Order 77 (adviser answer drawn through the gate on `/mizan` and the Evidence map): MERGED (PR #97, f35bf5b). `tests/test_judges_42.py` `_undo_77` undoes the map for the 67 and 70 comparisons: a later map change needs the same.
+- Browser tests in a worktree: `uv run --with playwright --with sentence-transformers==6.2.0 pytest ...` (the venv has no Playwright; without it the fit tests skip); a picture script launches Chromium with `executable_path=test_fit_screens_65.CHROME`.
 - Site door (order 41 v2, in `final`): with `ONYX_SITE_PASSCODE` set, every request needs the browser's Basic box or the `onyx_door` cookie (HMAC of `onyx-door-v1` keyed by the passcode, 30 days, Lax); 5 wrong in 10 min, 10-min wait; `--public` needs it (8+, not the staff one). Iyas sets it with `scripts/set-site-passcode.ps1 -EnvPath <.env>`; order 54 (in `final`) made `set-model-key.ps1` keep both passcodes and stubbed the cap test, so the 41 v2 hold is lifted.
 - `walk_look_mic` (order 44 v2 stop 3): exit 1 is accepted with exactly 11 A.7d misses (customer en/ar 1-4, staff 1-3); any other miss is a real failure. The adviser desk does not fit a phone (order 50's ruling).
 - Bash on this PC turns a double backslash into one, even in a quoted heredoc: text with backslashes goes through the Write or Edit tool (2026-12-03, a test file got a backspace character).
-- Order 71 (one "Policy gaps and foreign rules" section; the replay served at `/replay/`): in `final` (a93209f). Detail: archive, 2026-12-05.
-- Orders 74, 75, 76 (the replay at `/replay/`: one simple view; each step a numbered chain of up to 7 lines from its log, 13 plain reasons in `CHAIN_REASONS`; 76: "It did not go ahead.", act names on gate lines when a step has several acts, red heading folded): BUILT 2026-12-05, worktree `onyx-replay-steps`, branch `final-replay-steps`, PR #94 into `final`, MERGEABLE, not merged. Fit 136 of 136. Served copy: `Viewer.served_step`, `chain_html`, module `chain()`; `STEP_LINES` and `answer_line` are shared with `docs/site/` (rerun `python -m onyx site`). `classify_channel` has no act name. Reports `docs/report-back/2026-12-05-final-order-7{4,5,6}-*.md`.
-- Order 66 (return arrow on `/mizan`, with Fable's stop-1 ruling): DONE 2026-12-04, worktree `onyx-pages`, branch `final-return-arrow` from `final` 6091fd1, PR #81 into `final`, not merged. Both drawings: a hold-coloured arrow from "Staff on shift" up to the band, label "released or answered" (24 labels). Phone drawing now 410 x 934 (lower rows +20, person -10 x, arrow 5 +12 x). Report `docs/report-back/2026-12-04-final-order-66-return-arrow-on-mizan.md`.
+- Order 79 (log page `/log#chat=<id>` from `GET /staff/api/chat/<id>/log`): MERGED (PR #99, 7614bc2), not deployed. Owed: the 3-second check on a real-model 10-message chat, online.
+- Orders 74, 75, 76 (the replay at `/replay/`, step by step): in `final` (PR #94, 42b0945). `STEP_LINES` and `answer_line` are shared with `docs/site/` (rerun `python -m onyx site`). Detail: archive, 2026-12-05.
+- Order 78 ("Test runs" tab; the same bar on `/replay/`): MERGED (PR #95, 45b2987). A bar change touches four pages, `build_judges_42.py` and `replay_viewer.SITE_BAR` (CSS: `TABS_CSS` + `TABS_FIT_CSS`).
+- `onyx serve` locally needs `uv run --with sentence-transformers==6.2.0`; point `--out` outside the repo.
+- Order 80 (served `/replay/` says only the first sentence, `SERVED_TOP`, as model down shows no chain result; offline page keeps `TOP`; `test_proofs_71` 10 passed): MERGED (PR #101, 21ad7f3), not deployed.
+- Playwright `inner_text()` of anything inside a closed `<details>` is empty: open its summary first (order 80).
 - `*.log` and `*.txt` are gitignored: kept prints in `docs/report-back/` are `.md`.
 - The judges' page quotes lines of `onyx/server.py` and `onyx/live.py` by number. An order that adds or removes lines there reruns `scripts/build_judges_42.py`, moves the line numbers where it stops (words unchanged), and commits `docs/judges/` with only the stamp line of `data.js` changed (order 55).
 - A worktree branch cut from `origin/final` tracks `origin/final`: push only with an explicit refspec (`git push -u origin <branch>:<branch>`).
 
 ## Next action
 
-Iyas merges PR #94 (orders 74, 75, 76); then deploy (`bash deploy.sh <merge commit>` in `mizan-demo-host`, hq's Opus). hq reads order 76's report-back (open: S3 step 3 says "Send a reply: Blocked" where no reply was proposed). Still open: PRs #81, #65, wrap PRs #87 and #85; one session on `final` runs the full suite and the freeze-log replay; one A.7d order after 2026-12-09.
+Deploy `final` 21ad7f3 (orders 77 to 80) before the evening of 2026-12-07: `bash deploy.sh 21ad7f3` in `mizan-demo-host` (hq's Opus), then a phone look at `/mizan`, `/replay/#S1` and `/log` once. Iyas merges this wrap PR and closes #96, #98, #100 (folded in). hq `mizan` reads the report-backs of orders 77 to 80. Still open: PR #65.
